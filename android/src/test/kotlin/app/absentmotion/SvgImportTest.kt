@@ -1,5 +1,6 @@
 package app.absentmotion
 
+import app.absentmotion.editor.flattensIntoAsset
 import app.absentmotion.i18n.txt
 import app.absentmotion.model.Layer
 import app.absentmotion.model.MaxSvgNodes
@@ -132,6 +133,17 @@ class SvgImportTest {
                 }
             }
         }
+    }
+
+    @Test fun anImportedSvgSavesAsLooseShapesUnlessItWasLengthened() {
+        val top = import("""
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+              <rect width="10" height="10" fill="#f00"/>
+              <rect x="50" width="10" height="10" fill="#0f0"/>
+            </svg>
+        """).layer!!
+        assertTrue(top.flattensIntoAsset())
+        assertTrue(!Layer(top.node.with("endTime", "5000")).flattensIntoAsset())
     }
 
     @Test fun groupTransformsAreAppliedToTheShapes() {

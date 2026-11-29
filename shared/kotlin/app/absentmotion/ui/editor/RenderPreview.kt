@@ -25,6 +25,7 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -56,6 +57,7 @@ import app.absentmotion.R
 import app.absentmotion.editor.EditorPanel
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.PreviewCache
+import app.absentmotion.engine.RenderedView
 import app.absentmotion.ui.theme.Am
 import app.absentmotion.ui.theme.Presence
 import app.absentmotion.ui.theme.presence
@@ -70,6 +72,47 @@ const val RENDER_PREVIEW_TAG = "render_preview"
 internal class LiveHandoff {
     var requested by mutableLongStateOf(0L)
     var handoff by mutableLongStateOf(0L)
+    var cached by mutableStateOf(false)
+    var cachedFrom by mutableIntStateOf(-1)
+    var cachedTo by mutableIntStateOf(-1)
+
+    fun onCached(frame: Int) {
+        if (!cached) {
+            cachedFrom = frame
+            cachedTo = frame
+            cached = true
+        } else {
+            cachedFrom = minOf(cachedFrom, frame)
+            cachedTo = maxOf(cachedTo, frame)
+        }
+    }
+
+    fun noteCached(frame: Int) {
+        if (cached) {
+            cachedFrom = minOf(cachedFrom, frame)
+            cachedTo = maxOf(cachedTo, frame)
+        }
+    }
+
+    fun onLive(serial: Long) {
+        requested = serial
+        if (cached) {
+            handoff = serial
+            cached = false
+        }
+    }
+
+    fun active(playing: Boolean, timeMs: Int, covered: Boolean, rendered: RenderedView): Boolean =
+        (covered && playing) || handing(playing, covered, rendered.serial) ||
+            (covered && !playing && rendered.serial < requested && rendered.timeMs != timeMs)
+
+    fun draws(playing: Boolean, frame: Int, timeMs: Int, covered: Boolean, rendered: RenderedView, shownFrame: Int?): Boolean {
+        if (shownFrame == null || !active(playing, timeMs, covered, rendered)) return false
+        return shownFrame == frame || (handing(playing, covered, rendered.serial) && shownFrame in cachedFrom..cachedTo)
+    }
+
+    private fun handing(playing: Boolean, covered: Boolean, renderedSerial: Long): Boolean =
+        !(covered && playing) && (cached || renderedSerial < handoff)
 }
 
 internal fun cacheMatches(state: EditorState, resources: Long): Boolean =
@@ -140,18 +183,23 @@ internal fun CachedFrame(state: EditorState, usable: Boolean, live: LiveHandoff,
     val player = PreviewCache.player
     if (!usable || player == null) return
     LaunchedEffect(player) {
-        snapshotFlow { state.frame to state.playing }.collect { (frame, playing) -> if (PreviewCache.covers(frame)) player.want(frame, playing) }
+        snapshotFlow { state.frame to state.playing }.collect { (frame, playing) ->
+            if (PreviewCache.covers(frame)) {
+                if (playing) live.noteCached(frame)
+                player.want(frame, playing)
+            }
+        }
     }
     val rendered by state.engine.rendered.collectAsState()
     val frame = state.frame
+    val timeMs = state.timeMs
+    val playing = state.playing
     val covered = PreviewCache.covers(frame)
-    val handing = rendered.serial < live.handoff
-    val scrubbing = covered && !state.playing && rendered.serial < live.requested && rendered.timeMs != state.timeMs
-    if (!(covered && state.playing) && !handing && !scrubbing) return
+    if (!live.active(playing, timeMs, covered, rendered)) return
     val background = Am.PreviewBg
     Canvas(Modifier.fillMaxSize()) {
         val shown = player.shown ?: return@Canvas
-        if (shown.frame != frame) return@Canvas
+        if (!live.draws(playing, frame, timeMs, covered, rendered, shown.frame)) return@Canvas
         drawRect(background)
         drawImage(
             shown.image, dstOffset = IntOffset(left.roundToInt(), top.roundToInt()),

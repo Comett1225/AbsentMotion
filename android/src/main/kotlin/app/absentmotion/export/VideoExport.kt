@@ -62,13 +62,13 @@ private const val OpusLookaheadFrames = 312
 
 internal suspend fun exportVideo(
     engine: EngineThread, scene: Scene, xml: String, s: ExportSettings, out: FileDescriptor, audio: AudioMix?,
-    hotAtStart: Boolean = false, pauseMs: () -> Long = { 0L }, note: (UiText) -> Unit = {}, looks: (FrameLooks) -> Unit = {}, sample: IntArray? = null, progress: (Float) -> Unit,
+    hotAtStart: Boolean = false, pauseMs: () -> Long = { 0L }, note: (UiText) -> Unit = {}, looks: (FrameLooks) -> Unit = {}, sample: IntArray? = null, checkStorage: () -> Unit = ::ensureStorage, progress: (Float) -> Unit,
 ) {
     val (width, height) = exportSize(scene, s.shortSide, even = true)
     val frames = frameCount(scene, s.fps)
     EncoderTrouble.last = null
     holdingVideo(engine::holdVideo, engine::releaseVideo) {
-        encode(engine, scene, xml, s, out, audio, width, height, frames, hotAtStart, pauseMs, note, looks, sample, progress)
+        encode(engine, scene, xml, s, out, audio, width, height, frames, hotAtStart, pauseMs, note, looks, sample, checkStorage, progress)
     }
 }
 
@@ -167,7 +167,7 @@ internal fun turnsForEncoder(s: ExportSettings, width: Int, height: Int): Boolea
 
 private suspend fun encode(
     engine: EngineThread, scene: Scene, xml: String, s: ExportSettings, out: FileDescriptor, audio: AudioMix?, width: Int, height: Int, frames: Int,
-    hotAtStart: Boolean, pauseMs: () -> Long, note: (UiText) -> Unit, looks: (FrameLooks) -> Unit, sample: IntArray?, progress: (Float) -> Unit,
+    hotAtStart: Boolean, pauseMs: () -> Long, note: (UiText) -> Unit, looks: (FrameLooks) -> Unit, sample: IntArray?, checkStorage: () -> Unit, progress: (Float) -> Unit,
 ) {
     val turn = turnsForEncoder(s, width, height)
     val encoder = if (turn) openVideoEncoder(s, height, width, hotAtStart, note) else openVideoEncoder(s, width, height, hotAtStart, note)
@@ -216,7 +216,7 @@ private suspend fun encode(
                     spent[0] += System.nanoTime() - drawing
                     if (sample == null && (k == 0 || k == frames / 2)) look(k)
                     progress((i + 1f) / count * 0.98f)
-                    if (i % 30 == 0) ensureStorage()
+                    if (i % 30 == 0) checkStorage()
                     pauseMs().takeIf { it > 0 }?.let { delay(it) }
                 }
                 flush()

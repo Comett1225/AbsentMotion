@@ -1,9 +1,12 @@
 package app.absentmotion
 
 import app.absentmotion.model.MediaDeclaration
+import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
 import app.absentmotion.model.exifOrientation
 import app.absentmotion.model.fpsText
+import app.absentmotion.model.imageUris
+import app.absentmotion.model.mediaUris
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -19,5 +22,26 @@ class MediaDeclarationTest {
         val expected = mapOf(0 to (0 to false), 1 to (0 to false), 2 to (0 to true), 3 to (180 to false), 4 to (180 to true),
             5 to (270 to true), 6 to (90 to false), 7 to (90 to true), 8 to (270 to false), 9 to (0 to false))
         for ((tag, turn) in expected) assertEquals("tag $tag", turn, exifOrientation(tag))
+    }
+
+    @Test fun unusedFillMediaIsIgnoredWhenFillTypeIsNotMedia() {
+        val scene = Scene.parse(
+            """<scene width="100" height="100">
+                <shape id="1" fillType="color" fillImage="amproj:leftover.png" fillVideo="amproj:leftover.mp4"/>
+                <shape id="2" fillType="none" fillImage="amproj:none.png"/>
+                <shape id="3" fillType="gradient" fillVideo="amproj:grad.mp4"/>
+                <shape id="4" fillType="media" fillImage="amproj:used.png"/>
+                <shape id="5" fillType="media" fillVideo="amproj:used.mp4"/>
+                <image id="6" fillImage="amproj:img.png"/>
+                <video id="7" fillVideo="amproj:vid.mp4"/>
+                <audio id="8" src="amproj:song.mp3"/>
+                <model id="9" src="amproj:mesh.glb"/>
+            </scene>""",
+        )
+        assertEquals(
+            setOf("amproj:used.png", "amproj:used.mp4", "amproj:img.png", "amproj:vid.mp4", "amproj:song.mp3", "amproj:mesh.glb"),
+            scene.node.mediaUris(),
+        )
+        assertEquals(setOf("amproj:used.png", "amproj:img.png"), scene.node.imageUris())
     }
 }

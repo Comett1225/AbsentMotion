@@ -9,9 +9,12 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
 
 class DeskFontNamesTest {
+    @get:Rule val tmp = TemporaryFolder()
     private val saved = System.getProperty("am.data")
 
     @After fun restore() {
@@ -24,6 +27,24 @@ class DeskFontNamesTest {
         assertEquals(FontName("googlefonts", "Open Sans", 700, true), FontName.parse("googlefonts?name=Open Sans&weight=700&italic=1"))
         assertEquals(FontName("imported", "100% Font.ttf"), FontName.parse("imported?name=100% Font.ttf"))
         assertEquals("My Font.ttf", android.net.Uri.parse("file:///tmp/My%20Font.ttf").lastPathSegment)
+    }
+
+    @Test fun importedFontsCanBeSavedWithoutTheCacheFolder() = runBlocking {
+        val libraryDir = tmp.newFolder("library")
+        val unavailableCache = tmp.newFile("cache")
+        val context = object : android.content.Context() {
+            override val filesDir = libraryDir
+            override val cacheDir = unavailableCache
+        }
+        val library = FontLibrary(context)
+        val source = File("../shared/assets/fonts/AbrilFatface/AbrilFatface-Regular.ttf")
+        val picked = File(tmp.newFolder("Picked #100%"), "Sample Font.ttf").also { source.copyTo(it) }
+        val result = library.importAll(android.net.Uri.fromFile(picked))
+        assertTrue(result.failures.toString(), result.failures.isEmpty())
+        val font = result.fonts.single()
+        assertEquals("Sample Font.ttf", font.family)
+        assertEquals(font, library.importedFonts().single())
+        assertTrue(source.readBytes().contentEquals(library.localFile(font.xml)!!.readBytes()))
     }
 
     @Test fun severalImportedFontsWithSpacesCanBeUsedAndDeleted() {

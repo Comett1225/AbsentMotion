@@ -34,6 +34,11 @@ class ExportFolderTest {
         assertEquals("default" to default, write(lost))
     }
 
+    @Test fun aFullChosenFolderDoesNotFallBackToTheDefault() {
+        val failure = ExportError(txt(R.string.export_error_write, "a.mp4"), IOException("write failed: ENOSPC"))
+        assertSame(failure, runCatching { write(Folder("full", failure)) }.exceptionOrNull())
+    }
+
     @Test fun otherWriteFailuresAreNotHidden() {
         val failing = Folder("full", IOException("no space"))
         assertEquals("no space", runCatching { write(failing) }.exceptionOrNull()?.message)

@@ -19,6 +19,8 @@ object StagedExports {
         return StagedExport(file, app.absentmotion.platform.stagedExportUri(context, file), name, ext, mime)
     }
 
+    fun storage(context: Context): ExportSpace? = app.absentmotion.platform.stagedExportDir(context)?.let { exportSpaceAt(it) }
+
     fun store(context: Context, key: String): ExportStore? = app.absentmotion.platform.stagedExportDir(context)?.let { StageStore(context.applicationContext, it, key) }
 
     fun save(context: Context, staged: StagedExport, store: ExportStore): Uri =
@@ -26,6 +28,8 @@ object StagedExports {
 }
 
 private class StageStore(private val context: Context, private val dir: File, private val key: String) : ExportStore {
+    override fun storage(mime: String): ExportSpace = exportSpaceAt(dir)
+
     override fun open(folder: String?, name: String, mime: String): OpenExport {
         dir.mkdirs()
         dir.listFiles()?.forEach { it.delete() }

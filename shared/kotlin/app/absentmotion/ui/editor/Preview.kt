@@ -190,14 +190,8 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
     }
     LaunchedEffect(baseView) {
         if (baseView != null) {
-            var wasCached = false
-            snapshotFlow { state.timeMs to cachedPlaying.value }.collect { (timeMs, cached) ->
-                if (!cached) {
-                    val serial = state.engine.setView(baseView.copy(timeMs = timeMs).also { state.previewView = it })
-                    live.requested = serial
-                    if (wasCached) live.handoff = serial
-                }
-                wasCached = cached
+            snapshotFlow { Triple(state.timeMs, state.frame, cachedPlaying.value) }.collect { (timeMs, frame, cached) ->
+                if (cached) live.onCached(frame) else live.onLive(state.engine.setView(baseView.copy(timeMs = timeMs).also { state.previewView = it }))
             }
         }
     }
@@ -318,7 +312,7 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
         awaitPointerEventScope { while (true) touching = awaitPointerEvent(PointerEventPass.Initial).changes.any { it.pressed } }
     }
     Box(modifier.background(Am.PreviewBg).onSizeChanged { size = it }.onGloballyPositioned { origin = it.positionInRoot() }.then(wheelView).then(middlePan).then(touchWatch)) {
-        app.absentmotion.platform.SceneSurface(state.engine, divisor, size, Modifier.fillMaxSize()) { state.previewSurface = it }
+        app.absentmotion.platform.SceneSurface(state.engine, divisor, size, Modifier.fillMaxSize(), stillKey = state) { state.previewSurface = it }
         CachedFrame(state, cacheUsable, live, dx, dy, scene.width * scale, scene.height * scale)
         if (state.countInRemaining > 0) Text(
             state.countInRemaining.toString(), Modifier.align(Alignment.Center), color = Color.White,

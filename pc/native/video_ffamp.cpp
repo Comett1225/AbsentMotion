@@ -173,7 +173,11 @@ struct Video {
             for (auto& lane : lanes) if (lane->used < best->used) best = lane.get();
         }
         best->used = ++turns;
-        best->owner = layer;
+        if (best->owner != layer) {
+            best->owner = layer;
+            best->shown.reset();
+            best->shownIndex = -1;
+        }
         return best;
     }
 

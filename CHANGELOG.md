@@ -6,6 +6,44 @@ All notable changes to AbsentMotion are listed here, newest first. The format fo
 Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stands for the feature set as it stood on
 2026-10-12.
 
+## [5.4.1] - 2026-11-29
+
+### Added
+
+#### Editor
+- **Snap to bookmarks on phones** - while you scrub the timeline, the playhead **sticks to a bookmark** it passes, with a small vibration. On computers, **Alt+Left** and **Alt+Right** still jump between bookmarks.
+
+### Changed
+
+#### Export
+- **Storage full** - the message now says **which storage** is full, how much space is **free** there and how big the export is. Free space is measured on the storage you **export to**.
+
+### Fixed
+
+#### Effects
+- **Tile in a group** - a group with **Tile** whose layers also have Tile no longer turns the screen **black**.
+- **Copy Background with warps** - **Wave Warp**, **Flip** and other warps after Copy Background no longer show the **original footage underneath**.
+- **Copy Background + Tiles** - tiles repeat the **copied screen** and keep their **mirrored edges** through later warps.
+- **Effect pictures** - scrolling the effect list no longer shows **another effect's picture** on a tile.
+
+#### Editor
+- **Transitions** - a transition between two clips with a **gap** no longer pulls **trimmed-off footage** across the gap.
+- **Preview** - no more **old video frame** when playback leaves the part of the preview that was already prepared.
+- **Missing clips** - a color or gradient layer with an **unused image** left over from Alight Motion is no longer marked **Ø**.
+- **Auto Captions sources** - the picker no longer **covers the bottom clip**, **locked clips** can be picked, and tapping **Done** with nothing picked goes back to **Whole project**.
+- **Font search** - the keyboard no longer **hides the last results** on phones.
+- **Installed fonts** - no more **Delete** prompt that did nothing, and the font **filters** apply to them too.
+- **SVG to My Assets** - a saved SVG keeps its shapes **loose** instead of inside an extra group.
+- **Presets and templates** - their preview no longer **flashes over** the project preview.
+
+#### Settings
+- **Settings page** - taps on empty space no longer reach the **Home screen** behind it, and swiping no longer opens the side menu over it.
+- **Desktop mode (DeX)** - starting the **tutorial** from Settings closes Settings, and **Ctrl+N** no longer starts a project behind it.
+
+#### Computer
+- **Cuts** - the preview no longer **flashes a frame** from another part of the same clip at a cut.
+- **Font import** - fonts picked from folders with **#** or **%** in their name import properly.
+
 ## [5.4.0] - 2026-11-28
 
 ### Added

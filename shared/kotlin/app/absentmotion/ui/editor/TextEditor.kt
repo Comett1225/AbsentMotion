@@ -148,7 +148,7 @@ internal fun TextEditor(state: EditorState, ui: TextEditUi = remember { TextEdit
         val restPreview = maxHeight - 42.dp - 46.dp - lowerPanelHeight(maxHeight, wanted)
         val previewHeight = minOf(restPreview, maxHeight - 42.dp - 60.dp - imeNow).coerceAtLeast(0.dp)
         if (ui.browser && !embedded) {
-            Box(Modifier.fillMaxSize().enterFade(rise = 12.dp)) { TextFontBrowser(state, ui) }
+            Box(Modifier.fillMaxSize().imePadding().enterFade(rise = 12.dp)) { TextFontBrowser(state, ui) }
         } else {
             Column(Modifier.fillMaxSize().padding(bottom = imeNow)) {
                 Row(Modifier.fillMaxWidth().height(42.dp).background(Am.Deepest), verticalAlignment = Alignment.CenterVertically) {

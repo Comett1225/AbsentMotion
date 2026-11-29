@@ -21,6 +21,10 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.IOException
+import java.nio.file.FileAlreadyExistsException
+import java.nio.file.Files
+import app.absentmotion.platform.PlatformFeatures
 import java.net.URL
 import java.security.MessageDigest
 import java.util.concurrent.ConcurrentHashMap
@@ -29,6 +33,8 @@ import javax.net.ssl.HttpsURLConnection
 class FontLibrary(context: Context) {
     companion object {
         const val ANDROID_EMOJI = "androidEmoji"
+        private val ImportLock = Any()
+        private val WindowsDeviceName = Regex("(?i)^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?: *[.]|$)")
         private const val EMOJI = "NotoColorEmoji.ttf"
         private const val EMOJI_FLAGS = "NotoColorEmojiFlags.ttf"
     }
@@ -82,7 +88,7 @@ class FontLibrary(context: Context) {
             .putString("recent", JSONArray(read("recent") - name).toString()).apply()
         fontRevision.update { it + 1 }
     }
-    fun importedFonts(): List<FontName> = imported.listFiles()?.filter { it.extension.lowercase() in listOf("ttf", "otf", "ttc") }
+    fun importedFonts(): List<FontName> = imported.listFiles()?.filter { it.isFile && !Files.isSymbolicLink(it.toPath()) && it.extension.lowercase() in ImportableSfntExtensions }
         ?.sortedByDescending { it.lastModified() }?.map { FontName("imported", it.name) } ?: emptyList()
     private fun cachedFile(name: String): File = File(cache,
         MessageDigest.getInstance("SHA-256").digest(name.toByteArray()).joinToString("") { "%02x".format(it) } + ".ttf")
@@ -195,23 +201,53 @@ class FontLibrary(context: Context) {
     } }.getOrNull() ?: uri.lastPathSegment ?: "font"
     private fun read(uri: Uri, limit: Int): ByteArray = try {
         context.contentResolver.openInputStream(uri)?.use { input -> ByteArrayOutputStream().also { copyLimited(input, it, limit) }.toByteArray() }
-    } catch (e: FontImportError) { throw e } catch (_: Exception) { null } ?: throw FontImportError(FontProblem.Unreadable)
+    } catch (e: FontImportError) { throw e }
+    catch (e: kotlinx.coroutines.CancellationException) { throw e }
+    catch (_: Exception) { null } ?: throw FontImportError(FontProblem.Unreadable)
     private fun store(filename: String, raw: ByteArray): FontName {
         val (bytes, kind) = checkedFont(raw)
-        imported.listFiles()?.firstOrNull { it.isFile && it.length() == bytes.size.toLong() && it.readBytes().contentEquals(bytes) }
-            ?.let { throw FontImportError(FontProblem.AlreadyImported) }
-        val clean = File(filename).name.substringBeforeLast('.').replace(Regex("[^\\p{L}\\p{N} ._-]"), "_").take(80).ifBlank { "font" }
-        var destination = File(imported, "$clean.${kind.extension}")
-        var number = 1
-        while (destination.exists()) destination = File(imported, "$clean-${number++}.${kind.extension}")
-        val temporary = File.createTempFile("import-", ".font", cache)
-        try {
-            temporary.writeBytes(bytes)
-            if (Build.VERSION.SDK_INT >= 29) try { Font.Builder(temporary).build() } catch (_: Exception) { throw FontImportError(FontProblem.Corrupted) }
-            if (!temporary.renameTo(destination)) throw FontImportError(FontProblem.Unreadable)
-            fontRevision.update { it + 1 }
-            return FontName("imported", destination.name)
-        } finally { temporary.delete() }
+        val stem = filename.substringAfterLast('/').substringAfterLast('\\').substringBeforeLast('.')
+            .replace(Regex("[^\\p{L}\\p{N} ._-]"), "_").take(80).trim(' ', '.').ifBlank { "font" }
+        val safeStem = if (WindowsDeviceName.containsMatchIn(stem)) "_$stem" else stem
+        return synchronized(ImportLock) {
+            try {
+                Files.createDirectories(imported.toPath())
+                val duplicate = imported.listFiles().orEmpty().any { file ->
+                    file.isFile && file.extension.lowercase() in ImportableSfntExtensions && !Files.isSymbolicLink(file.toPath()) &&
+                        file.length() == bytes.size.toLong() && runCatching { file.readBytes().contentEquals(bytes) }.getOrDefault(false)
+                }
+                if (duplicate) throw FontImportError(FontProblem.AlreadyImported)
+
+                val pending = File.createTempFile(".font-", ".part", imported)
+                try {
+                    pending.writeBytes(bytes)
+                    if (!PlatformFeatures.desktop && Build.VERSION.SDK_INT >= 29) {
+                        try { Font.Builder(pending).build() } catch (_: IOException) { throw FontImportError(FontProblem.Corrupted) }
+                        catch (_: IllegalArgumentException) { throw FontImportError(FontProblem.Corrupted) }
+                    }
+                    var number = 0
+                    lateinit var destination: File
+                    while (true) {
+                        val suffix = if (number == 0) "" else "-$number"
+                        destination = File(imported, "$safeStem$suffix.${kind.extension}")
+                        try {
+                            Files.move(pending.toPath(), destination.toPath())
+                            break
+                        } catch (_: FileAlreadyExistsException) {
+                            number++
+                        }
+                    }
+                    fontRevision.update { it + 1 }
+                    FontName("imported", destination.name)
+                } finally {
+                    pending.delete()
+                }
+            } catch (_: IOException) {
+                throw FontImportError(FontProblem.Unreadable)
+            } catch (_: SecurityException) {
+                throw FontImportError(FontProblem.Unreadable)
+            }
+        }
     }
     private fun checkFont(file: File) = checkNotNull(Typeface.Builder(file).build()) { "Not a font." }
     suspend fun resolve(name: String, download: Boolean = false): File? = withContext(Dispatchers.IO) {

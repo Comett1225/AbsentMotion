@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.os.storage.StorageManager
 import android.os.StatFs
 import android.provider.DocumentsContract
 import android.provider.MediaStore
@@ -176,6 +177,10 @@ class MediaStoreExport(context: Context) : ExportStore {
     override fun delete(uri: Uri) { discard(uri) }
 
     @Suppress("DEPRECATION")
+    override fun storage(mime: String): ExportSpace =
+        exportSpaceAt(Environment.getExternalStorageDirectory(), folderPath(collection(mime).second, null))
+
+    @Suppress("DEPRECATION")
     override fun sequenceFolder(name: String, mime: String): String =
         freeFolder(File(Environment.getExternalStorageDirectory(), folderPath(collection(mime).second, null)), name)
 
@@ -194,6 +199,8 @@ internal fun freeFile(dir: File, name: String): File {
 }
 
 class FolderExport(private val dir: File) : ExportStore {
+    override fun storage(mime: String): ExportSpace = exportSpaceAt(dir)
+
     override fun open(folder: String?, name: String, mime: String): OpenExport {
         val file = File(if (folder == null) dir else File(dir, folder), name)
         file.parentFile!!.mkdirs()
@@ -232,7 +239,15 @@ class TreeExport(context: Context, private val tree: Uri) : ExportStore {
 
     private fun parent(): Uri = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
 
-    private fun create(name: String, mime: String): Uri? = runCatching { DocumentsContract.createDocument(resolver, parent(), mime, name) }.getOrNull()
+    private inline fun <T> documentOrNull(action: () -> T?): T? = try {
+        action()
+    } catch (e: Exception) {
+        if (isStorageFailure(e)) throw e
+        null
+    }
+
+    private fun create(name: String, mime: String): Uri? =
+        documentOrNull { DocumentsContract.createDocument(resolver, parent(), mime, name) }
 
     private fun renames(document: Uri): Boolean = runCatching {
         resolver.query(document, arrayOf(DocumentsContract.Document.COLUMN_FLAGS), null, null, null)?.use { it.moveToFirst() && it.getInt(0) and DocumentsContract.Document.FLAG_SUPPORTS_RENAME != 0 }
@@ -247,11 +262,16 @@ class TreeExport(context: Context, private val tree: Uri) : ExportStore {
             DocumentsContract.deleteDocument(resolver, document)
             if (part != null) pending.remove(part.toString())
         }
-        val file = runCatching { resolver.openFileDescriptor(document, "rw") }.getOrNull() ?: runCatching { resolver.openFileDescriptor(document, "w") }.getOrNull()
-            ?: run { runCatching { discard() }; throw ExportError(txt(R.string.export_error_create, name, location(""))) }
+        val file = try {
+            documentOrNull { resolver.openFileDescriptor(document, "rw") } ?: documentOrNull { resolver.openFileDescriptor(document, "w") }
+                ?: throw ExportError(txt(R.string.export_error_create, name, location("")))
+        } catch (e: Exception) {
+            runCatching { discard() }
+            throw e
+        }
         return OpenExport(file.fileDescriptor, file::close, {
             if (part == null) document else {
-                val renamed = runCatching { DocumentsContract.renameDocument(resolver, part, name) }.getOrNull()
+                val renamed = documentOrNull { DocumentsContract.renameDocument(resolver, part, name) }
                     ?: throw ExportError(txt(R.string.export_error_create, name, location("")))
                 pending.remove(part.toString())
                 renamed
@@ -270,7 +290,30 @@ class TreeExport(context: Context, private val tree: Uri) : ExportStore {
         }
     }
 
-    override fun location(where: String): String = app.absentmotion.platform.folderLabel(appContext, tree.toString())
+    private val folderLabel by lazy { app.absentmotion.platform.folderLabel(appContext, tree.toString()) }
+
+    override fun location(where: String): String = folderLabel
+
+    @Suppress("DEPRECATION")
+    override fun storage(mime: String): ExportSpace {
+        val label = location("")
+        val volumeId = if (tree.authority == "com.android.externalstorage.documents") runCatching {
+            DocumentsContract.getTreeDocumentId(tree).substringBefore(':')
+        }.getOrNull() else null
+        val dir = when (volumeId?.lowercase()) {
+            null -> null
+            "primary" -> Environment.getExternalStorageDirectory()
+            else -> runCatching {
+                val manager = appContext.getSystemService(StorageManager::class.java)
+                val volume = manager.storageVolumes.firstOrNull { it.uuid.equals(volumeId, ignoreCase = true) }
+                val mounted = volume?.takeIf { it.state == Environment.MEDIA_MOUNTED }
+                if (Build.VERSION.SDK_INT >= 30) mounted?.directory else mounted?.let {
+                    appContext.getExternalFilesDirs(null).filterNotNull().firstOrNull { path -> manager.getStorageVolume(path)?.uuid.equals(volumeId, ignoreCase = true) }
+                }
+            }.getOrNull()
+        }
+        return dir?.takeIf { it.isDirectory }?.let { exportSpaceAt(it, label) } ?: ExportSpace(label, null)
+    }
 
     override fun delete(uri: Uri) { runCatching { DocumentsContract.deleteDocument(resolver, uri) } }
 

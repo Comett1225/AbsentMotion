@@ -170,7 +170,7 @@ internal fun CaptionsSheet(state: EditorState, clipId: Long? = null, onClose: ()
             state.sourcePick = null
             state.selectedId = null
             MultiSelect.clear()
-            if (!picked.isNullOrEmpty()) chosen = picked
+            if (picked != null) chosen = picked
         }
     }
     var progress by remember { mutableFloatStateOf(0f) }
@@ -548,6 +548,8 @@ internal fun Action(label: String, modifier: Modifier, primary: Boolean = false,
 
 internal fun modelName(label: String): String = label.substringBefore("·").substringBefore("・").trim()
 
+internal val SourcePickBarHeight = 108.dp
+
 @Composable
 internal fun SourcePickBar(state: EditorState, modifier: Modifier) {
     val pick = state.sourcePick ?: return
@@ -559,11 +561,11 @@ internal fun SourcePickBar(state: EditorState, modifier: Modifier) {
         }
     }
     val picked = MultiSelect.ids.filter { it in pick.usable }
-    Column(modifier.background(Am.Panel).pointerInput(Unit) { detectTapGestures { } }.padding(horizontal = 16.dp, vertical = 10.dp), Arrangement.spacedBy(8.dp)) {
+    Column(modifier.height(SourcePickBarHeight).background(Am.Panel).pointerInput(Unit) { detectTapGestures { } }.padding(horizontal = 16.dp, vertical = 10.dp), Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.caption_pick_hint), color = Am.OnDark, fontSize = 13.sp, lineHeight = 17.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Action(stringResource(R.string.cancel), Modifier.weight(1f)) { pick.done(null) }
-            Action(stringResource(R.string.done), Modifier.weight(1f), primary = true, enabled = picked.isNotEmpty()) { pick.done(picked) }
+            Action(stringResource(R.string.done), Modifier.weight(1f), primary = true) { pick.done(picked) }
         }
     }
 }

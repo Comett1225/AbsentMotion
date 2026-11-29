@@ -4,7 +4,10 @@ import app.absentmotion.R
 import app.absentmotion.i18n.AppText
 import app.absentmotion.i18n.UiText
 import app.absentmotion.i18n.txt
+import app.absentmotion.library.CrashReason
+import app.absentmotion.library.crashReason
 import app.absentmotion.platform.Uri
+import java.io.File
 import java.io.FileDescriptor
 import java.io.OutputStream
 
@@ -15,14 +18,19 @@ interface ExportStore {
 
     fun location(where: String): String = where
 
+    fun storage(mime: String): ExportSpace = ExportSpace(location(exportFolder(mime)), null)
+
     fun delete(uri: Uri)
 
     fun sequenceFolder(name: String, mime: String): String
 }
 
-inline fun <T> savedIn(chosen: ExportStore?, store: ExportStore, save: (ExportStore) -> T): Pair<T, ExportStore> =
+fun <T> savedIn(chosen: ExportStore?, store: ExportStore, save: (ExportStore) -> T): Pair<T, ExportStore> =
     if (chosen == null || chosen === store) save(store) to store
-    else try { save(chosen) to chosen } catch (e: ExportError) { save(store) to store }
+    else try { save(chosen) to chosen } catch (e: ExportError) {
+        if (isStorageFailure(e)) throw e
+        save(store) to store
+    }
 
 internal fun freeFolder(parent: java.io.File, name: String): String =
     generateSequence(1) { it + 1 }.map { if (it == 1) name else "$name ($it)" }.first { !java.io.File(parent, it).exists() }
@@ -62,7 +70,58 @@ fun storageStatus(estimate: Long, free: Long): StorageStatus {
     }
 }
 
-class StorageFullException : java.io.IOException() {
+data class ExportSpace(val location: String, val availableBytes: Long?) {
+    fun details(estimate: Long, exact: Boolean = false): UiText {
+        val free = availableBytes?.let(::formatBytes) ?: AppText.get(R.string.export_time_unknown)
+        val size = AppText.get(if (exact) R.string.community_size else R.string.export_estimated_size)
+        return txt(R.string.library_text_value, "$location\n${AppText.get(R.string.export_available_space)} · $free\n$size · ${formatBytes(estimate)}")
+    }
+}
+
+internal fun exportFolder(mime: String): String = when {
+    mime.startsWith("video/") -> "Movies/$AppFolder"
+    mime.startsWith("image/") -> "Pictures/$AppFolder"
+    mime.startsWith("audio/") -> "Music/$AppFolder"
+    else -> "Documents/$AppFolder"
+}
+
+internal fun ExportKind.outputMime(settings: ExportSettings): String = when (this) {
+    ExportKind.Video -> settings.fixedFormat().container.mime
+    ExportKind.Gif -> "image/gif"
+    ExportKind.Audio -> settings.audioFormat.mime
+    ExportKind.Frame -> ImageKind.Png.mime
+    ExportKind.FrameAs, ExportKind.Sequence -> settings.image.mime
+    ExportKind.Package -> "application/octet-stream"
+    ExportKind.Xml -> "text/xml"
+}
+
+internal fun exportSpaceAt(dir: File, location: String = dir.path): ExportSpace =
+    ExportSpace(location, ExportDebug.fakeFreeBytes.takeIf { it >= 0 } ?: runCatching {
+        generateSequence(dir.absoluteFile) { it.parentFile }.firstOrNull { it.isDirectory }
+            ?.let { android.os.StatFs(it.path).availableBytes }?.takeUnless { it == Long.MAX_VALUE }
+    }.getOrNull())
+
+internal fun ExportSpace.requireStorage() {
+    if (availableBytes?.let { it < MinFreeBytes } == true) throw StorageFullException(this)
+}
+
+internal fun isStorageFailure(error: Throwable): Boolean =
+    error !is kotlinx.coroutines.CancellationException && (crashReason(error, "") == CrashReason.Storage ||
+        generateSequence(error) { it.cause }.take(16).any {
+            it.message.orEmpty().let { text -> "ENOSPC" in text || text.contains("no space left on device", ignoreCase = true) }
+        })
+
+internal inline fun storageFailure(error: Throwable, space: () -> ExportSpace): StorageFullException? {
+    if (!isStorageFailure(error)) return null
+    val existing = generateSequence(error) { it.cause }.take(16).filterIsInstance<StorageFullException>().firstOrNull()
+    return existing?.takeIf { it.space != null } ?: StorageFullException(space(), error, existing?.fileBytes)
+}
+
+class StorageFullException(
+    val space: ExportSpace? = null,
+    cause: Throwable? = null,
+    val fileBytes: Long? = null,
+) : java.io.IOException(cause) {
     override val message: String get() = AppText.get(R.string.export_storage_full)
 }
 

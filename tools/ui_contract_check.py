@@ -40,8 +40,12 @@ def english(key):
 class UiContracts(unittest.TestCase):
     def test_export_rechecks_storage_on_retry_and_resume(self):
         text = source('ui/export/ExportScreen.kt')
-        self.assertIn('val needed = room + (fetching?.let(AiSmooth::downloadBytes) ?: 0L)\n        free = freeSpace()\n        if (kind != ExportKind.Gif && storageStatus(needed, free) is StorageStatus.NotEnough)', text)
-        self.assertIn('Lifecycle.Event.ON_RESUME', text)
+        self.assertIn('phase, refreshSpace, exporter', text)
+        self.assertIn('if (event == Lifecycle.Event.ON_RESUME) refreshSpace++', text)
+        self.assertIn('(space ?: exporter.storage(kind, selectedSettings)).availableBytes', text)
+        self.assertIn('val space = activeExporter.storage(chosen, s)', text)
+        self.assertIn('if (chosen != ExportKind.Gif) blockedBySpace(estimateAtStart)', text)
+        self.assertIn('bytesNeeded(AiSmooth.downloadBytes(fetching))', text)
 
     def test_export_probes_missing_media_inside_the_export_job_on_io(self):
         before, job = source('ui/export/ExportScreen.kt').split('val job = app.absentmotion.platform.exportScope(scope).launch {', 1)

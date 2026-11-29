@@ -13,7 +13,8 @@ const val MAX_FONT_BYTES = 32 * 1024 * 1024
 const val MAX_ZIP_BYTES = 50 * 1024 * 1024
 const val MAX_ZIP_FONTS = 50
 
-private val ZipFontExtensions = setOf("ttf", "otf", "ttc")
+internal val ImportableSfntExtensions = setOf("ttf", "otf", "ttc", "otc")
+private val ZipFontExtensions = ImportableSfntExtensions + setOf("woff", "woff2")
 
 fun isZip(bytes: ByteArray) = bytes.size > 3 && bytes[0] == 0x50.toByte() && bytes[1] == 0x4B.toByte() && bytes[2] == 3.toByte() && bytes[3] == 4.toByte()
 
@@ -91,9 +92,9 @@ fun checkedFont(bytes: ByteArray): Pair<ByteArray, FontKind> {
 }
 
 private fun requireSfnt(bytes: ByteArray, at: Int) {
-    if (at < 0 || at + 12 > bytes.size) throw FontImportError(FontProblem.Corrupted)
+    if (at < 0 || at.toLong() + 12 > bytes.size) throw FontImportError(FontProblem.Corrupted)
     val count = u16(bytes, at + 4)
-    if (count < 1 || at + 12 + count * 16 > bytes.size) throw FontImportError(FontProblem.Corrupted)
+    if (count < 1 || at.toLong() + 12 + count * 16 > bytes.size) throw FontImportError(FontProblem.Corrupted)
     val tags = HashSet<String>()
     for (i in 0 until count) {
         val record = at + 12 + i * 16

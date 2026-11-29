@@ -144,7 +144,7 @@ private suspend fun mixSounds(context: Context, clips: List<MergeClip>, kbps: In
     OfflineMix({ PcmDecoder(context, it) }, sounding, Resampler.ULTRA).use { mix ->
         RandomAccessFile(out, "rw").use { file ->
             file.setLength(0)
-            exportAudio(ExportSettings(0, 30, audio = AudioSettings(AudioCodec.Aac, kbps), audioFormat = AudioFormat.M4a), mergeLengthUs(clips.map { it.facts }), mix, file.fd, progress)
+            exportAudio(ExportSettings(0, 30, audio = AudioSettings(AudioCodec.Aac, kbps), audioFormat = AudioFormat.M4a), mergeLengthUs(clips.map { it.facts }), mix, file.fd, progress = progress)
         }
     }
 }

@@ -115,4 +115,25 @@ class TilesWholeLayerTest {
             assertEquals(listOf("blue", "red", "blue", "red"), listOf(25, 75, 125, 175).map { colourAt(it, 100, image) })
         }
     }
+
+    @Test fun tilesOnAGroupAndItsChildKeepThePictureVisible() {
+        val root = File("..").canonicalFile
+        val tiles = """<effect id="absent.tiles" hidden="false"><property name="zoom" type="float" value="1"/></effect>"""
+        DesktopEngine(root.resolve("shared/assets"), root).use { engine ->
+            for ((group, child) in listOf(tiles to "", "" to tiles, tiles to tiles)) {
+                val scene = Scene.parse(
+                    """<scene width="200" height="200" fps="30" totalTime="1000" bgcolor="#ff000000">
+                    <embedScene id="10" startTime="0" endTime="1000"><transform><location value="100,100,0"/></transform>
+                    <scene width="200" height="200" fps="30" totalTime="1000" bgcolor="#00000000">
+                    <shape id="11" startTime="0" endTime="1000" fillType="color" s=".rect"><transform><location value="100,100,0"/></transform>
+                    <property name="size" type="vec2" value="50,50"/><fillColor value="#ffff0000"/>$child</shape>
+                    </scene>$group</embedScene></scene>"""
+                )
+                engine.setScene(scene, null)
+                val image = engine.render(0, 200, 200)
+                assertEquals("group=${group.isNotEmpty()}, child=${child.isNotEmpty()}",
+                    listOf("red", "red", "red", "red"), listOf(25, 75, 125, 175).map { colourAt(it, 100, image) })
+            }
+        }
+    }
 }

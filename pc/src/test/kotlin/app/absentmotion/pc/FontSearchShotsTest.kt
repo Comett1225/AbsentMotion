@@ -23,7 +23,7 @@ import javax.imageio.ImageIO
 @OptIn(ExperimentalTestApi::class)
 class FontSearchShotsTest {
     init { System.setProperty("am.data", File("build/font-search-data").absolutePath) }
-    private val shots = File("/private/tmp/claude-501/-Users-jd/44da8514-9de8-4c0b-acc3-89282ac7865b/scratchpad/r518/font-shots").also { it.mkdirs() }
+    private val shots = File("build/ui-shots/font-search").also { it.mkdirs() }
     private val list = GoogleFonts.parse(")]}'\n" + """{"familyMetadataList":[
         {"family":"Josefin Slab","category":"Serif","fonts":["300","400","400i","700"]},
         {"family":"Patua Slab","category":"Serif","fonts":["400"]},

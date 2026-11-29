@@ -302,6 +302,9 @@ ideas, including the Particles effect planned for 4.4.
 Thanks to [Absent Motion Pro](https://github.com/duplexspy/AbsentMotion-pro) by duplexspy, a project based on AbsentMotion,
 for suggesting online font search.
 
+Thanks to [dexkaua](https://github.com/dexkaua/AbsentMotionteste/tree/codex/font-library-desktop) for the desktop font library
+work that informed the font import fixes.
+
 ## Licence
 
 AbsentMotion 5.0 and later is released under the [GNU General Public License v3.0](LICENSE) (GPL-3.0). Version 4.x and

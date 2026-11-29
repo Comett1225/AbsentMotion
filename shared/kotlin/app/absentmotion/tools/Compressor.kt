@@ -179,7 +179,7 @@ internal suspend fun encodeSound(context: Context, uri: String, durationUs: Long
     OfflineMix({ PcmDecoder(context, it) }, listOf(AudioClip(layer, uri)), Resampler.ULTRA).use { mix ->
         RandomAccessFile(out, "rw").use { file ->
             file.setLength(0)
-            exportAudio(ExportSettings(0, 30, audio = AudioSettings(AudioCodec.Aac, kbps), audioFormat = if (mp3) AudioFormat.Mp3 else AudioFormat.M4a), durationUs, mix, file.fd, progress)
+            exportAudio(ExportSettings(0, 30, audio = AudioSettings(AudioCodec.Aac, kbps), audioFormat = if (mp3) AudioFormat.Mp3 else AudioFormat.M4a), durationUs, mix, file.fd, progress = progress)
         }
     }
 }

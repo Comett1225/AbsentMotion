@@ -134,7 +134,7 @@ internal fun SettingsPage(settings: AppSettings, onRestored: () -> Unit, onClose
             else -> open = section
         }
     }
-    Box(Modifier.fillMaxSize().background(Am.HomeBg).systemBarsPadding(), contentAlignment = Alignment.TopCenter) {
+    Box(Modifier.fillMaxSize().background(Am.HomeBg).clickable(interactionSource = null, indication = null) {}.systemBarsPadding(), contentAlignment = Alignment.TopCenter) {
         Box(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
             AnimatedContent(open, transitionSpec = {
                 val forward = targetState != null

@@ -61,7 +61,7 @@ private fun Layer.flatOnScreen(): Boolean {
     return kind != "model" && kind != "camera" && kind != "light" && zero("location", 2) && zero("tilt", 0)
 }
 
-internal fun Layer.flattensIntoAsset(): Boolean = nested?.let { inner -> inner.retime == "off" && inner.layers.all { it.endTime <= endTime - startTime && it.flatOnScreen() } } == true &&
+internal fun Layer.flattensIntoAsset(): Boolean = nested?.let { inner -> (inner.retime == "off" || inner.retime == "freeze" && endTime - startTime <= inner.totalTime + 1) && inner.layers.all { it.endTime <= endTime - startTime && it.flatOnScreen() } } == true &&
     flatOnScreen() && node.attrs.keys.all { it in PLAIN_GROUP_ATTRS } &&
     node.children.all { it.name == "scene" || it.name == "transform" && it.children.all { part -> part.name in PLACEMENT } }
 

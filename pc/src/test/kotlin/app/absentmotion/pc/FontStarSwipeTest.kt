@@ -36,7 +36,7 @@ import kotlin.math.abs
 class FontStarSwipeTest {
     private val root = File("build/font-star-data").also { it.deleteRecursively(); it.mkdirs() }
     init { System.setProperty("am.data", root.absolutePath) }
-    private val shots = File("/private/tmp/claude-501/-Users-jd/44da8514-9de8-4c0b-acc3-89282ac7865b/scratchpad/fontstar").also { it.mkdirs() }
+    private val shots = File("build/ui-shots/font-stars").also { it.mkdirs() }
     private val star = hasContentDescription("Favorite") and isToggleable()
 
     private fun ComposeUiTest.browser(library: FontLibrary, direction: LayoutDirection = LayoutDirection.Ltr) = setContent {

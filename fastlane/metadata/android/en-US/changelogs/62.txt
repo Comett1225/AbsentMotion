@@ -1,0 +1,7 @@
+Fixes for things that broke in 5.4.
+Tile in a group no longer turns the screen black.
+Copy Background with warps or Tiles looks right again.
+Transitions no longer pull trimmed footage across gaps.
+The playhead snaps to bookmarks while scrubbing on phones.
+Storage full messages say which storage and how much is free.
+Fixes for Auto Captions sources, font search, installed fonts, SVG assets, the Settings page and font import.

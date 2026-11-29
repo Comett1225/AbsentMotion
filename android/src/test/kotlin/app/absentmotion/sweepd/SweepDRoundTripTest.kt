@@ -63,8 +63,8 @@ class SweepDRoundTripTest {
     }
 
     @Test fun ownerSamplesSurviveTwoRoundTrips() {
-        val dir = File(System.getProperty("sweep.samples") ?: "/private/tmp/claude-501/-Users-jd/44da8514-9de8-4c0b-acc3-89282ac7865b/scratchpad/sweep/D/samples")
-        val zips = dir.listFiles { f -> f.extension == "zip" }.orEmpty()
+        val sampleDir = System.getProperty("sweep.samples") ?: System.getenv("AM_SWEEP_SAMPLES")
+        val zips = sampleDir?.let { File(it).listFiles { file -> file.extension == "zip" } }.orEmpty()
         assumeTrue(zips.isNotEmpty())
         for (z in zips) roundTrip(z.name, z.readBytes())
     }

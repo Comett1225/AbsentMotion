@@ -17,6 +17,40 @@ import org.junit.Assert.assertTrue
 class VideoDecodeTest {
     private val out = File("build/video-check").also { it.mkdirs() }
 
+    @Test fun reusingADecoderLaneDoesNotShowAnotherLayersFrame() {
+        val file = File("../testdata/media/test-video.mp4").canonicalFile
+        val uri = file.absolutePath
+        val handle = DesktopNative.create()
+        try {
+            assertEquals(null, DesktopNative.setScene(handle, sceneXml(file, 1280, 720).replace("id=\"1\"", "id=\"4\"")))
+            fun still() = checkNotNull(DesktopNative.still(handle, 0.0, 64, 36, true))
+            val blank = still()
+            val stale = listOf(false, true).mapNotNull { ffamp ->
+                var pending: ByteArray? = null
+                for (attempt in 1..4) {
+                    NativeVideoSource(file, ffamp).use { source ->
+                        assertEquals(ffamp, source.ffamp)
+                        for ((index, time) in listOf(4_500_000L, 3_000_000L, 1_500_000L).withIndex()) {
+                            assertEquals(1, source.showLayer(handle, uri, index + 1L, time, true))
+                        }
+                        DesktopNative.clearLayerFrames(handle)
+                        if (source.showLayer(handle, uri, 4, 0, false, 0) == 0) {
+                            pending = still()
+                            assertEquals(1, source.showLayer(handle, uri, 4, 0, true))
+                            assertTrue(!blank.contentEquals(still()))
+                        }
+                    }
+                    if (pending != null) break
+                }
+                val decoder = if (ffamp) "FFamp" else "FFmpeg"
+                if (blank.contentEquals(checkNotNull(pending) { "$decoder decoded before the zero-wait call returned" })) null else decoder
+            }
+            assertEquals("Decoders that showed the old segment", emptyList<String>(), stale)
+        } finally {
+            DesktopNative.destroy(handle)
+        }
+    }
+
     internal fun sceneXml(file: File, w: Int, h: Int) = """<?xml version='1.0' encoding='UTF-8' ?>
 <scene title="Video" width="$w" height="$h" bgcolor="#ff000000" totalTime="4999" fps="30">
   <media uri="${file.absolutePath}" type="video/mp4" orientation="0" duration="5000000" width="$w" height="$h" />

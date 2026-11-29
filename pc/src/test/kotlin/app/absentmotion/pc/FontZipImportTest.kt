@@ -31,7 +31,7 @@ class FontZipImportTest {
     private val root = File("build/font-zip-data").also { it.deleteRecursively(); it.mkdirs() }
     init { System.setProperty("am.data", root.absolutePath) }
     private val font = File("../shared/assets/fonts").walk().first { it.isFile && it.extension == "ttf" }.readBytes()
-    private val shots = File("/private/tmp/claude-501/-Users-jd/44da8514-9de8-4c0b-acc3-89282ac7865b/scratchpad/r519/b").also { it.mkdirs() }
+    private val shots = File("build/ui-shots/font-zip").also { it.mkdirs() }
 
     private fun zip(name: String, vararg entries: Pair<String, ByteArray>) = File(root, name).also { file ->
         ZipOutputStream(file.outputStream()).use { zip -> for ((entry, bytes) in entries) { zip.putNextEntry(ZipEntry(entry)); zip.write(bytes); zip.closeEntry() } }

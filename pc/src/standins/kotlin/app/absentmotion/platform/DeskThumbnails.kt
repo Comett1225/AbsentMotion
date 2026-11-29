@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -41,9 +42,11 @@ private fun decode(bytes: ByteArray): Animation? = runCatching {
 
 @Composable
 fun EffectPicture(catalog: app.absentmotion.effects.EffectCatalog, path: String?, scale: ContentScale) {
-    val key = path ?: return
-    val animation by produceState(synchronized(animations) { animations[key] }, catalog, key) {
-        if (value == null) value = withContext(Dispatchers.IO) { catalog.bytes(key)?.let(::decode) }?.also { synchronized(animations) { animations[key] = it } }
+    if (path == null) return
+    val animation by key(path) {
+        produceState(synchronized(animations) { animations[path] }, catalog) {
+            if (value == null) value = withContext(Dispatchers.IO) { catalog.bytes(path)?.let(::decode) }?.also { synchronized(animations) { animations[path] = it } }
+        }
     }
     val shown = animation ?: return
     var frame by remember(shown) { mutableIntStateOf(0) }

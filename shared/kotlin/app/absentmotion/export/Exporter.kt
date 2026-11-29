@@ -11,8 +11,6 @@ import app.absentmotion.platform.Bitmap
 import app.absentmotion.platform.Uri
 import app.absentmotion.engine.EngineThread
 import app.absentmotion.library.CrashLogs
-import app.absentmotion.library.CrashReason
-import app.absentmotion.library.crashReason
 import app.absentmotion.library.ImportLimits
 import app.absentmotion.library.MediaAccess
 import app.absentmotion.library.modelFolder
@@ -79,10 +77,10 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
                             progress(0f)
                             mix = ExportAudio.mixFor?.invoke(scene, f.audio.effectiveRate)
                             closingUnlessAbandoned(mix) {
-                                direct(saved, name, f.container.ext, f.container.mime, "Movies/$AppFolder", stage ?: videos ?: store) { fd ->
+                                direct(saved, name, f.container.ext, f.container.mime, "Movies/$AppFolder", targetFor(kind)) { fd, checkStorage ->
                                     watched { alive ->
                                         cool { thermal ->
-                                            exportVideo(engine, scene, xml, f, fd, mix, thermal.hot, { thermal.pauseMs().also { paused += it } }, note, { looks = it }) { alive(); progress(it) }
+                                            exportVideo(engine, scene, xml, f, fd, mix, thermal.hot, { thermal.pauseMs().also { paused += it } }, note, { looks = it }, checkStorage = checkStorage) { alive(); progress(it) }
                                         }
                                     }
                                 }
@@ -98,15 +96,15 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
                     ExportKind.Audio -> {
                         val mix = ExportAudio.mixFor?.invoke(scene, audioRate(s)) ?: throw ExportError(txt(R.string.export_error_no_sound))
                         closingUnlessAbandoned(mix) {
-                            direct(saved, name, s.audioFormat.ext, s.audioFormat.mime, "Music/$AppFolder", sounds ?: store) { fd ->
-                                watched { alive -> exportAudio(s, (scene.totalTime + 1) * 1000L, mix, fd) { alive(); progress(it) } }
+                            direct(saved, name, s.audioFormat.ext, s.audioFormat.mime, "Music/$AppFolder", targetFor(kind)) { fd, checkStorage ->
+                                watched { alive -> exportAudio(s, (scene.totalTime + 1) * 1000L, mix, fd, checkStorage) { alive(); progress(it) } }
                             }.verified(kind, scene, s, true).unreadable(mix, scene)
                         }
                     }
                     ExportKind.Gif -> {
                         exportSize(scene, s.shortSide, even = false).let { (w, h) -> checkPicture(w, h) }
-                        direct(saved, name, "gif", "image/gif", "Pictures/$AppFolder", stage ?: videos ?: store) { fd ->
-                            watched { alive -> cool { gif(scene, xml, s, fdStream(fd), it::pauseMs) { p -> alive(); progress(p) } } }
+                        direct(saved, name, "gif", "image/gif", "Pictures/$AppFolder", targetFor(kind)) { fd, checkStorage ->
+                            watched { alive -> cool { gif(scene, xml, s, fdStream(fd), it::pauseMs, checkStorage) { p -> alive(); progress(p) } } }
                         }.verified(kind, scene, s, false)
                     }
                     ExportKind.Frame, ExportKind.FrameAs -> {
@@ -114,7 +112,7 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
                         imageProblem(shape.image, android.os.Build.VERSION.SDK_INT)?.let { throw ExportError(it) }
                         checkPicture(scene.width, scene.height)
                         val pixels = engine.exportSession(xml) { still(scene.frameStart(frame), scene.width, scene.height) } ?: throw ExportError(txt(R.string.export_error_draw_still))
-                        save(saved, null, "$name.${shape.image.ext}", shape.image.mime, stage ?: store) { encode(pixels, scene.width, scene.height, shape, null, it) }
+                        save(saved, null, "$name.${shape.image.ext}", shape.image.mime, targetFor(kind)) { encode(pixels, scene.width, scene.height, shape, null, it) }
                         ExportResult(saved, shape.image.mime, store.location("Pictures/$AppFolder")).verified(kind, scene, shape, false)
                     }
                     ExportKind.Xml -> {
@@ -128,17 +126,17 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
                             added.bundled(scene)
                         } else emptyMap()
                         val shared = community?.let { communityPart(scene, xml, it, effects.values.sumOf { bytes -> bytes.size.toLong() }) }
-                        direct(saved, name, "absproj", "application/octet-stream", "Documents/$AppFolder", bundles ?: store) { fd ->
-                            watched { alive -> pack(scene, xml, fdStream(fd), shared, effects) { alive(); progress(it) } }
+                        direct(saved, name, "absproj", "application/octet-stream", "Documents/$AppFolder", targetFor(kind)) { fd, checkStorage ->
+                            watched { alive -> pack(scene, xml, fdStream(fd), shared, effects) { checkStorage(); alive(); progress(it) } }
                         }
                     }
                     ExportKind.Sequence -> watched { alive -> sequence(saved, scene, xml, s, name) { alive(); progress(it) } }
                 }
             } }
         } catch (t: Throwable) {
-            val full = storageFull(t)
-            withContext(NonCancellable + Dispatchers.IO) { synchronized(saved) { saved.toList() }.forEach { runCatching { (chosenStore(kind) ?: store).delete(it) } } }
-            throw if (full) StorageFullException() else plainCodecError(t)
+            val error = storageFailure(t) { storage(kind, s) }
+            withContext(NonCancellable + Dispatchers.IO) { synchronized(saved) { saved.toList() }.forEach { runCatching { targetFor(kind).delete(it) } } }
+            throw error ?: plainCodecError(t)
         }
     }
 
@@ -168,12 +166,16 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
     private fun streamLength(uri: String): Long? =
         runCatching { context.contentResolver.openAssetFileDescriptor(Uri.parse(uri), "r")?.use { it.length } }.getOrNull()?.takeIf { it >= 0 }
 
-    private fun chosenStore(kind: ExportKind): ExportStore? = when (kind) {
-        ExportKind.Package -> bundles
-        ExportKind.Video, ExportKind.Gif -> videos.takeIf { stage == null }
-        ExportKind.Audio -> sounds
-        else -> null
+    private fun targetFor(kind: ExportKind): ExportStore = when (kind) {
+        ExportKind.Package -> bundles ?: store
+        ExportKind.Video, ExportKind.Gif -> stage ?: videos ?: store
+        ExportKind.Audio -> sounds ?: store
+        ExportKind.Frame, ExportKind.FrameAs -> stage ?: store
+        else -> store
     }
+
+    fun storage(kind: ExportKind, settings: ExportSettings): ExportSpace =
+        targetFor(kind).storage(kind.outputMime(settings))
 
     private fun plainCodecError(t: Throwable): Throwable {
         if (t is ExportError || t is kotlinx.coroutines.CancellationException) return t
@@ -181,9 +183,6 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
         android.util.Log.w("AMExport", "a media codec failed", t)
         return ExportError(txt(R.string.export_error_codec_busy), t)
     }
-
-    private fun storageFull(t: Throwable): Boolean =
-        t !is kotlinx.coroutines.CancellationException && (crashReason(t, "") == CrashReason.Storage || runCatching { freeSpace() < MinFreeBytes }.getOrDefault(false))
 
     private suspend fun save(saved: MutableList<Uri>, folder: String?, name: String, mime: String, target: ExportStore = store, write: (java.io.OutputStream) -> Unit) =
         withContext(Dispatchers.IO) { saved.add(target.save(folder, name, mime, write)) }
@@ -193,20 +192,25 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
         exportCheck(width <= side && height <= side && stillFits(width, height)) { txt(R.string.export_error_too_large, "${width}x$height") }
     }
 
-    private suspend fun direct(saved: MutableList<Uri>, name: String, ext: String, mime: String, where: String, target: ExportStore = store, make: suspend (java.io.FileDescriptor) -> Unit): ExportResult {
+    private suspend fun direct(saved: MutableList<Uri>, name: String, ext: String, mime: String, where: String, target: ExportStore, make: suspend (java.io.FileDescriptor, () -> Unit) -> Unit): ExportResult {
         val (file, used) = withContext(NonCancellable + Dispatchers.IO) {
-            savedIn(target, store) { it.open(null, "$name.$ext", mime) }
+            savedIn(target, store) { destination ->
+                try {
+                    destination.open(null, "$name.$ext", mime)
+                } catch (e: Exception) {
+                    throw storageFailure(e) { destination.storage(mime) } ?: e
+                }
+            }
         }
-        val uri = try {
+        try {
             currentCoroutineContext().ensureActive()
-            make(file.fd)
-            withContext(Dispatchers.IO) { file.publish() }
+            make(file.fd) { used.storage(mime).requireStorage() }
+            withContext(Dispatchers.IO) { saved.add(file.publish()) }
         } catch (t: Throwable) {
-            val full = storageFull(t)
+            val error = storageFailure(t) { used.storage(mime) }
             if (!abandoned(t)) withContext(NonCancellable + Dispatchers.IO) { file.discard() }
-            throw if (full) StorageFullException() else t
+            throw error ?: t
         }
-        saved.add(uri)
         return ExportResult(saved, mime, used.location(where))
     }
 
@@ -234,7 +238,7 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
         }
     }
 
-    private suspend fun gif(scene: Scene, xml: String, s: ExportSettings, out: OutputStream, pauseMs: () -> Long, progress: (Float) -> Unit) {
+    private suspend fun gif(scene: Scene, xml: String, s: ExportSettings, out: OutputStream, pauseMs: () -> Long, checkStorage: () -> Unit, progress: (Float) -> Unit) {
         val (width, height) = exportSize(scene, s.shortSide, even = false)
         val frames = frameCount(scene, s.fps)
         val lanes = workLanes(width.toLong() * height * 6)
@@ -254,7 +258,7 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
                         }
                         while (coding.size >= lanes) writer.write(coding.removeFirst().await())
                         progress((k + 1f - coding.size) / frames)
-                        if (k % 30 == 0) ensureStorage()
+                        if (k % 30 == 0) checkStorage()
                         pauseMs().takeIf { it > 0 }?.let { kotlinx.coroutines.delay(it) }
                     }
                     while (coding.isNotEmpty()) {
@@ -295,7 +299,7 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
                         }
                         while (saving.size >= lanes) saving.removeFirst().await()
                         progress((k + 1f - saving.size) / frames)
-                        if (k % 30 == 0) ensureStorage()
+                        if (k % 30 == 0) store.storage(s.image.mime).requireStorage()
                     }
                     while (saving.isNotEmpty()) {
                         saving.removeFirst().await()
@@ -329,7 +333,7 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
     }
 
     private suspend fun pack(scene: Scene, xml: String, out: OutputStream, community: CommunityPart?, effects: Map<String, ByteArray>, progress: (Float) -> Unit) = withContext(Dispatchers.IO) {
-        writeProjectPackage(scene, xml, out, access, { uri -> runCatching { context.contentResolver.openInputStream(Uri.parse(uri)) }.getOrNull() }, community, effects) { ensureStorage(); progress(it) }
+        writeProjectPackage(scene, xml, out, access, { uri -> runCatching { context.contentResolver.openInputStream(Uri.parse(uri)) }.getOrNull() }, community, effects, progress)
     }
 
     private fun encode(pixels: ByteArray, width: Int, height: Int, settings: ExportSettings, reuse: Bitmap?, out: OutputStream) {

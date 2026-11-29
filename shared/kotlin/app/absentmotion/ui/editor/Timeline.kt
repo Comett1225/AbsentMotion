@@ -243,6 +243,7 @@ private val MultiBarHeight = 48.dp
 
 private val SnapZone = 8.dp
 private val SnapLine = 1.dp
+private val ScrubSnapEscape = 500.dp
 
 private const val LIFT_SCALE = 1.02f
 private const val LIFT_DIM = 0.3f
@@ -593,6 +594,24 @@ internal object TimelineMath {
         return best.takeIf { abs(frameTimeMs(it, fps) - wantedMs) <= zoneMs }
     }
 
+    fun bookmarkFrames(scene: Scene): Set<Int> = scene.bookmarks.mapTo(HashSet()) { scene.frameAt(it) }
+
+    fun scrubTarget(wantedMs: Float, bookmarks: Collection<Int>, fps: Int, zoneMs: Float, lastFrame: Int): MoveTarget {
+        val limit = lastFrame + 1
+        val clamped = wantedMs.coerceIn(0f, frameTimeMs(limit, fps))
+        var best = -1
+        var bestGap = Float.POSITIVE_INFINITY
+        for (frame in bookmarks) {
+            if (frame !in 0..limit) continue
+            val gap = abs(frameTimeMs(frame, fps) - clamped)
+            if (gap <= zoneMs && gap < bestGap) {
+                best = frame
+                bestGap = gap
+            }
+        }
+        return if (best >= 0) MoveTarget(best, best) else MoveTarget(nearestFrame(clamped, fps).coerceIn(0, limit), null)
+    }
+
     fun moveTarget(wantedMs: Float, spanMs: Float, spanFrames: Int, targets: Collection<Int>, fps: Int, zoneMs: Float): MoveTarget {
         val snapped = listOf(0f to 0, spanMs to spanFrames).flatMap { (offsetMs, offsetFrames) ->
             targets.map { hit -> Triple(hit - offsetFrames, hit, abs(frameTimeMs(hit, fps) - wantedMs - offsetMs)) }
@@ -724,6 +743,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
     private var scrollPx by mutableFloatStateOf(0f)
 
     private var scrubMs by mutableStateOf<Float?>(null)
+    private var scrubRawMs: Float? = null
     private var scrubFrame = 0
     private var motion: Job? = null
 
@@ -868,6 +888,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
         state.playing = false
         state.stepTo(TimelineMath.nearestFrame(timeScale().time(x.coerceIn(headerWidth, size.width.toFloat().coerceAtLeast(headerWidth))), fps).coerceIn(0, state.scene.lastFrame + 1))
         scrubMs = null
+        scrubRawMs = null
     }
 
     fun fit() {
@@ -1011,7 +1032,12 @@ private class TimelineView(val state: EditorState, density: Density, private val
 
     private val covered: Boolean get() = !wide && !deskLayout && state.selectedId != null
 
-    private val multiBar: Float get() = if (MultiSelect.active && !deskLayout && !rail) MultiBarHeight.px else 0f
+    private val multiBar: Float get() = when {
+        deskLayout || rail -> 0f
+        state.sourcePick != null -> SourcePickBarHeight.px
+        MultiSelect.active -> MultiBarHeight.px
+        else -> 0f
+    }
 
     private val panelTop: Float get() = size.height - PanelHeight.px
 
@@ -1171,7 +1197,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
             !deskLayout && !gripped && at.x >= size.width - HandleZone.px -> Hit.Handle(layer.id)
             at.x in left..right -> Hit.Bar(layer.id)
             else -> Hit.Row(layer.id)
-        }.let { if (layer.locked && (it is Hit.Header || it is Hit.Bar || it is Hit.Key || it is Hit.Grip || it is Hit.Handle)) Hit.Locked(layer.id) else it }
+        }.let { if (layer.locked && state.sourcePick == null && (it is Hit.Header || it is Hit.Bar || it is Hit.Key || it is Hit.Grip || it is Hit.Handle)) Hit.Locked(layer.id) else it }
     }
 
     fun openLockMenu(id: Long) {
@@ -1323,6 +1349,8 @@ private class TimelineView(val state: EditorState, density: Density, private val
             }
             abs(moved.x) > abs(moved.y) -> {
                 state.playing = false
+                scrubRawMs = null
+                snapTargets = if (deskLayout) emptySet() else TimelineMath.bookmarkFrames(state.scene)
                 Drag.Scrub
             }
             else -> Drag.Scroll
@@ -1345,10 +1373,12 @@ private class TimelineView(val state: EditorState, density: Density, private val
     }
 
     fun endDrag(drag: Drag?, velocity: Velocity, lifted: Boolean = true) {
+        val snappedScrub = drag == Drag.Scrub && snapAt != null
         lockHint = null
         autoStop()
         limits = emptyMap()
         snapAt = null
+        scrubRawMs = null
         if (drag == Drag.Lift) drop()
         if (drag == Drag.Lift) dropMove(lifted)
         if (drag == Drag.Select) endSelect()
@@ -1360,7 +1390,9 @@ private class TimelineView(val state: EditorState, density: Density, private val
         if (drag?.edit == true) state.endGesture()
         motion = scope.launch {
             if (drag == Drag.Scroll) launch { fling(velocity.y, ::scrollBy) }
-            if (drag == Drag.Scrub) fling(velocity.x) { state.frame == scrubFrame && scrubBy(it) }
+            if (drag == Drag.Scrub && !(snappedScrub && abs(velocity.x) < ScrubSnapEscape.px)) {
+                fling(velocity.x) { state.frame == scrubFrame && scrubBy(it, snap = false) }
+            }
             settle()
         }
     }
@@ -1372,6 +1404,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
     fun followPlayback() {
         stopMotion()
         scrubMs = null
+        scrubRawMs = null
     }
 
     fun zoomBy(factor: Float, anchor: Float = timeScale().originX) {
@@ -1385,12 +1418,21 @@ private class TimelineView(val state: EditorState, density: Density, private val
         } else state.timelineZoom = (dpPerSecond * factor).coerceIn(MIN_ZOOM, MAX_ZOOM)
     }
 
-    private fun scrubBy(dx: Float): Boolean {
+    private fun scrubBy(dx: Float, snap: Boolean = !deskLayout): Boolean {
         val time = timeScale()
-        val wanted = time.nowMs - dx / time.pxPerMs
-        val to = wanted.coerceIn(0f, TimelineMath.frameTimeMs(state.scene.lastFrame + 1, fps))
-        scrubFrame = TimelineMath.nearestFrame(to, fps)
-        scrubMs = to
+        val maxMs = TimelineMath.frameTimeMs(state.scene.lastFrame + 1, fps)
+        val wanted = (if (snap) scrubRawMs ?: time.nowMs else time.nowMs) - dx / time.pxPerMs
+        val to = wanted.coerceIn(0f, maxMs)
+        if (snap) {
+            scrubRawMs = to
+            val target = TimelineMath.scrubTarget(to, snapTargets, fps, SnapZone.px / time.pxPerMs, state.scene.lastFrame)
+            scrubFrame = target.frame
+            scrubMs = target.snap?.let { TimelineMath.frameTimeMs(it, fps) } ?: to
+            showSnap(target.snap, scrubFrame)
+        } else {
+            scrubFrame = TimelineMath.nearestFrame(to, fps)
+            scrubMs = to
+        }
         state.stepTo(scrubFrame)
         return to == wanted
     }

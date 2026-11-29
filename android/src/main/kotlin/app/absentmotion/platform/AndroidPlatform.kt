@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import kotlin.math.roundToInt
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.composed
@@ -55,7 +56,7 @@ fun appVersion(): String {
     return androidx.compose.runtime.remember { versionName(context) }
 }
 @androidx.compose.runtime.Composable
-fun SceneSurface(engine: app.absentmotion.engine.EngineThread, divisor: Int, size: androidx.compose.ui.unit.IntSize, modifier: androidx.compose.ui.Modifier, onView: (Any) -> Unit = {}) {
+fun SceneSurface(engine: app.absentmotion.engine.EngineThread, divisor: Int, size: androidx.compose.ui.unit.IntSize, modifier: androidx.compose.ui.Modifier, stillKey: Any? = null, onView: (Any) -> Unit = {}) {
     var surfaceView by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<android.view.SurfaceView?>(null) }
     val createdAt = androidx.compose.runtime.remember { engine.requested.value.first }
     androidx.compose.foundation.layout.Box(modifier) {
@@ -79,7 +80,7 @@ fun SceneSurface(engine: app.absentmotion.engine.EngineThread, divisor: Int, siz
         val rendered by engine.rendered.collectAsState()
         androidx.compose.runtime.LaunchedEffect(rendered, mine, presented === mine) {
             val view = surfaceView ?: return@LaunchedEffect
-            if (mine == null || presented !== mine) return@LaunchedEffect
+            if (stillKey == null || mine == null || presented !== mine) return@LaunchedEffect
             kotlinx.coroutines.delay(300)
             val shot = engine.shownView ?: return@LaunchedEffect
             val frame = view.holder.surfaceFrame
@@ -87,11 +88,11 @@ fun SceneSurface(engine: app.absentmotion.engine.EngineThread, divisor: Int, siz
             val bitmap = android.graphics.Bitmap.createBitmap(frame.width(), frame.height(), android.graphics.Bitmap.Config.ARGB_8888)
             runCatching {
                 android.view.PixelCopy.request(view, bitmap, { result ->
-                    if (result == android.view.PixelCopy.SUCCESS) engine.still = app.absentmotion.engine.EngineThread.Still(bitmap, shot)
+                    if (result == android.view.PixelCopy.SUCCESS) engine.still = app.absentmotion.engine.EngineThread.Still(bitmap, shot, stillKey)
                 }, android.os.Handler(android.os.Looper.getMainLooper()))
             }
         }
-        val still = engine.still
+        val still = engine.still?.takeIf { stillKey != null && it.owner == stillKey }
         val requested by engine.requested.collectAsState()
         val next = requested.second.takeIf { requested.first > createdAt } ?: still?.view
         if (still != null && next != null && presented !== mine) {
@@ -466,9 +467,11 @@ private val effectStills = object : android.util.LruCache<String, android.graphi
 @androidx.compose.runtime.Composable
 fun EffectPicture(catalog: app.absentmotion.effects.EffectCatalog, path: String?, scale: androidx.compose.ui.layout.ContentScale) {
     val cached = androidx.compose.runtime.remember(path) { path?.let(effectStills::get) }
-    val drawable by androidx.compose.runtime.produceState<android.graphics.drawable.Drawable?>(null, catalog, path) {
-        if (cached == null) value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { catalog.drawable(path) }
-            ?.also { if (path != null && it is android.graphics.drawable.BitmapDrawable) effectStills.put(path, it) }
+    val drawable by key(path) {
+        androidx.compose.runtime.produceState<android.graphics.drawable.Drawable?>(null, catalog) {
+            if (cached == null) value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { catalog.drawable(path) }
+                ?.also { if (path != null && it is android.graphics.drawable.BitmapDrawable) effectStills.put(path, it) }
+        }
     }
     androidx.compose.runtime.DisposableEffect(drawable) {
         val shown = drawable

@@ -48,7 +48,10 @@ class Uri private constructor(private val text: String) : Comparable<Uri> {
             }
         }
         private fun Char.isHexDigit() = this in '0'..'9' || this in 'a'..'f' || this in 'A'..'F'
-        fun fromFile(file: File): Uri = Uri(file.absoluteFile.toURI().toString().replaceFirst("file:/", "file:///").replace("file:////", "file:///"))
+        fun fromFile(file: File): Uri {
+            val uri = file.absoluteFile.toURI().toString()
+            return Uri(if (uri.startsWith("file://")) uri else uri.replaceFirst("file:/", "file:///"))
+        }
         fun encode(s: String): String = java.net.URLEncoder.encode(s, "UTF-8").replace("+", "%20")
         fun decode(s: String): String = URLDecoder.decode(s, "UTF-8")
         fun withAppendedPath(base: Uri, segment: String) = Uri(base.toString().trimEnd('/') + "/" + encode(segment))

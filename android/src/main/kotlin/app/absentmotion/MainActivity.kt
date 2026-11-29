@@ -185,7 +185,7 @@ class MainActivity : ComponentActivity() {
     private val deskMenu = object : app.absentmotion.desk.DeskMenuHost {
         override val context: Context get() = this@MainActivity
         override val editor: EditorState? get() = this@MainActivity.editor
-        override val canStartProject: Boolean get() = editor == null && editingTemplate == null && exportingFromList == null && app.absentmotion.ui.home.DeskModals.open == 0
+        override val canStartProject: Boolean get() = editor == null && editingTemplate == null && exportingFromList == null && deskSheet == null && app.absentmotion.ui.home.DeskModals.open == 0
         override val canImportLink: Boolean get() = canStartProject && !opening && !openingProject && projectLinkInput == null
         override val linkedFolders: List<Pair<String, () -> Unit>> get() = app.absentmotion.platform.LinkedMediaTrees.saved(this@MainActivity).map { raw ->
             val tree = Uri.parse(raw)
@@ -402,6 +402,7 @@ class MainActivity : ComponentActivity() {
                 }
                 app.absentmotion.ui.home.MobileDataDialog()
                 app.absentmotion.ui.home.DeviceSendHost()
+                LaunchedEffect(editor) { if (editor != null) deskSheet = null }
                 deskSheet?.let { sheet -> DeskSheetHost(sheet) { deskSheet = null } }
                 engineProblem?.takeIf { problemShown }?.let { UnsupportedPhone(it) { problemShown = false } }
                 openFailed?.let { id -> OpenFailedDialog({ openFailed = null; historyFor = Triple(id, "", false) }, outdated) { openFailed = null } }

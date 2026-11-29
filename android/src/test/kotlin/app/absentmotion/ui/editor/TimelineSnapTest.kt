@@ -1,5 +1,6 @@
 package app.absentmotion.ui.editor
 
+import app.absentmotion.model.Layer
 import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
 import org.junit.Assert.assertEquals
@@ -55,5 +56,20 @@ class TimelineSnapTest {
         assertEquals(setOf(0, 209, 239), targets)
         assertEquals(scene.firstShownFrame(3482), 209)
         assertEquals(scene.lastShownFrame(3981), 238)
+    }
+
+    @Test fun scrubSnapsToNearbyBookmarksAndLeavesDistantFramesAlone() {
+        val clip = XmlNode("shape", mapOf("id" to "1", "startTime" to "0", "endTime" to "2999"))
+        val scene = Scene.create("t", 1080, 1080, fps, 0).add(Layer(clip)).withBookmarks(listOf(1000, 2512, 5000))
+        val marks = TimelineMath.bookmarkFrames(scene)
+        assertEquals(setOf(30, 75, 150), marks)
+        val zone = 8f / (100f / 1000f)
+        assertEquals(MoveTarget(30, 30), TimelineMath.scrubTarget(1040f, marks, fps, zone, scene.lastFrame))
+        assertEquals(MoveTarget(30, 30), TimelineMath.scrubTarget(920f, marks, fps, zone, scene.lastFrame))
+        assertEquals(MoveTarget(75, 75), TimelineMath.scrubTarget(2460f, marks, fps, zone, scene.lastFrame))
+        assertEquals(MoveTarget(33, null), TimelineMath.scrubTarget(1100f, marks, fps, zone, scene.lastFrame))
+        assertEquals(MoveTarget(15, null), TimelineMath.scrubTarget(500f, marks, fps, zone, scene.lastFrame))
+        assertEquals(MoveTarget(30, null), TimelineMath.scrubTarget(1000f, emptySet(), fps, zone, scene.lastFrame))
+        assertEquals(MoveTarget(90, null), TimelineMath.scrubTarget(3000f, setOf(150), fps, 5000f, scene.lastFrame))
     }
 }

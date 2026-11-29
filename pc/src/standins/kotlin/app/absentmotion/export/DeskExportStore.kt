@@ -43,9 +43,13 @@ class MediaStoreExport(context: Context) : ExportStore {
         return if (folder == null) root else root.resolve(folder)
     }
 
+    override fun storage(mime: String): ExportSpace = dir(mime, null).let {
+        exportSpaceAt(it, app.absentmotion.platform.homeShort(it.path))
+    }
+
     override fun open(folder: String?, name: String, mime: String): OpenExport {
         val dir = dir(mime, folder).also { it.mkdirs() }
-        if (ExportDebug.fakeFreeBytes < 0 && dir.usableSpace < MinFreeBytes) throw StorageFullException()
+        exportSpaceAt(dir, app.absentmotion.platform.homeShort(dir.path)).requireStorage()
         val part = File(dir, ".${System.nanoTime()}.part")
         val access = try { java.io.RandomAccessFile(part, "rw") } catch (t: Throwable) { throw ExportError(txt(R.string.export_error_create, name, dir.path), t) }
         note(part.path, true)
@@ -94,6 +98,8 @@ internal fun freeFile(dir: File, name: String): File {
 }
 
 class FolderExport(private val dir: File) : ExportStore {
+    override fun storage(mime: String): ExportSpace = exportSpaceAt(dir, app.absentmotion.platform.homeShort(dir.path))
+
     override fun open(folder: String?, name: String, mime: String): OpenExport {
         val file = File(if (folder == null) dir else File(dir, folder), name)
         file.parentFile!!.mkdirs()
@@ -118,10 +124,6 @@ fun freeSpace(): Long = ExportDebug.fakeFreeBytes.takeIf { it >= 0 } ?: minOf(
     StatFs(Environment.getExternalStorageDirectory().path).availableBytes,
     File(android.content.Desk.context.cacheDir, "export").also { it.mkdirs() }.usableSpace,
 )
-
-fun ensureStorage() {
-    if (freeSpace() < MinFreeBytes) throw StorageFullException()
-}
 
 internal fun fdStream(fd: java.io.FileDescriptor): OutputStream = object : java.io.FilterOutputStream(java.io.FileOutputStream(fd)) {
     override fun write(b: ByteArray, off: Int, len: Int) = out.write(b, off, len)
@@ -148,6 +150,9 @@ class BundleFolder(private val dir: File) : ExportStore {
     }
 
     override fun location(where: String): String = app.absentmotion.platform.homeShort(dir.path)
+
+    override fun storage(mime: String): ExportSpace =
+        if (dir.isDirectory) exportSpaceAt(dir, location("")) else ExportSpace(location(""), null)
 
     override fun delete(uri: Uri) { uri.path?.let { File(it).delete() } }
 

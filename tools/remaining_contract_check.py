@@ -76,8 +76,9 @@ class RemainingContracts(unittest.TestCase):
     def test_gif_storage_gate_uses_an_encoded_measurement(self):
         text = kotlin('ui/export/ExportScreen.kt')
         self.assertIn('val measured = measureGif(engine, exported, s).bytes', text)
-        self.assertIn('if (storageStatus(measured, free) is StorageStatus.NotEnough)', text)
-        self.assertIn('if (kind != ExportKind.Gif && storageStatus(needed, free) is StorageStatus.NotEnough)', text)
+        self.assertIn('blockedBySpace(measured)?.let { space ->', text)
+        self.assertIn('space.details(measured)', text)
+        self.assertIn('if (chosen != ExportKind.Gif) blockedBySpace(estimateAtStart)', text)
 
     def test_interpolation_errors_cannot_silently_choose_a_blend_or_plain_frame(self):
         text = source('shared/cpp/engine.cpp')

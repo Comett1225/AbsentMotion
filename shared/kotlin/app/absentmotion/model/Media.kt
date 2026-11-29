@@ -39,11 +39,15 @@ data class MediaFill(
     val speed: Float = 1f,
 )
 
+private fun XmlNode.usesMediaFill(): Boolean = this["fillType"].let { it == null || it == "media" }
+
 fun XmlNode.mediaUris(): Set<String> = buildSet {
     fun walk(n: XmlNode) {
         if (n.name != "media" && n.name != "facepath") {
-            n["fillImage"]?.let { add(it) }
-            n["fillVideo"]?.let { add(it) }
+            if (n.usesMediaFill()) {
+                n["fillImage"]?.let { add(it) }
+                n["fillVideo"]?.let { add(it) }
+            }
             n["src"]?.let { add(it) }
             n.children.forEach(::walk)
         }
@@ -61,8 +65,10 @@ fun XmlNode.storedMediaUris(): Set<String> = mediaUris() + buildSet {
 
 fun XmlNode.imageUris(): Set<String> = buildSet {
     fun walk(n: XmlNode) {
-        n["fillImage"]?.let { add(it) }
-        n.children.forEach(::walk)
+        if (n.name != "media" && n.name != "facepath") {
+            if (n.usesMediaFill()) n["fillImage"]?.let { add(it) }
+            n.children.forEach(::walk)
+        }
     }
     walk(this@imageUris)
 }

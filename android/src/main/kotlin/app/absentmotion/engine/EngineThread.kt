@@ -347,7 +347,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
 
     private val shown = ArrayList<Shown>()
 
-    class Still(val bitmap: android.graphics.Bitmap, val view: PreviewView)
+    class Still(val bitmap: android.graphics.Bitmap, val view: PreviewView, val owner: Any?)
     @Volatile var still: Still? = null
     private val presentedTo = MutableStateFlow<Surface?>(null)
     val presented = presentedTo.asStateFlow()

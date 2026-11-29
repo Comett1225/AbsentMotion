@@ -313,7 +313,6 @@ fun Scene.withTransition(aId: Long, bId: Long, kind: TransitionKind?, ms: Int): 
     val start = s.cutBetween(aId, bId) ?: return TransitionResult(this)
     var (a, b) = start
     val bOnTop = s.layers.indexOfFirst { it.id == b.id } > s.layers.indexOfFirst { it.id == a.id }
-    val (outSide, inSide) = kind.sides(bOnTop, (if (bOnTop) b else a).mediaFill == null)
     val wanted = ms.coerceIn(MOTION_MIN_MS, MOTION_MAX_MS)
     var extA = 0
     var extB = 0
@@ -324,11 +323,13 @@ fun Scene.withTransition(aId: Long, bId: Long, kind: TransitionKind?, ms: Int): 
     if (kind.overlap) {
         d = minOf(wanted, a.length, b.length)
         val overlap = a.endTime - b.startTime
+        val near = (2000 / fps.coerceAtLeast(1)).coerceAtLeast(1)
         if (overlap >= d) {
             val from = if (bOnTop) b.startTime else a.endTime - d
             aWindow = from to from + d
-        } else {
-            val extra = d - overlap
+            bWindow = aWindow
+        } else if (overlap >= -near && -overlap < d) {
+            val extra = min(d, d - overlap)
             val mediaA = s.mediaLengthMs(a)
             val mediaB = s.mediaLengthMs(b)
             val roomA = a.trimmedTo(a.startTime, a.endTime + extra, mediaA).endTime - a.endTime
@@ -340,11 +341,15 @@ fun Scene.withTransition(aId: Long, bId: Long, kind: TransitionKind?, ms: Int): 
             if (growB > 0) b = b.trimmedTo(b.startTime - growB, b.endTime, mediaB)
             extA = a.endTime - start.first.endTime
             extB = start.second.startTime - b.startTime
-            shift = max(0, d - (a.endTime - b.startTime))
+            shift = max(0, extra - extA - extB)
             if (shift > 0) b = b.movedTo(b.startTime - shift)
             aWindow = b.startTime to a.endTime
+            bWindow = aWindow
+        } else {
+            val half = d / 2
+            aWindow = max(a.startTime, a.endTime - half) to a.endTime
+            bWindow = b.startTime to min(b.endTime, b.startTime + half)
         }
-        bWindow = aWindow
     } else {
         d = minOf(wanted, 2 * a.length, 2 * b.length)
         val half = d / 2
@@ -352,6 +357,7 @@ fun Scene.withTransition(aId: Long, bId: Long, kind: TransitionKind?, ms: Int): 
         aWindow = max(a.startTime, (cut ?: a.endTime) - half) to (cut ?: a.endTime)
         bWindow = (cut ?: b.startTime) to min(b.endTime, (cut ?: b.startTime) + half)
     }
+    val (outSide, inSide) = kind.sides(bOnTop, (if (bOnTop) b else a).mediaFill == null || a.endTime < b.startTime)
     val w = width.toFloat()
     val h = height.toFloat()
     val outA = a.withSide(outSide, MotionSlot.Out, false, aWindow.first, aWindow.second, w, h)

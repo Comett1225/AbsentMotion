@@ -188,6 +188,36 @@ class MotionsTest {
         assertEquals(start.node, done.withTransition(1, 2, null, 0).scene.node)
     }
 
+    @Test fun overlapTransitionExtendsTouchingHandlesWithoutPullingFootageAcrossAGap() {
+        val touching = scene(media(1, 10000), media(2, 10000), video(1, 0, 1999, 0, 1999), video(2, 2000, 3999, 2000, 3999))
+        val joined = touching.withTransition(1, 2, TransitionKind.CrossDissolve, 500)
+        val joinedA = joined.scene.layer(1)!!
+        val joinedB = joined.scene.layer(2)!!
+        assertEquals(2249, joinedA.endTime)
+        assertEquals(1750, joinedB.startTime)
+        assertEquals(250, joinedA.motion(MotionSlot.Out)!!.extend)
+        assertEquals(250, joinedB.motion(MotionSlot.In)!!.extend)
+        assertEquals(0, joinedB.motion(MotionSlot.In)!!.shift)
+        assertNull(joined.note)
+        assertEquals(touching.node, joined.scene.withTransition(1, 2, null, 0).scene.node)
+
+        val gapped = scene(media(1, 10000), media(2, 10000), video(1, 0, 2000, 0, 2000), video(2, 4000, 6000, 4000, 6000))
+        val across = gapped.withTransition(1, 2, TransitionKind.CrossDissolve, 500)
+        val gapA = across.scene.layer(1)!!
+        val gapB = across.scene.layer(2)!!
+        assertEquals(0, gapA.startTime)
+        assertEquals(2000, gapA.endTime)
+        assertEquals("2000", gapA.node["outTime"])
+        assertEquals(0, gapA.motion(MotionSlot.Out)!!.extend)
+        assertEquals(4000, gapB.startTime)
+        assertEquals(6000, gapB.endTime)
+        assertEquals("4000", gapB.node["inTime"])
+        assertEquals(0, gapB.motion(MotionSlot.In)!!.extend)
+        assertEquals(0, gapB.motion(MotionSlot.In)!!.shift)
+        assertNull(across.note)
+        assertEquals(gapped.node, across.scene.withTransition(1, 2, null, 0).scene.node)
+    }
+
     @Test fun aTransitionLongerThanAClipIsShortened() {
         val done = scene(image(1, 0, 800), image(2, 800, 3000)).withTransition(1, 2, TransitionKind.CrossDissolve, 2000)
         assertEquals(1200, done.scene.layer(1)!!.endTime)

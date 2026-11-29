@@ -462,7 +462,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
             return withContext(dispatcher) {
                 if (closed || mediaScene != document || !accept()) return@withContext null
                 applyPending(timeMs)
-                syncVideo(document, timeMs)
+                if (!syncVideo(document, timeMs)) return@withContext null
                 val started = System.nanoTime()
                 engine().previewStill(timeMs.toDouble(), width, height, accurateBlur).also { lastStillMs = (System.nanoTime() - started) / 1e6 }
             }
