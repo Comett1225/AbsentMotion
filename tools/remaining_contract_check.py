@@ -95,7 +95,7 @@ class RemainingContracts(unittest.TestCase):
     def test_nested_video_selection_uses_each_track_local_scene(self):
         text = kotlin('media/VideoLibrary.kt')
         self.assertIn('request.scene.videoSamples(', text)
-        self.assertIn('val tracks = layerTracks()', text)
+        self.assertIn('val tracks = layerTracks()', kotlin('media/PreviewVideoStamp.kt'))
         self.assertIn('sample.timeMs + ahead', text)
         self.assertIn('sample.scene', text)
 

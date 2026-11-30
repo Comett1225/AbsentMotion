@@ -93,6 +93,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.absentmotion.ai.CaptionModel
+import app.absentmotion.media.ProxyRules
 import app.absentmotion.media.VideoProxies
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -247,7 +248,12 @@ internal fun PreviewRows(settings: AppSettings) {
 
 @Composable
 internal fun PreviewCopyRows(settings: AppSettings) {
-    SwitchRow(stringResource(R.string.settings_preview_copies), settings.previewCopies, enabled = true) { settings.previewCopies = it }
+    SwitchRow(stringResource(R.string.settings_auto_proxies), settings.previewCopies, enabled = true) { settings.previewCopies = it }
+    ChoicesBlock(R.string.settings_proxy_size) {
+        Choices(listOf(R.string.settings_proxy_360, R.string.settings_proxy_540, R.string.settings_proxy_720), ProxyRules.SHORT_SIDES.indexOf(settings.proxySize)) {
+            settings.proxySize = ProxyRules.SHORT_SIDES[it]
+        }
+    }
     PreviewCopiesRow()
 }
 
@@ -348,12 +354,11 @@ private fun PreviewCopiesRow() {
     var bytes by remember { mutableLongStateOf(0L) }
     LaunchedEffect(made) { bytes = withContext(Dispatchers.IO) { VideoProxies.bytes(context) } }
     var ask by remember { mutableStateOf(false) }
-    ActionRow(stringResource(R.string.settings_clear_preview_copies), formatBytes(bytes), chevron = false) { ask = true }
+    ActionRow(stringResource(R.string.settings_delete_proxies), formatBytes(bytes), chevron = false) { ask = true }
     if (ask) AlertDialog(
         onDismissRequest = { ask = false },
-        title = { Text(stringResource(R.string.settings_clear_preview_title), color = Am.Navy) },
-        text = { Text(stringResource(R.string.settings_clear_preview_text), color = Am.Navy) },
-        confirmButton = { DialogPill(stringResource(R.string.settings_clear_preview_copies)) { ask = false; VideoProxies.clear(context) } },
+        title = { Text(stringResource(R.string.settings_delete_proxies_title), color = Am.Navy) },
+        confirmButton = { DialogPill(stringResource(R.string.delete)) { ask = false; VideoProxies.clear(context) } },
         dismissButton = { DialogPill(stringResource(R.string.cancel), primary = false) { ask = false } },
         containerColor = Am.Card,
     )

@@ -98,6 +98,7 @@ fun EditorScreen(state: EditorState, onExit: () -> Unit) {
             Presence(state.fullColor != null) { color?.let { PhoneScreen(onDismiss = { state.endGesture(); state.fullColor = null }, title = stringResource(R.string.color), onConfirm = { state.endGesture(); state.fullColor = null }) { Box(Modifier.fillMaxSize().presence(rise = 16.dp)) { FullColorPicker(state, it) } } } }
             if (state.cameraOpen) EditorCamera(state, scope)
             if (state.captionsOpen) CaptionsSheet(state) { state.captionsOpen = false }
+            if (state.recordOpen) RecordSheet(state, { state.recordOpen = false })
             if (deskLayout) SourcePickBar(state, Modifier.align(Alignment.BottomCenter).padding(16.dp).widthIn(max = 560.dp).fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp)))
         }
     }

@@ -60,6 +60,7 @@ import app.absentmotion.ui.home.EmbedRequest
 import app.absentmotion.ui.home.rememberFileBitmap
 import app.absentmotion.ui.theme.Am
 import app.absentmotion.ui.tutorial.tutorialTarget
+import app.absentmotion.ui.tutorial.tutorialGuard
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -90,7 +91,7 @@ internal fun DeskLibraryRail(selected: Int, expanded: Boolean, modifier: Modifie
                 val source = remember { MutableInteractionSource() }
                 val hovered by source.collectIsHoveredAsState()
                 Column(Modifier.width(56.dp).height(54.dp).tutorialTarget(when (index) { 0 -> "lib_tab_media"; 1 -> "lib_tab_audio"; 3 -> "lib_tab_text"; else -> null }).clip(RoundedCornerShape(8.dp)).background(if (active) Am.Accent.copy(alpha = .16f) else if (hovered) Am.Field else androidx.compose.ui.graphics.Color.Transparent)
-                    .hoverable(source).pointerHoverIcon(PointerIcon.Hand).clickable { select(index) }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                    .tutorialGuard().hoverable(source).pointerHoverIcon(PointerIcon.Hand).clickable { select(index) }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                     Icon(section.icon, null, Modifier.size(22.dp), tint = tint)
                     Text(stringResource(section.rail), Modifier.fillMaxWidth().padding(top = 3.dp), color = if (active) Am.Accent else Am.OnDarkDim,
                         lineHeight = 14.sp, maxLines = 1, overflow = TextOverflow.Clip, textAlign = TextAlign.Center,
@@ -108,7 +109,7 @@ internal fun DeskLibrary(state: EditorState, library: AddLibrary, tab: Int, modi
             Text(stringResource(Sections[tab].title), Modifier.weight(1f), color = Am.OnDark, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             DeskIcon(ChromeIcons.Close, deskShortcut(R.string.action_close, deskKeys("Library", "${DeskMod}1")), shortcut = app.absentmotion.desk.Shortcut.Library, action = close)
         }
-        Box(Modifier.weight(1f).fillMaxWidth().tutorialTarget(when (tab) { 0 -> "lib_media"; 1 -> "lib_audio"; 3 -> "lib_text"; else -> null })) {
+        Box(Modifier.weight(1f).fillMaxWidth().tutorialGuard(any = true)) {
             when (tab) {
                 0 -> DeskMedia(state, library)
                 1 -> DeskAudio(state, library)
@@ -118,7 +119,7 @@ internal fun DeskLibrary(state: EditorState, library: AddLibrary, tab: Int, modi
                     }
                 }
                 3 -> DeskGrid(Modifier.fillMaxSize()) {
-                    item { DeskIconTile(state, stringResource(R.string.add_quick_text), ChromeIcons.TextTool) { state.addText() } }
+                    item { DeskIconTile(state, stringResource(R.string.add_quick_text), ChromeIcons.TextTool, target = "lib_text") { state.addText() } }
                     item { DeskIconTile(state, stringResource(R.string.add_quick_captions), ChromeIcons.Captions, direct = false) { state.captionsOpen = true } }
                 }
                 4 -> DeskObjects(state)
@@ -149,7 +150,7 @@ internal fun DeskGrid(modifier: Modifier, top: Any? = null, content: LazyGridSco
 }
 
 @Composable
-internal fun DeskTile(state: EditorState, label: String, picture: @Composable () -> Unit, reveal: (() -> Unit)? = null, direct: Boolean = true, detail: String? = null, remove: DeskRemove? = null, add: () -> Unit) {
+internal fun DeskTile(state: EditorState, label: String, picture: @Composable () -> Unit, reveal: (() -> Unit)? = null, direct: Boolean = true, detail: String? = null, remove: DeskRemove? = null, target: String? = null, add: () -> Unit) {
     val source = remember { MutableInteractionSource() }
     val hovered by source.collectIsHoveredAsState()
     if (remove != null && app.absentmotion.platform.PlatformFeatures.desktop) {
@@ -161,7 +162,7 @@ internal fun DeskTile(state: EditorState, label: String, picture: @Composable ()
     }
     val body: @Composable () -> Unit = {
         Column(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(if (hovered) Am.Button else Am.Field).hoverable(source).pointerHoverIcon(PointerIcon.Hand)
+            Modifier.fillMaxWidth().tutorialTarget(target).tutorialGuard().clip(RoundedCornerShape(8.dp)).background(if (hovered) Am.Button else Am.Field).hoverable(source).pointerHoverIcon(PointerIcon.Hand)
                 .then(if (direct) Modifier.deskDrag(state, label, add, picture) else Modifier).clickable(onClick = add).padding(6.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -192,8 +193,8 @@ internal fun DeskToolRow(icon: ImageVector, title: String, description: String, 
 }
 
 @Composable
-internal fun DeskIconTile(state: EditorState, label: String, icon: ImageVector, direct: Boolean = true, add: () -> Unit) {
-    DeskTile(state, label, { Icon(icon, null, Modifier.size(36.dp), tint = Am.OnDark) }, direct = direct, add = add)
+internal fun DeskIconTile(state: EditorState, label: String, icon: ImageVector, direct: Boolean = true, target: String? = null, add: () -> Unit) {
+    DeskTile(state, label, { Icon(icon, null, Modifier.size(36.dp), tint = Am.OnDark) }, direct = direct, target = target, add = add)
 }
 
 @Composable
@@ -254,8 +255,9 @@ internal fun DeskContext(add: () -> Unit, reveal: (() -> Unit)? = null, remove: 
 internal object DeskGhost { var picture by mutableStateOf<(@Composable () -> Unit)?>(null) }
 
 @Composable
-private fun DeskObjects(state: EditorState) {
+internal fun DeskObjects(state: EditorState) {
     var picking by remember { mutableStateOf(false) }
+    var speaking by remember { mutableStateOf(false) }
     val import = rememberObjectImport(state)
     if (picking) Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().height(36.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -271,7 +273,9 @@ private fun DeskObjects(state: EditorState) {
         item { DeskIconTile(state, stringResource(R.string.structure_asset_project), ChromeIcons.AssetProject, direct = false) { picking = true } }
         item { DeskIconTile(state, stringResource(R.string.structure_import_svg), ChromeIcons.ImportSvg, direct = false) { if (!import.reading) import.svg() } }
         item { DeskIconTile(state, stringResource(R.string.structure_3d_model), ChromeIcons.Model3d, direct = false) { if (!import.reading) import.model() } }
+        item { DeskIconTile(state, stringResource(R.string.text_to_speech), ChromeIcons.Captions, direct = false) { speaking = true } }
     }
+    if (speaking) VoiceSheet(state) { speaking = false }
 }
 
 @Composable

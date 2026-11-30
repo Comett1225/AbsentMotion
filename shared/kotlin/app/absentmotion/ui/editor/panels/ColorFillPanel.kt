@@ -41,6 +41,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import app.absentmotion.R
@@ -61,6 +62,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.absentmotion.ai.shiftedMedia
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.keepCopy
 import app.absentmotion.editor.FullColor
@@ -83,11 +85,37 @@ import app.absentmotion.ui.HoldName
 @Composable
 internal fun ColorFillPanel(state: EditorState, layer: Layer, modifier: Modifier = Modifier) {
     val type = layer.fillType
+    val context = LocalContext.current
+    val scope = LocalEditorScope.current
+    val picker = rememberMediaPicker { uri ->
+        if (uri != null) {
+            val id = layer.id
+            val group = state.groupPath
+            scope.launch {
+                val media = mediaDeclaration(context, uri)?.takeIf { !it.type.startsWith("video/") || it.duration > 0 }
+                if (media == null) unsupportedPick(context, uri) else {
+                    val kept = state.keepCopy(context, media)
+                    if (state.groupPath == group) state.fillWithMedia(id, kept)
+                }
+            }
+        }
+    }
     Box(modifier) {
-        FillTabs(state, layer, Modifier.offset(28.px, 37.px).size(856.px, 83.px))
+        FillTabs(state, layer, Modifier.offset(28.px, 37.px).size(856.px, 83.px), picker::launch)
         if (type == "color") ColorPicker(state, layer, Modifier.offset(28.px, 162.px).size(856.px, 359.px))
         if (type == "gradient") GradientPanel(state, layer, Modifier.fillMaxSize())
-        if (type == "media") MediaFitRow(state, layer, Modifier.offset(28.px, 162.px).size(856.px, 83.px))
+        if (type == "media") {
+            Row(
+                Modifier.offset(28.px, 162.px).size(856.px, 104.px).clip(PanelShape).background(Am.Field)
+                    .clickable(role = Role.Button, onClick = picker::launch).padding(horizontal = 24.px),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(stringResource(R.string.media_fill_select), color = Am.OnDark, fontSize = 15.sp)
+                PanelIcon(PanelIcons.FillMedia, Am.OnDark)
+            }
+            MediaFitRow(state, layer, Modifier.offset(28.px, 286.px).size(856.px, 83.px))
+        }
     }
 }
 
@@ -113,17 +141,8 @@ private fun MediaFitRow(state: EditorState, layer: Layer, modifier: Modifier) {
 private val TabActive get() = Am.PanelInset
 
 @Composable
-private fun FillTabs(state: EditorState, layer: Layer, modifier: Modifier) {
+private fun FillTabs(state: EditorState, layer: Layer, modifier: Modifier, onPickMedia: () -> Unit) {
     val type = layer.fillType
-    val context = LocalContext.current
-    val scope = LocalEditorScope.current
-    val id = layer.id
-    val picker = rememberMediaPicker { uri ->
-        if (uri != null) scope.launch {
-            val media = mediaDeclaration(context, uri)?.takeIf { !it.type.startsWith("video/") || it.duration > 0 }
-            if (media == null) unsupportedPick(context, uri) else state.fillWithMedia(id, state.keepCopy(context, media))
-        }
-    }
     Row(modifier.clip(PanelShape), Arrangement.spacedBy(3.px)) {
         FillTab(PanelIcons.FillNone, stringResource(R.string.none), active = type == "none", enabled = true) { state.editSelected { it.withFill("none") } }
         FillTab(PanelIcons.PaintBucket, stringResource(R.string.color), active = type == "color", enabled = true) { state.editSelected { it.withFill("color") } }
@@ -133,22 +152,25 @@ private fun FillTabs(state: EditorState, layer: Layer, modifier: Modifier) {
         val stored = layer.node["fillImage"] != null || layer.node["fillVideo"] != null
         val pickable = layer.kind == "text" || layer.kind == "shape"
         FillTab(PanelIcons.FillMedia, stringResource(R.string.add_tab_media), active = type == "media", enabled = pickable || stored) {
-            if (type != "media" && stored) state.editSelected { it.copy(node = it.node.with("fillType", "media")) } else if (pickable) picker.launch()
+            if (type != "media" && stored) state.editSelected { it.withFill("media") } else if (pickable) onPickMedia()
         }
     }
 }
 
 private fun EditorState.fillWithMedia(id: Long, media: MediaDeclaration) {
-    edit { scene -> scene.withMedia(media).update(id) { it.withMediaFill(media) } }
+    edit { scene ->
+        if (scene.layer(id) == null) scene else scene.withMedia(media).update(id) { it.withMediaFill(media) }
+    }
 }
 
 internal fun Layer.withMediaFill(media: MediaDeclaration): Layer {
     val video = media.type.startsWith("video/")
-    val end = media.duration / 1000
-    val start = node["inTime"]?.toLongOrNull()?.takeIf { video && it in 1 until end }
+    val end = (media.duration / 1000).coerceIn(1, Int.MAX_VALUE.toLong())
+    val trimStart = mediaFill?.inTime?.coerceAtLeast(0) ?: 0
     return copy(
-        node = node.with("fillType", "media").with("fillImage", media.uri.takeUnless { video }).with("fillVideo", media.uri.takeIf { video })
-            .with("mediaFillMode", "fill").with("inTime", start?.toString()).with("outTime", if (video) "$end" else null),
+        node = shiftedMedia(-trimStart).node.with("fillType", "media")
+            .with("fillImage", media.uri.takeUnless { video }).with("fillVideo", media.uri.takeIf { video })
+            .with("inTime", null).with("outTime", if (video) "$end" else null),
     )
 }
 

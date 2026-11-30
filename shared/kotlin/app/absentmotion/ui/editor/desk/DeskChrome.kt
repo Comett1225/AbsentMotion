@@ -166,13 +166,13 @@ internal fun DeskTip(text: String, modifier: Modifier = Modifier, content: @Comp
 }
 
 @Composable
-internal fun DeskNameField(value: String, modifier: Modifier = Modifier, state: app.absentmotion.editor.EditorState? = null, onCommit: (String) -> Unit) {
-    var text by remember(value) { mutableStateOf(value) }
-    var shown by remember(value) { mutableStateOf(value) }
+internal fun DeskNameField(value: String, modifier: Modifier = Modifier, state: app.absentmotion.editor.EditorState? = null, clearable: Boolean = false, onCommit: (String) -> Unit) {
+    var text by remember(value, clearable) { mutableStateOf(value) }
+    var shown by remember(value, clearable) { mutableStateOf(value) }
     var focused by remember { mutableStateOf(false) }
     val focus = LocalFocusManager.current
     fun commit() {
-        val name = typedName(text, shown)
+        val name = typedName(text, shown, clearable)
         text = name ?: shown
         if (name != null) { shown = name; onCommit(name) }
     }

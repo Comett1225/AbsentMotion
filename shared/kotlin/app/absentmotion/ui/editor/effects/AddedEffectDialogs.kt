@@ -55,6 +55,7 @@ import app.absentmotion.library.CommunityItemUnavailable
 import app.absentmotion.library.CommunityKind
 import app.absentmotion.library.CommunityWriteException
 import app.absentmotion.library.ImportReport
+import app.absentmotion.library.runnable
 import app.absentmotion.library.ProjectStore
 import app.absentmotion.library.effectPacks
 import app.absentmotion.model.Scene
@@ -132,7 +133,7 @@ internal class AddedEffectImport(private val context: Context, private val getEn
                 file.inputStream().use { readAddedEffectEntries(item.file.substringAfterLast('/'), it, context.cacheDir, item.official) }
             }.getOrElse { listOf(item.title.ifBlank { item.name } to Result.failure(it)) }
         }
-        val entries = if (only == null) all else all.filter { it.second.getOrNull()?.definition?.key in only }
+        val entries = item.runnable(if (only == null) all else all.filter { it.second.getOrNull()?.definition?.key in only })
         val source = AddedEffectSource(item.name, item.sha256)
         val rejected = entries.filter { it.second.isFailure }.map { it.first }
         present(entries.map { (_, effect) -> effect.map { listOf(it.from(source)) } }, skipped(rejected), communityPictures(item))

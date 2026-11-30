@@ -8,8 +8,9 @@ summary: Add music and sounds, set volume, use audio effects and voice filters, 
 
 AbsentMotion has no built-in music or sound library: you use the audio files on your phone, the sound of your videos and voices made from text.
 
-- **Add**, **Audio** tab: music and sounds stored on your phone. Tap a tile to hear it and tap its **+** strip to add it at the playhead. **View all** opens a file picker. The app asks for permission to read audio files the first time.
-- **Text to Speech** (same tab): see below.
+- **Add**, **Audio** tab: music and sounds stored on your phone. Tap a tile to hear it and tap its **+** strip to add it at the playhead. **View all** shows all your music, with Albums, Artists and Folders as tiles. The app asks for permission to read audio files the first time.
+- **Record** (same tab) records your own voice: see below.
+- **Text to Speech** (**Object / Asset** tab) turns text into a voice: see below.
 - The sound of a **video clip** plays with the clip. **Extract Audio** in the layer menu splits it out into its own audio layer.
 - Videos recorded with the in-app camera have the sound of the microphone, if you allowed it.
 - The **Text Blips** effect gives a text layer a short blip for each letter it types: see [Text and fonts](@text).
@@ -74,9 +75,13 @@ The **AI** tool for audio clips reduces background noise on the phone: see [AI t
 
 **Mark Beats** is a tile in the tools of an audio layer, and an entry in the layer menu of any clip with sound. It listens to that clip alone and adds a bookmark on every beat it finds (the tempo can be between 60 and 180 beats per minute and the beats must follow a steady grid). Then cut your video on the bookmarks: they are snap points on the timeline. The **Beat** effects (Beat Zoom, Beat Shake, Beat Flash and the others) and **Particles** set to **On Beats** move on these bookmarks; without bookmarks they follow their BPM setting. It says "N beats marked", "No new beats found" or "Beats could not be found".
 
+## Record your voice
+
+**Add**, **Audio**, **Record** records your voice with the microphone. The first time, the app asks for permission to use the microphone. Tap the round button to start and again to stop, watching the timer and the level meter. Then tap **Use** to add the recording as an audio layer at the playhead, or **Retake** to record again. The preview pauses while you record.
+
 ## Text to Speech
 
-**Add**, **Audio**, **Text to Speech** turns text into spoken audio with the voices that Android already has on your phone. It works offline and does not use any online service.
+**Add**, **Object / Asset**, **Text to Speech** turns text into spoken audio with the voices that Android already has on your phone. It works offline and does not use any online service.
 
 - A text box ("Type what the voice says").
 - **Language** and **Voice** (voices are named "Voice 1", "Voice 2" and so on for each language). Only voices installed on the phone are listed, and voices that need the internet are hidden. If there are none, the app says "No offline voices on this device". You can add voices in your phone's own text to speech settings.

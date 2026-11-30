@@ -157,7 +157,13 @@ internal fun AnimateButton(state: EditorState, modifier: Modifier) {
         Box(
             (if (deskLayout) modifier.presence(scaleFrom = 0.6f).size(30.dp) else modifier.offset { IntOffset(-clear.value.roundToPx(), 0) }.padding(12.dp).presence(scaleFrom = 0.6f).size(48.dp)).tutorialTarget("animate").tutorialGuard().pressScale(press)
                 .shadow(if (deskLayout) 0.dp else 4.dp, CircleShape).background(Am.Panel, CircleShape).border(if (deskLayout) 1.2.dp else 1.8.dp, Am.Accent, CircleShape)
-                .clickable(press, null) { state.selectedId?.let { state.playing = false; open = it } },
+                .clickable(press, null) {
+                    state.selectedId?.let {
+                        state.playing = false
+                        if (deskLayout && app.absentmotion.ui.tutorial.Tutorial.running && state.projectId == state.settings.tutorialProject) state.tutorialAnimation = it
+                        else open = it
+                    }
+                },
             contentAlignment = Alignment.Center,
         ) {
             Icon(PanelIcons.Animate, stringResource(R.string.a11y_animate), Modifier.size(if (deskLayout) 18.dp else 24.dp), tint = Am.Accent)
@@ -209,6 +215,14 @@ internal fun AnimationSheet(state: EditorState, id: Long, onClose: () -> Unit) =
 
 @Composable
 internal fun AnimationSheet(state: EditorState, ids: Set<Long>, onClose: () -> Unit) {
+    if (ids.none { state.scene.layer(it)?.canAnimate == true }) return
+    MotionSheet(stringResource(R.string.animation_title), onClose) {
+        AnimationChoices(state, ids)
+    }
+}
+
+@Composable
+internal fun AnimationChoices(state: EditorState, ids: Set<Long>, onPick: (() -> Unit)? = null) {
     val context = LocalContext.current
     val id = ids.firstOrNull { state.scene.layer(it)?.canAnimate == true } ?: return
     var tab by remember { mutableIntStateOf(0) }
@@ -224,23 +238,22 @@ internal fun AnimationSheet(state: EditorState, ids: Set<Long>, onClose: () -> U
         val count = state.scene.layers.count { it.id in ids && it.canAnimate }
         state.edit(key) { it.animateLayers(ids, slot, motionId, ms) }
         if (ids.size > 1 && key == null) Toast.makeText(context, context.resources.getQuantityString(R.plurals.multi_applied_count, count, count.toString()), Toast.LENGTH_SHORT).show()
+        if (motionId != null && key == null) onPick?.invoke()
     }
-    MotionSheet(stringResource(R.string.animation_title), onClose) {
-        Row(Modifier.fillMaxWidth().height(40.dp), verticalAlignment = Alignment.CenterVertically) {
-            Choices(listOf(stringResource(R.string.animation_in), stringResource(R.string.animation_out), stringResource(R.string.animation_loop)), tab) { tab = it }
-        }
-        val ids = if (loop) Animations.Loops else Animations.InOut.map { it.id to it.label }
-        TileGrid(listOf<Pair<String, Int>?>(null) + ids) { item, modifier ->
-            if (item == null) Tile(stringResource(R.string.none), record == null, modifier, { apply(null) }, null)
-            else Tile(stringResource(item.second), item.first == chosen, modifier, { apply(item.first) }) {
-                if (loop) drawLoop(item.first, clock.value, picture) else drawAnimation(Animations.find(item.first)!!, slot == MotionSlot.In, clock.value, picture)
-            }
-        }
-        DurationLine(ms, if (loop) LOOP_MIN_MS else MOTION_MIN_MS, if (loop) LOOP_MAX_MS else MOTION_MAX_MS,
-            { ms = it; if (chosen != null) apply(chosen, "animation-duration") }, state::endGesture)
-        val note = if (record?.transition == true) stringResource(R.string.animation_replaces_transition) else ""
-        Text(note, Modifier.fillMaxWidth().height(40.dp), color = Am.OnDarkDim, fontSize = 13.sp, lineHeight = 17.sp, maxLines = 2)
+    Row(Modifier.fillMaxWidth().height(40.dp).tutorialTarget("animation_tabs".takeIf { onPick != null }), verticalAlignment = Alignment.CenterVertically) {
+        Choices(listOf(stringResource(R.string.animation_in), stringResource(R.string.animation_out), stringResource(R.string.animation_loop)), tab) { tab = it }
     }
+    val ids = if (loop) Animations.Loops else Animations.InOut.map { it.id to it.label }
+    TileGrid(listOf<Pair<String, Int>?>(null) + ids, Modifier.tutorialTarget("animation_choices".takeIf { onPick != null })) { item, modifier ->
+        if (item == null) Tile(stringResource(R.string.none), record == null, modifier, { apply(null) }, null)
+        else Tile(stringResource(item.second), item.first == chosen, modifier, { apply(item.first) }) {
+            if (loop) drawLoop(item.first, clock.value, picture) else drawAnimation(Animations.find(item.first)!!, slot == MotionSlot.In, clock.value, picture)
+        }
+    }
+    DurationLine(ms, if (loop) LOOP_MIN_MS else MOTION_MIN_MS, if (loop) LOOP_MAX_MS else MOTION_MAX_MS,
+        { ms = it; if (chosen != null) apply(chosen, "animation-duration") }, state::endGesture)
+    val note = if (record?.transition == true) stringResource(R.string.animation_replaces_transition) else ""
+    Text(note, Modifier.fillMaxWidth().height(40.dp), color = Am.OnDarkDim, fontSize = 13.sp, lineHeight = 17.sp, maxLines = 2)
 }
 
 @Composable
@@ -261,10 +274,10 @@ internal fun MotionSheet(title: String, onClose: () -> Unit, content: @Composabl
 }
 
 @Composable
-internal fun <T> TileGrid(items: List<T>, tile: @Composable (T, Modifier) -> Unit) {
+internal fun <T> TileGrid(items: List<T>, modifier: Modifier = Modifier, tile: @Composable (T, Modifier) -> Unit) {
     val space = app.absentmotion.ui.adaptive.LocalAdaptiveSpace.current
     val columns = if (space?.wide == true) ((space.width - 24.dp) / 108.dp).toInt().coerceIn(4, 8) else 4
-    LazyVerticalGrid(GridCells.Fixed(columns), Modifier.fillMaxWidth().height(292.dp),
+    LazyVerticalGrid(GridCells.Fixed(columns), modifier.fillMaxWidth().height(292.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         items(items.size) { tile(items[it], Modifier) }
     }

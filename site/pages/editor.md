@@ -69,7 +69,7 @@ The last button of the play bar (**Preview mode**) opens a narrow strip at the r
 2. **Grid** overlays a grid every 40 project pixels.
 3. **Solo the selected layers** hides every other layer. Tap again to draw the other layers at half opacity, and a third time to turn it off.
 4. **Camera View** looks through the camera layer (available when the project has one).
-5. **Full**, **Half** or **Quarter**: the preview quality. Lower is faster on a slow phone and does not change your export. It is the same setting as **Preview Quality** in [Settings](@settings).
+5. **Full**, **Half** or **Quarter**: the preview quality. Lower is faster on a slow phone and does not change your export. It is the same setting as **Preview Quality** in [Settings](@settings). Just under it, **Proxy** or **Original** (hold it to see **Use proxies**) switches the preview between the proxies of your videos and the original files; exports always use the original files.
 6. **Fast Blur** or **Full Blur**: how the motion blur effects are previewed. Fast is an approximation; Full is accurate and slower. Exports are always accurate.
 7. **Zoom**: plus and minus buttons and the current percentage.
 

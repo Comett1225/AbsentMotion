@@ -1,9 +1,14 @@
 package app.absentmotion.platform
 
+import android.content.ContentUris
+import android.media.MediaMetadataRetriever
 import android.os.Build
+import android.provider.MediaStore
+import android.util.Size
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.layout.fillMaxSize
 import app.absentmotion.R
+import app.absentmotion.audio.SoundCoverSource
 import app.absentmotion.export.exportCheck
 import app.absentmotion.i18n.txt
 
@@ -279,6 +284,8 @@ fun stagedExportUri(context: Context, file: java.io.File): Uri = androidx.core.c
 
 suspend fun compressVideoOnDesktop(uri: String, job: app.absentmotion.tools.VideoJob, audio: Boolean, durationUs: Long, out: java.io.File, progress: (Float) -> Unit, startUs: Long = 0, endUs: Long = 0) = Unit
 
+fun makeProxyOnDesktop(uri: String, out: java.io.File, width: Int, height: Int, bitrate: Int, durationUs: Long, cancelled: () -> Boolean, progress: (Float) -> Unit): Boolean = false
+
 suspend fun extractAudioOnDesktop(uri: String, job: app.absentmotion.tools.AudioJob, durationUs: Long, out: java.io.File, progress: (Float) -> Unit) = Unit
 
 suspend fun trimCopyOnDesktop(uri: String, startUs: Long, endUs: Long, out: java.io.File, progress: (Float) -> Unit) = Unit
@@ -500,19 +507,40 @@ internal fun deviceSounds(context: Context): List<app.absentmotion.audio.DeviceA
     val collection = android.provider.MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
     val place = if (Build.VERSION.SDK_INT >= 29) "relative_path" else "_data"
     try {
-        context.contentResolver.query(collection, arrayOf("_id", "title", "_display_name", "duration", "date_added", "album", "artist", place),
+        context.contentResolver.query(collection, arrayOf("_id", "title", "_display_name", "duration", "date_added", "album", "artist", place, MediaStore.Audio.Media.ALBUM_ID),
             "duration > 0", null, "date_added DESC, _id DESC")?.use { c ->
+            val albumArt = if (Build.VERSION.SDK_INT >= 29) MediaStore.Audio.Albums.EXTERNAL_CONTENT_URI else Uri.parse("content://media/external/audio/albumart")
             while (c.moveToNext()) {
                 val where = c.getString(7).orEmpty()
-                found += app.absentmotion.audio.DeviceAudio(android.content.ContentUris.withAppendedId(collection, c.getLong(0)).toString(),
+                found += app.absentmotion.audio.DeviceAudio(ContentUris.withAppendedId(collection, c.getLong(0)).toString(),
                     c.getString(1)?.takeIf { it.isNotBlank() } ?: c.getString(2) ?: "", c.getLong(3), c.getLong(4), c.getString(2) ?: "", known(c.getString(5)), known(c.getString(6)),
-                    if (Build.VERSION.SDK_INT >= 29) where.trimEnd('/') else where.substringBeforeLast('/', ""))
+                    if (Build.VERSION.SDK_INT >= 29) where.trimEnd('/') else where.substringBeforeLast('/', ""),
+                    albumArtUri = if (c.isNull(8)) null else ContentUris.withAppendedId(albumArt, c.getLong(8)).toString())
             }
         }
     } catch (_: Exception) { }
     val known = found.mapTo(HashSet()) { it.name to it.durationMs }
     val linked = LinkedMediaTrees.listSounds(context).filterNot { it.name to it.durationMs in known }
     return if (linked.isEmpty()) found else (found + linked).sortedByDescending { it.date }
+}
+
+internal fun readSoundCover(context: Context, source: SoundCoverSource, size: Int): Bitmap? {
+    val uri = Uri.parse(source.uri)
+    if (source.albumArt) {
+        val resolver = context.contentResolver
+        return try {
+            if (Build.VERSION.SDK_INT >= 29) resolver.loadThumbnail(uri, Size(size, size), null)
+            else sampledBitmap(size) { resolver.openInputStream(uri) }
+        } catch (_: java.io.IOException) { null }
+    }
+    val retriever = MediaMetadataRetriever()
+    val picture = try {
+        retriever.setDataSource(context, uri)
+        retriever.embeddedPicture
+    } finally {
+        retriever.release()
+    }
+    return picture?.let { sampledBitmap(size) { it.inputStream() } }
 }
 
 fun revealDeskFile(uri: android.net.Uri) {}

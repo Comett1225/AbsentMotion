@@ -6,7 +6,7 @@ import app.absentmotion.pc.engine.DesktopNative
 class NativeEngine(backend: Backend = Backend.GANESH) : AutoCloseable {
     enum class Backend { GRAPHITE, GANESH, GL }
 
-    private var handle = GpuGuard.create()
+    private var handle = GpuGuard.create().also { app.absentmotion.library.CrashLogs.gpu = runCatching { if (DesktopNative.gpuState() == 1) DesktopNative.gpuName() else "none, drawing on the CPU" }.getOrDefault("") }
     val failed: Boolean get() = false
     val info: String get() = "{\"backend\":\"desktop\"}"
     val displayTiming: Boolean get() = false
@@ -34,6 +34,7 @@ class NativeEngine(backend: Backend = Backend.GANESH) : AutoCloseable {
     fun setFrame(uri: String, width: Int, height: Int, rgba: ByteArray): Boolean = DesktopNative.setFrame(handle, uri, width, height, rgba)
 
     fun clearLayerFrames() = DesktopNative.clearLayerFrames(handle)
+    fun hasLayerFrame(uri: String, layer: Long) = DesktopNative.hasLayerFrame(handle, uri, layer)
     fun forgetHeld() = DesktopNative.forgetHeld(handle)
     fun dropVideo(uri: String) = DesktopNative.dropVideo(handle, uri)
     fun setLayerFrame(uri: String, layer: Long, width: Int, height: Int, rgba: ByteArray) = DesktopNative.setLayerFrame(handle, uri, layer, width, height, rgba)

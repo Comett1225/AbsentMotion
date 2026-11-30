@@ -14,11 +14,13 @@ import java.text.Collator
 import java.util.Locale
 
 data class DeviceAudio(val uri: String, val title: String, val durationMs: Long, val date: Long, val name: String = "", val album: String = "",
-                       val artist: String = "", val folder: String = "")
+                       val artist: String = "", val folder: String = "", val albumArtUri: String? = null)
 
 enum class SoundSort { Name, Added, Length }
 
 enum class SoundGroup { Songs, Albums, Artists, Folders }
+
+internal fun SoundGroup.showsShelfGrid(shelfOpen: Boolean = false): Boolean = this != SoundGroup.Songs && !shelfOpen
 
 data class SoundView(val sort: SoundSort = SoundSort.Added, val descending: Boolean = true, val group: SoundGroup = SoundGroup.Songs) {
     val text: String get() = "${sort.name},$descending,${group.name}"

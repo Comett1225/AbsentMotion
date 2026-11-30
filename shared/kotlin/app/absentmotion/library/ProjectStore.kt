@@ -28,8 +28,8 @@ data class ProjectInfo(
     val damaged: Boolean = false,
 )
 
-class ProjectStore(private val root: File) {
-    constructor(context: Context) : this(context.filesDir)
+class ProjectStore(private val root: File, private val dropProxies: (Collection<String>, (String) -> Boolean) -> Unit = { _, _ -> }) {
+    constructor(context: Context) : this(context.filesDir, proxyDropper(context.applicationContext))
 
     private val dir = File(root, "projects").apply { mkdirs() }
 
@@ -214,11 +214,17 @@ class ProjectStore(private val root: File) {
 
     fun delete(id: String, aiDir: File? = null) {
         val own = listOfNotNull(text(id)) + versions.list(id).mapNotNull { runCatching { it.file.readText() }.getOrNull() }
-        val owners = (listOf(id) + own.flatMap { runCatching { Scene.parse(it).node.keptUris() }.getOrDefault(emptySet()) }.mapNotNull(::ownerOf)).distinct()
+        val ownUris = own.flatMapTo(LinkedHashSet()) { runCatching { Scene.parse(it).node.keptUris() }.getOrDefault(emptySet()) }
+        val owners = (listOf(id) + ownUris.mapNotNull(::ownerOf)).distinct()
         sceneFile(id).delete()
         thumbnailFile(id).delete()
         recoveryFile(id).delete()
         versions.delete(id)
+        val others by lazy {
+            (dir.listFiles { f -> f.extension == "xml" }.orEmpty().toList() + File(root, "templates").listFiles { f -> f.isDirectory }.orEmpty().map { File(it, "scene.xml") })
+                .flatMapTo(HashSet()) { f -> runCatching { Scene.parse(f.readText()).node.keptUris().map(::fileForm) }.getOrDefault(emptyList()) }
+        }
+        runCatching { dropProxies(ownUris) { fileForm(it) in others } }
         val targets = owners.filter { it == id || !sceneFile(it).exists() }
         if (aiDir?.list().isNullOrEmpty() && targets.all { mediaDir(it).list().isNullOrEmpty() }) {
             targets.forEach { mediaDir(it).delete() }
@@ -287,6 +293,8 @@ class ProjectStore(private val root: File) {
 internal fun projectScene(text: String): Scene? = runCatching { Scene.parse(text) }.getOrNull()?.takeIf { scene ->
     scene.node.name == "scene" && (scene.node["width"]?.toIntOrNull() ?: 0) > 0 && (scene.node["height"]?.toIntOrNull() ?: 0) > 0
 }
+
+private fun proxyDropper(context: Context): (Collection<String>, (String) -> Boolean) -> Unit = { uris, used -> app.absentmotion.media.VideoProxies.drop(context, uris, used) }
 
 internal fun XmlNode.keptUris(): Set<String> = mediaUris() + buildSet {
     fun walk(n: XmlNode) {

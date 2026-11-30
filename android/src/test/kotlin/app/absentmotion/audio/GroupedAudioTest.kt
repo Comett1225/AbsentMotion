@@ -88,4 +88,20 @@ class GroupedAudioTest {
         assertEquals(2, chains.size)
         assertTrue(chains.all { it.frames <= 88_200 + 2048 })
     }
+
+    @Test fun aGroupedSoundReleasesItsDecoderWhenItEndsNotWhenTheGroupEnds() {
+        val inner = (0 until 20).joinToString("") { """<audio id="${10 + it}" src="tone" startTime="${it * 500}" endTime="${it * 500 + 499}" outTime="30000"/>""" }
+        val scene = Scene.parse("""<scene width="100" height="100" fps="30"><embedScene id="1" startTime="0" endTime="9999">
+            <scene width="100" height="100" fps="30" totalTime="9999">$inner</scene></embedScene></scene>""")
+        var open = 0
+        var peak = 0
+        val opened = { _: String ->
+            object : PcmSource by ToneSource(440.0) {
+                init { peak = maxOf(peak, ++open) }
+                override fun close() { open-- }
+            }
+        }
+        OfflineMix(opened, AudioClip.of(scene), Resampler.ULTRA).use { it(0, 10_000_000) }
+        assertTrue("peak $peak", peak <= 2)
+    }
 }

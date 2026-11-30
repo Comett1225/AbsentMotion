@@ -1,5 +1,8 @@
 package app.absentmotion.ui.editor.effects
 
+import app.absentmotion.ui.tutorial.tutorialGuard
+import app.absentmotion.ui.tutorial.tutorialTarget
+
 import app.absentmotion.platform.asImageBitmap
 import app.absentmotion.ui.adaptive.deskLayout
 import app.absentmotion.editor.addEffectToChosen
@@ -248,6 +251,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
     }
     fun add(effect: EffectDefinition, preset: EffectPreset? = null) {
         if (!effect.usable(blocked)) return
+        app.absentmotion.library.CrashLogs.note("added effect ${effect.id}")
         val targets = state.effectTargets
         if (targets != null) {
             val added = state.addEffectToChosen(targets, skip = { !effect.usable(blockedCategory(it)) }) { layer: app.absentmotion.model.Layer -> effect.instance(preset, layer.endTime - layer.startTime) }
@@ -384,8 +388,10 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
             if (!audio) SearchField(query, {
                 query = it
                 if (it.isNotEmpty() && !searching) { state.effectDetail = null; detail = null; searching = true } else if (it.isEmpty() && searching) searching = false
-            }, Modifier.width(260.dp).height(36.dp), hint = stringResource(R.string.home_search), background = Am.Panel)
-            DeskIcon(ChromeIcons.Close, deskShortcut(R.string.action_close, "Esc")) { close() }
+            }, Modifier.width(260.dp).height(36.dp).tutorialTarget("effect_search").tutorialGuard(), hint = stringResource(R.string.home_search), background = Am.Panel)
+            Box(Modifier.tutorialTarget("effect_browser_close")) {
+                DeskIcon(ChromeIcons.Close, deskShortcut(R.string.action_close, "Esc")) { close() }
+            }
         } else Row(Modifier.fillMaxWidth().height(44.dp).background(BrowserBg), verticalAlignment = Alignment.CenterVertically) {
             BrowserButton(if (stepping) PanelIcons.Back else EffectIcons.Close, stringResource(if (stepping) R.string.topbar_back else R.string.action_close), ::back)
             if (searching) {
@@ -490,7 +496,10 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
                     if (creators.isEmpty()) item(key = "added-empty", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) { AddedEffectsEmpty() }
                 }
                 items(actions, key = { "ai-${it.name}" }) { action -> AiTile(action, state.selected, ai) }
-                items(results, key = { it.shortcut ?: it.id }) { effect -> EffectTile(catalog, effect, 100f, { if (effect in byPreset) detail = effect else pick(effect) }, { detail = effect }, effect.id in favourites) }
+                items(results, key = { it.shortcut ?: it.id }) { effect ->
+                    EffectTile(catalog, effect, 100f, { if (effect in byPreset) detail = effect else pick(effect) }, { detail = effect }, effect.id in favourites,
+                        target = "effect_choice".takeIf { deskLayout && searching && effect.key == "vignette" && effect !in byPreset })
+                }
             }
         } else if (deskLayout) {
             DeskEffectsHome(homeScroll, catalog, recommended, recent, favourites, presetFavourites, favPage, { favPage = it }, listed, creators, ::pick, { effect, preset -> if (effect.usable(blocked)) add(effect, preset) else detail = effect }, { detail = it }, { category = it })
@@ -571,9 +580,14 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
     openPack?.let { pack ->
         val importer = LocalAddedEffectImport.current
         val client = remember(context) { app.absentmotion.library.CommunityClient(context.cacheDir) }
+        val live by androidx.compose.runtime.produceState(pack, pack.name) {
+            value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                runCatching { client.index().items.firstOrNull { it.official && it.kind == pack.kind && it.name == pack.name } }.getOrNull()
+            } ?: pack
+        }
         app.absentmotion.ui.home.CommunityItemSheet(
-            item = pack, thumb = null, client = client, engine = { state.engine }, count = null, onDismiss = { openPack = null }, onImport = {},
-            onEffect = importer?.let { i -> { file -> scope.launch { i.pickCommunity(file, pack) } } }, onPresetBundle = null,
+            item = live, thumb = null, client = client, engine = { state.engine }, count = null, onDismiss = { openPack = null }, onImport = {},
+            onEffect = importer?.let { i -> { file -> scope.launch { i.pickCommunity(file, live) } } }, onPresetBundle = null,
         )
     }
     AiVideoDialog(ai, state.scene)
@@ -708,13 +722,13 @@ private fun DeskTab(label: String, selected: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-private fun EffectTile(catalog: EffectCatalog, effect: EffectDefinition, width: Float, onClick: () -> Unit, onLongClick: () -> Unit, favourite: Boolean, preset: EffectPreset? = null, recommended: Boolean = false) {
+private fun EffectTile(catalog: EffectCatalog, effect: EffectDefinition, width: Float, onClick: () -> Unit, onLongClick: () -> Unit, favourite: Boolean, preset: EffectPreset? = null, recommended: Boolean = false, target: String? = null) {
     val press = remember { MutableInteractionSource() }
     val importer = LocalAddedEffectImport.current
     val scope = rememberCoroutineScope()
     var menu by remember(effect.id) { mutableStateOf(false) }
     val hold: () -> Unit = if (effect.isAdded && importer != null) ({ menu = true }) else onLongClick
-    Column(Modifier.width(width.dp).pressScale(press, TilePress).alpha(if (effect.usable(LocalBlockedCategory.current)) 1f else 0.35f).clip(RoundedCornerShape(6.dp)).hoverFill(6.dp, Am.Field).handCursor()
+    Column(Modifier.width(width.dp).tutorialTarget(target).tutorialGuard().pressScale(press, TilePress).alpha(if (effect.usable(LocalBlockedCategory.current)) 1f else 0.35f).clip(RoundedCornerShape(6.dp)).hoverFill(6.dp, Am.Field).handCursor()
         .rightClick(hold).combinedClickable(press, LocalIndication.current, onClick = onClick, onLongClick = hold).padding(5.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Box {
             Thumbnail(catalog, preset?.let(effect::thumbnail) ?: effect.thumbnail, Modifier.size((width - 7).dp).clip(RoundedCornerShape(5.dp)))

@@ -8411,6 +8411,13 @@
     },
     "span": {
      "label": "Stretch"
+    },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
     }
    }
   },

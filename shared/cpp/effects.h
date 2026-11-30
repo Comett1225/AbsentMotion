@@ -46,8 +46,18 @@ private:
         SkIRect taken = SkIRect::MakeEmpty(), subset = SkIRect::MakeEmpty();
         sk_sp<SkImage> image;
     };
+    struct Pass {
+        std::string target, blur, when;
+        sk_sp<SkRuntimeEffect> shader;
+        float above = 0;
+        int downsample = 1;
+    };
     struct Definition {
         sk_sp<SkRuntimeEffect> shader;
+        std::vector<Pass> passes;
+        std::map<std::string, sk_sp<SkImage>> images;
+        std::string repeat, when;
+        float above = 0;
         bool blurred = false;
         bool brightPass = false;
         bool plainBlur = false;
@@ -73,6 +83,8 @@ private:
     sk_sp<SkImageFilter> chain(const Scene& scene, const Layer& layer, double timeMs, const SkRect& area, const SkRect& seen,
                                const SkRect& drawn, const SkMatrix& placed, sk_sp<SkImageFilter> content, sk_sp<SkImageFilter> below,
                                int before = -1, int from = -1, const SkRect* window = nullptr, float sourceInset = 0) const;
+    sk_sp<SkImageFilter> staged(const Definition& d, const LayerEffect& e, float t, sk_sp<SkImageFilter> f, float radius, const SkRect& bounds,
+                                const std::function<void(SkRuntimeShaderBuilder&, float)>& fill) const;
     bool reaches(const Layer& layer) const;
     sk_sp<SkImage> held(SkCanvas* canvas, const Scene& scene, const Layer& layer, double timeMs, const SkRect& bounds, SkIRect* taken,
                         SkIRect* subset, SkMatrix* fromDevice) const;

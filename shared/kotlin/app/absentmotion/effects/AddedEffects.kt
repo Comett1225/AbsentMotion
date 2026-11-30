@@ -125,6 +125,7 @@ private fun parseAddedEffect(bytes: ByteArray, keepSource: Boolean = false): Add
     for (field in listOf("description", "author", "licence")) {
         (source.opt(field) as? String)?.let { json.put(field, it) }
     }
+    for (field in listOf("passes", "images", "repeat", "when")) source.opt(field)?.let { json.put(field, it) }
     val version = if (source.has("version")) requireNotNull(addedEffectVersion(source.opt("version"))) else 1L
     json.put("version", version)
     val author = (json.opt("author") as? String).orEmpty()

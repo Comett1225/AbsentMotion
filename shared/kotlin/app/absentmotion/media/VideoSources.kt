@@ -23,7 +23,7 @@ internal object VideoSources {
     private val locks = java.util.concurrent.ConcurrentHashMap<String, Any>()
 
     private fun index(context: Context, uri: String): Index = synchronized(locks.getOrPut(uri) { Any() }) {
-        val key = uri + "\n" + fileVersion(context.contentResolver, Uri.parse(uri))
+        val key = uri + "\n" + mediaVersion(context, uri)
         indices.get(key)?.let { return it }
         val extractor = openDemuxer(context, Uri.parse(openableUri(uri)), "video/")
         try {

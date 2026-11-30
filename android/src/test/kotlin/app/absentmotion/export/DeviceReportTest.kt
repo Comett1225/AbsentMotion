@@ -2,7 +2,9 @@ package app.absentmotion.export
 
 import app.absentmotion.R
 import app.absentmotion.i18n.txt
+import java.util.HexFormat
 import org.json.JSONObject
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -31,6 +33,25 @@ class DeviceReportTest {
 
     @Test fun hardwareEncoderThatFitsIsSupported() {
         assertEquals(Support.Supported, report.check(ExportSettings(1080, 30, Codec.H264), 1080, 1920))
+    }
+
+    @Test fun avc540pCanUseAnEncoderWithSixteenPixelAlignment() {
+        val aligned = video(Codec.H264.mime, true).copy(widthAlign = 16, heightAlign = 16)
+        val device = DeviceReport("aligned", listOf(aligned, aac))
+        val settings = ExportSettings(540, 30, Codec.H264)
+        assertEquals(Support.Supported, device.check(settings, 960, 540))
+        assertEquals(Support.Supported, device.check(settings, 540, 960))
+        assertTrue(device.check(settings.copy(shortSide = 360), 640, 360) is Support.Unsupported)
+        val hex = HexFormat.of()
+        for ((width, height, source, cropped) in listOf(
+            listOf("960", "540", "6764001facd940f0116c0440000003004000000c83c60c6580", "6764001facd940f0117ef011000003000100000300320f183196"),
+            listOf("540", "960", "6764001facd940881e6c0440000003004000000c83c60c6580", "6764001facd940881e7bf011000003000100000300320f183196"),
+        )) {
+            val original = hex.parseHex(source)
+            val expected = hex.parseHex(cropped)
+            assertArrayEquals(expected, cropAvcSps(original, width.toInt(), height.toInt()))
+            assertArrayEquals(expected, cropAvcSps(expected, width.toInt(), height.toInt()))
+        }
     }
 
     @Test fun softwareOnlyCodecIsSlow() {

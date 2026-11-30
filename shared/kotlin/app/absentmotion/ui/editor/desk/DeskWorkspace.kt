@@ -62,6 +62,7 @@ import app.absentmotion.ui.theme.Presence
 import app.absentmotion.ui.theme.Swap
 import app.absentmotion.ui.tutorial.tutorialGuard
 import app.absentmotion.ui.tutorial.tutorialTarget
+import app.absentmotion.ui.tutorial.Tutorial
 
 private const val RailWidth = 56
 private const val MeterWidth = 28
@@ -138,7 +139,9 @@ private fun DeskWorkspaceBody(state: EditorState, onExit: () -> Unit, library: A
     LaunchedEffect(state.selectedId, MultiSelect.active, state.drawing) { if (state.selectedId != null || MultiSelect.active || state.drawing is PointMode) { soloInspector = true; soloLibrary = false } }
     LaunchedEffect(state.addOpen) { if (state.addOpen) state.addOpen = false }
     LaunchedEffect(state) { snapshotFlow { state.revealCount }.drop(1).collect { if (spacious) inspectorOpen = true else { soloInspector = true; soloLibrary = false } } }
-    val modal = settings || state.effectBrowserOpen || state.presetsOpen || (state.drawing != null && state.drawing !is PointMode) || state.fullColor != null || EmbedRequest.templateId != null
+    val tour = Tutorial.running && state.projectId == state.settings.tutorialProject
+    val tourUsesLibrary = tour && state.settings.tutorialStep in listOf("picture", "text", "sound")
+    val modal = settings || state.effectBrowserOpen || state.tutorialAnimation != null || state.presetsOpen || (state.drawing != null && state.drawing !is PointMode) || state.fullColor != null || EmbedRequest.templateId != null
     LaunchedEffect(modal) { if (!modal) focusRequester.requestFocus() }
     val togglePanel: (Boolean) -> Unit = remember {
         { library ->
@@ -157,8 +160,8 @@ private fun DeskWorkspaceBody(state: EditorState, onExit: () -> Unit, library: A
     }.focusRequester(focusRequester).focusable()) { maxWidth, maxHeight ->
         val both = (maxWidth - RailWidth.dp - MeterWidth.dp - 2 * DividerWidth.dp - MinPreview).value >= LibraryMin + InspectorMin
         SideEffect { spacious = both }
-        val libraryShown = if (both) libraryOpen else soloLibrary
-        val inspectorShown = if (both) inspectorOpen else soloInspector
+        val libraryShown = if (both) libraryOpen else soloLibrary && (!tour || tourUsesLibrary)
+        val inspectorShown = if (tour) both || !libraryShown else if (both) inspectorOpen else soloInspector
         val room = (maxWidth - RailWidth.dp - MeterWidth.dp - 2 * DividerWidth.dp - MinPreview - (if (inspectorShown) 0.dp else InspectorRail.dp)).value
         val inspectorNow = if (inspectorShown) (if (libraryShown) inspectorWidth.coerceAtMost(room - LibraryMin) else inspectorWidth.coerceAtMost(room)).coerceAtLeast(InspectorMin) else 0f
         val libraryNow = if (libraryShown) libraryWidth.coerceAtMost(room - inspectorNow).coerceAtLeast(LibraryMin) else 0f
@@ -201,6 +204,14 @@ private fun DeskWorkspaceBody(state: EditorState, onExit: () -> Unit, library: A
         DeskDropGhost { rootOrigin }
         if (settings) DeskProject(state) { settings = false }
         if (state.effectBrowserOpen) DeskDialog(null, onDismiss = { state.effectBrowserOpen = false }) { app.absentmotion.ui.editor.effects.EffectBrowser(state) }
+        state.tutorialAnimation?.let { id ->
+            val close = { state.tutorialAnimation = null }
+            DeskDialog(stringResource(R.string.animation_title), width = 740.dp, height = 448.dp, onDismiss = close) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+                    AnimationChoices(state, setOf(id), close)
+                }
+            }
+        }
         if (state.toolOpen != 0) DeskDialog(null, onDismiss = { state.toolOpen = 0 }) { app.absentmotion.ui.editor.EditorTools(state, app.absentmotion.ui.editor.LocalEditorScope.current) }
         if (state.presetsOpen) DeskDialog(null, onDismiss = { state.presetsOpen = false }) { PresetScreen(state) }
         if (state.drawing != null && state.drawing !is PointMode) PhoneScreen(Dp.Infinity, onDismiss = { state.stepBack(); focus.clearFocus() }) { DrawingEditor(state) }
@@ -293,7 +304,7 @@ internal fun RowScope.DeskTopBar(state: EditorState, onExit: () -> Unit, menu: @
     Box(Modifier.tutorialTarget("redo")) { DeskIcon(ChromeIcons.Redo, deskShortcut(R.string.play_redo, deskKeys("Redo", DeskRedoKeys)), state.canRedo, shortcut = Shortcut.Redo) { state.redo() } }
     Box(Modifier.tutorialTarget("gear")) { DeskIcon(ChromeIcons.Gear, stringResource(R.string.topbar_project_settings)) { DeskGear.open = true } }
     ShortcutMenuBox(Shortcut.Export) { Hint(deskShortcut(R.string.desk_export, deskKeys("Export", "${DeskMod}E"))) {
-        Box(Modifier.padding(start = 8.dp, end = 2.dp).height(32.dp).tutorialTarget("export").clip(RoundedCornerShape(8.dp)).background(Am.Accent).clickable { state.playing = false; state.exportOpen = true }.padding(horizontal = 16.dp), Alignment.Center) {
+        Box(Modifier.padding(start = 8.dp, end = 2.dp).height(32.dp).tutorialTarget("export").tutorialGuard().clip(RoundedCornerShape(8.dp)).background(Am.Accent).clickable { state.playing = false; state.exportOpen = true }.padding(horizontal = 16.dp), Alignment.Center) {
             Text(stringResource(R.string.desk_export), color = Am.OnAccent, fontSize = 13.sp, fontWeight = FontWeight.Medium)
         }
     } }
@@ -319,13 +330,13 @@ private fun DeskTransport(state: EditorState, modifier: Modifier) {
             }
             if (skips) DeskIcon(ChromeIcons.SkipBack, deskShortcut(R.string.desk_start, deskKeys("GoStart", "Home")), size = 32.dp, shortcut = Shortcut.GoStart) { state.playing = false; state.frame = 0 }
             DeskIcon(DrawingIcons.Prev, deskShortcut(R.string.desk_previous_frame, deskKeys("PreviousFrame", "←")), size = 32.dp, shortcut = Shortcut.PreviousFrame) { state.playing = false; state.stepTo(state.playheadFrame - 1) }
-            PlaybackControl(state, Modifier.size(32.dp), desktop = true)
+            PlaybackControl(state, Modifier.size(32.dp).tutorialTarget("play"), desktop = true)
             DeskIcon(DrawingIcons.Next, deskShortcut(R.string.desk_next_frame, deskKeys("NextFrame", "→")), size = 32.dp, shortcut = Shortcut.NextFrame) { state.playing = false; state.stepTo(state.playheadFrame + 1) }
             if (skips) DeskIcon(ChromeIcons.SkipForward, deskShortcut(R.string.desk_end, deskKeys("GoEnd", "End")), size = 32.dp, shortcut = Shortcut.GoEnd) { state.playing = false; state.parkAtEnd() }
             if (loop) DeskIcon(ChromeIcons.PlayRepeat, stringResource(R.string.desk_loop), active = state.settings.loopingPlay, size = 32.dp) { state.settings.loopingPlay = !state.settings.loopingPlay }
             Row(if (centred) Modifier.weight(1f) else Modifier, Arrangement.End, Alignment.CenterVertically) {
                 Box(Modifier.size(32.dp), Alignment.Center) { Hint(stringResource(R.string.a11y_animate)) { AnimateButton(state, Modifier) } }
-                Box(Modifier.size(32.dp), Alignment.Center) { Hint(stringResource(R.string.transition_title)) { TransitionButton(state, Modifier, compact = true) } }
+                Box(Modifier.size(32.dp), Alignment.Center) { Hint(stringResource(R.string.transition_title)) { TransitionButton(state, Modifier.tutorialTarget("transition"), compact = true) } }
                 if (steps) DeskIcon(ChromeIcons.Minus, stringResource(R.string.a11y_zoom_out), size = 32.dp) { state.zoomStep(false) }
                 if (fit) Hint(stringResource(R.string.desk_fit)) {
                     Box(Modifier.height(32.dp).widthIn(min = 48.dp).clip(RoundedCornerShape(6.dp)).clickable { state.resetCanvasView() }.padding(horizontal = 6.dp), Alignment.Center) {
@@ -351,7 +362,7 @@ private fun DeskInspector(state: EditorState, library: AddLibrary, modifier: Mod
         Row(Modifier.fillMaxWidth().height(44.dp).padding(start = 8.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             if (state.selectedId != null && state.panel == EditorPanel.EditText) Box(Modifier.tutorialTarget("back")) { DeskIcon(ChromeIcons.Back, stringResource(R.string.topbar_back)) { state.stepBack() } }
             else if (layer != null && !MultiSelect.active) Icon(deskLayerIcon(layer), null, Modifier.padding(start = 4.dp).size(20.dp), tint = Am.OnDarkDim)
-            if (layer != null && !MultiSelect.active) key(layer.id) { DeskNameField(layer.shownName(), Modifier.weight(1f).padding(horizontal = 2.dp), state) { state.renameLayer(layer.id, it) } }
+            if (layer != null && !MultiSelect.active) key(layer.id) { DeskNameField(layer.shownName(), Modifier.weight(1f).padding(horizontal = 2.dp), state, clearable = layer.label.isNotBlank()) { state.renameLayer(layer.id, it) } }
             else Text(
                 if (MultiSelect.active) pluralStringResource(R.plurals.structure_layers_selected, MultiSelect.ids.size, MultiSelect.ids.size.toString()) else layer?.label ?: stringResource(R.string.desk_inspector),
                 Modifier.weight(1f).padding(horizontal = 8.dp), color = Am.OnDark, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis,

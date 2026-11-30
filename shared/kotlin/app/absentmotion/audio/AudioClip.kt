@@ -87,9 +87,10 @@ internal class AudioClip(layer: Layer, val uri: String, private val track: Layer
 
     private fun nestedSpan(t0: Double, n: Int, dt: Double, after: Int): Span? {
         val source = track ?: return null
-        var from = after
-        while (from < n && source.timeAt(t0 + from * dt, true, false) == null) from++
-        if (from >= n) return null
+        var from = maxOf(after, (ceil((startMs - t0) / dt) - 1).toInt())
+        val until = minOf(n.toDouble(), ceil((endMs - t0) / dt) + 1).toInt()
+        while (from < until && source.timeAt(t0 + from * dt, true, false) == null) from++
+        if (from >= until) return null
         val at = t0 + from * dt
         val local = source.timeAt(at, true, false)!!
         val raw = timing.mediaMs(local.ms - gainLayer.startTime)

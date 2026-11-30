@@ -55,14 +55,17 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.boundsInParent
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalConfiguration
@@ -256,7 +259,7 @@ private class TourDriver(
 
     fun facts(): TourFacts = tourFacts(editor, true).let { facts ->
         notes = maxOf(notes, facts.undoMark)
-        facts.copy(held = held, undoMark = notes)
+        facts.copy(held = held || Tutorial.pointerHeld, undoMark = notes)
     }
 
     private fun settle() {
@@ -289,6 +292,12 @@ private class TourDriver(
     }
 
     fun next() {
+        if (app.absentmotion.ui.adaptive.deskLayout) when (tour.step.id) {
+            "easing" -> editor.easingOpen = false
+            "effect" -> editor.effectBrowserOpen = false
+            "motion" -> editor.tutorialAnimation = null
+            "export" -> editor.exportOpen = false
+        }
         tour.next()
         settle()
         feed()
@@ -342,8 +351,9 @@ private fun TourRunner(tour: Tour, editor: EditorState, settings: AppSettings, o
     SideEffect { Tutorial.shut = shut }
     DisposableEffect(driver) { onDispose { Tutorial.shut = null } }
     val holes = (marks + allowed).distinct()
-    val cardHole = if (view.step.union) marks.reduceOrNull { a, b -> Area(minOf(a.left, b.left), minOf(a.top, b.top), maxOf(a.right, b.right), maxOf(a.bottom, b.bottom)) } else marks.firstOrNull()
-    val passBack = view.free || view.allowed.any { it == "back" || it.startsWith("add_") }
+    val cardAreas = if (app.absentmotion.platform.PlatformFeatures.desktop) holes else marks
+    val cardHole = if (view.step.union) cardAreas.reduceOrNull { a, b -> Area(minOf(a.left, b.left), minOf(a.top, b.top), maxOf(a.right, b.right), maxOf(a.bottom, b.bottom)) } else marks.firstOrNull()
+    val passBack = view.free || view.allowed.any { it == "back" || it == "export_close" || it == "effect_browser_close" || it.startsWith("add_") }
     BackHandler(enabled = !passBack && !app.absentmotion.platform.PlatformFeatures.desktop, onBack = onExit)
     Box(Modifier.fillMaxSize().onGloballyPositioned { c -> c.positionInWindow().let { frame = Area(it.x, it.y, it.x + c.size.width, it.y + c.size.height) } }) {
         if (!view.free) InputGate(frame, blocked)
@@ -401,8 +411,16 @@ private fun Spotlight(
     val ox = frame?.left ?: 0f
     val oy = frame?.top ?: 0f
     val local = cardHole?.let { Area(it.left - ox, it.top - oy, it.right - ox, it.bottom - oy) }
+    val desktop = app.absentmotion.platform.PlatformFeatures.desktop
+    val pointerTarget = marks.firstOrNull()?.area?.let { Rect(it.left - ox, it.top - oy, it.right - ox, it.bottom - oy) }
+    val cardColor = Am.Field
+    val cardLine = Am.Line
+    var cardBounds by remember { mutableStateOf(Rect.Zero) }
     Layout(
-        content = card,
+        content = {
+            if (desktop) Box(Modifier.onGloballyPositioned { cardBounds = it.boundsInParent() }) { card() }
+            else card()
+        },
         modifier = Modifier.fillMaxSize().drawBehind {
             val corner = CornerRadius(6.dp.toPx())
             fun rect(a: Area) = androidx.compose.ui.geometry.RoundRect(a.left - ox, a.top - oy, a.right - ox, a.bottom - oy, corner)
@@ -437,6 +455,7 @@ private fun Spotlight(
                 }
                 drawCircle(Color.White.copy(alpha = 0.9f * seen), 5.dp.toPx(), centre)
             }
+            if (desktop && pointerTarget != null && !cardBounds.isEmpty) drawCardPointer(cardBounds, pointerTarget, cardColor, cardLine)
         },
     ) { measurables, constraints ->
         val width = constraints.maxWidth.toFloat()
@@ -447,12 +466,34 @@ private fun Spotlight(
             width - insets.getRight(this, layoutDirection) - margin, height - insets.getBottom(this) - margin,
         )
         val hole = local?.grown(6.dp.toPx())?.clampedTo(Area(0f, 0f, width, height))
-        val (region, side) = CardPlacement.region(area, hole, 8.dp.toPx(), 260.dp.toPx(), 150.dp.toPx())
+        val (region, side) = CardPlacement.region(area, hole, 8.dp.toPx(), 260.dp.toPx(), 150.dp.toPx(), preferBeside = desktop)
         val cardWidth = minOf(region.width, 420.dp.toPx()).roundToInt().coerceAtLeast(0)
         val placeable = measurables.first().measure(Constraints(maxWidth = cardWidth, maxHeight = region.height.roundToInt().coerceAtLeast(0)))
         val (x, y) = CardPlacement.position(region, side, hole, placeable.width.toFloat(), placeable.height.toFloat(), centred)
         layout(constraints.maxWidth, constraints.maxHeight) { placeable.place(x.roundToInt(), y.roundToInt()) }
     }
+}
+
+private fun DrawScope.drawCardPointer(card: Rect, target: Rect, fill: Color, line: Color) {
+    val length = 8.dp.toPx()
+    val inset = 16.dp.toPx()
+    if (card.width <= 2 * inset || card.height <= 2 * inset) return
+    val x = target.center.x.coerceIn(card.left + inset, card.right - inset)
+    val y = target.center.y.coerceIn(card.top + inset, card.bottom - inset)
+    val (base, along, tip) = when {
+        target.bottom <= card.top -> Triple(Offset(x, card.top), Offset(length, 0f), Offset(x, card.top - length))
+        target.top >= card.bottom -> Triple(Offset(x, card.bottom), Offset(length, 0f), Offset(x, card.bottom + length))
+        target.right <= card.left -> Triple(Offset(card.left, y), Offset(0f, length), Offset(card.left - length, y))
+        target.left >= card.right -> Triple(Offset(card.right, y), Offset(0f, length), Offset(card.right + length, y))
+        else -> return
+    }
+    val arrow = Path().apply {
+        moveTo(base.x - along.x, base.y - along.y)
+        lineTo(tip.x, tip.y)
+        lineTo(base.x + along.x, base.y + along.y)
+    }
+    drawPath(arrow, fill)
+    drawPath(arrow, line, style = Stroke(1.dp.toPx()))
 }
 
 @Composable

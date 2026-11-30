@@ -44,15 +44,15 @@ The first time, Android asks for permission to see your photos and videos. On An
 
 Music and sounds stored on your phone. The first time, the app asks for permission to read audio files.
 
-- **View all** opens a file picker for audio files.
+- **View all** shows all your music: **Songs** as a list, and **Albums**, **Artists** and **Folders** as tiles with their covers.
 - **From Files** opens Android's file picker, so you can take an audio file from any folder. It needs no permission.
-- **Text to Speech** turns typed text into a voice: see [Audio](@audio).
+- **Record** records your voice with the microphone and adds it at the playhead: see [Audio](@audio).
 - Tap a sound tile to hear it, and tap again to stop. Tap the **+** strip at the bottom of the tile to add it to the project at the playhead.
 - **Search music and sounds** matches the title, file name, album and artist.
 
 ## Object / Asset
 
-Seven tiles for other kinds of layers.
+Eight tiles for other kinds of layers.
 
 - **Camera** adds a camera layer that lasts the whole project. See [Camera layers and 3D](@camera-3d).
 - **Light** adds a light that shades 3D models and the pieces of 3D effects. See [Camera layers and 3D](@camera-3d).
@@ -60,6 +60,7 @@ Seven tiles for other kinds of layers.
 - **Empty Group** adds an empty group.
 - **Asset / Project** lists your saved assets, then your other projects. Tap one to insert it as a group at the playhead. An asset stays linked to its source; a project is inserted as an independent copy. See [Assets, templates and presets](@assets-templates).
 - **Import SVG** opens a file picker for `.svg` files (up to 16 MB). One shape becomes a shape layer; several become a group. A message lists what could not be imported: text, images, embedded content, animations, clipping paths, masks, filters, markers, dashed or gradient strokes and pattern fills. Gradients keep only their first and last color.
+- **Text to Speech** turns typed text into a voice: see [Audio](@audio).
 - **3D Model** opens a file picker for `.obj`, `.glb` and `.gltf` files. Pick the model's material and picture files with it if it has them. The files can total up to 256 MB, and a model with more than 50,000 triangles is shown in a simplified form.
 
 ![The Object / Asset tab: Camera, Null, Empty Group, Asset / Project, Import SVG and 3D Model (1).](img/add-object.webp)

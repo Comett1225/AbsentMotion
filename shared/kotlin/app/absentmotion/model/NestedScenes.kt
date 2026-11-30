@@ -38,7 +38,7 @@ private class NestedClock(private val layer: Layer, private val hostFps: Int) {
     }
 
     fun at(at: Double, quantize: Boolean): SceneTime {
-        layer.pickedFrame(at, hostFps)?.let { return SceneTime(floor((2 * it + 1) * 500.0 / scene.fps), 0.0) }
+        if (picks) layer.pickedFrame(at, hostFps)?.let { return SceneTime(floor((2 * it + 1) * 500.0 / scene.fps), 0.0) }
         val local = (if (quantize) layer.steppedMs(at) else at) - origin
         if (method == "off") return SceneTime(local * speed, speed)
         if (method == "blank") return if (local < sceneEnd) SceneTime(if (quantize) nearest(local) else local) else SceneTime(-1.0, 0.0)
@@ -91,19 +91,21 @@ internal fun Layer.nestedHostTime(inner: Double, hostFps: Int): Double =
 
 internal class LayerTrack(val layer: Layer, val scene: Scene, val parents: List<Pair<Layer, Int>>) {
     private val clocks = parents.map { (parent, fps) -> NestedClock(parent, fps) }
+    private val levels = parents.map { it.first } + layer
+    private val starts = DoubleArray(levels.size) { levels[it].startTime.toDouble() }
+    private val ends = DoubleArray(levels.size) { if (levels[it].hidden) Double.NEGATIVE_INFINITY else levels[it].endTime + 1.0 }
     val startMs: Int get() = parents.firstOrNull()?.first?.startTime ?: layer.startTime
     val endMs: Int get() = (parents.firstOrNull()?.first?.endTime ?: layer.endTime) + 1
 
     fun timeAt(rootMs: Double, activeOnly: Boolean, quantize: Boolean = true): SceneTime? {
         var time = SceneTime(rootMs)
         for (i in parents.indices) {
-            val parent = parents[i].first
-            if (activeOnly && (parent.hidden || time.ms < parent.startTime || time.ms >= parent.endTime + 1.0)) return null
+            if (activeOnly && (time.ms < starts[i] || time.ms >= ends[i])) return null
             val next = clocks[i].at(time.ms, quantize)
             if (activeOnly && next.ms < 0) return null
             time = SceneTime(next.ms, time.rate * next.rate)
         }
-        if (activeOnly && (layer.hidden || time.ms < layer.startTime || time.ms >= layer.endTime + 1.0)) return null
+        if (activeOnly && (time.ms < starts[parents.size] || time.ms >= ends[parents.size])) return null
         return time
     }
 }

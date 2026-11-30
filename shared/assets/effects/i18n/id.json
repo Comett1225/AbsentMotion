@@ -8411,6 +8411,13 @@
     },
     "span": {
      "label": "Regangan"
+    },
+    "style": {
+     "label": "Gaya",
+     "options": [
+      "Klasik",
+      "Standar"
+     ]
     }
    }
   },

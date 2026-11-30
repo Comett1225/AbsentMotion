@@ -309,7 +309,7 @@
     <string name="settings_advanced_open">Advanced settings</string>
     <string name="settings_summary_customization">Theme, color and font</string>
     <string name="settings_summary_editor">Layer length, vibration and emoji</string>
-    <string name="settings_summary_playback">Preview quality and preview copies</string>
+    <string name="settings_summary_playback">Preview quality and proxies</string>
     <string name="settings_summary_projects">Import, export folders and mobile data</string>
     <string name="settings_summary_ai">Speech, cut-out and AI models</string>
     <string name="settings_summary_backup">Back up and restore projects</string>
@@ -534,6 +534,12 @@
     <string name="library_font_black">Black</string>
     <string name="home_create_project_failed">Could not create the project. Free some storage space.</string>
     <string name="home_import_failed">Import Failed\n%1$s</string>
+    <string name="home_import_project_row">Import project (XML, .absproj)</string>
+    <string name="home_import_asset_row">Import asset (XML, .absproj)</string>
+    <string name="home_import_pill_one">Imported %1$s</string>
+    <string name="home_import_pill_all">%1$s imported</string>
+    <string name="home_import_pill_partial">%1$s of %2$s imported</string>
+    <string name="home_import_pill_failure">%1$s: %2$s</string>
     <string name="home_save_project_failed">Could not save the project. Free some storage space.</string>
     <string name="home_collect_unreadable_project">Could not read this project.</string>
     <string name="home_collect_already_kept">All media is already kept in the project.</string>
@@ -968,6 +974,7 @@
     <string name="export_storage_not_enough">This export needs about %1$s but only %2$s is free. Free up some storage or pick a smaller size.</string>
     <string name="export_storage_low">Storage is almost full: about %1$s will be left after this export.</string>
     <string name="export_storage_full">The phone ran out of storage during the export. The unfinished file was removed.</string>
+    <string name="export_storage_full_computer">The computer ran out of storage during the export. The unfinished file was removed.</string>
 
     <string name="export_thermal_warm">Your phone is getting warm. The export goes a little slower to keep it cool.</string>
     <string name="export_thermal_hot">Your phone is hot. The export slows down to let it cool.</string>
@@ -1027,6 +1034,8 @@
     <string name="export_error_draw_still">The engine could not draw the frame</string>
     <string name="export_error_no_sound">This project has no sound to export. Add music, a sound or a video with sound first.</string>
     <string name="export_error_create">Cannot create %1$s in %2$s</string>
+    <string name="export_error_folder">Cannot create the export folder %1$s or write to it.</string>
+    <string name="export_error_windows_folder_access">Windows denied access to %1$s. Controlled Folder Access (ransomware protection) may be blocking AbsentMotion. Try choosing Downloads as the export folder.</string>
     <string name="export_error_write">Cannot write %1$s</string>
     <string name="export_error_mp3_settings">The MP3 encoder cannot use %1$s Hz at %2$s kbps</string>
     <string name="export_error_mp3">The MP3 encoder failed</string>
@@ -1361,6 +1370,7 @@
     <string name="play_pause">Pause</string>
     <string name="play_play">Play</string>
     <string name="play_skip_forward">Skip forward</string>
+    <string name="play_jump_back">Tap to go back to %1$s</string>
     <string name="play_copy_paste">Copy and paste</string>
     <string name="play_preview_mode">Preview mode</string>
     <string name="point_drag_to_move">Drag to move the point</string>
@@ -1492,6 +1502,10 @@
     <string name="voice_making">Making the voice…</string>
     <string name="voice_preview">Preview</string>
     <string name="voice_add">Add</string>
+    <string name="audio_record">Record</string>
+    <string name="audio_record_retake">Retake</string>
+    <string name="audio_record_permission">Allow microphone access to record audio.</string>
+    <string name="audio_record_failed">Could not record audio.</string>
     <string name="volume_audio_effects">Audio Effects</string>
     <string name="volume_audio_effects_count">Audio Effects (%1$s)</string>
     <string name="volume_volume">Volume</string>
@@ -2307,11 +2321,20 @@
     <string name="tilt_z_rotation">Z ROTATION</string>
     <string name="preview_full_blur">Full\nBlur</string>
     <string name="preview_fast_blur">Fast\nBlur</string>
-    <string name="settings_preview_copies">Use preview copies of large videos</string>
+    <string name="settings_auto_proxies">Make proxies of large videos</string>
     <string name="settings_background_preview">Pre-render the preview while idle</string>
-    <string name="settings_clear_preview_copies">Clear preview copies</string>
-    <string name="settings_clear_preview_title">Clear preview copies?</string>
-    <string name="settings_clear_preview_text">Preview copies are rebuilt when a project needs them.</string>
+    <string name="settings_proxy_size">Proxy size</string>
+    <string name="settings_proxy_360" translatable="false">360p</string>
+    <string name="settings_proxy_540" translatable="false">540p</string>
+    <string name="settings_proxy_720" translatable="false">720p</string>
+    <string name="settings_delete_proxies">Delete proxies</string>
+    <string name="settings_delete_proxies_title">Delete proxies?</string>
+    <string name="menu_create_proxy">Create proxy</string>
+    <string name="menu_remove_proxy">Remove proxy</string>
+    <string name="menu_create_all_proxies">Create proxies for all videos</string>
+    <string name="preview_proxy">Proxy</string>
+    <string name="preview_original">Original</string>
+    <string name="preview_use_proxies">Use proxies</string>
     <string name="settings_delete_model_title">Delete %1$s?</string>
     <string name="settings_delete_model_text">It can be downloaded again later.</string>
     <string name="preset_numbered">Preset %1$s</string>
@@ -2607,28 +2630,28 @@
     <string name="desk_update_install_restart">Install and restart</string>
     <string name="desk_update_closing_body">Your project is saved first. AbsentMotion closes, installs the update and opens again.</string>
     <string name="desk_update_failed_last">The last update was not installed (%1$s). The version you had is still here.</string>
-    <string name="desk_tour_screen_body">The library with your media is on the left, the preview is in the middle and the inspector on the right edits the selected layer. The timeline below gives every layer its own row.</string>
-    <string name="desk_tour_picture_body">Open Media in the library and click a picture, or drag one into the preview. No picture handy? Click Do it for me.</string>
+    <string name="desk_tour_screen_body">The library is on the left, the inspector is on the right, and the timeline runs along the bottom. The preview is in the middle.</string>
+    <string name="desk_tour_picture_body">Open Media in the library. Click a picture there, or click From Files to choose one from your computer.</string>
     <string name="desk_tour_gestures_title">Move it with the mouse</string>
-    <string name="desk_tour_gestures_body">Drag the picture in the preview to move it and drag a corner to resize it. Hold Alt and scroll to scale it, add Shift to rotate it.</string>
-    <string name="desk_tour_timeline_body">Click or drag in the timeline ruler to move through time, or press Space to play. The vertical line is the playhead.</string>
-    <string name="desk_tour_split_body">Click the ruler to put the playhead on the clip, then click Split in the inspector to cut it.</string>
-    <string name="desk_tour_text_body">Open Text in the library and click Text. Type a short word and click ✓ in the inspector.</string>
-    <string name="desk_tour_keyframes_body">Open Transform in the inspector and click ◆ to add a keyframe. Click the ruler to move the playhead, then drag the pad to move the layer.</string>
-    <string name="desk_tour_easing_body">Click the ruler to put the playhead between your two keyframes, then click the curve button under ◆.</string>
-    <string name="desk_tour_effect_body">Open Effects, click Add effect and pick one. Then drag one of its sliders.</string>
-    <string name="desk_tour_motion_body">Click the round Animate button below the preview and pick an In, Out or Loop animation.</string>
-    <string name="desk_tour_sound_body">Open Audio in the library and click a sound.</string>
+    <string name="desk_tour_gestures_body">Drag the selected picture in the preview to move it. Drag a corner handle to resize it.</string>
+    <string name="desk_tour_timeline_body">Click or drag along the ruler at the top of the timeline, or click Play below the preview. The vertical line is the playhead.</string>
+    <string name="desk_tour_split_body">Click the ruler above the middle of the selected clip, then click Split in the inspector on the right.</string>
+    <string name="desk_tour_text_body">Click Text on the left rail, then click the Text tile in the library. Type a short word and click the check mark in the inspector.</string>
+    <string name="desk_tour_keyframes_body">Click Transform in the inspector, then click the diamond to add a keyframe. Move the playhead later in the same clip and drag the Move pad.</string>
+    <string name="desk_tour_easing_body">Click the ruler between the two keyframes, then click the curve button below the diamond. Drag a handle on the curve, then click the back arrow.</string>
+    <string name="desk_tour_effect_body">Click Effects in the inspector, then Add Effect. Search for Vignette, click its tile, and drag one of its value rulers in the inspector.</string>
+    <string name="desk_tour_motion_body">Click the round Animate button below the preview. Click In, Out, or Loop, then click an animation tile.</string>
+    <string name="desk_tour_sound_body">Click Audio on the left rail. Click a sound in the library, or click From Files to choose one.</string>
     <string name="desk_tour_undo_body">Undo and Redo are at the top of the editor. Try Undo, then Redo.</string>
-    <string name="desk_tour_safety_body">Your project saves by itself. The gear button opens the project settings, where Version history brings back earlier versions. Backups are in Settings on the home screen.</string>
-    <string name="desk_tour_export_body">Click Export to choose the format and size. You do not have to export now.</string>
+    <string name="desk_tour_safety_body">Your project saves automatically. The gear opens Project Settings, where Earlier versions lets you restore a previous version. Backups are in Settings on the home screen.</string>
+    <string name="desk_tour_export_body">Click Export at the top right to see the export options.</string>
     <string name="desk_tour_hint_select">First click a clip in the timeline to select it.</string>
     <string name="desk_tour_hint_tools">Click the arrow in the inspector to go back to the tools.</string>
-    <string name="desk_tour_hint_second_keyframe">Now click the ruler a little further along, then drag the pad.</string>
+    <string name="desk_tour_hint_second_keyframe">Click the ruler a little later in the same clip, then drag the Move pad.</string>
     <string name="desk_tour_hint_between">First click the ruler to put the playhead between the keyframes.</string>
-    <string name="desk_tour_hint_slider">Now drag one of its sliders. Tip: double-click a number to type an exact value.</string>
-    <string name="desk_tour_hint_effect_back">Open Effects again and drag one of your effect\'s sliders.</string>
-    <string name="desk_tour_hint_export_close">Have a look, then close the export window.</string>
+    <string name="desk_tour_hint_slider">Drag one of the effect’s value rulers left or right.</string>
+    <string name="desk_tour_hint_effect_back">Open Effects again to adjust the effect.</string>
+    <string name="desk_tour_hint_export_close">Click the × in the upper-right corner of the export window to return to the editor.</string>
     <string name="desk_tutorial_page">Tutorial</string>
     <string name="desk_tutorial_page_note">A short tour in a practice project. Your own projects stay untouched.</string>
     <string name="desk_welcome_title">Welcome to AbsentMotion</string>
@@ -3002,6 +3025,7 @@
     <string name="project_link_qr_picture">QR from a picture</string>
     <string name="tools_importer">Alight Motion importer</string>
     <string name="tools_importer_about">Import projects from links and QR codes</string>
+    <string name="media_fill_select">Select media</string>
     <string name="media_fill_fill">Fill</string>
     <string name="media_fill_fit">Fit</string>
     <string name="media_fill_stretch">Stretch</string>

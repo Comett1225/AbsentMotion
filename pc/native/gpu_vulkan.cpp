@@ -10,6 +10,7 @@ static void* OpenVulkan() { void* library = dlopen("libvulkan.so.1", RTLD_NOW | 
 static void* VulkanSymbol(void* library, const char* name) { return dlsym(library, name); }
 static void CloseVulkan(void* library) { dlclose(library); }
 #endif
+#include <cstdio>
 #include <cstdlib>
 #include <vector>
 #include "include/gpu/ganesh/GrDirectContext.h"
@@ -18,6 +19,24 @@ static void CloseVulkan(void* library) { dlclose(library); }
 #include "include/gpu/vk/VulkanExtensions.h"
 #include "src/gpu/GpuTypesPriv.h"
 #include "src/gpu/vk/vulkanmemoryallocator/VulkanMemoryAllocatorPriv.h"
+
+static std::string DriverText(const VkPhysicalDeviceProperties& props) {
+    const uint32_t v = props.driverVersion;
+    char text[400];
+    if (props.vendorID == 0x10DE) {
+        snprintf(text, sizeof(text), "%s (Vulkan %u.%u, driver %u.%u)", props.deviceName, VK_API_VERSION_MAJOR(props.apiVersion),
+                 VK_API_VERSION_MINOR(props.apiVersion), (v >> 22) & 0x3ff, (v >> 14) & 0xff);
+#ifdef _WIN32
+    } else if (props.vendorID == 0x8086) {
+        snprintf(text, sizeof(text), "%s (Vulkan %u.%u, driver %u.%u)", props.deviceName, VK_API_VERSION_MAJOR(props.apiVersion),
+                 VK_API_VERSION_MINOR(props.apiVersion), v >> 14, v & 0x3fff);
+#endif
+    } else {
+        snprintf(text, sizeof(text), "%s (Vulkan %u.%u, driver %u.%u.%u)", props.deviceName, VK_API_VERSION_MAJOR(props.apiVersion),
+                 VK_API_VERSION_MINOR(props.apiVersion), VK_API_VERSION_MAJOR(v), VK_API_VERSION_MINOR(v), VK_API_VERSION_PATCH(v));
+    }
+    return text;
+}
 
 struct VulkanGpu : DesktopGpu {
     void* library = nullptr;
@@ -69,6 +88,7 @@ struct VulkanGpu : DesktopGpu {
         VkPhysicalDevice physical = VK_NULL_HANDLE;
         uint32_t family = UINT32_MAX;
         int best = std::getenv("AM_VULKAN_CPU") ? 4 : 3;
+        VkPhysicalDeviceProperties picked{};
         for (auto candidate : devices) {
             VkPhysicalDeviceProperties props{};
             properties(candidate, &props);
@@ -85,11 +105,13 @@ struct VulkanGpu : DesktopGpu {
                     physical = candidate;
                     family = i;
                     best = rank;
+                    picked = props;
                     break;
                 }
             }
         }
         if (!physical) return false;
+        name = DriverText(picked);
         float priority = 1;
         VkDeviceQueueCreateInfo queueInfo = {VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO};
         queueInfo.queueFamilyIndex = family;

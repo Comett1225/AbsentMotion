@@ -8411,6 +8411,13 @@
     },
     "span": {
      "label": "Uitrekken"
+    },
+    "style": {
+     "label": "Stijl",
+     "options": [
+      "Klassiek",
+      "Standaard"
+     ]
     }
    }
   },

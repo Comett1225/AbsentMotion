@@ -58,7 +58,7 @@ internal fun PreviewModePanel(state: EditorState, modifier: Modifier = Modifier)
     val selected = state.selectedId != null || MultiSelect.ids.isNotEmpty()
     val cameraToggle = state.cameraMode || state.scene.layers.any { it.kind == "camera" }
     BoxWithConstraints(modifier.width(55.dp).fillMaxHeight().background(PanelBg).pointerInput(Unit) {}) {
-    val tight = maxHeight < 127.dp + 36.dp * 7
+    val tight = maxHeight < 127.dp + 36.dp * 8
     Column(Modifier.fillMaxSize().then(if (tight) Modifier.verticalScroll(rememberScrollState()) else Modifier)) {
         val cell = if (tight) Modifier.height(36.dp) else Modifier.weight(1f)
         ModeCell(cell, true, { state.pixelMode = !state.pixelMode }, stringResource(R.string.a11y_pixel_preview)) { PixelIcon(state.pixelMode) }
@@ -69,6 +69,10 @@ internal fun PreviewModePanel(state: EditorState, modifier: Modifier = Modifier)
         val quality = state.settings.previewQuality
         ModeCell(cell, true, { state.settings.previewQuality = PreviewQuality.entries[(quality.ordinal + 1) % PreviewQuality.entries.size] }) {
             Text(stringResource(quality.label), color = if (quality == PreviewQuality.Full) Color.White else Am.Accent, fontSize = deskSp(10f), maxLines = 1)
+        }
+        val proxies = state.settings.useProxies
+        ModeCell(cell, true, { state.settings.useProxies = !proxies }, stringResource(R.string.preview_use_proxies)) {
+            Text(stringResource(if (proxies) R.string.preview_proxy else R.string.preview_original), color = if (proxies) Am.Accent else Color.White, fontSize = deskSp(10f), maxLines = 1)
         }
         val fullBlur = state.settings.fullMotionBlur
         ModeCell(cell, true, { state.settings.fullMotionBlur = !fullBlur }) {

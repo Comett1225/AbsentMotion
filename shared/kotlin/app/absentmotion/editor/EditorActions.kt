@@ -176,12 +176,16 @@ internal fun Scene.navigationStops(layer: Layer?, scope: KeyScope? = null): List
 private fun EditorState.stops(): List<Int> = scene.navigationStops(selected, keyScope)
 
 fun EditorState.skipBack() {
+    val from = playheadFrame
     frame = stops().lastOrNull { it < frame } ?: frame
+    jumpedFrom(from)
 }
 
 fun EditorState.skipForward() {
+    val from = playheadFrame
     val next = stops().firstOrNull { it > frame }
     if (next == null || next >= scene.lastFrame) parkAtEnd() else frame = next
+    jumpedFrom(from)
 }
 
 fun EditorState.resetTransform(tabs: List<Int>) {

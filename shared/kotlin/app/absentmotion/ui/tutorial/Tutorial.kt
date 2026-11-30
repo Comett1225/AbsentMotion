@@ -7,6 +7,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.positionInWindow
@@ -29,6 +31,7 @@ object Tutorial {
     internal var listener: ((Boolean) -> Unit)? = null
     internal val anchors = mutableStateMapOf<String, Rect>()
     internal var shut by mutableStateOf<List<Area>?>(null)
+    internal var pointerHeld by mutableStateOf(false)
     internal val regions = mutableStateMapOf<String, () -> List<Rect>>()
     private val owners = HashMap<String, Any>()
     var fontScale: Float? = null
@@ -67,6 +70,19 @@ object Tutorial {
 fun Modifier.tutorialTarget(id: String?): Modifier = if (id == null || Tutorial.tour == null) this else this then TargetElement(id)
 
 fun Modifier.tutorialGuard(any: Boolean = false): Modifier = if (Tutorial.tour == null) this else this then GuardElement(any)
+
+internal fun Modifier.tutorialPointer(): Modifier {
+    val tour = Tutorial.tour ?: return this
+    return pointerInput(tour) {
+        try {
+            awaitPointerEventScope {
+                while (true) Tutorial.pointerHeld = awaitPointerEvent(PointerEventPass.Initial).changes.any { it.pressed }
+            }
+        } finally {
+            Tutorial.pointerHeld = false
+        }
+    }
+}
 
 fun Modifier.tutorialRegion(id: String, local: () -> List<Rect>): Modifier = if (Tutorial.tour == null) this else this then RegionElement(id, local)
 
@@ -110,15 +126,26 @@ private data class TargetElement(val id: String) : ModifierNodeElement<TargetNod
         if (node.id == id) return
         Tutorial.forget(node.id, node)
         node.id = id
+        node.publish()
     }
 }
 
 private class TargetNode(var id: String) : Modifier.Node(), GlobalPositionAwareModifierNode {
+    private var coordinates: LayoutCoordinates? = null
+
     override fun onGloballyPositioned(coordinates: LayoutCoordinates) {
-        if (coordinates.isAttached) Tutorial.place(id, this, coordinates.boundsInWindow())
+        this.coordinates = coordinates
+        publish()
     }
 
-    override fun onDetach() = Tutorial.forget(id, this)
+    fun publish() {
+        coordinates?.takeIf { it.isAttached }?.let { Tutorial.place(id, this, it.boundsInWindow()) }
+    }
+
+    override fun onDetach() {
+        coordinates = null
+        Tutorial.forget(id, this)
+    }
 }
 
 private data class GuardElement(val any: Boolean) : ModifierNodeElement<GuardNode>() {

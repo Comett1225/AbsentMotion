@@ -182,12 +182,14 @@ internal fun rememberObjectImport(state: EditorState): ObjectImport {
 @Composable
 internal fun ObjectPage(state: EditorState, modifier: Modifier) {
     var picking by remember { mutableStateOf(false) }
+    var speaking by remember { mutableStateOf(false) }
     val import = rememberObjectImport(state)
-    Swap(picking, modifier, rise = 0.dp) { if (picking) ElementPicker(state, Modifier.fillMaxSize()) else ObjectTiles(state, import.reading, { picking = true }, import.svg, import.model) }
+    Swap(picking, modifier, rise = 0.dp) { if (picking) ElementPicker(state, Modifier.fillMaxSize()) else ObjectTiles(state, import.reading, { picking = true }, import.svg, import.model) { speaking = true } }
+    if (speaking) VoiceSheet(state) { speaking = false }
 }
 
 @Composable
-private fun ObjectTiles(state: EditorState, reading: Boolean, pick: () -> Unit, importSvg: () -> Unit, importModel: () -> Unit) = BoxWithConstraints {
+private fun ObjectTiles(state: EditorState, reading: Boolean, pick: () -> Unit, importSvg: () -> Unit, importModel: () -> Unit, speak: () -> Unit) = BoxWithConstraints {
     val tile = Modifier.size(minOf(70.dp, (maxWidth - 44.dp) / 4), 80.dp)
     Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -200,6 +202,7 @@ private fun ObjectTiles(state: EditorState, reading: Boolean, pick: () -> Unit, 
             ObjectTile(stringResource(R.string.structure_asset_project), ChromeIcons.AssetProject, tile, onClick = pick)
             ObjectTile(stringResource(R.string.structure_import_svg), ChromeIcons.ImportSvg, tile, enabled = !reading, onClick = importSvg)
             ObjectTile(stringResource(R.string.structure_3d_model), ChromeIcons.Model3d, tile, enabled = !reading, onClick = importModel)
+            ObjectTile(stringResource(R.string.text_to_speech), ChromeIcons.Captions, tile, onClick = speak)
         }
     }
 }

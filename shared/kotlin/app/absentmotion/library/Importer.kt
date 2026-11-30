@@ -108,8 +108,10 @@ class Importer(
     private val access: MediaAccess = MediaAccess.Unlimited,
     private val limits: ImportLimits = ImportLimits(),
     private val fonts: File? = null,
+    private val asElement: Boolean? = null,
 ) {
     fun import(open: () -> InputStream?): List<ImportReport> = try {
+        CrashLogs.note("import")
         fun stream() = open() ?: throw ImportFailed(txt(R.string.library_err_no_data))
         val head = stream().use { it.readAtMost(4096) }
         if (head.size >= 2 && head[0] == 'P'.code.toByte() && head[1] == 'K'.code.toByte()) fromPackage(::stream)
@@ -238,7 +240,7 @@ class Importer(
             scenes.indices.mapTo(saved) { add(ids[it], check(scenes[it]).let { root -> if (renamedFonts.isEmpty()) root else root.mapFonts(renamedFonts) }, moved[it]) }
             ids.forEach { File(store.mediaDir(it), ImportMarker).delete(); store.mediaDir(it).delete() }
             val shared = community?.takeIf { saved.size == 1 }?.let { CommunityInfo.read(it, communityFiles) }
-            return if (!ours) saved.map { if (it.element || bare) it else it.copy(template = true) }
+            return if (!ours) saved.map { if (asElement != null || it.element || bare) it else it.copy(template = true) }
                 else saved.map { it.copy(community = shared, bundledEffects = bundledEffects) }
         } catch (t: Throwable) {
             ids.forEach { store.mediaDir(it).deleteRecursively() }
@@ -320,7 +322,12 @@ class Importer(
 
     private fun add(id: String, root: XmlNode, moved: Map<String, String>, sections: List<Pair<UiText, List<UiText>>> = emptyList()): ImportReport {
         try {
-            var scene = relink(Scene(uniqueLayerIds(root.mapMediaUris { moved[it] ?: access.imported(it) })))
+            val target = when {
+                asElement == true -> root.with("type", "element")
+                asElement == false && root["type"] in setOf("element", "preset") -> root.with("type", null)
+                else -> root
+            }
+            var scene = relink(Scene(uniqueLayerIds(target.mapMediaUris { moved[it] ?: access.imported(it) })))
             val migrated = migration?.migrate(scene)
             if (migrated != null) scene = migrated.scene
             if (scene.title.isBlank()) scene = scene.withTitle(AppText.get(R.string.library_imported_project))
@@ -501,7 +508,7 @@ class Importer(
             return total
         }
 
-        fun forApp(context: Context, store: ProjectStore): Importer {
+        fun forApp(context: Context, store: ProjectStore, asElement: Boolean? = null): Importer {
             val catalog = EffectCatalog.read(context)
             val fonts = FontLibrary(context)
             return Importer(
@@ -513,6 +520,7 @@ class Importer(
                 relink = { MediaRelink.relink(context, it) },
                 migration = EffectMigration.read(context, catalog),
                 fonts = File(context.filesDir, "fonts/imported"),
+                asElement = asElement,
             )
         }
     }

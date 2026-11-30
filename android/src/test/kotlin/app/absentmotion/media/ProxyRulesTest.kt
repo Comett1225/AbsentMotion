@@ -8,6 +8,18 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ProxyRulesTest {
+    @Test fun proxySizeFollowsTheChosenShortSideAndCreateProxyAlwaysShrinks() {
+        assertEquals(640 to 360, ProxyRules.size(3840, 2160, 360))
+        assertEquals(1280 to 720, ProxyRules.size(3840, 2160, 720))
+        assertEquals(ProxyRules.size(3840, 2160), ProxyRules.size(3840, 2160, ProxyRules.SHORT_SIDE))
+        assertEquals(1920 to 1080, ProxyRules.size(1920, 1080, 360))
+        assertEquals(640 to 360, ProxyRules.size(1920, 1080, 360, always = true))
+        assertEquals(720 to 1280, ProxyRules.size(1080, 1920, 720, always = true))
+        assertEquals(640 to 360, ProxyRules.size(640, 360, 720, always = true))
+        assertTrue(ProxyRules.bytes(1920, 1080, 30, 60_000_000, 360, always = true) < ProxyRules.bytes(1920, 1080, 30, 60_000_000))
+        assertEquals(listOf(360, 540, 720), ProxyRules.SHORT_SIDES)
+    }
+
     @Test fun onlyVideosAbove1080pOrWithLongGopsGetACopy() {
         assertFalse(ProxyRules.needed(1920, 1080, 1_000_000, hdr = false))
         assertFalse(ProxyRules.needed(1080, 1920, 1_000_000, hdr = false))

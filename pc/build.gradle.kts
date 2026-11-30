@@ -131,6 +131,7 @@ compose.desktop {
             if (macArch != null) jvmArgs += listOf("ffmpeg", "ffprobe").map { "-Dam.$it=\$APPDIR/resources/$it" }
             macOS {
                 bundleID = "app.absentmotion.desktop"
+                minimumSystemVersion = "11.0"
                 iconFile.set(file("../macos/AbsentMotion.icns"))
                 infoPlist {
                     extraKeysRawXml = "<key>NSCameraUsageDescription</key><string>AbsentMotion uses the camera to take photos and record videos for your project.</string><key>NSMicrophoneUsageDescription</key><string>AbsentMotion uses the microphone to record sound with your videos.</string><key>NSLocalNetworkUsageDescription</key><string>AbsentMotion uses your Wi-Fi to send projects between your phone and this computer.</string>"
@@ -189,6 +190,11 @@ val setupStub = tasks.register<Exec>("setupStub") {
 if (isWindows) tasks.withType<org.jetbrains.compose.desktop.application.tasks.AbstractJPackageTask>().configureEach {
     dependsOn(setupStub)
     freeArgs.addAll("--app-content", setupDir.get().file("AbsentMotionSetup.exe").asFile.path)
+    if (targetFormat == org.jetbrains.compose.desktop.application.dsl.TargetFormat.Msi) doLast {
+        destinationDir.get().asFile.listFiles { f -> f.extension == "msi" }.orEmpty().forEach { msi ->
+            check(ProcessBuilder("powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", file("../windows/msi.ps1").path, msi.path).inheritIO().start().waitFor() == 0) { "windows/msi.ps1 failed for $msi" }
+        }
+    }
 }
 tasks.register<Exec>("packageAmpack") {
     onlyIf { isWindows }
@@ -256,6 +262,7 @@ val sceneCheck = tasks.register<JavaExec>("sceneCheck") {
 }
 
 tasks.test {
+    forkEvery = 25
     testLogging.quiet.events(org.gradle.api.tasks.testing.logging.TestLogEvent.FAILED)
     systemProperty("user.home", layout.buildDirectory.dir("test-home").get().asFile.absolutePath)
     systemProperty("am.onboarding", "done")

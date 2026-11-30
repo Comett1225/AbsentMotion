@@ -1,5 +1,8 @@
 package app.absentmotion.ui.export
 
+import app.absentmotion.ui.tutorial.tutorialGuard
+import app.absentmotion.ui.tutorial.tutorialTarget
+
 import androidx.compose.foundation.layout.exclude
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
@@ -416,7 +419,7 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
     var refreshSpace by remember { mutableIntStateOf(0) }
     val selectedSettings = settings.getValue(kind)
     val selectedMime = kind.outputMime(selectedSettings)
-    val free by produceState<Long?>(null, kind, selectedMime, phase, refreshSpace, exporter) {
+    val free by produceState<Long?>(SpaceMeasuring, kind, selectedMime, phase, refreshSpace, exporter) {
         value = withContext(Dispatchers.IO) {
             val space = if (kind in StagedKinds) StagedExports.storage(context) else null
             (space ?: exporter.storage(kind, selectedSettings)).availableBytes
@@ -498,7 +501,7 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
         else -> false
     } || estimate < 0 && !gifFailed
     val timeMs = remember(modelMs, kind, phase is Phase.Idle) { modelMs?.let { m -> ratioKey(kind, current)?.let { (m * sizes.ratio(it)).toLong() } ?: m } }
-    val storage = free?.let { storageStatus(estimate, it) } ?: StorageStatus.Enough
+    val storage = free?.takeIf { it >= 0 }?.let { storageStatus(estimate, it) } ?: StorageStatus.Enough
     val audioOnly = settings.getValue(ExportKind.Audio)
     val audioProblem = remember(report, audioOnly) { caps.checkAudioOnly(audioOnly) }
     val blocked = if (checking) txt(R.string.export_calculating) else exportBlock(storage, when {
@@ -971,6 +974,15 @@ private fun TitleBar(title: String, icon: ImageVector, description: String, onCl
 }
 
 @Composable
+private fun freeText(free: Long?): String = when (free) {
+    SpaceMeasuring -> stringResource(R.string.export_calculating)
+    null -> stringResource(R.string.export_time_unknown)
+    else -> formatBytes(free)
+}
+
+private const val SpaceMeasuring = -2L
+
+@Composable
 internal fun InfoBlock(free: Long?, estimate: Long, timeMs: Long?, calculating: Boolean, storage: StorageStatus) {
     val space = when (storage) {
         StorageStatus.Enough -> null
@@ -978,7 +990,7 @@ internal fun InfoBlock(free: Long?, estimate: Long, timeMs: Long?, calculating: 
         is StorageStatus.NotEnough -> stringResource(R.string.export_space_not_enough)
     }
     Column(Modifier.fillMaxWidth().background(Am.Card).padding(horizontal = 15.dp)) {
-        InfoRow(stringResource(R.string.export_available_space), (free?.let(::formatBytes) ?: stringResource(R.string.export_time_unknown)) + (space?.let { " · $it" } ?: ""), space != null)
+        InfoRow(stringResource(R.string.export_available_space), freeText(free) + (space?.let { " · $it" } ?: ""), space != null)
         Divider()
         InfoRow(stringResource(R.string.export_estimated_size), if (estimate < 0) stringResource(if (calculating) R.string.export_calculating else R.string.export_time_unknown) else formatBytes(estimate), false)
         Divider()
@@ -1619,7 +1631,7 @@ private fun DeskExport(
                 Row(Modifier.fillMaxWidth().height(56.dp).background(Am.Card).padding(start = 20.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(title, color = Navy, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 1)
                     Text(scene.title, Modifier.weight(1f).padding(start = 12.dp), color = NoteGrey, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Box(Modifier.size(40.dp).clip(RoundedCornerShape(10.dp)).deskPress(10.dp).clickable(enabled = closable, onClick = onClose), Alignment.Center) {
+                    Box(Modifier.size(40.dp).tutorialTarget("export_close").tutorialGuard().clip(RoundedCornerShape(10.dp)).deskPress(10.dp).clickable(enabled = closable, onClick = onClose), Alignment.Center) {
                         Icon(ExportIcons.Close, stringResource(R.string.cancel), Modifier.size(22.dp), tint = Navy)
                         HoldName(stringResource(R.string.cancel))
                     }
@@ -1730,7 +1742,7 @@ private fun DeskExport(
                         is StorageStatus.Low -> stringResource(R.string.export_space_low)
                         is StorageStatus.NotEnough -> stringResource(R.string.export_space_not_enough)
                     }
-                    DeskStat(stringResource(R.string.export_available_space), free?.let(::formatBytes) ?: stringResource(R.string.export_time_unknown), space)
+                    DeskStat(stringResource(R.string.export_available_space), freeText(free), space)
                     DeskStat(stringResource(R.string.export_estimated_size), if (estimate < 0) stringResource(if (calculating) R.string.export_calculating else R.string.export_time_unknown) else formatBytes(estimate), null)
                     DeskStat(stringResource(R.string.export_estimated_time), timeMs?.let { timeLabel(it).text() } ?: stringResource(if (calculating) R.string.export_calculating else R.string.export_time_unknown), null)
                     Spacer(Modifier.weight(1f))

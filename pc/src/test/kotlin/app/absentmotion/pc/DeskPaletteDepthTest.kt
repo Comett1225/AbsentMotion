@@ -109,7 +109,7 @@ class DeskPaletteDepthTest {
             val written = exports.resolve("Documents/AbsentMotion/Sunset.gpl")
             waitUntil(timeoutMillis = 10_000) { written.isFile }
             assertTrue(written.readText().contains("20 120 200"))
-            waitUntil(timeoutMillis = 5_000) { Toast.current.value?.text?.contains("Documents/AbsentMotion") == true }
+            waitUntil(timeoutMillis = 5_000) { Toast.current.value?.text?.contains(File("Documents", "AbsentMotion").path) == true }
 
             runOnIdle { DeskBack.back() }
             settle()

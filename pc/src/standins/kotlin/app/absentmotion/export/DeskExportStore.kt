@@ -5,9 +5,15 @@ import android.net.Uri
 import android.os.Environment
 import android.os.StatFs
 import app.absentmotion.R
+import app.absentmotion.desk.DeskOs
 import app.absentmotion.i18n.txt
+import app.absentmotion.pc.engine.DesktopNative
 import java.io.File
+import java.io.IOException
 import java.io.OutputStream
+import java.io.RandomAccessFile
+import java.nio.file.AccessDeniedException
+import java.nio.file.Files
 
 class MediaStoreExport(context: Context) : ExportStore {
     fun discardAbandoned() {
@@ -38,24 +44,58 @@ class MediaStoreExport(context: Context) : ExportStore {
         val mine = HashSet<String>()
     }
 
+    private fun base(mimeOrRoot: String): File {
+        val root = rootFor(mimeOrRoot)
+        System.getProperty("am.exports")?.let { return File(it).resolve(root) }
+        val known = if (DeskOs.windows) DesktopNative.exportFolder(root) else null
+        return known?.let(::File) ?: Environment.getExternalStorageDirectory().resolve(root)
+    }
+
     private fun dir(mime: String, folder: String?): File {
-        val root = (System.getProperty("am.exports")?.let(::File) ?: Environment.getExternalStorageDirectory()).resolve(rootFor(mime)).resolve(AppFolder)
+        val root = base(mime).resolve(AppFolder)
         return if (folder == null) root else root.resolve(folder)
     }
 
-    override fun storage(mime: String): ExportSpace = dir(mime, null).let {
-        exportSpaceAt(it, app.absentmotion.platform.homeShort(it.path))
+    private fun space(dir: File) = exportSpaceAt(dir, app.absentmotion.platform.homeShort(dir.path), useParent = false)
+
+    override fun storage(mime: String): ExportSpace {
+        val dir = dir(mime, null)
+        val existing = generateSequence(dir.absoluteFile) { it.parentFile }.firstOrNull { it.exists() }
+        return if (existing?.isDirectory == true) exportSpaceAt(existing, app.absentmotion.platform.homeShort(dir.path), useParent = false)
+        else ExportSpace(app.absentmotion.platform.homeShort(dir.path), null)
     }
 
+    private fun folderError(dir: File, error: IOException) = ExportError(txt(
+        if (DeskOs.windows && error is AccessDeniedException) R.string.export_error_windows_folder_access else R.string.export_error_folder,
+        dir.path,
+    ), error)
+
     override fun open(folder: String?, name: String, mime: String): OpenExport {
-        val dir = dir(mime, folder).also { it.mkdirs() }
-        exportSpaceAt(dir, app.absentmotion.platform.homeShort(dir.path)).requireStorage()
-        val part = File(dir, ".${System.nanoTime()}.part")
-        val access = try { java.io.RandomAccessFile(part, "rw") } catch (t: Throwable) { throw ExportError(txt(R.string.export_error_create, name, dir.path), t) }
+        val dir = dir(mime, folder)
+        val path = dir.toPath()
+        val part = try {
+            Files.createDirectories(path)
+            Files.createTempFile(path, ".export-", ".part").toFile()
+        } catch (e: IOException) {
+            throw folderError(dir, e)
+        }
+        val access = try {
+            space(dir).requireStorage()
+            RandomAccessFile(part, "rw")
+        } catch (e: IOException) {
+            part.delete()
+            if (e is StorageFullException) throw e
+            throw ExportError(txt(R.string.export_error_create, name, dir.path), e)
+        }
         note(part.path, true)
         return OpenExport(access.fd, access::close, {
             val target = freeFile(dir, name)
-            if (!part.renameTo(target)) throw ExportError(txt(R.string.export_error_write, name))
+            try {
+                Files.move(part.toPath(), target.toPath())
+            } catch (e: IOException) {
+                if (DeskOs.windows && e is AccessDeniedException) throw folderError(dir, e)
+                throw ExportError(txt(R.string.export_error_write, name), e)
+            }
             note(part.path, false)
             Uri.fromFile(target)
         }, { part.delete(); note(part.path, false) })
@@ -74,8 +114,9 @@ class MediaStoreExport(context: Context) : ExportStore {
 
     override fun location(where: String): String {
         val first = where.substringBefore('/')
+        if (DeskOs.windows) return base(first).resolve(where.substringAfter('/', "")).path
         val local = where.replaceFirst(first, rootFor(first))
-        return if (app.absentmotion.desk.DeskOs.windows || local.startsWith("/")) local else "~/$local"
+        return if (local.startsWith("/")) local else "~/$local"
     }
 
     override fun delete(uri: Uri) { uri.toFile()?.delete() }

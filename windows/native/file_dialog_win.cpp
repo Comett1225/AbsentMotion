@@ -1,7 +1,9 @@
 #include <jni.h>
 #include <windows.h>
 #include <shobjidl.h>
+#include <shlobj.h>
 #include <algorithm>
+#include <cwchar>
 #include <string>
 #include <vector>
 
@@ -34,6 +36,18 @@ static std::wstring wide(JNIEnv* e, jstring s) {
     const jchar* chars = e->GetStringChars(s, nullptr);
     std::wstring result(reinterpret_cast<const wchar_t*>(chars), (size_t)e->GetStringLength(s));
     e->ReleaseStringChars(s, chars);
+    return result;
+}
+
+extern "C" JNIEXPORT jstring JNICALL
+Java_app_absentmotion_pc_engine_DesktopNative_exportFolder(JNIEnv* e, jobject, jstring name) {
+    const auto root = wide(e, name);
+    const auto& id = root == L"Videos" ? FOLDERID_Videos : root == L"Pictures" ? FOLDERID_Pictures :
+                     root == L"Music" ? FOLDERID_Music : FOLDERID_Documents;
+    PWSTR path = nullptr;
+    const HRESULT status = SHGetKnownFolderPath(id, KF_FLAG_DONT_VERIFY, nullptr, &path);
+    jstring result = SUCCEEDED(status) && path ? e->NewString(reinterpret_cast<const jchar*>(path), (jsize)std::wcslen(path)) : nullptr;
+    CoTaskMemFree(path);
     return result;
 }
 

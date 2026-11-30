@@ -250,6 +250,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
         }
         return engine ?: startEngine().also { next ->
             engine = next
+            app.absentmotion.library.CrashLogs.gpu = app.absentmotion.library.gpuText(next.info)
             if (lost) {
                 lost = false
                 generation++

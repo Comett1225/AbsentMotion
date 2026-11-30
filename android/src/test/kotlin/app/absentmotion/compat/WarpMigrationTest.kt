@@ -163,6 +163,7 @@ class WarpMigrationTest {
         val d = migrate("stretchsegment")
         assertEquals(10f, d.number("span"), 1e-4f)
         assertNull(d.value("relative"))
+        assertEquals(1f, d.number("style"), 0f)
         val v = migrate("stretchsegment", "stretch" to "232.5", "offset" to "500")
         assertEquals(232.5f, v.number("span"), 1e-3f)
         assertEquals(500f, v.number("shift"), 1e-3f)

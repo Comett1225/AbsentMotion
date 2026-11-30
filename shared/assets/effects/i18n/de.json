@@ -8411,6 +8411,13 @@
     },
     "span": {
      "label": "Dehnung"
+    },
+    "style": {
+     "label": "Stil",
+     "options": [
+      "Klassisch",
+      "Standard"
+     ]
     }
    }
   },

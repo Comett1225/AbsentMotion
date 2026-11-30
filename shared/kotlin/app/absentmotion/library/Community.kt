@@ -1,6 +1,7 @@
 package app.absentmotion.library
 
 import app.absentmotion.BuildConfig
+import app.absentmotion.effects.AddedEffect
 import app.absentmotion.effects.AddedEffectMaxBytes
 import app.absentmotion.effects.AddedEffectPrefix
 import app.absentmotion.effects.AddedEffectUse
@@ -224,7 +225,11 @@ data class CommunityItem(
     val minVersion: Int = 0,
     val asset: String? = null,
     val official: Boolean = false,
+    val tooNew: Set<String> = emptySet(),
 )
+
+internal fun CommunityItem.runnable(entries: List<Pair<String, Result<AddedEffect>>>) =
+    entries.filter { it.second.getOrNull()?.definition?.key !in tooNew }
 
 data class CommunityIndex(
     val items: List<CommunityItem>,
@@ -319,6 +324,7 @@ fun parseCommunityIndex(text: String, versionCode: Int): CommunityIndex {
         val height = obj.optInt("height", 0).coerceAtLeast(0)
         val lengthMs = obj.optLong("lengthMs", 0L).coerceAtLeast(0L)
         val entries = if (kind == CommunityKind.Effect) obj.optJSONArray("contents") else null
+        val tooNew = mutableSetOf<String>()
         val contents = if (entries == null) emptyList() else (0 until entries.length()).mapNotNull { j ->
             val entry = entries.optJSONObject(j) ?: return@mapNotNull null
             val id = entry.opt("id") as? String ?: return@mapNotNull null
@@ -326,6 +332,7 @@ fun parseCommunityIndex(text: String, versionCode: Int): CommunityIndex {
             val version = addedEffectVersion(entry.opt("version")) ?: return@mapNotNull null
             fun picture(field: String, extension: String) = (entry.opt(field) as? String)?.takeIf { safeCommunityPath(it, folder) && it.endsWith(extension) }
             if (label.isEmpty() || !addedEffectKey.matches(id)) null
+            else if (entry.optInt("minVersion", 0) > versionCode) null.also { tooNew += id }
             else CommunityEffectContent(id, label, version, picture("thumbnail", ".webp"), picture("hero", ".webp"))
         }
         val target = if (minVersion > versionCode) unavailableEffects else items
@@ -350,6 +357,7 @@ fun parseCommunityIndex(text: String, versionCode: Int): CommunityIndex {
                 minVersion = minVersion,
                 asset = (obj.opt("asset") as? String)?.takeIf(::validCommunityAsset),
                 official = official,
+                tooNew = tooNew,
             )
         )
     }

@@ -6,6 +6,7 @@ import app.absentmotion.i18n.UiText
 import app.absentmotion.i18n.txt
 import app.absentmotion.library.CrashReason
 import app.absentmotion.library.crashReason
+import app.absentmotion.platform.PlatformFeatures
 import app.absentmotion.platform.Uri
 import java.io.File
 import java.io.FileDescriptor
@@ -95,9 +96,9 @@ internal fun ExportKind.outputMime(settings: ExportSettings): String = when (thi
     ExportKind.Xml -> "text/xml"
 }
 
-internal fun exportSpaceAt(dir: File, location: String = dir.path): ExportSpace =
+internal fun exportSpaceAt(dir: File, location: String = dir.path, useParent: Boolean = true): ExportSpace =
     ExportSpace(location, ExportDebug.fakeFreeBytes.takeIf { it >= 0 } ?: runCatching {
-        generateSequence(dir.absoluteFile) { it.parentFile }.firstOrNull { it.isDirectory }
+        generateSequence(dir.absoluteFile) { it.parentFile.takeIf { useParent } }.firstOrNull { it.isDirectory }
             ?.let { android.os.StatFs(it.path).availableBytes }?.takeUnless { it == Long.MAX_VALUE }
     }.getOrNull())
 
@@ -122,7 +123,7 @@ class StorageFullException(
     cause: Throwable? = null,
     val fileBytes: Long? = null,
 ) : java.io.IOException(cause) {
-    override val message: String get() = AppText.get(R.string.export_storage_full)
+    override val message: String get() = AppText.get(if (PlatformFeatures.desktop) R.string.export_storage_full_computer else R.string.export_storage_full)
 }
 
 class ExportError(val text: UiText, cause: Throwable? = null) : IllegalStateException(cause) {

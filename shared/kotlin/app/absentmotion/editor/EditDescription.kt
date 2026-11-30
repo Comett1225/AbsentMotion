@@ -14,7 +14,7 @@ import app.absentmotion.model.XmlNode
 import app.absentmotion.model.effects
 import kotlin.math.abs
 
-data class HistoryNote(val id: Long, val text: UiText, val faint: Boolean = false, val spot: EditSpot? = null)
+data class HistoryNote(val id: Long, val text: UiText, val faint: Boolean = false, val spot: EditSpot? = null, val back: Int? = null)
 
 data class EditSpot(val path: List<Long>, val layer: Long, @StringRes val area: Int = 0, val effect: Int = -1, val effectType: String? = null, val keyT: Float? = null)
 

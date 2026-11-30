@@ -30,6 +30,9 @@ internal object RowDrag {
     fun toward(speed: Float, y: Float, startY: Float, slop: Float): Float =
         if ((speed > 0f && y > startY + slop) || (speed < 0f && y < startY - slop)) speed else 0f
 
+    fun push(at: Float, from: Float, low: Float, high: Float, zone: Float, slowest: Float, fastest: Float): Float =
+        toward(edgeSpeed(at, low, high, zone, slowest, fastest), at, from, 0f)
+
     fun fingerY(top: Float, row: Int, pitch: Float, anchor: Float): Float = top + row * pitch + anchor
 
     fun liftedScroll(y: Float, startY: Float, viewport: Float, pitch: Float): Float =

@@ -2,6 +2,9 @@ package app.absentmotion.pc
 
 import app.absentmotion.desk.DeskOs
 import app.absentmotion.engine.GpuGuard
+import app.absentmotion.engine.NativeEngine
+import app.absentmotion.library.CrashLogs
+import app.absentmotion.pc.engine.DesktopNative
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -46,5 +49,13 @@ class GpuGuardTest {
         assertEquals(false, GpuGuard.probe(child, dir, 30000, mapOf("AM_GPU_PROBE_CRASH" to "1")))
         assertTrue(dir.listFiles().orEmpty().any { it.name.startsWith("hs_err") })
         assertEquals(true, GpuGuard.probe(child, dir, 30000))
+    }
+
+    @Test fun theEngineTellsCrashLogsWhichGpuItPicked() {
+        NativeEngine().use {
+            val picked = if (DesktopNative.gpuState() == 1) DesktopNative.gpuName() else "none, drawing on the CPU"
+            assertTrue(picked.isNotBlank())
+            assertEquals(picked, CrashLogs.gpu)
+        }
     }
 }

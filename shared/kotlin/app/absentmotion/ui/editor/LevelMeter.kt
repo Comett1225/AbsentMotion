@@ -3,7 +3,9 @@ package app.absentmotion.ui.editor
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
@@ -22,20 +24,28 @@ private val PeakTick = Color.White.copy(alpha = 0.7f)
 
 @Composable
 internal fun LevelMeter(state: EditorState, modifier: Modifier = Modifier) {
+    LevelMeter(state.playing, modifier) { left, right, dt ->
+        val mix = state.engine.audio?.mix
+        left.step(mix?.masterLeft ?: 0f, dt)
+        right.step(mix?.masterRight ?: 0f, dt)
+    }
+}
+
+@Composable
+internal fun LevelMeter(active: Boolean, modifier: Modifier, update: (MeterBallistics, MeterBallistics, Float) -> Unit) {
     val left = remember { MeterBallistics() }
     val right = remember { MeterBallistics() }
-    LaunchedEffect(state.playing) {
+    val step by rememberUpdatedState(update)
+    LaunchedEffect(active) {
         left.reset()
         right.reset()
-        if (!state.playing) return@LaunchedEffect
+        if (!active) return@LaunchedEffect
         var last = withFrameNanos { it }
         while (true) {
             val now = withFrameNanos { it }
             val dt = ((now - last) / 1e9f).coerceIn(0f, 0.1f)
             last = now
-            val mix = state.engine.audio?.mix
-            left.step(mix?.masterLeft ?: 0f, dt)
-            right.step(mix?.masterRight ?: 0f, dt)
+            step(left, right, dt)
         }
     }
     Spacer(modifier.drawWithCache {

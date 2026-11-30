@@ -242,6 +242,7 @@ class EditorState(
     var panel by mutableStateOf(EditorPanel.Tools)
 
     var exportOpen by mutableStateOf(false)
+    internal var tutorialAnimation by mutableStateOf<Long?>(null)
 
     var toolPage: Pair<Long?, Int> = null to 0
 
@@ -270,6 +271,7 @@ class EditorState(
 
     var cameraOpen by mutableStateOf(false)
     var captionsOpen by mutableStateOf(false)
+    internal var recordOpen by mutableStateOf(false)
     var bodyShown = false
     var sourcePick by mutableStateOf<SourcePick?>(null)
     var missingMedia by mutableStateOf<Set<String>>(emptySet())
@@ -519,6 +521,12 @@ class EditorState(
     fun hint(@StringRes text: Int) {
         if (historyNotes.lastOrNull()?.let { it.faint && it.text == txt(text) } == true) return
         showNote(HistoryNote(++historyNoteCount, txt(text), faint = true))
+    }
+
+    fun jumpedFrom(from: Int) {
+        if (app.absentmotion.ui.adaptive.deskLayout || kotlin.math.abs(playheadFrame - from) < scene.fps * 3) return
+        historyNotes.removeAll { it.back != null }
+        showNote(HistoryNote(++historyNoteCount, txt(R.string.play_jump_back, app.absentmotion.ui.editor.TimelineMath.timecode(from, scene.fps)), back = from))
     }
 
     private fun showNote(note: HistoryNote) {

@@ -17,9 +17,7 @@ import app.absentmotion.export.SmoothLevel
 import app.absentmotion.export.Smoothing
 import app.absentmotion.model.FramePair
 import app.absentmotion.model.Layer
-import app.absentmotion.model.LayerTrack
 import app.absentmotion.model.MoshPlan
-import app.absentmotion.model.layerTracks
 import app.absentmotion.model.moshPlan
 import app.absentmotion.model.Scene
 import app.absentmotion.model.exportFrameMs
@@ -519,32 +517,6 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
             aiReader = null
         }
     }
-}
-
-internal fun Scene.videoUris(): Set<String> =
-    layerTracks().mapNotNullTo(LinkedHashSet()) { track -> track.layer.mediaFill?.takeIf { it.video && !isMissing(it.uri) }?.uri }
-
-internal data class VideoSample(val track: LayerTrack, val timeMs: Double) {
-    val layer get() = track.layer
-    val scene get() = track.scene
-}
-
-private const val WARM_MS = 1000
-
-internal fun Scene.videoSamples(timeMs: Int, playing: Boolean, warm: Boolean): List<VideoSample> {
-    val tracks = layerTracks().filter { track -> track.layer.mediaFill?.let { it.video && !isMissing(it.uri) } == true }
-    fun at(ms: Int, among: List<LayerTrack>) = among.mapNotNull { track -> track.timeAt(ms.toDouble(), true)?.let { VideoSample(track, it.ms) } }
-    val now = at(timeMs, tracks)
-    if (!warm) return now
-    val rest = tracks.filter { track -> now.none { it.track === track } && track.endMs > timeMs - WARM_MS && track.startMs <= timeMs + WARM_MS }
-    if (rest.isEmpty()) return now
-    val frame = frameAt(timeMs)
-    val steps = if (playing) listOf(1) else listOf(1, -1)
-    val near = steps.flatMap { step ->
-        (1..fps * WARM_MS / 1000).asSequence().map { frame + step * it }.takeWhile { it >= 0 }
-            .map { at(frameStart(it), rest) }.firstOrNull { it.isNotEmpty() }.orEmpty()
-    }
-    return now + near.distinctBy { it.layer.id }.filter { sample -> now.none { it.layer.id == sample.layer.id } }
 }
 
 internal data class SmoothFrame(val pair: FramePair, val before: Long, val after: Long, val blur: Float, val soft: Boolean)

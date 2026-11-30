@@ -24,7 +24,10 @@ falls back to its software libraries on Windows editions without it. Tests pick 
 (default `standard`).
 
 `cd ..\pc`, then `gradlew createDistributable` builds the app and `gradlew packageMsi` the per-user installer (Compose
-downloads WiX for it).
+downloads WiX for it). `packageMsi` then runs `msi.ps1` on the MSI: it takes out jpackage's unsigned custom-action DLL (its
+version check and the "folder is not empty" question) and the path check of the folder page, so an install runs no DLL from the
+package (Windows stops an install with error 1723 when antivirus or Smart App Control blocks one); WiX's signed action that
+empties the app folder runs only on uninstall.
 
 ## setup
 

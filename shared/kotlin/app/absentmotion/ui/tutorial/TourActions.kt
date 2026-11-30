@@ -9,6 +9,7 @@ import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.addAudio
 import app.absentmotion.editor.addText
 import app.absentmotion.editor.clearSelection
+import app.absentmotion.editor.easing
 import app.absentmotion.editor.imageLayer
 import app.absentmotion.editor.split
 import app.absentmotion.media.imageDeclaration
@@ -21,6 +22,7 @@ import app.absentmotion.model.PropRef
 import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
 import app.absentmotion.model.addEffect
+import app.absentmotion.model.canSplitAt
 import app.absentmotion.model.content
 import app.absentmotion.model.effects
 import app.absentmotion.model.formatFloats
@@ -89,7 +91,10 @@ internal fun tourFacts(state: EditorState, editing: Boolean): TourFacts = sceneF
     exporting = state.exportOpen,
     browsing = state.effectBrowserOpen,
     easing = state.easingOpen,
-    between = state.selected?.let { layer -> TourHands.EASED.any { layer.easing(it) != null } } == true,
+    between = if (app.absentmotion.ui.adaptive.deskLayout) state.easing != null else state.selected?.let { layer -> TourHands.EASED.any { layer.easing(it) != null } } == true,
+    canSplit = state.selected?.let { state.scene.canSplitAt(it, state.frame) } == true,
+    animating = state.tutorialAnimation != null,
+    effectExpanded = state.effectIndex >= 0,
 )
 
 internal class TourHands(private val context: Context, private val state: EditorState) {
@@ -215,6 +220,7 @@ internal class TourHands(private val context: Context, private val state: Editor
     }
 
     private suspend fun effect() {
+        if (app.absentmotion.ui.adaptive.deskLayout) state.effectBrowserOpen = false
         val layer = visualOrSample() ?: return
         val catalog = state.engine.effects.value
         val definition = catalog.find(SAMPLE_EFFECT)?.takeIf { it.available } ?: catalog.definitions.firstOrNull { it.available && it.category != "audio" } ?: return
@@ -224,6 +230,7 @@ internal class TourHands(private val context: Context, private val state: Editor
     }
 
     private suspend fun animation() {
+        state.tutorialAnimation = null
         val layer = visualOrSample() ?: return
         state.edit { it.withAnimation(layer.id, MotionSlot.In, SAMPLE_MOTION, 600) }
         focus(layer, EditorPanel.Tools)

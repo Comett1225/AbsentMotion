@@ -543,6 +543,9 @@
     "to": "spread",
     "min": 0
    }
+  },
+  "set": {
+   "style": 1
   }
  },
  "com.alightcreative.effects.unsharpmask": {

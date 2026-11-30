@@ -49,7 +49,7 @@ def sheets(rows, status, renders, thumbs, out, per=16, cols=2):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Builds the converted effect pack from convert.py's output and ModderPackCheckTest's results: the working effects, their Community thumbnails (<key>.webp 192 px and <key>.hero.webp 720 px), contact sheets and report.md.")
+    ap = argparse.ArgumentParser(description="Builds the converted effect pack from convert.py's output and ModderPackCheckTest's results: the working effects, their Community thumbnails (<key>.webp 192 px and <key>.hero.webp 720 px), contact sheets and report.md (with the hidden helper effects and the effects that need a newer app).")
     ap.add_argument("build", type=Path, help="folder with convert.json, effects/ and check/ (check.tsv, renders/)")
     ap.add_argument("thumbs", type=Path, help="folder the XML thumb paths are relative to")
     ap.add_argument("out", type=Path, help="pack folder to (re)write")
@@ -78,16 +78,21 @@ def main():
         save_webp(square(small, SMALL, (0, 0, 0, 255)), opts.out / "thumbs" / f"{key}.webp")
         save_webp(square(renders / f"{key}.hero.png", LARGE, (0, 0, 0, 255)), opts.out / "thumbs" / f"{key}.hero.webp")
     counts = Counter(r["status"] for r in rows)
+    versions = {r["key"]: json.loads((opts.out / "effects" / f"{r['key']}.json").read_text()).get("minVersion") for r in rows if r["status"] == "ok"}
+    needs = sum(1 for v in versions.values() if v)
+    newest = max([v for v in versions.values() if v] or [0])
     scope = Counter(r["reason"] for r in rows if r["status"] == "out of scope")
     lines = ["# Modder effects pack: conversion report", "",
-             f"Source files: {len(rows)}. Converted and working: {counts['ok']}. Dropped: {counts['dropped']}. "
-             f"Out of scope: {counts['out of scope']}. Excluded (Alight Motion's own effects): {counts['excluded']}.", "",
+             f"Source files: {len(rows)}. Converted and working: {counts['ok']} ({needs} of them need AbsentMotion versionCode {newest} or later). "
+             f"Dropped: {counts['dropped']}. Out of scope: {counts['out of scope']}. Hidden helpers that run inside another effect: {counts['helper']}. "
+             f"Excluded (Alight Motion's own effects): {counts['excluded']}.", "",
              "## Out of scope by reason", "", "| Reason | Files |", "| --- | --- |"]
     lines += [f"| {k} | {v} |" for k, v in scope.most_common()]
     lines += ["", "## Every file", "", "| File | Effect | Key | Category | Status | Notes |", "| --- | --- | --- | --- | --- | --- |"]
     for r in rows:
         note = "; ".join(x for x in [r.get("reason", ""), notes.get(r["file"], {}).get("note", ""),
-                                      "card picture rendered (no thumbnail provided)" if r.get("picture") == "render" else ""] if x)
+                                      "card picture rendered (no thumbnail provided)" if r.get("picture") == "render" else "",
+                                      f"needs versionCode {versions[r['key']]}" if versions.get(r.get("key")) else ""] if x)
         name = (r.get("name") or r.get("source_id") or "").replace("|", "/")
         lines.append(f"| {r['file']} | {name} | {r.get('key', '') if r['status'] == 'ok' else ''} | {r.get('category', '')} | {r['status']} | {note.replace('|', '/')} |")
     (opts.out / "report.md").write_text("\n".join(lines) + "\n")

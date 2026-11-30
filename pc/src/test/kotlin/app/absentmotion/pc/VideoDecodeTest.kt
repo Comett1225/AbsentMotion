@@ -51,6 +51,46 @@ class VideoDecodeTest {
         }
     }
 
+    @Test fun liveCutsBetweenSegmentsOfOneVideoNeverShowBlack() {
+        val clip = out.resolve("long-gop.mp4")
+        if (!clip.isFile) check(ProcessBuilder(app.absentmotion.Judge.ffmpeg, "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=1280x720:rate=30:duration=8",
+            "-c:v", "libx264", "-g", "240", "-pix_fmt", "yuv420p", clip.path).start().waitFor() == 0)
+        val starts = listOf(6000, 500, 4500, 1500, 7000, 2500, 5500, 3500)
+        val layers = starts.withIndex().joinToString("\n") { (k, at) ->
+            """<shape id="${k + 1}" startTime="${k * 300}" endTime="${k * 300 + 299}" fillType="media" fillVideo="${clip.absolutePath}" inTime="$at" outTime="${at + 300}" mediaFillMode="fill" s=".rect">
+    <transform><location value="640,360,0" /></transform><property name="size" type="vec2" value="640,360" /></shape>"""
+        }
+        val xml = """<scene title="Cuts" width="1280" height="720" bgcolor="#ff000000" totalTime="${starts.size * 300 - 1}" fps="30">
+  <media uri="${clip.absolutePath}" type="video/mp4" orientation="0" duration="8000000" width="1280" height="720" />
+$layers
+</scene>"""
+        val black = listOf(false, true).associateWith { ffamp ->
+            val engine = app.absentmotion.engine.EngineThread(0xff000000.toInt())
+            try {
+                engine.setScene(app.absentmotion.model.Scene.parse(xml))
+                engine.attachDesktop(this, 1, androidx.compose.ui.unit.IntSize(640, 360))
+                kotlinx.coroutines.runBlocking { engine.awaitMedia() }
+                @Suppress("UNCHECKED_CAST")
+                val videos = app.absentmotion.engine.EngineThread::class.java.getDeclaredField("videos").apply { isAccessible = true }.get(engine) as HashMap<String, AutoCloseable>
+                videos.put(clip.absolutePath, NativeVideoSource(clip, ffamp))?.close()
+                fun view(k: Int) = engine.setView(app.absentmotion.engine.PreviewView(k * 1000 / 30, 0.5f, 0f, 0f, handles = 0))
+                val first = view(0)
+                while (engine.rendered.value.serial < first || engine.pixelAt(0.5f, 0.5f)?.and(0xffffff) == 0) Thread.sleep(1)
+                engine.setPlaying(true)
+                val start = System.nanoTime()
+                (0 until starts.size * 9).count { k ->
+                    view(k)
+                    val next = start + (k + 1) * 1_000_000_000L / 30
+                    while (System.nanoTime() < next) Thread.sleep(0, 200_000)
+                    engine.pixelAt(0.5f, 0.5f)?.and(0xffffff) == 0
+                }
+            } finally {
+                engine.close()
+            }
+        }
+        assertEquals(mapOf(false to 0, true to 0), black)
+    }
+
     internal fun sceneXml(file: File, w: Int, h: Int) = """<?xml version='1.0' encoding='UTF-8' ?>
 <scene title="Video" width="$w" height="$h" bgcolor="#ff000000" totalTime="4999" fps="30">
   <media uri="${file.absolutePath}" type="video/mp4" orientation="0" duration="5000000" width="$w" height="$h" />

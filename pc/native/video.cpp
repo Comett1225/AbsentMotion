@@ -27,6 +27,7 @@ extern "C" {
 namespace {
 
 constexpr int kAhead = 3;
+constexpr auto kIdle = std::chrono::milliseconds(250);
 
 struct FrameFree { void operator()(AVFrame* f) const { av_frame_free(&f); } };
 using FramePtr = std::unique_ptr<AVFrame, FrameFree>;
@@ -104,6 +105,7 @@ struct Video {
     std::string path;
     std::vector<std::unique_ptr<Video>> lanes;
     uint64_t used = 0, turns = 0;
+    std::chrono::steady_clock::time_point usedAt;
     int64_t owner = INT64_MIN;
 
     ~Video() {
@@ -393,14 +395,18 @@ struct Video {
         return software(context, f.get());
     }
 
-    Video* route(int64_t t, int64_t layer) {
+    bool busy(int64_t layer, std::chrono::steady_clock::time_point now) const { return owner != layer && asked && now - usedAt < kIdle; }
+
+    Video* route(int64_t t, int64_t layer, bool warm = false) {
+        const auto now = std::chrono::steady_clock::now();
         Video* best = nullptr;
         int64_t gap = INT64_MAX;
         for (size_t i = 0; i <= lanes.size(); ++i) {
             Video* v = i ? lanes[i - 1].get() : this;
+            if (warm && v->busy(layer, now)) continue;
             std::lock_guard<std::mutex> hold(v->lock);
             if (v->asked && v->farFrom(t)) continue;
-            const int64_t d = v->asked ? std::max<int64_t>(t - v->last, 0) : INT64_MAX - 1;
+            const int64_t d = v->owner == layer ? -1 : v->asked ? std::max<int64_t>(t - v->last, 0) : INT64_MAX - 1;
             if (d < gap) gap = d, best = v;
         }
         for (size_t i = 0; !best && i <= lanes.size(); ++i) {
@@ -411,10 +417,14 @@ struct Video {
             if (auto made = Open(path)) best = lanes.emplace_back(std::move(made)).get();
         }
         if (!best) {
-            best = this;
-            for (auto& v : lanes) if (v->used < best->used) best = v.get();
+            for (size_t i = 0; i <= lanes.size(); ++i) {
+                Video* v = i ? lanes[i - 1].get() : this;
+                if (!(warm && v->busy(layer, now)) && (!best || v->used < best->used)) best = v;
+            }
+            if (!best) return nullptr;
         }
         best->used = ++turns;
+        best->usedAt = now;
         if (best->owner != layer) {
             best->owner = layer;
             best->shown.reset();
@@ -432,6 +442,7 @@ struct Video {
             want = t;
             asked = true;
             wake.notify_one();
+            if (waitMs < 0) return 0;
             const auto wait = std::chrono::milliseconds(std::max(waitMs, 0));
             ready.wait_for(hold, wait, [&] { return servable(t) || hopeless(t); });
             if (servable(t)) {
@@ -511,7 +522,8 @@ JNIEXPORT jint JNICALL JNI(videoFrame)(JNIEnv* e, jobject, jlong h, jlong v, jst
     return video(v)->route(timeUs, 0)->show(h, DesktopString(e, uri), timeUs, exact == JNI_TRUE ? 15000 : 30);
 }
 JNIEXPORT jint JNICALL JNI(videoFrameLayer)(JNIEnv* e, jobject, jlong h, jlong v, jstring uri, jlong layer, jlong timeUs, jint waitMs) {
-    return video(v)->route(timeUs, layer)->show(h, DesktopString(e, uri), timeUs, waitMs, layer);
+    Video* lane = video(v)->route(timeUs, layer, waitMs < 0);
+    return lane ? lane->show(h, DesktopString(e, uri), timeUs, waitMs, layer) : 0;
 }
 JNIEXPORT void JNICALL JNI(videoClose)(JNIEnv*, jobject, jlong v) { delete video(v); }
 }

@@ -154,6 +154,7 @@ import app.absentmotion.ui.editor.matchesSearch
 import app.absentmotion.ui.theme.Am
 import app.absentmotion.ui.theme.Motion
 import app.absentmotion.ui.theme.Presence
+import app.absentmotion.i18n.UiText
 import app.absentmotion.ui.theme.animatedColor
 import app.absentmotion.ui.theme.enterFade
 import app.absentmotion.ui.theme.enterOnce
@@ -198,7 +199,7 @@ fun HomeScreen(
     imported: List<ImportReport> = emptyList(),
     onImportShown: () -> Unit = {},
     onImportFile: (Uri) -> Unit = {},
-    onImportFiles: (List<Uri>) -> Unit = { it.forEach(onImportFile) },
+    onHomeImport: suspend (List<Uri>, Boolean) -> List<UiText> = { uris, _ -> uris.forEach(onImportFile); emptyList() },
     onTemplate: (String) -> Unit = {},
     onTemplateProject: (app.absentmotion.model.Scene) -> Unit = {},
     onHistory: (ProjectInfo) -> Unit = {},
@@ -206,6 +207,7 @@ fun HomeScreen(
     changes: Int = 0,
     engine: (() -> app.absentmotion.engine.EngineThread)? = null,
     onImportLink: (() -> Unit)? = null,
+    dropEnabled: Boolean = true,
 ) {
     var projects by remember { mutableStateOf<List<ProjectInfo>>(emptyList()) }
     var loaded by remember { mutableStateOf(false) }
@@ -253,7 +255,12 @@ fun HomeScreen(
         projects = projects.filter { it.id !in ids }
         scope.launch { withContext(Dispatchers.IO) { ids.forEach { store.delete(it, context.getExternalFilesDir(null)?.resolve("ai")) } }; version++ }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris -> if (uris.isNotEmpty()) onImportFiles(uris) }
+    val pills = remember { HomeImportPills() }
+    var pickerAssets by rememberSaveable { mutableStateOf(false) }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        val assets = pickerAssets
+        if (uris.isNotEmpty()) scope.launch { pills.receive(uris, assets, onHomeImport) }
+    }
     val toReport = imported.filter { it.sections.isNotEmpty() || it.community != null }
     LaunchedEffect(imported) {
         if (imported.isEmpty()) return@LaunchedEffect
@@ -285,22 +292,29 @@ fun HomeScreen(
                 val fill = Modifier.weight(1f)
                 if (page == 3) CommunityTab(fill, engine) { onImportFile(Uri.fromFile(it)) }
                 else if (page == 2) ToolsTab(fill, store, settings, customizingTools, { customizingTools = it }, onImportLink = { onImportLink?.invoke() }) { id -> version++; onOpen(id) }
-                else if (page == 1) TemplatesTab(version + changes, onTemplate, onTemplateProject, fill, query, engine) else ProjectsPane(
-                    Modifier.weight(1f), shown, loaded, tab, { tab = it }, settings, version + changes, onOpen, onExport, query,
-                    onUpload = { picker.launch(arrayOf("text/xml", "application/xml", "application/zip", "application/octet-stream")) },
-                    onImportLink = onImportLink,
-                    onDuplicate = { id -> duplicate(listOf(id)) },
-                    onDelete = { id -> delete(setOf(id)) },
-                    onHistory = onHistory,
-                    onCollect = onCollect,
-                    wide = wide,
-                    usedBy = store::linkedBy,
-                    chosen = chosen,
-                    onChosen = { chosen = it },
-                )
+                else if (page == 1) TemplatesTab(version + changes, onTemplate, onTemplateProject, fill, query, engine) else {
+                    val assets = tab == 1
+                    val drop = homeFileDropArea(dropEnabled && !drawer.isOpen && !settingsOpen && !creating && deletingMany == null && toReport.isEmpty()) {
+                        pills.receive(it, assets, onHomeImport)
+                    }
+                    ProjectsPane(
+                        fill.then(drop), shown, loaded, tab, { tab = it }, settings, version + changes, onOpen, onExport, query,
+                        onUpload = { pickerAssets = assets; picker.launch(HomeProjectFileTypes) },
+                        onImportLink = onImportLink,
+                        onDuplicate = { id -> duplicate(listOf(id)) },
+                        onDelete = { id -> delete(setOf(id)) },
+                        onHistory = onHistory,
+                        onCollect = onCollect,
+                        wide = wide,
+                        usedBy = store::linkedBy,
+                        chosen = chosen,
+                        onChosen = { chosen = it },
+                    )
+                }
                 Spacer(Modifier.height(BarHeight + navInset))
             }
             BottomBar(onNew = newProject, page, { page = it; if (it >= 2) search = null; if (it != 2) customizingTools = false }, Modifier.align(Alignment.BottomCenter), navInset, wide, settings.vibration)
+            HomeImportPillHost(pills, Modifier.align(Alignment.BottomCenter).padding(bottom = BarHeight + PlusOverhang + navInset + 8.dp))
             deletingMany?.let { targets ->
                 val elements = targets.all { it.isElement }
                 val users by produceState(emptyList<String>(), targets) { value = withContext(Dispatchers.IO) { targets.filter { it.isElement }.flatMap { store.linkedBy(it.id) }.distinct() } }
@@ -536,21 +550,18 @@ private fun ProjectsPane(
         Column(Modifier.fillMaxSize()) {
             Spacer(Modifier.height(if (wide) 8.dp else 24.dp))
             Chips(tab, onTab, wide, onImportLink)
-            if (loaded && shown.isEmpty() && tab == 0 && settings.xmlUpload && query.isBlank()) {
-                Spacer(Modifier.height(13.dp))
-                Box(Modifier.padding(horizontal = 16.dp).then(if (wide) WideCard else Modifier)) { UploadCard(onUpload) }
-            }
             if (shown.isNotEmpty()) {
                 Spacer(Modifier.height(13.dp))
                 ListHeader(if (tab == 0) stringResource(R.string.home_your_projects) else null, byName) { settings.sortBy = if (it) "name" else "date" }
-                if (wide) ProjectGrid(rows, tab == 0 && settings.xmlUpload, onUpload, gridState, card) else LazyColumn(
+            }
+            if (settings.xmlUpload) HomeImportRow(
+                tab == 1, onUpload, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp).then(if (wide) WideCard else Modifier),
+            )
+            if (shown.isNotEmpty()) {
+                if (wide) ProjectGrid(rows, gridState, card) else LazyColumn(
                     Modifier.fillMaxSize(), listState,
                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 28.dp),
                 ) {
-                    if (tab == 0 && settings.xmlUpload) item(key = "upload") {
-                        UploadCard(onUpload)
-                        Spacer(Modifier.height(24.dp))
-                    }
                     itemsIndexed(rows, key = { _, r -> if (r is ListRow.Card) "p-" + r.info.id else "date-${(r as ListRow.Date).text}" }) { i, row ->
                         when (row) {
                             is ListRow.Date -> DateLabel(row.text, first = i == 0, Modifier.animateItem(fadeInSpec = Motion.fast(), placementSpec = Motion.enter(), fadeOutSpec = Motion.exit()))
@@ -587,23 +598,6 @@ private fun ProjectsPane(
             confirmButton = { DialogPill(stringResource(R.string.delete)) { deleting = null; onDelete(target.id) } },
             containerColor = Am.Card,
         )
-    }
-}
-
-@Composable
-internal fun UploadCard(onUpload: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Am.Card).padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(HomeIcons.Upload, null, Modifier.size(48.dp), tint = Am.Navy)
-        Spacer(Modifier.width(8.dp))
-        Text(stringResource(R.string.import_a_project_file), Modifier.weight(1f), color = Am.Navy, fontSize = 16.sp, fontWeight = FontWeight.Medium)
-        Spacer(Modifier.width(16.dp))
-        Box(
-            Modifier.height(40.dp).clip(RoundedCornerShape(14.dp)).background(Am.Navy).clickable(onClick = onUpload).padding(horizontal = 16.dp),
-            contentAlignment = Alignment.Center,
-        ) { Text(stringResource(R.string.choose_file), color = Am.OnNavy, fontSize = 15.sp, fontWeight = FontWeight.Medium) }
     }
 }
 

@@ -8411,6 +8411,13 @@
     },
     "span": {
      "label": "Esnetme"
+    },
+    "style": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
     }
    }
   },

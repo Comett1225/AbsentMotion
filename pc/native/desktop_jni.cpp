@@ -6,6 +6,7 @@
 #include <cstdlib>
 #include <map>
 #include <memory>
+#include <mutex>
 #include <string>
 #include <vector>
 #include "effects.h"
@@ -41,6 +42,8 @@ struct DesktopMosh {
 
 static std::atomic<int> DesktopGpuState{-1};
 static std::atomic<bool> SoftwareOnly{false};
+static std::mutex GpuNameLock;
+static std::string GpuName;
 
 struct ExportRead {
     int width = 0, height = 0;
@@ -63,6 +66,7 @@ struct Desktop {
     std::shared_ptr<ExportRead> exportPending;
     sk_sp<SkSurface> exportSurface;
     Desktop() : gpu(std::getenv("AM_SOFTWARE_RENDER") || SoftwareOnly.load() ? nullptr : CreateDesktopGpu()) {
+        if (gpu) { std::lock_guard<std::mutex> lock(GpuNameLock); GpuName = gpu->name; }
         DesktopGpuState = gpu && gpu->context() ? 1 : 0;
         if (gpu && gpu->context()) gpu->context()->setResourceCacheLimit(size_t(512) << 20);
         trails.layerBudget = size_t(128) << 20;
@@ -239,6 +243,10 @@ JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM*, void*) {
 JNIEXPORT jlong JNICALL JNI(create)(JNIEnv*, jobject) { return reinterpret_cast<jlong>(new Desktop()); }
 JNIEXPORT jint JNICALL JNI(gpuState)(JNIEnv*, jobject) { return DesktopGpuState.load(); }
 JNIEXPORT void JNICALL JNI(useSoftware)(JNIEnv*, jobject) { SoftwareOnly.store(true); }
+JNIEXPORT jstring JNICALL JNI(gpuName)(JNIEnv* e, jobject) {
+    std::lock_guard<std::mutex> lock(GpuNameLock);
+    return e->NewStringUTF(GpuName.c_str());
+}
 JNIEXPORT void JNICALL JNI(destroy)(JNIEnv*, jobject, jlong h) {
     ptr(h)->runtime.forgetHeld();
     delete ptr(h);
@@ -295,6 +303,7 @@ static sk_sp<SkImage> frameImage(JNIEnv* e, jint w, jint height, jbyteArray byte
     return SkImages::RasterFromData(info, data, (size_t)w * 4);
 }
 JNIEXPORT void JNICALL JNI(clearLayerFrames)(JNIEnv*, jobject, jlong h) { ptr(h)->layerPictures.clear(); }
+JNIEXPORT jboolean JNICALL JNI(hasLayerFrame)(JNIEnv* e, jobject, jlong h, jstring uri, jlong layer) { return ptr(h)->layerPictures.count({str(e, uri), layer}) != 0; }
 JNIEXPORT void JNICALL JNI(forgetHeld)(JNIEnv*, jobject, jlong h) { ptr(h)->runtime.forgetHeld(); }
 JNIEXPORT void JNICALL JNI(dropVideo)(JNIEnv* e, jobject, jlong h, jstring uri) {
     auto* d = ptr(h);

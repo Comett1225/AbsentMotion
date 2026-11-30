@@ -8411,6 +8411,13 @@
     },
     "span": {
      "label": "Stiramento"
+    },
+    "style": {
+     "label": "Stile",
+     "options": [
+      "Classico",
+      "Standard"
+     ]
     }
    }
   },

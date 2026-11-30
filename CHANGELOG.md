@@ -6,6 +6,61 @@ All notable changes to AbsentMotion are listed here, newest first. The format fo
 Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stands for the feature set as it stood on
 2026-10-12.
 
+## [5.4.2] - 2026-11-30
+
+### Added
+
+#### Audio
+- **Record your own voice** - tap **Record** in the **Audio** tab to record straight into your project.
+- **Text to Speech** moved to **Objects & Assets**.
+- **View all** - **Albums**, **Artists** and **Folders** show as tiles with their covers.
+
+#### Editor
+- **Proxies** - **Create proxy** and **Remove proxy** on video clips, **Create proxies for all videos**, a **360p / 540p / 720p** proxy size, a **Proxy / Original** switch in the preview and a badge on clips with a ready proxy. Exports always use the **original** videos.
+- **Select media** - in **Color & Fill**, replace a layer's picture or video **in place**.
+- **Edge scrolling on computers** - drag the playhead to the **left or right edge** of the timeline and the timeline keeps moving, also on tablets with a **mouse**.
+
+#### Home
+- **Add project and asset files** - import project files (XML included) and asset files from **Add**, or **drop** them on the window.
+
+#### Effects
+- **Toji Motion pack** - **129 more effects** work (**272** in all) in **More Effects**.
+- **Stretch Segment** - imported Alight Motion projects look the **same**.
+
+#### Computer
+- **Tutorial** - the computer tutorial **dims the screen** and points at the controls to use, like on phones.
+
+### Changed
+
+#### Editor
+- **Go back after a skip** - when **Skip back** or **Skip forward** moves the playhead far, tap the note that appears to **go back** to where you were.
+- **Layer names** - long names are **cut short** on the clip, so the waveform and trim handles stay visible, and clearing a name brings back the layer's **default name**.
+
+#### Export
+- **Sounds in nested projects** mix about **14 times faster**.
+- **Free space** shows **Calculating** while it is measured.
+
+#### Crash logs
+- **Crash logs** include device facts, the **last actions**, a project summary and memory use, so reports are easier to fix.
+
+#### Projects
+- **Deleting a project** also deletes the **proxies** no other project uses.
+
+### Fixed
+
+#### Computer
+- **Black frames at cuts** - the next clip is ready **before the cut**, so the preview no longer goes black.
+- **Windows installer** - the **.msi** no longer runs any program from the package, so antivirus or **Smart App Control** can't stop it with **error 1723**.
+- **Older Macs** - a clear **needs macOS 11** message instead of bouncing in the Dock.
+- **Windows export folder** fixed.
+
+#### Editor
+- **Phones** - the timeline keeps scrolling at the screen edge while **trimming**, moving a **lifted clip** or dragging a **row handle**.
+
+#### Export
+- **540p H.264** exports work on encoders that need **16-pixel** sizes.
+- **Deep Glow** is faster.
+
 ## [5.4.1] - 2026-11-29
 
 ### Added

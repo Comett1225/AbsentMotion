@@ -33,6 +33,18 @@
    ]
   ]
  },
+ "tanryuhardglitch.xml": {
+  "meta": {
+   "change": "seed",
+   "changeValue": "7"
+  }
+ },
+ "tanryujellycubes.xml": {
+  "meta": {
+   "change": "scale",
+   "changeValue": "1.5"
+  }
+ },
  "tanryulensblurobs.xml": {
   "meta": {
    "change": "progressa",
@@ -56,6 +68,70 @@
    ]
   ]
  },
+ "tanryuplexusparticle.xml": {
+  "meta": {
+   "change": "scale",
+   "changeValue": "1"
+  }
+ },
+ "tanryurgbmoblur.xml": {
+  "drop": "uses the layer's own motion (acVelocity), which AbsentMotion does not give effects"
+ },
+ "tanryusconstellation.xml": {
+  "note": "source fix: array writes indexed by a counter, which SkSL refuses, indexed by the loop counters",
+  "patch": [
+   [
+    "for(float n=-1.;n<=1.;n++){",
+    "for(int ni=0;ni<3;ni++){ float n=float(ni)-1.;"
+   ],
+   [
+    "for(float w=-1.;w<=1.;w++){",
+    "for(int wi=0;wi<3;wi++){ float w=float(wi)-1.;"
+   ],
+   [
+    "p[i]=point.xy+vec2(w,n);",
+    "p[ni*3+wi]=point.xy+vec2(w,n);"
+   ],
+   [
+    "vec2 a=(p[i].xy-c)*10.;",
+    "vec2 a=(p[ni*3+wi].xy-c)*10.;"
+   ],
+   [
+    "for(float y =-1. ;y <=1. ; y++)",
+    "for(int yk=0; yk<3; yk++)"
+   ],
+   [
+    "for(float x =-1. ;x <=1. ; x++)",
+    "for(int xk=0; xk<3; xk++)"
+   ],
+   [
+    "px[i++] = GetGridPoint(index, vec2(x,y));",
+    "px[yk*3+xk] = GetGridPoint(index, vec2(float(xk)-1.,float(yk)-1.));"
+   ]
+  ]
+ },
+ "tanryusmoothbevelnew.xml": {
+  "note": "source fix: max(int, int), which SkSL lacks, taken on floats",
+  "patch": [
+   [
+    "int from = -max(1,int(radius2));",
+    "int from = -int(max(1.0,radius2));"
+   ],
+   [
+    "int to = max(1,int(radius2));",
+    "int to = int(max(1.0,radius2));"
+   ]
+  ]
+ },
+ "tanryusnewdithering.xml": {
+  "note": "source fix: a colour read before it was set (GLSL gives 0, SkSL gives anything) starts at 0",
+  "patch": [
+   [
+    "vec4 fragColor;\n",
+    "vec4 fragColor = vec4(0.0);\n"
+   ]
+  ]
+ },
  "tanryusnow.xml": {
   "meta": {
    "change": "LAYERS",
@@ -67,5 +143,47 @@
    "flatOk": true
   },
   "note": "one flat colour by design"
+ },
+ "tanryusplexusparticle.xml": {
+  "note": "source fix: array writes indexed by a counter, which SkSL refuses, indexed by the loop counters",
+  "patch": [
+   [
+    "for (float y=-1.0; y<=1.0;y++) {",
+    "for (int yi=0; yi<3; yi++) { float y=float(yi)-1.0;"
+   ],
+   [
+    "for (float x=-1.0;x<=1.0;x++) {",
+    "for (int xi=0; xi<3; xi++) { float x=float(xi)-1.0;"
+   ],
+   [
+    "p[i++] = GetPos(id, vec2(x,y));",
+    "p[yi*3+xi] = GetPos(id, vec2(x,y));"
+   ]
+  ]
+ },
+ "tanryusplexustriangle.xml": {
+  "note": "source fix: array writes indexed by a counter, which SkSL refuses, indexed by the loop counters",
+  "patch": [
+   [
+    "for(float y = -1.0; y <= 1.0; y++){",
+    "for(int yk = 0; yk < 3; yk++){ float y = float(yk) - 1.0;"
+   ],
+   [
+    "for(float x = -1.0; x <= 1.0; x++){",
+    "for(int xk = 0; xk < 3; xk++){ float x = float(xk) - 1.0;"
+   ],
+   [
+    "p[i++] = getPos(id, vec2(x, y));",
+    "p[yk*3+xk] = getPos(id, vec2(x, y));"
+   ],
+   [
+    "for(int yi= i + 1; yi < 9; yi++){",
+    "for(int yi= 0; yi < 9; yi++){ if (yi <= i) continue;"
+   ],
+   [
+    "for(int zi= yi + 1; zi < 9; zi++){",
+    "for(int zi= 0; zi < 9; zi++){ if (zi <= yi) continue;"
+   ]
+  ]
  }
 }

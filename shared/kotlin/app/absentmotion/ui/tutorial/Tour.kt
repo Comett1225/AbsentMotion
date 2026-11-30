@@ -29,6 +29,9 @@ data class TourFacts(
     val between: Boolean = false,
     val keypad: Boolean = false,
     val held: Boolean = false,
+    val canSplit: Boolean = false,
+    val animating: Boolean = false,
+    val effectExpanded: Boolean = false,
 ) {
     val visual: Int get() = media + texts
     val visualSelected: Boolean get() = selected != null && selected != AUDIO
@@ -70,6 +73,7 @@ class TourStep(
     val deny: List<String> = emptyList(),
     val free: (start: TourFacts, now: TourFacts) -> Boolean = { _, _ -> false },
     val gesture: Boolean = false,
+    val completeWithHelp: Boolean = true,
 )
 
 class Tour(val steps: List<TourStep> = TourSteps.current, startAt: String? = null) {
@@ -90,7 +94,7 @@ class Tour(val steps: List<TourStep> = TourSteps.current, startAt: String? = nul
     val step: TourStep get() = steps[index]
     val start: TourFacts get() = begun ?: last ?: TourFacts()
     val now: TourFacts get() = last ?: TourFacts()
-    val canDoIt: Boolean get() = step.doIt.isNotEmpty()
+    val canDoIt: Boolean get() = step.doIt.isNotEmpty() && (step.completeWithHelp || staged == null)
 
     fun targets(): List<String> = step.targets(start, now)
 
@@ -130,7 +134,7 @@ class Tour(val steps: List<TourStep> = TourSteps.current, startAt: String? = nul
         val reached = when {
             stage == null -> step.done?.invoke(start, facts) == true
             middle == null -> false
-            else -> helped || step.done?.invoke(middle, facts) == true
+            else -> (helped && step.completeWithHelp) || step.done?.invoke(middle, facts) == true
         }
         if (reached && !waitsForRelease(facts)) {
             advance(if (assisted) note else R.string.tutorial_note_nice)
@@ -393,7 +397,7 @@ data class Area(val left: Float, val top: Float, val right: Float, val bottom: F
 enum class CardSide { Above, Below, Start, End, Free }
 
 object CardPlacement {
-    fun region(area: Area, hole: Area?, gap: Float, minWidth: Float, minHeight: Float): Pair<Area, CardSide> {
+    fun region(area: Area, hole: Area?, gap: Float, minWidth: Float, minHeight: Float, preferBeside: Boolean = false): Pair<Area, CardSide> {
         if (hole == null) return area to CardSide.Free
         val candidates = listOf(
             Area(area.left, area.top, area.right, hole.top - gap) to CardSide.Above,
@@ -403,8 +407,8 @@ object CardPlacement {
         ).filter { it.first.width > 0 && it.first.height > 0 }
         if (candidates.isEmpty()) return area to CardSide.Free
         val roomy = candidates.filter { it.first.width >= minWidth && it.first.height >= minHeight }
-        val vertical = roomy.filter { it.second == CardSide.Above || it.second == CardSide.Below }
-        val pool = vertical.ifEmpty { roomy }.ifEmpty { return area to CardSide.Free }
+        val preferred = roomy.filter { (_, side) -> (side == CardSide.Start || side == CardSide.End) == preferBeside }
+        val pool = preferred.ifEmpty { roomy }.ifEmpty { return area to CardSide.Free }
         return pool.maxBy { it.first.width.coerceAtMost(minWidth * 2) * it.first.height }
     }
 

@@ -51,6 +51,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -84,6 +85,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.absentmotion.R
 import app.absentmotion.i18n.text
+import app.absentmotion.i18n.UiText
 import app.absentmotion.library.AppSettings
 import app.absentmotion.library.ImportReport
 import app.absentmotion.library.PresetStore
@@ -133,6 +135,7 @@ internal fun DeskHome(
     imported: List<ImportReport>,
     onImportShown: () -> Unit,
     onImportFiles: (List<Uri>) -> Unit,
+    onHomeImport: suspend (List<Uri>, Boolean) -> List<UiText>,
     onTemplate: (String) -> Unit,
     onTemplateProject: (Scene) -> Unit,
     onHistory: (ProjectInfo) -> Unit,
@@ -142,6 +145,7 @@ internal fun DeskHome(
     onCollect: ((String) -> Unit)? = null,
     engine: (() -> app.absentmotion.engine.EngineThread)? = null,
     onImportLink: () -> Unit = {},
+    dropEnabled: Boolean = true,
 ) {
     var projects by remember { mutableStateOf<List<ProjectInfo>>(emptyList()) }
     var loaded by remember { mutableStateOf(false) }
@@ -171,8 +175,22 @@ internal fun DeskHome(
         if (toReport.isEmpty()) onImportShown()
     }
     val shown = remember(projects, section, query) { projects.filter { it.isElement == (section == DeskSection.Assets) && matchesSearch(query, it.title) } }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris -> if (uris.isNotEmpty()) onImportFiles(uris) }
-    val import = { picker.launch(arrayOf("text/xml", "application/xml", "application/zip", "application/octet-stream")) }
+    val pills = remember { HomeImportPills() }
+    var pickerAssets by rememberSaveable { mutableStateOf<Boolean?>(null) }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        val assets = pickerAssets
+        if (uris.isNotEmpty()) {
+            if (assets == null) onImportFiles(uris)
+            else scope.launch { pills.receive(uris, assets, onHomeImport) }
+        }
+    }
+    val import = { pickerAssets = null; picker.launch(HomeProjectFileTypes) }
+    val assets = section == DeskSection.Assets
+    val importToSection = { pickerAssets = assets; picker.launch(HomeProjectFileTypes) }
+    val library = section == DeskSection.Projects || assets
+    val drop = homeFileDropArea(library && dropEnabled && !creating && deleting == null && toReport.isEmpty()) {
+        pills.receive(it, assets, onHomeImport)
+    }
     val duplicate: (String) -> Unit = { id ->
         if (!duplicating) {
             duplicating = true
@@ -190,22 +208,28 @@ internal fun DeskHome(
     Box(Modifier.fillMaxSize().background(Am.HomeBg)) {
         Column(Modifier.fillMaxSize()) {
             DeskHeader(section, { section = it; if (it == DeskSection.Templates) selected = null; if (it != DeskSection.Tools) customizingTools = false }, search, { search = it }, templates = section == DeskSection.Templates, newProject, import, onSettings, settings, onImportLink)
-            Box(Modifier.weight(1f).fillMaxWidth(), Alignment.TopCenter) {
+            Box(Modifier.weight(1f).fillMaxWidth().then(drop), Alignment.TopCenter) {
                 Box(Modifier.widthIn(max = ContentMax).fillMaxSize()) {
                     when (section) {
                         DeskSection.Templates -> DeskTemplates(version + changes, query, onTemplate, onTemplateProject, engine)
                         DeskSection.Tools -> ToolsTab(Modifier, store, settings, customizingTools, { customizingTools = it }, onImportLink = onImportLink) { id -> version++; onOpen(id) }
                         DeskSection.Community -> CommunityTab(Modifier.fillMaxSize(), engine) { onImportFiles(listOf(Uri.fromFile(it))) }
-                        else -> ProjectsPane(
-                            shown, loaded, section == DeskSection.Assets, query, settings, version, selected, { selected = it },
-                            onOpen = { info -> if (info.damaged) onHistory(info) else onOpen(info.id) },
-                            onExport = onExport, onDuplicate = duplicate, onHistory = onHistory, onDelete = { deleting = it },
-                            onNew = newProject, onImport = import, onCollect = onCollect,
-                        )
+                        else -> Column(Modifier.fillMaxSize()) {
+                            if (app.absentmotion.platform.PlatformFeatures.desktop || settings.xmlUpload) HomeImportRow(
+                                assets, importToSection, Modifier.padding(start = GridPad, end = GridPad, top = 8.dp).then(WideCard),
+                            )
+                            ProjectsPane(
+                                Modifier.weight(1f), shown, loaded, assets, query, settings, version, selected, { selected = it },
+                                onOpen = { info -> if (info.damaged) onHistory(info) else onOpen(info.id) },
+                                onExport = onExport, onDuplicate = duplicate, onHistory = onHistory, onDelete = { deleting = it },
+                                onNew = newProject, onImport = importToSection, onCollect = onCollect,
+                            )
+                        }
                     }
                 }
             }
         }
+        HomeImportPillHost(pills, Modifier.align(Alignment.BottomCenter).padding(bottom = 48.dp))
         if (creating) DeskNewProject(store, settings, projects.map { it.title }, initialElement, opening, onClose = { creating = false }, onOpen = { id -> version++; onOpen(id) })
         if (toReport.isNotEmpty()) DeskImportReport(toReport, onImportShown, onOpen = { onImportShown(); toReport.first().let { if (it.template) onTemplate(it.id) else onOpen(it.id) } })
         deleting?.let { target ->
@@ -298,7 +322,7 @@ private fun DeskTab(label: String, selected: Boolean, tight: Boolean = false, on
 
 @Composable
 private fun ProjectsPane(
-    shown: List<ProjectInfo>, loaded: Boolean, assets: Boolean, query: String, settings: AppSettings, version: Int,
+    modifier: Modifier, shown: List<ProjectInfo>, loaded: Boolean, assets: Boolean, query: String, settings: AppSettings, version: Int,
     selected: String?, onSelect: (String?) -> Unit,
     onOpen: (ProjectInfo) -> Unit, onExport: (String) -> Unit, onDuplicate: (String) -> Unit, onHistory: (ProjectInfo) -> Unit, onDelete: (ProjectInfo) -> Unit,
     onNew: () -> Unit, onImport: () -> Unit, onCollect: ((String) -> Unit)?,
@@ -350,7 +374,7 @@ private fun ProjectsPane(
     }
 
     Box(
-        Modifier.fillMaxSize().focusRequester(focus).focusable().onKeyEvent { event ->
+        modifier.fillMaxSize().focusRequester(focus).focusable().onKeyEvent { event ->
             if (event.type != KeyEventType.KeyDown) return@onKeyEvent false
             val info = cards.firstOrNull { it.id == selected }
             when (event.key) {

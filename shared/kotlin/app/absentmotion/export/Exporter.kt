@@ -64,6 +64,7 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
     suspend fun export(kind: ExportKind, scene: Scene, s: ExportSettings, frame: Int, name: String, note: (UiText) -> Unit = {}, community: CommunityDetails? = null, includeAddedEffects: Boolean = true, progress: (Float) -> Unit): ExportResult {
         val saved = ArrayList<Uri>()
         try {
+            CrashLogs.note("export ${kind.name.lowercase()}: ${s.shortSide}p, ${s.fps} fps, ${s.codec} ${s.container}, quality ${s.quality}, bitrate ${s.bitrate}, smoothing ${s.interpolation} ${s.interpolationLevel}, blur ${s.motionBlur}, image ${s.image}")
             return CrashLogs.during("exporting ${kind.name.lowercase()}") { withContext(Dispatchers.Default) {
                 val xml = scene.toXml()
                 when (kind) {

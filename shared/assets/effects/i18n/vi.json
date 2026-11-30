@@ -8411,6 +8411,13 @@
     },
     "span": {
      "label": "Kéo giãn"
+    },
+    "style": {
+     "label": "Kiểu",
+     "options": [
+      "Cổ điển",
+      "Tiêu chuẩn"
+     ]
     }
    }
   },

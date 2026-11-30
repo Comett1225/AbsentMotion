@@ -15,4 +15,11 @@ class TopBarNameTest {
         assertNull(typedName("Hello ", "Hello"))
         assertEquals("Hello", typedName("Hello ", " Hello"))
     }
+
+    @Test fun aLayerNameCanBeClearedButAProjectNameCannot() {
+        assertEquals("", typedName("   ", "Voiceover final take", clearable = true))
+        assertNull(typedName("   ", "Voiceover final take"))
+        assertNull(typedName("", "", clearable = true))
+        assertEquals("Voice", typedName(" Voice ", "Voiceover final take", clearable = true))
+    }
 }

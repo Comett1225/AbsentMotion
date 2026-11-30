@@ -25,6 +25,10 @@ import app.absentmotion.fonts.FontLibrary
 import app.absentmotion.fonts.prepareText
 import app.absentmotion.i18n.AppText
 import app.absentmotion.media.Mesh
+import app.absentmotion.media.videoSamples
+import app.absentmotion.media.VideoProxies
+import app.absentmotion.media.mediaVersion
+import app.absentmotion.media.videoUris
 import app.absentmotion.model.Scene
 import app.absentmotion.export.Smoothing
 import app.absentmotion.model.VideoTiming
@@ -50,6 +54,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -107,9 +112,13 @@ class EngineThread(private val background: Int, private val context: Context? = 
     @Volatile private var mediaJob: Job? = null
     private var mediaKey: Any? = null
     private val videos = HashMap<String, AutoCloseable>()
+    private val proxies = HashMap<String, Pair<File, NativeVideoSource>>()
+    private val proxyLock = Mutex()
     private val mosh = context?.let { DeskMosh(it) }
     private val trailed = HashSet<Pair<String, Long>>()
     private var liveFrames: List<Pair<Long, Long?>> = emptyList()
+    private var unshown = false
+    private var unshownSince = 0L
     private val loadedModels = HashMap<String, Pair<String, Int>>()
     private var loadedPictures: Set<String> = emptySet()
     private var view: PreviewView? = null
@@ -125,6 +134,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
 
     init {
         fonts?.let { library -> mediaScope.launch { library.revision.collect { fontsDirty = true; pictureRevision.update { it + 1 }; requestRender() } } }
+        context?.let { app -> mediaScope.launch { VideoProxies.revision.drop(1).collect { mediaScene?.let { loadProxies(app, it) }; requestRender() } } }
     }
 
     private val effectJob = context?.let { app -> mediaScope.launch {
@@ -287,7 +297,31 @@ class EngineThread(private val background: Int, private val context: Context? = 
             var handed = false
             try { withContext(dispatcher) { handed = true; if (closed) source.close() else videos[uri] = source } } finally { if (!handed) source.close() }
         }
+        if (announce) context?.let { app ->
+            scene.videoUris().forEach { VideoProxies.request(app, it) }
+            loadProxies(app, scene)
+        }
         if (announce) pictureRevision.update { it + 1 }
+    }
+
+    private suspend fun loadProxies(app: Context, scene: Scene) = proxyLock.withLock {
+        val wanted = scene.videoUris().mapNotNull { uri -> VideoProxies.ready(app, uri, mediaVersion(app, uri))?.let(::file)?.let { uri to it } }.toMap()
+        val current = withContext(dispatcher) { proxies.mapValues { it.value.first } }
+        val opened = wanted.filter { (uri, proxy) -> current[uri] != proxy }.mapValues { (_, proxy) -> runCatching { NativeVideoSource(proxy) }.getOrNull() }
+        val dropped = current.keys.filter { wanted[it] != current[it] }
+        val originals = dropped.associateWith { uri -> file(uri)?.let { f -> runCatching { NativeVideoSource(f) }.getOrNull() } }
+        withContext(NonCancellable + dispatcher) {
+            for (uri in dropped) {
+                proxies.remove(uri)?.second?.close()
+                val original = originals[uri] ?: continue
+                if (closed || videos[uri] !is NativeVideoSource) original.close() else videos.put(uri, original)?.close()
+            }
+            for ((uri, source) in opened) {
+                if (source == null) continue
+                if (closed) source.close() else proxies.put(uri, wanted.getValue(uri) to source)?.second?.close()
+            }
+            if (!closed && (dropped.isNotEmpty() || opened.values.any { it != null })) engine?.forgetHeld()
+        }
     }
 
     fun refreshMedia() { mediaScene?.let { scene -> mediaKey = null; setScene(scene) } }
@@ -298,11 +332,11 @@ class EngineThread(private val background: Int, private val context: Context? = 
 
     suspend fun awaitVideoFrames(scene: Scene, timeMs: Int) {}
 
-    fun holdVideo(): Job? = null
+    fun holdVideo(): Job? { VideoProxies.paused = true; return null }
 
     fun trimMemory() {}
 
-    fun releaseVideo(): Job? = null
+    fun releaseVideo(): Job? { VideoProxies.paused = false; return null }
 
     fun setPlaying(value: Boolean) { playing = value }
 
@@ -357,9 +391,11 @@ class EngineThread(private val background: Int, private val context: Context? = 
         }
     }
 
-    private fun syncVideo(scene: Scene?, timeMs: Int, exact: Boolean = true, strict: Boolean = false): Boolean {
+    private fun syncVideo(scene: Scene?, timeMs: Int, exact: Boolean = true, strict: Boolean = false, preview: Boolean = false): Boolean {
         scene ?: return true
+        fun source(uri: String): AutoCloseable? = (if (preview) proxies[uri]?.second else null) ?: videos[uri]
         var current = true
+        unshown = false
         engine().clearLayerFrames()
         val late = ArrayList<Triple<String, Long, Pair<NativeVideoSource, Long>>>()
         val trails = ArrayList<Triple<app.absentmotion.model.LayerTrack, Long, Double>>()
@@ -370,7 +406,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
             val mapped = track.timeAt(timeMs.toDouble(), true) ?: continue
             val localTime = mapped.ms.toInt()
             val at = layer.videoTimeUs(localTime, track.scene, VideoTiming(layer)).coerceAtLeast(0)
-            when (val source = videos[uri]) {
+            when (val source = source(uri)) {
                 is NativeVideoSource -> {
                     val shown = engine().showVideoLayer(uri, layer.id, source, at, exact, if (exact) 15000 else 0)
                     if (strict) check(shown == 1) { "Video frame unavailable" } else if (shown == 0) { if (exact) current = false else late += Triple(uri, layer.id, source to at) }
@@ -388,18 +424,28 @@ class EngineThread(private val background: Int, private val context: Context? = 
         val until = System.nanoTime() + LIVE_VIDEO_WAIT_MS * 1_000_000L
         for ((uri, id, pick) in late) {
             val left = ((until - System.nanoTime()) / 1_000_000L).toInt().coerceAtLeast(0)
-            if (engine().showVideoLayer(uri, id, pick.first, pick.second, false, left) == 0) { current = false; stale += id }
+            if (engine().showVideoLayer(uri, id, pick.first, pick.second, false, left) == 0) {
+                current = false
+                stale += id
+                if (!engine().hasLayerFrame(uri, id)) unshown = true
+            }
         }
-        for ((track, at, localMs) in trails) if (track.layer.id !in stale && !syncTrail(track, at, localMs, exact)) current = false
+        if (!exact && playing) for (sample in scene.videoSamples(timeMs, true, warm = true)) {
+            val layer = sample.layer
+            val uri = layer.node["fillVideo"] ?: continue
+            val source = source(uri) as? NativeVideoSource ?: continue
+            if (trails.none { it.first.layer.id == layer.id }) engine().showVideoLayer(uri, layer.id, source, layer.videoTimeUs(sample.timeMs.toInt(), sample.scene, VideoTiming(layer)).coerceAtLeast(0), false, WARM_VIDEO)
+        }
+        for ((track, at, localMs) in trails) if (track.layer.id !in stale && !syncTrail(track, at, localMs, exact, ::source)) current = false
         if (!exact) {
-            val frames = trails.map { (track, at) -> track.layer.id to at.takeIf { track.layer.id !in stale && videos[track.layer.node["fillVideo"]] != null } }
+            val frames = trails.map { (track, at) -> track.layer.id to at.takeIf { track.layer.id !in stale && track.layer.node["fillVideo"]?.let(::source) != null } }
             if (!playing && frames != liveFrames) engine().forgetHeld()
             liveFrames = frames
         }
         return current
     }
 
-    private fun syncTrail(track: app.absentmotion.model.LayerTrack, at: Long, localMs: Double, exact: Boolean): Boolean {
+    private fun syncTrail(track: app.absentmotion.model.LayerTrack, at: Long, localMs: Double, exact: Boolean, sources: (String) -> AutoCloseable?): Boolean {
         val layer = track.layer
         val uri = layer.node["fillVideo"] ?: return true
         val times = layer.feedbackTrail(localMs, track.scene)
@@ -412,7 +458,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
         val timing = VideoTiming(layer)
         val missing = engine().videoTrail(uri, layer.id, at, LongArray(times.size) { layer.videoTimeUs(times[it], track.scene, timing).coerceAtLeast(0) }, layer.feedbackStep(localMs, track.scene))
         if (missing.isEmpty() || (!exact && playing) || layer.moshPlan(localMs, track.scene) != null) return true
-        fun show(us: Long): Boolean = when (val source = videos[uri]) {
+        fun show(us: Long): Boolean = when (val source = sources(uri)) {
             is NativeVideoSource -> engine().showVideoLayer(uri, layer.id, source, us, true, if (exact) 15000 else 500) == 1
             is VideoSource -> source.frame(us / 1000)?.let { engine().setLayerFrame(uri, layer.id, it.width, it.height, it.rgba) } == true
             else -> false
@@ -431,7 +477,9 @@ class EngineThread(private val background: Int, private val context: Context? = 
             if (v == null || outSize.width <= 0 || outSize.height <= 0) return
             val w = (outSize.width / outDivisor).coerceAtLeast(1)
             val h = (outSize.height / outDivisor).coerceAtLeast(1)
-            if (!syncVideo(mediaScene, v.timeMs, exact = false)) mediaScope.launch { delay(8); requestRender() }
+            if (!syncVideo(mediaScene, v.timeMs, exact = false, preview = true)) mediaScope.launch { delay(8); requestRender() }
+            if (!unshown) unshownSince = 0L else if (unshownSince == 0L) unshownSince = System.nanoTime()
+            if (unshown && shownTarget != null && System.nanoTime() - unshownSince < UNSHOWN_HOLD_MS * 1_000_000L) return
             val native = engine()
             native.setCameraView(v.camera)
             native.setAccurateBlur(v.accurateBlur)
@@ -462,7 +510,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
             return withContext(dispatcher) {
                 if (closed || mediaScene != document || !accept()) return@withContext null
                 applyPending(timeMs)
-                if (!syncVideo(document, timeMs)) return@withContext null
+                if (!syncVideo(document, timeMs, preview = true)) return@withContext null
                 val started = System.nanoTime()
                 engine().previewStill(timeMs.toDouble(), width, height, accurateBlur).also { lastStillMs = (System.nanoTime() - started) / 1e6 }
             }
@@ -584,7 +632,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
         audio?.close()
         mediaJob?.cancel()
         executor.execute {
-            try { videos.values.forEach { it.close() }; videos.clear(); mosh?.close() }
+            try { videos.values.forEach { it.close() }; videos.clear(); proxies.values.forEach { it.second.close() }; proxies.clear(); mosh?.close() }
             finally { engine?.close(); engine = null; executor.shutdown() }
         }
     }
@@ -594,4 +642,6 @@ private val instances = AtomicLong()
 
 
 private const val LIVE_VIDEO_WAIT_MS = 12
+private const val WARM_VIDEO = -1
+private const val UNSHOWN_HOLD_MS = 1000
 private const val TRAIL_BATCH = 6

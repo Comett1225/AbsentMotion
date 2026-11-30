@@ -1,0 +1,7 @@
+Record your own voice from the Audio tab; Text to Speech moved to Objects & Assets.
+Proxies for large videos, with a Proxy/Original switch in the preview.
+Select media replaces a layer's picture or video in place.
+Import project and asset files from Add.
+129 more Toji Motion pack effects work.
+On computers: no black frames at cuts, the playhead scrolls the timeline at the edges, and a tutorial like on phones.
+Faster sound mixing in nested projects, fuller crash logs and many fixes.

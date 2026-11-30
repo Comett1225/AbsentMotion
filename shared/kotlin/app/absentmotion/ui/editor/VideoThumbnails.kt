@@ -15,7 +15,6 @@ import androidx.compose.ui.unit.IntSize
 import app.absentmotion.media.FrameGrabber
 import app.absentmotion.media.VideoProxies
 import app.absentmotion.media.VideoSources
-import app.absentmotion.media.fileVersion
 import app.absentmotion.media.openGrabber
 import app.absentmotion.media.ptsAt
 import app.absentmotion.model.Layer
@@ -52,12 +51,7 @@ internal suspend fun recheckVideoThumbnails(context: Context) {
     versions.update { current -> fresh.entries.fold(current) { next, (uri, version) -> next.with(uri, version) }.copy(trusted = true) }
 }
 
-private fun thumbnailVersion(context: Context, uri: String): String? = if (app.absentmotion.platform.PlatformFeatures.desktop) {
-    runCatching {
-        val file = java.io.File(java.net.URI(uri))
-        if (file.isFile) "${file.length()}:${file.lastModified()}" else null
-    }.getOrNull()
-} else fileVersion(context.contentResolver, Uri.parse(uri))
+private fun thumbnailVersion(context: Context, uri: String): String? = app.absentmotion.media.mediaVersion(context, uri)
 
 private fun cachedFrames(uri: String, version: String?, tiles: List<Pair<Int, Long>>): List<Pair<Int, ImageBitmap>> =
     if (version == null) emptyList() else cachedTiles(tiles) { thumbnails[FrameKey(uri, version, it)] }

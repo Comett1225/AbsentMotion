@@ -223,6 +223,21 @@ class CommunityTest {
         assertTrue(index.effectPacks(listOf(colour.copy(version = 3))).isEmpty())
     }
 
+    @Test fun packEffectsThatNeedANewerAppAreLeftOutOfTheListAndTheInstall() {
+        val index = parseCommunityIndex("""{"format":"absentmotion-community","version":2,"items":[{"kind":"effect","name":"toji-motion","official":true,""" +
+            """"file":"effects/toji-motion/toji-motion.abmfx","bytes":20,"sha256":"$shaA","minVersion":61,"contents":[""" +
+            """{"id":"toji-motion.glow","name":"Glow","version":1},{"id":"toji-motion.blur","name":"Blur","version":1,"minVersion":62},""" +
+            """{"id":"toji-motion.passes","name":"Passes","version":1,"minVersion":63}]}]}""", 62)
+        val pack = index.items.single()
+        assertEquals(listOf("toji-motion.glow", "toji-motion.blur"), pack.contents.map { it.id })
+        assertEquals(setOf("toji-motion.passes"), pack.tooNew)
+        fun read(key: String) = key to Result.success(app.absentmotion.effects.AddedEffect(
+            app.absentmotion.effects.EffectDefinition("user.$key", key, key, "color", "", emptyList()), org.json.JSONObject()))
+        assertEquals(listOf("toji-motion.glow", "toji-motion.blur"), pack.runnable(listOf(read("toji-motion.glow"), read("toji-motion.blur"), read("toji-motion.passes"))).map { it.first })
+        fun added(key: String) = app.absentmotion.effects.EffectDefinition("user.$key", key, key, "color", "", emptyList())
+        assertTrue(pack.installedIn(app.absentmotion.effects.EffectCatalog(listOf(added("toji-motion.glow"), added("toji-motion.blur")))))
+    }
+
     @Test fun effectThumbnailsMustSitInTheItemFolderWithTheRightKindAndSize() {
         fun entry(thumbnail: Any, hero: Any) = org.json.JSONObject().put("id", "alice.glow").put("name", "Glow").put("version", 1)
             .put("thumbnail", thumbnail).put("hero", hero).toString()

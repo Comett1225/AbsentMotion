@@ -25,6 +25,7 @@ internal object HomeIcons {
     val Upload = icon("Upload", stroke = "M6 22A2 2 0 0 1 4 20L4 4A2 2 0 0 1 6 2L14 2A2.4 2.4 0 0 1 15.704 2.706L19.292 6.294A2.4 2.4 0 0 1 20 8L20 20A2 2 0 0 1 18 22ZM14 2L14 7A1 1 0 0 0 15 8" +
             "L20 8M12 12L12 18M15 15L12 12L9 15")
     val Link = icon("Link", stroke = "M9 17L7 17A5 5 0 0 1 7 7L9 7M15 7L17 7A5 5 0 1 1 17 17L15 17M8 12L16 12")
+    val ImportFile = icon("ImportFile", stroke = "M6 12V4A1.5 1.5 0 0 1 7.5 2.5H13L18 7.5V12M13 2.5V7.5H18M12 10V17M9.25 14.25L12 17L14.75 14.25M3.5 14.5V19.5A2 2 0 0 0 5.5 21.5H18.5A2 2 0 0 0 20.5 19.5V14.5", width = 1.7f)
     val ProjectImporter = icon("ProjectImporter", stroke = "M9 3V14M5.5 10.5L9 14L12.5 10.5M3 14V19A2 2 0 0 0 5 21H19A2 2 0 0 0 21 19V14M15.5 3H21V8.5H15.5ZM18.25 5.75H18.35", width = 1.7f)
     val ArrowDown = icon("ArrowDown", stroke = "M12 5L12 19M19 12L12 19L5 12", width = 1f)
     val Devices = icon("Devices", stroke = "M3.8 8.5L7.6 8.5A1.6 1.6 0 0 1 9.2 10.1L9.2 18.9A1.6 1.6 0 0 1 7.6 20.5L3.8 20.5A1.6 1.6 0 0 1 2.2 18.9L2.2 10.1A1.6 1.6 0 0 1 3.8 8.5ZM5.2 18L6.2 18" +

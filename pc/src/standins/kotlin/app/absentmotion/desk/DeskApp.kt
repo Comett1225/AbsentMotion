@@ -10,7 +10,6 @@ import android.widget.Toast
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.draganddrop.dragAndDropTarget
-import androidx.compose.ui.draganddrop.awtTransferable
 import android.content.mime
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -21,8 +20,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.ui.graphics.Color
 import app.absentmotion.ui.home.DeskModals
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -38,7 +35,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalConfiguration
@@ -63,6 +59,7 @@ import app.absentmotion.editor.MultiSelect
 import app.absentmotion.editor.PreviewCache
 import app.absentmotion.engine.EngineThread
 import app.absentmotion.i18n.Ltr
+import app.absentmotion.i18n.UiText
 import app.absentmotion.export.DeskExports
 import app.absentmotion.export.ExportRun
 import app.absentmotion.library.AppSettings
@@ -74,6 +71,7 @@ import app.absentmotion.library.sweepStaleTemps
 import app.absentmotion.library.sweepStorageDaily
 import app.absentmotion.ui.home.autoBackupIfDue
 import app.absentmotion.library.DiskThread
+import app.absentmotion.library.HomeImportBatch
 import app.absentmotion.library.ImportReport
 import app.absentmotion.library.Importer
 import app.absentmotion.library.MediaRelink
@@ -99,7 +97,10 @@ import app.absentmotion.ui.onboarding.DeskOnboarding
 import app.absentmotion.ui.onboarding.FirstRun
 import app.absentmotion.ui.tutorial.Tutorial
 import app.absentmotion.ui.tutorial.TutorialHost
+import app.absentmotion.ui.tutorial.tutorialPointer
 import app.absentmotion.ui.home.DeskHome
+import app.absentmotion.ui.home.ToastPill
+import app.absentmotion.ui.home.droppedFiles
 import app.absentmotion.ui.home.DeskModal
 import app.absentmotion.ui.home.DeskMessage
 import app.absentmotion.ui.home.DeskSettings
@@ -177,6 +178,9 @@ class DeskAppState {
     suspend fun startup() {
         RecoveryHandler.install(recovery) { editor?.let { it.projectId to it.project.toXml() } }
         runCatching { CrashLogs.install(context) }
+        CrashLogs.project = { editor?.project }
+        CrashLogs.display = runCatching { java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment().screenDevices.joinToString(" + ") { "${it.displayMode.width}x${it.displayMode.height}" } }.getOrDefault("")
+        CrashLogs.onScreen("home")
         ElementNav.open = { id ->
             editor?.let { it.playing = false; it.commitTyping(); it.endGesture(); it.saver.snapshot(it.project.toXml()) }
             MultiSelect.clear()
@@ -272,7 +276,7 @@ class DeskAppState {
         val scene = load(id) ?: return null
         addedEffects.confirmMissing(scene, id)
         val saver = ProjectSaver(id, store, recovery, failed = { javax.swing.SwingUtilities.invokeLater { toast(R.string.home_save_project_failed) } })
-        return EditorState(id, scene, store, engine, settings, saver).also { DeskLibrary.open(id, it.scene.media.map { m -> m.uri }); editor = it; installFonts(it) }
+        return EditorState(id, scene, store, engine, settings, saver).also { DeskLibrary.open(id, it.scene.media.map { m -> m.uri }); editor = it; installFonts(it); CrashLogs.opened(scene); CrashLogs.onScreen("editing a project") }
     }
 
     private fun installFonts(state: EditorState) {
@@ -304,6 +308,7 @@ class DeskAppState {
             return false
         }
         closeAnyway = false
+        CrashLogs.closed(scene)
         try {
             val xml = withContext(Dispatchers.Default) { scene.toXml() }
             state.saver.snapshot(xml)
@@ -313,6 +318,7 @@ class DeskAppState {
             MultiSelect.clear()
             DeskLibrary.close()
             editor = null
+            CrashLogs.onScreen("home")
             projectsChanged++
         }
         return true
@@ -388,17 +394,26 @@ class DeskAppState {
         openNow(id)
     }
 
-    suspend fun importFiles(uris: List<Uri>, asProjects: Boolean = false, fromLink: Boolean = false, quiet: Boolean = false): List<ImportReport> {
-        val projects = if (quiet) uris else takeEffectFiles(uris)
+    internal suspend fun importHomeFiles(uris: List<Uri>, assets: Boolean): List<UiText> {
+        val batch = HomeImportBatch(assets, context)
+        importFiles(uris, homeBatch = batch)
+        return batch.messages()
+    }
+
+    internal suspend fun importFiles(
+        uris: List<Uri>, asProjects: Boolean = false, fromLink: Boolean = false, quiet: Boolean = false, homeBatch: HomeImportBatch? = null,
+    ): List<ImportReport> {
+        val projects = if (quiet || homeBatch != null) uris else takeEffectFiles(uris)
         if (projects.isEmpty()) return emptyList()
         val reports = ArrayList<ImportReport>()
         var presetsAdded = 0
         var failure: String? = null
-        if (!quiet) opening = true
+        val overlay = !quiet && homeBatch == null
+        if (overlay) opening = true
         try {
             withContext(Dispatchers.IO) {
                 val job = coroutineContext.job
-                val importer = Importer.forApp(context, store)
+                val importer = Importer.forApp(context, store, asElement = homeBatch?.assets)
                 val presets = app.absentmotion.library.PresetStore(context)
                 for (uri in projects) try {
                     val xfl = DeskOpen.xflZip(uri)
@@ -406,21 +421,24 @@ class DeskAppState {
                         val items = importer.import { (xfl?.inputStream() ?: context.contentResolver.openInputStream(uri))?.stoppableImport(job) }
                         withContext(Dispatchers.Main) { addedEffects.confirmImported(items, store) }
                         reports += items.map { it.copy(bundledEffects = emptyMap()) }.mapNotNull {
-                            if (it.community?.preset == true && presets.adopt(store, it.id, templates::localize) != null) null.also { presetsAdded++ }
+                            if (homeBatch != null) it
+                            else if (it.community?.preset == true && presets.adopt(store, it.id, templates::localize) != null) null.also { presetsAdded++ }
                             else if (!it.template) it else if (asProjects) it.copy(template = false) else templates.adopt(store, it.id, engine)?.let { id -> it.copy(id = id) } ?: it.copy(template = false)
                         }
+                        homeBatch?.success(uri)
                     } finally {
                         xfl?.delete()
                     }
                 } catch (e: kotlinx.coroutines.CancellationException) { throw e }
                 catch (e: Exception) {
                     val reason = (e as? app.absentmotion.library.ImportFailed)?.text?.resolve(context) ?: e.message ?: context.getString(R.string.library_err_unsupported_type)
-                    if (fromLink || quiet) failure = failure ?: reason else importFailed = reason
+                    if (homeBatch != null) homeBatch.failure(uri, reason)
+                    else if (fromLink || quiet) failure = failure ?: reason else importFailed = reason
                 }
             }
-        } finally { if (!quiet) opening = false; projectsChanged++ }
+        } finally { if (overlay) opening = false; projectsChanged++ }
         if (presetsAdded > 0) Toast.makeText(context, context.getString(R.string.community_added_preset), Toast.LENGTH_SHORT).show()
-        if (reports.isNotEmpty() && !quiet) imported = if (fromLink) imported + reports else reports
+        if (reports.isNotEmpty() && !quiet && homeBatch == null) imported = if (fromLink) imported + reports else reports
         for (report in reports) if (!report.template) {
             val scene = withContext(Dispatchers.IO) { store.load(report.id)?.also { engine.fonts?.fetchMissing(it) } } ?: continue
             saveThumbnail(scene, scene.totalTime / 2, report.id)
@@ -530,7 +548,13 @@ private fun DeskContent(app: DeskAppState, scale: Float) {
     val drop = remember(app) { DeskDrop(app) { block -> run(block) } }
     val titleBar = (DeskWindow.chrome.strip / scale).dp
     val barColor = if (open == null && app.editingTemplate == null) Am.HomeBg else Am.TopBar
-    Box(Modifier.fillMaxSize().background(barColor)) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(barColor).tutorialPointer()) {
+    val config = remember(maxWidth, maxHeight) {
+        android.content.res.Configuration().apply {
+            screenWidthDp = maxWidth.value.toInt(); screenHeightDp = maxHeight.value.toInt()
+            smallestScreenWidthDp = minOf(screenWidthDp, screenHeightDp)
+        }
+    }
     Column(Modifier.fillMaxSize().padding(top = titleBar)) {
     CompositionLocalProvider(LocalIndication provides if (open == null) homePress else editorPress) {
         DeskWindowBar(app, barColor) { menu ->
@@ -560,11 +584,13 @@ private fun DeskContent(app: DeskAppState, scale: Float) {
                 Box(Modifier.fillMaxSize()) {
                     DeskHome(
                         app.store, app.settings, onOpen = { id -> run { app.openNow(id) } }, onExport = { id -> run { app.exportingFromList = app.load(id) } },
-                        imported = if (app.importLinkOpen) emptyList() else app.imported, onImportShown = { app.imported = emptyList() }, onImportFiles = { uris -> run { app.importFiles(uris) } },
+                        imported = if (app.importLinkOpen) emptyList() else app.imported, onImportShown = { app.imported = emptyList() },
+                        onImportFiles = { uris -> run { app.importFiles(uris) } }, onHomeImport = app::importHomeFiles,
                         onTemplate = { id -> app.editingTemplate = id }, onTemplateProject = { scene -> run { app.projectFromTemplate(scene) } },
                         onHistory = { app.historyFor = Triple(it.id, it.title, it.damaged) }, onSettings = { app.openSettings() }, changes = app.projectsChanged,
                         newTick = app.newProjectTick, onCollect = { id -> scope.launch { app.collectMedia(id) } }, engine = { app.engine },
                         onImportLink = { if (!app.opening) app.importLinkOpen = true },
+                        dropEnabled = !app.importLinkOpen && app.editingTemplate == null && app.exportingFromList == null && !app.opening && !app.settingsOpen,
                     )
                     app.editingTemplate?.let { id ->
                         TemplateEditor(id, app.engine, app.settings, onClose = { app.editingTemplate = null }, onContinue = { scene -> run { app.projectFromTemplate(scene) } })
@@ -603,11 +629,6 @@ private fun DeskContent(app: DeskAppState, scale: Float) {
             if (whatsNew == null && open == null && first == null && !app.opening && app.editingTemplate == null && app.exportingFromList == null && PresetSharing.preset == null && app.recovered == null && !app.settingsOpen && FfampOffer.pending(app.settings)) {
                 FfampOfferDialog(app.settings)
             }
-            TutorialHost(
-                open, app.store, app.settings,
-                homeFree = open == null && first == null && !app.opening && app.editingTemplate == null && app.exportingFromList == null && PresetSharing.preset == null && app.recovered == null && app.imported.isEmpty() && !app.settingsOpen && Updates.answer == null && whatsNew == null && !FfampOffer.pending(app.settings),
-                onOpen = { id -> run { app.openNow(id) } }, onCloseEditor = { scope.launch { app.closeEditor() } }, onChanged = { app.projectsChanged++ },
-            )
             if (app.saveFailed && open != null) DeskSaveFailed(app)
             if (app.quitAsk) DeskQuitAsk(app)
             UpdateDialog(app::requestQuit)
@@ -617,6 +638,17 @@ private fun DeskContent(app: DeskAppState, scale: Float) {
     }
     }
     if (DeskModals.open > 0 && titleBar > 0.dp) Box(Modifier.fillMaxWidth().height(titleBar).background(Color.Black.copy(alpha = DeskModals.ScrimAlpha * DeskModals.fade)))
+    CompositionLocalProvider(
+        LocalConfiguration provides config,
+        LocalIndication provides if (open == null) homePress else editorPress,
+        LocalWide provides wideEditor(config.smallestScreenWidthDp, config.screenWidthDp),
+    ) {
+        TutorialHost(
+            open, app.store, app.settings,
+            homeFree = open == null && firstRun == null && !app.opening && app.editingTemplate == null && app.exportingFromList == null && PresetSharing.preset == null && app.recovered == null && app.imported.isEmpty() && !app.settingsOpen && Updates.answer == null && whatsNew == null && !FfampOffer.pending(app.settings),
+            onOpen = { id -> run { app.openNow(id) } }, onCloseEditor = { scope.launch { app.closeEditor() } }, onChanged = { app.projectsChanged++ },
+        )
+    }
     }
 }
 
@@ -660,9 +692,7 @@ fun copyDrops(window: java.awt.Window) {
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 private class DeskDrop(private val app: DeskAppState, private val run: (suspend () -> Unit) -> Unit) : androidx.compose.ui.draganddrop.DragAndDropTarget {
     override fun onDrop(event: androidx.compose.ui.draganddrop.DragAndDropEvent): Boolean {
-        val transfer = event.awtTransferable
-        if (!transfer.isDataFlavorSupported(java.awt.datatransfer.DataFlavor.javaFileListFlavor)) return false
-        val dropped = (runCatching { transfer.getTransferData(java.awt.datatransfer.DataFlavor.javaFileListFlavor) as List<*> }.getOrNull() ?: return false).filterIsInstance<java.io.File>().filter { it.isFile }
+        val dropped = event.droppedFiles()
         if (dropped.isEmpty()) return false
         val files = app.takePalettes(dropped)
         if (files.isEmpty()) return true
@@ -690,7 +720,5 @@ private fun ToastHost(modifier: Modifier) {
         delay(if (toast.duration == Toast.LENGTH_LONG) 3500 else 2000)
         if (Toast.current.value === toast) Toast.current.value = null
     }
-    Box(modifier.padding(bottom = 48.dp).widthIn(max = 520.dp).clip(RoundedCornerShape(20.dp)).background(Am.Field).padding(horizontal = 18.dp, vertical = 10.dp)) {
-        Text(toast.text.toString(), color = Am.OnDark, fontSize = 14.sp)
-    }
+    ToastPill(toast.text.toString(), modifier.padding(bottom = 48.dp))
 }

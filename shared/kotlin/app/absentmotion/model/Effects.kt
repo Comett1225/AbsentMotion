@@ -19,6 +19,7 @@ fun Scene.withEffectsPasted(ids: Set<Long>, effects: List<XmlNode>): Scene =
     }
 
 fun Layer.removeEffect(index: Int): Layer {
+    effects.getOrNull(index)?.let { app.absentmotion.library.CrashLogs.note("removed effect ${it["id"]}") }
     var current = -1
     return copy(node = node.copy(children = node.children.filterNot { it.name == "effect" && ++current == index }))
 }

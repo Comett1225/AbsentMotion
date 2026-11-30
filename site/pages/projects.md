@@ -45,7 +45,7 @@ In [Settings](@settings), group **Backup**:
 
 ## Importing project files
 
-You can open a project file from another app (for example a file manager) with Share or Open with. For an import button on the home screen, turn on **Show the import card in the project list**: the **Choose file** card then appears above your projects.
+The **Import project (XML, .absproj)** row at the top of your projects opens a file picker, and you can pick several files at once. On a computer, tablet or DeX you can also drag files onto the project list (or onto Assets to import assets). A short message at the bottom says what was imported, for example "3 of 4 imported", and names each file that failed and why. You can hide the row with **Show the import card in the project list** in Settings. You can also open a project file from another app (for example a file manager) with Share or Open with.
 
 | File | What you get |
 |---|---|
@@ -84,7 +84,7 @@ Older `.fla` files from Flash CS4 and before use another format. The app then sa
 - A project is one XML text file. Media sit beside it in the project's private folder.
 - An `.absproj` is a ZIP: `project.xml`, a `manifest.json` and the media files under `media/`. 3D models keep their files in a folder. A Community bundle also has its details in `manifest.json` and its thumbnail in `community/`.
 - An `.absbackup` is a ZIP with every project, preset, template, font and media file.
-- **Private app storage** (removed when you uninstall): projects and their thumbnails, version history, kept media, templates, presets, color palettes, crash drafts, crash logs, imported fonts, the caption model, preview copies and AI results.
+- **Private app storage** (removed when you uninstall): projects and their thumbnails, version history, kept media, templates, presets, color palettes, crash drafts, crash logs, imported fonts, the caption model, video proxies and AI results.
 - **Shared storage** (stays when you uninstall): Movies/AbsentMotion (videos), Pictures/AbsentMotion (GIFs, still frames, image sequences and palette pictures), Music/AbsentMotion (audio exports), Documents/AbsentMotion (`.absproj`, XML, backups and palette files) and DCIM/AbsentMotion (photos and videos from the in-app camera).
 
 AbsentMotion does not use the broad "all files" permission: it saves through Android's media storage.

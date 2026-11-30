@@ -17,6 +17,7 @@ std::unique_ptr<DesktopGpu> CreateDesktopGpu() {
     backend.fDevice.retain((__bridge GrMTLHandle)device);
     backend.fQueue.retain((__bridge GrMTLHandle)queue);
     auto result = std::make_unique<MetalGpu>();
+    result->name = device.name ? device.name.UTF8String : "";
     result->gpu = GrDirectContexts::MakeMetal(backend);
     return result;
 }

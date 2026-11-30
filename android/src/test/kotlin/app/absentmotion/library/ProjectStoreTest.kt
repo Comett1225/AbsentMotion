@@ -19,6 +19,20 @@ class ProjectStoreTest {
     private fun scene(vararg layers: XmlNode) = Scene(XmlNode("scene", linkedMapOf("width" to "100", "height" to "100", "fps" to "30"), layers.toList()))
     private fun image(uri: String) = XmlNode("shape", linkedMapOf("id" to "1", "startTime" to "0", "endTime" to "99", "fillType" to "media", "fillImage" to uri))
 
+    @Test fun deletingAProjectDropsTheProxiesOfVideosNoOtherProjectUses() {
+        fun video(id: String, uri: String) = XmlNode("shape", linkedMapOf("id" to id, "startTime" to "0", "endTime" to "99", "fillType" to "media", "fillVideo" to uri))
+        val shared = "file:///videos/shared.mp4"
+        val own = "file:///videos/own.mp4"
+        var asked: Collection<String> = emptyList()
+        var used: (String) -> Boolean = { true }
+        val store = ProjectStore(tmp.newFolder()) { uris, stillUsed -> asked = uris; used = stillUsed }
+        store.create(scene(video("1", shared)))
+        store.delete(store.create(scene(video("1", shared), video("2", own))))
+        assertEquals(setOf(shared, own), asked.toSet())
+        assertTrue(used(shared))
+        assertFalse(used(own))
+    }
+
     @Test fun listIsServedFromTheSavedIndexUntilAProjectChanges() {
         val root = tmp.newFolder()
         val first = ProjectStore(root)

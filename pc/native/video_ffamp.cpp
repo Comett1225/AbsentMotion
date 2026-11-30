@@ -41,6 +41,7 @@ sk_sp<SkImage> FfampImage(GrDirectContext* context, const absent::Frame& frame) 
 namespace {
 
 constexpr int64_t kAhead = 3;
+constexpr auto kIdle = std::chrono::milliseconds(250);
 
 bool Hardware(const char* backend) {
     for (const char* name : {"videotoolbox", "mediafoundation-gpu", "vaapi"}) if (std::strcmp(backend, name) == 0) return true;
@@ -61,6 +62,7 @@ struct Lane {
     std::thread worker;
     int64_t at = -1, shownIndex = -1, owner = INT64_MIN;
     uint64_t used = 0;
+    std::chrono::steady_clock::time_point usedAt;
     sk_sp<SkImage> shown;
 
     ~Lane() {
@@ -128,6 +130,10 @@ struct Lane {
             std::unique_lock<std::mutex> hold(lock);
             want = index;
             wake.notify_one();
+            if (waitMs < 0) {
+                at = index;
+                return 0;
+            }
             ready.wait_for(hold, std::chrono::milliseconds(std::max(waitMs, 0)), [&] { return frames.count(index) || failed.count(index); });
             auto found = frames.find(index);
             if (found != frames.end()) {
@@ -156,12 +162,16 @@ struct Video {
     uint64_t turns = 0;
     double info[7] = {};
 
-    Lane* route(int64_t index, int64_t layer) {
+    Lane* route(int64_t index, int64_t layer, bool warm = false) {
+        const auto now = std::chrono::steady_clock::now();
+        const auto busy = [&](const Lane& lane) { return warm && lane.owner != layer && lane.at >= 0 && now - lane.usedAt < kIdle; };
         Lane* best = nullptr;
         int64_t gap = INT64_MAX;
         for (auto& lane : lanes) {
+            if (busy(*lane)) continue;
             const int64_t d = index - lane->at;
-            if (lane->at >= 0 && d >= 0 && d <= 60 && d < gap) gap = d, best = lane.get();
+            const int64_t score = lane->owner == layer ? -1 : d;
+            if (lane->at >= 0 && d >= 0 && d <= 60 && score < gap) gap = score, best = lane.get();
         }
         for (auto& lane : lanes) if (!best && lane->owner == layer) best = lane.get();
         for (auto& lane : lanes) if (!best && lane->at < 0) best = lane.get();
@@ -169,10 +179,11 @@ struct Video {
             if (auto made = Lane::open(path)) best = lanes.emplace_back(std::move(made)).get();
         }
         if (!best) {
-            best = lanes.front().get();
-            for (auto& lane : lanes) if (lane->used < best->used) best = lane.get();
+            for (auto& lane : lanes) if (!busy(*lane) && (!best || lane->used < best->used)) best = lane.get();
+            if (!best) return nullptr;
         }
         best->used = ++turns;
+        best->usedAt = now;
         if (best->owner != layer) {
             best->owner = layer;
             best->shown.reset();
@@ -184,7 +195,8 @@ struct Video {
     int show(jlong desktop, const std::string& uri, int64_t t, int waitMs, int64_t layer) {
         auto it = std::upper_bound(times.begin(), times.end(), t);
         const int64_t index = it == times.begin() ? 0 : (it - times.begin()) - 1;
-        return route(index, layer)->show(desktop, uri, index, waitMs, layer);
+        Lane* lane = route(index, layer, waitMs < 0);
+        return lane ? lane->show(desktop, uri, index, waitMs, layer) : 0;
     }
 };
 

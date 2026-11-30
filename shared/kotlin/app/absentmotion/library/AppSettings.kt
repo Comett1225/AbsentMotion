@@ -34,7 +34,7 @@ class AppSettings(private val context: Context) {
         get() = askMobileDataState
         set(value) { askMobileDataState = value; prefs.edit().putBoolean(app.absentmotion.platform.MobileData.KEY, value).apply() }
     private var playbackSpeedState by mutableIntStateOf(prefs.getInt("playbackSpeed", 4).takeIf { it in listOf(1, 2, 4) } ?: 4)
-    private var xmlUploadState by mutableStateOf(prefs.getBoolean("xmlUpload", false))
+    private var xmlUploadState by mutableStateOf(prefs.getBoolean("xmlUpload", true))
     private var vibrationState by mutableStateOf(prefs.getBoolean("trimLimitVibration", true))
     private var basicTransformState by mutableStateOf(prefs.getBoolean("basicTransform", true))
     private var rotate3dState by mutableStateOf(prefs.getBoolean("rotate3d", false))
@@ -163,6 +163,22 @@ class AppSettings(private val context: Context) {
             prefs.edit().putBoolean(app.absentmotion.media.VideoProxies.SETTING, value).apply()
             app.absentmotion.media.VideoProxies.settingChanged()
         }
+
+    private var useProxiesState by mutableStateOf(prefs.getBoolean(app.absentmotion.media.VideoProxies.USE, previewCopiesState))
+
+    var useProxies: Boolean
+        get() = useProxiesState
+        set(value) {
+            useProxiesState = value
+            prefs.edit().putBoolean(app.absentmotion.media.VideoProxies.USE, value).apply()
+            app.absentmotion.media.VideoProxies.settingChanged()
+        }
+
+    private var proxySizeState by mutableIntStateOf(prefs.getInt(app.absentmotion.media.VideoProxies.SIZE, app.absentmotion.media.ProxyRules.SHORT_SIDE))
+
+    var proxySize: Int
+        get() = proxySizeState
+        set(value) { proxySizeState = value; prefs.edit().putInt(app.absentmotion.media.VideoProxies.SIZE, value).apply() }
 
     private var fullMotionBlurState by mutableStateOf(prefs.getBoolean("fullMotionBlur", false))
     private var backgroundPreviewState by mutableStateOf(prefs.getBoolean("backgroundPreview", true))

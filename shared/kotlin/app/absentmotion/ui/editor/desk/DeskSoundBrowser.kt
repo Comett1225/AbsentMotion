@@ -16,7 +16,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -30,6 +29,7 @@ import app.absentmotion.audio.SoundShelf
 import app.absentmotion.audio.SoundSort
 import app.absentmotion.audio.SoundView
 import app.absentmotion.audio.shelves
+import app.absentmotion.audio.showsShelfGrid
 import app.absentmotion.audio.sortedSounds
 import app.absentmotion.editor.EditorState
 import app.absentmotion.platform.Hint
@@ -47,10 +47,12 @@ internal fun DeskSoundBrowser(state: EditorState, all: List<DeviceAudio>, previe
     var shelfKey by remember { mutableStateOf<String?>(null) }
     var sortOpen by remember { mutableStateOf(false) }
     val query = debounced(search)
-    val found by produceState<Pair<List<DeviceAudio>, List<SoundShelf>>?>(null, all, view, query) {
-        value = withContext(Dispatchers.Default) {
-            val matching = all.filter { matchesSearch(query, it.title, it.artist, it.name, it.album) }
-            if (view.group == SoundGroup.Songs) matching.sortedSounds(view) to emptyList() else emptyList<DeviceAudio>() to matching.shelves(view)
+    val found by key(view.group) {
+        produceState<Pair<List<DeviceAudio>, List<SoundShelf>>?>(null, all, view, query) {
+            value = withContext(Dispatchers.Default) {
+                val matching = all.filter { matchesSearch(query, it.title, it.artist, it.name, it.album) }
+                if (view.group == SoundGroup.Songs) matching.sortedSounds(view) to emptyList() else emptyList<DeviceAudio>() to matching.shelves(view)
+            }
         }
     }
     val shelves = found?.second.orEmpty()
@@ -98,16 +100,15 @@ internal fun DeskSoundBrowser(state: EditorState, all: List<DeviceAudio>, previe
             Box(Modifier.fillMaxWidth().height(1.dp).background(Am.Line))
             val result = found
             Row(Modifier.fillMaxWidth().weight(1f)) {
-                if (view.group != SoundGroup.Songs) {
-                    val shelfList = rememberLazyListState()
-                    LazyColumn(Modifier.width(300.dp).fillMaxHeight().deskScrollbar(shelfList), shelfList) {
-                        items(shelves, key = { "shelf:" + it.key }) { item -> DeskShelfRow(item, view.group, item.key == shelf?.key) { shelfKey = item.key } }
+                if (view.group.showsShelfGrid()) {
+                    key(view.group) {
+                        SoundShelfGrid(shelves, view.group, Modifier.weight(0.42f).fillMaxHeight(), selectedKey = shelf?.key) { shelfKey = it.key }
                     }
                     Box(Modifier.width(1.dp).fillMaxHeight().background(Am.Line))
                 }
                 val songs = if (view.group == SoundGroup.Songs) result?.first.orEmpty() else shelf?.sounds.orEmpty()
                 val songList = rememberLazyListState()
-                Box(Modifier.weight(1f).fillMaxHeight()) {
+                Box(Modifier.weight(0.58f).fillMaxHeight()) {
                     LazyColumn(Modifier.fillMaxSize().deskScrollbar(songList), songList) {
                         items(songs, key = { it.uri }) { DeskSoundRow(it, preview, state.addingMedia, onAdd, onReveal) }
                     }
@@ -119,20 +120,6 @@ internal fun DeskSoundBrowser(state: EditorState, all: List<DeviceAudio>, previe
             }
         }
     }
-    }
-}
-
-@Composable
-private fun DeskShelfRow(shelf: SoundShelf, group: SoundGroup, selected: Boolean, onOpen: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().height(52.dp).background(if (selected) Am.Field else Color.Transparent).deskPress().clickable(onClick = onOpen).padding(horizontal = 16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(shelfLabel(shelf, group), color = if (selected) Am.Accent else Am.OnDark, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(pluralStringResource(R.plurals.sounds_count, shelf.sounds.size, shelf.sounds.size), color = Am.OnDarkDim, fontSize = 12.sp, maxLines = 1)
-        }
-        Icon(ExportIcons.ChevronRight, null, Modifier.size(16.dp), tint = Am.OnDarkDim)
     }
 }
 

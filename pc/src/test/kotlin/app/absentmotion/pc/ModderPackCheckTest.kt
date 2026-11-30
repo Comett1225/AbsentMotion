@@ -30,9 +30,11 @@ class ModderPackCheckTest {
             NativeEngine().use { engine ->
                 check(engine.setPictureFile(CITY, File(System.getProperty("am.assets"), "presets/placeholders/city.webp").path))
                 check(engine.setPictureFile(STAR, work.resolve("star.png").also { ImageIO.write(star(), "png", it) }.path))
-                val plain = listOf(CITY, STAR).map { picture ->
-                    engine.setScene(scene(null, picture))
-                    requireNotNull(engine.still(T, side, side)).also { ImageIO.write(image(it, side), "png", renders.resolve("_input.$picture.png")) }
+                val plain = listOf(false, true).associateWith { under ->
+                    listOf(CITY, STAR).map { picture ->
+                        engine.setScene(scene(null, picture, under))
+                        requireNotNull(engine.still(T, side, side)).also { ImageIO.write(image(it, side), "png", renders.resolve("_input.$picture${if (under) ".under" else ""}.png")) }
+                    }
                 }
                 for (file in pack.listFiles().orEmpty().filter { it.extension == "json" && it.name != "meta.json" }.sortedBy { it.name }) {
                     val key = file.nameWithoutExtension
@@ -49,10 +51,12 @@ class ModderPackCheckTest {
         check(failed.isEmpty()) { "${failed.size} of ${lines.size} effects failed, see ${out.resolve("check.tsv")}: ${failed.joinToString()}" }
     }
 
-    private fun check(engine: NativeEngine, file: File, key: String, info: JSONObject, plain: List<ByteArray>, renders: File, work: File): String? {
+    private fun check(engine: NativeEngine, file: File, key: String, info: JSONObject, plains: Map<Boolean, List<ByteArray>>, renders: File, work: File): String? {
         val effect = file.inputStream().use { readAddedEffectEntries(file.name, it, work) }.single().second
             .getOrElse { return "parse: ${it.message ?: it.javaClass.simpleName}" }
         val definition = effect.definition
+        val under = (listOfNotNull(definition.sksl) + definition.passes.mapNotNull { it.sksl }).any { "uniform shader backdrop" in it }
+        val plain = plains.getValue(under)
         val loaded = engine.loadEffect(definition.runtimeXml())
         if (loaded.substringBefore('\n') != "ok") return "compile: " + loaded.replace('\n', ' ').replace('\t', ' ').take(600)
         try {
@@ -65,12 +69,12 @@ class ModderPackCheckTest {
                 })
             }
             fun render(effect: XmlNode, picture: String, name: String): ByteArray {
-                engine.setScene(scene(effect, picture))
+                engine.setScene(scene(effect, picture, under))
                 return requireNotNull(engine.still(T, side, side)) { "no picture" }.also { ImageIO.write(image(it, side), "png", renders.resolve("$key$name.png")) }
             }
             val base = listOf(render(node, CITY, ""), render(node, STAR, ".star"))
             val changed = changedNode?.let { listOf(render(it, CITY, ".changed"), render(it, STAR, ".star.changed")) }
-            engine.setScene(scene(node))
+            engine.setScene(scene(node, CITY, under))
             engine.still(T, hero, hero)?.let { ImageIO.write(image(it, hero), "png", renders.resolve("$key.hero.png")) }
             val same = { a: List<ByteArray>, b: List<ByteArray>, limit: Double -> a.indices.all { change(a[it], b[it]) < limit } }
             return when {
@@ -85,14 +89,18 @@ class ModderPackCheckTest {
         }
     }
 
-    private fun scene(effect: XmlNode?, picture: String = CITY): String {
+    private fun scene(effect: XmlNode?, picture: String = CITY, under: Boolean = false): String {
         val c = PROJECT / 2
+        val below = XmlNode("shape", linkedMapOf("id" to "2", "startTime" to "0", "endTime" to "4000", "s" to ".rect", "fillType" to "media",
+            "fillImage" to (if (picture == CITY) STAR else CITY), "mediaFillMode" to "fill"),
+            listOf(XmlNode("transform", children = listOf(XmlNode("location", mapOf("value" to "$c,$c,0")))),
+                XmlNode("property", mapOf("name" to "size", "type" to "vec2", "value" to "$PROJECT,$PROJECT"))))
         val layer = XmlNode("shape", linkedMapOf("id" to "1", "startTime" to "0", "endTime" to "4000",
             "s" to ".rect", "fillType" to "media", "fillImage" to picture, "mediaFillMode" to "fill"),
             listOfNotNull(XmlNode("transform", children = listOf(XmlNode("location", mapOf("value" to "$c,$c,0")))),
                 XmlNode("property", mapOf("name" to "size", "type" to "vec2", "value" to "$c,$c")), effect))
         return XmlNode("scene", linkedMapOf("title" to "check", "width" to "$PROJECT", "height" to "$PROJECT", "fps" to "30", "totalTime" to "4000",
-            "bgcolor" to "#00000000"), listOf(layer)).toXml()
+            "bgcolor" to "#00000000"), listOfNotNull(below.takeIf { under }, layer)).toXml()
     }
 
     private fun star(): BufferedImage = BufferedImage(512, 512, BufferedImage.TYPE_INT_ARGB).also { image ->

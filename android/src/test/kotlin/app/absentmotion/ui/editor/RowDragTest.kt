@@ -52,6 +52,17 @@ class RowDragTest {
         assertTrue(speed(bottom - zone / 2) < (slowest + fastest) / 2)
     }
 
+    @Test fun pushScrollsOnlyTowardTheEdgeTheFingerMovedTo() {
+        val left = 62f
+        val right = 360f
+        fun push(x: Float, from: Float) = RowDrag.push(x, from, left, right, zone, slowest, fastest)
+        assertEquals(fastest, push(right, 300f), 0.001f)
+        assertEquals(-fastest, push(left, 200f), 0.001f)
+        assertEquals(0f, push(200f, 100f), 0f)
+        assertEquals(0f, push(right - 10f, right - 5f), 0f)
+        assertTrue(push(right - 5f, right - 10f) > 0f)
+    }
+
     @Test fun zonesShrinkToAThirdOfASmallArea() {
         val small = top + 38f
         assertEquals(0f, speed(top + 19f, small), 0f)

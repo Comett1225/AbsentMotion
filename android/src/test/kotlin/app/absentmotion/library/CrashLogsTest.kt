@@ -2,7 +2,9 @@ package app.absentmotion.library
 
 import android.app.ActivityManager.RunningAppProcessInfo
 import android.app.ApplicationExitInfo
+import app.absentmotion.TestData
 import app.absentmotion.export.StorageFullException
+import app.absentmotion.model.Scene
 import java.io.File
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.yield
@@ -134,5 +136,82 @@ class CrashLogsTest {
         second.complete(Unit)
         two.join()
         assertEquals(screen, CrashLogs.doing)
+    }
+    @Test fun breadcrumbsKeepTheLastThirtyActionsOldestFirst() {
+        val ring = Ring<Int>(3)
+        ring.add(1)
+        ring.add(2)
+        assertEquals(listOf(1, 2), ring.toList())
+        (3..7).forEach(ring::add)
+        assertEquals(listOf(5, 6, 7), ring.toList())
+        (1..35).forEach { CrashLogs.note("step $it") }
+        val actions = CrashLogs.snapshot().substringAfter("Last actions:\n").lines()
+        assertEquals((6..35).map { "step $it" }, actions.map { it.substringAfter(' ') })
+        assertTrue(actions[0], actions[0].matches(Regex("""\d\d:\d\d:\d\d step 6""")))
+        val saved = parseSnapshot(snapshotText(4242, "editing a project", "Device: x\nLast actions:\n10:00:00 step"))!!
+        assertEquals(4242, saved.pid)
+        assertEquals("editing a project", saved.doing)
+        assertEquals("Device: x\nLast actions:\n10:00:00 step", saved.context)
+    }
+
+    @Test fun theProjectSummaryCountsLayersVideosAndEffects() {
+        val scene = Scene.parse("""
+            <scene width="1080" height="1920" fps="30" totalTime="42500">
+              <media uri="v1" width="1920" height="1080" />
+              <media uri="v2" width="3840" height="2160" />
+              <shape id="1" fillType="media" fillVideo="v1"><effect id="blur" /></shape>
+              <shape id="2" fillType="media" fillVideo="v1" />
+              <shape id="3" fillType="media" fillVideo="v2"><effect id="glow" /><effect id="blur" /></shape>
+              <text id="4"><effect id="shake" /></text>
+              <embedScene id="5"><scene width="100" height="100"><shape id="6" s=".rect"><effect id="blur" /></shape></scene></embedScene>
+            </scene>
+        """.trimIndent())
+        assertEquals(
+            "Project: 1080x1920, 30 fps, 0:42, 6 layers (video x3, group, shape, text)\n" +
+                "Video files: 2 (1920x1080, 3840x2160)\n" +
+                "Effects: blur x3, glow, shake",
+            projectSummary(scene),
+        )
+        assertEquals("1080x1920, 30 fps, 0:42, 6 layers", projectBrief(scene))
+    }
+
+    @Test fun aJvmCrashLogNamesTheModuleOrSaysItIsNotInOne() {
+        val text = File(TestData.root, "crash/jvm-crash-windows.txt").readText()
+        val crash = parseHsErr(text)!!
+        assertEquals(27532, crash.pid)
+        assertEquals("5.3.2", crash.version)
+        assertTrue(crash.ours && !crash.forProbe)
+        assertEquals("app.absentmotion.pc.engine.DesktopNative.create", crash.javaFrames.first())
+        assertEquals("Crashed at 0x00007ffdee0832fd, not in a listed module, while starting the engine, 3 s after the app started", crash.sentence())
+        assertEquals(listOf("Intel", "NVIDIA"), crash.drivers)
+        assertTrue(crash.others.toString(), crash.others.containsAll(listOf("Medal", "TikTok LIVE Studio", "Bandicam", "obs-studio-hook")))
+        val shown = crash.text()
+        assertTrue(shown, shown.contains("Problem: EXCEPTION_ACCESS_VIOLATION (0xc0000005), reading address 0x0000000000000000"))
+        assertTrue(shown, shown.contains("Thread: am-engine"))
+        assertFalse(shown, shown.contains("Someone"))
+        val inDriver = parseHsErr(text.replace("0x00007ffdee0832fd", "0x00007ffddf670120"))!!
+        assertEquals("Crashed in igd12umd64.dll (Intel graphics driver) while starting the engine, 3 s after the app started", inDriver.sentence())
+        assertEquals("libamdesktop.dylib", parseHsErr(text.replace("# C  0x00007ffdee0832fd", "# C  [libamdesktop.dylib+0x1f2c]  am::Scene::draw()+0x2c"))!!.module)
+        assertTrue(parseHsErr(text.replace("app.absentmotion.pc.MainKt", "app.absentmotion.pc.MainKt --gpu-probe"))!!.forProbe)
+        assertNull(parseHsErr("plain text"))
+    }
+
+    @Test fun crashTextHidesTheHomeFolderAndTheReportFitsInADiscordMessage() {
+        val folder = Files.createTempDirectory("crashlogs").toFile()
+        try {
+            writeCrash(folder, 1_000, CrashReason.Engine, "head", "C:\\Users\\Someone\\AppData\\Local\\AbsentMotion\\app.jsa\n/" + "Users/someone/Movies/a.mp4")
+            val text = CrashLogs.text(crashEntries(folder).single())
+            for (secret in listOf("Someone", "someone")) assertFalse(text, text.contains(secret))
+            assertTrue(text, text.contains("~\\AppData\\Local\\AbsentMotion"))
+            assertTrue(text, text.contains("~/Movies/a.mp4"))
+        } finally {
+            folder.deleteRecursively()
+        }
+        val long = (1..400).joinToString("\n") { "line $it of a long stack trace" }
+        val fitted = fitReport("Most useful first\n$long")
+        assertTrue(fitted.length < 4000)
+        assertTrue(fitted.startsWith("Most useful first\nline 1 of"))
+        assertTrue(fitted.endsWith("\n…"))
+        assertEquals("short", fitReport("short"))
     }
 }

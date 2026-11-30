@@ -405,6 +405,9 @@ internal fun rememberStorageAccess(): StorageAccess = remember { StorageAccess()
 
 internal fun deviceSounds(context: Context): List<app.absentmotion.audio.DeviceAudio> = app.absentmotion.desk.DeskSounds.list(context)
 
+internal fun readSoundCover(context: Context, source: app.absentmotion.audio.SoundCoverSource, size: Int): Bitmap? =
+    Uri.parse(source.uri).toFile()?.let { app.absentmotion.media.FfmpegEngine.embeddedCover(it, size) }?.let { Bitmap(it) }
+
 fun revealDeskFile(uri: android.net.Uri) { app.absentmotion.desk.DeskFiles.reveal(listOf(uri)) }
 
 internal fun loadNoiseLibrary() { app.absentmotion.pc.engine.DesktopNative.hashCode() }

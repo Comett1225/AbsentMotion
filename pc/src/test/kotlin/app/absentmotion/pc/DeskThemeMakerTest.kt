@@ -107,7 +107,7 @@ class DeskThemeMakerTest {
                 onAllNodesWithText("Create theme…").onFirst().performClick()
                 waitForIdle()
                 onAllNodesWithText("Import theme file…").onLast().performClick()
-                waitForIdle()
+                waitUntil(timeoutMillis = 5_000) { Am.palette.Accent == androidx.compose.ui.graphics.Color(0xFFCBA6F7) }
                 assertEquals(androidx.compose.ui.graphics.Color(0xFFCBA6F7), Am.palette.Accent)
                 assertEquals(androidx.compose.ui.graphics.Color(0xFF1E1E2E), Am.palette.TopBar)
                 assertTrue(onAllNodesWithText("Catppuccin Mocha").fetchSemanticsNodes().isNotEmpty())

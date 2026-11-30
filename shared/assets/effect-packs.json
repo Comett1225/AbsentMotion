@@ -7,7 +7,7 @@
    "name": "toji-motion",
    "title": "Toji Motion",
    "creator": "Toji Motion",
-   "description": "143 effects by the modders Toji Motion and Tanryu: glows, glitches, 3D looks, particles, distortions, colour looks and more.",
+   "description": "272 effects by the modders Toji Motion and Tanryu: glows, glitches, 3D looks, particles, distortions, colour looks and more.",
    "tags": [
     "Glow",
     "Glitch",
@@ -18,11 +18,35 @@
    ],
    "added": "2026-11-28T12:22:06Z",
    "file": "effects/toji-motion/toji-motion.abmfx",
-   "bytes": 183854,
-   "sha256": "95157354dabd172d6ba6dccbfef83e269e3be46810ef3f704039a6ad3f964deb",
+   "bytes": 561020,
+   "sha256": "2b8c25e97382312a82205ddce3cdd8337df95982c4db3d04c3684c828740efd5",
    "minVersion": 61,
    "credit": "Effects by Toji Motion and Tanryu, collected by anxyis (anxy-patches), GPL-3.0",
    "contents": [
+    {
+     "id": "toji-motion.2d-grass",
+     "name": "2D Grass",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/2d-grass.webp",
+     "hero": "effects/toji-motion/thumbs/2d-grass.hero.webp"
+    },
+    {
+     "id": "toji-motion.2d-tunnel",
+     "name": "2D Tunnel",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/2d-tunnel.webp",
+     "hero": "effects/toji-motion/thumbs/2d-tunnel.hero.webp"
+    },
+    {
+     "id": "toji-motion.2dtunnel-v2",
+     "name": "2DTunnel V2",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/2dtunnel-v2.webp",
+     "hero": "effects/toji-motion/thumbs/2dtunnel-v2.hero.webp"
+    },
     {
      "id": "toji-motion.3-color-gradient",
      "name": "3 Color Gradient+",
@@ -94,6 +118,22 @@
      "hero": "effects/toji-motion/thumbs/3d-donut.hero.webp"
     },
     {
+     "id": "toji-motion.3d-extrude-flat",
+     "name": "3D Extrude Flat",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/3d-extrude-flat.webp",
+     "hero": "effects/toji-motion/thumbs/3d-extrude-flat.hero.webp"
+    },
+    {
+     "id": "toji-motion.3d-extrude-pointlight",
+     "name": "3D Extrude PointLight",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/3d-extrude-pointlight.webp",
+     "hero": "effects/toji-motion/thumbs/3d-extrude-pointlight.hero.webp"
+    },
+    {
      "id": "toji-motion.3d-flip",
      "name": "3D Flip",
      "version": 1,
@@ -122,6 +162,14 @@
      "hero": "effects/toji-motion/thumbs/3d-normal-light.hero.webp"
     },
     {
+     "id": "toji-motion.3d-particles-beta",
+     "name": "3D Particles (Beta)",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/3d-particles-beta.webp",
+     "hero": "effects/toji-motion/thumbs/3d-particles-beta.hero.webp"
+    },
+    {
      "id": "toji-motion.3d-particles",
      "name": "3D Particles",
      "version": 1,
@@ -148,6 +196,14 @@
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/3d-rotate.webp",
      "hero": "effects/toji-motion/thumbs/3d-rotate.hero.webp"
+    },
+    {
+     "id": "toji-motion.3d-seascape",
+     "name": "3D Seascape",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/3d-seascape.webp",
+     "hero": "effects/toji-motion/thumbs/3d-seascape.hero.webp"
     },
     {
      "id": "toji-motion.3d-shatter",
@@ -206,11 +262,35 @@
      "hero": "effects/toji-motion/thumbs/anaglyph-3d.hero.webp"
     },
     {
+     "id": "toji-motion.anvil",
+     "name": "Anvil",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/anvil.webp",
+     "hero": "effects/toji-motion/thumbs/anvil.hero.webp"
+    },
+    {
+     "id": "toji-motion.arrow",
+     "name": "Arrow",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/arrow.webp",
+     "hero": "effects/toji-motion/thumbs/arrow.hero.webp"
+    },
+    {
      "id": "toji-motion.audio-visualisation",
      "name": "Audio Visualisation+",
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/audio-visualisation.webp",
      "hero": "effects/toji-motion/thumbs/audio-visualisation.hero.webp"
+    },
+    {
+     "id": "toji-motion.barrel",
+     "name": "Barrel",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/barrel.webp",
+     "hero": "effects/toji-motion/thumbs/barrel.hero.webp"
     },
     {
      "id": "toji-motion.bcc-lensblur",
@@ -248,11 +328,123 @@
      "hero": "effects/toji-motion/thumbs/bokeh-parallax.hero.webp"
     },
     {
+     "id": "toji-motion.bonfire",
+     "name": "Bonfire",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/bonfire.webp",
+     "hero": "effects/toji-motion/thumbs/bonfire.hero.webp"
+    },
+    {
+     "id": "toji-motion.bowl",
+     "name": "Bowl",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/bowl.webp",
+     "hero": "effects/toji-motion/thumbs/bowl.hero.webp"
+    },
+    {
+     "id": "toji-motion.box-blur",
+     "name": "Box Blur+",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/box-blur.webp",
+     "hero": "effects/toji-motion/thumbs/box-blur.hero.webp"
+    },
+    {
+     "id": "toji-motion.brush-sketch",
+     "name": "Brush Sketch",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/brush-sketch.webp",
+     "hero": "effects/toji-motion/thumbs/brush-sketch.hero.webp"
+    },
+    {
+     "id": "toji-motion.bubble",
+     "name": "Bubble",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/bubble.webp",
+     "hero": "effects/toji-motion/thumbs/bubble.hero.webp"
+    },
+    {
+     "id": "toji-motion.bullet",
+     "name": "Bullet",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/bullet.webp",
+     "hero": "effects/toji-motion/thumbs/bullet.hero.webp"
+    },
+    {
+     "id": "toji-motion.burning-wipe",
+     "name": "Burning Wipe+",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/burning-wipe.webp",
+     "hero": "effects/toji-motion/thumbs/burning-wipe.hero.webp"
+    },
+    {
+     "id": "toji-motion.capsule",
+     "name": "Capsule",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/capsule.webp",
+     "hero": "effects/toji-motion/thumbs/capsule.hero.webp"
+    },
+    {
+     "id": "toji-motion.chain-link",
+     "name": "Chain Link",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/chain-link.webp",
+     "hero": "effects/toji-motion/thumbs/chain-link.hero.webp"
+    },
+    {
+     "id": "toji-motion.cheap-stars",
+     "name": "Cheap Stars",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/cheap-stars.webp",
+     "hero": "effects/toji-motion/thumbs/cheap-stars.hero.webp"
+    },
+    {
+     "id": "toji-motion.chromatic-abberation",
+     "name": "Chromatic Abberation",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/chromatic-abberation.webp",
+     "hero": "effects/toji-motion/thumbs/chromatic-abberation.hero.webp"
+    },
+    {
      "id": "toji-motion.chromatic-aberration",
      "name": "Chromatic Aberration",
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/chromatic-aberration.webp",
      "hero": "effects/toji-motion/thumbs/chromatic-aberration.hero.webp"
+    },
+    {
+     "id": "toji-motion.chromatic-lensflare",
+     "name": "Chromatic Lensflare",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/chromatic-lensflare.webp",
+     "hero": "effects/toji-motion/thumbs/chromatic-lensflare.hero.webp"
+    },
+    {
+     "id": "toji-motion.circular-tail",
+     "name": "Circular Tail",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/circular-tail.webp",
+     "hero": "effects/toji-motion/thumbs/circular-tail.hero.webp"
+    },
+    {
+     "id": "toji-motion.coin",
+     "name": "Coin",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/coin.webp",
+     "hero": "effects/toji-motion/thumbs/coin.hero.webp"
     },
     {
      "id": "toji-motion.color-grid",
@@ -269,11 +461,43 @@
      "hero": "effects/toji-motion/thumbs/color-splash.hero.webp"
     },
     {
+     "id": "toji-motion.colorgrid-v2",
+     "name": "ColorGrid V2",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/colorgrid-v2.webp",
+     "hero": "effects/toji-motion/thumbs/colorgrid-v2.hero.webp"
+    },
+    {
      "id": "toji-motion.comet",
      "name": "Comet",
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/comet.webp",
      "hero": "effects/toji-motion/thumbs/comet.hero.webp"
+    },
+    {
+     "id": "toji-motion.cone",
+     "name": "Cone",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/cone.webp",
+     "hero": "effects/toji-motion/thumbs/cone.hero.webp"
+    },
+    {
+     "id": "toji-motion.constellation",
+     "name": "Constellation",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/constellation.webp",
+     "hero": "effects/toji-motion/thumbs/constellation.hero.webp"
+    },
+    {
+     "id": "toji-motion.cosmic-starfield",
+     "name": "Cosmic Starfield",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/cosmic-starfield.webp",
+     "hero": "effects/toji-motion/thumbs/cosmic-starfield.hero.webp"
     },
     {
      "id": "toji-motion.cross-hatch",
@@ -297,11 +521,27 @@
      "hero": "effects/toji-motion/thumbs/crt-monitor.hero.webp"
     },
     {
+     "id": "toji-motion.crystal",
+     "name": "Crystal",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/crystal.webp",
+     "hero": "effects/toji-motion/thumbs/crystal.hero.webp"
+    },
+    {
      "id": "toji-motion.crystallize",
      "name": "Crystallize",
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/crystallize.webp",
      "hero": "effects/toji-motion/thumbs/crystallize.hero.webp"
+    },
+    {
+     "id": "toji-motion.cube-frame",
+     "name": "Cube Frame",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/cube-frame.webp",
+     "hero": "effects/toji-motion/thumbs/cube-frame.hero.webp"
     },
     {
      "id": "toji-motion.depth-fog",
@@ -311,11 +551,43 @@
      "hero": "effects/toji-motion/thumbs/depth-fog.hero.webp"
     },
     {
+     "id": "toji-motion.diamond",
+     "name": "Diamond",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/diamond.webp",
+     "hero": "effects/toji-motion/thumbs/diamond.hero.webp"
+    },
+    {
+     "id": "toji-motion.dna",
+     "name": "DNA",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/dna.webp",
+     "hero": "effects/toji-motion/thumbs/dna.hero.webp"
+    },
+    {
      "id": "toji-motion.dolly-zoom",
      "name": "Dolly Zoom",
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/dolly-zoom.webp",
      "hero": "effects/toji-motion/thumbs/dolly-zoom.hero.webp"
+    },
+    {
+     "id": "toji-motion.dome",
+     "name": "Dome",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/dome.webp",
+     "hero": "effects/toji-motion/thumbs/dome.hero.webp"
+    },
+    {
+     "id": "toji-motion.dots-spinner",
+     "name": "Dots Spinner",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/dots-spinner.webp",
+     "hero": "effects/toji-motion/thumbs/dots-spinner.hero.webp"
     },
     {
      "id": "toji-motion.dreamy-glow",
@@ -325,11 +597,27 @@
      "hero": "effects/toji-motion/thumbs/dreamy-glow.hero.webp"
     },
     {
+     "id": "toji-motion.dumbbell",
+     "name": "Dumbbell",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/dumbbell.webp",
+     "hero": "effects/toji-motion/thumbs/dumbbell.hero.webp"
+    },
+    {
      "id": "toji-motion.duotone",
      "name": "Duotone",
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/duotone.webp",
      "hero": "effects/toji-motion/thumbs/duotone.hero.webp"
+    },
+    {
+     "id": "toji-motion.eclipse",
+     "name": "Eclipse",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/eclipse.webp",
+     "hero": "effects/toji-motion/thumbs/eclipse.hero.webp"
     },
     {
      "id": "toji-motion.edge-line",
@@ -346,11 +634,27 @@
      "hero": "effects/toji-motion/thumbs/edge-outline.hero.webp"
     },
     {
+     "id": "toji-motion.egg",
+     "name": "Egg",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/egg.webp",
+     "hero": "effects/toji-motion/thumbs/egg.hero.webp"
+    },
+    {
      "id": "toji-motion.emboss",
      "name": "Emboss",
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/emboss.webp",
      "hero": "effects/toji-motion/thumbs/emboss.hero.webp"
+    },
+    {
+     "id": "toji-motion.fade-noise",
+     "name": "Fade Noise",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/fade-noise.webp",
+     "hero": "effects/toji-motion/thumbs/fade-noise.hero.webp"
     },
     {
      "id": "toji-motion.fake-3d",
@@ -360,11 +664,35 @@
      "hero": "effects/toji-motion/thumbs/fake-3d.hero.webp"
     },
     {
+     "id": "toji-motion.fast-adjusting",
+     "name": "Fast Adjusting+",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/fast-adjusting.webp",
+     "hero": "effects/toji-motion/thumbs/fast-adjusting.hero.webp"
+    },
+    {
+     "id": "toji-motion.feather-falls",
+     "name": "Feather Falls",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/feather-falls.webp",
+     "hero": "effects/toji-motion/thumbs/feather-falls.hero.webp"
+    },
+    {
      "id": "toji-motion.film-grain",
      "name": "Film Grain",
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/film-grain.webp",
      "hero": "effects/toji-motion/thumbs/film-grain.hero.webp"
+    },
+    {
+     "id": "toji-motion.firework-particle",
+     "name": "Firework Particle",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/firework-particle.webp",
+     "hero": "effects/toji-motion/thumbs/firework-particle.hero.webp"
     },
     {
      "id": "toji-motion.fisheye",
@@ -381,11 +709,35 @@
      "hero": "effects/toji-motion/thumbs/flame.hero.webp"
     },
     {
+     "id": "toji-motion.flux-texture",
+     "name": "Flux Texture",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/flux-texture.webp",
+     "hero": "effects/toji-motion/thumbs/flux-texture.hero.webp"
+    },
+    {
+     "id": "toji-motion.fractal-isoline",
+     "name": "Fractal Isoline",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/fractal-isoline.webp",
+     "hero": "effects/toji-motion/thumbs/fractal-isoline.hero.webp"
+    },
+    {
      "id": "toji-motion.fractal-texture",
      "name": "Fractal Texture",
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/fractal-texture.webp",
      "hero": "effects/toji-motion/thumbs/fractal-texture.hero.webp"
+    },
+    {
+     "id": "toji-motion.frosted-blur",
+     "name": "Frosted Blur",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/frosted-blur.webp",
+     "hero": "effects/toji-motion/thumbs/frosted-blur.hero.webp"
     },
     {
      "id": "toji-motion.frosted-glass",
@@ -402,6 +754,38 @@
      "hero": "effects/toji-motion/thumbs/frosted.hero.webp"
     },
     {
+     "id": "toji-motion.frustum",
+     "name": "Frustum",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/frustum.webp",
+     "hero": "effects/toji-motion/thumbs/frustum.hero.webp"
+    },
+    {
+     "id": "toji-motion.gaussian-blur",
+     "name": "Gaussian Blur+",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/gaussian-blur.webp",
+     "hero": "effects/toji-motion/thumbs/gaussian-blur.hero.webp"
+    },
+    {
+     "id": "toji-motion.gem",
+     "name": "Gem",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/gem.webp",
+     "hero": "effects/toji-motion/thumbs/gem.hero.webp"
+    },
+    {
+     "id": "toji-motion.glitch-blocks-2",
+     "name": "Glitch Blocks",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/glitch-blocks-2.webp",
+     "hero": "effects/toji-motion/thumbs/glitch-blocks-2.hero.webp"
+    },
+    {
      "id": "toji-motion.glitch-blocks",
      "name": "Glitch Blocks",
      "version": 1,
@@ -409,11 +793,35 @@
      "hero": "effects/toji-motion/thumbs/glitch-blocks.hero.webp"
     },
     {
+     "id": "toji-motion.glitch-noise",
+     "name": "Glitch Noise",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/glitch-noise.webp",
+     "hero": "effects/toji-motion/thumbs/glitch-noise.hero.webp"
+    },
+    {
+     "id": "toji-motion.glitch-offset",
+     "name": "Glitch Offset",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/glitch-offset.webp",
+     "hero": "effects/toji-motion/thumbs/glitch-offset.hero.webp"
+    },
+    {
      "id": "toji-motion.glitch-pixel",
      "name": "Glitch Pixel",
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/glitch-pixel.webp",
      "hero": "effects/toji-motion/thumbs/glitch-pixel.hero.webp"
+    },
+    {
+     "id": "toji-motion.glitch-rgb",
+     "name": "Glitch RGB",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/glitch-rgb.webp",
+     "hero": "effects/toji-motion/thumbs/glitch-rgb.hero.webp"
     },
     {
      "id": "toji-motion.glitch-slice",
@@ -435,6 +843,38 @@
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/glow-border.webp",
      "hero": "effects/toji-motion/thumbs/glow-border.hero.webp"
+    },
+    {
+     "id": "toji-motion.glow-fibers",
+     "name": "Glow Fibers",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/glow-fibers.webp",
+     "hero": "effects/toji-motion/thumbs/glow-fibers.hero.webp"
+    },
+    {
+     "id": "toji-motion.glow-ribbon",
+     "name": "Glow Ribbon+",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/glow-ribbon.webp",
+     "hero": "effects/toji-motion/thumbs/glow-ribbon.hero.webp"
+    },
+    {
+     "id": "toji-motion.glow-tunnels",
+     "name": "Glow Tunnels",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/glow-tunnels.webp",
+     "hero": "effects/toji-motion/thumbs/glow-tunnels.hero.webp"
+    },
+    {
+     "id": "toji-motion.gradient-displace",
+     "name": "Gradient Displace",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/gradient-displace.webp",
+     "hero": "effects/toji-motion/thumbs/gradient-displace.hero.webp"
     },
     {
      "id": "toji-motion.gradient-map-2",
@@ -465,11 +905,59 @@
      "hero": "effects/toji-motion/thumbs/gradient-shadow.hero.webp"
     },
     {
+     "id": "toji-motion.half-torus",
+     "name": "Half Torus",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/half-torus.webp",
+     "hero": "effects/toji-motion/thumbs/half-torus.hero.webp"
+    },
+    {
      "id": "toji-motion.halftone",
      "name": "Halftone",
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/halftone.webp",
      "hero": "effects/toji-motion/thumbs/halftone.hero.webp"
+    },
+    {
+     "id": "toji-motion.hdr-quality-cc",
+     "name": "HDR Quality CC",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/hdr-quality-cc.webp",
+     "hero": "effects/toji-motion/thumbs/hdr-quality-cc.hero.webp"
+    },
+    {
+     "id": "toji-motion.heptagon-prism",
+     "name": "Heptagon Prism",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/heptagon-prism.webp",
+     "hero": "effects/toji-motion/thumbs/heptagon-prism.hero.webp"
+    },
+    {
+     "id": "toji-motion.hex-nut",
+     "name": "Hex Nut",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/hex-nut.webp",
+     "hero": "effects/toji-motion/thumbs/hex-nut.hero.webp"
+    },
+    {
+     "id": "toji-motion.hexagon-blur",
+     "name": "Hexagon Blur",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/hexagon-blur.webp",
+     "hero": "effects/toji-motion/thumbs/hexagon-blur.hero.webp"
+    },
+    {
+     "id": "toji-motion.hightech-tunnel",
+     "name": "HighTech Tunnel",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/hightech-tunnel.webp",
+     "hero": "effects/toji-motion/thumbs/hightech-tunnel.hero.webp"
     },
     {
      "id": "toji-motion.hologram",
@@ -486,6 +974,14 @@
      "hero": "effects/toji-motion/thumbs/hyperspace-3d.hero.webp"
     },
     {
+     "id": "toji-motion.inner-blur",
+     "name": "Inner Blur+",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/inner-blur.webp",
+     "hero": "effects/toji-motion/thumbs/inner-blur.hero.webp"
+    },
+    {
      "id": "toji-motion.invert",
      "name": "Invert",
      "version": 1,
@@ -500,6 +996,14 @@
      "hero": "effects/toji-motion/thumbs/isoline.hero.webp"
     },
     {
+     "id": "toji-motion.jelly-cubes",
+     "name": "Jelly Cubes",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/jelly-cubes.webp",
+     "hero": "effects/toji-motion/thumbs/jelly-cubes.hero.webp"
+    },
+    {
      "id": "toji-motion.kaleidoscope",
      "name": "Kaleidoscope",
      "version": 1,
@@ -507,11 +1011,27 @@
      "hero": "effects/toji-motion/thumbs/kaleidoscope.hero.webp"
     },
     {
+     "id": "toji-motion.lens-distortion",
+     "name": "Lens Distortion+",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/lens-distortion.webp",
+     "hero": "effects/toji-motion/thumbs/lens-distortion.hero.webp"
+    },
+    {
      "id": "toji-motion.lens-flare",
      "name": "Lens Flare",
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/lens-flare.webp",
      "hero": "effects/toji-motion/thumbs/lens-flare.hero.webp"
+    },
+    {
+     "id": "toji-motion.lens",
+     "name": "Lens",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/lens.webp",
+     "hero": "effects/toji-motion/thumbs/lens.hero.webp"
     },
     {
      "id": "toji-motion.light-particle",
@@ -526,6 +1046,22 @@
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/light-rays.webp",
      "hero": "effects/toji-motion/thumbs/light-rays.hero.webp"
+    },
+    {
+     "id": "toji-motion.light-speed",
+     "name": "Light Speed",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/light-speed.webp",
+     "hero": "effects/toji-motion/thumbs/light-speed.hero.webp"
+    },
+    {
+     "id": "toji-motion.lightning-flash",
+     "name": "Lightning Flash",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/lightning-flash.webp",
+     "hero": "effects/toji-motion/thumbs/lightning-flash.hero.webp"
     },
     {
      "id": "toji-motion.lightning-sky",
@@ -605,6 +1141,14 @@
      "hero": "effects/toji-motion/thumbs/multigradient-map.hero.webp"
     },
     {
+     "id": "toji-motion.mushroom",
+     "name": "Mushroom",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/mushroom.webp",
+     "hero": "effects/toji-motion/thumbs/mushroom.hero.webp"
+    },
+    {
      "id": "toji-motion.neon-edge-glow",
      "name": "Neon Edge Glow",
      "version": 1,
@@ -633,6 +1177,22 @@
      "hero": "effects/toji-motion/thumbs/new-colortemp.hero.webp"
     },
     {
+     "id": "toji-motion.new-dithering",
+     "name": "New Dithering",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/new-dithering.webp",
+     "hero": "effects/toji-motion/thumbs/new-dithering.hero.webp"
+    },
+    {
+     "id": "toji-motion.new-fireworks",
+     "name": "New FireWorks",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/new-fireworks.webp",
+     "hero": "effects/toji-motion/thumbs/new-fireworks.hero.webp"
+    },
+    {
      "id": "toji-motion.new-lensflare",
      "name": "New Lensflare",
      "version": 1,
@@ -640,11 +1200,43 @@
      "hero": "effects/toji-motion/thumbs/new-lensflare.hero.webp"
     },
     {
+     "id": "toji-motion.new-sharpen",
+     "name": "New Sharpen",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/new-sharpen.webp",
+     "hero": "effects/toji-motion/thumbs/new-sharpen.hero.webp"
+    },
+    {
+     "id": "toji-motion.new-startrails",
+     "name": "New Startrails",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/new-startrails.webp",
+     "hero": "effects/toji-motion/thumbs/new-startrails.hero.webp"
+    },
+    {
      "id": "toji-motion.night-vision",
      "name": "Night Vision",
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/night-vision.webp",
      "hero": "effects/toji-motion/thumbs/night-vision.hero.webp"
+    },
+    {
+     "id": "toji-motion.obelisk",
+     "name": "Obelisk",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/obelisk.webp",
+     "hero": "effects/toji-motion/thumbs/obelisk.hero.webp"
+    },
+    {
+     "id": "toji-motion.octagon-prism",
+     "name": "Octagon Prism",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/octagon-prism.webp",
+     "hero": "effects/toji-motion/thumbs/octagon-prism.hero.webp"
     },
     {
      "id": "toji-motion.oil-painting",
@@ -668,6 +1260,14 @@
      "hero": "effects/toji-motion/thumbs/old-film.hero.webp"
     },
     {
+     "id": "toji-motion.optic-compensation",
+     "name": "Optic Compensation",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/optic-compensation.webp",
+     "hero": "effects/toji-motion/thumbs/optic-compensation.hero.webp"
+    },
+    {
      "id": "toji-motion.ordered-dither",
      "name": "Ordered Dither",
      "version": 1,
@@ -682,6 +1282,14 @@
      "hero": "effects/toji-motion/thumbs/page-curl.hero.webp"
     },
     {
+     "id": "toji-motion.paper-burn",
+     "name": "Paper Burn",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/paper-burn.webp",
+     "hero": "effects/toji-motion/thumbs/paper-burn.hero.webp"
+    },
+    {
      "id": "toji-motion.parallax-3d",
      "name": "Parallax 3D",
      "version": 1,
@@ -694,6 +1302,14 @@
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/pencil-sketch.webp",
      "hero": "effects/toji-motion/thumbs/pencil-sketch.hero.webp"
+    },
+    {
+     "id": "toji-motion.pentagon-prism",
+     "name": "Pentagon Prism",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/pentagon-prism.webp",
+     "hero": "effects/toji-motion/thumbs/pentagon-prism.hero.webp"
     },
     {
      "id": "toji-motion.pinch",
@@ -724,6 +1340,30 @@
      "hero": "effects/toji-motion/thumbs/plasma.hero.webp"
     },
     {
+     "id": "toji-motion.plexus-particle",
+     "name": "Plexus Particle+",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/plexus-particle.webp",
+     "hero": "effects/toji-motion/thumbs/plexus-particle.hero.webp"
+    },
+    {
+     "id": "toji-motion.plexus-triangle",
+     "name": "Plexus Triangle",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/plexus-triangle.webp",
+     "hero": "effects/toji-motion/thumbs/plexus-triangle.hero.webp"
+    },
+    {
+     "id": "toji-motion.point-tunnel",
+     "name": "Point Tunnel",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/point-tunnel.webp",
+     "hero": "effects/toji-motion/thumbs/point-tunnel.hero.webp"
+    },
+    {
      "id": "toji-motion.polar-coordinates",
      "name": "Polar Coordinates",
      "version": 1,
@@ -745,6 +1385,14 @@
      "hero": "effects/toji-motion/thumbs/puddle.hero.webp"
     },
     {
+     "id": "toji-motion.quality-group-fixer",
+     "name": "Quality Group Fixer",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/quality-group-fixer.webp",
+     "hero": "effects/toji-motion/thumbs/quality-group-fixer.hero.webp"
+    },
+    {
      "id": "toji-motion.rain",
      "name": "Rain",
      "version": 1,
@@ -759,11 +1407,43 @@
      "hero": "effects/toji-motion/thumbs/rainbow-shift.hero.webp"
     },
     {
+     "id": "toji-motion.raindrops-floor",
+     "name": "Raindrops Floor",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/raindrops-floor.webp",
+     "hero": "effects/toji-motion/thumbs/raindrops-floor.hero.webp"
+    },
+    {
      "id": "toji-motion.raindrops",
      "name": "Raindrops",
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/raindrops.webp",
      "hero": "effects/toji-motion/thumbs/raindrops.hero.webp"
+    },
+    {
+     "id": "toji-motion.rainy-dew",
+     "name": "Rainy Dew",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/rainy-dew.webp",
+     "hero": "effects/toji-motion/thumbs/rainy-dew.hero.webp"
+    },
+    {
+     "id": "toji-motion.random-lightsaber",
+     "name": "Random LightSaber",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/random-lightsaber.webp",
+     "hero": "effects/toji-motion/thumbs/random-lightsaber.hero.webp"
+    },
+    {
+     "id": "toji-motion.refraction-warp",
+     "name": "Refraction Warp",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/refraction-warp.webp",
+     "hero": "effects/toji-motion/thumbs/refraction-warp.hero.webp"
     },
     {
      "id": "toji-motion.retro-grid-3d",
@@ -773,11 +1453,107 @@
      "hero": "effects/toji-motion/thumbs/retro-grid-3d.hero.webp"
     },
     {
+     "id": "toji-motion.retro-grid-and-sun",
+     "name": "Retro Grid and Sun",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/retro-grid-and-sun.webp",
+     "hero": "effects/toji-motion/thumbs/retro-grid-and-sun.hero.webp"
+    },
+    {
+     "id": "toji-motion.rgb-split",
+     "name": "[X] RGB Split+",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/rgb-split.webp",
+     "hero": "effects/toji-motion/thumbs/rgb-split.hero.webp"
+    },
+    {
+     "id": "toji-motion.rings-water",
+     "name": "Rings Water",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/rings-water.webp",
+     "hero": "effects/toji-motion/thumbs/rings-water.hero.webp"
+    },
+    {
      "id": "toji-motion.ripple-water",
      "name": "Ripple Water",
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/ripple-water.webp",
      "hero": "effects/toji-motion/thumbs/ripple-water.hero.webp"
+    },
+    {
+     "id": "toji-motion.round-cross",
+     "name": "Round Cross",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/round-cross.webp",
+     "hero": "effects/toji-motion/thumbs/round-cross.hero.webp"
+    },
+    {
+     "id": "toji-motion.round-plus",
+     "name": "Round Plus",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/round-plus.webp",
+     "hero": "effects/toji-motion/thumbs/round-plus.hero.webp"
+    },
+    {
+     "id": "toji-motion.rounded-box",
+     "name": "Rounded Box",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/rounded-box.webp",
+     "hero": "effects/toji-motion/thumbs/rounded-box.hero.webp"
+    },
+    {
+     "id": "toji-motion.rounded-cone",
+     "name": "Rounded Cone",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/rounded-cone.webp",
+     "hero": "effects/toji-motion/thumbs/rounded-cone.hero.webp"
+    },
+    {
+     "id": "toji-motion.rounded-cylinder",
+     "name": "Rounded Cylinder",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/rounded-cylinder.webp",
+     "hero": "effects/toji-motion/thumbs/rounded-cylinder.hero.webp"
+    },
+    {
+     "id": "toji-motion.rounded-hex-prism",
+     "name": "Rounded Hex Prism",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/rounded-hex-prism.webp",
+     "hero": "effects/toji-motion/thumbs/rounded-hex-prism.hero.webp"
+    },
+    {
+     "id": "toji-motion.rounded-pyramid",
+     "name": "Rounded Pyramid",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/rounded-pyramid.webp",
+     "hero": "effects/toji-motion/thumbs/rounded-pyramid.hero.webp"
+    },
+    {
+     "id": "toji-motion.rounded-triangular-prism",
+     "name": "Rounded Triangular Prism",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/rounded-triangular-prism.webp",
+     "hero": "effects/toji-motion/thumbs/rounded-triangular-prism.hero.webp"
+    },
+    {
+     "id": "toji-motion.saucer",
+     "name": "Saucer",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/saucer.webp",
+     "hero": "effects/toji-motion/thumbs/saucer.hero.webp"
     },
     {
      "id": "toji-motion.scan-wave",
@@ -794,6 +1570,22 @@
      "hero": "effects/toji-motion/thumbs/sepia.hero.webp"
     },
     {
+     "id": "toji-motion.shape-voronoi",
+     "name": "Shape Voronoi",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/shape-voronoi.webp",
+     "hero": "effects/toji-motion/thumbs/shape-voronoi.hero.webp"
+    },
+    {
+     "id": "toji-motion.sharpen-v3",
+     "name": "Sharpen V3",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/sharpen-v3.webp",
+     "hero": "effects/toji-motion/thumbs/sharpen-v3.hero.webp"
+    },
+    {
      "id": "toji-motion.shatter",
      "name": "Shatter",
      "version": 1,
@@ -808,6 +1600,22 @@
      "hero": "effects/toji-motion/thumbs/shockwave.hero.webp"
     },
     {
+     "id": "toji-motion.simple-grid",
+     "name": "Simple Grid",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/simple-grid.webp",
+     "hero": "effects/toji-motion/thumbs/simple-grid.hero.webp"
+    },
+    {
+     "id": "toji-motion.sky-clouds",
+     "name": "Sky Clouds",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/sky-clouds.webp",
+     "hero": "effects/toji-motion/thumbs/sky-clouds.hero.webp"
+    },
+    {
      "id": "toji-motion.smear",
      "name": "Smear",
      "version": 1,
@@ -815,11 +1623,27 @@
      "hero": "effects/toji-motion/thumbs/smear.hero.webp"
     },
     {
+     "id": "toji-motion.smoke-noise",
+     "name": "Smoke Noise",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/smoke-noise.webp",
+     "hero": "effects/toji-motion/thumbs/smoke-noise.hero.webp"
+    },
+    {
      "id": "toji-motion.smoke-particle",
      "name": "Smoke Particle",
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/smoke-particle.webp",
      "hero": "effects/toji-motion/thumbs/smoke-particle.hero.webp"
+    },
+    {
+     "id": "toji-motion.smooth-bevel",
+     "name": "[X] Smooth Bevel+",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/smooth-bevel.webp",
+     "hero": "effects/toji-motion/thumbs/smooth-bevel.hero.webp"
     },
     {
      "id": "toji-motion.snow-falling",
@@ -843,6 +1667,14 @@
      "hero": "effects/toji-motion/thumbs/snowflake.hero.webp"
     },
     {
+     "id": "toji-motion.snowman",
+     "name": "Snowman",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/snowman.webp",
+     "hero": "effects/toji-motion/thumbs/snowman.hero.webp"
+    },
+    {
      "id": "toji-motion.solarize",
      "name": "Solarize",
      "version": 1,
@@ -864,11 +1696,51 @@
      "hero": "effects/toji-motion/thumbs/sparkle.hero.webp"
     },
     {
+     "id": "toji-motion.sparks",
+     "name": "Sparks",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/sparks.webp",
+     "hero": "effects/toji-motion/thumbs/sparks.hero.webp"
+    },
+    {
+     "id": "toji-motion.speedlines",
+     "name": "SpeedLines+",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/speedlines.webp",
+     "hero": "effects/toji-motion/thumbs/speedlines.hero.webp"
+    },
+    {
+     "id": "toji-motion.sphere",
+     "name": "Sphere",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/sphere.webp",
+     "hero": "effects/toji-motion/thumbs/sphere.hero.webp"
+    },
+    {
+     "id": "toji-motion.spinning-top",
+     "name": "Spinning Top",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/spinning-top.webp",
+     "hero": "effects/toji-motion/thumbs/spinning-top.hero.webp"
+    },
+    {
      "id": "toji-motion.split-tone",
      "name": "Split Tone",
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/split-tone.webp",
      "hero": "effects/toji-motion/thumbs/split-tone.hero.webp"
+    },
+    {
+     "id": "toji-motion.spool",
+     "name": "Spool",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/spool.webp",
+     "hero": "effects/toji-motion/thumbs/spool.hero.webp"
     },
     {
      "id": "toji-motion.spotlight",
@@ -878,6 +1750,38 @@
      "hero": "effects/toji-motion/thumbs/spotlight.hero.webp"
     },
     {
+     "id": "toji-motion.square-tube",
+     "name": "Square Tube",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/square-tube.webp",
+     "hero": "effects/toji-motion/thumbs/square-tube.hero.webp"
+    },
+    {
+     "id": "toji-motion.star-burst",
+     "name": "Star Burst",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/star-burst.webp",
+     "hero": "effects/toji-motion/thumbs/star-burst.hero.webp"
+    },
+    {
+     "id": "toji-motion.star-trails",
+     "name": "Star Trails",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/star-trails.webp",
+     "hero": "effects/toji-motion/thumbs/star-trails.hero.webp"
+    },
+    {
+     "id": "toji-motion.starburst",
+     "name": "Starburst",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/starburst.webp",
+     "hero": "effects/toji-motion/thumbs/starburst.hero.webp"
+    },
+    {
      "id": "toji-motion.starfield",
      "name": "Starfield",
      "version": 1,
@@ -885,11 +1789,67 @@
      "hero": "effects/toji-motion/thumbs/starfield.hero.webp"
     },
     {
+     "id": "toji-motion.starglint-v2",
+     "name": "StarGlint V2",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/starglint-v2.webp",
+     "hero": "effects/toji-motion/thumbs/starglint-v2.hero.webp"
+    },
+    {
+     "id": "toji-motion.starglow-particles",
+     "name": "StarGlow Particles",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/starglow-particles.webp",
+     "hero": "effects/toji-motion/thumbs/starglow-particles.hero.webp"
+    },
+    {
+     "id": "toji-motion.sunset",
+     "name": "Sunset",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/sunset.webp",
+     "hero": "effects/toji-motion/thumbs/sunset.hero.webp"
+    },
+    {
+     "id": "toji-motion.surface-waterwave",
+     "name": "Surface Waterwave",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/surface-waterwave.webp",
+     "hero": "effects/toji-motion/thumbs/surface-waterwave.hero.webp"
+    },
+    {
      "id": "toji-motion.swirl",
      "name": "Swirl+",
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/swirl.webp",
      "hero": "effects/toji-motion/thumbs/swirl.hero.webp"
+    },
+    {
+     "id": "toji-motion.synthwave",
+     "name": "Synthwave",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/synthwave.webp",
+     "hero": "effects/toji-motion/thumbs/synthwave.hero.webp"
+    },
+    {
+     "id": "toji-motion.tablet",
+     "name": "Tablet",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/tablet.webp",
+     "hero": "effects/toji-motion/thumbs/tablet.hero.webp"
+    },
+    {
+     "id": "toji-motion.tanryu-3d-typography",
+     "name": "Tanryu 3D Typography",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/tanryu-3d-typography.webp",
+     "hero": "effects/toji-motion/thumbs/tanryu-3d-typography.hero.webp"
     },
     {
      "id": "toji-motion.tanryu-beast-3d-camera",
@@ -934,6 +1894,22 @@
      "hero": "effects/toji-motion/thumbs/tanryu-ultimate-starfield-3d.hero.webp"
     },
     {
+     "id": "toji-motion.teardrop",
+     "name": "Teardrop",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/teardrop.webp",
+     "hero": "effects/toji-motion/thumbs/teardrop.hero.webp"
+    },
+    {
+     "id": "toji-motion.tetrahedron",
+     "name": "Tetrahedron",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/tetrahedron.webp",
+     "hero": "effects/toji-motion/thumbs/tetrahedron.hero.webp"
+    },
+    {
      "id": "toji-motion.thermal-vision",
      "name": "Thermal Vision",
      "version": 1,
@@ -953,6 +1929,14 @@
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/toon-shade.webp",
      "hero": "effects/toji-motion/thumbs/toon-shade.hero.webp"
+    },
+    {
+     "id": "toji-motion.tube",
+     "name": "Tube",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/tube.webp",
+     "hero": "effects/toji-motion/thumbs/tube.hero.webp"
     },
     {
      "id": "toji-motion.tv-analogue",
@@ -976,6 +1960,22 @@
      "hero": "effects/toji-motion/thumbs/twist.hero.webp"
     },
     {
+     "id": "toji-motion.vcr-distortion",
+     "name": "VCR Distortion+",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/vcr-distortion.webp",
+     "hero": "effects/toji-motion/thumbs/vcr-distortion.hero.webp"
+    },
+    {
+     "id": "toji-motion.vhs-noise",
+     "name": "VHS Noise",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/vhs-noise.webp",
+     "hero": "effects/toji-motion/thumbs/vhs-noise.hero.webp"
+    },
+    {
      "id": "toji-motion.vhs-retro",
      "name": "VHS Retro",
      "version": 1,
@@ -983,11 +1983,27 @@
      "hero": "effects/toji-motion/thumbs/vhs-retro.hero.webp"
     },
     {
+     "id": "toji-motion.vhs-tape",
+     "name": "VHS Tape",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/vhs-tape.webp",
+     "hero": "effects/toji-motion/thumbs/vhs-tape.hero.webp"
+    },
+    {
      "id": "toji-motion.vignette-pro",
      "name": "Vignette Pro",
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/vignette-pro.webp",
      "hero": "effects/toji-motion/thumbs/vignette-pro.hero.webp"
+    },
+    {
+     "id": "toji-motion.vortex-dust",
+     "name": "Vortex Dust",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/vortex-dust.webp",
+     "hero": "effects/toji-motion/thumbs/vortex-dust.hero.webp"
     },
     {
      "id": "toji-motion.vr-combined",
@@ -1002,6 +2018,22 @@
      "version": 1,
      "thumbnail": "effects/toji-motion/thumbs/warp-texture.webp",
      "hero": "effects/toji-motion/thumbs/warp-texture.hero.webp"
+    },
+    {
+     "id": "toji-motion.wedge",
+     "name": "Wedge",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/wedge.webp",
+     "hero": "effects/toji-motion/thumbs/wedge.hero.webp"
+    },
+    {
+     "id": "toji-motion.wings-line",
+     "name": "Wings Line",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/toji-motion/thumbs/wings-line.webp",
+     "hero": "effects/toji-motion/thumbs/wings-line.hero.webp"
     },
     {
      "id": "toji-motion.wipe",

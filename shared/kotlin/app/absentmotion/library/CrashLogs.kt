@@ -12,8 +12,20 @@ import app.absentmotion.R
 import app.absentmotion.export.StorageFullException
 import app.absentmotion.platform.Context
 import app.absentmotion.platform.versionName
+import app.absentmotion.BuildConfig
+import app.absentmotion.media.MediaReader
+import app.absentmotion.model.Scene
+import app.absentmotion.platform.PlatformFeatures
 import java.io.File
 import java.io.IOException
+import java.io.RandomAccessFile
+import java.nio.MappedByteBuffer
+import java.nio.channels.FileChannel
+import java.time.format.DateTimeFormatter
+import java.util.concurrent.Executors
+import java.util.concurrent.ScheduledExecutorService
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 import java.time.Instant
 import java.time.OffsetDateTime
 import java.time.ZoneId
@@ -175,12 +187,35 @@ internal fun writeCrash(folder: File, time: Long, reason: CrashReason, header: S
     crashEntries(folder).drop(keep).forEach { it.file.delete() }
 }
 
+internal fun systemName(): String = if (PlatformFeatures.desktop) "${System.getProperty("os.name")} ${System.getProperty("os.version")} (${System.getProperty("os.arch")})"
+    else "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}), ${Build.MANUFACTURER} ${Build.MODEL}"
+
+private val HsErrName = Regex("""hs_err_pid\d+\.log""")
+
+internal fun hsErrFiles(folders: List<File>, after: Long): List<File> =
+    folders.distinct().flatMap { dir -> dir.listFiles { f -> HsErrName.matches(f.name) && f.isFile && f.lastModified() > after }.orEmpty().toList() }.sortedBy { it.lastModified() }
+
 object CrashLogs {
     private const val MaxDetail = 64 * 1024
+    private const val StateBytes = 32 * 1024
     @Volatile private var folder: File? = null
     @Volatile private var activities: ActivityManager? = null
+    @Volatile private var app: Context? = null
     @Volatile private var about = ""
     @Volatile private var screen = "starting"
+    @Volatile var gpu = ""
+    @Volatile var display = ""
+    @Volatile var project: () -> Scene? = { null }
+    private val crumbs = Ring<Crumb>(30)
+    private val memory = Ring<MemorySample>(12)
+    private val clock = DateTimeFormatter.ofPattern("HH:mm:ss")
+    private val zone = ZoneId.systemDefault()
+    @Volatile private var last = ""
+    @Volatile private var summarized: Pair<Any, String>? = null
+    private var state: MappedByteBuffer? = null
+    private var worker: ScheduledExecutorService? = null
+    private val pending = AtomicBoolean(false)
+    private val previous: Snapshot? by lazy { runCatching { readPrevious() }.getOrNull() }
     private class Running(val name: String)
     private val running = ArrayList<Running>()
     private val task: String? get() = synchronized(running) { running.lastOrNull()?.name }
@@ -191,26 +226,138 @@ object CrashLogs {
     fun install(context: Context) {
         if (folder != null) return
         val app = context.applicationContext
+        this.app = app
         activities = app.getSystemService(ActivityManager::class.java)
         val code = runCatching { app.packageManager.getPackageInfo(app.packageName, 0).versionCodeLong }.getOrDefault(0L)
-        about = "AbsentMotion ${versionName(app)} ($code)\nAndroid ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}), ${Build.MANUFACTURER} ${Build.MODEL}"
+        about = "AbsentMotion ${versionName(app)} ($code)\n${systemName()}"
         folder = File(app.filesDir, "crashlogs")
         publish()
-        val previous = Thread.getDefaultUncaughtExceptionHandler()
+        val chained = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
             runCatching {
                 val now = System.currentTimeMillis()
                 val what = failedDuring?.takeIf { (failed, _) -> generateSequence(error) { it.cause }.any { it === failed } }?.second ?: doing
-                folder?.let { writeCrash(it, now, crashReason(error, what), "$about\nKind: Java exception on thread ${thread.name}\nDoing: $what", error.stackTraceToString().take(MaxDetail)) }
+                val trace = runCatching { error.stackTraceToString() }.getOrDefault(error.toString())
+                val facts = runCatching { snapshot() }.getOrElse { last }
+                folder?.let { writeCrash(it, now, crashReason(error, what), "$about\nKind: Java exception on thread ${thread.name}\nDoing: $what", "${errorLines(trace)}\n\n$facts\n\n${trace.take(MaxDetail)}") }
             }
-            previous?.uncaughtException(thread, error)
+            chained?.uncaughtException(thread, error)
         }
+        worker = runCatching {
+            Executors.newSingleThreadScheduledExecutor { Thread(it, "am-crash-notes").apply { isDaemon = true; priority = Thread.MIN_PRIORITY } }.also { pool ->
+                pool.execute {
+                    runCatching { previous }
+                    state = runCatching { RandomAccessFile(File(app.filesDir, "crash-state"), "rw").use { it.channel.map(FileChannel.MapMode.READ_WRITE, 0, StateBytes.toLong()) } }.getOrNull()
+                    if (PlatformFeatures.desktop) runCatching { recordHsErr(app) }
+                }
+                pool.scheduleWithFixedDelay({ runCatching { sample(); persist() } }, 5, 5, TimeUnit.SECONDS)
+            }
+        }.getOrNull()
     }
 
     fun onScreen(name: String) {
         if (screen == name) return
         screen = name
+        note("screen: $name")
         publish()
+    }
+
+    fun note(text: String) {
+        crumbs.add(Crumb(System.currentTimeMillis(), text))
+        save()
+    }
+
+    private fun save() {
+        val pool = worker ?: return
+        if (pending.compareAndSet(false, true)) runCatching { pool.execute { pending.set(false); runCatching { persist() } } }.onFailure { pending.set(false) }
+    }
+
+    fun memoryWarning(level: Int) = note(if (level == 20) "app hidden" else "low memory warning (level $level)")
+
+    fun opened(scene: Scene) = note("opened project ${projectBrief(scene)}")
+
+    fun closed(scene: Scene) = note("closed project ${projectBrief(scene)}")
+
+    private fun sample() {
+        val info = ActivityManager.MemoryInfo()
+        activities?.getMemoryInfo(info)
+        val rss = runCatching { File("/proc/self/status").useLines { lines -> lines.first { it.startsWith("VmRSS:") }.filter(Char::isDigit).toLong() / 1024 } }
+            .getOrElse { Runtime.getRuntime().run { totalMemory() - freeMemory() } shr 20 }
+        memory.add(MemorySample(rss, info.availMem shr 20, info.lowMemory))
+    }
+
+    private fun gb(bytes: Long) = String.format(java.util.Locale.ROOT, "%.1f GB", bytes / 1073741824.0)
+
+    internal fun snapshot(): String {
+        val app = app
+        val lines = ArrayList<String>()
+        if (app != null) {
+            val info = ActivityManager.MemoryInfo()
+            runCatching { activities?.getMemoryInfo(info) }
+            val storage = runCatching { android.os.StatFs(app.filesDir.path).availableBytes }.getOrNull()?.takeIf { it != Long.MAX_VALUE }
+            val screen = display.ifEmpty { runCatching { app.resources.displayMetrics.let { "${it.widthPixels}x${it.heightPixels}" } }.getOrDefault("") }
+            lines += listOfNotNull(
+                "RAM ${gb(info.totalMem)} (${gb(info.availMem)} free${if (info.lowMemory) ", low" else ""})",
+                storage?.let { "storage ${gb(it)} free" },
+                screen.takeIf { it.isNotEmpty() }?.let { "screen $it" },
+            ).joinToString(", ", "Device: ")
+            lines += "GPU: ${gpu.ifEmpty { "not started yet" }}"
+            val settings = app.getSharedPreferences("settings", Context.MODE_PRIVATE)
+            val flavour = when (BuildConfig.FLAVOR) { "foss" -> "Latest"; "compat" -> "Compatible"; "compat32" -> "Compatible 32-bit"; else -> BuildConfig.FLAVOR }
+            val reader = if (runCatching { MediaReader.ffamp(app) }.getOrDefault(false)) "FFamp" else "system decoder"
+            lines += "App: $flavour, media reader $reader, preview ${PreviewQuality.of(settings.getString("previewQuality", null), settings.getBoolean("lowQualityPreview", false)).name}"
+        }
+        memoryLine(memory.toList())?.let { lines += it }
+        runCatching { project() }.getOrNull()?.let { scene ->
+            val known = summarized
+            lines += if (known != null && known.first === scene.node) known.second else projectSummary(scene).also { summarized = scene.node to it }
+        }
+        val actions = crumbs.toList()
+        if (actions.isNotEmpty()) {
+            lines += "Last actions:"
+            actions.mapTo(lines) { clock.format(Instant.ofEpochMilli(it.time).atZone(zone)) + " " + it.text }
+        }
+        return lines.joinToString("\n")
+    }
+
+    private fun persist() {
+        val text = snapshot()
+        last = text
+        val map = state ?: return
+        val bytes = snapshotText(android.os.Process.myPid(), doing, text).encodeToByteArray()
+        val n = minOf(bytes.size, StateBytes - 4)
+        synchronized(map) {
+            map.putInt(0, 0)
+            (map.duplicate().position(4) as java.nio.ByteBuffer).put(bytes, 0, n)
+            map.putInt(0, n)
+        }
+    }
+
+    private fun readPrevious(): Snapshot? {
+        val file = File((app ?: return null).filesDir, "crash-state")
+        if (!file.isFile) return null
+        val bytes = RandomAccessFile(file, "r").use { f ->
+            val n = f.readInt().takeIf { it in 1..StateBytes - 4 } ?: return null
+            ByteArray(n).also(f::readFully)
+        }
+        return parseSnapshot(bytes.decodeToString())
+    }
+
+    private fun recordHsErr(app: Context) {
+        val prefs = app.getSharedPreferences("crashlogs", Context.MODE_PRIVATE)
+        val now = System.currentTimeMillis()
+        val seen = prefs.getLong("hsErrSeen", now - 7 * 24 * 3600_000L)
+        val folders = listOfNotNull(System.getProperty("user.dir"), System.getProperty("java.io.tmpdir")).map(::File)
+        val dir = folder ?: return
+        for (file in hsErrFiles(folders, seen)) runCatching {
+            val text = file.inputStream().use { it.readAtMost(4 shl 20) }.decodeToString()
+            val crash = parseHsErr(text)?.takeIf { it.ours && !it.forProbe } ?: return@runCatching
+            val before = previous?.takeIf { it.pid == crash.pid }
+            val head = text.substringBefore("\nRegisters:").take(8 * 1024)
+            writeCrash(dir, file.lastModified(), CrashReason.Engine, "$about\nKind: Native crash\nDoing: ${before?.doing ?: "unknown"}",
+                listOfNotNull(crash.text(), before?.context?.takeIf { it.isNotBlank() }, head).joinToString("\n\n"))
+        }
+        prefs.edit().putLong("hsErrSeen", now).apply()
     }
 
     suspend fun <T> during(name: String, block: suspend () -> T): T {
@@ -229,12 +376,13 @@ object CrashLogs {
     }
 
     private fun publish() {
+        save()
         if (Build.VERSION.SDK_INT >= 30) runCatching { activities?.setProcessStateSummary(doing.take(100).encodeToByteArray()) }
     }
 
     fun list(context: Context): List<CrashEntry> = crashEntries(File(context.filesDir, "crashlogs"))
 
-    fun text(entry: CrashEntry): String = runCatching { redactPaths(entry.file.readText()) }.getOrDefault("")
+    fun text(entry: CrashEntry): String = runCatching { redactPaths(redactHome(entry.file.readText())) }.getOrDefault("")
 
     fun clear(context: Context) {
         crashEntries(File(context.filesDir, "crashlogs")).forEach { it.file.delete() }
@@ -257,7 +405,8 @@ object CrashLogs {
             val exits = infos.map { Exit(it.timestamp, it.reason, it.importance, it.processStateSummary?.decodeToString().orEmpty()) }
             for ((exit, reason) in exitsToRecord(exits, seen, crashEntries(dir).map { it.time })) {
                 val info = infos.firstOrNull { it.timestamp == exit.time && it.reason == exit.reason } ?: continue
-                runCatching { writeCrash(dir, exit.time, reason, "$about\nKind: ${kindOf(info.reason)}\nDoing: ${exit.doing.ifEmpty { "unknown" }}", details(info)) }
+                val before = previous?.takeIf { it.pid == info.pid }?.context
+                runCatching { writeCrash(dir, exit.time, reason, "$about\nKind: ${kindOf(info.reason)}\nDoing: ${exit.doing.ifEmpty { "unknown" }}", details(info, before)) }
             }
         }
         prefs.edit().putLong("exitsSeen", maxOf(seen, infos.maxOfOrNull { it.timestamp } ?: 0L, if (seen < 0) System.currentTimeMillis() else 0L)).apply()
@@ -278,10 +427,11 @@ object CrashLogs {
     }
 
     @RequiresApi(30)
-    private fun details(info: ApplicationExitInfo): String = buildString {
+    private fun details(info: ApplicationExitInfo, before: String?): String = buildString {
         append("Exit: ").append(kindOf(info.reason)).append(", importance ").append(info.importance).append('\n')
-        info.description?.let { append("Description: ").append(it).append('\n') }
+        info.description?.takeIf { it.isNotBlank() }?.let { append("Description: ").append(it).append('\n') }
         if (info.pss > 0 || info.rss > 0) append("Memory: pss ").append(info.pss / 1024).append(" MB, rss ").append(info.rss / 1024).append(" MB\n")
+        if (!before.isNullOrBlank()) append('\n').append(before).append('\n')
         val trace = runCatching { info.traceInputStream?.use { it.readAtMost(4 * MaxDetail) } }.getOrNull()
         if (trace != null && trace.isNotEmpty()) {
             append('\n')

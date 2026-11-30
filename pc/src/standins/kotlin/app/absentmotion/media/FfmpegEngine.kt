@@ -32,6 +32,7 @@ import java.util.concurrent.TimeUnit
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.math.ceil
 import kotlin.math.min
+import kotlin.math.roundToInt
 import javax.imageio.ImageIO
 
 object FfmpegEngine : MediaEngine {
@@ -61,12 +62,22 @@ object FfmpegEngine : MediaEngine {
         return list
     }
 
-    override fun still(file: File, timeMs: Long, maxSide: Int): BufferedImage? {
-        val process = start(listOf(ffmpeg, "-v", "error", "-ss", "%.3f".format(Locale.ROOT, timeMs / 1000.0), "-i", file.path, "-frames:v", "1",
+    override fun still(file: File, timeMs: Long, maxSide: Int): BufferedImage? =
+        stillImage(listOf("-ss", "%.3f".format(Locale.ROOT, timeMs / 1000.0), "-i", file.path), maxSide)
+
+    internal fun embeddedCover(file: File, maxSide: Int): BufferedImage? =
+        stillImage(listOf("-i", file.path, "-map", "0:v:disp:attached_pic:0"), maxSide)
+
+    private fun stillImage(input: List<String>, maxSide: Int): BufferedImage? {
+        val process = start(listOf(ffmpeg, "-nostdin", "-v", "error") + input + listOf("-frames:v", "1",
             "-vf", "scale='min($maxSide,iw)':'min($maxSide,ih)':force_original_aspect_ratio=decrease", "-f", "image2pipe", "-vcodec", "png", "-"))
-        val bytes = process.inputStream.readBytes()
-        process.waitFor()
-        return ImageIO.read(bytes.inputStream())
+        try {
+            val bytes = process.inputStream.use { it.readBytes() }
+            process.waitFor()
+            return ImageIO.read(bytes.inputStream())
+        } finally {
+            if (process.isAlive) process.destroyForcibly()
+        }
     }
 
     override fun pcm(file: File, beforeUs: Long, afterUs: Long, rate: Int, channels: Int): MediaStream {
@@ -173,10 +184,11 @@ object FfmpegEngine : MediaEngine {
     }
 
     override fun compress(input: File, job: VideoJob, audio: Boolean, durationUs: Long, out: File, startUs: Long, endUs: Long, progress: (Float) -> Unit, alive: () -> Boolean) {
-        val settings = ExportSettings(min(job.width, job.height), job.fps)
+        val color = runCatching { app.absentmotion.desk.DeskProbe.of(input).video }.getOrNull()
+        val kept = job.fps <= 0
+        val settings = ExportSettings(min(job.width, job.height), if (kept) color?.fps?.roundToInt()?.coerceIn(1, 240) ?: 30 else job.fps)
         val encoder = DeskEncoders.video(Codec.H264).firstOrNull { DeskEncoders.works(it, settings, job.width, job.height) } ?: throw ExportError(txt(R.string.library_text_value, "no video encoder"))
         val args = DeskEncoders.videoArgs(encoder, settings, job.width, job.height, job.bitrate).toMutableList()
-        val color = runCatching { app.absentmotion.desk.DeskProbe.of(input).video }.getOrNull()
         for ((flag, value) in listOf("-colorspace" to color?.space, "-color_primaries" to color?.primaries, "-color_trc" to color?.transfer, "-color_range" to color?.range)) {
             if (!value.isNullOrBlank() && value != "unknown" && value != "gbr" && !value.startsWith("reserved") && flag in args) args[args.indexOf(flag) + 1] = value
         }
@@ -187,7 +199,8 @@ object FfmpegEngine : MediaEngine {
             (if (late) listOf("-ss", seconds(startUs), "-i", input.path) else emptyList()) + (if (endUs > startUs) listOf("-t", seconds(endUs - startUs)) else emptyList())
         val upload = if (encoder.endsWith("_vaapi")) ",format=nv12,hwupload" else ""
         val command = listOf(ffmpeg, "-y", "-v", "error", "-progress", "pipe:1", "-nostats") + DeskEncoders.device(encoder) + range + listOf("-map", "0:v:0") +
-            (if (audio) listOf("-map", if (late) "1:a:0?" else "0:a:0?") else emptyList()) + listOf("-vf", "scale=${job.width}:${job.height},fps=${job.fps}$upload") + args + sound + listOf("-movflags", "+faststart", out.path)
+            (if (audio) listOf("-map", if (late) "1:a:0?" else "0:a:0?") else emptyList()) + listOf("-vf", "scale=${job.width}:${job.height}${if (kept) "" else ",fps=${job.fps}"}$upload") + args + sound +
+            (if (kept) listOf("-fps_mode", "passthrough", "-enc_time_base", "demux") else emptyList()) + listOf("-movflags", "+faststart", "-f", "mp4", out.path)
         watched(command, durationUs, 1f, { ExportError(txt(R.string.library_text_value, "ffmpeg")) }, progress, alive)
     }
 
