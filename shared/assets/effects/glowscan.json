@@ -1,7 +1,7 @@
 {
  "id": "glowscan",
  "name": "Glow Scan",
- "category": "stylize",
+ "category": "drawing",
  "since": "3.0.0",
  "description": "Draws a glowing outline where the picture's brightness crosses the Threshold, like a contour scan.",
  "params": [

@@ -12,14 +12,33 @@ import org.junit.Test
 import java.io.File
 
 class GpuGuardTest {
-    @Test fun aCrashDuringGraphicsSetupSwitchesToTheCpuUntilTheNextVersion() {
+    @Test fun graphicsSetupThatFailsTwiceInARowKeepsTheCpuWhileAProbeTimeoutAloneNeverLocksItAndSettingsCanTurnTheGraphicsCardBackOn() {
         val dir = File("build/gpu-guard").also { it.deleteRecursively(); it.mkdirs() }
-        assertEquals(false to false, GpuGuard.softwareFor(dir, "5.3.3"))
-        File(dir, "gpu-starting").writeText("1")
-        assertEquals(true to true, GpuGuard.softwareFor(dir, "5.3.3"))
-        File(dir, "gpu-starting").delete()
-        assertEquals(true to false, GpuGuard.softwareFor(dir, "5.3.3"))
-        assertEquals(false to false, GpuGuard.softwareFor(dir, "5.3.4"))
+        val starting = File(dir, "gpu-starting")
+        repeat(3) { assertEquals(false to false, GpuGuard.softwareFor(dir, "5.4.4", probe = null)) }
+        GpuGuard.record(dir, "5.4.4", true)
+        starting.writeText("1")
+        assertFalse(GpuGuard.probed(dir, "5.4.4"))
+        assertEquals(false to false, GpuGuard.softwareFor(dir, "5.4.4", probe = true))
+        assertEquals(true to true, GpuGuard.softwareFor(dir, "5.4.4", probe = true))
+        starting.delete()
+        assertTrue(GpuGuard.probed(dir, "5.4.4"))
+        assertEquals(true to false, GpuGuard.softwareFor(dir, "5.4.4"))
+        GpuGuard.allow(true, dir, "5.4.4")
+        assertFalse(GpuGuard.probed(dir, "5.4.4"))
+        assertEquals(false to false, GpuGuard.softwareFor(dir, "5.4.4"))
+        starting.writeText("1")
+        assertEquals(true to true, GpuGuard.softwareFor(dir, "5.4.4", probe = null))
+        starting.delete()
+        assertEquals(false to false, GpuGuard.softwareFor(dir, "5.4.4", probe = null))
+        starting.writeText("1")
+        assertEquals(true to true, GpuGuard.softwareFor(dir, "5.4.4", probe = null))
+        starting.delete()
+        assertEquals(true to false, GpuGuard.softwareFor(dir, "5.4.4"))
+        GpuGuard.allow(true, dir, "5.4.4")
+        assertEquals(false to false, GpuGuard.softwareFor(dir, "5.4.4"))
+        GpuGuard.allow(false, dir, "5.4.4")
+        assertEquals(true to false, GpuGuard.softwareFor(dir, "5.4.4"))
     }
 
     @Test fun theProbeResultIsKeptForOneVersion() {
@@ -41,7 +60,7 @@ class GpuGuardTest {
         assertEquals(null, GpuGuard.probe(listOf(File(dir, "missing").absolutePath, GpuGuard.PROBE), dir, 2000))
         if (!DeskOs.windows) {
             val started = System.nanoTime()
-            assertEquals(false, GpuGuard.probe(listOf("sleep", "30"), dir, 300))
+            assertEquals(null, GpuGuard.probe(listOf("sleep", "30"), dir, 300))
             assertTrue(System.nanoTime() - started < 5_000_000_000L)
         }
         val child = GpuGuard.command()!!

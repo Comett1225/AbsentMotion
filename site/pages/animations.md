@@ -46,4 +46,4 @@ To get the **Transition** button out of the way, swipe it sideways towards the e
 
 ## Make your own
 
-An effect, a Move effect or a set of keyframes does the same job with more control. Save a look you like as a preset to reuse it: see [Assets, templates and presets](@assets-templates).
+An effect, a Move/Transform effect or a set of keyframes does the same job with more control. Save a look you like as a preset to reuse it: see [Assets, templates and presets](@assets-templates).

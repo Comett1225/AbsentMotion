@@ -1,2 +1,3 @@
 shared/assets/help/** linguist-generated
 site/** linguist-documentation
+tools/skia-patches/*.patch -text

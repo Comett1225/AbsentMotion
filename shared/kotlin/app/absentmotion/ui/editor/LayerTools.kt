@@ -475,9 +475,10 @@ fun LayerPanel(state: EditorState, modifier: Modifier = Modifier) {
     val desk = deskLayout
     var tab by remember(selected.kind) { mutableIntStateOf(0) }
     var pivotMode by remember(selected.kind) { mutableStateOf(false) }
+    var fillMedia by remember(selected.id, panel) { mutableStateOf(false) }
     val basic = state.settings.basicTransform
     if (tab !in transformTabs(basic, desk)) SideEffect { tab = 0 }
-    val canPivot = !desk && selected.kind != "camera"
+    val canPivot = (!desk || basic) && selected.kind != "camera"
     val shown = if (tab == 0 && pivotMode && canPivot) PIVOT_TAB else tab
     val catalog by state.engine.effects.collectAsState()
     val threeD = !desk && shown == ROTATE_TAB && (state.settings.rotate3d || layer.hasTilt()) && (selected.kind != "camera" || state.scene.depthOrder)
@@ -486,7 +487,7 @@ fun LayerPanel(state: EditorState, modifier: Modifier = Modifier) {
     val named = panel != EditorPanel.EditShape && panel != EditorPanel.Camera && panel != EditorPanel.Model && panel != EditorPanel.Light && panel != EditorPanel.Pose && !(move && shown == ROTATE_TAB && turn != null)
     val known = if (!named) null else when {
         move -> if (selected.kind == "camera" && shown == SIZE_TAB) KeyTarget(app.absentmotion.model.CameraFov, "60.000000") else TransformTargets[shown]
-        panel == EditorPanel.ColorFill && layer.fillType == "color" -> KeyTarget(PropRef.FillColor, formatColor(layer.fillColor))
+        panel == EditorPanel.ColorFill && layer.fillType == "color" && !fillMedia -> KeyTarget(PropRef.FillColor, formatColor(layer.fillColor))
         panel == EditorPanel.BorderShadow -> borderShadowTarget(layer)
         panel == EditorPanel.Blending -> KeyTarget(OpacityRef, "1.000000")
         panel == EditorPanel.Speed && layer.node.child("timeRemap") != null -> KeyTarget(app.absentmotion.model.RemapRef, "0.000000")
@@ -518,9 +519,9 @@ fun LayerPanel(state: EditorState, modifier: Modifier = Modifier) {
             Box(cell) {
                 FrameButton(PanelIcons.More, stringResource(R.string.effects_more), Modifier.fillMaxSize()) { menuOpen = true }
                 Presence(menuOpen) {
-                    TransformMenu(state, shown, turn, extra = if (desk) null else { close ->
+                    TransformMenu(state, shown, turn, extra = { close ->
                         if (canPivot && tab == 0) MenuRow(stringResource(R.string.a11y_tab_pivot), trailing = if (pivotMode) PanelIcons.Check else null, divider = true) { pivotMode = !pivotMode; close() }
-                        if (tab == ROTATE_TAB && (selected.kind != "camera" || state.scene.depthOrder)) {
+                        if (!desk && tab == ROTATE_TAB && (selected.kind != "camera" || state.scene.depthOrder)) {
                             MenuRow(stringResource(R.string.transform_3d_rotation), enabled = !layer.hasTilt() && (turn?.effect ?: -1) < 0, trailing = if (state.settings.rotate3d || turn != null) PanelIcons.Check else null, divider = turn == null) { state.settings.rotate3d = !state.settings.rotate3d; close() }
                             if (turn != null) MenuRow(stringResource(R.string.transform_free_rotate), trailing = if (state.settings.rotateFree) PanelIcons.Check else null, divider = true) { state.settings.rotateFree = !state.settings.rotateFree; close() }
                         }
@@ -535,7 +536,7 @@ fun LayerPanel(state: EditorState, modifier: Modifier = Modifier) {
         if (panel == EditorPanel.BorderShadow) BorderShadowTabs(Modifier.align(if (deskLayout) Alignment.TopEnd else Alignment.CenterEnd).width(168.px).then(if (deskLayout) Modifier.height(PanelHeight) else Modifier.fillMaxHeight()).background(Am.Panel))
         when (panel) {
             EditorPanel.MoveTransform -> Swap(shown, Modifier.fillMaxSize().tutorialTarget("pad"), rise = 0.dp) { MoveTransformPanel(state, layer, shown, turn, Modifier.fillMaxSize(), if (canPivot) { { pivotMode = !pivotMode } } else null) }
-            EditorPanel.ColorFill -> ColorFillPanel(state, layer, Modifier.fillMaxSize())
+            EditorPanel.ColorFill -> ColorFillPanel(state, layer, fillMedia, { fillMedia = it }, Modifier.fillMaxSize())
             EditorPanel.EditShape -> EditShapePanel(state, layer, Modifier.fillMaxSize())
             EditorPanel.Speed -> SpeedPanel(state, layer, Modifier.fillMaxSize())
             EditorPanel.BorderShadow -> BorderShadowPanel(state, layer, Modifier.fillMaxSize())

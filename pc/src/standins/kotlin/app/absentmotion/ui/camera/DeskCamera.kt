@@ -57,6 +57,7 @@ import app.absentmotion.ui.home.deskPress
 import app.absentmotion.ui.theme.Am
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -87,13 +88,11 @@ class DeskCameraController(private val folder: File, private val scope: Coroutin
     private var slot = 0
     @Volatile private var session: CameraFeed? = null
     @Volatile private var generation = 0
-    private var encoder: List<String> = emptyList()
     private var target: File? = null
-    private var mode: CameraMode? = null
 
     fun open() {
         scope.launch {
-            val found = withContext(Dispatchers.IO) { encoder = MediaEngine.current.cameraEncoder(); MediaEngine.current.cameraDevices() }
+            val found = withContext(Dispatchers.IO) { stopping?.join(); MediaEngine.current.cameraDevices() }
             devices = found
             video = found.video.firstOrNull()
             audio = found.audio.firstOrNull()
@@ -104,7 +103,6 @@ class DeskCameraController(private val folder: File, private val scope: Coroutin
     fun choose(device: CameraDevice) {
         if (recording || busy) return
         video = device
-        mode = null
         scope.launch { begin(null) }
     }
 
@@ -114,15 +112,20 @@ class DeskCameraController(private val folder: File, private val scope: Coroutin
         session = null
         generation++
         val mine = generation
-        old?.stop()
-        if (old != null) delay(350)
+        if (old != null) {
+            withContext(NonCancellable + Dispatchers.IO) { old.stop() }
+            delay(350)
+        }
         if (generation != mine) return
         if (record == null) { phase = CameraPhase.Starting; frame = null; latest = null }
         try {
-            val input = CameraInput(chosen, if (record != null) audio else null, mode = mode)
-            session = MediaEngine.current.camera(input, record, encoder, { bytes -> if (generation == mine) show(bytes) }) { _, log ->
-                if (generation == mine && session?.stopping != true) scope.launch { fail(log, record != null) }
+            val input = CameraInput(chosen, if (record != null) audio else null)
+            val opened = withContext(NonCancellable + Dispatchers.IO) {
+                MediaEngine.current.camera(input, record, { bytes -> if (generation == mine) show(bytes) }) { _, log ->
+                    if (generation == mine && session?.stopping != true) scope.launch { fail(log, record != null) }
+                }
             }
+            if (generation == mine) session = opened else withContext(NonCancellable + Dispatchers.IO) { opened.stop() }
         } catch (e: java.io.IOException) {
             problem = e.message.orEmpty()
             phase = CameraPhase.Failed
@@ -148,7 +151,6 @@ class DeskCameraController(private val folder: File, private val scope: Coroutin
     }
 
     private fun fail(log: String, wasRecording: Boolean) {
-        if (!wasRecording && mode == null && app.absentmotion.desk.DeskOs.mac) DeskCameraSource.macMode(log)?.let { mode = it; retry(); return }
         problem = log
         if (wasRecording) {
             recording = false
@@ -196,9 +198,13 @@ class DeskCameraController(private val folder: File, private val scope: Coroutin
 
     fun close() {
         generation++
-        session?.stop()
+        session?.let { active -> stopping = Thread({ active.stop() }, "am-camera-stop").apply { start() } }
         session = null
         if (recording && !busy) { target?.delete(); target = null; recording = false }
+    }
+
+    private companion object {
+        @Volatile var stopping: Thread? = null
     }
 }
 

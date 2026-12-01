@@ -8440,7 +8440,9 @@
     "min": 0.0001
    },
    "crop": {
-    "neutral": 1
+    "to": "texCrop",
+    "min": 0.05,
+    "max": 10
    },
    "zdist": {
     "to": "alZ",
@@ -8504,6 +8506,16 @@
    "alElev": 1,
    "texMode": 2,
    "lighting": 2
+  },
+  "orientation": {
+   "quat": "orient",
+   "euler": "rotate",
+   "to": [
+    "rotX",
+    "rotY",
+    "rotZ"
+   ],
+   "inverse": true
   }
  },
  "com.alightcreative.effects.cube2": {
@@ -8525,7 +8537,12 @@
     "max": 100
    },
    "shadingType": {
-    "neutral": 1
+    "to": "alShading",
+    "values": {
+     "2": 1
+    },
+    "min": 0,
+    "max": 1
    },
    "lightIntensity": {
     "to": "shading",
@@ -8577,10 +8594,12 @@
     "min": 0.0001
    },
    "height": {
-    "neutral": 1
+    "to": "alHeight",
+    "min": 0.0001
    },
    "depth": {
-    "neutral": 1
+    "to": "alDepth",
+    "min": 0.0001
    },
    "texCrop": {
     "to": "texCrop",
@@ -8615,7 +8634,9 @@
    "lightHeight": 3.8654,
    "texMode": 1,
    "alLight": "75,-75",
-   "alElev": 100
+   "alElev": 100,
+   "alHeight": 1,
+   "alDepth": 1
   },
   "orientation": {
    "quat": "orient",

@@ -1,7 +1,7 @@
 {
  "id": "smoothbevel",
  "name": "Smooth Bevel",
- "category": "stylize",
+ "category": "drawing",
  "since": "3.0.0",
  "description": "Gives the opaque parts of the layer a smooth, rounded bevel lit from one side.",
  "params": [

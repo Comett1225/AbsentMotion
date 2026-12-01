@@ -1,7 +1,7 @@
 {
  "id": "warmglow",
  "name": "Warm Glow",
- "category": "blur",
+ "category": "color",
  "since": "5.4.0",
  "description": "Blurs the layer and keeps the darker of the blur and the picture in each color, so shadows spread softly into the bright parts. Mask limits the effect to a rectangle, an ellipse or a polygon.",
  "params": [

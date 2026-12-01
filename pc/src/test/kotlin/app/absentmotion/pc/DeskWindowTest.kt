@@ -152,7 +152,45 @@ class DeskWindowTest {
             assertEquals(listOf("Zoom In Ctrl+=", "Zoom Out Ctrl+-", "-Actual Size Ctrl+0"), labels["View"])
             assertEquals(10, labels["Edit"]!!.size)
             assertTrue("-Paste Style" in labels["Edit"]!!)
-            assertEquals(listOf("AbsentMotion Help", "About AbsentMotion", "Crash Logs"), labels["Help"])
+            assertEquals(listOf("AbsentMotion Help", "Keyboard shortcuts", "About AbsentMotion", "Crash Logs"), labels["Help"])
+        }
+    }
+
+    @Test fun helpMenuOpensTheKeyboardShortcutsPageForThisComputer() {
+        data("shortcuts")
+        runSkikoComposeUiTest(size = Size(1280f, 800f)) {
+            val app = DeskAppState()
+            DeskScale.reset()
+            setContent { DeskApp(app) }
+            mainClock.advanceTimeBy(1000)
+            open(app)
+            burger()
+            onAllNodesWithText("Help", substring = false).onFirst().performMouseInput { moveTo(center) }
+            mainClock.advanceTimeBy(300)
+            shot("help-menu")
+            onAllNodesWithText("Keyboard shortcuts", substring = false).onFirst().performClick()
+            mainClock.advanceTimeBy(300)
+            waitUntil(timeoutMillis = 10_000) { onAllNodesWithText("Most shortcuts work", substring = true).fetchSemanticsNodes().isNotEmpty() }
+            mainClock.advanceTimeBy(300)
+            assertTrue(app.settingsOpen)
+            onAllNodesWithText("Contents", substring = false).assertCountEquals(1)
+            for (name in listOf("macOS", "Windows", "Linux")) onAllNodesWithText(name, substring = false).assertCountEquals(1)
+            val here = if (DeskOs.mac) "⌘N" else "Ctrl+N"
+            val other = if (DeskOs.mac) "Ctrl+N" else "⌘N"
+            onAllNodesWithText(here, substring = false).assertCountEquals(1)
+            onAllNodesWithText(other, substring = false).assertCountEquals(0)
+            shot("help-shortcuts-" + if (DeskOs.mac) "mac" else "pc")
+            onAllNodesWithText(if (DeskOs.mac) "Windows" else "macOS", substring = false).onFirst().performClick()
+            mainClock.advanceTimeBy(500)
+            onAllNodesWithText(other, substring = false).assertCountEquals(1)
+            onAllNodesWithText(here, substring = false).assertCountEquals(0)
+            shot("help-shortcuts-" + if (DeskOs.mac) "pc" else "mac")
+            onAllNodesWithText("Contents", substring = false).onFirst().performClick()
+            mainClock.advanceTimeBy(800)
+            onAllNodesWithText("AbsentMotion guide", substring = false).assertCountEquals(1)
+            runOnIdle { app.settingsOpen = false }
+            mainClock.advanceTimeBy(500)
+            runBlocking { app.closeEditor() }
         }
     }
 

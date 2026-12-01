@@ -1,7 +1,7 @@
 {
  "id": "glow",
  "name": "Glow",
- "category": "stylize",
+ "category": "drawing",
  "native": true,
  "description": "A halo in one color around the outside of the layer's shape. Hardness turns it from a soft fade into a solid outline.",
  "params": [

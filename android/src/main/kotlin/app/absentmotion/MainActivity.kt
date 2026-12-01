@@ -201,6 +201,7 @@ class MainActivity : ComponentActivity() {
         override fun importLink() { projectLinkInput = "" }
         override fun closeProject() = closeEditor()
         override fun openHelp() { deskSheet = DeskSheet.Help }
+        override fun openShortcuts() { deskSheet = DeskSheet.Shortcuts }
         override fun openAbout() { deskSheet = DeskSheet.About }
         override fun openCrashLogs() { deskSheet = DeskSheet.CrashLogs }
     }
@@ -439,7 +440,7 @@ class MainActivity : ComponentActivity() {
                     VersionHistory(store, id, title, engine, onRestore = { restoreVersion(id, it) }, onDelete = if (damaged) { { deleteDamaged(id) } } else null) { historyFor = null }
                 }
                 val offer = recovered
-                val homeFree = open == null && first == null && !opening && editingTemplate == null && exportingFromList == null && app.absentmotion.ui.export.PresetSharing.preset == null && offer == null && crashed == null && !problemShown && imported.isEmpty() && whatsNew == null && !app.absentmotion.ui.home.FfampOffer.pending(settings)
+                val homeFree = open == null && first == null && !opening && editingTemplate == null && exportingFromList == null && app.absentmotion.ui.export.PresetSharing.preset == null && offer == null && crashed == null && !problemShown && imported.isEmpty() && whatsNew == null
                 if (Updater.fromNotification && !Updater.hidden && Updater.busy) UpdateDialog()
                 else if (problemShown) Unit
                 else if (open == null && !opening && (offer != null || crashed != null)) ClosedDialog(
@@ -450,7 +451,6 @@ class MainActivity : ComponentActivity() {
                 ) else if (open == null && first == null && !opening && editingTemplate == null && exportingFromList == null && app.absentmotion.ui.export.PresetSharing.preset == null) {
                     val notes = whatsNew
                     if (notes != null) app.absentmotion.ui.home.WhatsNewDialog(notes) { whatsNew = null; app.absentmotion.ui.home.WhatsNewNotes.seen(this, settings) }
-                    else if (app.absentmotion.ui.home.FfampOffer.pending(settings)) app.absentmotion.ui.home.FfampOfferDialog(settings)
                     else if (homeFree && !openingProject && openFailed == null && importFailed == null && historyFor == null && sharedMedia.isNotEmpty()) {
                         if (Tutorial.running || Tutorial.offerDismissed || settings.tutorialAsk != Tutorial.ASK) {
                             SharedMediaDialog(sharedMedia, store, projectsChanged, { openShared(null) }, ::openShared) { sharedMedia = emptyList() }
@@ -482,13 +482,14 @@ class MainActivity : ComponentActivity() {
         when (sheet) {
             DeskSheet.Settings -> app.absentmotion.ui.home.SettingsPage(settings, onRestored = { projectsChanged++ }, onClose = onClose)
             DeskSheet.Help -> app.absentmotion.ui.home.HelpScreen(onClose = onClose)
+            DeskSheet.Shortcuts -> app.absentmotion.ui.home.HelpScreen("keyboard-shortcuts.html", onClose = onClose)
             DeskSheet.About -> app.absentmotion.ui.home.AboutScreen(settings, onClose)
             DeskSheet.CrashLogs -> app.absentmotion.ui.home.CrashLogsScreen(onClose)
         }
     }
 
     private fun updateCalm() = updateVisible() && editor == null && !closingEditor && !opening && !openingProject &&
-        editingTemplate == null && exportingFromList == null && app.absentmotion.ui.export.PresetSharing.preset == null && firstRun == null && recovered == null && crashed == null && !problemShown && whatsNew == null && !app.absentmotion.ui.home.FfampOffer.pending(settings) &&
+        editingTemplate == null && exportingFromList == null && app.absentmotion.ui.export.PresetSharing.preset == null && firstRun == null && recovered == null && crashed == null && !problemShown && whatsNew == null &&
         settings.updatesAsked && !app.absentmotion.export.ExportRun.running
 
     private fun updateVisible() = lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
@@ -1021,7 +1022,7 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch { recheckVideoThumbnails(applicationContext) }
     }
 
-    private enum class DeskSheet { Settings, Help, About, CrashLogs }
+    private enum class DeskSheet { Settings, Help, Shortcuts, About, CrashLogs }
 
     private companion object {
         const val AlightPackage = "com.alightcreative.motion"

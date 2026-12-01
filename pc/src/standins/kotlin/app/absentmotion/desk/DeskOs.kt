@@ -111,7 +111,7 @@ object DeskOs {
         else -> null
     }
 
-    internal fun isTool(command: String): Boolean = File(command).name.lowercase().let { name -> listOf("ffmpeg", "ffprobe", "yt-dlp").any { name == it || name.startsWith("$it.") || name.startsWith("${it}_") } }
+    internal fun isTool(command: String): Boolean = File(command).name.lowercase().let { name -> name == "yt-dlp" || name.startsWith("yt-dlp.") || name.startsWith("yt-dlp_") }
 
     fun stopTools() {
         runCatching { ProcessHandle.current().descendants().filter { handle -> handle.info().command().map(::isTool).orElse(false) }.forEach { it.destroyForcibly() } }

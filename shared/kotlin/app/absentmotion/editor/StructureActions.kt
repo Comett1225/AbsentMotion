@@ -538,7 +538,9 @@ suspend fun EditorState.distributeSelection(horizontal: Boolean) {
 
 private val NO_FILL_KINDS = setOf("audio", "camera", "nullobj", "light", "embedScene")
 
-enum class StylePart { ColorFill, BorderShadow, Blending, Effects, Motions }
+enum class StylePart { ColorFill, BorderShadow, Blending, Effects, Motions, Transform }
+
+val StyleAll: Set<StylePart> = StylePart.entries.toSet() - StylePart.Transform
 
 class PastedStyle(val scene: Scene, val layers: Int, val skipped: Int, val unpaired: Int, val notes: List<UiText> = emptyList())
 
@@ -565,6 +567,7 @@ internal fun Scene.withPastedStyle(ids: List<Long>, timeMs: Int, from: Layer, me
         val own = MotionSlot.entries.mapNotNull { slot -> target.motion(slot)?.let { slot to it } }
         val keepFade = StylePart.Motions !in parts && own.any { it.second.transition }
         val refade = StylePart.Blending in parts && StylePart.Motions !in parts && own.isNotEmpty() && !keepFade
+        val moved = StylePart.Transform in parts && target.kind != "audio" && from.kind != "audio"
         scene = scene.update(id, timeMs) { l ->
             var node = l.node
             fun take(names: List<String>, attrs: List<String>) {
@@ -575,6 +578,11 @@ internal fun Scene.withPastedStyle(ids: List<Long>, timeMs: Int, from: Layer, me
                 take(listOf("fillColor", "gradient", "speedMap", "gain"), listOf("fillType", "fillImage", "fillVideo", "mediaFillMode", "inTime", "outTime", "speed", "loop", "loopIn"))
             }
             if (StylePart.BorderShadow in parts) take(listOf("border", "shadow", "path-stroke"), emptyList())
+            if (moved) {
+                val mine = node.child("transform")
+                val pasted = bare.node.child("transform") ?: XmlNode("transform")
+                node = node.withChild("transform", pasted.copy(children = pasted.children.filterNot { it.name == "opacity" } + listOfNotNull(mine?.child("opacity"))))
+            }
             if (StylePart.Blending in parts) {
                 take(emptyList(), listOf("blending"))
                 val opacity = bare.node.child("transform")?.child("opacity")
@@ -586,7 +594,9 @@ internal fun Scene.withPastedStyle(ids: List<Long>, timeMs: Int, from: Layer, me
             }
             l.copy(node = node)
         }
-        if (refade) for ((slot, record) in own) scene = scene.withAnimation(id, slot, record.id, record.ms)
+        if (refade || moved && StylePart.Motions !in parts) for ((slot, record) in own) {
+            scene = if (record.transition) scene.withPastedTransition(id, slot, record, notes) ?: scene else scene.withAnimation(id, slot, record.id, record.ms)
+        }
         if (!visual) continue
         if (!target.canAnimate) { skipped++; continue }
         if (StylePart.Motions in parts) for (slot in MotionSlot.entries) {

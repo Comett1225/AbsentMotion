@@ -86,7 +86,6 @@ if (macArch != null && System.getProperty("os.arch") != jdkArch[macArch]) throw 
 val nativeDir = macArch?.let { "native-$it" } ?: "native"
 val gcFlags = listOf("-XX:+UseZGC", "-XX:+ZGenerational", "-XX:MaxRAMPercentage=60")
 val appArchive = "\$APPDIR/app-${(System.currentTimeMillis() / 1000).toString(16)}.jsa"
-val bundledTools = if (macArch != null) listOf("ffmpeg", "ffprobe").associate { "am.$it" to file("build/$nativeDir/$it").absolutePath } else emptyMap()
 val judgeTools = if (isMac) listOf("ffmpeg", "ffprobe").mapNotNull { name ->
     (System.getenv("PATH").orEmpty().split(File.pathSeparatorChar) + listOf("/opt/homebrew/bin", "/usr/local/bin")).map { File(it, name) }.firstOrNull { it.isFile && it.canExecute() }?.let { "am.$name" to it.absolutePath }
 }.toMap() else emptyMap()
@@ -104,7 +103,6 @@ tasks.withType<JavaExec>().matching { it.name == "run" }.configureEach {
     systemProperty("am.assets", file("../shared/assets").absolutePath)
     systemProperty("am.bgmodel", file("../android/src/foss/assets/absent_bg.abg").absolutePath)
     systemProperty("am.native", file("build/$nativeDir/$nativeName").absolutePath)
-    systemProperties(bundledTools)
     systemProperty("am.repo", file("..").absolutePath)
     systemProperty("skiko.data.path", file("build/skiko").absolutePath)
     systemProperty("apple.awt.application.name", "AbsentMotion")
@@ -128,7 +126,6 @@ compose.desktop {
             if (isMac && macArch == null) jvmArgs += "-XX:SharedArchiveFile=\$APPDIR/app.jsa"
             if (isWindows) jvmArgs += listOf("-XX:SharedArchiveFile=$appArchive", "-XX:+AutoCreateSharedArchive", "-Dam.cdsArchive=$appArchive")
             modules("jdk.localedata", "jdk.management")
-            if (macArch != null) jvmArgs += listOf("ffmpeg", "ffprobe").map { "-Dam.$it=\$APPDIR/resources/$it" }
             macOS {
                 bundleID = "app.absentmotion.desktop"
                 minimumSystemVersion = "11.0"
@@ -175,8 +172,7 @@ val prepareResources = tasks.register<Sync>("prepareResources") {
     from("../android/src/foss/assets/absent_bg.abg") { into("assets") }
     from("../shared/res") { into("res"); include("values*/strings.xml") }
     from("build/$nativeDir/$nativeName")
-    if (macArch != null || isLinux) from("build/$nativeDir") { exclude(nativeName) }
-    if (isWindows) from("build/native") { include("icudtl.dat", "av*.dll", "sw*.dll", "ffmpeg.exe", "ffprobe.exe", "ffmpeg-LICENSE.txt") }
+    if (isWindows) from("build/native") { include("icudtl.dat") }
 }
 tasks.matching { it.name == "createDistributable" || it.name.startsWith("prepareAppResources") }.configureEach { dependsOn(prepareResources) }
 tasks.matching { Regex("create(Release)?Distributable|package(Release)?(Dmg|Msi|Deb|Exe|Pkg|Rpm)").matches(it.name) }.configureEach { outputs.upToDateWhen { false } }
@@ -221,15 +217,7 @@ tasks.matching { it.name == "createRuntimeImage" }.configureEach {
 if (macArch != null) tasks.matching { it.name == "createDistributable" }.configureEach {
     doLast {
         val app = layout.buildDirectory.dir("compose/binaries/main/app/AbsentMotion.app").get().asFile
-        listOf("ffmpeg", "ffprobe").forEach { check(app.resolve("Contents/app/resources/$it").setExecutable(true, false)) }
         check(ProcessBuilder("codesign", "--force", "--deep", "-s", "-", app.path).inheritIO().start().waitFor() == 0)
-    }
-}
-
-if (isLinux) tasks.matching { it.name == "createDistributable" }.configureEach {
-    doLast {
-        listOf("ffmpeg", "ffprobe").map { layout.buildDirectory.file("compose/binaries/main/app/AbsentMotion/lib/app/resources/$it").get().asFile }
-            .filter { it.isFile }.forEach { check(it.setExecutable(true, false)) }
     }
 }
 
@@ -242,7 +230,6 @@ val renderCheck = tasks.register<JavaExec>("renderCheck") {
     systemProperty("am.assets", file("../shared/assets").absolutePath)
     systemProperty("am.bgmodel", file("../android/src/foss/assets/absent_bg.abg").absolutePath)
     systemProperty("am.native", file("build/$nativeDir/$nativeName").absolutePath)
-    systemProperties(bundledTools)
     systemProperty("am.repo", file("..").absolutePath)
     systemProperty("am.output", file("build").absolutePath)
 }
@@ -256,7 +243,6 @@ val sceneCheck = tasks.register<JavaExec>("sceneCheck") {
     systemProperty("am.assets", file("../shared/assets").absolutePath)
     systemProperty("am.bgmodel", file("../android/src/foss/assets/absent_bg.abg").absolutePath)
     systemProperty("am.native", file("build/$nativeDir/$nativeName").absolutePath)
-    systemProperties(bundledTools)
     systemProperty("am.repo", file("..").absolutePath)
     systemProperty("am.output", file("build").absolutePath)
 }
@@ -288,8 +274,7 @@ tasks.test {
     outputs.upToDateWhen { !alightRender.isPresent }
     outputs.doNotCacheIf("Alight render writes to the requested output directory") { alightRender.isPresent }
     systemProperty("am.native", layout.buildDirectory.file("$nativeDir/$nativeName").get().asFile.absolutePath)
-    systemProperties(judgeTools + bundledTools)
-    systemProperty("am.mediaReader", providers.gradleProperty("mediaReader").getOrElse("standard"))
+    systemProperties(judgeTools)
     listOf("fixtureItems", "fixtureFeed", "effectThumbs", "effectThumbsOut", "modderPack", "modderPackOut").forEach { name -> providers.gradleProperty(name).orNull?.let { systemProperty("am.$name", it) } }
     val modderPack = providers.gradleProperty("modderPack")
     outputs.upToDateWhen { !modderPack.isPresent }

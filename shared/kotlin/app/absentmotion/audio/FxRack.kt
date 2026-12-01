@@ -62,31 +62,19 @@ internal class SafeLimiter(rate: Int, releaseMs: Double = 100.0) : ClipFx {
     private val release = exp(-1.0 / (releaseMs * 0.001 * rate)).toFloat()
     private var gain = 1f
 
-    var left = 0f
-        private set
-    var right = 0f
-        private set
-    val peak: Float get() = maxOf(left, right)
-
     override fun fits(spec: FxSpec) = false
     override fun set(values: FloatArray) {}
 
     override fun process(buf: FloatArray, frames: Int) {
-        var topLeft = 0f
-        var topRight = 0f
         for (k in 0 until frames) {
             val l = buf[2 * k]
             val r = buf[2 * k + 1]
-            if (abs(l) > topLeft) topLeft = abs(l)
-            if (abs(r) > topRight) topRight = abs(r)
             val p = maxOf(abs(l), abs(r))
             val want = if (p > ceiling) ceiling / p else 1f
             gain = if (want < gain) want else want + (gain - want) * release
             buf[2 * k] = (l * gain).coerceIn(-ceiling, ceiling)
             buf[2 * k + 1] = (r * gain).coerceIn(-ceiling, ceiling)
         }
-        left = topLeft
-        right = topRight
     }
 
     override fun reset() { gain = 1f }

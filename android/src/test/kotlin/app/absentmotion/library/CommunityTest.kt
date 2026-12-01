@@ -238,6 +238,70 @@ class CommunityTest {
         assertTrue(pack.installedIn(app.absentmotion.effects.EffectCatalog(listOf(added("toji-motion.glow"), added("toji-motion.blur")))))
     }
 
+    @Test fun packsShowTheirOwnPictureOrTheirCoverEffect() {
+        fun pack(name: String, extra: Map<String, String>) = org.json.JSONObject(extra).put("kind", "effect").put("name", name)
+            .put("file", "effects/$name/$name.abmfx").put("bytes", 20).put("sha256", shaA)
+            .put("contents", org.json.JSONArray(listOf("one", "two").map { org.json.JSONObject().put("id", "maker.$it").put("name", it).put("version", 1) }))
+        val packs = listOf(pack("covered", mapOf("cover" to "maker.two")), pack("pictured", mapOf("thumbnail" to "effects/pictured/thumb.webp")),
+            pack("unknown", mapOf("cover" to "maker.nine", "thumbnail" to "../x.webp")))
+        val items = parseCommunityIndex(org.json.JSONObject().put("format", "absentmotion-community").put("version", 2).put("items", org.json.JSONArray(packs)).toString(), 60).items
+        assertEquals(listOf("maker.two", "maker.one", "maker.one"), items.map { it.coverContent()?.id })
+        assertEquals(listOf(null, "effects/pictured/thumb.webp", null), items.map { it.thumbnail })
+        assertNull(items.last().cover)
+    }
+
+    @Test fun packPicturesDownloadSideBySide() {
+        val started = System.nanoTime()
+        val order = inParallel(24, 12) { i -> Thread.sleep(100); i }
+        val ms = (System.nanoTime() - started) / 1_000_000
+        assertEquals((0 until 24).toList(), order)
+        assertTrue("24 pictures of 100 ms took $ms ms", ms < 1200)
+    }
+
+    @Test fun cancelledPackPicturesReportNoProgressAfterwards() {
+        val slow = java.util.concurrent.CountDownLatch(1)
+        val asked = java.util.concurrent.CountDownLatch(1)
+        val server = com.sun.net.httpserver.HttpServer.create(java.net.InetSocketAddress("127.0.0.1", 0), 0)
+        server.createContext("/") { exchange ->
+            if (exchange.requestURI.path.endsWith("slow.webp")) { asked.countDown(); slow.await() }
+            exchange.sendResponseHeaders(404, -1)
+            exchange.close()
+        }
+        val threads = java.util.concurrent.Executors.newCachedThreadPool()
+        server.executor = threads
+        server.start()
+        val base = "http://127.0.0.1:${server.address.port}/"
+        val old = CommunityFeed.source
+        CommunityFeed.source = object : app.absentmotion.ui.home.UpdateSource {
+            override val releases = base
+            override val https = false
+            override fun asset(tag: String, name: String) = base + name
+            override fun allows(url: URI, first: Boolean) = url.host == "127.0.0.1" && url.port == server.address.port
+        }
+        try {
+            val contents = listOf("fast", "slow").map { org.json.JSONObject().put("id", "maker.$it").put("name", it).put("version", 1).put("thumbnail", "effects/pack/$it.webp") }
+            val item = parseCommunityIndex(org.json.JSONObject().put("format", "absentmotion-community").put("version", 2).put("items", org.json.JSONArray(listOf(
+                org.json.JSONObject().put("kind", "effect").put("name", "pack").put("file", "effects/pack/pack.abmfx").put("bytes", 20).put("sha256", shaA)
+                    .put("contents", org.json.JSONArray(contents))))).toString(), 60).items.single()
+            val calls = java.util.concurrent.atomic.AtomicInteger()
+            val worker = Thread { runCatching { CommunityClient(tmp.newFolder()).effectPictures(item) { calls.incrementAndGet() } } }
+            worker.start()
+            assertTrue(asked.await(5, java.util.concurrent.TimeUnit.SECONDS))
+            worker.interrupt()
+            worker.join(5000)
+            assertFalse(worker.isAlive)
+            val before = calls.get()
+            slow.countDown()
+            Thread.sleep(500)
+            assertEquals(before, calls.get())
+        } finally {
+            slow.countDown()
+            CommunityFeed.source = old
+            server.stop(0)
+            threads.shutdownNow()
+        }
+    }
+
     @Test fun effectThumbnailsMustSitInTheItemFolderWithTheRightKindAndSize() {
         fun entry(thumbnail: Any, hero: Any) = org.json.JSONObject().put("id", "alice.glow").put("name", "Glow").put("version", 1)
             .put("thumbnail", thumbnail).put("hero", hero).toString()

@@ -534,18 +534,20 @@ bool MotionEffect(const std::string& id) {
     return std::any_of(std::begin(kMotionIds), std::end(kMotionIds), [&](const char* m) { return id == m; });
 }
 
-void ApplyMotion(const Layer& l, double timeMs, Placement* p) {
+void ApplyMotion(const Layer& l, double timeMs, Placement* p, size_t from) {
     if (l.placed) return;
     const float t = l.localTime(timeMs);
     const double s = Seconds(l, timeMs);
     bool repeated = false;
-    for (const LayerEffect& e : l.effects) {
+    for (size_t k = 0; k < l.effects.size(); k++) {
+        const LayerEffect& e = l.effects[k];
         if (e.hidden || e.id.compare(0, 7, "absent.") != 0) continue;
         const std::string_view id = std::string_view(e.id).substr(7);
         if (RepeatEffect(e.id)) {
             repeated = true;
             continue;
         }
+        if (k < from) continue;
         if (id == "autoshake") {
             const double x = Integral(e, "frequency", l, s, 2) + Param(e, "evolution", t, 0);
             const float seed = Param(e, "seed", t, 0), m = Param(e, "magnitude", t, 50), angle = Param(e, "angle", t, 45);
@@ -717,7 +719,10 @@ void FollowPath(const Layer& l, double timeMs, const SkPath& path, Placement* p)
         const float turn = Param(e, "orientation", t, 0) + (Param(e, "rotate", t, 1) >= 0.5f ? heading + (legacy || facing ? 180.0f : 0.0f) : 0.0f);
         const SkVector offset{Param(e, "offset", t, 0, 0), Param(e, "offset", t, 0, 1)};
         const SkVector shift = legacy || facing ? offset : SkMatrix::RotateDeg(turn).mapVector(offset.fX, offset.fY);
-        p->location = pos + out * Param(e, "inset", t, 0) + shift;
+        Placement moved = *p;
+        moved.location = pos + out * Param(e, "inset", t, 0) + shift;
+        ApplyMotion(l, timeMs, &moved, (size_t)(&e - l.effects.data()) + 1);
+        p->location = moved.location;
         p->rotation += turn;
         return;
     }

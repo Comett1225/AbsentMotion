@@ -592,9 +592,13 @@ void DrawOne(SkCanvas* canvas, const std::vector<Layer>& siblings, const Layer& 
 void DrawList(SkCanvas* canvas, const std::vector<Layer>& layers, int width, int height, bool top, double timeMs,
               const MediaPictures& pictures);
 
+double DrawnTime(const Layer& group, double timeMs) {
+    return NestedTime(group, std::max((double)group.startTime, std::min(timeMs, (double)group.endTime)));
+}
+
 void DrawGroup(SkCanvas* canvas, const Layer& l, double timeMs, const MediaPictures& pictures) {
     canvas->translate(-l.innerWidth / 2.0f, -l.innerHeight / 2.0f);
-    const double inner = NestedTime(l, timeMs);
+    const double inner = DrawnTime(l, timeMs);
     if (inner < 0) return;
     struct Context {
         const Scene* previous;
@@ -1105,10 +1109,22 @@ void DrawParticles(SkCanvas* canvas, const std::vector<Layer>& siblings, const L
         }
     }
     const double step = std::max(1.0 / std::max(field.fps, 1.0), field.lifeMost / 240.0);
+    const bool deep = Setting(e, "depth", t, 0) >= 0.5f;
+    SkM44 turned;
+    if (deep) {
+        const Placement now = Effective(siblings, l, timeMs, 0);
+        turned = Turn(now.rotation) * now.tilt * Turn(-now.rotation);
+        for (int row = 0; row < 3; row++) for (int col = 0; col < 3; col++) field.orient[row * 3 + col] = turned.rc(row, col);
+    }
     std::unordered_map<int64_t, SkMatrix> placed;
     const auto placedAt = [&](int64_t k) -> const SkMatrix& {
         auto found = placed.find(k);
-        if (found == placed.end()) found = placed.emplace(k, SiblingMatrix(siblings, l, l.startTime + k * step * 1000)).first;
+        if (found == placed.end()) {
+            const double at = l.startTime + k * step * 1000;
+            Placement p = Effective(siblings, l, at, 0);
+            if (deep && l.projected && Turn(p.rotation) * p.tilt * Turn(-p.rotation) != turned) p.space = p.space * p.tilt.transpose() * Turn(-p.rotation) * turned * Turn(p.rotation);
+            found = placed.emplace(k, MatrixOf(p, l, l.localTime(at))).first;
+        }
         return found->second;
     };
     field.emit = [&](double born, float u, float v, float direction, float* x, float* y) {
@@ -1134,16 +1150,6 @@ void DrawParticles(SkCanvas* canvas, const std::vector<Layer>& siblings, const L
         const SkPoint a = placedAt(k).mapPoint(p), b = w > 0 ? placedAt(k + 1).mapPoint(p) : a;
         *x = a.fX + (b.fX - a.fX) * w;
         *y = a.fY + (b.fY - a.fY) * w;
-    };
-    std::unordered_map<int64_t, SkM44> orientations;
-    if (Setting(e, "depth", t, 0) >= 0.5f) field.orient = [&](double born, float* out) {
-        const int64_t k = (int64_t)std::floor(born / step);
-        auto found = orientations.find(k);
-        if (found == orientations.end()) {
-            const Placement p = Effective(siblings, l, l.startTime + k * step * 1000, 0);
-            found = orientations.emplace(k, Turn(p.rotation) * p.tilt * Turn(-p.rotation)).first;
-        }
-        for (int row = 0; row < 3; row++) for (int col = 0; col < 3; col++) out[row * 3 + col] = found->second.rc(row, col);
     };
     std::vector<particles::Particle> list;
     particles::Simulate(field, std::max(0.0, (l.steppedMs(timeMs) - l.startTime) / 1000.0), &list);
@@ -1467,14 +1473,33 @@ struct FrozenScope {
     ~FrozenScope() { gFrozen = saved; }
 };
 
-float Reach(const std::vector<Layer>& siblings, const Layer& l, double timeMs, double open) {
-    const SkRect box = ShapePath(l, l.localTime(timeMs)).getBounds();
-    const SkMatrix from = SiblingMatrix(siblings, l, timeMs - open / 2), to = SiblingMatrix(siblings, l, timeMs + open / 2);
+float Moved(const SkRect& box, const SkMatrix& from, const SkMatrix& to) {
     SkPoint points[5];
     box.toQuad(points);
     points[4] = box.center();
     float most = 0;
     for (const SkPoint& p : points) most = std::max(most, (to.mapPoint(p) - from.mapPoint(p)).length());
+    return most;
+}
+
+float ContentMoved(const Layer& group, double a, double b, const SkMatrix& placed, int depth) {
+    float most = 0;
+    if (group.kind != "embedScene" || depth >= kMaxParentDepth) return most;
+    const double ia = DrawnTime(group, a), ib = DrawnTime(group, b);
+    if (ia < 0 || ib < 0) return most;
+    const SkMatrix inside = SkMatrix::Concat(placed, SkMatrix::Translate(-group.innerWidth / 2.0f, -group.innerHeight / 2.0f));
+    for (const Layer& c : group.inner()) {
+        ShutterBlur own;
+        if (c.kind == "nullobj" || c.kind == "camera" || c.kind == "light" || !(c.activeAt(ia) || c.activeAt(ib)) || ShutterBlurOf(c, ia, &own)) continue;
+        const SkMatrix ca = SkMatrix::Concat(inside, SiblingMatrix(group.inner(), c, ia));
+        most = std::max({most, Moved(ShapePath(c, c.localTime(ia)).getBounds(), ca, SkMatrix::Concat(inside, SiblingMatrix(group.inner(), c, ib))), ContentMoved(c, ia, ib, ca, depth + 1)});
+    }
+    return most;
+}
+
+float Reach(const std::vector<Layer>& siblings, const Layer& l, double timeMs, double open) {
+    const SkMatrix from = SiblingMatrix(siblings, l, timeMs - open / 2), to = SiblingMatrix(siblings, l, timeMs + open / 2);
+    const float most = std::max(Moved(ShapePath(l, l.localTime(timeMs)).getBounds(), from, to), ContentMoved(l, timeMs - open / 2, timeMs + open / 2, from, 0));
     return std::isfinite(most) ? most : 0;
 }
 

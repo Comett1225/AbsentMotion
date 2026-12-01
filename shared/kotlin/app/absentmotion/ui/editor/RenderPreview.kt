@@ -108,7 +108,7 @@ internal class LiveHandoff {
 
     fun draws(playing: Boolean, frame: Int, timeMs: Int, covered: Boolean, rendered: RenderedView, shownFrame: Int?): Boolean {
         if (shownFrame == null || !active(playing, timeMs, covered, rendered)) return false
-        return shownFrame == frame || (handing(playing, covered, rendered.serial) && shownFrame in cachedFrom..cachedTo)
+        return shownFrame == frame || ((cached || handing(playing, covered, rendered.serial)) && shownFrame in cachedFrom..cachedTo)
     }
 
     private fun handing(playing: Boolean, covered: Boolean, renderedSerial: Long): Boolean =

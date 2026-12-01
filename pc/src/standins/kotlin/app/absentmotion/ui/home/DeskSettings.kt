@@ -105,7 +105,7 @@ private fun deskIcon(name: String, path: String): ImageVector = ImageVector.Buil
 }.build()
 
 @Composable
-internal fun DeskSettings(settings: AppSettings, initial: SettingsPage, onClose: () -> Unit, onRestored: () -> Unit) {
+internal fun DeskSettings(settings: AppSettings, initial: SettingsPage, onClose: () -> Unit, onRestored: () -> Unit, help: String = "index.html") {
     var page by remember { mutableStateOf(initial) }
     val links = LocalUriHandler.current
     DeskModal(onClose) {
@@ -131,7 +131,7 @@ internal fun DeskSettings(settings: AppSettings, initial: SettingsPage, onClose:
             BoxWithConstraints(Modifier.weight(1f).fillMaxHeight()) {
                 CompositionLocalProvider(LocalAdaptiveSpace provides AdaptiveSpace(maxWidth, maxHeight)) {
                     when (page) {
-                        SettingsPage.Help -> DeskHelpPage()
+                        SettingsPage.Help -> DeskHelpPage(help)
                         SettingsPage.Tutorial -> DeskTutorialPage(settings, onClose)
                         SettingsPage.About -> DeskAbout(settings)
                         SettingsPage.Crash -> DeskCrashLogs()
@@ -148,7 +148,15 @@ internal fun DeskSettings(settings: AppSettings, initial: SettingsPage, onClose:
                                         SwitchRow(stringResource(R.string.desk_system_title_bar), systemBar, enabled = true) { systemBar = it; app.absentmotion.desk.DeskWindow.systemBarChosen = it }
                                         Text(stringResource(R.string.desk_system_title_bar_note), Modifier.padding(start = 15.dp, end = 15.dp, bottom = 8.dp), color = Am.HomeMid, fontSize = 12.sp, lineHeight = 16.sp)
                                     }
-                                    SettingsPage.Playback -> PlaybackSettings(settings)
+                                    SettingsPage.Playback -> {
+                                        PlaybackSettings(settings)
+                                        if (app.absentmotion.engine.GpuGuard.software) {
+                                            var gpu by remember { mutableStateOf(false) }
+                                            Divider(10.dp)
+                                            SwitchRow(stringResource(R.string.desk_use_gpu), gpu, enabled = true) { gpu = it; app.absentmotion.engine.GpuGuard.allow(it) }
+                                            Text(stringResource(R.string.desk_system_title_bar_note), Modifier.padding(start = 15.dp, end = 15.dp, bottom = 8.dp), color = Am.HomeMid, fontSize = 12.sp, lineHeight = 16.sp)
+                                        }
+                                    }
                                     SettingsPage.Projects -> ProjectsSettings(settings) {}
                                     SettingsPage.Backup -> BackupRows(settings, onRestored)
                                     else -> UpdateSettings(settings)

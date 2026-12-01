@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -625,6 +626,8 @@ ALIGHT_PARAMS = [{"id": "alight", "label": "Style", "type": "choice", "default":
                  dict(number("alElev", "Elevation", 100, -100000, 100000, 0.1), when={"alight": [1]})]
 
 ALIGHT_EXTRA = {"octahedron": [dict(number("alHeight", "Height", 1, 0.0001, 100000), when={"alight": [1]})],
+                "cube": [dict(number("alHeight", "Height", 1, 0.0001, 100000), when={"alight": [1]}), dict(number("alDepth", "Depth", 1, 0.0001, 100000), when={"alight": [1]}),
+                         dict(number("alShading", "Shading", 1, 0, 2, 1), when={"alShading": [2]})],
                 "box": [{"id": "faceStyle", "label": "Style", "type": "choice", "default": 0, "options": ["Classic", "Standard"], "when": {"faceStyle": [2]}},
                         {"id": "lightStyle", "label": "Style", "type": "choice", "default": 0, "options": ["Classic", "Standard"], "when": {"lightStyle": [2]}}]}
 
@@ -651,7 +654,8 @@ INSET_BOX = """half4 insetBox(float3 ro, float3 rd, float3x3 m) {
 
 """
 
-ALIGHT_POST = {"pyramid": [("    float4 col = alShade(surface(p, n), normalize(m * n));", "    float4 col = alShade(surfaceV(p, n, rd), normalize(m * n));")],
+ALIGHT_POST = {"cube": [("float4 alShade(float4 c, float3 n) {\n", "float4 alShade(float4 c, float3 n) {\n    if (alShading < 0.5) return c;\n")],
+               "pyramid": [("    float4 col = alShade(surface(p, n), normalize(m * n));", "    float4 col = alShade(surfaceV(p, n, rd), normalize(m * n));")],
                "box": [("uniform float lightStyle;\n", "uniform float lightStyle;\nuniform float sourceInset;\n"),
                        ("float4 alShade(float4 c, float3 n) {\n",
                         "float4 alShade(float4 c, float3 n) {\n    if (lightStyle > 0.5) return float4(min(c.rgb * c.rgb / max(c.a, 0.0001) * 1.49, float3(c.a)), c.a);\n"),
@@ -711,7 +715,14 @@ def edged(main, hard=False):
 
 
 ALIGHT = {
-    "cube": [],
+    "cube": [("float bound() { return edge * 1.7321; }",
+              "float3 dims() { return alight > 0.5 ? float3(edge, alHeight, alDepth) : float3(edge); }\nfloat bound() { return alight > 0.5 ? length(dims()) : edge * 1.7321; }"),
+             ("float map(float3 p) { return sdRoundBox(p, float3(edge), smoothing * edge * 0.5); }",
+              "float map(float3 p) { float3 h = dims(); return sdRoundBox(p, h, smoothing * min(h.x, min(h.y, h.z)) * 0.5); }"),
+             ("float4 surface(float3 p, float3 n) { return boxFace(p, n, float3(edge)); }",
+              "float4 surface(float3 p, float3 n) { return boxFace(p / dims(), n, float3(1.0)); }"),
+             ("    float2 f = fract(q);\n", "    if (alight > 0.5) q = (q - 0.5) * texCrop + 0.5;\n    float2 f = fract(q);\n"),
+             ("    f = (f - 0.5) * texCrop + 0.5;\n", "    if (alight < 0.5) f = (f - 0.5) * texCrop + 0.5;\n")],
     "ellipsoid": [("float3 radii() { return radius * float3(1.0, squeezeRatio, flattenRatio); }",
                    "float3 radii() { return radius * (alight > 0.5 ? float3(squeezeRatio, flattenRatio, 1.0) : float3(1.0, squeezeRatio, flattenRatio)); }"),
                   ("    float3 q = normalize(p / radii());", "    float3 q = normalize(alight > 0.5 ? p : p / radii());")],
@@ -760,7 +771,9 @@ ALIGHT = {
                'float4 surface(float3 p, float3 n) {\n    if (alight > 0.5) {\n        float3 q = float3(p.x, -p.y - 0.5011, p.z - 0.0036) / (heartSize / 15.0 * 1.0055);\n        return pic(fract(float2((q.x < 0.0 ? -1.0 : 1.0) * (0.1182 - 6.14 * atan(1.2 * abs(q.x), 0.5 - q.z) / (2.0 * PI)), 0.5326 - 0.169 * q.y)));\n    }\n    return front(p, n, heartSize * 0.62);\n}')],
     "box": [("float3 dims() { float side", "float3 dims() { if (alight > 0.5) return float3(width, height, depth); float side"),
             ("float4 surface(float3 p, float3 n) { return boxFace(p, n, dims()); }",
-             "float4 surface(float3 p, float3 n) { return boxFace(p, n, alight > 0.5 && faceStyle < 0.5 ? float3(1.0) : dims()); }")],
+             "float4 surface(float3 p, float3 n) { return boxFace(p, n, alight > 0.5 && faceStyle < 0.5 ? float3(1.0) : dims()); }"),
+            ("    float2 f = fract(q);\n", "    if (alight > 0.5 && faceStyle > 0.5) q = (q - 0.5) * texCrop + 0.5;\n    float2 f = fract(q);\n"),
+            ("    f = (f - 0.5) * texCrop + 0.5;\n", "    if (alight < 0.5 || faceStyle < 0.5) f = (f - 0.5) * texCrop + 0.5;\n")],
 }
 
 
@@ -933,6 +946,22 @@ def alightened(sksl, edits, steps, hard=False):
     return sksl.replace(head + " {\n    if (alight > 0.5) return alMain(coord); {", head + " {\n    if (alight > 0.5) return alMain(coord);", 1)
 
 
+LOCAL = """float unitPx() { return sqrt(abs(fromLayer[0][0] * fromLayer[1][1] - fromLayer[1][0] * fromLayer[0][1])); }
+float2 frame() { return layer * unitPx(); }
+half4 look(float2 p) { return image.eval((fromLayer * float3(p / unitPx(), 1.0)).xy); }
+"""
+
+
+def local(sksl):
+    head = "uniform float2 size;\n"
+    assert sksl.count(head) == 1 and sksl.count("half4 main(float2 coord) {") == 1
+    lines = sksl.replace(head, head + "uniform float2 layer;\nuniform float3x3 toLayer;\nuniform float3x3 fromLayer;\n").split("\n")
+    n = max(i for i, line in enumerate(lines) if line.startswith("uniform ") or line.startswith("layout(color) uniform ")) + 1
+    body = re.sub(r"\bsize\b", "frame()", "\n".join(lines[n:])).replace("image.eval(", "look(")
+    body = body.replace("half4 main(float2 coord) {", "half4 main(float2 xy) {\n    float2 coord = (toLayer * float3(xy, 1.0)).xy * unitPx();")
+    return "\n".join(lines[:n]) + "\n" + LOCAL + body
+
+
 def main():
     found = {key: (name, description, params, sksl) for key, name, description, params, sksl in EFFECTS}
     assert sorted(found) == sorted(ORDER)
@@ -954,7 +983,7 @@ def main():
             for before, after in ALIGHT_POST.get(key, []):
                 assert sksl.count(before) == 1, before
                 sksl = sksl.replace(before, after)
-        effect = {"id": key, "name": name, "category": "3d", "since": SINCE, "description": description, "params": params, "sksl": sksl}
+        effect = {"id": key, "name": name, "category": "3d", "since": SINCE, "description": description, "params": params, "sksl": local(sksl)}
         if key in SHORTCUTS:
             effect["shortcuts"] = SHORTCUTS[key]
         text = json.dumps(effect, indent=1, ensure_ascii=False) + "\n"
@@ -965,7 +994,7 @@ def main():
         else:
             path.write_text(text)
     for key, name, description, params, sksl in ALIGHT_EFFECTS:
-        effect = {"id": key, "name": name, "category": "3d", "since": "5.3.2", "description": description, "params": params, "sksl": sksl}
+        effect = {"id": key, "name": name, "category": "3d", "since": "5.3.2", "description": description, "params": params, "sksl": local(sksl)}
         text = json.dumps(effect, indent=1, ensure_ascii=False) + "\n"
         path = PACK / f"{key}.json"
         if "--check" in sys.argv:

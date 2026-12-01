@@ -1,7 +1,7 @@
 {
  "id": "beatrotate",
  "name": "Beat Rotate",
- "category": "beat",
+ "category": "move",
  "since": "4.4.0",
  "description": "Tilts the layer on every beat, left and right in turn, and swings back. Select your music clip, open its menu and tap Mark Beats first; without beat marks it follows the BPM setting.",
  "params": [

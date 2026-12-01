@@ -65,6 +65,7 @@ import app.absentmotion.audio.withVoicePreset
 import app.absentmotion.editor.EditorPanel
 import app.absentmotion.editor.EditorState
 import app.absentmotion.effects.AddedEffectCategory
+import app.absentmotion.effects.AddedEffectPrefix
 import app.absentmotion.effects.EffectCatalog
 import app.absentmotion.effects.EffectDefinition
 import app.absentmotion.effects.EffectPreset
@@ -125,13 +126,14 @@ import app.absentmotion.ui.theme.withUiFont
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import app.absentmotion.library.installedIn
+import app.absentmotion.library.coverContent
 import kotlin.math.abs
 import kotlin.math.sign
 import app.absentmotion.ui.HoldName
 
 internal val LocalBlockedCategory = androidx.compose.runtime.staticCompositionLocalOf<String?> { null }
 
-internal fun EffectDefinition.usable(blocked: String?): Boolean = available && (blocked == null || category != blocked)
+internal fun EffectDefinition.usable(blocked: String?): Boolean = available && (blocked == null || category != blocked || id == "absent.pagecurl")
 
 internal fun blockedCategory(layer: app.absentmotion.model.Layer?): String? = if (layer?.kind == "model") "3d" else null
 
@@ -376,7 +378,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
         val targets = selected.map { it.recommendationTarget(it.mediaFill?.let(looks::get) ?: app.absentmotion.effects.MediaLook(), beats, state.scene.totalTime) }
         val blockedCategories = selected.mapNotNull(::blockedCategory).toSet()
         remember(catalog, targets, blockedCategories, recent, favourites, habits) {
-            recommendedEffects(catalog.definitions.filter { !it.isAdded && it.category !in blockedCategories }, targets, recent, favourites, habits, System.currentTimeMillis())
+            recommendedEffects(catalog.definitions.filter { e -> !e.isAdded && blockedCategories.all { e.usable(it) } }, targets, recent, favourites, habits, System.currentTimeMillis())
         }
     } else emptyList()
     if (recommended.isNotEmpty()) shownRecommended[0] = recommended.map { it.id }
@@ -491,7 +493,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
                     }
                     item(key = "add-effect") { AddEffectTile(100f, pickFile) }
                     items(creatorTiles, key = { "creator-${it.key}" }) { (slug, effects) ->
-                        AddedCreatorTile(catalog, slug, creatorName(effects), effects.firstNotNullOfOrNull { it.addedPicture }, 100f) { creator = slug }
+                        AddedCreatorTile(catalog, slug, creatorName(effects), creatorPicture(effects, packCovers()), 100f) { creator = slug }
                     }
                     if (creators.isEmpty()) item(key = "added-empty", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) { AddedEffectsEmpty() }
                 }
@@ -583,7 +585,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
         val live by androidx.compose.runtime.produceState(pack, pack.name) {
             value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 runCatching { client.index().items.firstOrNull { it.official && it.kind == pack.kind && it.name == pack.name } }.getOrNull()
-            } ?: pack
+            }?.let { it.copy(cover = it.cover ?: pack.cover) } ?: pack
         }
         app.absentmotion.ui.home.CommunityItemSheet(
             item = live, thumb = null, client = client, engine = { state.engine }, count = null, onDismiss = { openPack = null }, onImport = {},
@@ -682,7 +684,7 @@ private fun EffectsCategoryTile(
     catalog: EffectCatalog, key: String, name: String, creators: Map<String, List<EffectDefinition>>, modifier: Modifier, onClick: () -> Unit,
 ) {
     val slug = key.takeIf { it.startsWith(CreatorCategoryPrefix) }?.removePrefix(CreatorCategoryPrefix)
-    val enabled = key != LocalBlockedCategory.current
+    val enabled = key != LocalBlockedCategory.current || catalog.listed(key).any { it.usable(key) }
     val press = remember { MutableInteractionSource() }
     var menu by remember(key) { mutableStateOf(false) }
     val hold = { menu = true }
@@ -696,7 +698,7 @@ private fun EffectsCategoryTile(
     }
     Box(modifier.then(style).then(interaction), Alignment.Center) {
         when {
-            slug != null -> Thumbnail(catalog, creators[slug]?.firstNotNullOfOrNull { it.addedPicture }, Modifier.fillMaxSize(), ContentScale.Crop)
+            slug != null -> Thumbnail(catalog, creators[slug]?.let { creatorPicture(it, packCovers()) }, Modifier.fillMaxSize(), ContentScale.Crop)
             key == "ai" -> AiBackdrop(Modifier.fillMaxSize())
             key == "audio" -> AudioBackdrop(Modifier.fillMaxSize())
             else -> Thumbnail(catalog, catalog.listed(key).firstOrNull { (!it.isAdded || key == AddedEffectCategory) && key !in it.alsoIn }?.thumbnail, Modifier.fillMaxSize(), ContentScale.Crop)
@@ -735,7 +737,7 @@ private fun EffectTile(catalog: EffectCatalog, effect: EffectDefinition, width: 
             if (effect.isAdded) {
                 AddedThumbnailBadge()
                 if (importer != null) Presence(menu) {
-                    MenuPopup(DropOrRise, { menu = false }, TransformOrigin(0.5f, 0f)) {
+                    MenuPopup(DropOrRise, { menu = false }, TransformOrigin(0.5f, 0f), fit = true) {
                         val categoryName = catalog.categories.firstOrNull { it.first == effect.category }?.second
                         if (categoryName != null) {
                             val shown = catalog.isShownInCategory(effect)
@@ -762,6 +764,15 @@ private fun EffectTile(catalog: EffectCatalog, effect: EffectDefinition, width: 
 }
 
 private const val FolderCategoryMin = 24
+
+@Composable
+private fun packCovers(): Set<String> {
+    val context = LocalContext.current
+    return remember(context) { officialEffectPacks(context).mapNotNullTo(hashSetOf()) { pack -> pack.coverContent()?.let { AddedEffectPrefix + it.id } } }
+}
+
+internal fun creatorPicture(effects: List<EffectDefinition>, covers: Set<String>): String? =
+    (effects.firstOrNull { it.id in covers && it.addedPicture != null } ?: effects.firstOrNull { it.addedPicture != null })?.addedPicture
 
 internal fun officialEffectPacks(context: app.absentmotion.platform.Context): List<app.absentmotion.library.CommunityItem> = runCatching {
     val text = context.assets.open("effect-packs.json").use { it.readBytes().toString(Charsets.UTF_8) }

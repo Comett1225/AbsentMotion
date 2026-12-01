@@ -1,0 +1,6 @@
+Effects are grouped in Alight Motion's 12 categories; downloaded effects move on their own.
+Paste Transform pastes a clip's position, scale and rotation keyframes onto other clips.
+Effect packs open at once with a cover picture.
+A Mute button, a steadier level meter and Theme back in quick settings.
+On computers: FFamp everywhere (no FFmpeg), pivot, keyboard shortcuts page, exact export sizes on Windows, and Linux.
+Fixes for Pre-render playback, exports, Cube, particles and more.

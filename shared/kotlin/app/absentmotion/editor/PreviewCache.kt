@@ -239,7 +239,7 @@ class FramePlayer internal constructor(private val store: FrameStore, val width:
         val version = epoch.get()
         val target = wanted
         if (target < 0 || closed) return
-        decode(target, version)?.let { if (wanted == target) show(target, it.image, version) }
+        decode(target, version)?.let { if (wanted == target || ahead && target <= wanted && (shown?.frame ?: -1) !in target..wanted) show(target, it.image, version) }
         if (!ahead) return
         for (k in 1..AHEAD) {
             if (wanted != target || closed || epoch.get() != version) return

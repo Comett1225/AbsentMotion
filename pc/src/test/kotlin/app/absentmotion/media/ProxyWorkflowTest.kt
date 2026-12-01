@@ -7,6 +7,7 @@ import app.absentmotion.Judge
 import app.absentmotion.desk.DeskProbe
 import app.absentmotion.engine.EngineThread
 import app.absentmotion.engine.PreviewView
+import app.absentmotion.export.ExportDebug
 import app.absentmotion.model.Scene
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -104,6 +105,51 @@ class ProxyWorkflowTest {
             assertTrue("export ${still.slice(at until at + 4)}", (still[at + 2].toInt() and 0xff) > 150 && (still[at].toInt() and 0xff) < 100)
             assertTrue(red(shown()))
         } finally {
+            engine.close()
+        }
+    }
+
+    @Test fun exportUsesThePreviewCopyWhenTheOriginalCannotBeRead() = runBlocking {
+        val original = clip("gone.mp4", "blue", "320x180", 1)
+        val uri = original.toURI().toString()
+        val key = checkNotNull(ProxyRules.key(uri, mediaVersion(context, uri)))
+        clip("red.mp4", "red", "320x180", 1).copyTo(File(VideoProxies.dir(context).apply { mkdirs() }, "$key.mp4"), overwrite = true)
+        val stamp = original.lastModified()
+        original.writeBytes(ByteArray(original.length().toInt()))
+        original.setLastModified(stamp)
+        VideoProxies.settingChanged()
+        val scene = Scene.parse(
+            """<scene width="320" height="180" fps="30" totalTime="1000" bgcolor="#ff000000">
+            <shape id="1" startTime="0" endTime="1000" fillType="media" fillVideo="$uri" outTime="1000" mediaFillMode="stretch" s=".rect"><transform><location value="160,90,0"/></transform><property name="size" type="vec2" value="320,180"/></shape></scene>"""
+        )
+        val engine = EngineThread(0xff000000.toInt(), context)
+        try {
+            engine.effects.first { it.definitions.isNotEmpty() }
+            engine.attachDesktop(this, 1, IntSize(320, 180))
+            engine.setScene(scene)
+            engine.awaitMedia()
+            fun red(argb: Int) = (argb shr 16 and 0xff) > 150 && (argb and 0xff) < 100
+            withTimeout(10_000) {
+                while (!red(engine.pixelAt(0.5f, 0.5f) ?: 0)) {
+                    val serial = engine.setView(PreviewView(100, 1f, 0f, 0f, handles = 0))
+                    while (engine.rendered.value.serial != serial) delay(1)
+                }
+            }
+            val still = checkNotNull(engine.exportSession(scene.toXml()) { still(100, 32, 18) })
+            val at = (9 * 32 + 16) * 4
+            assertTrue("export ${still.slice(at until at + 4)}", (still[at].toInt() and 0xff) > 150 && (still[at + 2].toInt() and 0xff) < 100)
+            val renewed = engine.exportSession(scene.toXml()) {
+                val buffer = ByteArray(32 * 18 * 4)
+                frameInto(0, 32, 18, buffer)
+                engine.simulateGpuLoss = true
+                ExportDebug.lostReads.set(1)
+                assertEquals(1, frameInto(33, 32, 18, buffer))
+                buffer
+            }
+            assertEquals(1, engine.generation)
+            assertTrue("export after a new engine ${renewed.slice(at until at + 4)}", (renewed[at].toInt() and 0xff) > 150 && (renewed[at + 2].toInt() and 0xff) < 100)
+        } finally {
+            ExportDebug.lostReads.set(0)
             engine.close()
         }
     }

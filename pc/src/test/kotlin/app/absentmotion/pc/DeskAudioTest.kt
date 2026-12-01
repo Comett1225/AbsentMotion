@@ -77,12 +77,11 @@ class DeskAudioTest {
 
     @Test fun decoderMatchesFfmpeg() {
         val (pcm, _) = decodeAll(a)
-        val ffamp = app.absentmotion.media.MediaEngine.ffamp
-        val apple = ffamp && app.absentmotion.desk.DeskOs.mac
+        val apple = app.absentmotion.desk.DeskOs.mac
         val ref = floats(*(if (apple) arrayOf("-c:a", "aac_at") else emptyArray()), "-i", a.path, "-ac", "2")
         assertEquals(ref.size, pcm.size)
         val worst = ref.indices.maxOf { abs(pcm[it] - toShort(ref[it])) }
-        assertTrue("AAC differs by $worst", worst <= if (apple) 1 else if (ffamp) 66 else 0)
+        assertTrue("AAC differs by $worst", worst <= if (apple) 1 else 66)
         val (mono, _) = decodeAll(b)
         val refMono = floats("-i", b.path)
         assertEquals(refMono.size * 2, mono.size)

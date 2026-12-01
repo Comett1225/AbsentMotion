@@ -40,8 +40,7 @@ class AppSettings(private val context: Context) {
     private var rotate3dState by mutableStateOf(prefs.getBoolean("rotate3d", false))
     private var rotateFreeState by mutableStateOf(prefs.getBoolean("rotateFree", false))
     private var openGlState by mutableStateOf(prefs.getBoolean("graphicsOpenGl", false))
-    private var ffampState by mutableStateOf(prefs.getBoolean(app.absentmotion.media.FFAMP_PREF, false))
-    private var ffampAskedState by mutableStateOf(prefs.getBoolean("ffampAsked", false))
+    private var ffampState by mutableStateOf(app.absentmotion.media.ffampChosen(prefs))
 
     private var themeState by mutableStateOf(Themes.firstChoice(prefs.getString("theme", null), prefs.getInt("onboarding", 0), prefs.getBoolean("lookChosen", false)))
     private var systemDarkState by mutableStateOf(app.absentmotion.platform.systemDark(context))
@@ -73,6 +72,36 @@ class AppSettings(private val context: Context) {
     var uiFont: String?
         get() = uiFontState
         set(value) { uiFontState = value; prefs.edit().putString("uiFont", value).apply() }
+
+    private var homePictureState by mutableStateOf(prefs.getString("homePicture", null))
+    private var homePictureOpacityState by mutableIntStateOf(prefs.getInt("homePictureOpacity", 30).coerceIn(0, 100))
+
+    val homePicture: java.io.File? get() = homePictureState?.let { java.io.File(context.filesDir, it) }
+
+    fun chooseHomePicture(name: String?) {
+        val old = homePicture
+        homePictureState = name
+        prefs.edit().putString("homePicture", name).apply()
+        if (old != null && old != homePicture) old.delete()
+    }
+
+    fun copyHomePicture(uri: android.net.Uri): String? {
+        val name = "home/background-${System.currentTimeMillis()}"
+        val file = java.io.File(context.filesDir, name).apply { parentFile?.mkdirs() }
+        val copied = runCatching { context.contentResolver.openInputStream(uri)?.use { input -> file.outputStream().use { input.copyTo(it) } } != null }.getOrDefault(false)
+        val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        if (copied) android.graphics.BitmapFactory.decodeFile(file.path, bounds)
+        if (copied && bounds.outWidth > 0) return name
+        file.delete()
+        return null
+    }
+
+    var homePictureOpacity: Int
+        get() = homePictureOpacityState
+        set(value) {
+            val percent = value.coerceIn(0, 100)
+            if (percent != homePictureOpacityState) { homePictureOpacityState = percent; prefs.edit().putInt("homePictureOpacity", percent).apply() }
+        }
 
     private var savedColoursState by mutableStateOf(
         prefs.getString("savedColours", null)?.split(',')?.mapNotNull { it.toIntOrNull() } ?: listOf(0x264653, 0x2A9D8F, 0xE9C46A, 0xE76F51),
@@ -133,10 +162,6 @@ class AppSettings(private val context: Context) {
     var ffamp: Boolean
         get() = ffampState
         set(value) { ffampState = value; prefs.edit().putBoolean(app.absentmotion.media.FFAMP_PREF, value).apply() }
-
-    var ffampAsked: Boolean
-        get() = ffampAskedState
-        set(value) { ffampAskedState = value; prefs.edit().putBoolean("ffampAsked", value).apply() }
 
     var vibration: Boolean
         get() = vibrationState
@@ -352,6 +377,12 @@ class AppSettings(private val context: Context) {
     var projectToolsHidden: Set<String>
         get() = projectToolsHiddenState
         set(value) { projectToolsHiddenState = app.absentmotion.ui.home.toolSet(value); prefs.edit().putString("projectToolsHidden", projectToolsHiddenState.joinToString(",")).apply() }
+
+    private var quickSettingsState by mutableStateOf(app.absentmotion.ui.home.quickSettings(prefs.getString("quickSettings", null)?.split(',')))
+
+    var quickSettings: List<String>
+        get() = quickSettingsState
+        set(value) { quickSettingsState = app.absentmotion.ui.home.quickSettings(value); prefs.edit().putString("quickSettings", quickSettingsState.joinToString(",")).apply() }
 
     var templateHints: Int
         get() = prefs.getInt("templateHints", 0)

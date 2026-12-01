@@ -120,6 +120,7 @@ data class EffectDefinition(
     internal val addedVersion: Long = 1L,
     internal val addedPack: String? = null,
     internal val addedModified: Long = 0L,
+    internal val addedMoves: Boolean = false,
     val passes: List<EffectPass> = emptyList(),
     val images: Map<String, String> = emptyMap(),
     val repeat: String? = null,

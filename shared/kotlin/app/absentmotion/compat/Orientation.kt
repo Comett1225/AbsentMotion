@@ -111,6 +111,10 @@ internal class Orientation(private val quat: XmlNode?, private val spin: XmlNode
             previous = v
             previousNaive = naive(t)
         }
+        if (!sphere) for (k in 1 until out.size) {
+            val (a, b) = naive(out[k - 1].first) to naive(out[k].first)
+            out[k] = out[k].first to pick(out[k].first, DoubleArray(3) { out[k - 1].second[it] + b[it] - a[it] })
+        }
         return ids.mapIndexed { i, id ->
             val keys = out.map { (t, v) -> Keyframe(t, formatFloats(floatArrayOf(v[i].toFloat())), if (t in kept) easing(t) else null) }
             XmlNode("property", linkedMapOf("name" to id, "type" to "float")).withKeyframes(keys)

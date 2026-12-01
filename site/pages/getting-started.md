@@ -54,7 +54,7 @@ Animation in AbsentMotion is made of keyframes: a keyframe stores a value (a pos
 
 ![In a panel: the keyframe button (1), a keyframe diamond on the layer bar (2) and Easing (3).](img/kf-panel.webp)
 
-For quick results, select a layer and tap the round **Animate** button at the bottom right of the preview to pick an In, Out or Loop animation, or open **Effects** and try one of the Move effects.
+For quick results, select a layer and tap the round **Animate** button at the bottom right of the preview to pick an In, Out or Loop animation, or open **Effects** and try one of the Move/Transform effects.
 
 ## Export
 

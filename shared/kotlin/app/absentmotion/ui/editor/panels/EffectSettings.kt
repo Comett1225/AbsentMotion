@@ -110,7 +110,8 @@ internal fun EffectSettings(state: EditorState, layer: Layer, instance: XmlNode,
     val enabled = definition.available
     val turn = effectTurn(definition, state.effectIndex)
     if (turn != null && enabled) TurnHook(state, turn)
-    if (definition.category != "move" && !(definition.native && definition.category == "repeat") && state.scene.hasChildren(layer)) {
+    val moves = if (definition.isAdded) definition.addedMoves else definition.key in MovesTheLayer
+    if (!moves && !(definition.native && definition.category == "repeat") && state.scene.hasChildren(layer)) {
         Row(Modifier.fillMaxWidth().height(38.dp).padding(horizontal = 8.dp).alpha(if (enabled) 1f else 0.35f), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.apply_to_children), Modifier.weight(1f), color = Am.OnDark, fontSize = 14.sp)
             PanelSwitch(instance.appliesToChildren) { on ->
@@ -183,6 +184,9 @@ private fun EffectRow(state: EditorState, layer: Layer, instance: XmlNode, defin
         }
     }
 }
+
+private val MovesTheLayer = setOf("autoshake", "echo", "facetrack", "movealongpath", "offset", "oscillate", "parenthelper", "pulseopacity", "pulsesize",
+    "randomdisplace", "randomjitter", "rastertransform", "scaleassist", "shutterblur", "spin", "stabilizer", "stretchaxis", "swing", "timequant")
 
 private val EffectParam.tall: Boolean get() = kind == "float" || kind == "angle" || kind == "point"
 

@@ -26,6 +26,7 @@ class SolidEffectBlockTest {
         assertFalse(cube.usable(blockedCategory(model)))
         assertFalse(extrude.usable(blockedCategory(model)))
         assertTrue(glow.usable(blockedCategory(model)))
+        assertTrue(catalog.find("absent.pagecurl")!!.usable(blockedCategory(model)))
         assertTrue(cube.usable(blockedCategory(text)))
         assertTrue(extrude.usable(blockedCategory(text)))
     }

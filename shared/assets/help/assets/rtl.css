@@ -6,3 +6,4 @@
 [dir=rtl] .toc ul{padding-left:0;padding-right:1.1rem}
 [dir=rtl] .sw{margin-right:0;margin-left:.4em}
 [dir=rtl] pre,[dir=rtl] code{direction:ltr;unicode-bidi:isolate}
+[dir=rtl] .keys{direction:ltr;unicode-bidi:isolate}

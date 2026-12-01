@@ -66,34 +66,29 @@ class FfampEngineTest {
         FloatArray(bytes.size / 4).also { ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).asFloatBuffer().get(it) }
     }
 
-    @Test fun carriesFfmpegAndFfampAndReadsWithTheChosenOne() {
-        System.getProperty("am.mediaReader")?.let { assertEquals(it == "ffamp", MediaEngine.ffamp) }
-        assertSame(if (MediaEngine.ffamp) FfampFirst else FfmpegEngine, MediaEngine.current)
-        if (DeskOs.mac) {
-            val linked = ProcessBuilder("otool", "-L", System.getProperty("am.native")).redirectErrorStream(true).start().let { p -> p.inputStream.bufferedReader().readText().also { p.waitFor() } }
-            for (name in listOf("libavformat", "libavcodec", "libavutil", "libswscale")) assertTrue("$name in\n$linked", name in linked)
-        }
+    @Test fun readsWithFfamp() {
+        assertSame(FfampEngine, MediaEngine.current)
         assertTrue(when { DeskOs.mac -> "h264_videotoolbox"; DeskOs.windows -> "h264_mf"; else -> "libx264" } in FfampNative.encoders())
-        NativeVideoSource(source, true).use { assertTrue(it.ffamp) }
-        NativeVideoSource(source, false).use { assertTrue(!it.ffamp && it.info.width == 1280) }
+        NativeVideoSource(source).use { assertTrue(it.info.width == 1280) }
     }
 
-    @Test fun ffampHandsFilesItCannotReadToFfmpeg() {
+    @Test fun aFileFfampCannotReadIsNotHandedToFfmpeg() {
         val odd = File(dir, "odd.nut").also { it.delete() }
         ffmpeg("-i", source.path, "-t", "1", "-c:v", "mpeg4", "-c:a", "pcm_s16le", odd.path)
         assertTrue(FfampNative.openProblem(odd.path) != null || FfampNative.probe(odd.path) == null)
-        assertTrue(FfampFirst.reads(source) && !FfampFirst.reads(odd))
-        assertEquals(FfampEngine.probe(source), FfampFirst.probe(source))
-        val probe = DeskProbe.parse(JSONObject(FfampFirst.probe(odd)))
-        assertEquals(1280 to 720, probe.video!!.width to probe.video!!.height)
-        assertEquals(null, FfampFirst.trouble(odd))
-        FfampFirst.videoSource(odd, 320).use { assertTrue(it.frame(500) != null) }
-        assertTrue(floats(FfampFirst.pcm(odd, 0, 0, 48000, 2)).any { it != 0f })
-        NativeVideoSource(odd, true).use { assertTrue(!it.ffamp && it.info.width == 1280) }
+        assertEquals(null, DeskProbe.parse(JSONObject(MediaEngine.current.probe(odd).ifBlank { "{}" })).video)
+        assertTrue(runCatching { MediaEngine.current.videoSource(odd, 320) }.isFailure)
+        assertTrue(runCatching { NativeVideoSource(odd) }.isFailure)
+    }
+
+    @Test fun filesWithEmojiInTheirPathAreDescribed() {
+        val file = File(dir, "clip 🎬 מסמכים.mp4")
+        source.copyTo(file, overwrite = true)
+        assertEquals(file.path, JSONObject(MediaEngine.current.probe(file)).getJSONObject("format").getString("filename"))
+        assertEquals("1280", DeskMedia.probe(file)["width"])
     }
 
     @Test fun importAndPlaybackRunWithoutFfmpeg() {
-        assumeTrue(MediaEngine.ffamp)
         val file = File(dir, "alone.mp4")
         source.copyTo(file, overwrite = true)
         val uri = Uri.fromFile(file).toString()
@@ -141,7 +136,7 @@ class FfampEngineTest {
             val native = NativeVideoSource(file)
             val handle = DesktopNative.create()
             try {
-                assertTrue(native.ffamp && (native.hardware || !DeskOs.mac) && native.hasAudio)
+                assertTrue((native.hardware || !DeskOs.mac) && native.hasAudio)
                 DesktopNative.setScene(handle, VideoDecodeTest().sceneXml(file, 1280, 720))
                 assertEquals(1, native.show(handle, file.absolutePath, 2_000_000, true))
                 val pixels = DesktopNative.still(handle, 2000.0, 1280, 720, true)!!
@@ -273,5 +268,22 @@ class FfampEngineTest {
         assertEquals(wanted.remaining(), mixed.remaining())
         val off = (0 until wanted.remaining()).maxOf { abs(wanted[it] - mixed[it]) }
         assertTrue("5.1 played as 16-bit stereo differs from FFmpeg by $off", off <= 2)
+    }
+
+    @Test fun sevenChannelSoundMixesToStereoLikeFfmpeg() {
+        val tones = (1..7).joinToString("|") { "0.12*sin(2*PI*${it * 110}*t)" }
+        for (name in listOf("seven.flac", "seven.wav")) {
+            val file = File(dir, name)
+            ffmpeg("-f", "lavfi", "-i", "aevalsrc=$tones:s=48000:d=1", "-channel_layout", "6.1", file.path)
+            val old = floats(app.absentmotion.Judge.engine.pcm(file, 0, 0, 48000, 2))
+            val new = floats(FfampEngine.pcm(file, 0, 0, 48000, 2))
+            assertEquals(name, old.size, new.size)
+            val worst = old.indices.maxOf { abs(old[it] - new[it]) }
+            assertTrue("$name mixed to stereo differs from FFmpeg by $worst", worst < 1e-5f)
+            val heard = ByteBuffer.wrap(FfampEngine.playback(file, 0, 48000).use { it.input.readBytes() }).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
+            val wanted = ByteBuffer.wrap(app.absentmotion.Judge.engine.playback(file, 0, 48000).use { it.input.readBytes() }).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
+            assertEquals(name, wanted.remaining(), heard.remaining())
+            assertTrue(name, (0 until wanted.remaining()).all { abs(wanted[it] - heard[it]) <= 2 })
+        }
     }
 }

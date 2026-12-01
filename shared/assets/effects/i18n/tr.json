@@ -2,19 +2,17 @@
  "categories": {
   "3d": "3D",
   "ai": "AI",
-  "beat": "Ritim",
   "blur": "Bulanıklaştırma",
-  "color": "Renk",
-  "distort": "Bozulma",
-  "key": "Anahtar",
-  "move": "Hareket",
+  "color": "Renk ve Işık",
+  "distort": "Bozulma/Çarpıtma",
+  "drawing": "Çizim ve Kenar",
+  "key": "Mat/Maske/Anahtar",
+  "move": "Hareket/Dönüşüm",
   "new": "Yeni",
-  "noise": "Gürültü",
-  "opacity": "Opaklık",
+  "opacity": "Opaklık/Görünürlük",
   "other": "Diğer",
   "procedural": "Prosedürel",
   "repeat": "Tekrar",
-  "stylize": "Stil",
   "text": "Metin"
  },
  "effects": {
@@ -1749,6 +1747,15 @@
     },
     "alElev": {
      "label": "Yükseklik"
+    },
+    "alHeight": {
+     "label": "Yükseklik"
+    },
+    "alDepth": {
+     "label": "Derinlik"
+    },
+    "alShading": {
+     "label": "Gölgelendirme"
     }
    }
   },

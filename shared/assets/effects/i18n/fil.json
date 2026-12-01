@@ -2,19 +2,17 @@
  "categories": {
   "3d": "3D",
   "ai": "AI",
-  "beat": "Beat",
   "blur": "Blur",
-  "color": "Kulay",
-  "distort": "Distort",
-  "key": "Key",
-  "move": "Galaw",
+  "color": "Kulay at Liwanag",
+  "distort": "Distortion/Warp",
+  "drawing": "Drawing at Edge",
+  "key": "Matte/Mask/Key",
+  "move": "Galaw/Transform",
   "new": "Bago",
-  "noise": "Ingay",
-  "opacity": "Opacity",
+  "opacity": "Opacity/Visibility",
   "other": "Iba pa",
   "procedural": "Procedural",
   "repeat": "Pag-uulit",
-  "stylize": "I-istilo",
   "text": "Teksto"
  },
  "effects": {
@@ -1749,6 +1747,15 @@
     },
     "alElev": {
      "label": "Elevation"
+    },
+    "alHeight": {
+     "label": "Taas"
+    },
+    "alDepth": {
+     "label": "Lalim"
+    },
+    "alShading": {
+     "label": "Shading"
     }
    }
   },

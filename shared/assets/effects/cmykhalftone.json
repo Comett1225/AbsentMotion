@@ -1,7 +1,7 @@
 {
  "id": "cmykhalftone",
  "name": "CMYK Halftone Dots",
- "category": "stylize",
+ "category": "drawing",
  "since": "3.0.0",
  "description": "Redraws the layer like a magazine print: cyan, magenta, yellow and black dots on four rotated screens.",
  "params": [

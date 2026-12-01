@@ -2,19 +2,17 @@
  "categories": {
   "3d": "3D",
   "ai": "IA",
-  "beat": "Ritmo",
   "blur": "Desfoque",
-  "color": "Cor",
-  "distort": "Distorção",
-  "key": "Chave",
-  "move": "Movimento",
+  "color": "Cor e luz",
+  "distort": "Distorção/Deformação",
+  "drawing": "Desenho e borda",
+  "key": "Matte/Máscara/Chave",
+  "move": "Movimento/Transformação",
   "new": "Novos",
-  "noise": "Ruído",
-  "opacity": "Opacidade",
+  "opacity": "Opacidade/Visibilidade",
   "other": "Outros",
   "procedural": "Procedural",
   "repeat": "Repetição",
-  "stylize": "Estilizar",
   "text": "Texto"
  },
  "effects": {
@@ -1749,6 +1747,15 @@
     },
     "alElev": {
      "label": "Elevação"
+    },
+    "alHeight": {
+     "label": "Altura"
+    },
+    "alDepth": {
+     "label": "Profundidade"
+    },
+    "alShading": {
+     "label": "Sombreamento"
     }
    }
   },

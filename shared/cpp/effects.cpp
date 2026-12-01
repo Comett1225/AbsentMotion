@@ -1535,6 +1535,17 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
         }
         return true;
     };
+    bool wrapped = false;
+    const auto kept = [&](size_t k) {
+        if (!backdropWindow.isEmpty()) return backdropWindow;
+        if ((int)k < lastWrap) return *window;
+        wrapped = wrapped || WrapsLayer(layer.effects[k].id);
+        if (wrapped && !pointwiseAfter(k + 1)) {
+            const SkRect wide = Budgeted(bounds.makeOutset(reach, reach), bounds, SkMatrix::Scale(tPixel, tPixel), kWrapPixels);
+            if (!wide.isEmpty()) return wide;
+        }
+        return bounds;
+    };
     for (size_t k = from >= 0 ? (size_t)from : before >= 0 ? 0 : (size_t)(lift + 1); k < end; k++) {
         const LayerEffect& e = layer.effects[k];
         at = k;
@@ -1645,7 +1656,7 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
             };
             if (!d->passes.empty() || !d->images.empty() || !d->repeat.empty() || !d->when.empty()) {
                 f = staged(*d, e, t, f, (int)k <= lastWrap ? wrapReach : reach, bounds, fill);
-                f = SkImageFilters::Crop(!backdropWindow.isEmpty() ? backdropWindow : (int)k < lastWrap ? *window : bounds, f);
+                f = SkImageFilters::Crop(kept(k), f);
                 any = true;
                 continue;
             }
@@ -1795,7 +1806,7 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
         } else {
             continue;
         }
-        f = SkImageFilters::Crop(!backdropWindow.isEmpty() ? backdropWindow : (int)k < lastWrap ? *window : bounds, f);
+        f = SkImageFilters::Crop(kept(k), f);
         any = true;
     }
     if (!backdropWindow.isEmpty()) f = SkImageFilters::Crop(bounds, f);
@@ -1947,7 +1958,10 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
     }
     const bool seesBehind = lift < 0 && behind(layer), bent = lift < 0 && Bent(layer, t, timeMs);
     const float margin = bent ? std::max({(float)scene.width, (float)scene.height, bounds.width(), bounds.height()}) : 0;
-    const bool capture = !bent && lift < 0 && std::any_of(layer.effects.begin(), layer.effects.end(), [](const LayerEffect& e) { return !e.hidden && WrapsLayer(e.id); });
+    const bool capture = !bent && lift < 0 && std::any_of(layer.effects.begin(), layer.effects.end(), [&](const LayerEffect& e) {
+        const Definition* d = e.hidden ? nullptr : find(e.id);
+        return !e.hidden && (WrapsLayer(e.id) || (d && d->shader && d->shader->findUniform("orient")));
+    });
     const SkRect window = capture ? Budgeted(SkRect::MakeWH(at.width(), at.height()), local, canvas->getTotalMatrix(), kWrapPixels) : SkRect::MakeEmpty();
     SkRect drawn = SkRect::MakeEmpty();
     const float around = bent ? margin : reaches(layer) ? std::max(bounds.width(), bounds.height()) / 4 : 0;

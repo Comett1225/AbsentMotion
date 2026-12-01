@@ -11,7 +11,9 @@ import app.absentmotion.export.exportSize
 import app.absentmotion.export.exportVideo
 import app.absentmotion.export.soleVideo
 import app.absentmotion.export.videoBitrate
+import app.absentmotion.media.MediaEngine
 import app.absentmotion.model.Scene
+import app.absentmotion.tools.VideoJob
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -102,6 +104,11 @@ class DeskBitrateTest {
             check("H264-software-exact-2000k", ExportSettings(720, 30, Codec.H264, bitrate = 2_000_000), software = true)
             check("H264-software-quality-0.5", ExportSettings(720, 30, Codec.H264, quality = 0.5f), software = true)
             check("Vp9-quality-0.5", ExportSettings(720, 30, Codec.Vp9, quality = 0.5f, container = Container.WebM))
+            val compressed = dir.resolve("compressed.mp4")
+            MediaEngine.current.compress(noise, VideoJob(1280, 720, 30, 1_000_000, 0, false, 0), false, 6_000_000, compressed, 0, 0, {}) { true }
+            val ratio = videoBitsPerSecond(compressed) / 1_000_000
+            lines += "BITRATE Compress-1000k: chosen 1000 kbps real ${(ratio * 1000).toInt()} kbps ratio ${"%.3f".format(ratio)}"
+            if (ratio !in 0.6..1.15) off += "Compress-1000k ${"%.3f".format(ratio)}"
         } finally {
             lines.forEach(::println)
             File("build/bitrate-ratios.txt").writeText(lines.joinToString("\n"))

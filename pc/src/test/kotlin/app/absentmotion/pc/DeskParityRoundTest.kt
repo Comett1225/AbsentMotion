@@ -785,4 +785,31 @@ class DeskParityRoundTest {
             assertEquals(undoBefore, editor.canUndo)
         }
     }
+
+    @Test fun basicControlsSwitchTheMovePadToThePivotLikeThePhone() {
+        prepare("pivot-basic")
+        session(1280, 800) { app ->
+            val editor = openEditor(app, "styles.xml")
+            runOnIdle { editor.settings.basicTransform = true; editor.selectedId = editor.scene.layers.last().id; editor.panel = EditorPanel.MoveTransform }
+            settle(600)
+            onNodeWithText(text(R.string.transform_double_click_pivot)).assertExists()
+            shot("pivot-1-move-pad")
+            onNodeWithText(text(R.string.drag_here_to_move_the_layer)).performMouseInput { doubleClick() }
+            settle(600)
+            onNodeWithText(text(R.string.drag_here_to_move_the_pivot)).assertExists()
+            shot("pivot-2-after-double-click")
+            onNode(hasContentDescription(text(R.string.effects_more)) and hasClickAction() and hasAnySibling(hasContentDescription(text(R.string.a11y_easing)))).performClick()
+            settle(600)
+            onNodeWithText(text(R.string.transform_advanced_controls)).assertExists()
+            val pivot = onAllNodesWithText(text(R.string.a11y_tab_pivot))
+            assertEquals(2, pivot.fetchSemanticsNodes().size)
+            shot("pivot-3-menu")
+            pivot.filter(hasClickAction() and isSelectable().not()).onFirst().performClick()
+            settle(600)
+            onNodeWithText(text(R.string.drag_here_to_move_the_layer)).assertExists()
+            runOnIdle { editor.settings.basicTransform = false }
+            settle(600)
+            onNodeWithText(text(R.string.transform_double_click_pivot)).assertDoesNotExist()
+        }
+    }
 }

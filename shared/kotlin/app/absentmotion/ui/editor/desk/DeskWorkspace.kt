@@ -314,25 +314,32 @@ private val Tabular: TextStyle @androidx.compose.runtime.Composable get() = Text
 
 @Composable
 private fun DeskTransport(state: EditorState, modifier: Modifier) {
+    var muted by remember { mutableStateOf(false) }
+    DisposableEffect(muted) {
+        state.engine.audio?.muted = muted
+        onDispose { state.engine.audio?.muted = false }
+    }
     SizedBox(modifier.background(Am.TimelineBg)) { maxWidth, _ ->
-        val steps = maxWidth >= 640.dp
-        val total = maxWidth >= 520.dp
-        val skips = maxWidth >= 440.dp
-        val fit = maxWidth >= 400.dp
-        val loop = maxWidth >= 380.dp
+        val mute = muted || maxWidth >= 412.dp
+        val room = maxWidth - if (mute) 32.dp else 0.dp
+        val steps = room >= 640.dp
+        val total = room >= 520.dp
+        val skips = room >= 440.dp
+        val fit = room >= 400.dp
+        val loop = room >= 380.dp
         val centre = 32.dp * (3 + (if (skips) 2 else 0) + (if (loop) 1 else 0))
-        val tools = 32.dp * 4 + (if (fit) 48.dp else 0.dp) + (if (steps) 64.dp else 0.dp)
+        val tools = 32.dp * (if (mute) 5 else 4) + (if (fit) 48.dp else 0.dp) + (if (steps) 64.dp else 0.dp)
         val centred = (maxWidth - 16.dp - centre) / 2 >= tools
         Row(Modifier.fillMaxSize().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
                 Text(TimelineMath.timecode(state.playheadFrame, state.scene.fps), color = Am.OnDark, fontSize = 13.sp, style = Tabular, maxLines = 1, softWrap = false)
                 if (total) Text(" / " + TimelineMath.timecode(state.scene.lastFrame + 1, state.scene.fps), color = Am.OnDarkDim, fontSize = 13.sp, style = Tabular, maxLines = 1, softWrap = false)
             }
-            if (skips) DeskIcon(ChromeIcons.SkipBack, deskShortcut(R.string.desk_start, deskKeys("GoStart", "Home")), size = 32.dp, shortcut = Shortcut.GoStart) { state.playing = false; state.frame = 0 }
+            if (skips) DeskIcon(ChromeIcons.SkipBack, deskShortcut(R.string.play_skip_back, deskKeys("SkipBack", "↑")), size = 32.dp, shortcut = Shortcut.SkipBack) { state.playing = false; state.skipBack() }
             DeskIcon(DrawingIcons.Prev, deskShortcut(R.string.desk_previous_frame, deskKeys("PreviousFrame", "←")), size = 32.dp, shortcut = Shortcut.PreviousFrame) { state.playing = false; state.stepTo(state.playheadFrame - 1) }
             PlaybackControl(state, Modifier.size(32.dp).tutorialTarget("play"), desktop = true)
             DeskIcon(DrawingIcons.Next, deskShortcut(R.string.desk_next_frame, deskKeys("NextFrame", "→")), size = 32.dp, shortcut = Shortcut.NextFrame) { state.playing = false; state.stepTo(state.playheadFrame + 1) }
-            if (skips) DeskIcon(ChromeIcons.SkipForward, deskShortcut(R.string.desk_end, deskKeys("GoEnd", "End")), size = 32.dp, shortcut = Shortcut.GoEnd) { state.playing = false; state.parkAtEnd() }
+            if (skips) DeskIcon(ChromeIcons.SkipForward, deskShortcut(R.string.play_skip_forward, deskKeys("SkipForward", "↓")), size = 32.dp, shortcut = Shortcut.SkipForward) { state.playing = false; state.skipForward() }
             if (loop) DeskIcon(ChromeIcons.PlayRepeat, stringResource(R.string.desk_loop), active = state.settings.loopingPlay, size = 32.dp) { state.settings.loopingPlay = !state.settings.loopingPlay }
             Row(if (centred) Modifier.weight(1f) else Modifier, Arrangement.End, Alignment.CenterVertically) {
                 Box(Modifier.size(32.dp), Alignment.Center) { Hint(stringResource(R.string.a11y_animate)) { AnimateButton(state, Modifier) } }
@@ -343,6 +350,7 @@ private fun DeskTransport(state: EditorState, modifier: Modifier) {
                         Text("${(state.canvasZoom * 100).toInt()}%", color = Am.OnDark, fontSize = 12.sp, style = Tabular, maxLines = 1)
                     }
                 }
+                if (mute) DeskIcon(if (muted) PanelIcons.AudioMuted else AudioIcons.Speaker, stringResource(R.string.desk_mute), active = muted, size = 32.dp, iconSize = if (muted) DpSize(18.dp, 18.dp) else DpSize(24.dp, 24.dp)) { muted = !muted }
                 if (steps) DeskIcon(ChromeIcons.Plus, stringResource(R.string.a11y_zoom_in), size = 32.dp) { state.zoomStep(true) }
                 var copyMenu by remember { mutableStateOf(false) }
                 Box { DeskIcon(ChromeIcons.CopyPaste, stringResource(R.string.play_copy_paste), size = 32.dp) { copyMenu = true }; Presence(copyMenu) { CopyPasteMenu(state, below = true) { copyMenu = false } } }

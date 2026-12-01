@@ -147,7 +147,6 @@ internal fun moduleDescription(name: String): String? {
         n.startsWith("amdesktop") || n.startsWith("libamdesktop") -> "AbsentMotion engine"
         n.startsWith("skiko") || n.startsWith("libskiko") -> "window drawing"
         n.startsWith("jvm.") || n.startsWith("libjvm") -> "Java runtime"
-        listOf("avcodec", "avformat", "avutil", "swscale", "swresample", "libavcodec", "libavformat", "libavutil", "libswscale").any(n::startsWith) -> "FFmpeg"
         n.startsWith("vulkan-1") || n.startsWith("libvulkan") -> "Vulkan loader"
         n == "opengl32.dll" -> "Windows OpenGL"
         listOf("d3d12", "d3d11", "dxgi").any(n::startsWith) -> "Direct3D"

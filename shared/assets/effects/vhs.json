@@ -1,7 +1,7 @@
 {
  "id": "vhs",
  "name": "VHS",
- "category": "stylize",
+ "category": "distort",
  "since": "3.0.0",
  "description": "Looks like an old video tape: color bleed, smeared lines, scanlines, tape noise and rolling tracking bands.",
  "params": [

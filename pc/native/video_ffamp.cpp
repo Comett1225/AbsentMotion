@@ -42,6 +42,7 @@ namespace {
 
 constexpr int64_t kAhead = 3;
 constexpr auto kIdle = std::chrono::milliseconds(250);
+constexpr size_t kLanes = 8;
 
 bool Hardware(const char* backend) {
     for (const char* name : {"videotoolbox", "mediafoundation-gpu", "vaapi"}) if (std::strcmp(backend, name) == 0) return true;
@@ -114,7 +115,9 @@ struct Lane {
                 continue;
             }
             hold.unlock();
+            const uint64_t fed = decoder->fed();
             absent::Frame frame = decode(next);
+            DesktopWorked(int64_t(decoder->fed() - fed) + 1);
             hold.lock();
             if (frame) frames[next] = std::move(frame); else failed.insert(next);
             std::erase_if(frames, [&](const auto& e) { return e.first < want || e.first > want + kAhead; });
@@ -124,6 +127,7 @@ struct Lane {
     }
 
     int show(jlong desktop, const std::string& uri, int64_t index, int waitMs, int64_t layer) {
+        if (GrDirectContext* context = DesktopContext(desktop); shown && !shown->isValid(context ? context->asRecorder() : nullptr)) shown.reset();
         absent::Frame pick;
         bool have = false, gone = false;
         {
@@ -175,7 +179,8 @@ struct Video {
         }
         for (auto& lane : lanes) if (!best && lane->owner == layer) best = lane.get();
         for (auto& lane : lanes) if (!best && lane->at < 0) best = lane.get();
-        if (!best && lanes.size() < 3) {
+        const auto crowded = [&] { return !warm && lanes.size() < kLanes && std::all_of(lanes.begin(), lanes.end(), [&](const auto& lane) { return lane->used + lanes.size() > turns; }); };
+        if (!best && (lanes.size() < 3 || crowded())) {
             if (auto made = Lane::open(path)) best = lanes.emplace_back(std::move(made)).get();
         }
         if (!best) {

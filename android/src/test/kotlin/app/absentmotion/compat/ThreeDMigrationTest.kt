@@ -10,6 +10,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
+import kotlin.math.abs
 
 class ThreeDMigrationTest {
     private val pack = File("../shared/assets/effects")
@@ -93,6 +94,20 @@ class ThreeDMigrationTest {
         assertEquals(5.75f, tinted.floats("texRepeatX")[0], 1e-6f)
     }
 
+    @Test fun cubesSavedBeforeHeightAndDepthKeepTheirSidesAndNewImportsKeepTheirs() {
+        fun Scene.cube() = node.children.single { it.name == "shape" }.children.single { it.name == "effect" }
+        val fresh = result(alight("cube2", "width" to "2")).scene
+        assertEquals(listOf(2f, 1f, 1f), listOf("edge", "alHeight", "alDepth").map { fresh.cube().floats(it)[0] })
+        val reopened = migration.migrate(fresh).scene.cube()
+        assertEquals(listOf(2f, 1f, 1f), listOf("edge", "alHeight", "alDepth").map { reopened.floats(it)[0] })
+        val saved = """<effect id="absent.cube"><property name="alight" type="float" value="1" /><property name="edge" type="float"><kf t="0" v="2" /><kf t="1" v="3" /></property></effect>"""
+        val cube = result(saved).scene.cube()
+        assertEquals(listOf("2", "3"), cube.children.single { it["name"] == "alHeight" }.keyframes.map { it.v })
+        assertEquals(listOf("2", "3"), cube.children.single { it["name"] == "alDepth" }.keyframes.map { it.v })
+        val classic = migrate("""<effect id="absent.cube"><property name="edge" type="float" value="2" /></effect>""")
+        assertFalse(classic.has("alHeight"))
+    }
+
     @Test fun boxFamilySizesFollowTheObservedDefaultsAndStaySharpUntilSmoothed() {
         val cylinder = migrate(alight("cylinder", "radius" to "1", "height" to "3", "smooth" to "0.4"))
         assertEquals(1f, cylinder.floats("radius")[0], 1e-5f)
@@ -140,6 +155,12 @@ class ThreeDMigrationTest {
         fun keys(name: String) = r.children.single { it["name"] == name }.keyframes.map { it.v.toFloat() }
         assertEquals(listOf(0f, 170f), keys("yaw").let { listOf(it.first(), it.last()) })
         assertEquals(listOf(0f, -40f), keys("pitch").let { listOf(it.first(), it.last()) })
+    }
+
+    @Test fun aTurningCubeNeverFlipsBetweenKeyframes() {
+        val e = migrate("""<effect id="com.alightcreative.effects.cube2"><property name="rotate" type="vec3"><kf t="0" v="0,0,0" /><kf t="1" v="180,270,90" /></property></effect>""")
+        val keys = listOf("rotX", "rotY", "rotZ").map { name -> e.children.single { it["name"] == name }.keyframes.map { it.v.toFloat() } }
+        for (k in 1 until keys[0].size) assertTrue("key $k: ${keys.map { it[k - 1] to it[k] }}", keys.all { abs(it[k] - it[k - 1]) < 90f })
     }
 
     @Test fun tunnelKeepsPhaseFogDepthAndTwirl() {

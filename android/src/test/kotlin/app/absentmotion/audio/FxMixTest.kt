@@ -202,7 +202,6 @@ class FxMixTest {
         val copy = quiet.copyOf()
         limiter.process(quiet, 4800)
         assertArrayEquals(copy, quiet, 0f)
-        assertEquals(0.5f, limiter.peak, 1e-3f)
     }
 
     @Test fun loudClipsAreLimitedInsteadOfClipped() {

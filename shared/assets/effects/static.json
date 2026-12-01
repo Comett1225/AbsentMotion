@@ -1,7 +1,7 @@
 {
  "id": "static",
  "name": "Static",
- "category": "noise",
+ "category": "procedural",
  "description": "Flickering gray noise, like a television with no signal.",
  "params": [
   {

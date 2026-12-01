@@ -69,7 +69,7 @@ Drawings have no keyframes. To animate a drawing, use effects such as Drawing Pr
 ## Groups and parents
 
 - **Group** (multi-select) puts layers into one group layer. Move, scale, fade and add effects to the group as one. See [Layer menus and multi-select](@layer-menus).
-- A **parent** (the parent button in the top bar) makes one layer follow another without grouping. The Move effects **Parenting Helper** and **Scale Assist** change how a child follows its parent: see [Using effects](@effects-guide).
+- A **parent** (the parent button in the top bar) makes one layer follow another without grouping. The effects **Parenting Helper** and **Scale Assist** change how a child follows its parent: see [Using effects](@effects-guide).
 - A **Null** layer (Add, Object / Asset) is invisible. Make it the parent of other layers to move them all together, or let [motion tracking](@tracking) move it.
 
 ### Edit a group

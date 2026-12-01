@@ -64,6 +64,7 @@ import app.absentmotion.editor.duplicateChosen
 import app.absentmotion.editor.duplicateSelected
 import app.absentmotion.editor.pasteLayer
 import app.absentmotion.editor.pasteStyleOnChosen
+import app.absentmotion.editor.StyleAll
 import app.absentmotion.editor.split
 import app.absentmotion.i18n.AppText
 import app.absentmotion.platform.BackHandler
@@ -102,6 +103,7 @@ interface DeskMenuHost {
     fun importLink()
     fun closeProject()
     fun openHelp()
+    fun openShortcuts()
     fun openAbout()
     fun openCrashLogs()
 }
@@ -142,7 +144,7 @@ fun deskMenus(host: DeskMenuHost): List<DeskMenuItem> {
             DeskMenuItem(t(R.string.desk_menu_copy_layer), chosen, action = Shortcut.Copy) { editor?.copySelected() },
             DeskMenuItem(t(R.string.desk_menu_paste_layer), editor != null, action = Shortcut.Paste) { editor?.pasteLayer() },
             DeskMenuItem(t(R.string.menu_paste_style), style, children = (StylePart.entries.map { t(PasteLabels.getValue(it)) to setOf(it) } +
-                (t(R.string.structure_paste_style) to StylePart.entries.toSet())).map { (label, parts) ->
+                (t(R.string.structure_paste_style) to StyleAll)).map { (label, parts) ->
                 DeskMenuItem(label, style) { editor?.let { styleToast(host.context, it.pasteStyleOnChosen(parts), onto = MultiSelect.active) } }
             }),
             DeskMenuItem(t(R.string.home_duplicate), picked, action = Shortcut.Duplicate) { editor?.let { if (MultiSelect.active) it.duplicateChosen() else it.duplicateSelected() } },
@@ -160,6 +162,7 @@ fun deskMenus(host: DeskMenuHost): List<DeskMenuItem> {
         )),
         DeskMenuItem(t(R.string.settings_help), children = listOf(
             DeskMenuItem(t(R.string.desk_menu_help)) { host.openHelp() },
+            DeskMenuItem(t(R.string.desk_shortcuts)) { host.openShortcuts() },
             DeskMenuItem(t(R.string.desk_menu_about)) { host.openAbout() },
             DeskMenuItem(t(R.string.desk_menu_crash_logs)) { host.openCrashLogs() },
         )),

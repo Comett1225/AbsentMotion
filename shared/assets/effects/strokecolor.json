@@ -1,7 +1,7 @@
 {
  "id": "strokecolor",
  "name": "Stroke Color",
- "category": "stylize",
+ "category": "drawing",
  "since": "5.3.2",
  "native": true,
  "description": "Paints the layer's strokes in one color: the outline of a shape or text, and every pen and brush stroke of a drawing.",

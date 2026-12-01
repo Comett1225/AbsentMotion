@@ -84,9 +84,9 @@ private val MotionEffects = setOf("absent.oscillate", "absent.swing", "absent.au
 private val RecommendationRules = listOf(
     RecommendationRule("directionalblur", FootageAndGroups + EffectTargetKind.Shape, needsMotion = true, alongside = MotionEffects),
     RecommendationRule("chromakey", PhotoAndVideo, needs = { it.look.screen != null }, boost = { 10 }),
-    RecommendationRule("beatshake", FootageAndGroups + Artwork, needs = { it.beats }, boost = { 7 }),
-    RecommendationRule("beatzoom", FootageAndGroups, needs = { it.beats }, boost = { 6 }),
-    RecommendationRule("beatflash", PhotoAndVideo, needs = { it.beats }, boost = { 5 }),
+    RecommendationRule("beatshake", FootageAndGroups + Artwork, family = "beat", needs = { it.beats }, boost = { 7 }),
+    RecommendationRule("beatzoom", FootageAndGroups, family = "beat", needs = { it.beats }, boost = { 6 }),
+    RecommendationRule("beatflash", PhotoAndVideo, family = "beat", needs = { it.beats }, boost = { 5 }),
     RecommendationRule("dropshadow", setOf(EffectTargetKind.Photo), needs = { it.look.cutout }, boost = { 6 }),
     RecommendationRule("textshake", setOf(EffectTargetKind.Text), family = "shake", needs = { it.short || it.beats }, boost = { 5 }),
     RecommendationRule("autoshake", FootageAndGroups + Artwork, family = "shake", needs = { it.short }, boost = { 4 }),

@@ -37,7 +37,7 @@ class StylePasteTest {
         val keys = out.node.child("transform")!!.child("opacity")!!.keyframes
         assertTrue(keys.any { it.gen != null })
         assertEquals(0.5f, keys.last().v.toFloat(), 0.001f)
-        val all = faded.paste(source, StylePart.entries.toSet(), 1).scene.layer(1)!!
+        val all = faded.paste(source, StyleAll, 1).scene.layer(1)!!
         assertNull(all.motion(MotionSlot.In))
         assertEquals("0.5", all.node.child("transform")?.child("opacity")?.get("value"))
     }
@@ -49,6 +49,34 @@ class StylePasteTest {
         assertEquals("200", out.node["inTime"])
         assertEquals("2", out.node["speed"])
         assertNotNull(out.node.child("gain"))
+    }
+
+    @Test fun transformPasteMovesTheClipKeepsItsOpacityAndRedoesItsSlide() {
+        val own = XmlNode("transform", children = listOf(XmlNode("opacity", mapOf("value" to "0.3")), XmlNode("location", mapOf("value" to "0,0,0"))))
+        val sliding = Scene.create("p", 100, 100, 30, 0).add(box(1, 0, 2000, children = listOf(own))).withAnimation(1, MotionSlot.In, "slide-left", 400)
+        val source = box(9, 0, 2000, children = listOf(XmlNode("transform", children = listOf(XmlNode("location", mapOf("value" to "40,20,0")),
+            XmlNode("scale", mapOf("value" to "2,2")), XmlNode("pivot", mapOf("value" to "5,5")), XmlNode("opacity", mapOf("value" to "0.8"))))))
+        val out = sliding.paste(source, setOf(StylePart.Transform), 1).scene.layer(1)!!
+        val transform = out.node.child("transform")!!
+        assertEquals("2,2", transform.child("scale")?.get("value"))
+        assertEquals("5,5", transform.child("pivot")?.get("value"))
+        assertEquals("0.3", transform.child("opacity")?.get("value"))
+        assertEquals("slide-left", out.motion(MotionSlot.In)?.id)
+        val keys = transform.child("location")!!.keyframes
+        assertTrue(keys.any { it.gen == "in" })
+        assertEquals(listOf(40f, 20f, 0f), keys.last().v.split(",").map { it.trim().toFloat() })
+        val styled = sliding.paste(source, StyleAll, 1).scene.layer(1)!!
+        assertNull(styled.node.child("transform")?.child("scale"))
+    }
+
+    @Test fun transformPasteCarriesTheCopiedClipsKeyframes() {
+        val target = Scene.create("p", 100, 100, 30, 0).add(box(1, 0, 2000, children = listOf(XmlNode("transform", children = listOf(XmlNode("location", mapOf("value" to "0,0,0")))))))
+        val moving = XmlNode("location", children = listOf(XmlNode("kf", mapOf("t" to "0", "v" to "0,0,0")), XmlNode("kf", mapOf("t" to "1", "v" to "60,30,0"))))
+        val growing = XmlNode("scale", children = listOf(XmlNode("kf", mapOf("t" to "0", "v" to "1,1")), XmlNode("kf", mapOf("t" to "0.5", "v" to "2,2"))))
+        val source = box(9, 0, 2000, children = listOf(XmlNode("transform", children = listOf(moving, growing))))
+        val transform = target.paste(source, setOf(StylePart.Transform), 1).scene.layer(1)!!.node.child("transform")!!
+        assertEquals(listOf(0f to "0,0,0", 1f to "60,30,0"), transform.child("location")!!.keyframes.filter { it.gen == null }.map { it.t to it.v })
+        assertEquals(listOf(0f to "1,1", 0.5f to "2,2"), transform.child("scale")!!.keyframes.filter { it.gen == null }.map { it.t to it.v })
     }
 
     private fun box(id: Long, start: Int, end: Int, kind: String = "shape", children: List<XmlNode> = emptyList()) =
@@ -113,7 +141,7 @@ class StylePasteTest {
         assertEquals(3L, out.layer(4)!!.motion(MotionSlot.In)?.partner)
         assertEquals(5L, out.layer(4)!!.motion(MotionSlot.Out)?.partner)
         assertEquals(4L, out.layer(5)!!.motion(MotionSlot.In)?.partner)
-        val all = start.paste(start.layer(1)!!, StylePart.entries.toSet(), 3, 4).scene.layer(4)!!
+        val all = start.paste(start.layer(1)!!, StyleAll, 3, 4).scene.layer(4)!!
         assertEquals(3L, all.motion(MotionSlot.In)?.partner)
         assertTrue(all.node.child("transform")!!.child("opacity")!!.keyframes.any { it.gen == "in" })
     }
@@ -122,7 +150,7 @@ class StylePasteTest {
         val audio = Layer(XmlNode("audio", mapOf("id" to "2", "startTime" to "0", "endTime" to "999", "src" to "file:///a.wav")))
         val scene = Scene.create("p", 100, 100, 30, 0).add(audio).add(box(3, 0, 999, "nullobj", listOf(effect("absent.glow")))).add(box(4, 0, 999))
         val source = box(9, 0, 999, children = listOf(effect("absent.blur"))).let { Scene.create("p", 100, 100, 30, 0).add(it).withAnimation(9, MotionSlot.In, "fade", 300).layer(9)!! }
-        val pasted = scene.paste(source, StylePart.entries.toSet(), 2, 3, 4)
+        val pasted = scene.paste(source, StyleAll, 2, 3, 4)
         assertEquals(2, pasted.skipped)
         assertTrue(pasted.scene.layer(2)!!.effects.isEmpty())
         assertEquals(listOf("absent.glow"), pasted.scene.layer(3)!!.effects.map { it["id"] })
@@ -150,7 +178,7 @@ class StylePasteTest {
         assertEquals("fade", motions.motion(MotionSlot.In)?.id)
         assertEquals(listOf("absent.glow"), motions.effects.map { it["id"] })
         assertNull(motions.node.child("border"))
-        val all = target.paste(source, StylePart.entries.toSet(), 1).scene.layer(1)!!
+        val all = target.paste(source, StyleAll, 1).scene.layer(1)!!
         assertEquals(listOf("absent.blur"), all.effects.map { it["id"] })
         assertEquals("fade", all.motion(MotionSlot.In)?.id)
         assertNotNull(all.node.child("border"))

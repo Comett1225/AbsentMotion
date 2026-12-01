@@ -26,10 +26,10 @@ internal suspend fun exportAudio(s: ExportSettings, totalUs: Long, mix: AudioMix
     val result = exportTemp(s.audioFormat.ext)
     checkStorage()
     val log = exportTemp("log")
-    val ffmpeg = app.absentmotion.media.MediaEngine.current.audioExport(s, rate, floats, result, log)
-    val watcher = launch { try { awaitCancellation() } finally { ffmpeg.close() } }
+    val sink = app.absentmotion.media.MediaEngine.current.audioExport(s, rate, floats, result, log)
+    val watcher = launch { try { awaitCancellation() } finally { sink.close() } }
     try {
-        val stdin = ffmpeg.output.buffered(1 shl 16)
+        val stdin = sink.output.buffered(1 shl 16)
         var frame = 0L
         try {
             while (frame < totalFrames) {
@@ -47,17 +47,17 @@ internal suspend fun exportAudio(s: ExportSettings, totalUs: Long, mix: AudioMix
             }
             stdin.flush()
         } catch (e: java.io.IOException) {
-            val problem = ExportError(txt(R.string.library_text_value, ffmpeg.problem()), e)
+            val problem = ExportError(txt(R.string.library_text_value, sink.problem()), e)
             throw storageFailure(problem) { tempExportSpace(result) } ?: problem
         }
-        if (!runInterruptible { ffmpeg.finish() }) {
-            val problem = ExportError(txt(R.string.library_text_value, ffmpeg.problem()))
+        if (!runInterruptible { sink.finish() }) {
+            val problem = ExportError(txt(R.string.library_text_value, sink.problem()))
             throw storageFailure(problem) { tempExportSpace(result) } ?: problem
         }
         copyInto(result, out)
     } finally {
         watcher.cancel()
-        withContext(NonCancellable) { ffmpeg.close(); result.delete(); log.delete() }
+        withContext(NonCancellable) { sink.close(); result.delete(); log.delete() }
     }
     progress(1f)
 }

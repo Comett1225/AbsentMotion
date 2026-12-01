@@ -1,7 +1,7 @@
 {
  "id": "drawingprogress",
  "name": "Drawing Progress",
- "category": "stylize",
+ "category": "drawing",
  "since": "3.0.0",
  "native": true,
  "description": "Draws a freehand drawing stroke by stroke, or the outline of a shape, from Start to End. Keyframe End from 0% to 100% to watch it being drawn. Works best on shapes with Fill off and a Stroke.",

@@ -1,7 +1,7 @@
 {
  "id": "innerglow",
  "name": "Inner Glow",
- "category": "stylize",
+ "category": "drawing",
  "since": "3.0.0",
  "description": "Adds a glow along the inside edges of the opaque parts of the layer.",
  "params": [

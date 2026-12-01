@@ -10,17 +10,25 @@ object GpuGuard {
     const val PROBE = "--gpu-probe"
     @Volatile private var checked = false
     @Volatile private var pending: CompletableFuture<Boolean?>? = null
+    @Volatile var software = false
+        private set
 
-    fun softwareFor(dir: File, version: String): Pair<Boolean, Boolean> {
-        val starting = File(dir, "gpu-starting")
-        val software = File(dir, "gpu-software")
-        val crashed = starting.isFile
-        if (crashed) runCatching { software.writeText(version) }
-        val cpu = crashed || runCatching { software.readText().trim() == version }.getOrDefault(false)
+    fun softwareFor(dir: File, version: String, probe: Boolean? = null): Pair<Boolean, Boolean> {
+        val again = File(dir, "gpu-crashed")
+        val left = File(dir, "gpu-starting").isFile
+        val twice = left && again.isFile
+        runCatching { if (twice) again.delete() else if (left) again.writeText(version) }
+        if (twice) record(dir, version, false)
+        val crashed = left && (twice || probe != true)
+        val cpu = crashed || runCatching { File(dir, "gpu-software").readText().trim() == version }.getOrDefault(false)
         return cpu to crashed
     }
 
-    fun probed(dir: File, version: String): Boolean = runCatching { File(dir, "gpu-probe").readText().trim() == version }.getOrDefault(false)
+    fun probed(dir: File, version: String): Boolean = !File(dir, "gpu-starting").isFile && runCatching { File(dir, "gpu-probe").readText().trim() == version }.getOrDefault(false)
+
+    fun allow(on: Boolean, dir: File = android.content.Desk.dataDir, version: String = app.absentmotion.desk.DeskInfo.version) {
+        if (on) listOf("gpu-software", "gpu-probe", "gpu-crashed").forEach { runCatching { File(dir, it).delete() } } else record(dir, version, false)
+    }
 
     fun record(dir: File, version: String, ok: Boolean) {
         runCatching {
@@ -49,7 +57,7 @@ object GpuGuard {
         process.outputStream.close()
         if (!process.waitFor(timeoutMs, TimeUnit.MILLISECONDS)) {
             process.destroyForcibly()
-            return false
+            return null
         }
         return process.exitValue() == 0
     }
@@ -89,14 +97,15 @@ object GpuGuard {
         val probe = pending?.let { future -> runCatching { future.get() }.getOrElse { e -> (e as? java.util.concurrent.ExecutionException)?.cause?.let { throw it }; null } }
         val dir = android.content.Desk.dataDir
         val starting = File(dir, "gpu-starting")
-        val (cpu, crashed) = softwareFor(dir, app.absentmotion.desk.DeskInfo.version)
+        val (cpu, crashed) = softwareFor(dir, app.absentmotion.desk.DeskInfo.version, probe)
         if (cpu) {
-            DesktopNative.useSoftware()
+            software = true
+            DesktopNative.useSoftware(true)
             runCatching { starting.delete() }
             if (crashed || probe == false) runCatching { app.absentmotion.desk.DeskNotify.show("AbsentMotion", app.absentmotion.i18n.AppText.get(R.string.gpu_software_fallback)) }
             return DesktopNative.create()
         }
         runCatching { dir.mkdirs(); starting.writeText("1") }
-        return DesktopNative.create().also { runCatching { starting.delete() } }
+        return DesktopNative.create().also { runCatching { starting.delete(); File(dir, "gpu-crashed").delete() } }
     }
 }

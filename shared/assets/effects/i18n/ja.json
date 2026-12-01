@@ -2,19 +2,17 @@
  "categories": {
   "3d": "3D",
   "ai": "AI",
-  "beat": "ビート",
   "blur": "ブラー",
-  "color": "カラー",
-  "distort": "歪み",
-  "key": "キー",
-  "move": "移動",
+  "color": "カラーとライト",
+  "distort": "歪み/ワープ",
+  "drawing": "描画とエッジ",
+  "key": "マット/マスク/キー",
+  "move": "移動/トランスフォーム",
   "new": "新着",
-  "noise": "ノイズ",
-  "opacity": "不透明度",
+  "opacity": "不透明度/表示",
   "other": "その他",
   "procedural": "プロシージャル",
   "repeat": "繰り返し",
-  "stylize": "スタイライズ",
   "text": "テキスト"
  },
  "effects": {
@@ -1749,6 +1747,15 @@
     },
     "alElev": {
      "label": "仰角"
+    },
+    "alHeight": {
+     "label": "高さ"
+    },
+    "alDepth": {
+     "label": "奥行き"
+    },
+    "alShading": {
+     "label": "シェーディング"
     }
    }
   },

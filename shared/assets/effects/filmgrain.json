@@ -1,7 +1,7 @@
 {
  "id": "filmgrain",
  "name": "Film Grain",
- "category": "noise",
+ "category": "procedural",
  "description": "Animated monochrome film grain with adjustable amount, grain size, and animation speed.",
  "params": [
   {

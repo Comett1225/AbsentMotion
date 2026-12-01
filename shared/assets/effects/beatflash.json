@@ -1,7 +1,7 @@
 {
  "id": "beatflash",
  "name": "Beat Flash",
- "category": "beat",
+ "category": "color",
  "since": "4.4.0",
  "description": "Flashes the layer with a color on every beat. Select your music clip, open its menu and tap Mark Beats first; without beat marks it follows the BPM setting.",
  "params": [

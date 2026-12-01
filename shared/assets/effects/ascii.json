@@ -1,7 +1,7 @@
 {
  "id": "ascii",
  "name": "ASCII",
- "category": "stylize",
+ "category": "drawing",
  "since": "5.0.0",
  "description": "Turns the layer into text art made of letters and symbols: brighter parts get fuller characters. Size sets how wide each character is on the layer, so the characters move, turn and scale with it. Color keeps the picture's own colors or uses one color, and Edge Lines draws outlines with | - / and \\ characters.",
  "params": [

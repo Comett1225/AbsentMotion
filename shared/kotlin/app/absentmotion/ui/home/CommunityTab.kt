@@ -92,6 +92,7 @@ import app.absentmotion.library.communityDownloadSource
 import app.absentmotion.library.CommunityIndex
 import app.absentmotion.library.CommunityItem
 import app.absentmotion.library.installedIn
+import app.absentmotion.library.coverContent
 import androidx.compose.runtime.collectAsState
 import app.absentmotion.library.CommunityItemUnavailable
 import app.absentmotion.library.CommunityWriteException
@@ -652,12 +653,13 @@ private fun CommunityItemsPage(
                     if (!thumbs.containsKey(key)) {
                         val loaded = withContext(Dispatchers.IO) {
                             try {
-                                val first = item.contents.firstOrNull()
-                                val file = first?.let { client.effectPicture(item, it.thumbnail, hero = false) }
+                                val first = item.coverContent()
+                                val own = if (item.kind == CommunityKind.Effect) client.thumbnail(item) else null
+                                val file = if (own == null) first?.let { client.effectPicture(item, it.thumbnail, hero = false) } else null
                                 val bytes = when (item.kind) {
                                     CommunityKind.Bundle -> client.thumbnail(item)
                                     CommunityKind.Preset -> engine?.let { client.presetPicture(item, it()) }
-                                    CommunityKind.Effect -> file?.readBytes() ?: engine?.let {
+                                    CommunityKind.Effect -> own ?: file?.readBytes() ?: engine?.let {
                                         client.renderedEffectPictures(item, it(), context).let { rendered -> rendered[first?.id] ?: rendered.values.firstOrNull() }
                                     }
                                 }
@@ -937,9 +939,13 @@ internal fun CommunityItemSheet(
     ) {
         Spacer(Modifier.height(16.dp))
         val hero by produceState<ImageBitmap?>(null, item) {
-            val rel = item.contents.firstOrNull()?.hero ?: return@produceState
+            val rel = item.coverContent()?.hero
+            if (item.thumbnail == null && rel == null) return@produceState
             value = withContext(Dispatchers.IO) {
-                runCatching { client.effectPicture(item, rel, hero = true)?.readBytes()?.let { BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() } }.getOrNull()
+                runCatching {
+                    (if (item.thumbnail != null) client.thumbnail(item) else client.effectPicture(item, checkNotNull(rel), hero = true)?.readBytes())
+                        ?.let { BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() }
+                }.getOrNull()
             }
         }
         val picture = hero ?: thumb

@@ -812,10 +812,21 @@ void DrawMedia(SkCanvas* canvas, const Layer& layer, const SkPath& path, float o
     SkPaint paint;
     paint.setAntiAlias(!hard);
     paint.setAlphaf(std::clamp(opacity, 0.0f, 1.0f));
+    SkMatrix steady;
+    const bool steadied = Steadied(layer, t, dst, &steady);
+    if (canvas->getTotalMatrix().hasPerspective()) {
+        SkMatrix local = SkMatrix::RectToRect(SkRect::MakeIWH(image->width(), image->height()), dst);
+        if (steadied) local.postConcat(steady);
+        const SkPath frame = SkPath::Rect(dst).makeTransform(steadied ? steady : SkMatrix::I());
+        SkPath shape = path;
+        if (!frame.conservativelyContainsRect(bounds) && !Op(path, frame, kIntersect_SkPathOp, &shape)) shape = path;
+        paint.setShader(image->makeShader(SkTileMode::kClamp, SkTileMode::kClamp, SkSamplingOptions(SkFilterMode::kLinear), &local));
+        canvas->drawPath(shape, paint);
+        return;
+    }
     canvas->save();
     canvas->clipPath(path, !hard);
-    SkMatrix steady;
-    if (Steadied(layer, t, dst, &steady)) canvas->concat(steady);
+    if (steadied) canvas->concat(steady);
     const float density = canvas->getTotalMatrix().getMinScale() * dst.width() / std::max(image->width(), 1);
     const bool minified = !layer.alight && density > 0 && density < 0.25f && (image->hasMipmaps() || !image->isTextureBacked());
     canvas->drawImageRect(image, dst, minified ? SkSamplingOptions(SkFilterMode::kLinear, SkMipmapMode::kLinear) : SkSamplingOptions(SkFilterMode::kLinear), &paint);

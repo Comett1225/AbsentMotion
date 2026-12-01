@@ -30,6 +30,7 @@ import app.absentmotion.media.VideoProxies
 import app.absentmotion.media.mediaVersion
 import app.absentmotion.media.videoUris
 import app.absentmotion.model.Scene
+import app.absentmotion.export.ExportDebug
 import app.absentmotion.export.Smoothing
 import app.absentmotion.model.VideoTiming
 import app.absentmotion.model.feedbackStep
@@ -194,8 +195,25 @@ class EngineThread(private val background: Int, private val context: Context? = 
 
     fun textIdentity(revision: Long): String = "$instance:$revision:${fonts?.androidEmoji() ?: false}"
 
+    private var lostAt = 0L
+
     private fun engine(): NativeEngine {
         check(!closed) { "engine closed" }
+        engine?.takeIf { !capturing && (simulateGpuLoss || it.gpuLost()) }?.let { lost ->
+            simulateGpuLoss = false
+            val now = System.nanoTime()
+            if (lostAt != 0L && now - lostAt < 60_000_000_000L && app.absentmotion.pc.engine.DesktopNative.gpuState() == 1) {
+                app.absentmotion.pc.engine.DesktopNative.useSoftware(true)
+                runCatching { app.absentmotion.desk.DeskNotify.show("AbsentMotion", AppText.get(R.string.gpu_lost_software)) }
+            }
+            lostAt = now
+            closeVideos()
+            lost.close()
+            engine = null
+            loadedModels.clear()
+            generation++
+            mediaScope.launch(Dispatchers.Main) { refreshMedia() }
+        }
         return engine ?: NativeEngine().also { next ->
             engine = next
             effects.value.loadInto(next::loadEffect)
@@ -393,7 +411,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
 
     private fun syncVideo(scene: Scene?, timeMs: Int, exact: Boolean = true, strict: Boolean = false, preview: Boolean = false): Boolean {
         scene ?: return true
-        fun source(uri: String): AutoCloseable? = (if (preview) proxies[uri]?.second else null) ?: videos[uri]
+        fun source(uri: String): AutoCloseable? = (if (preview) proxies[uri]?.second else null) ?: videos[uri] ?: proxies[uri]?.second
         var current = true
         unshown = false
         engine().clearLayerFrames()
@@ -564,17 +582,58 @@ class EngineThread(private val background: Int, private val context: Context? = 
         }
     }.getOrElse { if (it is kotlinx.coroutines.CancellationException) throw it; false }
 
-    inner class ExportSession internal constructor(private val document: Scene, private val interpolation: DeskInterpolation? = null) {
+    inner class ExportSession internal constructor(private val document: Scene, private val interpolation: DeskInterpolation?, private val xml: String) {
         suspend fun still(timeMs: Int, width: Int, height: Int): ByteArray? = withContext(dispatcher) {
             applyFonts(timeMs); syncVideo(document, timeMs, strict = true); interpolation?.apply(document, timeMs, engine()); engine().still(timeMs.toDouble(), width, height)
         }
         suspend fun stillInto(timeMs: Int, width: Int, height: Int, out: ByteArray): Boolean = withContext(dispatcher) {
             applyFonts(timeMs); syncVideo(document, timeMs, strict = true); interpolation?.apply(document, timeMs, engine()); engine().stillInto(timeMs.toDouble(), width, height, out)
         }
+        private var drawn: Triple<Int, Int, Int>? = null
+        private var renewed = false
         suspend fun frameInto(timeMs: Int, width: Int, height: Int, out: ByteArray): Int = withContext(dispatcher) {
-            applyFonts(timeMs); syncVideo(document, timeMs, strict = true); interpolation?.apply(document, timeMs, engine()); engine().exportFrame(timeMs.toDouble(), width, height, out)
+            applyFonts(timeMs); syncVideo(document, timeMs, strict = true); interpolation?.apply(document, timeMs, engine())
+            val got = engine().exportFrame(timeMs.toDouble(), width, height, out).let { if (it == 1 && ExportDebug.lostReads.getAndUpdate { n -> maxOf(n - 1, 0) } > 0) -1 else it }
+            val before = drawn.also { drawn = Triple(timeMs, width, height) }
+            if (got >= 0 || before == null) return@withContext got
+            val fresh = renew()
+            val back = redraw(before, out)
+            if (fresh && back == 1) {
+                applyFonts(timeMs); syncVideo(document, timeMs, strict = true); interpolation?.apply(document, timeMs, engine())
+                engine().exportFrame(timeMs.toDouble(), width, height, out)
+            }
+            back
         }
-        suspend fun lastFrameInto(out: ByteArray?): Int = withContext(NonCancellable + dispatcher) { engine?.exportFlush(out) ?: 0 }
+        suspend fun lastFrameInto(out: ByteArray?): Int = withContext(NonCancellable + dispatcher) {
+            val got = engine?.exportFlush(out) ?: 0
+            val before = drawn.also { drawn = null }
+            if (got >= 0 || out == null || before == null) return@withContext got
+            renew()
+            redraw(before, out)
+        }
+        private suspend fun renew(): Boolean {
+            val lost = engine ?: return false
+            if (renewed || !(simulateGpuLoss || lost.gpuLost())) return false
+            android.util.Log.w("AMExport", "the graphics card stopped responding, going on with a new engine")
+            renewed = true
+            simulateGpuLoss = false
+            closeVideos()
+            lost.close()
+            engine = null
+            loadedModels.clear()
+            generation++
+            engine().setScene(fonts?.prepareText(xml, 0) ?: xml)
+            textTime = 0
+            loadMedia(document, announce = false)
+            context?.let { loadProxies(it, document) }
+            return true
+        }
+        private suspend fun redraw(frame: Triple<Int, Int, Int>, out: ByteArray): Int {
+            val (timeMs, width, height) = frame
+            android.util.Log.w("AMExport", "the frame at $timeMs ms could not be read back, drawing it again")
+            applyFonts(timeMs); syncVideo(document, timeMs, strict = true); interpolation?.apply(document, timeMs, engine())
+            return if (engine().stillInto(timeMs.toDouble(), width, height, out)) 1 else -1
+        }
         suspend fun previewStill(timeMs: Int, width: Int, height: Int, accurateBlur: Boolean): ByteArray? = withContext(dispatcher) {
             applyFonts(timeMs); syncVideo(document, timeMs); engine().previewStill(timeMs.toDouble(), width, height, accurateBlur)
         }
@@ -598,7 +657,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
     suspend fun <T> exportSession(xml: String, smoothing: Smoothing = Smoothing(), fps: Int = 0, block: suspend ExportSession.() -> T): T =
         withDocument(xml, 0) { document ->
             val interpolation = if (smoothing.active) DeskInterpolation.open(checkNotNull(context), smoothing, fps) else null
-            try { ExportSession(document, interpolation).block() } finally { interpolation?.close() }
+            try { ExportSession(document, interpolation, xml).block() } finally { interpolation?.close() }
         }
 
     suspend fun shapeIcon(xml: String, size: Int, color: Int): Bitmap? {
@@ -626,13 +685,17 @@ class EngineThread(private val background: Int, private val context: Context? = 
 
     suspend fun timing(): String = "{}"
 
+    private fun closeVideos() {
+        videos.values.forEach { it.close() }; videos.clear(); proxies.values.forEach { it.second.close() }; proxies.clear()
+    }
+
     @Synchronized fun close() {
         if (closed) return
         closed = true
         audio?.close()
         mediaJob?.cancel()
         executor.execute {
-            try { videos.values.forEach { it.close() }; videos.clear(); proxies.values.forEach { it.second.close() }; proxies.clear(); mosh?.close() }
+            try { closeVideos(); mosh?.close() }
             finally { engine?.close(); engine = null; executor.shutdown() }
         }
     }

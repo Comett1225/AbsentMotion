@@ -27,9 +27,9 @@ class DatamoshTest {
         shapeLayer(id = 3, start = 1000, end = 12000, attrs = mapOf("fillType" to "media", fill to "file:///v.mp4", "inTime" to "0", "outTime" to "20000"),
             children = listOf(XmlNode("effect", mapOf("id" to "absent.datamosh", "hidden" to "$hidden"), params.map { (name, value) -> property(name, value) })))
 
-    @Test fun theEffectIsAStylizeShaderWithItsParameters() {
+    @Test fun theEffectIsADistortionShaderWithItsParameters() {
         val mosh = catalog.find("absent.datamosh")!!
-        assertEquals("stylize", mosh.category)
+        assertEquals("distort", mosh.category)
         assertEquals("3.0.0", mosh.since)
         assertTrue(!mosh.native && mosh.sksl!!.contains("uniform float end;") && mosh.sksl!!.contains("uniform float duration;"))
         assertEquals(listOf("Start", "End", "Intensity", "Block Size", "Decay", "Glitch", "Bloom"), mosh.params.map { it.label })

@@ -2,19 +2,17 @@
  "categories": {
   "3d": "3D",
   "ai": "AI",
-  "beat": "节拍",
   "blur": "模糊",
-  "color": "颜色",
-  "distort": "扭曲",
-  "key": "抠像",
-  "move": "移动",
+  "color": "颜色与光线",
+  "distort": "扭曲/变形",
+  "drawing": "绘制与边缘",
+  "key": "蒙版/抠像",
+  "move": "移动/变换",
   "new": "最新",
-  "noise": "噪点",
-  "opacity": "不透明度",
+  "opacity": "不透明度/可见性",
   "other": "其他",
   "procedural": "程序化",
   "repeat": "重复",
-  "stylize": "风格化",
   "text": "文本"
  },
  "effects": {
@@ -1749,6 +1747,15 @@
     },
     "alElev": {
      "label": "仰角"
+    },
+    "alHeight": {
+     "label": "高度"
+    },
+    "alDepth": {
+     "label": "深度"
+    },
+    "alShading": {
+     "label": "明暗"
     }
    }
   },

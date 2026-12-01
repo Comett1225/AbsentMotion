@@ -11,6 +11,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -27,6 +28,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -155,10 +157,12 @@ internal fun MenuPopup(
     position: PopupPositionProvider,
     onDismiss: () -> Unit,
     origin: TransformOrigin = TransformOrigin(1f, 0f),
+    fit: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val width = if (deskLayout) 240.dp else 250.dp
     Popup(position, onDismiss, PopupProperties(focusable = true)) {
-        Column(Modifier.deskCursor().presence(scaleFrom = 0.92f, origin = origin).width(if (deskLayout) 240.dp else 250.dp).clip(MenuShape).background(MenuBg).then(if (deskLayout) Modifier.border(1.dp, ListLine, MenuShape) else Modifier), content = content)
+        Column(Modifier.deskCursor().presence(scaleFrom = 0.92f, origin = origin).then(if (fit) Modifier.widthIn(min = width).width(IntrinsicSize.Max) else Modifier.width(width)).clip(MenuShape).background(MenuBg).then(if (deskLayout) Modifier.border(1.dp, ListLine, MenuShape) else Modifier), content = content)
     }
 }
 
@@ -289,7 +293,7 @@ internal fun aboveLeftX(anchorLeft: Int, windowWidth: Int, popupWidth: Int, desk
 
 @Composable
 internal fun TransformMenu(state: EditorState, tab: Int, turn: Turn?, extra: (@Composable (close: () -> Unit) -> Unit)? = null, onDismiss: () -> Unit) {
-    val resetName = if (extra != null && tab == ROTATE_TAB && turn != null) R.string.menu_reset_3d_rotation
+    val resetName = if (!deskLayout && tab == ROTATE_TAB && turn != null) R.string.menu_reset_3d_rotation
         else listOf(R.string.menu_reset_location, R.string.menu_reset_rotation, R.string.menu_reset_scale, R.string.menu_reset_3d_rotation, R.string.menu_reset_skew, R.string.menu_reset_pivot)[tab]
     MenuPopup(AboveLeft, onDismiss, TransformOrigin(0f, 1f)) {
         extra?.invoke(onDismiss)
@@ -301,7 +305,7 @@ internal fun TransformMenu(state: EditorState, tab: Int, turn: Turn?, extra: (@C
             state.resetTransform(listOf(0, 1, 2, 3, 4, 5))
             onDismiss()
         }
-        if (extra == null) {
+        if (deskLayout) {
             val basic = state.settings.basicTransform
             MenuRow(stringResource(if (basic) R.string.transform_advanced_controls else R.string.transform_basic_controls), divider = true) {
                 state.settings.basicTransform = !basic

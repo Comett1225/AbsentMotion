@@ -12,10 +12,10 @@ AUTHOR = "Toji Motion"
 LICENCE = "GPL-3.0"
 EXCLUDED = {"com.alightcreative.effects.deepglow", "com.alightcreative.effects.denoise",
             "com.alightcreative.effects.hsl", "com.alightcreative.fourcolorgradientnew"}
-CATEGORIES = {"color", "blur", "distort", "stylize", "noise", "procedural", "repeat", "key", "opacity", "move", "beat", "3d", "text", "other"}
-CATEGORY_MAP = {"drawing": "stylize", "matte": "opacity", "transform": "move", "generate": "procedural", "light": "stylize", "keying": "key"}
+CATEGORIES = {"color", "drawing", "blur", "distort", "procedural", "3d", "move", "repeat", "key", "opacity", "text", "other"}
+CATEGORY_MAP = {"transform": "move", "matte": "key", "generate": "procedural", "light": "color", "keying": "key", "stylize": "drawing", "noise": "procedural", "beat": "move"}
 TAG_CATEGORIES = [("procedural", "procedural"), ("particles", "procedural"), ("blur", "blur"), ("distort", "distort"),
-                  ("color", "color"), ("3d", "3d"), ("glitch", "stylize"), ("stylize", "stylize"), ("drawing", "stylize")]
+                  ("color", "color"), ("3d", "3d"), ("glitch", "distort"), ("drawing", "drawing")]
 
 SKSL_RESERVED = set("""saturate unpremul toLinearSrgb fromLinearSrgb half half2 half3 half4 half2x2 half3x3 half4x4 float2 float3 float4
 float2x2 float3x3 float4x4 int2 int3 int4 bool2 bool3 bool4 short short2 short3 short4 shader colorFilter blender sample eval inline
@@ -1439,7 +1439,7 @@ def main():
                                  f"features get minVersion {NEW_VERSION} and keep clear of the older effects' ids. Output is deterministic.")
     ap.add_argument("source", type=Path, help="folder of Alight effect .xml files")
     ap.add_argument("out", type=Path, help="folder for <key>.json, meta.json and convert.json")
-    ap.add_argument("--overrides", type=Path, help="JSON with per-file fixes: {file: {patch: [[before, after], ...], meta: {...}, drop: reason}}")
+    ap.add_argument("--overrides", type=Path, help="JSON with per-file fixes: {file: {patch: [[before, after], ...], meta: {...}, category: key, drop: reason}}")
     ap.add_argument("--textures", type=Path, help="folder the effects' textures/... pictures are relative to")
     opts = ap.parse_args()
     overrides = json.loads(opts.overrides.read_text()) if opts.overrides else {}
@@ -1471,6 +1471,8 @@ def main():
             info["status"], info["reason"] = "dropped", o["drop"]
             effect = None
         if effect:
+            if o.get("category") in CATEGORIES:
+                effect["category"] = info["category"] = o["category"]
             meta.update(o.get("meta", {}))
             (opts.out / f"{effect['id']}.json").write_text(json.dumps(effect, indent=1, ensure_ascii=False) + "\n")
             metas[effect["id"]] = meta

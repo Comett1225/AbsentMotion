@@ -125,7 +125,7 @@ class ExportTimingTest {
             val convert = listOf("-vf", "scale=out_color_matrix=bt709:out_range=tv", "-pix_fmt", "yuv420p")
             line("pipe + rgb0->yuv420p: ${fps(frames, ffmpeg(raw + convert + listOf("-f", "null", "-"), samples, frames))}")
             for (name in DeskEncoders.video(s.codec).filter { DeskEncoders.works(it, s, w, h) }.let { listOfNotNull(it.firstOrNull(), it.lastOrNull()) }.distinct()) {
-                val args = raw + listOf("-vf", "scale=out_color_matrix=bt709:out_range=tv") + DeskEncoders.videoArgs(name, s, w, h) + listOf("-f", "mp4", "-y", out.resolve("$name.mp4").path)
+                val args = raw + listOf("-vf", "scale=out_color_matrix=bt709:out_range=tv") + app.absentmotion.FfmpegArgs.videoArgs(name, s, w, h) + listOf("-f", "mp4", "-y", out.resolve("$name.mp4").path)
                 line("pipe + convert + $name: ${fps(frames, ffmpeg(args, samples, frames))}")
             }
             samples.clear()

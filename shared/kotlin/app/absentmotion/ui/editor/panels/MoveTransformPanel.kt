@@ -160,7 +160,7 @@ private fun PositionTab(state: EditorState, layer: Layer, onFlip: (() -> Unit)?)
         Box(if (deskLayout) Modifier.fillMaxWidth().height(app.absentmotion.ui.editor.PanelHeight) else Modifier.matchParentSize(), Alignment.Center) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 TrackpadHint(stringResource(if (depth) R.string.drag_to_move_along_z else R.string.drag_here_to_move_the_layer), Modifier)
-                if (onFlip != null && !depth) FlipHint(stringResource(R.string.transform_double_tap_pivot))
+                if (onFlip != null && !depth) FlipHint(stringResource(if (deskLayout) R.string.transform_double_click_pivot else R.string.transform_double_tap_pivot))
             }
         }
         Column(Modifier.align(Alignment.TopCenter).padding(top = 17.px)) {
@@ -631,7 +631,7 @@ private fun PivotTab(state: EditorState, layer: Layer, onFlip: (() -> Unit)?) {
         TrackpadCorners()
         Column(Modifier.align(Alignment.Center).padding(bottom = 150.px), horizontalAlignment = Alignment.CenterHorizontally) {
             TrackpadHint(stringResource(R.string.drag_here_to_move_the_pivot), Modifier)
-            if (onFlip != null) FlipHint(stringResource(R.string.transform_double_tap_layer))
+            if (onFlip != null) FlipHint(stringResource(if (deskLayout) R.string.transform_double_click_layer else R.string.transform_double_tap_layer))
         }
         Column(Modifier.align(Alignment.TopCenter).padding(top = 17.px)) {
             Row(Modifier.width(354.px).height(70.px).clip(PanelShape).background(Am.Field)) {

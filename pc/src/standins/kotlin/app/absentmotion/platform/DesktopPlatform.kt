@@ -209,6 +209,7 @@ fun previewWheel(onScroll: (delta: androidx.compose.ui.geometry.Offset, at: andr
 
 fun makeBitmap(width: Int, height: Int): Bitmap = Bitmap.createBitmap(width, height)
 fun recycleBitmap(bitmap: Bitmap) = bitmap.recycle()
+fun exportWork(): Long = runCatching { app.absentmotion.pc.engine.DesktopNative.worked() }.getOrDefault(0L)
 
 fun encodeRgba(pixels: ByteArray, width: Int, height: Int, settings: app.absentmotion.export.ExportSettings, reuse: Bitmap?, out: java.io.OutputStream) {
     val kind = settings.image
@@ -406,7 +407,7 @@ internal fun rememberStorageAccess(): StorageAccess = remember { StorageAccess()
 internal fun deviceSounds(context: Context): List<app.absentmotion.audio.DeviceAudio> = app.absentmotion.desk.DeskSounds.list(context)
 
 internal fun readSoundCover(context: Context, source: app.absentmotion.audio.SoundCoverSource, size: Int): Bitmap? =
-    Uri.parse(source.uri).toFile()?.let { app.absentmotion.media.FfmpegEngine.embeddedCover(it, size) }?.let { Bitmap(it) }
+    Uri.parse(source.uri).toFile()?.let { app.absentmotion.media.FfampEngine.cover(it, size) }?.let { Bitmap(it) }
 
 fun revealDeskFile(uri: android.net.Uri) { app.absentmotion.desk.DeskFiles.reveal(listOf(uri)) }
 

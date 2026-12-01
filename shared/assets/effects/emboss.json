@@ -1,7 +1,7 @@
 {
  "id": "emboss",
  "name": "Emboss",
- "category": "stylize",
+ "category": "drawing",
  "description": "Applies an emboss effect using luminance gradients along a specified light angle.",
  "params": [
   {

@@ -1,10 +1,7 @@
 {
  "id": "fillbehind",
  "name": "Fill Behind",
- "category": "blur",
- "also": [
-  "other"
- ],
+ "category": "other",
  "since": "3.0.0",
  "description": "Fills the frame behind the layer with a blurred, zoomed copy of itself, the usual fix for a portrait video in a landscape project.",
  "params": [

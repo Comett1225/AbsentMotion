@@ -2,6 +2,7 @@ package app.absentmotion.pc
 
 import app.absentmotion.desk.DeskOpen
 import app.absentmotion.desk.DeskOs
+import app.absentmotion.export.Codec
 import app.absentmotion.export.DeskEncoders
 import app.absentmotion.export.beating
 import java.awt.image.BufferedImage
@@ -20,8 +21,8 @@ class DeskSweepTest {
     private fun folder(name: String) = File("build/sweep/$name").also { it.deleteRecursively(); it.mkdirs() }
 
     @Test fun onlyTheAppsOwnToolsAreStoppedOnQuit() {
-        for (tool in listOf("/opt/x/ffmpeg", "C:\\app\\resources\\ffmpeg.exe".replace('\\', File.separatorChar), "ffprobe", "/data/tools/yt-dlp_macos", "yt-dlp.exe", "yt-dlp_linux_aarch64")) assertTrue(tool, DeskOs.isTool(tool))
-        for (other in listOf("/bin/sh", "AbsentMotionSetup.exe", "powershell.exe", "/usr/bin/ffmpegthumbnailer", "msiexec.exe", "AbsentMotion")) assertFalse(other, DeskOs.isTool(other))
+        for (tool in listOf("/data/tools/yt-dlp_macos", "C:\\app\\resources\\yt-dlp.exe".replace('\\', File.separatorChar), "yt-dlp", "yt-dlp_linux_aarch64")) assertTrue(tool, DeskOs.isTool(tool))
+        for (other in listOf("/bin/sh", "AbsentMotionSetup.exe", "powershell.exe", "/usr/bin/ffmpegthumbnailer", "msiexec.exe", "AbsentMotion", "/opt/x/ffmpeg", "ffprobe")) assertFalse(other, DeskOs.isTool(other))
     }
 
     @Test fun theExportWatchdogIsFedWhileTheFileIsFinished() = runBlocking {
@@ -80,5 +81,6 @@ class DeskSweepTest {
         assertFalse(DeskEncoders.hardware("libx264"))
         assertTrue(DeskEncoders.hardware("h264_nvenc"))
         assertTrue(DeskEncoders.hardware("h264_videotoolbox"))
+        if (DeskOs.windows) assertEquals(listOf("libx264", "h264_mf"), DeskEncoders.video(Codec.H264))
     }
 }

@@ -37,17 +37,14 @@ object NativeLoad {
 
 object DesktopNative {
     init {
-        val library = File(DesktopPlatform.nativeLibrary())
-        if (DesktopPlatform.windows) listOf("avutil-", "swresample-", "swscale-", "avcodec-", "avformat-").forEach { prefix ->
-            library.parentFile?.listFiles { f -> f.name.startsWith(prefix) && f.name.endsWith(".dll") }?.firstOrNull()?.let(NativeLoad::load)
-        }
-        NativeLoad.load(library)
+        NativeLoad.load(File(DesktopPlatform.nativeLibrary()))
     }
 
     external fun detectFaces(pixels: IntArray, width: Int, height: Int): FloatArray?
     external fun create(): Long
     external fun gpuState(): Int
-    external fun useSoftware()
+    external fun useSoftware(on: Boolean)
+    external fun gpuLost(handle: Long): Boolean
     external fun gpuName(): String
     external fun destroy(handle: Long)
     external fun loadEffect(handle: Long, xml: String): String
@@ -75,6 +72,7 @@ object DesktopNative {
     external fun stillInto(handle: Long, timeMs: Double, width: Int, height: Int, out: ByteArray): Boolean
     external fun exportFrame(handle: Long, timeMs: Double, width: Int, height: Int, out: ByteArray): Int
     external fun exportFlush(handle: Long, out: ByteArray?): Int
+    external fun worked(): Long
     external fun setPixels(handle: Long, uri: String, width: Int, height: Int, argb: IntArray): Boolean
     external fun setModel(uri: String, positions: FloatArray?, normals: FloatArray?, uvs: FloatArray?, colors: IntArray?, triangles: IntArray?, slots: IntArray?, twoSided: Boolean,
                           parts: IntArray?, skinInts: IntArray?, skinFloats: FloatArray?): Boolean
@@ -90,11 +88,6 @@ object DesktopNative {
     external fun ease(easing: String, u: Float): Float
     external fun shapeOutline(scene: String, t: Float, rounded: Boolean): String?
     external fun encodeWebp(rgba: ByteArray, width: Int, height: Int, quality: Int, lossless: Boolean): ByteArray?
-    external fun videoOpen(path: String): Long
-    external fun videoInfo(video: Long): DoubleArray
-    external fun videoFrame(handle: Long, video: Long, uri: String, timeUs: Long, exact: Boolean): Int
-    external fun videoFrameLayer(handle: Long, video: Long, uri: String, layer: Long, timeUs: Long, waitMs: Int): Int
-    external fun videoClose(video: Long)
     external fun ffampVideoOpen(path: String): Long
     external fun ffampVideoInfo(video: Long): DoubleArray
     external fun ffampVideoFrame(handle: Long, video: Long, uri: String, timeUs: Long, exact: Boolean): Int

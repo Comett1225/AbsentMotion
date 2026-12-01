@@ -51,8 +51,6 @@ mkdir -p /tmp/unpack
 tar -xzf /am.tar.gz -C /tmp/unpack
 /tmp/unpack/AbsentMotion/install.sh
 APP="$HOME/.local/bin/absentmotion"
-FF="$HOME/.local/opt/absentmotion/lib/app/resources/ffmpeg"
-FP="$HOME/.local/opt/absentmotion/lib/app/resources/ffprobe"
 test -x "$APP"
 test -f "${XDG_DATA_HOME:-$HOME/.local/share}/applications/absentmotion.desktop"
 step "render without a display"
@@ -65,15 +63,8 @@ for scene in media text shapes; do
     env -u DISPLAY timeout 300 "$APP" --render "/tmp/render/$scene.xml" "/tmp/render/$scene.png" 1000
     test -s "/tmp/render/$scene.png"
 done
-step "export with the bundled ffmpeg"
-SIZE="$("$FP" -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x /tmp/render/media.png)"
-"$FF" -v error -i /tmp/render/media.png -frames:v 1 -f rawvideo -pix_fmt rgb0 -y /tmp/render/frame.raw
-"$FF" -v error -f rawvideo -pix_fmt rgb0 -s "$SIZE" -r 30 -stream_loop 59 -i /tmp/render/frame.raw \
-    -vf "crop=trunc(iw/2)*2:trunc(ih/2)*2,scale=out_color_matrix=bt709:out_range=tv" \
-    -c:v libx264 -preset veryfast -b:v 4M -g 30 -pix_fmt yuv420p -f mp4 -movflags +faststart -y /tmp/render/export.mp4
-FRAMES="$("$FP" -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 /tmp/render/export.mp4)"
-test "$FRAMES" = 60
-printf 'VA-API encoders in the bundled ffmpeg: %s\n' "$("$FF" -hide_banner -encoders 2>/dev/null | grep -c _vaapi || true)"
+step "no FFmpeg in the app"
+test -z "$(find "$HOME/.local/opt/absentmotion" \( -iname 'ffmpeg*' -o -iname 'ffprobe*' -o -name 'libav*' -o -name 'libswscale*' -o -name 'libswresample*' \) -print)"
 step "start the app on a virtual display"
 Xvfb :99 -screen 0 1280x800x24 -nolisten tcp >/dev/null 2>&1 &
 XVFB=$!

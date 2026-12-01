@@ -51,7 +51,7 @@
       "macos": "works",
       "windows": "untested",
       "linux": "untested",
-      "note": "desktop: the Mixer in the Inspector when nothing is selected stands in for the level line and the left-side meter; Android: phones show the stereo level line only, tablets in the wide layout the line plus the left-side master meter while playing (the tablet Mixer panel was removed on 2026-11-06); mono or stereo is read from the decoder when a layer first plays; not yet tried on a phone or tablet"
+      "note": "desktop: the Mixer in the Inspector when nothing is selected stands in for the level line and the left-side meter; Android: phones show the stereo level line only, tablets in the wide layout the line plus the left-side master meter while playing (the tablet Mixer panel was removed on 2026-11-06); mono or stereo is read from the decoder when a layer first plays; not yet tried on a phone or tablet; the master dB number is the highest true peak (4x oversampled) of what is heard, after the master limiter, since playback started, held after stopping like the Control Room meter in DaVinci Resolve, and the bars fall back after stopping instead of vanishing (DeskMeterTest judges it with ffmpeg)"
     },
     {
       "id": "tool.fill",
@@ -388,7 +388,7 @@
       "macos": "works",
       "windows": "untested",
       "linux": "untested",
-      "note": "desktop path through ffmpeg (DeskReverse); Mac tested with and without sound"
+      "note": "desktop path through FFamp (DeskReverse); Mac tested with and without sound"
     },
     {
       "id": "ai.smooth_clip",
@@ -638,7 +638,7 @@
       "macos": "works",
       "windows": "untested",
       "linux": "untested",
-      "note": "FFmpeg converts animated GIFs to video with a separate transparency matte."
+      "note": "FFamp converts animated GIFs to video with a separate transparency matte."
     },
     {
       "id": "add.device_camera",
@@ -648,7 +648,7 @@
       "macos": "works",
       "windows": "untested",
       "linux": "untested",
-      "note": "Webcam dialog with live preview, photo and video through ffmpeg (avfoundation, dshow, v4l2), device and microphone pickers; tested with the ffmpeg test source and parsed device lists, not with a real webcam; the system asks for camera permission only when the dialog opens"
+      "note": "Webcam dialog with live preview, photo and video through FFamp (AVFoundation on the Mac, Media Foundation on Windows, V4L2 with ALSA or PulseAudio on Linux), device and microphone pickers; tested with FFamp's test source, on Windows with files standing in for the camera and microphone, not with a real webcam on Windows or Linux; the system asks for camera permission only when the dialog opens"
     },
     {
       "id": "add.drag_to_timeline",
@@ -709,6 +709,16 @@
       "windows": "works",
       "linux": "untested",
       "note": "Ctrl/Cmd+wheel zooms at the cursor, wheel pans, dragging empty canvas pans; before this it needed two touch pointers. Windows: zoom buttons and middle-button drag pan checked in the installed app"
+    },
+    {
+      "id": "preview.mute",
+      "name": "Mute sound button in the play bar, left of Zoom in",
+      "where": "desk/DeskWorkspace.kt DeskTransport, AudioEngine.kt (android), DeskAudioEngine.kt (pc)",
+      "android": "untested",
+      "macos": "works",
+      "windows": "untested",
+      "linux": "untested",
+      "note": "silences the speakers while playing, not the meters or the export; off again when a project opens; only the computer play bar has it (also Android in the computer layout), phones and the tablet play bar do not"
     },
     {
       "id": "preview.mode_panel",
@@ -918,7 +928,7 @@
       "macos": "works",
       "windows": "works",
       "linux": "works",
-      "note": "encoded by ffmpeg; hardware encoders are picked per OS (VideoToolbox, NVENC/QSV/AMF/MF); APV needs liboapv in the ffmpeg build. Windows: the installer ships the GPL FFmpeg build (libx264, libx265, libvpx, libsvtav1, libaom, libopus, libdav1d; nothing nonfree), and hardware encoders are still tried first. Checked 2026-11-04: H.264 MP4 in the installed app (h264_amf); AV1 MP4 (libsvtav1 and av1_amf), VP9 WebM with Opus, H.264 (libx264), HEVC MOV (libx265) and Ogg/Opus through the exporter with the shipped ffmpeg. av1_amf pads frames whose width is not a multiple of 64 or height not a multiple of 16 (720x1280 came out 768x1280), so it is used only for aligned sizes and SVT-AV1 takes the rest. AAC uses aac_mf at 192 kbps and below for constant bitrate like Android. macOS release builds bundle a GPL FFmpeg 9.0.2 with libx264, libx265, libvpx, libsvtav1, libopus and libdav1d: H.264 and H.265 use VideoToolbox up to 4096 px per side and libx264/libx265 above that, AV1 uses libsvtav1, VP9 libvpx-vp9 and Opus libopus (DeskExportTest checks H.264 MP4, HEVC MOV, AV1 MKV and VP9 WebM with Opus) Linux: DeskExportTest (H.264, HEVC, AV1, VP9 with sound) passes in Docker; an MP4 exported in clean Ubuntu 24.04 and Debian 12 containers checked with the bundled ffprobe"
+      "note": "encoded by FFamp: H.264 and HEVC by VideoToolbox on the Mac and Media Foundation on Windows, x264 and x265 on Linux and on the Mac when VideoToolbox refuses (above 4096 px), SVT-AV1, libvpx and libopus for AV1, VP9 and Opus; no FFmpeg in any desktop build since 5.5. FFamp's export check writes every combination the export screen offers on the Mac, Windows and Linux and FFmpeg judges them as an outside tool (tests/export_check.py)"
     },
     {
       "id": "export.gif",
@@ -958,7 +968,7 @@
       "macos": "works",
       "windows": "untested",
       "linux": "untested",
-      "note": "OGG uses libopus when the FFmpeg build has it, otherwise the native opus encoder with -strict -2 (Windows release build)"
+      "note": "OGG uses libopus inside FFamp on every computer"
     },
     {
       "id": "export.folders",
@@ -1098,7 +1108,7 @@
       "macos": "works",
       "windows": "works",
       "linux": "untested",
-      "note": "DeskCompress runs ffmpeg. Windows: checked in the installed app"
+      "note": "DeskCompress runs FFamp. Windows: checked in the installed app"
     },
     {
       "id": "home.tools_trim",
@@ -1108,7 +1118,7 @@
       "macos": "works",
       "windows": "works",
       "linux": "works",
-      "note": "Android copies with MediaMuxer and re-encodes with the Compress pipeline; desktop uses ffmpeg (DeskTools, DeskCompress). Windows: checked in the installed app; cancelling waits for ffmpeg to exit so the partial file can be deleted Linux: the trim tests of DeskToolsTest pass in Docker"
+      "note": "Android copies with MediaMuxer and re-encodes with the Compress pipeline; desktop uses FFamp (DeskTools, DeskCompress), stream copy where the container allows it; cancelling leaves no partial file"
     },
     {
       "id": "home.tools_extract_audio",
@@ -1118,7 +1128,7 @@
       "macos": "works",
       "windows": "works",
       "linux": "partial",
-      "note": "Android copies the AAC track or encodes through the audio export (LAME for MP3); desktop uses ffmpeg (DeskTools). Windows: checked in the installed app Linux: the only AAC encoder is FFmpeg's own aac, which writes about 14 kbit/s instead of 192 on the quiet test clip (DeskToolsTest checks the bit rate); M4A copy and MP3 work"
+      "note": "Android copies the AAC track or encodes through the audio export (LAME for MP3); desktop uses FFamp (DeskTools): AAC is copied or encoded by the system encoder, MP3 by LAME"
     },
     {
       "id": "home.tools_gif",
@@ -1128,7 +1138,7 @@
       "macos": "works",
       "windows": "works",
       "linux": "works",
-      "note": "same code on every platform: the frame reader (MediaCodec or ffmpeg) feeds the GIF export encoder. Windows: checked in the installed app Linux: the GIF tests of DeskToolsTest pass in Docker"
+      "note": "same code on every platform: the frame reader (MediaCodec or FFamp) feeds the GIF export encoder. Windows: checked in the installed app Linux: the GIF tests of DeskToolsTest pass in Docker"
     },
     {
       "id": "home.tools_convert",
@@ -1248,7 +1258,7 @@
       "macos": "works",
       "windows": "untested",
       "linux": "untested",
-      "note": ""
+      "note": "Help > Keyboard shortcuts in the menu opens the Keyboard shortcuts page with the computer's own system picked (macOS, Windows and Linux tabs)"
     },
     {
       "id": "home.about",
@@ -1488,7 +1498,7 @@
       "macos": "works",
       "windows": "works",
       "linux": "works",
-      "note": "macOS VideoToolbox; Windows D3D11 hardware decode and copy; Linux: software decoding through the bundled libav checked (VideoDecodeTest, clean containers); VA-API untested (no GPU in Docker) and skipped when libva, libva-drm, libva-x11, libdrm or libX11 is missing, because BtbN's FFmpeg loads them lazily and would abort ffmpeg software fallback everywhere. Windows: D3D11VA through the GPL FFmpeg DLLs the installer ships (VideoDecodeTest: hardware decode, seek 14 ms against 164 ms through the ffmpeg pipe); built without FFMPEG_DIR the engine falls back to the ffmpeg program"
+      "note": "FFamp on every computer: VideoToolbox on the Mac, Media Foundation on Windows, VA-API on Linux where the driver has the codec, FFamp's own decoders otherwise (VideoDecodeTest, FfampFormatsTest)"
     },
     {
       "id": "plat.gpu",
@@ -1518,7 +1528,7 @@
       "macos": "works",
       "windows": "works",
       "linux": "works",
-      "note": "the macOS bundle is codesigned by macos/build.sh; Linux: linux/package.sh makes the .deb (/opt/absentmotion, menu entry, .absproj file type) and an AppImage; both installed or run in clean Ubuntu 24.04 and Debian 12 containers, and the window opened under Xvfb; not tried on a Linux desktop, and the AppImage was run unpacked (no FUSE in Docker) Windows: packageMsi makes a per-user MSI (no administrator prompt) with Start menu and desktop shortcuts and a folder choice; it installs silently with msiexec /qn and the app runs; the FFmpeg DLLs, ffmpeg.exe, ffprobe.exe and icudtl.dat ship in app/resources"
+      "note": "the macOS bundle is codesigned by macos/build.sh; Linux: linux/package.sh makes the .deb (/opt/absentmotion, menu entry, .absproj file type) and an AppImage; both installed or run in clean Ubuntu 24.04 and Debian 12 containers, and the window opened under Xvfb; not tried on a Linux desktop, and the AppImage was run unpacked (no FUSE in Docker) Windows: packageMsi makes a per-user MSI (no administrator prompt) with Start menu and desktop shortcuts and a folder choice; it installs silently with msiexec /qn and the app runs; icudtl.dat ships in app/resources and no FFmpeg file is in the package"
     },
     {
       "id": "plat.menu_bar",
@@ -1588,7 +1598,7 @@
       "macos": "works",
       "windows": "untested",
       "linux": "untested",
-      "note": "not applicable: desktop exports and decodes through ffmpeg and libav; the stubs throw if an Android-only path is entered by mistake",
+      "note": "not applicable: desktop exports and decodes through FFamp; the stubs throw if an Android-only path is entered by mistake",
       "standins": [
         "pc/src/standins/kotlin/app/absentmotion/export/DeskVideoExport.kt",
         "pc/src/standins/kotlin/app/absentmotion/engine/DeskEngineThread.kt",

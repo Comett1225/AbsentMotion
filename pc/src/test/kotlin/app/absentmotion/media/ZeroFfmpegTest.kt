@@ -42,12 +42,12 @@ class ZeroFfmpegTest {
     private var old = emptyMap<String, String?>()
 
     @Before fun withoutFfmpeg() {
-        assumeTrue(MediaEngine.ffamp)
+        assumeTrue(app.absentmotion.platform.PlatformFeatures.ffamp)
         DesktopNative.hashCode()
         old = names.associateWith { System.getProperty(it) }
         names.forEach { System.setProperty(it, File(dir, "absent/${it.substringAfter('.')}").path) }
-        assertSame(FfampFirst, MediaEngine.current)
-        assertTrue(runCatching { FfmpegEngine.probe(source) }.isFailure)
+        assertSame(FfampEngine, MediaEngine.current)
+        assertTrue(runCatching { ProcessBuilder(app.absentmotion.FfmpegArgs.tool("ffmpeg"), "-version").start().waitFor() }.isFailure)
     }
 
     @org.junit.After fun restore() {
@@ -93,6 +93,12 @@ class ZeroFfmpegTest {
         }
     }
 
+    @Test fun theEngineLinksNoFfmpeg() {
+        assumeTrue(DeskOs.mac)
+        val linked = ProcessBuilder("otool", "-L", System.getProperty("am.native")).redirectErrorStream(true).start().let { p -> p.inputStream.bufferedReader().readText().also { p.waitFor() } }
+        assertTrue(linked, "libamdesktop" in linked && listOf("libavformat", "libavcodec", "libavutil", "libswscale", "libswresample").none { it in linked })
+    }
+
     @Test fun importAndPlayback() {
         val found = probe(source)
         assertEquals(listOf("h264", "aac"), listOf(found.video!!.codec, found.audio!!.codec))
@@ -124,6 +130,30 @@ class ZeroFfmpegTest {
             val quality = psnr(picture(15), shot(result, 500))
             assertTrue("$name: $quality dB", quality > 26)
             assertTrue(name, sound(result).let { heard -> heard.size > 80_000 && heard.any { abs(it.toInt()) > 2000 } })
+        }
+    }
+
+    @Test fun softwareEncodersAreUsedWhenChosen() {
+        fun config(file: File, box: String): ByteArray {
+            val bytes = file.readBytes()
+            val at = String(bytes, Charsets.ISO_8859_1).indexOf(box)
+            assertTrue(box, at >= 4)
+            return bytes.copyOfRange(at + 4, at - 4 + ByteBuffer.wrap(bytes, at - 4, 4).int)
+        }
+        for ((codec, names) in listOf(Codec.H264 to listOf("h264_videotoolbox", "libx264"), Codec.Hevc to listOf("hevc_videotoolbox", "libx265"))) {
+            val s = ExportSettings(height, 30, codec)
+            val made = names.filter { it in MediaEngine.current.encoders() }.map { name ->
+                assertTrue(name, MediaEngine.current.encoderWorks(name, s, width, height))
+                val result = fresh("$name.mp4")
+                val sink = MediaEngine.current.videoExport(name, s, width, height, null, result, File(dir, "$name.log"))
+                try {
+                    for (n in 0 until 10) sink.output.write(picture(n))
+                    assertTrue("$name: ${sink.problem()}", sink.finish())
+                } finally { sink.close() }
+                config(result, if (codec == Codec.H264) "avcC" else "hvcC")
+            }
+            if (DeskOs.mac) assertEquals(names.toString(), 2, made.size)
+            if (made.size == 2) assertTrue(names.toString(), !made[0].contentEquals(made[1]))
         }
     }
 
@@ -198,6 +228,59 @@ class ZeroFfmpegTest {
         assertTrue("$halted", halted is kotlin.coroutines.cancellation.CancellationException && (!stopped.exists() || stopped.length() == 0L))
     }
 
+    @Test fun mergeJoinsByCopyAndByEncoding() = runBlocking {
+        val small = fresh("merge-small.mp4")
+        MediaEngine.current.compress(source, VideoJob(640, 360, 24, 600_000, 0, false, 0), false, 5_000_000, small, 0, 2_000_000, {}) { true }
+        for (second in listOf(source, small)) {
+            val picked = listOf(source, second).map { app.absentmotion.tools.readMergeClip(context, Uri.fromFile(it))!! }
+            val job = app.absentmotion.tools.planMerge(picked.map { it.facts })
+            assertEquals(second == source, job.copy)
+            val made = app.absentmotion.tools.mergeVideos(context, picked, job) {}.file
+            val found = probe(made)
+            assertTrue("${job.copy}", abs(found.durationUs - picked.sumOf { it.facts.source.durationUs }) < 150_000 && found.audio != null)
+            assertEquals(1280 to 720, found.video!!.width to found.video!!.height)
+            assertTrue(psnr(shot(source, 2000), shot(made, 2000)) > 30)
+            assertTrue(psnr(shot(second, 1000), shot(made, 6000)) > 25)
+        }
+    }
+
+    @Test fun musicCoverPictures() {
+        val song = fresh("song.mp3")
+        val sink = MediaEngine.current.audioExport(ExportSettings(720, 30, audioFormat = AudioFormat.Mp3, audio = AudioSettings(AudioCodec.Aac, 160, 48000, 2)), 48000, false, song, File(dir, "song.log"))
+        try {
+            sink.output.write(bytes(tone(48000, 1.0)))
+            assertTrue(sink.finish())
+        } finally { sink.close() }
+        fun cover(file: File, side: Int) = app.absentmotion.platform.readSoundCover(context, app.absentmotion.audio.SoundCoverSource(Uri.fromFile(file).toString(), false), side)?.image
+        assertEquals(null, cover(song, 320))
+        for ((name, mime) in listOf("test-image.jpg" to "image/jpeg", "test-alpha.png" to "image/png")) {
+            val picture = File("../testdata/media/$name")
+            val frame = byteArrayOf(0) + "$mime\u0000".toByteArray() + byteArrayOf(3, 0) + picture.readBytes()
+            val size = frame.size + 10
+            val tagged = fresh("cover-$name.mp3").also { file ->
+                file.writeBytes("ID3".toByteArray() + byteArrayOf(3, 0, 0) + ByteArray(4) { (size shr (7 * (3 - it)) and 0x7f).toByte() } +
+                    "APIC".toByteArray() + ByteBuffer.allocate(4).putInt(frame.size).array() + byteArrayOf(0, 0) + frame + song.readBytes())
+            }
+            val expected = javax.imageio.ImageIO.read(picture)
+            val whole = cover(tagged, 4000)!!
+            assertEquals(name, expected.width to expected.height, whole.width to whole.height)
+            var worst = 0
+            var sum = 0.0
+            for (y in 0 until whole.height) for (x in 0 until whole.width) {
+                val a = whole.getRGB(x, y)
+                val b = expected.getRGB(x, y)
+                for (shift in listOf(0, 8, 16, 24)) {
+                    val d = abs((a shr shift and 255) - (b shr shift and 255))
+                    worst = maxOf(worst, d)
+                    sum += d * d
+                }
+            }
+            if (mime == "image/png") assertEquals(name, 0, worst) else assertTrue("$name ${10 * log10(255.0 * 255 / (sum / (whole.width * whole.height * 4)))} dB", 10 * log10(255.0 * 255 / (sum / (whole.width * whole.height * 4))) > 40)
+            val small = cover(tagged, 320)!!
+            assertEquals(name, 320 to 320 * expected.height / expected.width, small.width to small.height)
+        }
+    }
+
     @Test fun speechCameraAndDownloadPieces() {
         if (File("/usr/bin/say").canExecute()) {
             val spoken = fresh("said.aiff")
@@ -206,15 +289,13 @@ class ZeroFfmpegTest {
             assertTrue(MediaEngine.current.speech(spoken, shaped, 44100, 0.8f, 1.2f, 60_000))
             assertTrue(abs(probe(shaped).durationUs - probe(spoken).durationUs / 0.8) < 60_000)
         }
-        if (DeskOs.mac) {
-            val fake = app.absentmotion.ui.camera.DeskCameraSource.fakeDevices
-            val record = fresh("camera.mp4")
-            val shown = java.util.concurrent.atomic.AtomicInteger()
-            val feed = MediaEngine.current.camera(app.absentmotion.ui.camera.CameraInput(fake.video[0], fake.audio[0]), record, emptyList(), { shown.incrementAndGet() }) { _, _ -> }
-            Thread.sleep(1500)
-            assertTrue(feed.finish())
-            assertTrue(shown.get() >= 8 && probe(record).video != null && probe(record).audio != null)
-        }
+        val fake = app.absentmotion.ui.camera.DeskCameraSource.fakeDevices
+        val record = fresh("camera.mp4")
+        val shown = java.util.concurrent.atomic.AtomicInteger()
+        val feed = MediaEngine.current.camera(app.absentmotion.ui.camera.CameraInput(fake.video[0], fake.audio[0]), record, { shown.incrementAndGet() }) { _, _ -> }
+        Thread.sleep(1500)
+        assertTrue(feed.finish())
+        assertTrue(shown.get() >= 8 && probe(record).video != null && probe(record).audio != null)
 
         val pieces = File(dir, "pieces").also { it.deleteRecursively(); it.mkdirs() }
         val item = app.absentmotion.tools.parseLinkInfo("""{"title":"t","thumbnails":[],"site":"s","items":[{"title":"t","duration":5,"thumbnails":[],"pictures":[],"formats":[

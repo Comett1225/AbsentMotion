@@ -2,19 +2,17 @@
  "categories": {
   "3d": "3D",
   "ai": "AI",
-  "beat": "Beat",
   "blur": "Blur",
-  "color": "Warna",
-  "distort": "Distorsi",
-  "key": "Key",
-  "move": "Gerak",
+  "color": "Warna & Cahaya",
+  "distort": "Distorsi/Warp",
+  "drawing": "Gambar & Tepi",
+  "key": "Matte/Mask/Key",
+  "move": "Gerak/Transformasi",
   "new": "Baru",
-  "noise": "Noise",
-  "opacity": "Opasitas",
+  "opacity": "Opasitas/Visibilitas",
   "other": "Lainnya",
   "procedural": "Prosedural",
   "repeat": "Pengulangan",
-  "stylize": "Stilisasi",
   "text": "Teks"
  },
  "effects": {
@@ -1749,6 +1747,15 @@
     },
     "alElev": {
      "label": "Elevasi"
+    },
+    "alHeight": {
+     "label": "Tinggi"
+    },
+    "alDepth": {
+     "label": "Kedalaman"
+    },
+    "alShading": {
+     "label": "Pencahayaan"
     }
    }
   },

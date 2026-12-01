@@ -4,7 +4,7 @@
  "aliases": [
   "Edge Detect"
  ],
- "category": "stylize",
+ "category": "drawing",
  "description": "Bright lines where the picture changes, dark elsewhere. Ink draws dark lines on white; Color keeps the picture's own colors on the edges.",
  "params": [
   {

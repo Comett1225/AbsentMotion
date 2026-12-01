@@ -70,7 +70,8 @@ data class EffectCatalog(
     }
 
     val categories: List<Pair<String, String>> get() =
-        ((if (definitions.any(::isNew)) listOf("new" to "New") else emptyList()) + EffectCategories).map { (k, v) -> k to (categoryNames[k] ?: v) }
+        (EffectCategories.take(Categories.size) + (if (definitions.any(::isNew)) listOf("new" to "New") else emptyList()) + EffectCategories.drop(Categories.size))
+            .map { (k, v) -> k to (categoryNames[k] ?: v) }
 
     internal fun withAdded(store: AddedEffectStore): EffectCatalog {
         val pictures = mutableMapOf<String, java.io.File>()
@@ -107,8 +108,9 @@ data class EffectCatalog(
     }
 
     companion object {
-        val Categories = linkedMapOf("color" to "Color", "blur" to "Blur", "distort" to "Distort", "stylize" to "Stylize",
-            "noise" to "Noise", "procedural" to "Procedural", "repeat" to "Repeat", "key" to "Key", "opacity" to "Opacity", "move" to "Move", "beat" to "Beat", "3d" to "3D", "text" to "Text", "other" to "Other")
+        val Categories = linkedMapOf("color" to "Color & Light", "drawing" to "Drawing & Edge", "blur" to "Blur", "distort" to "Distortion/Warp",
+            "procedural" to "Procedural", "3d" to "3D", "move" to "Move/Transform", "repeat" to "Repeat", "key" to "Matte/Mask/Key",
+            "opacity" to "Opacity/Visibility", "text" to "Text", "other" to "Other")
 
         fun read(context: Context): EffectCatalog {
             val tag = currentLanguage(context).tag

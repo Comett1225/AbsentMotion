@@ -8,6 +8,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from html import escape
 from pathlib import Path
 
@@ -20,9 +21,26 @@ HELP = ASSETS / "help"
 HELP_DATA = SITE / "data/help-translations"
 EFFECT_NAMES = EFFECTS / "i18n"
 LANGUAGES_KT = ROOT / "android/src/main/kotlin/app/absentmotion/i18n/AppLanguage.kt"
+SHORTCUTS_KT = ROOT / "shared/kotlin/app/absentmotion/desk/DeskShortcuts.kt"
+STRINGS_XML = ROOT / "shared/res/values/strings.xml"
+MAC_MODS = [("ctrl", "\u2303", "Control"), ("alt", "\u2325", "Option"), ("shift", "\u21e7", "Shift"), ("cmd", "\u2318", "Command")]
+PC_MODS = [("cmd", "Ctrl"), ("ctrl", "Ctrl"), ("alt", "Alt"), ("shift", "Shift")]
+KEY_NAMES = {
+    "Comma": (",", None, ","), "Period": (".", None, "."), "Equals": ("=", None, "="), "Minus": ("-", None, "-"), "Plus": ("+", None, "+"),
+    "LeftBracket": ("[", None, "["), "RightBracket": ("]", None, "]"),
+    "Left": ("\u2190", "Left arrow", "\u2190"), "Right": ("\u2192", "Right arrow", "\u2192"), "Up": ("\u2191", "Up arrow", "\u2191"), "Down": ("\u2193", "Down arrow", "\u2193"),
+    "Home": ("\u2196", "Home (fn \u2190)", "Home"), "End": ("\u2198", "End (fn \u2192)", "End"),
+    "Delete": ("\u2326", "Forward Delete (fn \u232b)", "Delete"), "Backspace": ("\u232b", "Delete", "Backspace"),
+    "Space": ("Space", None, "Space"), "Enter": ("\u21a9\ufe0e", "Return", "Enter"), "Esc": ("esc", None, "Esc"), "Tab": ("\u21e5", "Tab", "Tab"),
+}
+KEY_ALIASES = {"DirectionLeft": "Left", "DirectionRight": "Right", "DirectionUp": "Up", "DirectionDown": "Down", "MoveHome": "Home", "MoveEnd": "End", "Spacebar": "Space",
+               "Zero": "0", "One": "1", "Two": "2", "Three": "3", "Four": "4", "Five": "5", "Six": "6", "Seven": "7", "Eight": "8", "Nine": "9"}
+MOUSE = {"Click": "click", "Scroll": "scroll", "Drag": "drag"}
+STRING_FOLDERS = {"id": "in"}
 RTL = {"ar", "fa", "ur"}
 REPO = "https://github.com/Comett1225/AbsentMotion"
 SITE_URL = "https://absentmotion.com/"
+LINUX_ARM64_VERSION = "5.4.1"
 OWNER = REPO.split("/")[3].lower()
 SHORT = {
     "repo": REPO,
@@ -36,8 +54,8 @@ SHORT = {
     "notices-file": REPO + "/blob/main/THIRD_PARTY_NOTICES.md",
 }
 GROUPS = ["Start", "Interface", "Create", "Sound and AI", "Export and projects", "Help"]
-CATEGORIES = [("color", "Color"), ("blur", "Blur"), ("distort", "Distort"), ("stylize", "Stylize"), ("noise", "Noise"),
-              ("procedural", "Procedural"), ("repeat", "Repeat"), ("key", "Key"), ("opacity", "Opacity"), ("move", "Move"), ("beat", "Beat"), ("3d", "3D"), ("text", "Text"), ("other", "Other")]
+CATEGORIES = [("color", "Color & Light"), ("drawing", "Drawing & Edge"), ("blur", "Blur"), ("distort", "Distortion/Warp"), ("procedural", "Procedural"),
+              ("3d", "3D"), ("move", "Move/Transform"), ("repeat", "Repeat"), ("key", "Matte/Mask/Key"), ("opacity", "Opacity/Visibility"), ("text", "Text"), ("other", "Other")]
 TIERS = {"latest", "compatible", "unsupported"}
 AI_CLASSES = {"great", "good", "slow"}
 DEVICE_KEYS = ["brand", "name", "aliases", "modelCodes", "year", "launchAndroid", "maxAndroid", "chip", "ramGB", "arm64",
@@ -51,7 +69,7 @@ CHROME = [
     "Settings", "This effect has no settings.", "Setting", "Type", "Range", "Default", "More {category} effects",
     "Choice", "On or off", "On", "Off", "Color", "Text", "(empty)", "Point (X, Y)", "Angle", "Number",
     "{low} to {high}", "{range} (at most the layer\u2019s length)", "{color}, {percent}% opaque", ", ",
-    "Palette", "{count} colors",
+    "Palette", "{count} colors", "Computer", "or", "click", "scroll", "drag",
 ]
 RTL_CSS = (
     "[dir=rtl] th,[dir=rtl] td{text-align:right}\n"
@@ -62,6 +80,7 @@ RTL_CSS = (
     "[dir=rtl] .toc ul{padding-left:0;padding-right:1.1rem}\n"
     "[dir=rtl] .sw{margin-right:0;margin-left:.4em}\n"
     "[dir=rtl] pre,[dir=rtl] code{direction:ltr;unicode-bidi:isolate}\n"
+    "[dir=rtl] .keys{direction:ltr;unicode-bidi:isolate}\n"
 )
 OTHER_EDITORS = ("alight", "capcut", "kinemaster", "premiere pro", "davinci", "filmora", "inshot")
 
@@ -71,6 +90,36 @@ def version():
         if line.startswith("versionName="):
             return line.split("=", 1)[1].strip()
     raise SystemExit("version.properties has no versionName")
+
+
+def read_strings(path):
+    if not path.is_file():
+        return {}
+    return {node.get("name"): "".join(node.itertext()).replace("\\'", "'").replace('\\"', '"').strip() for node in ET.parse(path).getroot().findall("string")}
+
+
+def load_shortcuts(tag=None):
+    strings = read_strings(STRINGS_XML)
+    if tag:
+        strings.update({k: v for k, v in read_strings(ROOT / "shared/res" / ("values-" + re.sub(r"-(\w+)$", r"-r\1", STRING_FOLDERS.get(tag, tag))) / "strings.xml").items() if v})
+    text = SHORTCUTS_KT.read_text()
+    body = text.split("enum class Shortcut(", 1)[1]
+    body = body[body.index("{") + 1:body.index(";\n")]
+    groups = {}
+    everywhere = []
+    for line in body.strip().split("\n"):
+        m = re.match(r"\s*(\w+)\(R\.string\.(\w+), R\.string\.(\w+), listOf\(", line)
+        chords = re.findall(r"(cmd|plain)\(Key\.(\w+)((?:, \w+ = true)*)\)", line)
+        if not m or not chords or any(k not in strings for k in m.group(2, 3)):
+            raise SystemExit("site_build: cannot read this shortcut in %s: %s" % (SHORTCUTS_KT.relative_to(ROOT), line.strip()))
+        keys = [(("cmd",) if kind == "cmd" else ()) + tuple(f for f in ("alt", "shift") if f + " = true" in flags) for kind, _, flags in chords]
+        keys = [(mods, KEY_ALIASES.get(key, key)) for mods, (_, key, _) in zip(keys, chords)]
+        shown = [(mods, key) for mods, key in keys if not key.startswith("NumPad") and not ("shift" in mods and (tuple(x for x in mods if x != "shift"), key) in keys)]
+        label = (strings["play_play"] + " / " + strings["play_pause"] if m.group(1) == "PlayPause" else strings[m.group(3)]).rstrip("\u2026.")
+        groups.setdefault(m.group(2), (strings[m.group(2)], []))[1].append((label, ", ".join(" ".join(mods + (key,)) for mods, key in shown)))
+        if "global = true" in line:
+            everywhere.append(label)
+    return list(groups.values()), everywhere
 
 
 def front(text):
@@ -271,13 +320,59 @@ class Site:
             width, height = image_size(SITE / "assets" / url)
             return '<img src="%sassets/%s" width="%d" height="%d" alt="%s" loading="lazy">' % ("../" * (depth + self.up), url, width, height, alt)
 
+        def keys(match):
+            codes.append((self.keys_html(match.group(1), where),))
+            return "\x00%d\x00" % (len(codes) - 1)
+
+        text = re.sub(r"\{\{keys:([^}]+)\}\}", keys, text)
         text = re.sub(r"`([^`]+)`", stash, text)
         text = escape(text, quote=False)
         text = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", image, text)
         text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, text)
         text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
         text = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", text)
-        return re.sub("\x00(\\d+)\x00", lambda m: "<code>%s</code>" % escape(codes[int(m.group(1))], quote=False), text)
+
+        def unstash(match):
+            code = codes[int(match.group(1))]
+            return code[0] if isinstance(code, tuple) else "<code>%s</code>" % escape(code, quote=False)
+
+        return re.sub("\x00(\\d+)\x00", unstash, text)
+
+    def keys_html(self, spec, where):
+        mac, pc = [], []
+        for chord in spec.split(","):
+            words = chord.split()
+            mods = [w for w in words if w in ("cmd", "ctrl", "alt", "shift")]
+            rest = [w for w in words if w not in mods]
+            if len(rest) > 1 or rest and rest[0] not in KEY_NAMES and rest[0] not in MOUSE and not re.fullmatch(r"[A-Z0-9]", rest[0]):
+                self.fail(where, "unknown keys " + chord.strip())
+                return escape(spec)
+            key = rest[0] if rest else None
+            a = "".join('<kbd title="%s">%s</kbd>' % (title, sign) for name, sign, title in MAC_MODS if name in mods)
+            b = [("<kbd>%s</kbd>" % name) for mod, name in PC_MODS if mod in mods and not (mod == "ctrl" and "cmd" in mods)]
+            if key in MOUSE:
+                a += ('+' if a else "") + '<span class="act">%s</span>' % self.t(MOUSE[key])
+                b.append('<span class="act">%s</span>' % self.t(MOUSE[key]))
+            elif key:
+                sign, title, name = KEY_NAMES.get(key, (key, None, key))
+                a += '<kbd title="%s">%s</kbd>' % (title, escape(sign)) if title else "<kbd>%s</kbd>" % escape(sign)
+                b.append("<kbd>%s</kbd>" % escape(name))
+            mac.append(a)
+            pc.append("+".join(b))
+        either = ' <span class="or">%s</span> ' % self.t("or")
+        return '<span class="keys mac">%s</span><span class="keys pc">%s</span>' % (either.join(mac), either.join(pc))
+
+    def shortcut_markdown(self, inner, where):
+        groups, everywhere = load_shortcuts(self.locale.tag if self.locale else None)
+        lines = inner.strip().split("\n")
+        head = [line for line in lines if line.startswith("|")]
+        intro = "\n".join(line for line in lines if not line.startswith("|")).strip()
+        if len(head) != 2 or intro.count("{{everywhere}}") != 1:
+            self.fail(where, "the shortcuts block needs one paragraph with {{everywhere}} and a two-line table head")
+        out = [intro.replace("{{everywhere}}", self.raw(", ").join(everywhere))]
+        for group, rows in groups:
+            out += ["", "## " + group, ""] + head + ["| %s | {{keys:%s}} |" % (label, spec) for label, spec in rows]
+        return "\n".join(out)
 
     def markdown(self, text, where, depth, heads=None):
         lines = text.replace("{{version}}", self.version if self.target == "site" else "").replace("{{effect_count}}", str(len(self.effects))).split("\n")
@@ -309,6 +404,14 @@ class Site:
                 if kind in ("site", "app"):
                     if kind == self.target:
                         out.append(self.markdown(inner, where, depth, heads))
+                elif kind == "os":
+                    out.append('<div class="os-pick" role="radiogroup" aria-label="%s">%s</div>' % (self.t("Computer"), "".join(
+                        '<input type="radio" name="os" id="os-%s" value="%s"%s><label for="os-%s">%s</label>' % (k, k, " checked" if k == "windows" else "", k, n)
+                        for k, n in (("mac", "macOS"), ("windows", "Windows"), ("linux", "Linux")))))
+                elif kind == "shortcuts":
+                    out.append(self.markdown(self.shortcut_markdown(inner, where), where, depth, heads))
+                elif kind in ("mac", "pc"):
+                    out.append('<div class="for %s">%s</div>' % (kind, self.markdown(inner, where, depth, heads)))
                 elif kind in ("note", "tip", "warn"):
                     out.append('<aside class="callout %s">%s</aside>' % (kind, self.markdown(inner, where, depth, heads)))
                 else:
@@ -561,7 +664,8 @@ class Site:
         return {"foss": base + "foss.apk", "compatible": base + "compatible.apk", "compatible32": base + "compatible-32bit.apk",
                 "foss_x86": base + "foss-x86_64.apk", "compatible_x86": base + "compatible-x86_64.apk", "sums": "%s/releases/download/v%s/SHA256SUMS.txt" % (REPO, v),
                 "mac_arm64": base + "macos-arm64.dmg", "mac_x64": base + "macos-x64.dmg", "windows": base + "windows-x64.msi",
-                **{"linux_%s_%s" % (chip, kind): base + "linux-%s.%s" % (chip, ext) for chip in ("x86_64", "arm64") for kind, ext in (("deb", "deb"), ("appimage", "AppImage"), ("tar", "tar.gz"))}}
+                **{"linux_%s_%s" % (chip, kind): "%s/releases/download/v%s/AbsentMotion-%s-linux-%s.%s" % (REPO, cv, cv, chip, ext)
+                   for chip, cv in (("x86_64", v), ("arm64", LINUX_ARM64_VERSION or v)) for kind, ext in (("deb", "deb"), ("appimage", "AppImage"), ("tar", "tar.gz"))}}
 
     def download_top(self, page, depth):
         return (
@@ -591,8 +695,8 @@ class Site:
         l, v = self.download_links(), self.version
         linux = "".join('<li><a id="dl-linux-%s-appimage" class="btn alt" href="%s">Linux %s</a><div><strong>Linux on %s</strong>, glibc 2.35 or newer (Ubuntu 22.04, Debian 12 and later). '
                         'AppImage, also as <a id="dl-linux-%s-deb" href="%s">.deb</a> and <a id="dl-linux-%s-tar" href="%s">.tar.gz</a>. <code>AbsentMotion-%s-linux-%s.AppImage</code></div></li>'
-                        % (chip, l["linux_%s_appimage" % chip], chip, label, chip, l["linux_%s_deb" % chip], chip, l["linux_%s_tar" % chip], v, chip)
-                        for chip, label in (("x86_64", "Intel or AMD computers (x86_64)"), ("arm64", "ARM computers (arm64)")))
+                        % (chip, l["linux_%s_appimage" % chip], chip, label, chip, l["linux_%s_deb" % chip], chip, l["linux_%s_tar" % chip], cv, chip)
+                        for chip, label, cv in (("x86_64", "Intel or AMD computers (x86_64)", v), ("arm64", "ARM computers (arm64)", LINUX_ARM64_VERSION or v)))
         return ('<li><a id="dl-mac-arm64" class="btn alt" href="%s">Mac, Apple silicon</a><div><strong>Macs with Apple silicon</strong> (M1 or newer), macOS 11 or newer. <code>AbsentMotion-%s-macos-arm64.dmg</code></div></li>'
                 '<li><a id="dl-mac-x64" class="btn alt" href="%s">Mac, Intel</a><div><strong>Macs with an Intel chip</strong>, macOS 11 or newer. <code>AbsentMotion-%s-macos-x64.dmg</code></div></li>'
                 '<li><a id="dl-windows" class="btn alt" href="%s">Windows</a><div><strong>64-bit Windows 10 and 11.</strong> Installer for your user. <code>AbsentMotion-%s-windows-x64.msi</code></div></li>'
@@ -985,7 +1089,7 @@ def outline(text):
     return {
         "heading levels": heads, "blocks": blocks, "code fences": fences, "table lines": tables, "list items": items,
         "backticks": text.count("`"), "references": Counter(re.findall(r"\]\(([^)\s]+)\)", text)),
-        "placeholders": Counter(re.findall(r"\{\{\w+\}\}", text)),
+        "placeholders": Counter(re.findall(r"\{\{(?:keys:[^}]+|\w+)\}\}", text)),
     }
 
 

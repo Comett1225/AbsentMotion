@@ -7,10 +7,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -66,6 +69,7 @@ import app.absentmotion.platform.MobileDataRefused
 import app.absentmotion.platform.Uri
 import app.absentmotion.platform.asImageBitmap
 import app.absentmotion.platform.rememberLauncherForActivityResult
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import app.absentmotion.ui.home.TrustedHttp
 import app.absentmotion.ui.home.UpdateSource
@@ -111,6 +115,9 @@ internal class AddedEffectImport(private val context: Context, private val getEn
         private set
     var busy by mutableStateOf(false)
         private set
+    var loading by mutableStateOf<PackLoading?>(null)
+        private set
+    private var loadingJob: kotlinx.coroutines.Job? = null
     var error by mutableStateOf<UiText?>(null)
         private set
     var removing by mutableStateOf<EffectDefinition?>(null)
@@ -128,19 +135,40 @@ internal class AddedEffectImport(private val context: Context, private val getEn
     }
 
     suspend fun pickCommunity(file: File, item: CommunityItem, only: Set<String>? = null) {
-        val all = withContext(Dispatchers.IO) {
-            runCatching {
-                file.inputStream().use { readAddedEffectEntries(item.file.substringAfterLast('/'), it, context.cacheDir, item.official) }
-            }.getOrElse { listOf(item.title.ifBlank { item.name } to Result.failure(it)) }
+        if (loading != null) return
+        val title = item.title.ifBlank { item.name }
+        loading = PackLoading(title, only?.size ?: item.contents.size, 0)
+        loadingJob = kotlinx.coroutines.currentCoroutineContext()[kotlinx.coroutines.Job]
+        try {
+            val all = withContext(Dispatchers.IO) {
+                runCatching {
+                    file.inputStream().use { readAddedEffectEntries(item.file.substringAfterLast('/'), it, context.cacheDir, item.official) }
+                }.getOrElse { listOf(title to Result.failure(it)) }
+            }
+            val entries = item.runnable(if (only == null) all else all.filter { it.second.getOrNull()?.definition?.key in only })
+            val source = AddedEffectSource(item.name, item.sha256)
+            val rejected = entries.filter { it.second.isFailure }.map { it.first }
+            val wanted = entries.mapNotNullTo(hashSetOf()) { it.second.getOrNull()?.definition?.key }
+            val pictured = item.copy(contents = item.contents.filter { it.id in wanted })
+            loading = PackLoading(title, pictured.contents.size, 0)
+            val pictures = communityPictures(pictured) { done -> loading = PackLoading(title, pictured.contents.size, done) }
+            present(entries.map { (_, effect) -> effect.map { listOf(it.from(source)) } }, skipped(rejected), pictures)
+        } finally {
+            loading = null
+            loadingJob = null
         }
-        val entries = item.runnable(if (only == null) all else all.filter { it.second.getOrNull()?.definition?.key in only })
-        val source = AddedEffectSource(item.name, item.sha256)
-        val rejected = entries.filter { it.second.isFailure }.map { it.first }
-        present(entries.map { (_, effect) -> effect.map { listOf(it.from(source)) } }, skipped(rejected), communityPictures(item))
     }
 
-    private suspend fun communityPictures(item: CommunityItem) = withContext(Dispatchers.IO) {
-        runCatching { CommunityClient(context.cacheDir).effectPictures(item) }.getOrDefault(emptyMap())
+    fun cancelLoading() {
+        loadingJob?.cancel()
+    }
+
+    private suspend fun communityPictures(item: CommunityItem, done: (Int) -> Unit = {}) = try {
+        runInterruptible(Dispatchers.IO) { CommunityClient(context.cacheDir).effectPictures(item, done) }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        emptyMap()
     }
 
     suspend fun present(files: List<Result<List<AddedEffect>>>, problem: UiText? = null, pictures: Map<String, Pair<ByteArray?, ByteArray?>> = emptyMap()) = imports.withLock {
@@ -456,6 +484,7 @@ internal fun AddedEffectDialogs(importer: AddedEffectImport, showImport: Boolean
     val pick = pickFile ?: rememberAddedEffectPicker(importer)
     val previews = importer.previews
     val error = importer.error
+    val loading = importer.loading
     val showFiles = showImport || importer.projectPrompt is ProjectEffectPrompt.Missing
     if (showFiles && previews.isNotEmpty()) {
         val catalog by importer.engine.effects.collectAsState()
@@ -464,21 +493,38 @@ internal fun AddedEffectDialogs(importer: AddedEffectImport, showImport: Boolean
         val action = listOf(AddedEffectAction.Replace, AddedEffectAction.Update, AddedEffectAction.AddAgain)
             .firstOrNull { it in actions } ?: AddedEffectAction.Add
         val cancel = { if (!importer.busy) importer.dismissPreview() }
+        val categories = catalog.categories.toMap()
         AlertDialog(
             onDismissRequest = cancel,
-            title = { Text(stringResource(R.string.added_effect_question), color = Am.Navy) },
+            title = { Text(stringResource(addedEffectQuestion(previews.size)), color = Am.Navy) },
             text = {
-                Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(16.dp)) {
-                    previews.forEach { preview ->
-                        AddedEffectPreviewRow(preview, catalog.categories.toMap(), catalog.find(preview.effect.definition.id), actions.size > 1)
+                LazyColumn(Modifier.heightIn(max = 420.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    items(previews) { preview ->
+                        AddedEffectPreviewRow(preview, categories, catalog.find(preview.effect.definition.id), actions.size > 1)
                     }
-                    error?.let { Text(it.text(), color = Am.HomeMid) }
+                    error?.let { item { Text(it.text(), color = Am.HomeMid) } }
                 }
             },
             confirmButton = {
-                DialogPill(stringResource(action.label), enabled = working.isNotEmpty() && !importer.busy) { scope.launch { importer.install() } }
+                DialogPill(stringResource(action.label(previews.size)), enabled = working.isNotEmpty() && !importer.busy) { scope.launch { importer.install() } }
             },
             dismissButton = { DialogPill(stringResource(R.string.cancel), primary = false, enabled = !importer.busy, onClick = cancel) },
+            containerColor = Am.Card,
+        )
+    } else if (showFiles && loading != null) {
+        AlertDialog(
+            onDismissRequest = {},
+            title = { Text(stringResource(addedEffectQuestion(loading.count)), color = Am.Navy) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(loading.title + " · " + pluralStringResource(R.plurals.effects_count, loading.count, loading.count.toString()), color = Am.Navy)
+                    Text(stringResource(R.string.engine_loading_effects), color = Am.HomeMid)
+                    LinearProgressIndicator(progress = { if (loading.count > 0) loading.done.toFloat() / loading.count else 0f }, Modifier.fillMaxWidth(),
+                        color = Am.Accent, trackColor = Am.Navy.copy(alpha = 0.12f))
+                }
+            },
+            confirmButton = { DialogPill(stringResource(AddedEffectAction.Add.label(loading.count)), enabled = false) {} },
+            dismissButton = { DialogPill(stringResource(R.string.cancel), primary = false, onClick = importer::cancelLoading) },
             containerColor = Am.Card,
         )
     } else if (showFiles && error != null) {
@@ -508,8 +554,12 @@ internal fun AddedEffectDialogs(importer: AddedEffectImport, showImport: Boolean
     }
 }
 
-private val AddedEffectAction.label: Int get() = when (this) {
-    AddedEffectAction.Add -> R.string.added_effect_add
+internal data class PackLoading(val title: String, val count: Int, val done: Int)
+
+internal fun addedEffectQuestion(count: Int) = if (count > 1) R.string.added_effect_pack_question else R.string.added_effect_question
+
+private fun AddedEffectAction.label(count: Int): Int = when (this) {
+    AddedEffectAction.Add -> if (count > 1) R.string.added_effect_pack_add else R.string.added_effect_add
     AddedEffectAction.Update -> R.string.added_effect_update
     AddedEffectAction.AddAgain -> R.string.added_effect_again
     AddedEffectAction.Replace -> R.string.added_effect_replace

@@ -173,7 +173,6 @@ internal fun CustomizeToolsSheet(settings: AppSettings, onClose: () -> Unit) {
     val board = remember(tab) { ToolBoard(shown) }
     board.order = shown
     val scope = rememberCoroutineScope()
-    val haptic = LocalHapticFeedback.current
     fun reorder() {
         val to = board.target() ?: return
         val next = movedToolOrder(board.order, board.order.indexOf(board.dragging), to)
@@ -204,37 +203,8 @@ internal fun CustomizeToolsSheet(settings: AppSettings, onClose: () -> Unit) {
         Column(Modifier.fillMaxWidth().onPlaced { board.coords = it }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             shown.forEach { id ->
                 key(id) {
-                    var handle by remember { mutableStateOf<LayoutCoordinates?>(null) }
                     CustomizeRow(id, true, Modifier.animateToolPlace(board, id, scope), { write(order, hidden + id) }) {
-                        Box(
-                            Modifier.size(44.dp).testTag("grip-" + id).onPlaced { handle = it }.pointerInput(tab, id) {
-                                fun at(local: Offset): Offset? {
-                                    val host = board.coords ?: return null
-                                    val own = handle ?: return null
-                                    return if (host.isAttached && own.isAttached) host.localPositionOf(own, local) else null
-                                }
-                                awaitEachGesture {
-                                    val down = awaitFirstDown(requireUnconsumed = false)
-                                    val point = at(down.position) ?: return@awaitEachGesture
-                                    down.consume()
-                                    board.grab = point - (board.slides[id]?.at ?: Offset.Zero)
-                                    board.dragAt = point
-                                    board.dragging = id
-                                    if (settings.vibration) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                    try {
-                                        drag(down.id) { change ->
-                                            change.consume()
-                                            at(change.position)?.let { board.dragAt = it; reorder() }
-                                        }
-                                    } finally {
-                                        board.drop(scope)
-                                    }
-                                }
-                            },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(EffectIcons.Grip, null, Modifier.size(20.dp), tint = Am.HomeMid)
-                        }
+                        DragGrip(board, id, tab, settings.vibration, scope) { reorder() }
                     }
                 }
             }
@@ -250,6 +220,105 @@ internal fun CustomizeToolsSheet(settings: AppSettings, onClose: () -> Unit) {
 }
 
 @Composable
+internal fun DragGrip(board: ToolBoard, id: String, page: Any, vibrate: Boolean, scope: kotlinx.coroutines.CoroutineScope, onMove: () -> Unit) {
+    var handle by remember { mutableStateOf<LayoutCoordinates?>(null) }
+    val haptic = LocalHapticFeedback.current
+    val move by androidx.compose.runtime.rememberUpdatedState(onMove)
+    val buzz by androidx.compose.runtime.rememberUpdatedState(vibrate)
+    Box(
+        Modifier.size(44.dp).testTag("grip-" + id).onPlaced { handle = it }.pointerInput(page, id) {
+            fun at(local: Offset): Offset? {
+                val host = board.coords ?: return null
+                val own = handle ?: return null
+                return if (host.isAttached && own.isAttached) host.localPositionOf(own, local) else null
+            }
+            awaitEachGesture {
+                val down = awaitFirstDown(requireUnconsumed = false)
+                val point = at(down.position) ?: return@awaitEachGesture
+                down.consume()
+                board.grab = point - (board.slides[id]?.at ?: Offset.Zero)
+                board.dragAt = point
+                board.dragging = id
+                if (buzz) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                try {
+                    drag(down.id) { change ->
+                        change.consume()
+                        at(change.position)?.let { board.dragAt = it; move() }
+                    }
+                } finally {
+                    board.drop(scope)
+                }
+            }
+        },
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(EffectIcons.Grip, null, Modifier.size(20.dp), tint = Am.HomeMid)
+    }
+}
+
+@Composable
+internal fun CustomizeQuickSheet(settings: AppSettings, onClose: () -> Unit) {
+    val shown = settings.quickSettings
+    val off = QuickAll.filterNot { it in shown }
+    val board = remember { ToolBoard(shown) }
+    board.order = shown
+    val scope = rememberCoroutineScope()
+    ToolSheet(stringResource(R.string.settings_quick_customize), onClose, bottom = {
+        Row(Modifier.fillMaxWidth().background(Am.Card).padding(16.dp), Arrangement.spacedBy(12.dp)) {
+            BigButton(stringResource(R.string.audiofx_reset), Modifier.weight(1f), primary = false, enabled = shown != QuickDefault) { settings.quickSettings = QuickDefault }
+            BigButton(stringResource(R.string.done), Modifier.weight(1f), onClick = onClose)
+        }
+    }) {
+        Spacer(Modifier.height(12.dp))
+        Column(Modifier.fillMaxWidth().onPlaced { board.coords = it }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            shown.forEach { id ->
+                key(id) {
+                    QuickRow(id, true, Modifier.animateToolPlace(board, id, scope), { settings.quickSettings = settings.quickSettings - id }) {
+                        DragGrip(board, id, Unit, settings.vibration, scope) {
+                            val to = board.target() ?: return@DragGrip
+                            val next = movedToolOrder(board.order, board.order.indexOf(board.dragging), to)
+                            if (next != board.order) { board.order = next; settings.quickSettings = next }
+                        }
+                    }
+                }
+            }
+        }
+        if (off.isNotEmpty()) {
+            Text(stringResource(R.string.tools_not_shown), Modifier.padding(start = 4.dp, top = 20.dp, bottom = 8.dp), color = Am.HomeDim, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                off.forEach { id -> key(id) { QuickRow(id, false, Modifier, { settings.quickSettings = settings.quickSettings + id }) { Spacer(Modifier.size(44.dp)) } } }
+            }
+        }
+        Spacer(Modifier.height(24.dp))
+    }
+}
+
+@Composable
+private fun QuickRow(id: String, on: Boolean, modifier: Modifier, onToggle: () -> Unit, end: @Composable () -> Unit) {
+    Row(
+        modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(12.dp)).background(Am.Card)
+            .toggleable(on, role = Role.Checkbox) { onToggle() }.padding(start = 14.dp, top = 6.dp, bottom = 6.dp, end = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        CheckMark(on)
+        Spacer(Modifier.width(14.dp))
+        Text(quickLabel(id), Modifier.weight(1f), color = Am.Navy, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        end()
+    }
+}
+
+@Composable
+private fun CheckMark(on: Boolean) {
+    Box(
+        Modifier.size(22.dp).clip(RoundedCornerShape(6.dp)).background(animatedColor(if (on) Am.Accent else Color.Transparent))
+            .border(2.dp, animatedColor(if (on) Am.Accent else Am.HomeMid), RoundedCornerShape(6.dp)),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (on) Icon(PanelIcons.Check, null, Modifier.size(16.dp), tint = Am.OnAccent)
+    }
+}
+
+@Composable
 private fun CustomizeRow(id: String, on: Boolean, modifier: Modifier, onToggle: () -> Unit, end: @Composable () -> Unit) {
     val tool = toolInfo(id)
     Row(
@@ -257,13 +326,7 @@ private fun CustomizeRow(id: String, on: Boolean, modifier: Modifier, onToggle: 
             .toggleable(on, role = Role.Checkbox) { onToggle() }.padding(start = 14.dp, top = 8.dp, bottom = 8.dp, end = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            Modifier.size(22.dp).clip(RoundedCornerShape(6.dp)).background(animatedColor(if (on) Am.Accent else Color.Transparent))
-                .border(2.dp, animatedColor(if (on) Am.Accent else Am.HomeMid), RoundedCornerShape(6.dp)),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (on) Icon(PanelIcons.Check, null, Modifier.size(16.dp), tint = Am.OnAccent)
-        }
+        CheckMark(on)
         Spacer(Modifier.width(14.dp))
         Box(Modifier.size(40.dp).background(Am.Navy, CircleShape), contentAlignment = Alignment.Center) {
             Icon(tool.icon, null, Modifier.size(20.dp), tint = Am.OnNavy)

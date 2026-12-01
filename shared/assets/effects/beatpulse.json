@@ -1,7 +1,7 @@
 {
  "id": "beatpulse",
  "name": "Beat Pulse",
- "category": "beat",
+ "category": "color",
  "since": "4.4.0",
  "description": "Brightens the layer on every beat like a flash of exposure; a negative strength darkens it. Select your music clip, open its menu and tap Mark Beats first; without beat marks it follows the BPM setting.",
  "params": [

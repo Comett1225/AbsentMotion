@@ -1,7 +1,7 @@
 {
  "id": "beatzoom",
  "name": "Beat Zoom",
- "category": "beat",
+ "category": "move",
  "since": "4.4.0",
  "description": "Zooms in on every beat and eases back out. Select your music clip, open its menu and tap Mark Beats first; without beat marks it follows the BPM setting.",
  "params": [

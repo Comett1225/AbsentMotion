@@ -1,10 +1,7 @@
 {
  "id": "energybeam",
  "name": "Energy Beam",
- "category": "stylize",
- "also": [
-  "procedural"
- ],
+ "category": "procedural",
  "since": "4.3.0",
  "description": "Draws a glowing beam of light with a bright core and a soft halo between two points, and can wiggle and grow along its length.",
  "params": [

@@ -394,14 +394,17 @@ internal fun codecFailed(t: Throwable): Boolean = t is android.media.MediaCodec.
 
 internal suspend fun <T> watched(stallMs: Long = StallMs, block: suspend (alive: () -> Unit) -> T): T {
     val last = java.util.concurrent.atomic.AtomicLong(System.nanoTime() + 2 * stallMs * 1_000_000L)
-    val work = CoroutineScope(Dispatchers.Default).async { block { last.set(System.nanoTime()) } }
+    val alive: () -> Unit = { last.accumulateAndGet(System.nanoTime()) { a, b -> maxOf(a, b) } }
+    val work = CoroutineScope(Dispatchers.Default).async { block(alive) }
+    var worked = app.absentmotion.platform.exportWork()
     try {
         while (!work.isCompleted) {
             withTimeoutOrNull(minOf(1_000L, stallMs)) { work.join() }
+            app.absentmotion.platform.exportWork().let { if (it != worked) { worked = it; alive() } }
             if (!work.isCompleted && System.nanoTime() - last.get() > stallMs * 1_000_000L) {
                 work.cancel()
                 val ended = withTimeoutOrNull(StallGraceMs) { work.join() } != null
-                throw ExportError(txt(R.string.export_error_stalled, (stallMs / 1000).toString()), ExportStalled(abandoned = !ended))
+                throw ExportError(txt(if (app.absentmotion.platform.PlatformFeatures.desktop) R.string.export_error_stalled_computer else R.string.export_error_stalled, (stallMs / 1000).toString()), ExportStalled(abandoned = !ended))
             }
         }
         return work.await()

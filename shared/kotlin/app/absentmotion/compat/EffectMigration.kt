@@ -85,6 +85,7 @@ class EffectMigration(private val rules: Map<String, Rule>, private val catalog:
                     if (it["name"] == "compositing") it.with("value", "0") else it
                 }) else convertedEffect
             }
+            if (rule == null && node.name == "effect" && node["id"] == "absent.cube") oldAlightCube(node)?.let { renamed = true; return it }
             val inner = if (node.name in Scene.LAYER_TAGS) layerDims(node, dims, media) else dims
             return if (node.children.isEmpty()) node else node.copy(children = node.children.map { visit(it, inner, node["clippingMask"] == "true") })
         }
@@ -94,6 +95,14 @@ class EffectMigration(private val rules: Map<String, Rule>, private val catalog:
         val foreign = root["am"]?.startsWith("com.alightcreative") == true
         if (foreign) root = root.copy(attrs = root.attrs + ("am" to "app.absentmotion") + ("alightImport" to "true") + ("alightPivots" to "true"), children = root.children.map { heldGroup(alightStrokes(pixelText(premulBlend(squaredBlendOpacity(it))))) }).let(::pivotPlaced)
         return Result(if (converted.isEmpty() && !renamed && !foreign) scene else Scene(root), converted, dropped)
+    }
+
+    private fun oldAlightCube(effect: XmlNode): XmlNode? {
+        fun prop(name: String) = effect.children.firstOrNull { it.name == "property" && it["name"] == name }
+        if ((prop("alight")?.valueAt(0f)?.trim()?.finiteFloat() ?: 0f) < 0.5f) return null
+        val edge = prop("edge") ?: return null
+        val missing = listOf("alHeight", "alDepth").filter { prop(it) == null }
+        return if (missing.isEmpty()) null else effect.copy(children = effect.children + missing.map { edge.with("name", it) })
     }
 
     private fun layerDims(layer: XmlNode, dims: FloatArray, media: Map<String, FloatArray>): FloatArray {

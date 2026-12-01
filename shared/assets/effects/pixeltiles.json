@@ -1,7 +1,7 @@
 {
  "id": "pixeltiles",
  "name": "Pixel Tiles",
- "category": "stylize",
+ "category": "drawing",
  "since": "4.3.0",
  "description": "Rebuilds the layer from a grid of small pixel-pattern tiles. Each tile picks how much of its pattern to draw from the brightness under it, like a mix of ASCII art and mosaic. Chaos breaks the grid up with random tiles.",
  "params": [

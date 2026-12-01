@@ -38,7 +38,7 @@ struct Field {
     std::vector<double> beats;
     std::function<Settings(double)> at;
     std::function<void(double, float, float, float, float*, float*)> emit;
-    std::function<void(double, float*)> orient;
+    float orient[9] = {1, 0, 0, 0, 1, 0, 0, 0, 1};
 };
 
 struct Beat {

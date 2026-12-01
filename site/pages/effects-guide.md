@@ -4,7 +4,7 @@ group: Create
 order: 2
 summary: Add, stack, reorder, hide, copy and animate effects, and find the right one in the effects library.
 ---
-An effect changes how a layer looks or moves: a blur, a glow, a color change, a shake. A layer can have as many effects as you like. AbsentMotion has {{effect_count}} effects in fourteen categories. The [effects library](@effects) on this website lists every effect with all of its settings.
+An effect changes how a layer looks or moves: a blur, a glow, a color change, a shake. A layer can have as many effects as you like. AbsentMotion has {{effect_count}} effects in twelve categories. The [effects library](@effects) on this website lists every effect with all of its settings.
 
 ## Add an effect
 
@@ -19,7 +19,7 @@ To read about an effect first, press and hold its tile. A page opens with an ani
 
 - The top has a search box ("Search") that matches names first, then descriptions, and also finds AI tools and presets.
 - A strip of three recommended effects for the selected layer: up to two that you use most on that kind of layer (video, photo, text, shape, group or 3D model), and at least one that fits the layer, such as Chroma Key for a green-screen clip. Effects you keep passing over make room for others. Then a grid of your **Recent** or **Favorite** effects, then the categories. To switch between Recent and Favorite, tap the two small icons, swipe left or right on the grid, or press and hold the icons until the phone vibrates and slide your thumb (right for Favorite, left for Recent).
-- **Categories:** Color, Blur, Distort, Stylize, Noise, Procedural, Repeat, Key, Opacity, Move, Beat, 3D, Text and Other. A **New** category lists only the effects added in the current version and its updates (5.3, 5.3.1 and so on). An **Audio** category appears for layers that have sound, and **AI** holds the AI tools.
+- **Categories:** Color & Light, Drawing & Edge, Blur, Distortion/Warp, Procedural, 3D, Move/Transform, Repeat, Matte/Mask/Key, Opacity/Visibility, Text and Other. After them, a **New** category lists only the effects added in the current version and its updates (5.3, 5.3.1 and so on). An **Audio** category appears for layers that have sound, and **AI** holds the AI tools.
 - An effect that cannot run on your phone is grayed out.
 - Inside a category, swipe left for the next category and right for the previous one.
 
@@ -77,21 +77,21 @@ These are different from the **Presets** tool of a layer, which keeps your own l
 
 ## Special kinds of effects
 
-- **Move** effects (Auto-Shake, Oscillate, Swing, Spin, Random Displacement, Random Jitter, Pulse, Echo, Offset, Move Along Path, True Motion Blur) animate a layer by themselves. **Parenting Helper** and **Scale Assist** are also here: see below.
+- **Move/Transform** effects (Auto-Shake, Oscillate, Swing, Spin, Random Displacement, Random Jitter, Pulse Size, Offset, Move Along Path) animate a layer by themselves. **Scale Assist** is also here and **Parenting Helper** is in **Other**: see below.
 - **Repeat** effects make copies in a line, a circle, a grid, along a path or scattered. See **Repeat: delay and random per copy** below.
 - **3D** effects turn a layer into a cube, sphere, torus and other solids. The Rotate tab then controls the effect's rotation.
-- **Beat** effects (Beat Blur, Beat Flash, Beat Glitch, Beat Glow, Beat Pulse, Beat RGB Split, Beat Rotate, Beat Shake and Beat Zoom) hit on every beat of the music. Select the music clip and tap **Mark Beats** in its tools or its layer menu first; without beat marks they follow the **BPM** setting. See [Audio](@audio).
-- **Key** effects (Chroma Key, Luma Key) remove a color or the dark and bright parts of a layer, for example a green screen.
+- The **Beat** effects (Beat Blur, Beat Flash, Beat Glitch, Beat Glow, Beat Pulse, Beat RGB Split, Beat Rotate, Beat Shake and Beat Zoom) hit on every beat of the music. Each one is in the category of the look it makes, such as Beat Shake in Move/Transform, and searching for "beat" finds them all. Select the music clip and tap **Mark Beats** in its tools or its layer menu first; without beat marks they follow the **BPM** setting. See [Audio](@audio).
+- **Matte/Mask/Key** effects (Chroma Key, Luma Key) remove a color or the dark and bright parts of a layer, for example a green screen.
 - **Text** effects (Text Progress, Text Transform, Text Randomizer, Text Shake, Text Blips, Font Weight, Count Up/Down, Timecode, Text Along Path) animate text letter by letter. See [Text and fonts](@text).
 - **Audio** effects work on sound: see [Audio](@audio).
 - **AI** tools (Remove Background, Reduce Noise) run on the phone: see [AI tools](@ai-tools).
 - **Other** holds **Copy Background**, the adjustment layer: see below.
 
-**Crop**, a Key effect, cuts the edges off a layer. Layers also have a **Crop** button, on page 2 of the tool grid, that shows the crop on the canvas: see [Layer tools](@layer-tools).
+**Crop**, a Matte/Mask/Key effect, cuts the edges off a layer. Layers also have a **Crop** button, on page 2 of the tool grid, that shows the crop on the canvas: see [Layer tools](@layer-tools).
 
 ### Particles
 
-**Particles** (in Stylize) sends particles flying out of the layer. **Particle** picks what they are: Snow, Sparks, Confetti, Bubbles, Dust, Hearts, Stars, Petals or small copies of the **Layer** itself. **Emitter** is where they start: a **Point**, a **Line**, an **Area** or the **Outline** of the layer. **Emission** is when: **Continuous** (a **Rate** per second), **Burst** (a **Count** at the moment you choose) or **On Beats** (a burst on every beat of the music, which needs the beat marks described above). Further down are the **Lifetime**, **Speed** and **Direction** of the particles, the forces **Gravity**, **Wind** and **Swirl**, and their **Size** and **Color**. **More Settings** opens the fine controls. It has ten presets to start from (see **Presets inside effects** above).
+**Particles** (in Procedural) sends particles flying out of the layer. **Particle** picks what they are: Snow, Sparks, Confetti, Bubbles, Dust, Hearts, Stars, Petals or small copies of the **Layer** itself. **Emitter** is where they start: a **Point**, a **Line**, an **Area** or the **Outline** of the layer. **Emission** is when: **Continuous** (a **Rate** per second), **Burst** (a **Count** at the moment you choose) or **On Beats** (a burst on every beat of the music, which needs the beat marks described above). Further down are the **Lifetime**, **Speed** and **Direction** of the particles, the forces **Gravity**, **Wind** and **Swirl**, and their **Size** and **Color**. **More Settings** opens the fine controls. It has ten presets to start from (see **Presets inside effects** above).
 
 ![The Particles effect: the snow in the preview (1) and its first settings (2).](img/fx-particles.webp)
 
@@ -113,20 +113,20 @@ Both follow the layer's own 3D rotation, its parent's and the camera, and turn w
 
 ### ASCII
 
-**ASCII** (in Stylize) turns any layer into text art made of letters and symbols. **Size** is measured on the layer, so the characters move, turn and scale with it. Pick the **Characters** (or type your own), keep the picture's colors or use one color, and add **Edge Lines** for outlines. See [ASCII](@effect/ascii).
+**ASCII** (in Drawing & Edge) turns any layer into text art made of letters and symbols. **Size** is measured on the layer, so the characters move, turn and scale with it. Pick the **Characters** (or type your own), keep the picture's colors or use one color, and add **Edge Lines** for outlines. See [ASCII](@effect/ascii).
 
 ### Repeat: delay and random per copy
 
 **Linear Repeat**, **Radial Repeat**, **Grid Repeat** and **Repeat Along Path** have five settings that make each copy different:
 
-- **Delay per copy** (-60 to 60 seconds) plays each copy's animation that much later than the copy before it, so a movement ripples through the copies. A negative value plays them earlier. It only shows when the layer is animated, for example with keyframes or a Move effect.
+- **Delay per copy** (-60 to 60 seconds) plays each copy's animation that much later than the copy before it, so a movement ripples through the copies. A negative value plays them earlier. It only shows when the layer is animated, for example with keyframes or a Move/Transform effect.
 - **Random Position**, **Random Rotation**, **Random Scale** and **Random Opacity** move, turn, scale and fade each copy by a random amount, up to the value you set. **Seed** picks another random pattern.
 
 When any of these five is used, a repeat makes at most 256 copies.
 
 ### Parenting Helper and Scale Assist
 
-Both are in Move. **Parenting Helper** changes how a child layer follows its parent: its scale and rotation can follow fully, stay **Locked** or follow by a **Weight** you set, and **Auto Rotate** turns the layer as it moves, like a rolling wheel. **Scale Assist** adds extra scale along X, Y, both, or X with Y the other way (a squash and stretch), and the layer's children follow the new size. See [Parenting Helper](@effect/parenthelper) and [Scale Assist](@effect/scaleassist).
+**Scale Assist** is in Move/Transform and **Parenting Helper** is in Other. **Parenting Helper** changes how a child layer follows its parent: its scale and rotation can follow fully, stay **Locked** or follow by a **Weight** you set, and **Auto Rotate** turns the layer as it moves, like a rolling wheel. **Scale Assist** adds extra scale along X, Y, both, or X with Y the other way (a squash and stretch), and the layer's children follow the new size. See [Parenting Helper](@effect/parenthelper) and [Scale Assist](@effect/scaleassist).
 
 ## Tips
 
