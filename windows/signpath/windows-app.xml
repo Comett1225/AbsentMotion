@@ -5,7 +5,6 @@
   </parameters>
   <zip-file>
     <pe-file-set product-name="AbsentMotion" product-version="${version}">
-      <include path="AbsentMotion.exe" />
       <include path="AbsentMotionSetup.exe" />
       <include path="app/resources/amdesktop.dll" />
       <for-each>

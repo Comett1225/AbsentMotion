@@ -79,7 +79,6 @@ jobs:
           retention-days: 1
           if-no-files-found: error
           path: |
-            ${{ env.APP }}/AbsentMotion.exe
             ${{ env.APP }}/AbsentMotionSetup.exe
             ${{ env.APP }}/app/resources/amdesktop.dll
       - name: Sign the app's own programs
@@ -99,7 +98,7 @@ jobs:
       - name: Put the signed programs into the app folder
         run: |
           $want = if ($env:SIGNING_POLICY -eq 'release-signing') { 'Valid' } else { 'Valid', 'UnknownError', 'NotTrusted' }
-          foreach ($name in 'AbsentMotion.exe', 'AbsentMotionSetup.exe', 'app/resources/amdesktop.dll') {
+          foreach ($name in 'AbsentMotionSetup.exe', 'app/resources/amdesktop.dll') {
             $signed = Join-Path "$env:RUNNER_TEMP\signed-app" $name
             $status = (Get-AuthenticodeSignature $signed).Status
             if ($want -notcontains "$status") { throw "$name came back from SignPath with signature status $status" }
