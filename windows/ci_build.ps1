@@ -41,13 +41,13 @@ function Fetch($url, $sha256, $name) {
     $file
 }
 
-function Tool($url, $sha256, $name, $strip) {
-    $dir = Join-Path $Work ('tools/' + ($name -replace '\.(zip|tar\.gz)$', ''))
+function Tool($url, $sha256, $name, $strip, $members) {
+    $dir = Join-Path $Work ('tools/' + ($name -replace '\.(zip|tar\.gz|tar\.xz)$', ''))
     if (-not (Test-Path (Join-Path $dir '.done'))) {
         $file = Fetch $url $sha256 $name
         if (Test-Path $dir) { Remove-Item -Recurse -Force $dir }
         New-Item -ItemType Directory -Force $dir | Out-Null
-        Run $tar -xf $file -C $dir --strip-components $strip
+        Run $tar -xf $file -C $dir --strip-components $strip @members
         New-Item -ItemType File (Join-Path $dir '.done') | Out-Null
     }
     $dir
@@ -59,8 +59,6 @@ if (-not $vs) { throw 'Visual Studio or its Build Tools with the C++ x64 tools a
 cmd /c "`"$(Join-Path $vs 'VC/Auxiliary/Build/vcvars64.bat')`" >nul && set" | ForEach-Object {
     if ($_ -match '^([^=]+)=(.*)$') { [Environment]::SetEnvironmentVariable($matches[1], $matches[2], 'Process') }
 }
-$llvm = Join-Path $env:ProgramFiles 'LLVM'
-if (-not (Test-Path (Join-Path $llvm 'bin/clang-cl.exe'))) { throw "LLVM (clang-cl) is needed in $llvm" }
 $bash = Join-Path $env:ProgramFiles 'Git/bin/bash.exe'
 if (-not (Test-Path $bash)) { throw 'Git for Windows is needed (its bash runs the FFamp library build)' }
 $python = Get-Command python -ErrorAction SilentlyContinue | Where-Object { $_.Source -notlike '*\WindowsApps\*' } | Select-Object -First 1
@@ -73,10 +71,12 @@ if (-not (Test-Path (Join-Path $venv 'Scripts/python3.exe'))) { Copy-Item $py (J
 $nasm = Tool 'https://www.nasm.us/pub/nasm/releasebuilds/3.02/win64/nasm-3.02-win64.zip' '161d0bfaff53c2f9e9f3e69fd0672323ebabafd1268976a5cec11be92a19aee7' 'nasm-3.02-win64.zip' 1
 $ninja = Tool 'https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-win.zip' '07fc8261b42b20e71d1720b39068c2e14ffcee6396b76fb7a795fb460b78dc65' 'ninja-1.13.2-win.zip' 0
 $wix = Tool 'https://github.com/wixtoolset/wix3/releases/download/wix3112rtm/wix311-binaries.zip' '2c1888d5d1dba377fc7fa14444cf556963747ff9a0a289a3599cf09da03b9e2e' 'wix311-binaries.zip' 0
+$llvm = Tool 'https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.4/clang+llvm-23.1.4-x86_64-pc-windows-msvc.tar.xz' '854bffcfc84528e0ee92490ff5c178920abd358a79c3e98f053e41e3e8e4c6d2' 'clang+llvm-23.1.4-x86_64-pc-windows-msvc.tar.xz' 1 @('*/bin/*', '*/lib/clang/*')
 $jbr = Tool 'https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk-21.0.11-windows-x64-b1163.125.tar.gz' '70cba75c4675881437670f639d49d8a63f363970b9c3eef45f3f4fad7726a290' 'jbrsdk-21.0.11-windows-x64-b1163.125.tar.gz' 1
 $env:PATH = "$(Join-Path $venv 'Scripts');$nasm;$ninja;$(Join-Path $llvm 'bin');$env:PATH"
 $env:JAVA_HOME = $jbr
 $env:WIX_PATH = $wix
+$env:AM_LLVM = $llvm
 Say ("$(& (Join-Path $llvm 'bin/clang-cl.exe') --version | Select-Object -First 1), MSVC $env:VCToolsVersion, $(& $py --version)")
 $env:GIT_CONFIG_COUNT = '2'
 $env:GIT_CONFIG_KEY_0 = 'core.longpaths'
@@ -89,7 +89,7 @@ function Skia {
     $gnRev = (Select-String -Path (Join-Path $root 'tools/build_gn.sh') -Pattern '^REV=(\w+)$').Matches[0].Groups[1].Value
     $patches = Get-ChildItem (Join-Path $root 'tools/skia-patches') -Filter *.patch | Sort-Object Name
     $argsFile = Join-Path $PSScriptRoot 'skia-args.gn'
-    $stamp = TextHash (($commit, $gnRev, (Get-FileHash $argsFile).Hash) + ($patches | ForEach-Object { (Get-FileHash $_.FullName).Hash }) -join ' ')
+    $stamp = TextHash (($commit, $gnRev, (Split-Path -Leaf $llvm), (Get-FileHash $argsFile).Hash) + ($patches | ForEach-Object { (Get-FileHash $_.FullName).Hash }) -join ' ')
     $skia = Join-Path $Work 'skia'
     $out = Join-Path $skia 'out/win-ft-x64'
     if ((Test-Path (Join-Path $out 'skia.lib')) -and (Get-Content (Join-Path $skia '.am-stamp') -ErrorAction SilentlyContinue) -eq $stamp) { return $skia }
@@ -143,7 +143,7 @@ function FFampLibraries {
     $script = Join-Path $root 'third_party/FFamp/third_party/build_windows.sh'
     if (-not (Test-Path $script)) { throw 'third_party/FFamp is missing (git submodule update --init third_party/FFamp)' }
     $text = [IO.File]::ReadAllText($script) -replace "`r`n", "`n"
-    $stamp = TextHash $text
+    $stamp = TextHash ((Split-Path -Leaf $llvm) + $text)
     $deps = Join-Path $Work 'ffamp-libraries'
     if ((Get-Content (Join-Path $deps '.am-stamp') -ErrorAction SilentlyContinue) -eq $stamp) { return $deps }
     Say 'FFamp libraries'
@@ -195,7 +195,7 @@ function Installers {
         --win-dir-chooser --win-per-user-install --win-shortcut --win-menu --win-menu-group AbsentMotion --win-upgrade-uuid 5b0e7a52-3c1f-4d8e-9a6b-2f4c8d1e7a30
     $msi = Join-Path $Out "AbsentMotion-$version-windows-x64.msi"
     Move-Item (Join-Path $Out "AbsentMotion-$version.msi") $msi
-    & (Join-Path $PSScriptRoot 'msi.ps1') -Msi $msi
+    Run powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'msi.ps1') -Msi $msi
     Say 'Setup and update package'
     & (Join-Path $PSScriptRoot 'setup/build.ps1') -App $App -Version $version -Out $Out -SetupFromApp
     if ($LASTEXITCODE -ne 0) { throw "setup/build.ps1 failed with exit code $LASTEXITCODE" }

@@ -14,7 +14,7 @@ $vcvars = Join-Path $vs 'VC/Auxiliary/Build/vcvars64.bat'
 cmd /c "`"$vcvars`" >nul && set" | ForEach-Object {
     if ($_ -match '^([^=]+)=(.*)$') { [Environment]::SetEnvironmentVariable($matches[1], $matches[2], 'Process') }
 }
-$clang = Join-Path $env:ProgramFiles 'LLVM/bin/clang-cl.exe'
+$clang = Join-Path $(if ($env:AM_LLVM) { $env:AM_LLVM } else { Join-Path $env:ProgramFiles 'LLVM' }) 'bin/clang-cl.exe'
 cmake -S $PSScriptRoot -B $Build -G Ninja "-DCMAKE_CXX_COMPILER=$clang" -DCMAKE_BUILD_TYPE=Release "-DAM_VERSION=$Version" "-DAM_UPGRADE_CODE=$UpgradeCode" "-DAM_DEFAULT_NAME=$DefaultName"
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 cmake --build $Build --parallel 6

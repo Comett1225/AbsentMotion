@@ -35,7 +35,7 @@ jobs:
       APP: pc/build/compose/binaries/main/app/AbsentMotion
       INSTALLERS: pc/build/compose/binaries/main/windows
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           submodules: true
       - name: Read the version
@@ -48,12 +48,12 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: ${{ runner.temp }}\amw\skia
-          key: windows-skia-${{ hashFiles('tools/build_skia.sh', 'tools/build_gn.sh', 'tools/skia_sync.py', 'tools/skia-patches/*.patch', 'windows/skia-args.gn') }}
+          key: windows-skia-${{ hashFiles('tools/build_skia.sh', 'tools/build_gn.sh', 'tools/skia_sync.py', 'tools/skia-patches/*.patch', 'windows/skia-args.gn', 'windows/ci_build.ps1') }}
       - id: ffamp
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: ${{ runner.temp }}\amw\ffamp-libraries
-          key: windows-ffamp-${{ hashFiles('third_party/FFamp/third_party/build_windows.sh') }}
+          key: windows-ffamp-${{ hashFiles('third_party/FFamp/third_party/build_windows.sh', 'windows/ci_build.ps1') }}
       - name: Build Skia and the FFamp libraries
         run: ./windows/ci_build.ps1 -Step libraries -Work "$env:RUNNER_TEMP\amw"
       - if: steps.skia.outputs.cache-hit != 'true'
@@ -70,7 +70,7 @@ jobs:
         run: ./windows/ci_build.ps1 -Step app -Work "$env:RUNNER_TEMP\amw"
       - name: Upload the app's own programs for signing
         id: app-unsigned
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: app-unsigned
           retention-days: 1
@@ -110,7 +110,7 @@ jobs:
         run: ./windows/ci_build.ps1 -Step installers -Work "$env:RUNNER_TEMP\amw"
       - name: Upload the installers for signing
         id: installers-unsigned
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: installers-unsigned
           retention-days: 1
@@ -142,7 +142,7 @@ jobs:
             '{0} {1} {2} {3}' -f $_.Name, $_.Length, (Get-FileHash $_.FullName).Hash.ToLower(), $status
             if ($_.Extension -ne '.ampack' -and $want -notcontains "$status") { throw "$($_.Name) has signature status $status" }
           }
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: windows-${{ steps.version.outputs.version }}-${{ env.SIGNING_POLICY }}
           compression-level: 0

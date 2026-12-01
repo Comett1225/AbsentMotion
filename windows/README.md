@@ -26,9 +26,10 @@ empties the app folder runs only on uninstall.
 ## One command
 
 `ci_build.ps1` builds everything above from a clean checkout (`git clone --recurse-submodules`), and the GitHub Actions
-workflow `../.github/workflows/windows.yml` runs it. It needs Visual Studio or its Build Tools with the C++ x64 tools, LLVM
-(clang-cl) in `C:\Program Files\LLVM`, CMake, Git for Windows and Python 3; everything else is downloaded at pinned versions
-and checked against SHA-256 sums written in the script: NASM, Ninja, WiX 3.11, the JetBrains Runtime (JDK 21), Android's
+workflow `../.github/workflows/windows.yml` runs it. It needs Visual Studio or its Build Tools with the C++ x64 tools, CMake,
+Git for Windows and Python 3; everything else is downloaded at pinned versions and checked against SHA-256 sums written in
+the script: LLVM (clang-cl, used instead of `C:\Program Files\LLVM` through `AM_LLVM`, so a newer Visual Studio library never
+meets an older clang), NASM, Ninja, WiX 3.11, the JetBrains Runtime (JDK 21), Android's
 `android.jar` (only to compile against), Meson, Skia at the commit in `../tools/build_skia.sh` with `../tools/skia-patches`
 and the args in `skia-args.gn` (gn built from source at the commit in `../tools/build_gn.sh`), and FFamp's libraries
 through FFamp's `build_windows.sh`. Downloads, tools, Skia and the libraries go to `-Work` (default `build/windows`) and are
