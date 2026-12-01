@@ -37,7 +37,8 @@ reused by later runs while their pins stay the same.
 
 `.\windows\ci_build.ps1` makes the app folder (`pc/build/compose/binaries/main/app/AbsentMotion`) and, in
 `pc/build/compose/binaries/main/windows`, `AbsentMotion-<version>-windows-x64.msi`, `-windows-x64-setup.exe` and
-`-windows-x64.ampack`. `-Step libraries` stops after Skia and FFamp's libraries, `-Step app` after the app folder, and
+`-windows-x64.ampack`. `-Step skia` builds only Skia, `-Step libraries` only FFamp's libraries (their quiet commands' output
+goes to `ffamp-libraries.log` in `-Work`, and its end is printed if one fails), `-Step app` stops after the app folder, and
 `-Step installers` packs the installers from an existing app folder (`-App`), so signed programs can be put into the folder
 first. The MSI is made from the app folder with `jpackage --app-image`, with the same options `gradlew packageMsi` uses.
 

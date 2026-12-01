@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('all', 'libraries', 'app', 'installers')][string]$Step = 'all',
+    [ValidateSet('all', 'skia', 'libraries', 'app', 'installers')][string]$Step = 'all',
     [string]$Work = '',
     [string]$App = '',
     [string]$Out = '',
@@ -153,9 +153,22 @@ function FFampLibraries {
     if (Test-Path $deps) { Remove-Item -Recurse -Force $deps }
     $sources = Join-Path $Work 'ffamp-sources'
     $lf = Join-Path $Work 'build_windows.sh'
-    [IO.File]::WriteAllText($lf, $text)
+    $log = Join-Path $Work 'ffamp-libraries.log'
+    Remove-Item $log -ErrorAction SilentlyContinue
+    [IO.File]::WriteAllText($lf, ($text -replace '>/dev/null', ">>'$($log -replace '\\', '/')' 2>&1"))
     $env:JOBS = "$Jobs"
-    Run $bash ($lf -replace '\\', '/') ($deps -replace '\\', '/') ($sources -replace '\\', '/')
+    $env:PIP_DISABLE_PIP_VERSION_CHECK = '1'
+    & $bash -x ($lf -replace '\\', '/') ($deps -replace '\\', '/') ($sources -replace '\\', '/') | Out-Host
+    if ($LASTEXITCODE -ne 0) {
+        $code = $LASTEXITCODE
+        Say "FFamp's build_windows.sh stopped with exit code $code; the last lines of the quiet commands' output:"
+        Get-Content $log -Tail 80 -ErrorAction SilentlyContinue | Out-Host
+        Get-ChildItem -Recurse -File $sources -Include meson-log.txt, config.log -ErrorAction SilentlyContinue | Sort-Object LastWriteTime | Select-Object -Last 1 | ForEach-Object {
+            Say "the end of $($_.FullName):"
+            Get-Content $_.FullName -Tail 60 | Out-Host
+        }
+        throw "FFamp's build_windows.sh failed with exit code $code"
+    }
     Remove-Item -Recurse -Force $sources
     Set-Content (Join-Path $deps '.am-stamp') $stamp
     $deps
@@ -203,7 +216,8 @@ function Installers {
     Get-ChildItem $Out | ForEach-Object { Say ('{0} {1}' -f $_.Name, $_.Length) }
 }
 
-if ($Step -eq 'libraries') { Skia | Out-Null; FFampLibraries | Out-Null }
+if ($Step -eq 'skia') { Skia | Out-Null }
+if ($Step -eq 'libraries') { FFampLibraries | Out-Null }
 if ($Step -in 'all', 'app') { AppFolder }
 if ($Step -in 'all', 'installers') { Installers }
 Say 'done'
