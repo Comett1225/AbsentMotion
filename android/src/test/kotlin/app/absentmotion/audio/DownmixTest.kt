@@ -17,6 +17,10 @@ class DownmixTest {
         assertArrayEquals(scaled(1 + 3 * c, 1f, 0f, 0f, 1f, c, c, 0f, 0f, c, 0f, 0f, c, c, 0f, 0f, c), downmixGains(8, 0), 1e-6f)
     }
 
+    @Test fun sevenChannelsAreSixPointOneWithSideSurroundsLikeFfmpeg() {
+        assertArrayEquals(scaled(1.5f + 2 * c, 1f, 0f, 0f, 1f, c, c, 0f, 0f, 0.5f, 0.5f, c, 0f, 0f, c), downmixGains(7, 0), 1e-4f)
+    }
+
     @Test fun quadHasNoCentreAndAReportedMaskWins() {
         assertArrayEquals(scaled(1 + c, 1f, 0f, 0f, 1f, c, 0f, 0f, c), downmixGains(4, 0), 1e-6f)
         assertArrayEquals(floatArrayOf(1f, 0f, 0f, 1f, 0f, 0f), downmixGains(3, 0x4 or 0x8 or 0x20), 0f)

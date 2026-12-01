@@ -3,6 +3,7 @@ package app.absentmotion.ui.home
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -64,6 +65,7 @@ internal sealed interface HelpBlock {
     class Picture(val src: String, val alt: String, val width: Int, val height: Int) : HelpBlock
     class Item(val text: AnnotatedString, val marker: String) : HelpBlock
     class Row(val cells: List<AnnotatedString>, val head: Boolean) : HelpBlock
+    class Systems(val choices: List<Pair<String, String>>) : HelpBlock
 }
 
 private val Tag = Regex("<(/?)([a-zA-Z0-9]+)([^>]*)>")
@@ -74,6 +76,10 @@ private val AltAttr = Regex("alt=\"([^\"]*)\"")
 private val WidthAttr = Regex("width=\"(\\d+)\"")
 private val HeightAttr = Regex("height=\"(\\d+)\"")
 private val Skipped = setOf("head", "header", "nav", "script", "style", "svg")
+private val ForSystem = Regex("class=\"(?:keys|for) (mac|pc)\"")
+private val SystemChoice = Regex("<input[^>]*value=\"(\\w+)\"[^>]*><label[^>]*>([^<]*)</label>")
+
+internal fun deskSystem(): String = when { app.absentmotion.desk.DeskOs.mac -> "mac"; app.absentmotion.desk.DeskOs.windows -> "windows"; else -> "linux" }
 
 private val NamedEntities = mapOf(
     "nbsp" to " ", "amp" to "&", "lt" to "<", "gt" to ">", "quot" to "\"", "apos" to "'", "rarr" to "→", "larr" to "←", "middot" to "·",
@@ -96,7 +102,7 @@ internal fun helpTarget(page: String, target: String): String? {
     return runCatching { URI(if (folder.isEmpty()) "/" else "/$folder/").resolve(URI.create(target.replace(" ", "%20"))).path.removePrefix("/") }.getOrNull()
 }
 
-internal fun helpBlocks(html: String, link: SpanStyle, open: (String) -> Unit): List<HelpBlock> {
+internal fun helpBlocks(html: String, link: SpanStyle, open: (String) -> Unit, system: String = deskSystem()): List<HelpBlock> {
     val out = ArrayList<HelpBlock>()
     var skip = 0
     var skipName = ""
@@ -145,6 +151,21 @@ internal fun helpBlocks(html: String, link: SpanStyle, open: (String) -> Unit): 
             if (name == skipName) skip += if (closing) -1 else 1
             continue
         }
+        if (!closing && name == "div" && "os-pick" in attrs) {
+            if (before.isNotBlank() || started) text(before)
+            flush()
+            out += HelpBlock.Systems(SystemChoice.findAll(source.substring(at, source.indexOf("</div>", at).takeIf { it >= 0 } ?: source.length)).map { it.groupValues[1] to entities(it.groupValues[2]) }.toList())
+            skip = 1
+            skipName = name
+            continue
+        }
+        val only = ForSystem.find(attrs)?.groupValues?.get(1)
+        if (!closing && (name == "span" || name == "div") && only != null && (only == "mac") != (system == "mac")) {
+            if (before.isNotBlank() || started) text(before)
+            skip = 1
+            skipName = name
+            continue
+        }
         if (!closing && name in Skipped || !closing && name == "details" && "toc" in attrs) {
             if (before.isNotBlank() || started) text(before)
             skip = 1
@@ -178,7 +199,7 @@ internal fun helpBlocks(html: String, link: SpanStyle, open: (String) -> Unit): 
             "ul", "ol" -> if (closing) { flush(); if (lists.isNotEmpty()) lists.removeAt(lists.lastIndex) } else { flush(); lists += (name == "ol") to 0 }
             "strong", "b" -> if (closing) { if (styles.isNotEmpty()) { buffer.pop(); styles.removeAt(styles.lastIndex) } } else { buffer.pushStyle(SpanStyle(fontWeight = FontWeight.Bold)); styles += 1 }
             "em", "i" -> if (closing) { if (styles.isNotEmpty()) { buffer.pop(); styles.removeAt(styles.lastIndex) } } else { buffer.pushStyle(SpanStyle(fontStyle = FontStyle.Italic)); styles += 1 }
-            "code", "kbd" -> if (closing) { if (styles.isNotEmpty()) { buffer.pop(); styles.removeAt(styles.lastIndex) } } else { buffer.pushStyle(SpanStyle(fontFamily = FontFamily.Monospace, background = Am.HomePanel)); styles += 1 }
+            "code", "kbd" -> if (closing) { if (styles.isNotEmpty()) { buffer.pop(); styles.removeAt(styles.lastIndex) } } else { buffer.pushStyle(if (name == "kbd") SpanStyle(fontWeight = FontWeight.SemiBold, background = Am.HomePanel) else SpanStyle(fontFamily = FontFamily.Monospace, background = Am.HomePanel)); styles += 1 }
             "span" -> if (!closing && kind == "li" && started) { buffer.append("\n"); buffer.pushStyle(SpanStyle(color = Am.HomeMid, fontSize = 13.sp)); styles += 1 } else if (closing && styles.isNotEmpty() && kind == "li") { buffer.pop(); styles.removeAt(styles.lastIndex) }
             "a" -> if (closing) { if (links > 0) { buffer.pop(); links-- } } else {
                 val target = Href.find(attrs)?.groupValues?.get(1)
@@ -192,7 +213,7 @@ internal fun helpBlocks(html: String, link: SpanStyle, open: (String) -> Unit): 
 }
 
 @Composable
-internal fun DeskHelpPage() = DeskHelpReader("index.html", null, {})
+internal fun DeskHelpPage(start: String = "index.html") = DeskHelpReader(start, null, {})
 
 @Composable
 private fun HelpPicture(file: File?, block: HelpBlock.Picture) {
@@ -211,9 +232,11 @@ private fun HelpPicture(file: File?, block: HelpBlock.Picture) {
 internal fun DeskHelpReader(start: String, onTitle: ((String) -> Unit)?, onClose: () -> Unit) {
     val links = LocalUriHandler.current
     val tag = remember { app.absentmotion.desk.Strings.loaded.tag }
-    val history = remember { mutableStateListOf(start) }
+    val trail = if (onTitle == null && start != "index.html") listOf("index.html", start) else listOf(start)
+    val history = remember { mutableStateListOf(*trail.toTypedArray()) }
     var anchor by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(start) { if (history.last() != start) { history.clear(); history += start } }
+    var system by remember { mutableStateOf(deskSystem()) }
+    LaunchedEffect(start) { if (history.last() != start) { history.clear(); history += trail } }
     val page = history.last()
     DeskBack.Handler(onTitle == null && history.size > 1) { history.removeAt(history.lastIndex) }
     val root = remember { android.content.AssetManager.root().resolve("help") }
@@ -232,12 +255,13 @@ internal fun DeskHelpReader(start: String, onTitle: ((String) -> Unit)?, onClose
         }
     }
     val linkStyle = remember { SpanStyle(color = Am.HomeAccent, textDecoration = TextDecoration.Underline) }
-    val blocks by produceState<List<HelpBlock>?>(null, page) {
-        value = null
-        value = withContext(Dispatchers.IO) { fileFor(page)?.let { runCatching { helpBlocks(it.readText(), linkStyle, open) }.getOrNull() } ?: emptyList() }
+    val loaded by produceState<Pair<String, List<HelpBlock>>?>(null, page, system) {
+        if (value?.first != page) value = null
+        value = page to withContext(Dispatchers.IO) { fileFor(page)?.let { runCatching { helpBlocks(it.readText(), linkStyle, open, system) }.getOrNull() } ?: emptyList() }
     }
+    val blocks = loaded?.second
     val list = rememberLazyListState()
-    LaunchedEffect(blocks, anchor) {
+    LaunchedEffect(loaded?.first, anchor) {
         val shown = blocks ?: return@LaunchedEffect
         val index = anchor?.let { a -> shown.indexOfFirst { it is HelpBlock.Heading && it.id == a } }?.takeIf { it >= 0 }
         list.scrollToItem(index ?: 0)
@@ -279,6 +303,7 @@ internal fun DeskHelpReader(start: String, onTitle: ((String) -> Unit)?, onClose
                             Text(block.marker, Modifier.width(24.dp), color = Am.HomeMid, fontSize = 14.sp, lineHeight = 21.sp)
                             Text(block.text, Modifier.weight(1f), color = Am.HomeInk, fontSize = 14.sp, lineHeight = 21.sp)
                         }
+                        is HelpBlock.Systems -> SystemTabs(block.choices, system) { system = it }
                         is HelpBlock.Row -> Row(
                             Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(if (block.head) Am.HomePanel else Am.HomeBg).padding(horizontal = 10.dp, vertical = 7.dp),
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -288,6 +313,21 @@ internal fun DeskHelpReader(start: String, onTitle: ((String) -> Unit)?, onClose
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun SystemTabs(choices: List<Pair<String, String>>, chosen: String, choose: (String) -> Unit) {
+    val shape = RoundedCornerShape(10.dp)
+    Row(Modifier.height(40.dp).background(Am.HomeBg, shape).border(1.dp, Am.HomeLine, shape).padding(3.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        for ((value, name) in choices) {
+            val selected = value == chosen
+            Box(
+                Modifier.height(34.dp).clip(RoundedCornerShape(8.dp)).background(if (selected) Am.Navy else Color.Transparent).then(if (selected) Modifier else Modifier.deskPress(8.dp))
+                    .clickable { choose(value) }.padding(horizontal = 16.dp),
+                Alignment.Center,
+            ) { Text(name, color = if (selected) Am.OnNavy else Am.Navy, fontSize = 14.sp, fontWeight = FontWeight.Medium) }
         }
     }
 }

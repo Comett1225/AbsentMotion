@@ -2,8 +2,6 @@ package app.absentmotion.desk
 
 import app.absentmotion.ui.home.DeviceSend
 import app.absentmotion.ui.home.DeviceSendHost
-import app.absentmotion.ui.home.FfampOffer
-import app.absentmotion.ui.home.FfampOfferDialog
 import android.content.Desk
 import android.net.Uri
 import android.widget.Toast
@@ -173,7 +171,9 @@ class DeskAppState {
     private val background = MainScope()
     val migration by lazy { EffectMigration.read(context) }
 
-    fun openSettings(page: SettingsPage = SettingsPage.Editor) { settingsPage = page; settingsOpen = true }
+    var helpPage = "index.html"
+
+    fun openSettings(page: SettingsPage = SettingsPage.Editor, help: String = "index.html") { settingsPage = page; helpPage = help; settingsOpen = true }
 
     suspend fun startup() {
         RecoveryHandler.install(recovery) { editor?.let { it.projectId to it.project.toXml() } }
@@ -621,13 +621,10 @@ private fun DeskContent(app: DeskAppState, scale: Float) {
             app.historyFor?.let { (id, title, damaged) ->
                 VersionHistory(app.store, id, title, app.engine, onRestore = { v -> scope.launch { app.restoreVersion(id, v) } }, damaged = damaged) { app.historyFor = null }
             }
-            if (app.settingsOpen) DeskSettings(app.settings, app.settingsPage, onClose = { app.settingsOpen = false }, onRestored = { app.projectsChanged++ })
+            if (app.settingsOpen) DeskSettings(app.settings, app.settingsPage, onClose = { app.settingsOpen = false }, onRestored = { app.projectsChanged++ }, help = app.helpPage)
             app.recovered?.takeIf { open == null }?.let { offer -> DeskRecovery(offer, { scope.launch { app.answerRecovery(offer, it) } }) { app.recovered = null } }
             whatsNew?.takeIf { open == null && first == null && !app.opening && app.editingTemplate == null && app.exportingFromList == null && PresetSharing.preset == null && app.recovered == null && !app.settingsOpen }?.let { notes ->
                 WhatsNewDialog(notes) { whatsNew = null; WhatsNewNotes.seen(context, app.settings) }
-            }
-            if (whatsNew == null && open == null && first == null && !app.opening && app.editingTemplate == null && app.exportingFromList == null && PresetSharing.preset == null && app.recovered == null && !app.settingsOpen && FfampOffer.pending(app.settings)) {
-                FfampOfferDialog(app.settings)
             }
             if (app.saveFailed && open != null) DeskSaveFailed(app)
             if (app.quitAsk) DeskQuitAsk(app)
@@ -645,7 +642,7 @@ private fun DeskContent(app: DeskAppState, scale: Float) {
     ) {
         TutorialHost(
             open, app.store, app.settings,
-            homeFree = open == null && firstRun == null && !app.opening && app.editingTemplate == null && app.exportingFromList == null && PresetSharing.preset == null && app.recovered == null && app.imported.isEmpty() && !app.settingsOpen && Updates.answer == null && whatsNew == null && !FfampOffer.pending(app.settings),
+            homeFree = open == null && firstRun == null && !app.opening && app.editingTemplate == null && app.exportingFromList == null && PresetSharing.preset == null && app.recovered == null && app.imported.isEmpty() && !app.settingsOpen && Updates.answer == null && whatsNew == null,
             onOpen = { id -> run { app.openNow(id) } }, onCloseEditor = { scope.launch { app.closeEditor() } }, onChanged = { app.projectsChanged++ },
         )
     }

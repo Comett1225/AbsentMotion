@@ -1,7 +1,7 @@
 {
  "id": "deepglow",
  "name": "Deep Glow",
- "category": "stylize",
+ "category": "color",
  "since": "5.0.0",
  "description": "A rich, bright glow that spreads far: a hot core near the layer that fades smoothly into a wide, soft haze.",
  "params": [

@@ -1,10 +1,7 @@
 {
  "id": "turbulence",
  "name": "Turbulence",
- "category": "noise",
- "also": [
-  "procedural"
- ],
+ "category": "procedural",
  "since": "3.0.0",
  "description": "Fills the opaque parts of the layer with smooth fractal noise, for clouds, smoke or a brightness map.",
  "params": [

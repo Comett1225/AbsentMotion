@@ -1,7 +1,7 @@
 {
  "id": "outline",
  "name": "Outline",
- "category": "stylize",
+ "category": "drawing",
  "since": "5.3.0",
  "native": true,
  "description": "Draws a solid outline of Color around the outside of the layer's shape, Width pixels wide.",

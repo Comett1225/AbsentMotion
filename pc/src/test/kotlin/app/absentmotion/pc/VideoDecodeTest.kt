@@ -2,7 +2,7 @@ package app.absentmotion.pc
 
 import app.absentmotion.desk.DeskMedia
 import app.absentmotion.pc.engine.DesktopNative
-import app.absentmotion.pc.engine.FfmpegVideoSource
+import app.absentmotion.FfmpegVideoSource
 import app.absentmotion.pc.engine.NativeVideoSource
 import org.junit.Assume.assumeTrue
 import org.junit.Test
@@ -25,11 +25,10 @@ class VideoDecodeTest {
             assertEquals(null, DesktopNative.setScene(handle, sceneXml(file, 1280, 720).replace("id=\"1\"", "id=\"4\"")))
             fun still() = checkNotNull(DesktopNative.still(handle, 0.0, 64, 36, true))
             val blank = still()
-            val stale = listOf(false, true).mapNotNull { ffamp ->
+            val stale = listOf("FFamp").mapNotNull { decoder ->
                 var pending: ByteArray? = null
                 for (attempt in 1..4) {
-                    NativeVideoSource(file, ffamp).use { source ->
-                        assertEquals(ffamp, source.ffamp)
+                    NativeVideoSource(file).use { source ->
                         for ((index, time) in listOf(4_500_000L, 3_000_000L, 1_500_000L).withIndex()) {
                             assertEquals(1, source.showLayer(handle, uri, index + 1L, time, true))
                         }
@@ -42,7 +41,6 @@ class VideoDecodeTest {
                     }
                     if (pending != null) break
                 }
-                val decoder = if (ffamp) "FFamp" else "FFmpeg"
                 if (blank.contentEquals(checkNotNull(pending) { "$decoder decoded before the zero-wait call returned" })) null else decoder
             }
             assertEquals("Decoders that showed the old segment", emptyList<String>(), stale)
@@ -64,7 +62,7 @@ class VideoDecodeTest {
   <media uri="${clip.absolutePath}" type="video/mp4" orientation="0" duration="8000000" width="1280" height="720" />
 $layers
 </scene>"""
-        val black = listOf(false, true).associateWith { ffamp ->
+        val black = listOf(true).associateWith { _ ->
             val engine = app.absentmotion.engine.EngineThread(0xff000000.toInt())
             try {
                 engine.setScene(app.absentmotion.model.Scene.parse(xml))
@@ -72,7 +70,7 @@ $layers
                 kotlinx.coroutines.runBlocking { engine.awaitMedia() }
                 @Suppress("UNCHECKED_CAST")
                 val videos = app.absentmotion.engine.EngineThread::class.java.getDeclaredField("videos").apply { isAccessible = true }.get(engine) as HashMap<String, AutoCloseable>
-                videos.put(clip.absolutePath, NativeVideoSource(clip, ffamp))?.close()
+                videos.put(clip.absolutePath, NativeVideoSource(clip))?.close()
                 fun view(k: Int) = engine.setView(app.absentmotion.engine.PreviewView(k * 1000 / 30, 0.5f, 0f, 0f, handles = 0))
                 val first = view(0)
                 while (engine.rendered.value.serial < first || engine.pixelAt(0.5f, 0.5f)?.and(0xffffff) == 0) Thread.sleep(1)
@@ -88,7 +86,7 @@ $layers
                 engine.close()
             }
         }
-        assertEquals(mapOf(false to 0, true to 0), black)
+        assertEquals(mapOf(true to 0), black)
     }
 
     internal fun sceneXml(file: File, w: Int, h: Int) = """<?xml version='1.0' encoding='UTF-8' ?>
@@ -315,7 +313,7 @@ $layers
 
     private fun av1Child(mode: String, file: File, env: Map<String, String>): String {
         val java = File(System.getProperty("java.home"), "bin/java").path
-        val builder = ProcessBuilder(java, "-cp", System.getProperty("java.class.path"), "-Dam.native=${System.getProperty("am.native")}", "-Dam.mediaReader=${System.getProperty("am.mediaReader")}", "-Dam.ffmpeg=${app.absentmotion.Judge.ffmpeg}", "-Dam.ffprobe=${app.absentmotion.Judge.ffprobe}",
+        val builder = ProcessBuilder(java, "-cp", System.getProperty("java.class.path"), "-Dam.native=${System.getProperty("am.native")}", "-Dam.ffmpeg=${app.absentmotion.Judge.ffmpeg}", "-Dam.ffprobe=${app.absentmotion.Judge.ffprobe}",
             "-Djava.awt.headless=true", "-Dskiko.renderApi=SOFTWARE", "-Dskiko.data.path=${System.getProperty("skiko.data.path")}", "-Dam.assets=${System.getProperty("am.assets")}", "app.absentmotion.pc.Av1Child", mode, file.absolutePath)
         builder.environment().putAll(env)
         val process = builder.redirectErrorStream(true).start()

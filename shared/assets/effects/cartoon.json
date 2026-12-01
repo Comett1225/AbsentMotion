@@ -1,7 +1,7 @@
 {
  "id": "cartoon",
  "name": "Cartoon",
- "category": "stylize",
+ "category": "drawing",
  "since": "5.3.0",
  "description": "Flattens the colors into a few bands and draws outlines where the picture changes sharply. Strength sets how many edges get an outline.",
  "params": [

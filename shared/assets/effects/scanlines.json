@@ -1,7 +1,7 @@
 {
  "id": "scanlines",
  "name": "Scanlines",
- "category": "stylize",
+ "category": "procedural",
  "description": "Adds horizontal scanlines for a CRT monitor effect with optional vertical rolling.",
  "params": [
   {

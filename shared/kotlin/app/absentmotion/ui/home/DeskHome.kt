@@ -206,6 +206,7 @@ internal fun DeskHome(
     }
 
     Box(Modifier.fillMaxSize().background(Am.HomeBg)) {
+        if (app.absentmotion.platform.PlatformFeatures.desktop) HomePicture(settings)
         Column(Modifier.fillMaxSize()) {
             DeskHeader(section, { section = it; if (it == DeskSection.Templates) selected = null; if (it != DeskSection.Tools) customizingTools = false }, search, { search = it }, templates = section == DeskSection.Templates, newProject, import, onSettings, settings, onImportLink)
             Box(Modifier.weight(1f).fillMaxWidth().then(drop), Alignment.TopCenter) {
@@ -674,4 +675,25 @@ private fun DeskRename(title: String, onDone: (String) -> Unit, onDismiss: () ->
             DeskButton(stringResource(R.string.done), done, primary = true, minWidth = 92.dp)
         }
     }
+}
+
+private var homePictureCache: Pair<java.io.File, ImageBitmap>? = null
+
+@Composable
+internal fun rememberHomePicture(settings: AppSettings): ImageBitmap? {
+    val file = settings.homePicture
+    val picture = remember(file) { mutableStateOf(homePictureCache?.takeIf { it.first == file }?.second) }
+    LaunchedEffect(file) {
+        if (file == null) homePictureCache = null
+        if (file == null || picture.value != null) return@LaunchedEffect
+        picture.value = withContext(Dispatchers.IO) { runCatching { BitmapFactory.decodeFile(file.path)?.asImageBitmap() }.getOrNull() }
+            ?.also { homePictureCache = file to it }
+    }
+    return picture.value
+}
+
+@Composable
+private fun HomePicture(settings: AppSettings) {
+    val picture = rememberHomePicture(settings) ?: return
+    Image(picture, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, alpha = settings.homePictureOpacity / 100f, filterQuality = androidx.compose.ui.graphics.FilterQuality.Medium)
 }

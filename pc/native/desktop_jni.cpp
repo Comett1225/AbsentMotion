@@ -125,6 +125,7 @@ struct Desktop {
             context->submit(GrSyncCpu::kYes);
             context->checkAsyncWorkCompletion();
         }
+        if (lost()) return false;
         const size_t row = (size_t)read->width * 4;
         if (!out || !read->pixels || read->pixels->count() != 1 || read->pixels->rowBytes(0) < row ||
             (int64_t)e->GetArrayLength(out) < (int64_t)row * read->height) return false;
@@ -134,8 +135,9 @@ struct Desktop {
         else for (int y = 0; y < read->height; ++y) e->SetByteArrayRegion(out, (jsize)(y * row), (jsize)row, from + y * stride);
         return true;
     }
+    bool lost() const { return gpu && gpu->context() && gpu->context()->abandoned(); }
     bool offscreen(int width, int height, bool premultiplied, const std::function<void(SkCanvas*)>& paint, std::vector<uint8_t>* rgba) {
-        if (width <= 0 || height <= 0) return false;
+        if (width <= 0 || height <= 0 || lost()) return false;
         auto info = SkImageInfo::Make(width, height, kRGBA_8888_SkColorType, kPremul_SkAlphaType, SkColorSpace::MakeSRGB());
         auto s = surface(info);
         if (!s) return false;
@@ -243,6 +245,7 @@ JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM*, void*) {
 JNIEXPORT jlong JNICALL JNI(create)(JNIEnv*, jobject) { return reinterpret_cast<jlong>(new Desktop()); }
 JNIEXPORT jint JNICALL JNI(gpuState)(JNIEnv*, jobject) { return DesktopGpuState.load(); }
 JNIEXPORT void JNICALL JNI(useSoftware)(JNIEnv*, jobject) { SoftwareOnly.store(true); }
+JNIEXPORT jboolean JNICALL JNI(gpuLost)(JNIEnv*, jobject, jlong h) { return ptr(h)->lost(); }
 JNIEXPORT jstring JNICALL JNI(gpuName)(JNIEnv* e, jobject) {
     std::lock_guard<std::mutex> lock(GpuNameLock);
     return e->NewStringUTF(GpuName.c_str());

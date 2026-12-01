@@ -1,6 +1,7 @@
 package app.absentmotion
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.media.MediaFormat
 import android.net.Uri
 import app.absentmotion.ffamp.FfampPcm
@@ -14,6 +15,7 @@ import app.absentmotion.media.DesktopFrameInput
 import app.absentmotion.media.FfampReaders
 import app.absentmotion.media.FrameGrabber
 import app.absentmotion.media.Yuv
+import app.absentmotion.media.ffampChosen
 import app.absentmotion.media.ffampOrSystem
 import app.absentmotion.media.ffampRescues
 import app.absentmotion.media.pickFfamp
@@ -83,6 +85,15 @@ class FfampFallbackTest {
         assertEquals(1, probes)
         assertFalse(ffampRescues(known, "audio/\nfile:///a.avi\n2", { probes++; true }) { true })
         assertEquals(2, probes)
+    }
+
+    @Test fun ffampReadsUnlessStandardWasChosen() {
+        fun saved(vararg values: Pair<String, Boolean>) = java.lang.reflect.Proxy.newProxyInstance(javaClass.classLoader, arrayOf(SharedPreferences::class.java)) { _, method, args ->
+            if (method.name == "getBoolean") values.toMap()[args[0]] ?: args[1] else error(method.name)
+        } as SharedPreferences
+        assertTrue(ffampChosen(saved()))
+        assertTrue(ffampChosen(saved("mediaFfamp" to true)))
+        assertFalse(ffampChosen(saved("mediaFfamp" to false)))
     }
 
     @Test fun theMediaReaderSettingUsesFfampWithoutProbing() {

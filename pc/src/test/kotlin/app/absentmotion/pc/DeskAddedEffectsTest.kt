@@ -73,14 +73,14 @@ class DeskAddedEffectsTest {
 
                     onNodeWithText(Strings.get(R.string.added_effect_card)).performClick()
                     waitUntil(timeoutMillis = 10_000) {
-                        onAllNodesWithText(Strings.get(R.string.added_effect_question)).fetchSemanticsNodes().isNotEmpty()
+                        onAllNodesWithText(Strings.get(R.string.added_effect_pack_question)).fetchSemanticsNodes().isNotEmpty()
                     }
-                    onNodeWithText(Strings.get(R.string.added_effect_question)).assertIsDisplayed()
+                    onNodeWithText(Strings.get(R.string.added_effect_pack_question)).assertIsDisplayed()
                     onNodeWithText(Strings.get(R.string.added_effect_works)).assertIsDisplayed()
                     onNodeWithText(Strings.get(R.string.added_effect_does_not_work)).assertIsDisplayed()
                     val stored = File(app.context.filesDir, "effects-added/a-painter.sample-tint.json")
                     assertFalse(stored.exists())
-                    onNodeWithText(Strings.get(R.string.added_effect_add)).performClick()
+                    onNodeWithText(Strings.get(R.string.added_effect_pack_add)).performClick()
                     waitUntil(timeoutMillis = 10_000) { onAllNodesWithText("A Painter").fetchSemanticsNodes().size == 1 && stored.isFile }
                     onNodeWithText("Sample Tint").assertDoesNotExist()
                     onNodeWithText("A Painter").performClick()

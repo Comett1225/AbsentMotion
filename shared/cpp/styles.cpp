@@ -592,9 +592,13 @@ void DrawOne(SkCanvas* canvas, const std::vector<Layer>& siblings, const Layer& 
 void DrawList(SkCanvas* canvas, const std::vector<Layer>& layers, int width, int height, bool top, double timeMs,
               const MediaPictures& pictures);
 
+double DrawnTime(const Layer& group, double timeMs) {
+    return NestedTime(group, std::max((double)group.startTime, std::min(timeMs, (double)group.endTime)));
+}
+
 void DrawGroup(SkCanvas* canvas, const Layer& l, double timeMs, const MediaPictures& pictures) {
     canvas->translate(-l.innerWidth / 2.0f, -l.innerHeight / 2.0f);
-    const double inner = NestedTime(l, timeMs);
+    const double inner = DrawnTime(l, timeMs);
     if (inner < 0) return;
     struct Context {
         const Scene* previous;
@@ -1467,14 +1471,33 @@ struct FrozenScope {
     ~FrozenScope() { gFrozen = saved; }
 };
 
-float Reach(const std::vector<Layer>& siblings, const Layer& l, double timeMs, double open) {
-    const SkRect box = ShapePath(l, l.localTime(timeMs)).getBounds();
-    const SkMatrix from = SiblingMatrix(siblings, l, timeMs - open / 2), to = SiblingMatrix(siblings, l, timeMs + open / 2);
+float Moved(const SkRect& box, const SkMatrix& from, const SkMatrix& to) {
     SkPoint points[5];
     box.toQuad(points);
     points[4] = box.center();
     float most = 0;
     for (const SkPoint& p : points) most = std::max(most, (to.mapPoint(p) - from.mapPoint(p)).length());
+    return most;
+}
+
+float ContentMoved(const Layer& group, double a, double b, const SkMatrix& placed, int depth) {
+    float most = 0;
+    if (group.kind != "embedScene" || depth >= kMaxParentDepth) return most;
+    const double ia = DrawnTime(group, a), ib = DrawnTime(group, b);
+    if (ia < 0 || ib < 0) return most;
+    const SkMatrix inside = SkMatrix::Concat(placed, SkMatrix::Translate(-group.innerWidth / 2.0f, -group.innerHeight / 2.0f));
+    for (const Layer& c : group.inner()) {
+        ShutterBlur own;
+        if (c.kind == "nullobj" || c.kind == "camera" || c.kind == "light" || !(c.activeAt(ia) || c.activeAt(ib)) || ShutterBlurOf(c, ia, &own)) continue;
+        const SkMatrix ca = SkMatrix::Concat(inside, SiblingMatrix(group.inner(), c, ia));
+        most = std::max({most, Moved(ShapePath(c, c.localTime(ia)).getBounds(), ca, SkMatrix::Concat(inside, SiblingMatrix(group.inner(), c, ib))), ContentMoved(c, ia, ib, ca, depth + 1)});
+    }
+    return most;
+}
+
+float Reach(const std::vector<Layer>& siblings, const Layer& l, double timeMs, double open) {
+    const SkMatrix from = SiblingMatrix(siblings, l, timeMs - open / 2), to = SiblingMatrix(siblings, l, timeMs + open / 2);
+    const float most = std::max(Moved(ShapePath(l, l.localTime(timeMs)).getBounds(), from, to), ContentMoved(l, timeMs - open / 2, timeMs + open / 2, from, 0));
     return std::isfinite(most) ? most : 0;
 }
 

@@ -64,7 +64,7 @@ private:
 
 int wmain(int argc, wchar_t** argv) {
     if (argc < 5) {
-        fwprintf(stderr, L"usage: ampack <app folder> <version> <setup stub> <output> [--xpress] [--payload-only]\n");
+        fwprintf(stderr, L"usage: ampack <app folder> <version> <setup stub> <output> [--xpress] [--payload-only] [--setup-from-app]\n");
         return 2;
     }
     try {
@@ -73,9 +73,11 @@ int wmain(int argc, wchar_t** argv) {
         std::wstring version = argv[2];
         DWORD algorithm = COMPRESS_ALGORITHM_LZMS;
         bool payloadOnly = false;
+        bool setupFromApp = false;
         for (int i = 5; i < argc; ++i) {
             if (std::wstring(argv[i]) == L"--xpress") algorithm = COMPRESS_ALGORITHM_XPRESS_HUFF;
             if (std::wstring(argv[i]) == L"--payload-only") payloadOnly = true;
+            if (std::wstring(argv[i]) == L"--setup-from-app") setupFromApp = true;
         }
         std::vector<Source> src;
         for (const auto& e : fs::recursive_directory_iterator(app)) {
@@ -88,8 +90,10 @@ int wmain(int argc, wchar_t** argv) {
         if (std::find_if(src.begin(), src.end(), [](const Source& s) { return _wcsicmp(s.rel.c_str(), L"AbsentMotion.exe") == 0; }) == src.end())
             Fail(L"the app folder has no AbsentMotion.exe");
         auto bundled = std::find_if(src.begin(), src.end(), [](const Source& s) { return _wcsicmp(s.rel.c_str(), kSetupName) == 0; });
-        if (bundled != src.end()) src.erase(bundled);
-        src.push_back({stub, kSetupName, (uint64_t)fs::file_size(stub)});
+        if (!setupFromApp || bundled == src.end()) {
+            if (bundled != src.end()) src.erase(bundled);
+            src.push_back({stub, kSetupName, (uint64_t)fs::file_size(stub)});
+        }
 
         std::vector<FileEntry> files;
         std::vector<ChunkEntry> chunks;

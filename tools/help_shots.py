@@ -238,7 +238,9 @@ class Device:
     def demo_mode(self):
         self.home()
         apply_step(self, {"tap": {"desc": "Settings"}})
-        apply_step(self, {"tap": "Projects and media"})
+        apply_step(self, {"tap": "Advanced settings"})
+        apply_step(self, {"swipe": [540, 1800, 540, 600], "quick": True})
+        apply_step(self, {"tap": "Advanced"})
         nodes = self.tree()
         label = find(nodes, "Demo Mode")
         if label is None:

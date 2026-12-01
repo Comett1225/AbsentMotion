@@ -87,13 +87,11 @@ class DeskCameraController(private val folder: File, private val scope: Coroutin
     private var slot = 0
     @Volatile private var session: CameraFeed? = null
     @Volatile private var generation = 0
-    private var encoder: List<String> = emptyList()
     private var target: File? = null
-    private var mode: CameraMode? = null
 
     fun open() {
         scope.launch {
-            val found = withContext(Dispatchers.IO) { encoder = MediaEngine.current.cameraEncoder(); MediaEngine.current.cameraDevices() }
+            val found = withContext(Dispatchers.IO) { MediaEngine.current.cameraDevices() }
             devices = found
             video = found.video.firstOrNull()
             audio = found.audio.firstOrNull()
@@ -104,7 +102,6 @@ class DeskCameraController(private val folder: File, private val scope: Coroutin
     fun choose(device: CameraDevice) {
         if (recording || busy) return
         video = device
-        mode = null
         scope.launch { begin(null) }
     }
 
@@ -119,8 +116,8 @@ class DeskCameraController(private val folder: File, private val scope: Coroutin
         if (generation != mine) return
         if (record == null) { phase = CameraPhase.Starting; frame = null; latest = null }
         try {
-            val input = CameraInput(chosen, if (record != null) audio else null, mode = mode)
-            session = MediaEngine.current.camera(input, record, encoder, { bytes -> if (generation == mine) show(bytes) }) { _, log ->
+            val input = CameraInput(chosen, if (record != null) audio else null)
+            session = MediaEngine.current.camera(input, record, { bytes -> if (generation == mine) show(bytes) }) { _, log ->
                 if (generation == mine && session?.stopping != true) scope.launch { fail(log, record != null) }
             }
         } catch (e: java.io.IOException) {
@@ -148,7 +145,6 @@ class DeskCameraController(private val folder: File, private val scope: Coroutin
     }
 
     private fun fail(log: String, wasRecording: Boolean) {
-        if (!wasRecording && mode == null && app.absentmotion.desk.DeskOs.mac) DeskCameraSource.macMode(log)?.let { mode = it; retry(); return }
         problem = log
         if (wasRecording) {
             recording = false

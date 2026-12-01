@@ -1,7 +1,7 @@
 {
  "id": "contourlines",
  "name": "Contour Lines",
- "category": "stylize",
+ "category": "drawing",
  "since": "3.0.0",
  "description": "Draws outline rings around the opaque parts of the layer, for stacked sticker or neon outlines.",
  "params": [

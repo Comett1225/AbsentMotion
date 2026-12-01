@@ -60,18 +60,25 @@ class EffectSearchTest {
         }
     }
 
-    @Test fun effectsAlsoShowInTheCategoryAlightMotionUses() {
-        val color = catalog.listed("color").map { it.key }
-        val other = catalog.listed("other").map { it.key }
-        for (key in listOf("lightglow", "softglow", "rays")) assertTrue(key, key in color && key in catalog.listed("stylize").map { it.key })
-        for (key in listOf("timequant", "parenthelper", "channelremap", "backdrop")) assertTrue(key, key in other)
-        assertTrue("sharpen" in catalog.listed("blur").map { it.key } && "pagecurl" in catalog.listed("3d").map { it.key })
-        assertEquals(1, catalog.search("Light Glow").count { it.key == "lightglow" })
-        val procedural = catalog.listed("procedural").map { it.key }
-        val opacity = catalog.listed("opacity").map { it.key }
-        assertEquals(23, procedural.size)
-        assertEquals(listOf("blink", "blockdissolve", "dissolve", "fade", "feather", "flicker", "pulseopacity"), opacity.sorted())
-        assertTrue("clouds" in procedural && "clouds" in catalog.listed("noise").map { it.key } && "lensflare" in procedural)
-        assertTrue(listOf("procedural", "opacity").all { it in catalog.categories.toMap() })
+    @Test fun everyEffectIsInOneOfAlightMotionsCategoriesInItsOrder() {
+        val text = File("../tools/alight_categories.json").readText()
+        val alight = JSONObject(text)
+        val rules = JSONObject(File("../shared/assets/effects/foreign.json").readText())
+        val names = Regex("""^ "([^"]+)": \[""", RegexOption.MULTILINE).findAll(text).map { it.groupValues[1] }.toList()
+        assertEquals(names, EffectCatalog.Categories.values.toList())
+        assertEquals(names, catalog.categories.take(names.size).map { it.second })
+        assertTrue(catalog.definitions.all { it.category in EffectCatalog.Categories && it.alsoIn.isEmpty() })
+        val keys = EffectCatalog.Categories.entries.associate { (key, name) -> name to key }
+        var count = 0
+        for (name in names) {
+            val effects = alight.getJSONArray(name)
+            for (i in 0 until effects.length()) {
+                val id = effects.getJSONArray(i).getString(1)
+                val key = rules.getJSONObject("com.alightcreative.$id").getString("to")
+                assertEquals("$name ${effects.getJSONArray(i).getString(0)}", keys[name], catalog.find("absent.$key")?.category)
+                count++
+            }
+        }
+        assertEquals(184, count)
     }
 }

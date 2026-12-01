@@ -309,6 +309,7 @@ private class DeskAppMenus(private val app: DeskAppState, private val scope: kot
     override fun importLink() { app.importLinkOpen = true }
     override fun closeProject() = app.closeSoon()
     override fun openHelp() = app.openSettings(SettingsPage.Help)
+    override fun openShortcuts() = app.openSettings(SettingsPage.Help, "keyboard-shortcuts.html")
     override fun openAbout() = app.openSettings(SettingsPage.About)
     override fun openCrashLogs() = app.openSettings(SettingsPage.Crash)
 }

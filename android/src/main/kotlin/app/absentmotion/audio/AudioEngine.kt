@@ -33,6 +33,8 @@ class AudioEngine(context: Context) {
 
     @Volatile var log = false
 
+    @Volatile var muted = false
+
     val mix = LiveMix()
 
     val level: Float get() = mix.master
@@ -116,6 +118,7 @@ class AudioEngine(context: Context) {
         session?.halt()
         listen(false)
         mix.master(0f, 0f)
+        mix.restart()
         main.removeCallbacks(releaseIdle)
         closeStreams()
     }
@@ -259,7 +262,8 @@ class AudioEngine(context: Context) {
         private fun mixBlock(out: FloatArray, t0: Double) {
             mixStreams(clips, out, BLOCK, t0, rate, quality, rack, ::stream)
             limiter.process(out, BLOCK)
-            mix.master(limiter.left, limiter.right)
+            mix.measure(out, BLOCK)
+            if (muted) out.fill(0f, 0, 2 * BLOCK)
         }
     }
 

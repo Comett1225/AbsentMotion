@@ -69,9 +69,9 @@ of the build: the app downloads each one the first time it is used.
 
 ## 5. Skia
 
-Skia is pinned to **branch `chrome/m156`, commit `95ee33d7ec7791ab9c071675710a14fe6408ae4f`**, plus one local patch
-(`tools/skia-patches/vulkan-dst-read-copy.patch`, which changes the Vulkan back end to copy the destination for
-blend modes).
+Skia is pinned to **branch `chrome/m156`, commit `95ee33d7ec7791ab9c071675710a14fe6408ae4f`**, plus two local patches
+(`tools/skia-patches/vulkan-dst-read-copy.patch` for Graphite and `vulkan-ganesh-dst-read-copy.patch` for Ganesh, which
+make the Vulkan back ends copy the destination for blend modes instead of reading it as an input attachment).
 
 ```
 tools/build_skia.sh
@@ -262,34 +262,38 @@ report outside the repository; `status`, `create`, `boot`, `run`, `stop` and `cl
 The desktop app compiles `shared/kotlin` with Compose Multiplatform (JDK 21) in its own Gradle build in `pc/`. The native
 library comes from `pc/native/CMakeLists.txt` plus the part for the running system (`macos/native/macos.cmake`,
 `windows/native/windows.cmake` or `linux/native/linux.cmake`); `pc`'s Gradle build runs `macos/build.sh`, `windows/build.ps1`
-or `linux/build.sh` for it. It needs Skia built for that system (section 5), FFmpeg's libraries and FFamp's codec
+or `linux/build.sh` for it. It needs Skia built for that system (section 5) and FFamp's codec
 libraries: `FFAMP_DEPS` points at the folder `third_party/FFamp/third_party/build_mac.sh`, `build_windows.sh` or
-`build_linux.sh` made (Linux x86_64 only for now; an arm64 Linux build leaves FFamp out), and on Windows and Linux NASM
-must be on `PATH` for the assembly of FFamp's H.264 decoder.
+`build_linux.sh` made (Linux x86_64 only for now), and on Windows and Linux NASM must be on `PATH` for the assembly of
+FFamp's H.264 decoder. The app reads, plays, exports and converts media with FFamp and has no FFmpeg; tests may use the
+`ffmpeg` and `ffprobe` programs on the build machine to make test files and judge results.
 
     cd pc
     ./gradlew run                    # start the app
     ./gradlew test                   # desktop tests
     ./gradlew createDistributable    # AbsentMotion.app / the Windows or Linux app folder
 
+**Windows.** `windows/ci_build.ps1` does all of this from a clean checkout, with every download pinned and checked against
+its SHA-256, and makes the MSI, the setup program and the `.ampack`; the GitHub Actions workflow `windows.yml` runs it and
+signs the result through SignPath. See `windows/README.md`.
+
 **Linux.** `linux/Dockerfile` is the build machine: Ubuntu 24.04 with Temurin 21.0.13, clang 18, CMake, Ninja, patchelf,
 `dpkg-deb`, Xvfb, Mesa's software Vulkan driver (so the tests also run the Vulkan path) and appimagetool 1.9.1 with the AppImage
 type 2 runtime; every download is checked against its SHA-256. Use it on a Mac with Docker (arm64 natively; x64 with
 `--platform linux/amd64`, much slower) or run the same steps on an Ubuntu 24.04 machine. Without the Android SDK, point
-`AM_ANDROID_API` at the `android-api.jar` that `./gradlew -p pc androidApiJar` makes where the SDK is installed. FFmpeg is the
-BtbN `linux64-gpl-shared-9.0` or `linuxarm64-gpl-shared-9.0` build (`THIRD_PARTY_NOTICES.md` has the file names and SHA-256),
-unpacked:
+`AM_ANDROID_API` at the `android-api.jar` that `./gradlew -p pc androidApiJar` makes where the SDK is installed:
 
     docker build -t am-linux linux
     docker run --rm -v "$PWD:/src" -w /src -e AM_ANDROID_API=/src/<android-api.jar> am-linux sh -c '
         linux/skia.sh &&
-        FFMPEG_PREFIX=/src/<ffmpeg> FFAMP_DEPS=/src/<FFamp libraries> ./gradlew -p pc test createDistributable packageDeb &&
+        FFAMP_DEPS=/src/<FFamp libraries> ./gradlew -p pc test createDistributable packageDeb &&
         linux/package.sh <version>'
 
 `linux/skia.sh` builds Skia with `linux/skia-args.gn` (Ganesh and Vulkan, no OpenGL, fontconfig, Skia's own FreeType) into
 `third_party/skia/out/linux-arm64` or `out/linux-x64` (about 175 MB; about 25 minutes in Docker on an Apple-silicon Mac).
-It needs the pinned Skia source with its dependencies and the patch, as `tools/build_skia.sh` leaves `third_party/skia` (or
-any such checkout through `SKIA_DIR`; the source can be read-only when `SKIA_OUT` points elsewhere).
+It needs the pinned Skia source with its dependencies, as `tools/build_skia.sh` leaves `third_party/skia` (or
+any such checkout through `SKIA_DIR`), and applies the patches in `tools/skia-patches` the same way that script does (the
+source can be read-only when `SKIA_OUT` points elsewhere and the patches are already applied).
 The native library links libstdc++ statically and `linux/native/glibc_compat.c` maps the C23 `strtol` and `scanf` names,
 `fmod` and `arc4random` that Ubuntu 24.04's headers pick to older glibc symbols, so the build needs only glibc 2.35 (Ubuntu
 22.04, Debian 12 or newer). `linux/package.sh` writes `pc/build/linux-release/AbsentMotion-<version>-linux-<arm64|x86_64>.deb`,
@@ -314,7 +318,7 @@ written to; `installMac` keeps making its own full archive in the installed copy
 
 **Timing tests.** `AM_TIMING=1 ./gradlew test --tests app.absentmotion.pc.ExportTimingTest` exports a 10-second 1080x1920
 scene (a video, a picture and four effects) and prints frames per second for each stage (engine drawing and read-back,
-pipe to FFmpeg, colour conversion, the hardware and the software encoder, the whole export) and the export screen's time
+hand-over to the encoder, colour conversion, the hardware and the software encoder, the whole export) and the export screen's time
 estimate; `AM_TIMING_SECONDS` shortens the scene and `AM_SOFTWARE_RENDER=1` draws on the CPU. `AM_TIMING=1 ./gradlew test
 --tests app.absentmotion.pc.FirstProjectTimingTest` opens two new projects from the home screen and prints the time to the
 editor's first frame (`AM_TIMING_PRELOAD=off` turns the background start-up preload off, `AM_TIMING_IDLE_MS` sets how long
@@ -327,8 +331,8 @@ class and method. Without any Vulkan driver the engine draws on the CPU, and fra
 blur smoothing and Datamosh fail (they need a GPU), so install `mesa-vulkan-drivers` for the tests and run them with
 `AM_VULKAN_CPU=1` (the engine skips a software Vulkan driver otherwise) and a UTF-8 locale (`LC_ALL=C.UTF-8`; without one, file
 names outside ASCII fail). Two sound tests need a
-real sound card and one AAC test expects the bit rate of the macOS and Windows encoders; FFmpeg's own `aac` encoder, the
-only one on Linux, writes far fewer bits for the quiet test clip.
+real sound card and one AAC test expects the bit rate of the macOS and Windows encoders; the AAC encoder on Linux writes far
+fewer bits for the quiet test clip.
 
 
 ## 10. Updating the desktop apps

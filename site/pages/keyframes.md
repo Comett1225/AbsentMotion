@@ -69,5 +69,5 @@ You do not have to build every animation by hand. These all write ordinary keyfr
 - **Animate** (round button at the bottom right of the preview): In, Out and Loop animations. See [Transitions and animations](@animations).
 - **Transitions** between two clips.
 - **Camera Moves** such as Push In and Orbit. See [Camera layers and 3D](@camera-3d).
-- Move effects such as Auto-Shake, Oscillate, Swing and Spin: see [Using effects](@effects-guide).
+- Move/Transform effects such as Auto-Shake, Oscillate, Swing and Spin: see [Using effects](@effects-guide).
 - **Presets** you saved from another layer.

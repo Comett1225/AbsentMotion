@@ -1,7 +1,7 @@
 {
  "id": "stroketaper",
  "name": "Stroke Taper",
- "category": "stylize",
+ "category": "drawing",
  "since": "3.0.0",
  "native": true,
  "description": "Thins strokes to a point: the pen and brush strokes of a freehand drawing, and the Stroke of lines and shapes (Frame & Shadow > Stroke). From nothing up to Start, and from End down to nothing. Squeeze makes the taper sharper.",

@@ -1,10 +1,7 @@
 {
  "id": "hexgrid",
  "name": "Hexagon Array",
- "category": "stylize",
- "also": [
-  "procedural"
- ],
+ "category": "procedural",
  "since": "4.3.0",
  "description": "Covers the layer with a lattice of hexagons filled with one to three colors, with soft edges and gaps between them.",
  "params": [

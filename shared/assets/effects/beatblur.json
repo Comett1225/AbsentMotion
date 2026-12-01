@@ -1,7 +1,7 @@
 {
  "id": "beatblur",
  "name": "Beat Blur",
- "category": "beat",
+ "category": "blur",
  "since": "4.4.0",
  "description": "Hits every beat with a zoom blur that clears as the beat fades. Select your music clip, open its menu and tap Mark Beats first; without beat marks it follows the BPM setting.",
  "params": [

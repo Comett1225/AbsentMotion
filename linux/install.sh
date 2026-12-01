@@ -49,7 +49,7 @@ if [ "$SOURCE" != "$TARGET" ]; then
     rm -rf "$TARGET"
     mv "$TARGET.new" "$TARGET"
 fi
-chmod 755 "$TARGET/bin/AbsentMotion" "$TARGET/bin/absentmotion.sh" "$TARGET/install.sh" "$TARGET/lib/app/resources/ffmpeg" "$TARGET/lib/app/resources/ffprobe"
+chmod 755 "$TARGET/bin/AbsentMotion" "$TARGET/bin/absentmotion.sh" "$TARGET/install.sh"
 
 mkdir -p "$(dirname "$DESKTOP")" "$(dirname "$ICON")" "$(dirname "$MIME")" "$BIN"
 cp "$TARGET/lib/AbsentMotion.png" "$ICON"

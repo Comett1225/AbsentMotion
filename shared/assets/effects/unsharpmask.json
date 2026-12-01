@@ -1,10 +1,7 @@
 {
  "id": "unsharpmask",
  "name": "Unsharp Mask",
- "category": "stylize",
- "also": [
-  "blur"
- ],
+ "category": "blur",
  "since": "2.5.0",
  "description": "Sharpens by adding back the difference between the layer and a blurred copy of it. Strength sets how wide the blur is, Amount how much is added back, and Threshold above 50% leaves small differences alone. Mask Color Red shows the mask in red where the brightness differs from the blurred copy by more than Threshold above 50%.",
  "params": [

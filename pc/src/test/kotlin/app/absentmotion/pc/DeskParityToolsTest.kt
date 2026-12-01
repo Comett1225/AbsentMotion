@@ -13,12 +13,8 @@ import app.absentmotion.desk.DeskMedia
 import app.absentmotion.desk.DeskOs
 import app.absentmotion.desk.Strings
 import app.absentmotion.model.Scene
-import app.absentmotion.ui.camera.CameraDevice
-import app.absentmotion.ui.camera.CameraInput
 import app.absentmotion.ui.camera.CameraPhase
 import app.absentmotion.ui.camera.DeskCameraController
-import app.absentmotion.ui.camera.DeskCameraSource
-import app.absentmotion.ui.camera.JpegSplitter
 import app.absentmotion.ui.home.ApkAsset
 import app.absentmotion.ui.home.DeskStep
 import app.absentmotion.ui.home.Release
@@ -137,60 +133,6 @@ class DeskParityToolsTest {
             assertEquals("https://github.com/Comett1225/AbsentMotion/releases/download/v5.0.0/SHA256SUMS.txt", release.apk!!.sums)
         }
         assertNull(parseRelease(json.replace("https://github.com/", "https://example.com/"), "desktop")?.apk)
-    }
-
-    @Test fun cameraDevicesAndCommandsAreBuiltForEverySystem() {
-        val mac = DeskCameraSource.parseAvfoundation("""
-            [AVFoundation indev @ 0x1] AVFoundation video devices:
-            [AVFoundation indev @ 0x1] [0] FaceTime HD Camera
-            [AVFoundation indev @ 0x1] [1] Capture screen 0
-            [AVFoundation indev @ 0x1] AVFoundation audio devices:
-            [AVFoundation indev @ 0x1] [0] MacBook Pro Microphone
-        """.trimIndent())
-        assertEquals(listOf("0" to "FaceTime HD Camera"), mac.video.map { it.id to it.name })
-        assertEquals(listOf("0" to "MacBook Pro Microphone"), mac.audio.map { it.id to it.name })
-        val win = DeskCameraSource.parseDshow("""
-            [dshow @ 0000] DirectShow video devices (some may be both video and audio devices)
-            [dshow @ 0000]  "Integrated Camera" (video)
-            [dshow @ 0000]   Alternative name "@device_pnp_\\?\usb"
-            [dshow @ 0000] DirectShow audio devices
-            [dshow @ 0000]  "Microphone (Realtek)" (audio)
-        """.trimIndent())
-        assertEquals(listOf("Integrated Camera"), win.video.map { it.name })
-        assertEquals(listOf("Microphone (Realtek)"), win.audio.map { it.name })
-        val sys = File("build/fake-sysfs").also { it.deleteRecursively() }
-        listOf("video0" to "UVC Camera", "video1" to "UVC Camera").forEachIndexed { i, (node, label) -> File(sys, node).mkdirs(); File(sys, "$node/name").writeText(label); File(sys, "$node/index").writeText("$i") }
-        assertEquals(listOf("/dev/video0"), DeskCameraSource.linuxDevices(sys).video.map { it.id })
-        val camera = CameraDevice("0", "Cam")
-        val mic = CameraDevice("1", "Mic")
-        assertEquals(listOf("-f", "avfoundation", "-framerate", "30", "-i", "0:1"), CameraInput(camera, mic, mac = true, windows = false).args())
-        assertEquals(listOf("-f", "avfoundation", "-framerate", "30", "-i", "0:none"), CameraInput(camera, null, mac = true, windows = false).args())
-        val modes = """
-            [avfoundation @ 0x1] Selected framerate (30.000000) is not supported by the device.
-            [avfoundation @ 0x1] Supported modes:
-            [avfoundation @ 0x1]   640x480@[1.000000 25.000000]fps
-            [avfoundation @ 0x1]   1280x720@[1.000000 25.000000]fps
-            [avfoundation @ 0x1]   3840x2160@[1.000000 25.000000]fps
-            [avfoundation @ 0x1]   1920x1080@[1.000000 60.000240]fps
-        """.trimIndent()
-        val mode = DeskCameraSource.macMode(modes)
-        assertEquals(app.absentmotion.ui.camera.CameraMode(1280, 720, "25.000000"), mode)
-        assertEquals(listOf("-f", "avfoundation", "-video_size", "1280x720", "-framerate", "25.000000", "-i", "0:none"), CameraInput(camera, null, mac = true, windows = false, mode = mode).args())
-        assertEquals(null, DeskCameraSource.macMode("Input/output error"))
-        assertEquals(listOf("-f", "dshow", "-rtbufsize", "200M", "-i", "video=Cam:audio=Mic"), CameraInput(CameraDevice("Cam", "Cam"), CameraDevice("Mic", "Mic"), mac = false, windows = true).args())
-        assertEquals(listOf("-f", "v4l2", "-i", "0", "-f", "pulse", "-i", "1"), CameraInput(camera, mic, mac = false, windows = false).args())
-        assertEquals("1:a", CameraInput(camera, mic, mac = false, windows = false).audioMap)
-        assertEquals("0:a", CameraInput(camera, mic, mac = true, windows = false).audioMap)
-        val target = File("/tmp/x.mp4")
-        val command = DeskCameraSource.command("ffmpeg", CameraInput(camera, mic, mac = true, windows = false), target, DeskCameraSource.videoEncoder(setOf("libx264"), mac = true, windows = false))
-        assertTrue(command.containsAll(listOf("pipe:1", "libx264", "aac", target.path, "0:a")))
-        assertEquals(listOf("mpeg4"), DeskCameraSource.videoEncoder(emptySet()).filter { it == "mpeg4" })
-        val frames = ArrayList<Int>()
-        val splitter = JpegSplitter { frames += it.size }
-        val one = byteArrayOf(0xFF.toByte(), 0xD8.toByte(), 1, 2, 3, 0xFF.toByte(), 0xD9.toByte())
-        val stream = one + byteArrayOf(9, 9) + one + one
-        stream.toList().chunked(3).forEach { splitter.feed(it.toByteArray(), it.size) }
-        assertEquals(listOf(7, 7, 7), frames)
     }
 
     @Test fun theCameraTakesPhotosAndRecordsFromAFakeSource() {

@@ -1,0 +1,150 @@
+name: windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      signing_policy:
+        description: SignPath signing policy
+        type: choice
+        options:
+          - test-signing
+          - release-signing
+        default: test-signing
+  push:
+    branches:
+      - win-sign
+    tags:
+      - 'v*'
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 360
+    defaults:
+      run:
+        shell: powershell
+    env:
+      SIGNPATH_ORGANIZATION_ID: 15acfaea-227a-47fa-835d-8800e034625a
+      SIGNPATH_PROJECT: AbsentMotion
+      SIGNING_POLICY: ${{ startsWith(github.ref, 'refs/tags/') && 'release-signing' || inputs.signing_policy || 'test-signing' }}
+      SIGNING_WAIT: ${{ (startsWith(github.ref, 'refs/tags/') || inputs.signing_policy == 'release-signing') && '7200' || '900' }}
+      APP: pc/build/compose/binaries/main/app/AbsentMotion
+      INSTALLERS: pc/build/compose/binaries/main/windows
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          submodules: true
+      - name: Read the version
+        id: version
+        run: |
+          $version = ((Get-Content version.properties) | Where-Object { $_ -like 'versionName=*' } | Select-Object -First 1).Split('=')[1].Trim()
+          Add-Content -Encoding ascii -Path $env:GITHUB_OUTPUT -Value "version=$version"
+          git log -1 --format='%H %s'
+      - id: skia
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ${{ runner.temp }}\amw\skia
+          key: windows-skia-${{ hashFiles('tools/build_skia.sh', 'tools/build_gn.sh', 'tools/skia_sync.py', 'tools/skia-patches/*.patch', 'windows/skia-args.gn') }}
+      - id: ffamp
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ${{ runner.temp }}\amw\ffamp-libraries
+          key: windows-ffamp-${{ hashFiles('third_party/FFamp/third_party/build_windows.sh') }}
+      - name: Build Skia and the FFamp libraries
+        run: ./windows/ci_build.ps1 -Step libraries -Work "$env:RUNNER_TEMP\amw"
+      - if: steps.skia.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ${{ runner.temp }}\amw\skia
+          key: ${{ steps.skia.outputs.cache-primary-key }}
+      - if: steps.ffamp.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ${{ runner.temp }}\amw\ffamp-libraries
+          key: ${{ steps.ffamp.outputs.cache-primary-key }}
+      - name: Build the app folder
+        run: ./windows/ci_build.ps1 -Step app -Work "$env:RUNNER_TEMP\amw"
+      - name: Upload the app's own programs for signing
+        id: app-unsigned
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: app-unsigned
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            ${{ env.APP }}/AbsentMotion.exe
+            ${{ env.APP }}/AbsentMotionSetup.exe
+            ${{ env.APP }}/app/resources/amdesktop.dll
+      - name: Sign the app's own programs
+        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ env.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ env.SIGNPATH_PROJECT }}
+          signing-policy-slug: ${{ env.SIGNING_POLICY }}
+          artifact-configuration-slug: windows-app
+          github-artifact-id: ${{ steps.app-unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: ${{ env.SIGNING_WAIT }}
+          output-artifact-directory: ${{ runner.temp }}\signed-app
+          parameters: |
+            version: "${{ steps.version.outputs.version }}"
+      - name: Put the signed programs into the app folder
+        run: |
+          $want = if ($env:SIGNING_POLICY -eq 'release-signing') { 'Valid' } else { 'Valid', 'UnknownError', 'NotTrusted' }
+          foreach ($name in 'AbsentMotion.exe', 'AbsentMotionSetup.exe', 'app/resources/amdesktop.dll') {
+            $signed = Join-Path "$env:RUNNER_TEMP\signed-app" $name
+            $status = (Get-AuthenticodeSignature $signed).Status
+            if ($want -notcontains "$status") { throw "$name came back from SignPath with signature status $status" }
+            Copy-Item -Force $signed (Join-Path $env:APP $name)
+          }
+          Get-ChildItem -Recurse -File $env:APP -Include *.exe, *.dll | ForEach-Object {
+            $s = Get-AuthenticodeSignature $_.FullName
+            '{0} {1} {2}' -f $_.FullName.Substring((Resolve-Path $env:APP).Path.Length + 1), $s.Status, $(if ($s.SignerCertificate) { $s.SignerCertificate.Subject } else { '' })
+          }
+      - name: Build the installers from the signed app folder
+        run: ./windows/ci_build.ps1 -Step installers -Work "$env:RUNNER_TEMP\amw"
+      - name: Upload the installers for signing
+        id: installers-unsigned
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: installers-unsigned
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            ${{ env.INSTALLERS }}/AbsentMotion-${{ steps.version.outputs.version }}-windows-x64-setup.exe
+            ${{ env.INSTALLERS }}/AbsentMotion-${{ steps.version.outputs.version }}-windows-x64.msi
+      - name: Sign the installers
+        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ env.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ env.SIGNPATH_PROJECT }}
+          signing-policy-slug: ${{ env.SIGNING_POLICY }}
+          artifact-configuration-slug: windows-installers
+          github-artifact-id: ${{ steps.installers-unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: ${{ env.SIGNING_WAIT }}
+          output-artifact-directory: ${{ runner.temp }}\signed-installers
+          parameters: |
+            version: "${{ steps.version.outputs.version }}"
+      - name: Check the signed installers
+        run: |
+          $want = if ($env:SIGNING_POLICY -eq 'release-signing') { 'Valid' } else { 'Valid', 'UnknownError', 'NotTrusted' }
+          Copy-Item (Join-Path $env:INSTALLERS '*.ampack') "$env:RUNNER_TEMP\signed-installers"
+          Get-ChildItem "$env:RUNNER_TEMP\signed-installers" | ForEach-Object {
+            $status = if ($_.Extension -eq '.ampack') { 'not signed (update package)' } else { (Get-AuthenticodeSignature $_.FullName).Status }
+            '{0} {1} {2} {3}' -f $_.Name, $_.Length, (Get-FileHash $_.FullName).Hash.ToLower(), $status
+            if ($_.Extension -ne '.ampack' -and $want -notcontains "$status") { throw "$($_.Name) has signature status $status" }
+          }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-${{ steps.version.outputs.version }}-${{ env.SIGNING_POLICY }}
+          compression-level: 0
+          if-no-files-found: error
+          path: ${{ runner.temp }}\signed-installers\*

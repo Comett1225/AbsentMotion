@@ -1,7 +1,7 @@
 {
  "id": "edgeglow",
  "name": "Edge Glow",
- "category": "stylize",
+ "category": "drawing",
  "since": "3.0.0",
  "description": "Finds the edges in the layer and makes them glow like neon over a darkened picture.",
  "params": [

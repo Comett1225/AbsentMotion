@@ -1,4 +1,4 @@
-param([string]$App = '', [string]$Version = '', [string]$Out = '', [switch]$Xpress, [switch]$StubOnly, [string]$UpgradeCode = '{5B0E7A52-3C1F-4D8E-9A6B-2F4C8D1E7A30}', [string]$DefaultName = 'AbsentMotion', [string]$Build = '')
+param([string]$App = '', [string]$Version = '', [string]$Out = '', [switch]$Xpress, [switch]$StubOnly, [switch]$SetupFromApp, [string]$UpgradeCode = '{5B0E7A52-3C1F-4D8E-9A6B-2F4C8D1E7A30}', [string]$DefaultName = 'AbsentMotion', [string]$Build = '')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 if (-not $Version) { $Version = ((Get-Content (Join-Path $root 'version.properties')) | Where-Object { $_ -like 'versionName=*' } | Select-Object -First 1).Split('=')[1].Trim() }
@@ -25,6 +25,7 @@ if ($StubOnly) { exit 0 }
 $exe = Join-Path $Out "AbsentMotion-$Version-windows-x64-setup.exe"
 $extra = @()
 if ($Xpress) { $extra += '--xpress' }
+if ($SetupFromApp) { $extra += '--setup-from-app' }
 & (Join-Path $Build 'ampack.exe') $App $Version (Join-Path $Build 'AbsentMotionSetup.exe') $exe @extra
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 $pack = Join-Path $Out "AbsentMotion-$Version-windows-x64.ampack"

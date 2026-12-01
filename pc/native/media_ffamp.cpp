@@ -339,12 +339,13 @@ JNIEXPORT jstring JNICALL JNI(encoders)(JNIEnv* e, jobject) {
     return e->NewStringUTF(text.c_str());
 }
 
-JNIEXPORT jboolean JNICALL JNI(encoderWorks)(JNIEnv* e, jobject, jstring codec, jint width, jint height, jint fps, jint bitrate) {
-    const absent::EncodeSpec spec = SpecOf(DesktopString(e, codec), width, height, fps, bitrate, fps);
+JNIEXPORT jboolean JNICALL JNI(encoderWorks)(JNIEnv* e, jobject, jstring codec, jint width, jint height, jint fps, jint bitrate, jboolean software) {
+    absent::EncodeSpec spec = SpecOf(DesktopString(e, codec), width, height, fps, bitrate, fps);
+    spec.software = software == JNI_TRUE;
     return spec.codec && Guarded(false, [&] { return absent::encoderWorks(spec); }) ? JNI_TRUE : JNI_FALSE;
 }
 
-JNIEXPORT jlong JNICALL JNI(exportOpen)(JNIEnv* e, jobject, jstring path, jstring codec, jint width, jint height, jint fps, jint bitrate, jint sound, jint soundBitrate, jint rate, jint channels, jstring pcmPath) {
+JNIEXPORT jlong JNICALL JNI(exportOpen)(JNIEnv* e, jobject, jstring path, jstring codec, jint width, jint height, jint fps, jint bitrate, jint sound, jint soundBitrate, jint rate, jint channels, jstring pcmPath, jboolean software) {
     const std::string file = DesktopString(e, path), name = DesktopString(e, codec), samples = pcmPath ? DesktopString(e, pcmPath) : std::string();
     return Guarded<jlong>(0, [&]() -> jlong {
         auto made = std::make_unique<Export>();
@@ -353,6 +354,7 @@ JNIEXPORT jlong JNICALL JNI(exportOpen)(JNIEnv* e, jobject, jstring path, jstrin
         x.fps = std::max(fps, 1);
         absent::EncodeSpec spec = SpecOf(name, width, height, fps, bitrate, fps);
         spec.bgra = true;
+        spec.software = software == JNI_TRUE;
         if (!spec.codec) return 0;
         x.encoder = absent::VideoEncoder::open(spec);
         x.writer = absent::Writer::open(file);
@@ -558,10 +560,43 @@ JNIEXPORT jdoubleArray JNICALL JNI(gifVideo)(JNIEnv* e, jobject, jstring input, 
     return result;
 }
 
+JNIEXPORT jstring JNICALL JNI(join)(JNIEnv* e, jobject, jobjectArray inputs, jstring output, jboolean copy, jint width, jint height, jint fps, jint bitrate, jint soundBitrate, jobject progress) {
+    absent::JoinJob job;
+    for (jsize i = 0, n = e->GetArrayLength(inputs); i < n; ++i) {
+        jstring item = (jstring)e->GetObjectArrayElement(inputs, i);
+        job.inputs.push_back(DesktopString(e, item));
+        e->DeleteLocalRef(item);
+    }
+    job.output = DesktopString(e, output);
+    job.copy = copy == JNI_TRUE;
+    job.width = width;
+    job.height = height;
+    job.fps = fps;
+    job.bitrate = bitrate;
+    job.audioBitrate = soundBitrate;
+    Stepper stepper(e, progress);
+    std::string error;
+    return Told(e, Guarded(false, [&] { return absent::joinClips(job, stepper.progress(), &error); }), error);
+}
+
 JNIEXPORT jstring JNICALL JNI(merge)(JNIEnv* e, jobject, jstring video, jstring audio, jstring output) {
     const std::string one = DesktopString(e, video), two = DesktopString(e, audio), out = DesktopString(e, output);
     std::string error;
     return Told(e, Guarded(false, [&] { return absent::merge(one, two, out, nullptr, &error); }), error);
+}
+
+JNIEXPORT jintArray JNICALL JNI(cover)(JNIEnv* e, jobject, jstring path, jint maxSide) {
+    const std::string file = DesktopString(e, path);
+    std::vector<uint8_t> pixels;
+    int width = 0, height = 0;
+    if (!Guarded(false, [&] { return absent::coverArt(file, maxSide, absent::PixelLayout::Bgra, pixels, width, height); }) || width <= 0 || height <= 0) return nullptr;
+    const jsize count = (jsize)((size_t)width * (size_t)height);
+    auto result = e->NewIntArray(count + 2);
+    if (!result) return nullptr;
+    const jint size[2] = {width, height};
+    e->SetIntArrayRegion(result, 0, 2, size);
+    e->SetIntArrayRegion(result, 2, count, reinterpret_cast<const jint*>(pixels.data()));
+    return result;
 }
 
 JNIEXPORT jstring JNICALL JNI(stripAudio)(JNIEnv* e, jobject, jstring input, jstring output) {

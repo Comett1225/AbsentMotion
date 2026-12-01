@@ -49,6 +49,7 @@ import app.absentmotion.editor.distributeSelection
 import app.absentmotion.editor.groupLayersCentred
 import app.absentmotion.editor.moveClipEdges
 import app.absentmotion.editor.pasteStyleOnChosen
+import app.absentmotion.editor.StyleAll
 import app.absentmotion.editor.removeAudioOfChosen
 import app.absentmotion.editor.selectedCuts
 import app.absentmotion.editor.split
@@ -152,7 +153,8 @@ internal fun DeskMulti(state: EditorState, modifier: Modifier) {
         MultiTile(PanelIcons.Blending, R.string.structure_paste_blending, some && style, if (style) null else noStyle) { paste(setOf(StylePart.Blending)) },
         MultiTile(PanelIcons.Effects, R.string.effects_paste_effects, some && style, if (style) null else noStyle) { paste(setOf(StylePart.Effects)) },
         MultiTile(PanelIcons.Animate, R.string.structure_paste_motions, some && style, if (style) null else noStyle) { paste(setOf(StylePart.Motions)) },
-        MultiTile(ChromeIcons.CopyPaste, R.string.structure_paste_style, some && style, if (style) null else noStyle) { paste(StylePart.entries.toSet()) },
+        MultiTile(PanelIcons.MoveTransform, R.string.structure_paste_transform, some && style, if (style) null else noStyle) { paste(setOf(StylePart.Transform)) },
+        MultiTile(ChromeIcons.CopyPaste, R.string.structure_paste_style, some && style, if (style) null else noStyle) { paste(StyleAll) },
         MultiTile(PanelIcons.AudioMuted, R.string.structure_remove_audio_all, layers.any { it.mediaFill?.video == true }, noSound) {
             val n = state.removeAudioOfChosen()
             Toast.makeText(context, context.resources.getQuantityString(R.plurals.structure_audio_removed, n, n.toString()), Toast.LENGTH_SHORT).show()

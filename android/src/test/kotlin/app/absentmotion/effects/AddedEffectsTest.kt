@@ -71,6 +71,22 @@ class AddedEffectsTest {
         assertNull(read(effect().apply { remove("category") }).definition.category)
     }
 
+    @Test fun oldCategoriesMoveToAlightMotionsCategories() {
+        val stylize = read(effect(category = "stylize"))
+        assertEquals("drawing", stylize.definition.category)
+        assertEquals("drawing", stylize.json.getString("category"))
+        assertEquals("procedural", read(effect(category = "noise")).definition.category)
+        assertEquals("move", read(effect(category = "beat")).definition.category)
+        assertEquals("color", read(effect("bloom", "stylize").put("author", "Toji Motion")).definition.category)
+        assertEquals("opacity", read(effect("dd-dissolve", "move").put("author", "Duplex")).definition.category)
+        assertEquals("move", read(effect("dd-dissolve", "move").put("author", "Someone")).definition.category)
+        assertEquals("opacity", read(effect("dd-dissolve", "opacity").put("author", "Duplex")).definition.category)
+        val files = temp.newFolder("files")
+        File(files, "effects-added").mkdirs()
+        File(files, "effects-added/toji-motion.bloom.json").writeText(effect("bloom", "stylize").put("author", "Toji Motion").toString())
+        assertEquals("color", AddedEffectStore(files).definitions().single().category)
+    }
+
     @Test fun savesPlacementAndClearsItWhenEffectsAreRemoved() {
         val saved = mutableMapOf<String, Set<String>>()
         val editor = Proxy.newProxyInstance(javaClass.classLoader, arrayOf(SharedPreferences.Editor::class.java)) { proxy, method, args ->

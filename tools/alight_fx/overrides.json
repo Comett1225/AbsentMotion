@@ -1,4 +1,19 @@
 {
+ "anaglyph-3d.xml": {
+  "category": "color"
+ },
+ "bloom.xml": {
+  "category": "color"
+ },
+ "chrome-matcap.xml": {
+  "category": "color"
+ },
+ "crt-monitor.xml": {
+  "category": "distort"
+ },
+ "crystallize.xml": {
+  "category": "distort"
+ },
  "cube-rotate.xml": {
   "note": "source fix: the ray-box test ignored the ray origin and drew nothing; now uses it",
   "patch": [
@@ -7,6 +22,24 @@
     "vec3 n=m*ro; vec3 t1=-n-b; vec3 t2=-n+b;"
    ]
   ]
+ },
+ "dither.xml": {
+  "category": "color"
+ },
+ "dreamy-glow.xml": {
+  "category": "color"
+ },
+ "film-grain.xml": {
+  "category": "procedural"
+ },
+ "glitch-blocks.xml": {
+  "category": "distort"
+ },
+ "mosaic-pixel.xml": {
+  "category": "blur"
+ },
+ "old-film.xml": {
+  "category": "color"
  },
  "parallax-depth.xml": {
   "meta": {
@@ -185,5 +218,8 @@
     "for(int zi= 0; zi < 9; zi++){ if (zi <= yi) continue;"
    ]
   ]
+ },
+ "vhs-retro.xml": {
+  "category": "distort"
  }
 }

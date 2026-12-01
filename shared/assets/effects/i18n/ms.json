@@ -2,19 +2,17 @@
  "categories": {
   "3d": "3D",
   "ai": "AI",
-  "beat": "Rentak",
   "blur": "Kabur",
-  "color": "Warna",
-  "distort": "Herotan",
-  "key": "Kunci",
-  "move": "Gerak",
+  "color": "Warna & Cahaya",
+  "distort": "Herotan/Ubah Bentuk",
+  "drawing": "Lukisan & Tepi",
+  "key": "Matte/Mask/Kunci",
+  "move": "Gerak/Transformasi",
   "new": "Baharu",
-  "noise": "Hingar",
-  "opacity": "Kelegapan",
+  "opacity": "Kelegapan/Keterlihatan",
   "other": "Lain-lain",
   "procedural": "Prosedural",
   "repeat": "Ulangan",
-  "stylize": "Gaya",
   "text": "Teks"
  },
  "effects": {
@@ -1749,6 +1747,12 @@
     },
     "alElev": {
      "label": "Ketinggian"
+    },
+    "alHeight": {
+     "label": "Tinggi"
+    },
+    "alDepth": {
+     "label": "Kedalaman"
     }
    }
   },

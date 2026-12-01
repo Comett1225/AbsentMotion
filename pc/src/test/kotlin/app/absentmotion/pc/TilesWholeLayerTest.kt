@@ -61,6 +61,27 @@ class TilesWholeLayerTest {
         assertEquals(listOf("red", "blue", "blue", "red"), render(250, 1))
     }
 
+    @Test fun warpsAfterTilesStillFindTilesPastTheScreenEdge() {
+        val root = File("..").canonicalFile
+        val warps = listOf(
+            """<effect id="absent.twirl" hidden="false"><property name="strength" type="float" value="0.5"/><property name="radius" type="float" value="1.5"/></effect>""",
+            """<effect id="absent.wavewarp" hidden="false"/>""",
+        )
+        for (warp in warps) {
+            val scene = Scene.parse(
+                """<scene width="200" height="200" fps="30" totalTime="1000" bgcolor="#ff000000"><shape id="1" startTime="0" endTime="1000" fillType="media" mediaFillMode="stretch" s=".rect" fillImage="${picture().toURI().toString().replaceFirst("file:/", "file:///")}">
+                <transform><location value="100,100,0"/></transform><property name="size" type="vec2" value="200,200"/>
+                <effect id="absent.tiles" hidden="false"><property name="zoom" type="float" value="1"/><property name="mirror" type="float" value="1"/></effect>$warp</shape></scene>"""
+            )
+            DesktopEngine(root.resolve("shared/assets"), root).use { engine ->
+                engine.setScene(scene, null)
+                val image = engine.render(0, 200, 200)
+                val black = (0 until 200).sumOf { y -> (0 until 200).count { x -> colourAt(x, y, image) == "black" } }
+                assertEquals(warp, 0, black)
+            }
+        }
+    }
+
     @Test fun aLayerInsideTheCanvasIsUnchanged() {
         assertEquals(listOf("blue", "red", "blue", "red"), render(100, 0))
     }

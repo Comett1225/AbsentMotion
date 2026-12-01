@@ -2,19 +2,17 @@
  "categories": {
   "3d": "3D",
   "ai": "AI",
-  "beat": "ضرب",
   "blur": "بلور",
-  "color": "رنگ",
-  "distort": "اعوجاج",
-  "key": "کی",
-  "move": "حرکت",
+  "color": "رنگ و نور",
+  "distort": "اعوجاج/تغییر شکل",
+  "drawing": "طراحی و لبه",
+  "key": "ماسک/کی",
+  "move": "حرکت/تبدیل",
   "new": "جدید",
-  "noise": "نویز",
-  "opacity": "شفافیت",
+  "opacity": "شفافیت/نمایش",
   "other": "سایر",
   "procedural": "رویه‌ای",
   "repeat": "تکرار",
-  "stylize": "سبک‌سازی",
   "text": "متن"
  },
  "effects": {
@@ -1749,6 +1747,12 @@
     },
     "alElev": {
      "label": "ارتفاع"
+    },
+    "alHeight": {
+     "label": "ارتفاع"
+    },
+    "alDepth": {
+     "label": "عمق"
     }
    }
   },

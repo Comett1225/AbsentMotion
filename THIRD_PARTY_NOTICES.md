@@ -9,14 +9,14 @@ file the entry says "see upstream" instead of guessing.
 
 Full licence texts for the C and C++ libraries are in the appendix at the end of this file. The Apache License 2.0 text
 that applies to the Apache-2.0 components is in appendix A.21; the GPL-2.0 with Classpath Exception text for the Java runtime is in A.22, which also
-holds the GPL-2.0 terms for FFmpeg, x264 and x265 in the macOS app and for x264 and x265 in FFamp on Windows and Linux.
+holds the GPL-2.0 terms for x264 and x265 in FFamp on Windows and Linux.
 
 This list was written by hand on 2026-10-18 from the build files and the vendored sources. It is not generated. When a
 dependency is added, removed or upgraded, update this file in the same change.
 
 **Contents**
 
-1. Engine libraries (C and C++): Skia and the libraries it links, whisper.cpp and ggml, RNNoise, ncnn, glslang, the RIFE warp layer, LAME, FFmpeg (desktop apps only) with the codec libraries of the macOS build (x264, x265, libvpx, dav1d, Opus, SVT-AV1), FFamp with its codec libraries (when it is switched on; macOS app: Opus, LAME, mpg123, libvorbis, libogg, OpenAPV, libvpx, dav1d, SVT-AV1, Xvid; Windows and Linux apps: the same plus x264, x265, libde265, vo-aacenc and OpenCORE AMR, and on Linux libmpeg2, libjpeg-turbo and the libva headers; 64-bit Android apps: Xvid), the AppImage runtime (Linux AppImage only), and the video downloader add-on (CPython and yt-dlp, downloaded at run time)
+1. Engine libraries (C and C++): Skia and the libraries it links, whisper.cpp and ggml, RNNoise, ncnn, glslang, the RIFE warp layer, LAME, FFamp with its codec libraries (macOS app: Opus, LAME, mpg123, libvorbis, libogg, OpenAPV, libvpx, dav1d, SVT-AV1, Xvid; Windows and Linux apps: the same plus x264, x265, libde265, vo-aacenc and OpenCORE AMR, and on Linux libmpeg2, libjpeg-turbo and the libva headers; 64-bit Android apps: Xvid), the AppImage runtime (Linux AppImage only), and the video downloader add-on (CPython and yt-dlp, downloaded at run time)
 2. Machine learning models: OpenAI Whisper weights, RIFE and Real-ESRGAN weights, the AI background removal 2.0 model and the DeepFilterNet3 noise reduction weights (all downloaded at run time), the built-in background removal model
 3. Kotlin and Compose libraries, including those bundled in the desktop apps (OpenJDK, Compose Desktop, Skiko, kotlinx)
 4. Fonts, icons and effect thumbnails
@@ -212,102 +212,6 @@ together with Skia.
 - Used in: MP3 audio export. LAME is built as its own shared library, `libmp3lame.so`, and loaded through a small
   separate library, `liblame_jni.so`, so it can be replaced with another build of LAME.
 
-### FFmpeg (desktop apps only)
-
-- Copyright: Copyright (c) 2000-2026 the FFmpeg developers.
-- URL: https://ffmpeg.org/
-- The Android app does not use FFmpeg.
-
-Windows:
-
-- Version: n9.0.2-45-g1e65c6cd5d-20261103, the BtbN FFmpeg-Builds `win64-gpl-shared-9.0` auto-build of 2026-11-03
-  (`ffmpeg-n9.0-latest-win64-gpl-shared-9.0.zip`, SHA-256 `8dcbbea210aa7f6bbd65bf8b81517b25bd5a22846da57ecf563b9b4807892ca7`),
-  unchanged, from https://github.com/BtbN/FFmpeg-Builds.
-- Licence: GNU General Public License, version 3 or later (the build uses `--enable-gpl --enable-version3` and no
-  `--enable-nonfree`). The GPLv3 text from the package ships next to the libraries as `ffmpeg-LICENSE.txt`.
-- Codec libraries in this build (as reported by the binaries): x264 core 165, x265 4.3, SVT-AV1 4.2, libvpx 1.17.0, dav1d,
-  libopus, libaom 3.15.2, LAME, libvorbis, rav1e, libvmaf, libplacebo, libxml2, fontconfig, FreeType, HarfBuzz, FriBidi,
-  lcms2, GMP, liblzma and zlib, all under licences compatible with GPL-3.0. BtbN's build scripts list the exact sources.
-- Used in: the Windows installer. `amdesktop.dll` links the shared `avformat`, `avcodec`, `avutil`, `swresample` and
-  `swscale` DLLs for video decoding (D3D11 hardware decoding when available), and `ffmpeg.exe` and `ffprobe.exe` run export,
-  the Tools tab and media probing. The DLLs sit unchanged in the app folder, so they can be replaced with another build.
-  When FFamp is switched on (below), FFmpeg still opens the files FFamp cannot read, and it still runs the camera.
-- Source: `Source-FFmpeg-<version>-windows-linux-part1.tar` and `-part2.tar`, attached to every release that ships the
-  desktop apps, hold the FFmpeg source of this build (commit `1e65c6cd5d3d2d12cbb374460dbf08bedf54772a`), BtbN's build scripts (commit
-  `5ece62897c650b863c1ddda7b6964845344aef2d`) and the source archive of every library those scripts build.
-
-Linux (x86_64 and arm64):
-
-- Version: n9.0.2-47-gb204e94e90-20261104, the BtbN FFmpeg-Builds `linux64-gpl-shared-9.0` and `linuxarm64-gpl-shared-9.0`
-  auto-builds of 2026-11-04 (release `autobuild-2026-11-04-12-51`: `ffmpeg-n9.0.2-47-gb204e94e90-linux64-gpl-shared-9.0.tar.xz`,
-  SHA-256 `04c177a65ad62ef84c512e90ac66dcc278bdf6da114d50a8a77de793fb3f5434`, and
-  `ffmpeg-n9.0.2-47-gb204e94e90-linuxarm64-gpl-shared-9.0.tar.xz`, SHA-256
-  `57ad908a337b5ebdf3f293c267a4e5c3e62042c553c56acec0dded442338726e`; both match BtbN's `checksums.sha256`), from
-  https://github.com/BtbN/FFmpeg-Builds. The only change is the run path: `linux/build.sh` sets it to `$ORIGIN` with
-  `patchelf`, so the programs and libraries find each other in one folder.
-- Licence: GNU General Public License, version 3 or later (the build uses `--enable-gpl --enable-version3` and no
-  `--enable-nonfree`). The GPLv3 text from the package ships next to the libraries as `ffmpeg-LICENSE.txt`.
-- Codec libraries in this build (from its configure line): x264, x265, SVT-AV1, libaom, rav1e, dav1d, libvpx, Opus,
-  Vorbis, LAME, Theora, OpenH264, Kvazaar, VVenC, libvmaf, libplacebo, libass, FreeType, HarfBuzz, FriBidi, fontconfig,
-  libxml2, lcms2, GMP, OpenSSL, liblzma, zlib and others, linked statically into the libraries, all under licences compatible
-  with GPL-3.0. BtbN's build scripts list the exact sources.
-- Used in: the Linux packages (`.deb` and AppImage). `libamdesktop.so` links the shared `avformat`, `avcodec`, `avutil` and
-  `swscale` libraries (and `swresample` through them) for video decoding (VA-API when available), and `ffmpeg` and `ffprobe`
-  run export, the Tools tab and media probing. They sit in the app's `lib/app/resources` folder
-  (`/opt/absentmotion/lib/app/resources` for the `.deb`), so they can be replaced with another build. When FFamp is
-  switched on (below), FFmpeg still opens the files FFamp cannot read, and it still runs the camera.
-- Source: the same `Source-FFmpeg-<version>-windows-linux-part1.tar` and `-part2.tar` hold the FFmpeg source of this build (commit
-  `b204e94e90fca64045e9ca7dd44c65678c7eb29e`) next to BtbN's build scripts and library sources.
-
-macOS (Apple silicon and Intel):
-
-- Version: 9.0.2, built for arm64 and x86_64 (minimum macOS 11) from the unchanged release source
-  https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz (SHA-256 `8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e`,
-  signed with the FFmpeg release signing key).
-- Configure options: `--enable-shared --disable-static --install-name-dir=@rpath --disable-doc --disable-debug
-  --disable-ffplay --disable-sdl2 --disable-xlib --disable-libxcb --disable-sndio --enable-videotoolbox --enable-audiotoolbox
-  --enable-avfoundation --enable-gpl --enable-libmp3lame --enable-libx264 --enable-libx265 --enable-libvpx --enable-libdav1d
-  --enable-libopus --enable-libsvtav1` (plus `--pkg-config-flags=--static` and the compiler and path options; the Intel
-  build assembles FFmpeg's x86 code with NASM). No `--enable-version3` or `--enable-nonfree`.
-- Licence: GNU General Public License, version 2 or later (`--enable-gpl`, which x264 and x265 need; AbsentMotion 5.0 and
-  later uses it under version 3, see `LICENSE`). FFmpeg's `COPYING.GPLv2` ships next to the libraries as
-  `ffmpeg-LICENSE.txt`; the same terms are in appendix A.22 (the Classpath Exception there applies only to OpenJDK). LAME
-  (above) and the codec libraries named below are linked statically into `libavcodec`.
-- Used in: the macOS app, where it is the standard media reader. `libamdesktop.dylib` links the shared `avformat`,
-  `avcodec`, `avutil` and `swscale` libraries for video decoding (VideoToolbox when available), and `ffmpeg` and `ffprobe`
-  run export, the Tools tab, the camera and media probing. They sit in `AbsentMotion.app/Contents/app/resources`, so they
-  can be replaced with another build. When FFamp is switched on (below), FFmpeg still opens the files FFamp cannot read.
-- Source: `Source-FFmpeg-<version>-macos.tar`, attached to every release that ships the macOS apps, holds the
-  unchanged source archives of FFmpeg, LAME and the codec libraries below and the scripts that built them.
-
-The codec libraries in the macOS FFmpeg are built for arm64 and x86_64 (minimum macOS 11) as static libraries from
-unchanged sources: x264 and x265 below, and the libvpx, Opus and SVT-AV1 versions listed under FFamp. Its dav1d is the same
-1.5.4, from `dav1d-1.5.4.tar.xz` at https://downloads.videolan.org/pub/videolan/dav1d/1.5.4/ (SHA-256
-`686616b7c69eb88d44459391ab25cac13b6647a3b288835c5784e71c1514a5c5`, signed with the VideoLAN release signing key). In this
-FFmpeg, libvpx makes VP9 exports (`libvpx-vp9`) and VP8, dav1d decodes AV1, Opus makes Opus audio and SVT-AV1 makes AV1
-exports.
-
-#### x264
-
-- Version: r3222, commit `b35605ace3ddf7c1a5d67a2eb553f034aef41d55` (head of the `stable` branch; x264 publishes no
-  release archives), from https://code.videolan.org/videolan/x264.git.
-- Licence: GNU General Public License, version 2 or later (text in appendix A.22, without the Classpath Exception).
-- Copyright: Copyright (C) 2003-2025 x264 project.
-- URL: https://www.videolan.org/developers/x264.html
-- Used in: H.264 software encoding (`libx264`) in the macOS FFmpeg, for sizes above VideoToolbox's 4096 px and when
-  VideoToolbox fails.
-
-#### x265
-
-- Version: 4.3, `x265_4.3.tar.gz` from https://github.com/Multicorewareinc/x265/releases (SHA-256
-  `83c53e4c8bbb8f1e33ed59e10a7d621d1d7801ca853910c3eb41f038b8ffb121`), 8-bit build.
-- Licence: GNU General Public License, version 2 or later (text in appendix A.22, without the Classpath Exception). x265
-  is also offered under a commercial licence; AbsentMotion uses it under the GPL.
-- Copyright: Copyright (C) 2013-2020 MulticoreWare, Inc.
-- URL: https://github.com/Multicorewareinc/x265
-- Used in: HEVC software encoding (`libx265`) in the macOS FFmpeg, for sizes above VideoToolbox's 4096 px and when
-  VideoToolbox fails.
-
 ### FFamp (desktop apps and 64-bit Android apps)
 
 - Version: the commit of the `third_party/FFamp` submodule this release was built from.
@@ -319,18 +223,15 @@ exports.
   or later; `third_party/FFamp/docs/NOTICE.md` lists each of those files with the FFmpeg files and copyright holders it
   comes from.
 - Copyright: Copyright (c) 2026 the AbsentMotion project.
-- Used in: the macOS app (Apple silicon and Intel), when Settings > Playback > Media engine is set to FFamp
-  (experimental; off by default). From the next start the app then reads, plays, exports and converts media through it:
-  its own readers and writers for MP4, MOV, Matroska, WebM, Ogg, WAV and transport streams on top of the system's
-  VideoToolbox, AudioToolbox and AVFoundation. A file FFamp cannot open or describe goes to FFmpeg (above) instead. It is
-  linked statically into `libamdesktop.dylib`.
-- Used on Windows and Linux: the same setting, off by default, with the same fallback to FFmpeg. There its readers and
-  writers run on top of Media Foundation, the Windows Imaging Component and Direct3D 11 on Windows (system libraries,
-  loaded at run time; a Windows edition without Media Foundation uses the software libraries below) and of VA-API on Linux
-  (the system's libva and libva-drm are opened at run time when they are installed; nothing is linked). It is linked
-  statically into `amdesktop.dll` and `libamdesktop.so`.
-- Used on Android: the 64-bit apps (not the 32-bit Compatible APK) offer it as the experimental media reader, off by default
-  (Settings > Playback > Media engine). It then opens and reads media files and decodes Windows Media, DivX and Xvid video and
+- Used in: the macOS app (Apple silicon and Intel), which reads, plays, exports and converts media through it: its own
+  readers and writers for MP4, MOV, Matroska, WebM, Ogg, WAV and transport streams on top of the system's VideoToolbox,
+  AudioToolbox and AVFoundation. It is linked statically into `libamdesktop.dylib`.
+- Used on Windows and Linux: the same. There its readers and writers run on top of Media Foundation, the Windows Imaging
+  Component and Direct3D 11 on Windows (system libraries, loaded at run time; a Windows edition without Media Foundation
+  uses the software libraries below) and of VA-API on Linux (the system's libva and libva-drm are opened at run time when
+  they are installed; nothing is linked). It is linked statically into `amdesktop.dll` and `libamdesktop.so`.
+- Used on Android: the 64-bit apps (not the 32-bit Compatible APK) read media with it unless Settings > Playback > Media
+  engine is set to Standard. It opens and reads media files and decodes Windows Media, DivX and Xvid video and
   Windows Media Audio on top of the system's MediaCodec. It is linked statically into `libamffamp.so`.
 
 The codec libraries below are linked statically into FFamp. `third_party/FFamp/third_party/build_mac.sh` builds them for
@@ -432,7 +333,7 @@ the app.
 
 #### x264 and x265 (FFamp build, Windows and Linux)
 
-- Version: x264 commit `b35605ace3ddf7c1a5d67a2eb553f034aef41d55` (the same as above), archive
+- Version: x264 commit `b35605ace3ddf7c1a5d67a2eb553f034aef41d55`, archive
   `x264-b35605ace3ddf7c1a5d67a2eb553f034aef41d55.tar.bz2` from https://code.videolan.org/videolan/x264 (SHA-256
   `6eeb82934e69fd51e043bd8c5b0d152839638d1ce7aa4eea65a3fedcf83ff224`); x265 4.2, `x265_4.2.tar.gz` from
   https://download.videolan.org/pub/videolan/x265/ (SHA-256 `40b1ea0453e0309f0eba934e0ddf533f8f6295966679e8894e8f1c1c8d5e1210`).
@@ -747,7 +648,7 @@ inspected for a `META-INF/NOTICE` file.
 The desktop apps (`pc/`) bundle the Java runtime and the jars below in the app folder (`AbsentMotion.app/Contents/app` on
 macOS, the install folder's `app` folder on Windows, `lib/app` on Linux). Versions are the ones the macOS arm64 build of 2026-11-04 resolved
 (`./gradlew -p pc dependencies --configuration runtimeClasspath` and the jars in the built app); the Intel Mac, Windows
-and Linux builds use the same versions with their own Skiko native jar. Skia and FFmpeg are listed in section 1.
+and Linux builds use the same versions with their own Skiko native jar. Skia and FFamp are listed in section 1.
 
 #### Java runtime (OpenJDK 21)
 

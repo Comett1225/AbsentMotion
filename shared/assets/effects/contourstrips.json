@@ -1,10 +1,7 @@
 {
  "id": "contourstrips",
  "name": "Contour Strips",
- "category": "stylize",
- "also": [
-  "procedural"
- ],
+ "category": "procedural",
  "since": "3.0.0",
  "description": "Draws stacked paper strips whose height follows the layer's brightness or opacity, like a ridge-line landscape.",
  "params": [

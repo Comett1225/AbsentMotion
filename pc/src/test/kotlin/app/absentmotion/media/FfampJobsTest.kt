@@ -39,7 +39,7 @@ class FfampJobsTest {
     private val source = File("../testdata/media/test-video.mp4").absoluteFile
 
     @Before fun withFfamp() {
-        assumeTrue(MediaEngine.ffamp)
+        assumeTrue(app.absentmotion.platform.PlatformFeatures.ffamp)
         DesktopNative.hashCode()
     }
 
@@ -377,16 +377,14 @@ class FfampJobsTest {
     }
 
     @Test fun cameraRunsWithoutFfmpeg() {
-        assumeTrue(DeskOs.mac)
         val fake = app.absentmotion.ui.camera.DeskCameraSource.fakeDevices
         val record = File(dir, "camera.mp4").also { it.delete() }
         val shown = java.util.concurrent.atomic.AtomicInteger()
         val sizes = java.util.Collections.synchronizedSet(HashSet<Pair<Int, Int>>())
         withoutFfmpeg {
-            assertTrue(MediaEngine.current.cameraEncoder().isEmpty())
             val devices = FfampNative.devices()
             assertTrue(devices.isEmpty() || devices.lines().filter { it.isNotBlank() }.all { it.split('\t').size == 3 })
-            val feed = MediaEngine.current.camera(app.absentmotion.ui.camera.CameraInput(fake.video[0], fake.audio[0]), record, emptyList(), { jpeg ->
+            val feed = MediaEngine.current.camera(app.absentmotion.ui.camera.CameraInput(fake.video[0], fake.audio[0]), record, { jpeg ->
                 org.jetbrains.skia.Image.makeFromEncoded(jpeg).use { sizes += it.width to it.height }
                 shown.incrementAndGet()
             }) { _, _ -> }
@@ -402,7 +400,7 @@ class FfampJobsTest {
         assertEquals(2.0, seconds(record), 0.6)
         val preview = withoutFfmpeg {
             val seen = java.util.concurrent.atomic.AtomicInteger()
-            val feed = MediaEngine.current.camera(app.absentmotion.ui.camera.CameraInput(fake.video[0], null), null, emptyList(), { seen.incrementAndGet() }) { _, _ -> }
+            val feed = MediaEngine.current.camera(app.absentmotion.ui.camera.CameraInput(fake.video[0], null), null, { seen.incrementAndGet() }) { _, _ -> }
             Thread.sleep(700)
             feed.stop()
             seen.get()
@@ -426,7 +424,7 @@ class FfampJobsTest {
         val plan = app.absentmotion.tools.Plan(picture, sound)
         val options = MediaEngine.current.downloadOptions(plan, app.absentmotion.tools.SaveMode.Both, two)
         assertTrue("$options", options.containsAll(listOf("--fixup", "never", "136,140", "m3u8:native", "dash:native")))
-        assertEquals(FfmpegEngine.ffmpeg, options[options.indexOf("--ffmpeg-location") + 1])
+        assertEquals(File(two, "none").path, options[options.indexOf("--ffmpeg-location") + 1])
         assertTrue(options.last().endsWith("item.%(format_id)s.%(ext)s"))
         val joined = withoutFfmpeg { MediaEngine.current.downloaded(plan, app.absentmotion.tools.SaveMode.Both, two)!! }
         assertEquals("mp4", joined.extension)
@@ -437,6 +435,14 @@ class FfampJobsTest {
         ffmpeg("-i", File(two, "item.136.mp4").path, "-i", File(two, "item.140.m4a").path, "-c", "copy", File(old, "item.mp4").path)
         assertEquals(packets(File(old, "item.mp4"), "v"), packets(joined, "v"))
         assertTrue(psnr(frame(File(old, "item.mp4"), "2.0"), frame(joined, "2.0")) > 60)
+
+        val open = folder("pieces-webm")
+        ffmpeg("-i", source.path, "-t", "2", "-an", "-c:v", "libvpx-vp9", "-deadline", "realtime", "-cpu-used", "8", File(open, "item.136.webm").path)
+        ffmpeg("-i", source.path, "-t", "2", "-vn", "-c:a", "libopus", File(open, "item.140.webm").path)
+        val film = withoutFfmpeg { MediaEngine.current.downloaded(plan.copy(webm = true), app.absentmotion.tools.SaveMode.Both, open)!! }
+        assertEquals("joined.webm", film.name)
+        assertEquals(listOf("vp9", "opus"), listOf(stream(judged(film), "video")!!.getString("codec_name"), stream(judged(film), "audio")!!.getString("codec_name")))
+        assertEquals(packets(File(open, "item.136.webm"), "v"), packets(film, "v"))
 
         val only = folder("sound")
         ffmpeg("-i", source.path, "-vn", "-c", "copy", File(only, "item.m4a").path)
@@ -463,33 +469,24 @@ class FfampJobsTest {
         assertEquals(packets(source, "v"), packets(silent, "v"))
     }
 
-    @Test fun copyJobsFfampCannotStoreAreLeftToFfmpeg() {
+    @Test fun copyJobsRunWithoutFfmpeg() {
         val surround = File(dir, "dts.mkv").also { ffmpeg("-i", source.path, "-c:v", "copy", "-c:a", "dca", "-strict", "-2", it.path) }
-        assertTrue(FfampFirst.reads(surround))
-        val cut = File(dir, "dts-cut.mp4").also { it.delete() }
-        FfampFirst.trim(surround, 1_000_000, 3_000_000, cut, {}) { true }
-        assertEquals("dts", stream(judged(cut), "audio")!!.getString("codec_name"))
-        assertEquals(2.0, seconds(cut), 0.1)
-        val installed = System.getProperty("am.ffmpeg")
-        System.setProperty("am.ffmpeg", File(dir, "missing/ffmpeg").path)
-        val stopped = try { runCatching { FfampFirst.trim(surround, 1_000_000, 3_000_000, File(dir, "dts-cut-alone.mp4"), {}) { true } }.exceptionOrNull() } finally {
-            if (installed == null) System.clearProperty("am.ffmpeg") else System.setProperty("am.ffmpeg", installed)
-        }
-        assertTrue("$stopped", stopped is ExportError)
-
         val phone = File(dir, "h263.3gp").also { ffmpeg("-i", source.path, "-vf", "scale=176:144", "-c:v", "h263", "-c:a", "aac", it.path) }
-        assertTrue(FfampFirst.reads(phone))
-        val silent = FfampFirst.withoutAudio(phone)
-        assertEquals("silent.3gp", silent.name)
-        assertTrue(stream(judged(silent), "audio") == null)
-        assertEquals(packets(phone, "v"), packets(silent, "v"))
-
         val pieces = File(dir, "pieces-dts").also { it.deleteRecursively(); it.mkdirs() }
         ffmpeg("-i", source.path, "-an", "-c", "copy", File(pieces, "item.136.mp4").path)
         ffmpeg("-i", surround.path, "-vn", "-c", "copy", File(pieces, "item.140.mp4").path)
+        val cut = File(dir, "dts-cut.mp4").also { it.delete() }
         val picture = app.absentmotion.tools.RemoteFormat("136", "mp4", app.absentmotion.tools.VideoCodec.Avc, app.absentmotion.tools.AudioCodec.None)
         val sound = app.absentmotion.tools.RemoteFormat("140", "mp4", app.absentmotion.tools.VideoCodec.None, app.absentmotion.tools.AudioCodec.Unknown)
-        val joined = FfampFirst.downloaded(app.absentmotion.tools.Plan(picture, sound), app.absentmotion.tools.SaveMode.Both, pieces)!!
+        val (silent, joined) = withoutFfmpeg {
+            MediaEngine.current.trim(surround, 1_000_000, 3_000_000, cut, {}) { true }
+            MediaEngine.current.withoutAudio(phone) to MediaEngine.current.downloaded(app.absentmotion.tools.Plan(picture, sound), app.absentmotion.tools.SaveMode.Both, pieces)!!
+        }
+        assertEquals("dts", stream(judged(cut), "audio")!!.getString("codec_name"))
+        assertEquals(2.0, seconds(cut), 0.1)
+        assertEquals("silent.3gp", silent.name)
+        assertTrue(stream(judged(silent), "audio") == null)
+        assertEquals(packets(phone, "v"), packets(silent, "v"))
         assertEquals("joined.mp4", joined.name)
         assertEquals("dts", stream(judged(joined), "audio")!!.getString("codec_name"))
         assertEquals(packets(source, "v"), packets(joined, "v"))

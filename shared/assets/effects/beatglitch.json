@@ -1,7 +1,7 @@
 {
  "id": "beatglitch",
  "name": "Beat Glitch",
- "category": "beat",
+ "category": "distort",
  "since": "4.4.0",
  "description": "Breaks the layer into shifted slices with split colors on every beat. Select your music clip, open its menu and tap Mark Beats first; without beat marks it follows the BPM setting.",
  "params": [

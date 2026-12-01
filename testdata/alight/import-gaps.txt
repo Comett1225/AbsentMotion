@@ -56,8 +56,6 @@ dropped effects.cube lightColor
 dropped effects.cube lightDepth
 dropped effects.cube lightIntensity
 dropped effects.cube orient
-dropped effects.cube2 depth
-dropped effects.cube2 height
 dropped effects.cube2 shadingType
 dropped effects.cylinder MAX_ITER
 dropped effects.cylinder shadingType

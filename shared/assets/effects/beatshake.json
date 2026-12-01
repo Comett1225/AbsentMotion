@@ -1,7 +1,7 @@
 {
  "id": "beatshake",
  "name": "Beat Shake",
- "category": "beat",
+ "category": "move",
  "since": "4.4.0",
  "description": "Shakes the layer on every beat, in a new direction each time, and settles before the next one. Select your music clip, open its menu and tap Mark Beats first; without beat marks it follows the BPM setting.",
  "params": [

@@ -124,6 +124,7 @@ struct Lane {
     }
 
     int show(jlong desktop, const std::string& uri, int64_t index, int waitMs, int64_t layer) {
+        if (GrDirectContext* context = DesktopContext(desktop); shown && !shown->isValid(context ? context->asRecorder() : nullptr)) shown.reset();
         absent::Frame pick;
         bool have = false, gone = false;
         {

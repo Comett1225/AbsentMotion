@@ -1,7 +1,7 @@
 {
  "id": "beatrgbsplit",
  "name": "Beat RGB Split",
- "category": "beat",
+ "category": "color",
  "since": "4.4.0",
  "description": "Pulls the red and blue channels apart on every beat. Select your music clip, open its menu and tap Mark Beats first; without beat marks it follows the BPM setting.",
  "params": [

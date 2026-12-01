@@ -78,6 +78,7 @@ import app.absentmotion.editor.alignSelection
 import app.absentmotion.editor.distributeSelection
 import app.absentmotion.editor.groupLayersCentred
 import app.absentmotion.editor.pasteStyle
+import app.absentmotion.editor.StyleAll
 import app.absentmotion.editor.setParent
 import app.absentmotion.editor.setParentOfChosen
 import app.absentmotion.editor.unparentChildrenOf
@@ -362,7 +363,7 @@ internal fun MultiBar(state: EditorState, modifier: Modifier) {
                     }
                     MenuRow(stringResource(R.string.structure_paste_style), enabled = style) {
                         moreMenu = false
-                        styleToast(context, state.pasteStyleOnChosen(StylePart.entries.toSet()))
+                        styleToast(context, state.pasteStyleOnChosen(StyleAll))
                     }
                     MenuRow(stringResource(R.string.structure_remove_audio_all), enabled = layers.any { it.mediaFill?.video == true }) {
                         moreMenu = false
@@ -406,7 +407,7 @@ private val AlignNames = listOf(
 internal val PasteLabels = mapOf(
     StylePart.ColorFill to R.string.structure_paste_fill_color, StylePart.BorderShadow to R.string.structure_paste_border_shadow,
     StylePart.Blending to R.string.structure_paste_blending, StylePart.Effects to R.string.effects_paste_effects,
-    StylePart.Motions to R.string.structure_paste_motions,
+    StylePart.Motions to R.string.structure_paste_motions, StylePart.Transform to R.string.structure_paste_transform,
 )
 
 @Composable
@@ -545,7 +546,7 @@ internal fun PasteStyleMenu(state: EditorState, chosen: Boolean = false, onDismi
     val parts = StylePart.entries
     val context = LocalContext.current
     ChoiceList(parts.map { stringResource(PasteLabels.getValue(it)) } + stringResource(R.string.structure_paste_style), onDismiss) { i ->
-        val picked = if (i < parts.size) setOf(parts[i]) else parts.toSet()
+        val picked = if (i < parts.size) setOf(parts[i]) else StyleAll
         styleToast(context, if (chosen) state.pasteStyleOnChosen(picked) else state.pasteStyle(picked), onto = chosen)
     }
 }

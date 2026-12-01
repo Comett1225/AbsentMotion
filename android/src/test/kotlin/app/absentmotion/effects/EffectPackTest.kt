@@ -27,7 +27,7 @@ class EffectPackTest {
         val declared = Regex("""(layout\s*\(\s*color\s*\)\s*)?uniform\s+(\w+)\s+(\w+)\s*;""")
         for (effect in catalog.definitions) {
             if (effect.native) {
-                assertTrue("${effect.key} is not a built-in", effect.category in setOf("move", "repeat", "text") || effect.id in setOf("absent.blur", "absent.boxblur", "absent.gaussianblur", "absent.strokecolor", "absent.glow", "absent.outline", "absent.motionblur", "absent.smear", "absent.backdrop", "absent.drawingprogress", "absent.stroketaper", "absent.puppet", "absent.particles", "absent.scatter3d", "absent.fracture3d"))
+                assertTrue("${effect.key} is not a built-in", effect.category in setOf("move", "repeat", "text") || effect.id in setOf("absent.echo", "absent.parenthelper", "absent.timequant", "absent.pulseopacity", "absent.shutterblur", "absent.blur", "absent.boxblur", "absent.gaussianblur", "absent.strokecolor", "absent.glow", "absent.outline", "absent.motionblur", "absent.smear", "absent.backdrop", "absent.drawingprogress", "absent.stroketaper", "absent.puppet", "absent.particles", "absent.scatter3d", "absent.fracture3d"))
                 assertNull(effect.sksl)
                 continue
             }
@@ -151,7 +151,7 @@ class EffectPackTest {
         assertTrue(fresh.none { it in listOf("textpath", "puppet") })
         assertTrue(listOf("blur", "glow", "vhs", "oscillate", "timequant").none { it in fresh })
         assertEquals(File("../version.properties").readLines().first { it.startsWith("versionName=") }.removePrefix("versionName="), releases.last())
-        assertEquals(listOf("new") + EffectCatalog.Categories.keys + "ai", catalog.categories.map { it.first })
+        assertEquals(EffectCatalog.Categories.keys.toList() + "new" + "ai", catalog.categories.map { it.first })
         val old = EffectCatalog(catalog.definitions.map { d -> d.copy(since = null, shortcuts = d.shortcuts.map { it.copy(since = null) }) }, newest = catalog.newest)
         assertTrue(old.listed("new").isEmpty())
         assertEquals(EffectCatalog.Categories.keys.toList() + "ai", old.categories.map { it.first })
@@ -166,7 +166,7 @@ class EffectPackTest {
         assertEquals("every moving picture has a 12 fps copy for the Compatible builds", animated, slow.listFiles()!!.map { it.nameWithoutExtension }.toSet())
         for (copy in slow.listFiles()!!) assertTrue("${copy.name} is ${copy.length()} bytes", moving(copy) && copy.length() <= 150_000)
         val wanted = catalog.listed("move").map { it.key } + catalog.listed("3d").map { it.key } + catalog.listed("text").map { it.key } +
-            catalog.listed("beat").map { it.key } + listOf("vhs", "flicker", "blink", "glitch", "static", "particles")
+            catalog.definitions.map { it.key }.filter { it.startsWith("beat") } + listOf("vhs", "flicker", "blink", "glitch", "static", "particles", "echo", "parenthelper", "timequant", "pulseopacity", "shutterblur")
         assertEquals("still pictures", emptyList<String>(), wanted.filter { it !in animated })
         assertTrue("blur is a still picture", "blur" !in animated)
     }
@@ -190,13 +190,13 @@ class EffectPackTest {
     }
 
     @Test fun beatEffectsReadTheBeatAndExplainMarkBeats() {
-        val beat = catalog.listed("beat")
+        val beat = catalog.definitions.filter { it.key.startsWith("beat") }
         assertTrue(beat.size in 6..10)
         for (effect in beat) {
             assertTrue(effect.key, effect.key.startsWith("beat") && Regex("""uniform\s+float\s+beat\s*;""").containsMatchIn(effect.sksl ?: ""))
             assertEquals(effect.key, listOf("strength", "decay", "beats", "offset", "bpm"), effect.params.map { it.id }.filter { it in setOf("strength", "decay", "beats", "offset", "bpm") })
             assertTrue(effect.key, "Mark Beats" in effect.description)
         }
-        assertTrue(catalog.definitions.filter { it.category != "beat" }.none { Regex("""uniform\s+float\s+beat(Time|Index)?\s*;""").containsMatchIn(it.sksl ?: "") })
+        assertTrue(catalog.definitions.filter { it !in beat }.none { Regex("""uniform\s+float\s+beat(Time|Index)?\s*;""").containsMatchIn(it.sksl ?: "") })
     }
 }

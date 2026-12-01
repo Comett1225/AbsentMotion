@@ -2,19 +2,17 @@
  "categories": {
   "3d": "3D",
   "ai": "AI",
-  "beat": "비트",
   "blur": "블러",
-  "color": "색상",
-  "distort": "왜곡",
-  "key": "키",
-  "move": "이동",
+  "color": "색상과 조명",
+  "distort": "왜곡/뒤틀기",
+  "drawing": "드로잉과 엣지",
+  "key": "매트/마스크/키",
+  "move": "이동/변형",
   "new": "신규",
-  "noise": "노이즈",
-  "opacity": "불투명도",
+  "opacity": "불투명도/가시성",
   "other": "기타",
   "procedural": "절차적",
   "repeat": "반복",
-  "stylize": "스타일화",
   "text": "텍스트"
  },
  "effects": {
@@ -1749,6 +1747,12 @@
     },
     "alElev": {
      "label": "고도"
+    },
+    "alHeight": {
+     "label": "높이"
+    },
+    "alDepth": {
+     "label": "깊이"
     }
    }
   },

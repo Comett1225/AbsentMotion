@@ -1,10 +1,7 @@
 {
  "id": "kaleidoscope",
  "name": "Kaleidoscope",
- "category": "repeat",
- "also": [
-  "distort"
- ],
+ "category": "distort",
  "description": "Mirrored slices around a point.",
  "params": [
   {

@@ -1,7 +1,7 @@
 {
  "id": "beatglow",
  "name": "Beat Glow",
- "category": "beat",
+ "category": "color",
  "since": "4.4.0",
  "description": "Makes the bright parts of the layer glow on every beat. Select your music clip, open its menu and tap Mark Beats first; without beat marks it follows the BPM setting.",
  "params": [

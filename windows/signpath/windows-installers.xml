@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <parameters>
+    <parameter name="version" required="true" />
+  </parameters>
+  <zip-file>
+    <pe-file path="AbsentMotion-${version}-windows-x64-setup.exe" product-name="AbsentMotion" product-version="${version}">
+      <authenticode-sign />
+    </pe-file>
+    <msi-file path="AbsentMotion-${version}-windows-x64.msi" subject="AbsentMotion" author="AbsentMotion">
+      <authenticode-sign />
+    </msi-file>
+  </zip-file>
+</artifact-configuration>

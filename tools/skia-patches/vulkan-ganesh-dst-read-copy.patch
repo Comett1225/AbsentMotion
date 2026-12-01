@@ -1,0 +1,15 @@
+diff --git a/src/gpu/ganesh/vk/GrVkCaps.cpp b/src/gpu/ganesh/vk/GrVkCaps.cpp
+index ee87622..f0b8ef7 100644
+--- a/src/gpu/ganesh/vk/GrVkCaps.cpp
++++ b/src/gpu/ganesh/vk/GrVkCaps.cpp
+@@ -89,7 +89,9 @@ GrVkCaps::GrVkCaps(const GrContextOptions& contextOptions,
+ 
+     fDynamicStateArrayGeometryProcessorTextureSupport = true;
+ 
+-    fTextureBarrierSupport = true;
++    // AbsentMotion: copy the destination instead of reading it as an input attachment. On Windows, motion blur's
++    // Plus blending on F16 layers came out with coloured blocks, and Mesa's Dozen corrupts these reads the same way.
++    fTextureBarrierSupport = false;
+ 
+     fShaderCaps = std::make_unique<GrShaderCaps>();
+ 

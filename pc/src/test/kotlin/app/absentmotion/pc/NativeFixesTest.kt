@@ -17,7 +17,7 @@ class NativeFixesTest {
 
     private fun child(mode: String, path: String, env: Map<String, String>): List<String> {
         val command = listOf(File(System.getProperty("java.home"), "bin/java").path, "-Djava.awt.headless=true",
-            "-Dam.native=" + System.getProperty("am.native"), "-Dam.mediaReader=" + System.getProperty("am.mediaReader"), "-cp", System.getProperty("java.class.path"), NativeFixesChild::class.java.name, mode, path)
+            "-Dam.native=" + System.getProperty("am.native"), "-cp", System.getProperty("java.class.path"), NativeFixesChild::class.java.name, mode, path)
         val process = ProcessBuilder(command).redirectErrorStream(true).apply { environment().putAll(env) }.start()
         val text = process.inputStream.bufferedReader().readText()
         assertEquals(text, 0, process.waitFor())
@@ -54,6 +54,17 @@ class NativeFixesTest {
 
     @Test fun smoothingAndDatamoshRunWithoutAGraphicsChip() {
         assertEquals(listOf("gpu 0", "blend true", "flow true", "mosh 0 true true"), child("nogpu", "", mapOf("AM_SOFTWARE_RENDER" to "1")))
+    }
+
+    @Test fun motionBlurOnTheGraphicsChipHasNoStraySpecks() {
+        val saved = out.resolve("specks-cpu.bin").absoluteFile
+        assertEquals(listOf("saved"), child("specks", saved.path, mapOf("AM_SOFTWARE_RENDER" to "1")))
+        val cpu = IntArray(540 * 540).also { java.nio.ByteBuffer.wrap(saved.readBytes()).asIntBuffer().get(it) }
+        val gpu = NativeFixesChild.specks()
+        out.resolve("specks-gpu.bin").writeBytes(java.nio.ByteBuffer.allocate(gpu.size * 4).also { it.asIntBuffer().put(gpu) }.array())
+        val stray = gpu.indices.count { i -> (0..16 step 8).any { s -> kotlin.math.abs((gpu[i] shr s and 255) - (cpu[i] shr s and 255)) > 96 } }
+        println("[specks] $stray stray pixels on ${DesktopNative.gpuName()}")
+        assertTrue("$stray stray pixels on ${DesktopNative.gpuName()}", stray < 30)
     }
 
     @Test fun twoLayersOnOneVideoKeepTheirOwnDecoders() {
@@ -241,6 +252,16 @@ class NativeFixesTest {
 }
 
 object NativeFixesChild {
+    fun specks(): IntArray {
+        val root = File("..").canonicalFile
+        val image = root.resolve("testdata/media/test-image.jpg").path
+        val xml = """<scene width="1080" height="1080" totalTime="2000" fps="60" bgcolor="#ff000000"><shape id="1" startTime="0" endTime="2000" fillType="media" fillImage="$image" mediaFillMode="stretch" s=".rect"><transform><location value="540,540,0" /></transform><property name="size" type="vec2" value="800,1000" /><effect id="absent.oscillate"><property name="angle" type="float" value="6.3" /><property name="frequency" type="float" value="2.04" /><property name="magnitude" type="float" value="218.67" /></effect><effect id="absent.tiles" /><effect id="absent.motionblur" /></shape></scene>"""
+        return DesktopEngine(root.resolve("shared/assets"), root).use { engine ->
+            engine.setScene(Scene.parse(xml))
+            engine.render(490, 540, 540).getRGB(0, 0, 540, 540, null, 0, 540)
+        }
+    }
+
     @JvmStatic fun main(args: Array<String>) {
         val handle = DesktopNative.create()
         when (args[0]) {
@@ -261,6 +282,11 @@ object NativeFixesChild {
                 println("RESULT flow ${DesktopNative.interpolate(handle, "v", 1, w, h, frame(0), frame(6), null, null, null, 0.5f, 2, 0.5f, flow)}")
                 val from = DesktopNative.moshStart(handle, "v", 1, longArrayOf(0, 33_000), floatArrayOf(1f, 16f, 0.05f, 0.1f, 0.3f))
                 println("RESULT mosh $from ${DesktopNative.moshFrame(handle, "v", 1, 0, w, h, frame(0))} ${DesktopNative.moshFrame(handle, "v", 1, 1, w, h, frame(6))}")
+            }
+            "specks" -> {
+                val pixels = specks()
+                File(args[1]).writeBytes(java.nio.ByteBuffer.allocate(pixels.size * 4).also { it.asIntBuffer().put(pixels) }.array())
+                println("RESULT saved")
             }
             "corrupt" -> {
                 val file = File(args[1])

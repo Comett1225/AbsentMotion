@@ -1,7 +1,7 @@
 {
  "id": "dropshadow",
  "name": "Drop Shadow",
- "category": "stylize",
+ "category": "color",
  "since": "5.0.0",
  "description": "Draws a soft shadow of the layer's shape behind it, moved by Offset X and Offset Y. Spread grows the shadow before it fades out.",
  "params": [

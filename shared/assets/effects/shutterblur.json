@@ -1,7 +1,7 @@
 {
  "id": "shutterblur",
  "name": "True Motion Blur",
- "category": "move",
+ "category": "blur",
  "since": "3.0.0",
  "native": true,
  "description": "Blurs the layer along the way it really moves, turns and grows, like a camera shutter. A wider shutter angle gives longer trails and more samples give smoother ones. The preview shows a quicker blur unless Full Blur is on.",

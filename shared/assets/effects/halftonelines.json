@@ -1,7 +1,7 @@
 {
  "id": "halftonelines",
  "name": "Halftone Lines",
- "category": "stylize",
+ "category": "drawing",
  "since": "3.0.0",
  "description": "Redraws the layer as printed lines that get thicker in dark areas and thinner in light ones.",
  "params": [

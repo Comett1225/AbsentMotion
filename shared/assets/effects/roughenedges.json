@@ -1,7 +1,7 @@
 {
  "id": "roughenedges",
  "name": "Roughen Edges",
- "category": "stylize",
+ "category": "drawing",
  "since": "3.0.0",
  "description": "Eats into the edges of the opaque parts with noise, for a torn, worn or burnt outline.",
  "params": [

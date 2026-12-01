@@ -134,30 +134,37 @@ fun SettingsDrawer(settings: AppSettings, drawer: androidx.compose.material3.Dra
                 stringResource(R.string.settings), Modifier.fillMaxWidth().heightIn(min = 50.dp).wrapContentHeight(Alignment.CenterVertically).padding(start = 11.dp),
                 color = Am.HomeInk, fontSize = 18.sp, fontWeight = FontWeight.Bold,
             )
-            AppCard(settings) { whatsNew = true }
-            Spacer(Modifier.height(CardGap))
-            LinkRow(stringResource(R.string.settings_advanced_open), onClick = onAdvanced)
-            Spacer(Modifier.height(CardGap))
-            LinkRow(stringResource(R.string.settings_language), currentLanguage(LocalContext.current).nativeName) { language = true }
-            Spacer(Modifier.height(CardGap))
-            LinkRow(stringResource(R.string.settings_help)) { help = true }
-            Spacer(Modifier.height(CardGap))
-            app.absentmotion.ui.tutorial.TutorialRows(settings)
-            Spacer(Modifier.height(CardGap))
-            LinkRow(stringResource(R.string.settings_about)) { about = true }
-            Spacer(Modifier.height(CardGap))
             val links = LocalUriHandler.current
             val found = rememberReportLinks()
-            Row(Modifier.padding(horizontal = 6.dp).fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Pill(stringResource(R.string.settings_report_issue), PanelColor, Am.HomeInk, Modifier.weight(1f).fillMaxHeight(), pad = 8.dp) { runCatching { links.openUri(found.form) } }
-                Pill(stringResource(R.string.settings_suggest_feature), PanelColor, Am.HomeInk, Modifier.weight(1f).fillMaxHeight(), pad = 8.dp) { runCatching { links.openUri(found.feature) } }
+            var last: String? = null
+            for (id in settings.quickSettings) {
+                if (last != null && id != "discord" && last != "discord") Spacer(Modifier.height(CardGap))
+                last = id
+                androidx.compose.runtime.key(id) { when (id) {
+                    "app" -> AppCard(settings) { whatsNew = true }
+                    "advanced" -> LinkRow(stringResource(R.string.settings_advanced_open), onClick = onAdvanced)
+                    "language" -> LinkRow(stringResource(R.string.settings_language), currentLanguage(LocalContext.current).nativeName) { language = true }
+                    "help" -> LinkRow(stringResource(R.string.settings_help)) { help = true }
+                    "tutorial" -> app.absentmotion.ui.tutorial.TutorialRows(settings)
+                    "about" -> LinkRow(stringResource(R.string.settings_about)) { about = true }
+                    "report" -> Row(Modifier.padding(horizontal = 6.dp).fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Pill(stringResource(R.string.settings_report_issue), PanelColor, Am.HomeInk, Modifier.weight(1f).fillMaxHeight(), pad = 8.dp) { runCatching { links.openUri(found.form) } }
+                        Pill(stringResource(R.string.settings_suggest_feature), PanelColor, Am.HomeInk, Modifier.weight(1f).fillMaxHeight(), pad = 8.dp) { runCatching { links.openUri(found.feature) } }
+                    }
+                    "discord" -> Text(
+                        stringResource(R.string.join_discord),
+                        Modifier.padding(horizontal = 6.dp).clickable { runCatching { links.openUri(found.discord) } }.padding(horizontal = 15.dp, vertical = 10.dp),
+                        color = Am.HomeInk, fontSize = 13.sp, textDecoration = TextDecoration.Underline,
+                    )
+                    "crash" -> LinkRow(stringResource(R.string.crash_logs)) { crashLogs = true }
+                    "theme" -> QuickCard { ThemeRow(settings) }
+                    "accent" -> QuickCard { AccentRow(settings) }
+                    "font" -> QuickCard { FontRow(settings) }
+                    "duration" -> QuickCard { DurationRow(settings) }
+                    "vibration" -> QuickCard { SwitchRow(stringResource(R.string.settings_vibration), settings.vibration, enabled = true) { settings.vibration = it } }
+                    "transition" -> QuickCard { SwitchRow(stringResource(R.string.settings_transition_in_preview), settings.transitionInPreview, enabled = true) { settings.transitionInPreview = it } }
+                } }
             }
-            Text(
-                stringResource(R.string.join_discord),
-                Modifier.padding(horizontal = 6.dp).clickable { runCatching { links.openUri(found.discord) } }.padding(horizontal = 15.dp, vertical = 10.dp),
-                color = Am.HomeInk, fontSize = 13.sp, textDecoration = TextDecoration.Underline,
-            )
-            LinkRow(stringResource(R.string.crash_logs)) { crashLogs = true }
         }
     }
     if (language) LanguageDialog { language = false }
@@ -165,6 +172,35 @@ fun SettingsDrawer(settings: AppSettings, drawer: androidx.compose.material3.Dra
     if (about) AboutScreen(settings) { about = false }
     if (crashLogs) CrashLogsScreen { crashLogs = false }
     if (whatsNew) CurrentWhatsNew(settings) { whatsNew = false }
+}
+
+internal val QuickDefault = listOf("app", "advanced", "theme", "language", "help", "tutorial", "about", "report", "discord", "crash")
+internal val QuickAll = QuickDefault + listOf("accent", "font", "duration", "vibration", "transition")
+
+internal fun quickSettings(saved: List<String>?): List<String> = saved?.map { it.trim() }?.filter { it in QuickAll }?.distinct() ?: QuickDefault
+
+@Composable
+internal fun quickLabel(id: String): String = when (id) {
+    "app" -> stringResource(R.string.desk_updates)
+    "advanced" -> stringResource(R.string.settings_advanced_open)
+    "theme" -> stringResource(R.string.theme_select)
+    "language" -> stringResource(R.string.settings_language)
+    "help" -> stringResource(R.string.settings_help)
+    "tutorial" -> stringResource(R.string.tutorial_settings_start)
+    "about" -> stringResource(R.string.settings_about)
+    "report" -> stringResource(R.string.settings_report_issue) + " · " + stringResource(R.string.settings_suggest_feature)
+    "discord" -> stringResource(R.string.join_discord)
+    "crash" -> stringResource(R.string.crash_logs)
+    "accent" -> stringResource(R.string.settings_theme_color)
+    "font" -> stringResource(R.string.settings_app_font)
+    "duration" -> stringResource(R.string.new_layer_length)
+    "vibration" -> stringResource(R.string.settings_vibration)
+    else -> stringResource(R.string.settings_transition_in_preview)
+}
+
+@Composable
+private fun QuickCard(content: @Composable () -> Unit) {
+    Box(Modifier.padding(horizontal = 6.dp).fillMaxWidth().clip(PanelShape).background(PanelColor)) { content() }
 }
 
 @Composable
@@ -214,8 +250,14 @@ internal fun EditorSettings(settings: AppSettings) {
 @Composable
 internal fun CustomizationRows(settings: AppSettings) {
     ThemeRow(settings)
+    if (DESK) HomePictureRows(settings)
     AccentRow(settings)
     FontRow(settings)
+    if (!DESK) {
+        var quick by remember { mutableStateOf(false) }
+        ActionRow(stringResource(R.string.settings_quick_customize)) { quick = true }
+        if (quick) CustomizeQuickSheet(settings) { quick = false }
+    }
 }
 
 @Composable
@@ -273,7 +315,7 @@ internal fun PlaybackAdvancedRows(settings: AppSettings) {
         }
         Divider(10.dp)
     }
-    if (app.absentmotion.platform.PlatformFeatures.ffamp) {
+    if (!DESK && app.absentmotion.platform.PlatformFeatures.ffamp) {
         val reading = stringResource(if (app.absentmotion.media.MediaReader.ffamp(LocalContext.current)) R.string.settings_media_ffamp else R.string.settings_media_standard)
         ChoicesBlock(R.string.settings_media, note = {
             Text(stringResource(R.string.settings_graphics_note, reading) + " " + stringResource(R.string.settings_media_hint), Modifier.padding(horizontal = 10.dp),
@@ -691,6 +733,42 @@ private fun ThemeRow(settings: AppSettings) {
         }
     }
     if (making) ThemeMaker(settings) { making = false }
+}
+
+@Composable
+private fun HomePictureRows(settings: AppSettings) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val picker = app.absentmotion.platform.rememberMediaPicker(imageOnly = true) { uri ->
+        if (uri != null) scope.launch {
+            val name = withContext(Dispatchers.IO) { settings.copyHomePicture(uri) }
+            if (name != null) settings.chooseHomePicture(name)
+            else Toast.makeText(context, context.getString(R.string.settings_theme_read_failed), Toast.LENGTH_LONG).show()
+        }
+    }
+    val chosen = settings.homePicture != null
+    val picture = rememberHomePicture(settings)
+    val shape = RoundedCornerShape(10.dp)
+    Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(horizontal = 15.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        SettingLabel(R.string.settings_home_picture, Modifier.weight(1f))
+        if (chosen) DeskButton(stringResource(R.string.added_effect_remove), { settings.chooseHomePicture(null) }, Modifier.padding(end = 8.dp), height = 34.dp)
+        Box(
+            Modifier.size(190.dp, if (chosen) 107.dp else 34.dp).clip(shape).background(Am.Card).border(1.dp, Am.HomeLine, shape).deskPress(10.dp)
+                .clickable(role = androidx.compose.ui.semantics.Role.Button) { picker.launch() },
+            Alignment.Center,
+        ) {
+            if (picture != null) androidx.compose.foundation.Image(picture, stringResource(R.string.settings_home_picture), Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+            else if (!chosen) Text(stringResource(R.string.tools_convert_pick), color = Am.Navy, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }
+    if (chosen) Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(horizontal = 15.dp), verticalAlignment = Alignment.CenterVertically) {
+        SettingLabel(R.string.draw_opacity, Modifier.weight(1f))
+        app.absentmotion.ui.editor.panels.ThinSlider(
+            settings.homePictureOpacity / 100f, { settings.homePictureOpacity = kotlin.math.round(it * 100).toInt() }, Modifier.width(146.dp),
+            active = Am.HomeAccent, inactive = Am.SwitchOff,
+        )
+        Text("${settings.homePictureOpacity}%", Modifier.width(44.dp), color = Am.HomeMid, fontSize = 14.sp, textAlign = androidx.compose.ui.text.style.TextAlign.End, maxLines = 1)
+    }
 }
 
 private val AccentNames = listOf(R.string.accent_blue, R.string.accent_green, R.string.accent_purple, R.string.accent_pink)

@@ -6457,6 +6457,9 @@
     },
     {
      "expect": "Effects Library"
+    },
+    {
+     "wait": 3
     }
    ],
    "highlight": [
@@ -6470,20 +6473,20 @@
     {
      "box": [
       10,
-      270,
+      255,
       1070,
-      680
+      730
      ],
      "n": 2,
-     "badge": "tl",
+     "badge": "bl",
      "pad": 0
     },
     {
      "box": [
-      400,
-      1180,
-      680,
-      1325
+      420,
+      1165,
+      660,
+      1305
      ],
      "n": 3,
      "badge": "tl",
@@ -6492,9 +6495,9 @@
     {
      "box": [
       0,
-      1283,
+      1267,
       1080,
-      1462
+      1438
      ],
      "n": 4,
      "badge": "tl",
@@ -6874,7 +6877,60 @@
     "it": "All’interno di una categoria (1), scorri a sinistra o a destra (2) per passare alla categoria successiva o precedente.",
     "pl": "Wewnątrz kategorii (1) przesuń palcem w lewo lub w prawo (2), aby przejść do następnej lub poprzedniej kategorii.",
     "uk": "Всередині категорії (1) проведіть пальцем ліворуч або праворуч (2), щоб перейти до наступної чи попередньої категорії."
-   }
+   },
+   "start": {
+    "scene": "demo",
+    "frame": 45
+   },
+   "steps": [
+    {
+     "tap": "Sun"
+    },
+    {
+     "tap": "Effects"
+    },
+    {
+     "tap": "Add Effect"
+    },
+    {
+     "expect": "Effects Library"
+    },
+    {
+     "tap": "Color & Light"
+    },
+    {
+     "wait": 3
+    }
+   ],
+   "highlight": [
+    {
+     "select": {
+      "text": "Color & Light"
+     },
+     "exact": true,
+     "pad": 8,
+     "n": 1,
+     "badge": "bl"
+    },
+    {
+     "box": [
+      120,
+      600,
+      960,
+      755
+     ],
+     "n": 2,
+     "badge": "tl",
+     "pad": 0
+    }
+   ],
+   "crop": [
+    0,
+    106,
+    1080,
+    1400
+   ],
+   "phase": 2
   },
   {
    "id": "fx-swipe-delete",

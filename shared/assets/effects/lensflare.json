@@ -1,10 +1,7 @@
 {
  "id": "lensflare",
  "name": "Lens Flare",
- "category": "stylize",
- "also": [
-  "procedural"
- ],
+ "category": "procedural",
  "description": "A bright light with a star, a halo and rings of reflections, laid over the picture.",
  "params": [
   {

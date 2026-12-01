@@ -273,7 +273,7 @@ class PaletteFilesTest {
     }
 
     @Test fun showWhenReadsSwitchValues() {
-        val definition = EffectDefinition.parse(JSONObject("""{"id":"t","category":"stylize","native":true,"params":[
+        val definition = EffectDefinition.parse(JSONObject("""{"id":"t","category":"drawing","native":true,"params":[
             {"id":"mix","label":"Mix","type":"switch","default":false},
             {"id":"palette","label":"Palette","type":"text","palette":true,"default":"000000 ffffff","when":{"mix":[1]}},
             {"id":"plain","label":"Plain","type":"float","default":1,"when":{"mix":[0]}},

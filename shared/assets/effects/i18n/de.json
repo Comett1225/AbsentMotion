@@ -2,19 +2,17 @@
  "categories": {
   "3d": "3D",
   "ai": "AI",
-  "beat": "Beat",
   "blur": "Unschärfe",
-  "color": "Farbe",
-  "distort": "Verzerren",
-  "key": "Key",
-  "move": "Bewegung",
+  "color": "Farbe & Licht",
+  "distort": "Verzerren/Verformen",
+  "drawing": "Zeichnen & Kante",
+  "key": "Matte/Maske/Key",
+  "move": "Bewegen/Transformieren",
   "new": "Neu",
-  "noise": "Rauschen",
-  "opacity": "Deckkraft",
+  "opacity": "Deckkraft/Sichtbarkeit",
   "other": "Sonstige",
   "procedural": "Prozedural",
   "repeat": "Wiederholen",
-  "stylize": "Stilisieren",
   "text": "Text"
  },
  "effects": {
@@ -1749,6 +1747,12 @@
     },
     "alElev": {
      "label": "Höhenwinkel"
+    },
+    "alHeight": {
+     "label": "Höhe"
+    },
+    "alDepth": {
+     "label": "Tiefe"
     }
    }
   },

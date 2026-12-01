@@ -255,18 +255,6 @@ class DeskSpeechTest {
         assertEquals(listOf("350", "25"), listOf(wild[wild.indexOf("-s") + 1], wild[wild.indexOf("-p") + 1]))
     }
 
-    @Test fun conversionFiltersKeepLengthWhenOnlyPitchMoves() {
-        assertNull(SpeechCommands.filter(1f, 1f))
-        assertEquals("aresample=44100,asetrate=66150,aresample=44100,atempo=0.66667", SpeechCommands.filter(1.5f, 1f))
-        assertEquals("atempo=0.60000", SpeechCommands.filter(1f, 0.6f))
-        assertEquals("aresample=44100,asetrate=22050,aresample=44100,atempo=2.00000,atempo=1.50000", SpeechCommands.filter(0.5f, 1.5f))
-        val run = SpeechCommands.speak(say, "Samantha", 0.6f, 1.5f, text, out)
-        val command = SpeechCommands.convert("ffmpeg", out, run, File("final.wav"))
-        assertEquals(listOf("ffmpeg", "-nostdin", "-v", "error", "-y", "-i", out.path, "-af"), command.take(8))
-        assertEquals(listOf("-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", "-f", "wav", "final.wav"), command.takeLast(9))
-        assertFalse("-af" in SpeechCommands.convert("ffmpeg", out, SpeechCommands.speak(espeak, "en", 1f, 1f, text, out), File("final.wav")))
-    }
-
     @Test fun macVoiceListIsParsedWithQualifiersAndDuplicates() {
         val listing = """
             Albert              en_US    # Hello! My name is Albert.

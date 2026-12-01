@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import app.absentmotion.model.MediaFillMode
-import androidx.compose.foundation.border
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -100,21 +99,28 @@ internal fun ColorFillPanel(state: EditorState, layer: Layer, modifier: Modifier
             }
         }
     }
+    var mediaTab by remember(layer.id) { mutableStateOf(false) }
+    val media = type == "media" || mediaTab
     Box(modifier) {
-        FillTabs(state, layer, Modifier.offset(28.px, 37.px).size(856.px, 83.px), picker::launch)
-        if (type == "color") ColorPicker(state, layer, Modifier.offset(28.px, 162.px).size(856.px, 359.px))
-        if (type == "gradient") GradientPanel(state, layer, Modifier.fillMaxSize())
-        if (type == "media") {
+        FillTabs(state, layer, media, Modifier.offset(28.px, 37.px).size(856.px, 83.px)) { mediaTab = it }
+        if (!media && type == "color") ColorPicker(state, layer, Modifier.offset(28.px, 162.px).size(856.px, 359.px))
+        if (!media && type == "gradient") GradientPanel(state, layer, Modifier.fillMaxSize())
+        if (media) {
+            val uri = if (type == "media") layer.node["fillImage"] ?: layer.node["fillVideo"] else null
+            val name = uri?.let { state.scene.media(it)?.filename?.ifEmpty { null } ?: it.substringAfterLast('/') }
             Row(
                 Modifier.offset(28.px, 162.px).size(856.px, 104.px).clip(PanelShape).background(Am.Field)
                     .clickable(role = Role.Button, onClick = picker::launch).padding(horizontal = 24.px),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(16.px),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(stringResource(R.string.media_fill_select), color = Am.OnDark, fontSize = 15.sp)
+                Text(
+                    name ?: stringResource(R.string.media_fill_select), Modifier.weight(1f), color = if (name != null) Am.OnDark else Am.Caption, fontSize = 15.sp,
+                    maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                )
                 PanelIcon(PanelIcons.FillMedia, Am.OnDark)
             }
-            MediaFitRow(state, layer, Modifier.offset(28.px, 286.px).size(856.px, 83.px))
+            if (uri != null) MediaFitRow(state, layer, Modifier.offset(28.px, 286.px).size(856.px, 83.px))
         }
     }
 }
@@ -122,8 +128,7 @@ internal fun ColorFillPanel(state: EditorState, layer: Layer, modifier: Modifier
 @Composable
 private fun MediaFitRow(state: EditorState, layer: Layer, modifier: Modifier) {
     val current = MediaFillMode.entries.firstOrNull { it.xml == layer.node["mediaFillMode"] } ?: MediaFillMode.Fill
-    val shape = RoundedCornerShape(50)
-    Row(modifier.clip(shape).border(1.5.dp, Am.Accent, shape).background(Am.Field)) {
+    Row(modifier.clip(PanelShape), Arrangement.spacedBy(3.px)) {
         for (mode in MediaFillMode.entries) {
             val active = mode == current
             val label = stringResource(when (mode) { MediaFillMode.Fill -> R.string.media_fill_fill; MediaFillMode.Fit -> R.string.media_fill_fit; MediaFillMode.Stretch -> R.string.media_fill_stretch })
@@ -141,18 +146,19 @@ private fun MediaFitRow(state: EditorState, layer: Layer, modifier: Modifier) {
 private val TabActive get() = Am.PanelInset
 
 @Composable
-private fun FillTabs(state: EditorState, layer: Layer, modifier: Modifier, onPickMedia: () -> Unit) {
+private fun FillTabs(state: EditorState, layer: Layer, media: Boolean, modifier: Modifier, onMediaTab: (Boolean) -> Unit) {
     val type = layer.fillType
     Row(modifier.clip(PanelShape), Arrangement.spacedBy(3.px)) {
-        FillTab(PanelIcons.FillNone, stringResource(R.string.none), active = type == "none", enabled = true) { state.editSelected { it.withFill("none") } }
-        FillTab(PanelIcons.PaintBucket, stringResource(R.string.color), active = type == "color", enabled = true) { state.editSelected { it.withFill("color") } }
-        FillTab(PanelIcons.FillGradient, stringResource(R.string.a11y_gradient), active = type == "gradient", enabled = true) {
+        FillTab(PanelIcons.FillNone, stringResource(R.string.none), active = !media && type == "none", enabled = true) { onMediaTab(false); state.editSelected { it.withFill("none") } }
+        FillTab(PanelIcons.PaintBucket, stringResource(R.string.color), active = !media && type == "color", enabled = true) { onMediaTab(false); state.editSelected { it.withFill("color") } }
+        FillTab(PanelIcons.FillGradient, stringResource(R.string.a11y_gradient), active = !media && type == "gradient", enabled = true) {
+            onMediaTab(false)
             state.editSelected { l -> l.withFill("gradient").let { if (it.node.child("gradient") == null) it.withGradient(it.gradient) else it } }
         }
         val stored = layer.node["fillImage"] != null || layer.node["fillVideo"] != null
         val pickable = layer.kind == "text" || layer.kind == "shape"
-        FillTab(PanelIcons.FillMedia, stringResource(R.string.add_tab_media), active = type == "media", enabled = pickable || stored) {
-            if (type != "media" && stored) state.editSelected { it.withFill("media") } else if (pickable) onPickMedia()
+        FillTab(PanelIcons.FillMedia, stringResource(R.string.add_tab_media), active = media, enabled = pickable || stored) {
+            if (type != "media" && stored) state.editSelected { it.withFill("media") } else if (type != "media") onMediaTab(true)
         }
     }
 }

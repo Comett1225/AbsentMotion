@@ -1,7 +1,7 @@
 {
  "id": "electricedges",
  "name": "Electric Edges",
- "category": "stylize",
+ "category": "drawing",
  "since": "3.0.0",
  "description": "Draws a crackling, glowing outline around the layer. Thickness widens it into a glowing band, each Seed value gives a different pattern so an animated Seed crackles on every frame, and Evolution makes it flow. Optional contour lines inside.",
  "params": [

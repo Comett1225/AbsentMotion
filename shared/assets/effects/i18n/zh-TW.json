@@ -2,19 +2,17 @@
  "categories": {
   "3d": "3D",
   "ai": "AI",
-  "beat": "節拍",
   "blur": "模糊",
-  "color": "顏色",
-  "distort": "扭曲",
-  "key": "去背",
-  "move": "移動",
+  "color": "顏色與光線",
+  "distort": "扭曲/變形",
+  "drawing": "繪製與邊緣",
+  "key": "遮罩/去背",
+  "move": "移動/變換",
   "new": "新增",
-  "noise": "雜訊",
-  "opacity": "不透明度",
+  "opacity": "不透明度/可見度",
   "other": "其他",
   "procedural": "程序化",
   "repeat": "重複",
-  "stylize": "風格化",
   "text": "文字"
  },
  "effects": {
@@ -1749,6 +1747,12 @@
     },
     "alElev": {
      "label": "仰角"
+    },
+    "alHeight": {
+     "label": "高度"
+    },
+    "alDepth": {
+     "label": "深度"
     }
    }
   },

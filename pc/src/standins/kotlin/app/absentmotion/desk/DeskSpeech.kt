@@ -94,17 +94,6 @@ internal object SpeechCommands {
         }
     }
 
-    fun filter(pitch: Float, tempo: Float): String? {
-        val steps = mutableListOf<String>()
-        if (pitch != 1f) steps += listOf("aresample=$SAMPLE_RATE", "asetrate=${(SAMPLE_RATE * pitch).roundToInt()}", "aresample=$SAMPLE_RATE", "atempo=${number(1f / pitch)}")
-        if (tempo != 1f) steps += "atempo=${number(tempo)}"
-        return steps.joinToString(",").ifEmpty { null }
-    }
-
-    fun convert(ffmpeg: String, input: File, run: SpeechRun, out: File): List<String> =
-        listOf(ffmpeg, "-nostdin", "-v", "error", "-y", "-i", input.path) + (filter(run.pitch, run.tempo)?.let { listOf("-af", it) } ?: emptyList()) +
-            listOf("-ar", "$SAMPLE_RATE", "-ac", "1", "-c:a", "pcm_s16le", "-f", "wav", out.path)
-
     fun parse(kind: SpeechKind, output: String): List<SpeechVoice> {
         val lines = output.trimStart('\uFEFF').lines().map { it.trim() }.filter { it.isNotEmpty() }
         val found = when (kind) {
@@ -130,7 +119,6 @@ internal object SpeechCommands {
         return Locale.forLanguageTag(tag).displayName.takeIf { it.isNotBlank() && !it.equals(tag, ignoreCase = true) } ?: fallback
     }
 
-    private fun number(value: Float) = String.format(Locale.ROOT, "%.5f", value)
 }
 
 object DeskSpeech {

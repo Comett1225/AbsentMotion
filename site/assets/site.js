@@ -413,9 +413,25 @@
     input.addEventListener("input", apply);
   }
 
+  function initKeys() {
+    var nav = root.navigator || {};
+    function pick() {
+      var hash = location.hash.slice(1);
+      var os = ["mac", "windows", "linux"].indexOf(hash) >= 0 ? hash : computerOs(((nav.userAgentData && nav.userAgentData.platform) || "") + " " + (nav.userAgent || ""));
+      var input = document.getElementById("os-" + os);
+      if (input) input.checked = true;
+    }
+    pick();
+    root.addEventListener("hashchange", pick);
+    [].forEach.call(document.querySelectorAll(".os-pick input"), function (input) {
+      input.addEventListener("change", function () { history.replaceState(null, "", "#" + input.value); });
+    });
+  }
+
   document.documentElement.classList.add("js");
   var page = document.body && document.body.getAttribute("data-page");
   if (page === "download") initDownload();
   else if (page === "checker") initChecker();
   else if (page === "effects") initEffects();
+  if (document.querySelector(".os-pick")) initKeys();
 })(typeof window !== "undefined" ? window : globalThis);

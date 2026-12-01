@@ -2,19 +2,17 @@
  "categories": {
   "3d": "3D",
   "ai": "AI",
-  "beat": "Beat",
   "blur": "Vervaging",
-  "color": "Kleur",
-  "distort": "Vervormen",
-  "key": "Keying",
-  "move": "Beweging",
+  "color": "Kleur & Licht",
+  "distort": "Vervormen/Verwringen",
+  "drawing": "Tekenen & Rand",
+  "key": "Matte/Masker/Keying",
+  "move": "Verplaatsen/Transformeren",
   "new": "Nieuw",
-  "noise": "Ruis",
-  "opacity": "Dekking",
+  "opacity": "Dekking/Zichtbaarheid",
   "other": "Overig",
   "procedural": "Procedureel",
   "repeat": "Herhaling",
-  "stylize": "Stileren",
   "text": "Tekst"
  },
  "effects": {
@@ -1749,6 +1747,12 @@
     },
     "alElev": {
      "label": "Elevatie"
+    },
+    "alHeight": {
+     "label": "Hoogte"
+    },
+    "alDepth": {
+     "label": "Diepte"
     }
    }
   },

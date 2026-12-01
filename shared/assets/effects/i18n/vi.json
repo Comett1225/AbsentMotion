@@ -2,19 +2,17 @@
  "categories": {
   "3d": "3D",
   "ai": "AI",
-  "beat": "Nhịp",
   "blur": "Làm mờ",
-  "color": "Màu",
-  "distort": "Biến dạng",
-  "key": "Key",
-  "move": "Di chuyển",
+  "color": "Màu & Ánh sáng",
+  "distort": "Biến dạng/Méo",
+  "drawing": "Vẽ & Viền",
+  "key": "Matte/Mặt nạ/Key",
+  "move": "Di chuyển/Biến đổi",
   "new": "Mới",
-  "noise": "Nhiễu",
-  "opacity": "Độ mờ",
+  "opacity": "Độ mờ/Hiển thị",
   "other": "Khác",
   "procedural": "Thủ tục",
   "repeat": "Lặp lại",
-  "stylize": "Cách điệu",
   "text": "Văn bản"
  },
  "effects": {
@@ -1749,6 +1747,12 @@
     },
     "alElev": {
      "label": "Độ cao"
+    },
+    "alHeight": {
+     "label": "Chiều cao"
+    },
+    "alDepth": {
+     "label": "Độ sâu"
     }
    }
   },

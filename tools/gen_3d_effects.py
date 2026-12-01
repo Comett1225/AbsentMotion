@@ -625,6 +625,7 @@ ALIGHT_PARAMS = [{"id": "alight", "label": "Style", "type": "choice", "default":
                  dict(number("alElev", "Elevation", 100, -100000, 100000, 0.1), when={"alight": [1]})]
 
 ALIGHT_EXTRA = {"octahedron": [dict(number("alHeight", "Height", 1, 0.0001, 100000), when={"alight": [1]})],
+                "cube": [dict(number("alHeight", "Height", 1, 0.0001, 100000), when={"alight": [1]}), dict(number("alDepth", "Depth", 1, 0.0001, 100000), when={"alight": [1]})],
                 "box": [{"id": "faceStyle", "label": "Style", "type": "choice", "default": 0, "options": ["Classic", "Standard"], "when": {"faceStyle": [2]}},
                         {"id": "lightStyle", "label": "Style", "type": "choice", "default": 0, "options": ["Classic", "Standard"], "when": {"lightStyle": [2]}}]}
 
@@ -711,7 +712,12 @@ def edged(main, hard=False):
 
 
 ALIGHT = {
-    "cube": [],
+    "cube": [("float bound() { return edge * 1.7321; }",
+              "float3 dims() { return alight > 0.5 ? float3(edge, alHeight, alDepth) : float3(edge); }\nfloat bound() { return alight > 0.5 ? length(dims()) : edge * 1.7321; }"),
+             ("float map(float3 p) { return sdRoundBox(p, float3(edge), smoothing * edge * 0.5); }",
+              "float map(float3 p) { float3 h = dims(); return sdRoundBox(p, h, smoothing * min(h.x, min(h.y, h.z)) * 0.5); }"),
+             ("float4 surface(float3 p, float3 n) { return boxFace(p, n, float3(edge)); }",
+              "float4 surface(float3 p, float3 n) { return boxFace(p / dims(), n, float3(1.0)); }")],
     "ellipsoid": [("float3 radii() { return radius * float3(1.0, squeezeRatio, flattenRatio); }",
                    "float3 radii() { return radius * (alight > 0.5 ? float3(squeezeRatio, flattenRatio, 1.0) : float3(1.0, squeezeRatio, flattenRatio)); }"),
                   ("    float3 q = normalize(p / radii());", "    float3 q = normalize(alight > 0.5 ? p : p / radii());")],

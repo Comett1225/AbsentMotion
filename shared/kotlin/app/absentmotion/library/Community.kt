@@ -44,6 +44,17 @@ val COMMUNITY_RAW = "https://raw.githubusercontent.com/$COMMUNITY_OWNER/AbsentMo
 private const val INDEX_MAX_BYTES = 4L shl 20
 private const val THUMB_MAX_BYTES = 4L shl 20
 internal const val EFFECT_PICTURE_MAX_BYTES = 150L shl 10
+private const val PICTURE_DOWNLOADS = 24
+
+internal fun <T> inParallel(count: Int, threads: Int, work: (Int) -> T): List<T> {
+    if (count <= 1) return List(count, work)
+    val pool = java.util.concurrent.Executors.newFixedThreadPool(minOf(threads, count))
+    try {
+        return List(count) { i -> pool.submit(java.util.concurrent.Callable { work(i) }) }.map { it.get() }
+    } finally {
+        pool.shutdownNow()
+    }
+}
 private const val PRESET_PROBES = 5
 private const val PRESET_PROBE_SIDE = 64
 private const val PRESET_PICTURE_SIDE = 512
@@ -226,7 +237,10 @@ data class CommunityItem(
     val asset: String? = null,
     val official: Boolean = false,
     val tooNew: Set<String> = emptySet(),
+    val cover: String? = null,
 )
+
+internal fun CommunityItem.coverContent(): CommunityEffectContent? = contents.firstOrNull { it.id == cover } ?: contents.firstOrNull()
 
 internal fun CommunityItem.runnable(entries: List<Pair<String, Result<AddedEffect>>>) =
     entries.filter { it.second.getOrNull()?.definition?.key !in tooNew }
@@ -348,7 +362,7 @@ fun parseCommunityIndex(text: String, versionCode: Int): CommunityIndex {
                 file = file,
                 bytes = bytes,
                 sha256 = sha256,
-                thumbnail = rawThumb.ifEmpty { null },
+                thumbnail = rawThumb.ifEmpty { null } ?: (obj.opt("thumbnail") as? String)?.takeIf { kind == CommunityKind.Effect && it.endsWith(".webp") && safeCommunityPath(it, folder) },
                 width = width,
                 height = height,
                 lengthMs = lengthMs,
@@ -358,6 +372,7 @@ fun parseCommunityIndex(text: String, versionCode: Int): CommunityIndex {
                 asset = (obj.opt("asset") as? String)?.takeIf(::validCommunityAsset),
                 official = official,
                 tooNew = tooNew,
+                cover = (obj.opt("cover") as? String)?.takeIf { cover -> contents.any { it.id == cover } },
             )
         )
     }
@@ -391,9 +406,13 @@ internal class CommunityClient(
     fun effectPicture(item: CommunityItem, rel: String?, hero: Boolean): File? =
         rel?.let { picture(item, it, EFFECT_PICTURE_MAX_BYTES) { bytes -> communityEffectPicture(bytes, hero) } }
 
-    fun effectPictures(item: CommunityItem): Map<String, Pair<ByteArray?, ByteArray?>> = item.contents.associate { content ->
+    fun effectPictures(item: CommunityItem, done: (Int) -> Unit = {}): Map<String, Pair<ByteArray?, ByteArray?>> {
         fun read(rel: String?, hero: Boolean) = rel?.let { runCatching { pictureBytes(item, it, EFFECT_PICTURE_MAX_BYTES) { bytes -> communityEffectPicture(bytes, hero) } }.getOrNull() }
-        content.id to (read(content.thumbnail, false) to read(content.hero, true))
+        val count = java.util.concurrent.atomic.AtomicInteger()
+        return inParallel(item.contents.size, PICTURE_DOWNLOADS) { i ->
+            val content = item.contents[i]
+            (content.id to (read(content.thumbnail, false) to read(content.hero, true))).also { done(count.incrementAndGet()) }
+        }.toMap()
     }
 
     private fun picture(item: CommunityItem, rel: String, limit: Long, valid: (ByteArray) -> Boolean): File? = fetchPicture(item, rel, limit, valid)?.first

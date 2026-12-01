@@ -16,15 +16,25 @@ class LiveMixTest {
     }
 
     @Test fun theMasterKeepsLeftAndRightApart() {
-        val limiter = SafeLimiter(48_000)
-        limiter.process(floatArrayOf(0.5f, -0.25f, -0.4f, 0.1f), 2)
-        assertEquals(0.5f, limiter.left, 0f)
-        assertEquals(0.25f, limiter.right, 0f)
-        assertEquals(0.5f, limiter.peak, 0f)
         val live = LiveMix()
-        live.master(limiter.left, limiter.right)
+        live.measure(floatArrayOf(0.5f, -0.25f, -0.4f, 0.1f), 2)
         assertEquals(0.5f, live.masterLeft, 0f)
         assertEquals(0.25f, live.masterRight, 0f)
         assertEquals(0.5f, live.master, 0f)
+    }
+
+    @Test fun theNumberHoldsTheTruePeakBetweenSamplesUntilPlaybackStartsAgain() {
+        val live = LiveMix()
+        val wave = FloatArray(2 * 4800) { 0.5f * kotlin.math.sin(kotlin.math.PI / 2 * (it / 2) + kotlin.math.PI / 4).toFloat() }
+        for (start in 0 until 4800 step 512) {
+            live.measure(wave.copyOfRange(2 * start, 2 * minOf(start + 512, 4800)), minOf(512, 4800 - start))
+            if (start == 0) live.restart()
+        }
+        assertEquals(-9.03, 20 * kotlin.math.log10(live.master.toDouble()), 0.01)
+        assertEquals(-6.02, 20 * kotlin.math.log10(live.highest.toDouble()), 0.05)
+        live.measure(FloatArray(1024), 512)
+        assertEquals(0.5f, live.highest, 0.01f)
+        live.restart()
+        assertEquals(0f, live.highest, 0f)
     }
 }

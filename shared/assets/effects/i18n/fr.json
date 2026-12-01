@@ -2,19 +2,17 @@
  "categories": {
   "3d": "3D",
   "ai": "AI",
-  "beat": "Rythme",
   "blur": "Flou",
-  "color": "Couleur",
-  "distort": "Distorsion",
-  "key": "Incrustation",
-  "move": "Mouvement",
+  "color": "Couleur et lumière",
+  "distort": "Distorsion/Déformation",
+  "drawing": "Dessin et contour",
+  "key": "Matte/Masque/Incrustation",
+  "move": "Mouvement/Transformation",
   "new": "Nouveau",
-  "noise": "Bruit",
-  "opacity": "Opacité",
+  "opacity": "Opacité/Visibilité",
   "other": "Autre",
   "procedural": "Procédural",
   "repeat": "Répétition",
-  "stylize": "Stylisation",
   "text": "Texte"
  },
  "effects": {
@@ -1749,6 +1747,12 @@
     },
     "alElev": {
      "label": "Élévation"
+    },
+    "alHeight": {
+     "label": "Hauteur"
+    },
+    "alDepth": {
+     "label": "Profondeur"
     }
    }
   },

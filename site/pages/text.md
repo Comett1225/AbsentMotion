@@ -69,7 +69,7 @@ The effects of the **Text** category animate text letter by letter.
 
 See [Using effects](@effects-guide) for how to add them, and the [effects library](@effects) for every setting.
 
-**ASCII**, in the Stylize effects, works the other way round: it turns any layer, such as a video, into text art made of letters and symbols.
+**ASCII**, in the Drawing & Edge effects, works the other way round: it turns any layer, such as a video, into text art made of letters and symbols.
 
 ## Captions
 

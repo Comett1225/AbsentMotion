@@ -37,6 +37,36 @@ private val effectKey = Regex("[a-z0-9-]{1,40}")
 internal val addedEffectKey = Regex("[a-z0-9](?:[a-z0-9]|-(?!-)){0,31}\\.[a-z0-9-]{1,40}")
 internal const val AddedEffectBundleLimit = 32 * 1024 * 1024
 
+private val OldCategories = mapOf("stylize" to "drawing", "noise" to "procedural", "beat" to "move")
+
+private val MovedEffects = mapOf(
+    "stylize" to mapOf(
+        "duplex.dd-aurora" to "procedural", "duplex.dd-black-bars" to "key", "duplex.dd-body-cutout" to "key", "duplex.dd-bright-ray-glow" to "color",
+        "duplex.dd-dark-glow" to "color", "duplex.dd-dust-dissolve" to "opacity", "duplex.dd-electric-arc" to "procedural",
+        "duplex.dd-ember-disintegrate" to "opacity", "duplex.dd-eye-glow" to "procedural", "duplex.dd-fire-embers" to "procedural",
+        "duplex.dd-flame-aura" to "procedural", "duplex.dd-glow-rings" to "color", "duplex.dd-gold-glow" to "color", "duplex.dd-knockout-look" to "color",
+        "duplex.dd-light-rays" to "color", "duplex.dd-prism-glow" to "color", "duplex.dd-rainbow-stripes" to "procedural", "duplex.dd-sharpen" to "blur",
+        "duplex.dd-smoke-dissolve" to "opacity", "duplex.dd-soap-bubbles" to "procedural", "duplex.dd-soft-glow" to "color", "duplex.dd-tilted-slab" to "3d",
+        "toji-motion.3d-chrome" to "color", "toji-motion.anaglyph-3d" to "color", "toji-motion.bloom" to "color", "toji-motion.crt-monitor" to "distort",
+        "toji-motion.crystallize" to "distort", "toji-motion.dreamy-glow" to "color", "toji-motion.film-grain" to "procedural",
+        "toji-motion.glitch-blocks" to "distort", "toji-motion.mosaic" to "blur", "toji-motion.old-film" to "color", "toji-motion.ordered-dither" to "color",
+        "toji-motion.vhs-retro" to "distort",
+    ),
+    "move" to mapOf(
+        "duplex.dd-burn-wipe" to "key", "duplex.dd-dissolve" to "opacity", "duplex.dd-dust-wipe" to "key", "duplex.dd-halftone-wipe" to "key",
+        "duplex.dd-pixel-wipe" to "key", "duplex.dd-sand-disintegrate" to "opacity", "duplex.dd-scatter-transition" to "opacity",
+        "duplex.dd-tracking-boxes" to "drawing",
+    ),
+    "opacity" to mapOf(
+        "toji-motion.burning-wipe" to "key", "toji-motion.fade-noise" to "key", "toji-motion.luma-stamper" to "key", "toji-motion.wipe" to "key",
+    ),
+    "3d" to mapOf("duplex.dd-gaussian-splatting" to "drawing"),
+    "other" to mapOf("duplex.dd-starfield" to "procedural"),
+)
+
+private fun movedCategory(effect: String, category: String?): String? =
+    category?.let { MovedEffects[it]?.get(effect) ?: OldCategories[it] ?: it }
+
 internal fun creatorSlug(author: String): String {
     if (author.isBlank()) return "unknown"
     val lower = author.lowercase(Locale.ROOT)
@@ -114,7 +144,9 @@ private fun parseAddedEffect(bytes: ByteArray, keepSource: Boolean = false): Add
     val source = JSONObject(bytes.toString(Charsets.UTF_8))
     val key = source.opt("id") as? String
     val name = source.opt("name") as? String
-    val category = (source.opt("category") as? String)?.takeIf { it in EffectCatalog.Categories }
+    val author = (source.opt("author") as? String).orEmpty()
+    val slug = creatorSlug(author)
+    val category = movedCategory("$slug.$key", source.opt("category") as? String)?.takeIf { it in EffectCatalog.Categories }
     val params = source.opt("params") as? JSONArray
     val shader = source.opt("sksl") as? String
     require(key != null && effectKey.matches(key) && !name.isNullOrBlank())
@@ -128,8 +160,6 @@ private fun parseAddedEffect(bytes: ByteArray, keepSource: Boolean = false): Add
     for (field in listOf("passes", "images", "repeat", "when")) source.opt(field)?.let { json.put(field, it) }
     val version = if (source.has("version")) requireNotNull(addedEffectVersion(source.opt("version"))) else 1L
     json.put("version", version)
-    val author = (json.opt("author") as? String).orEmpty()
-    val slug = creatorSlug(author)
     val deviceKey = "$slug.$key"
     val parsed = EffectDefinition.parse(json, category)
     require(parsed.params.all { it.safe() })

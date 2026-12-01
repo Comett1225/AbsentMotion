@@ -238,6 +238,26 @@ class CommunityTest {
         assertTrue(pack.installedIn(app.absentmotion.effects.EffectCatalog(listOf(added("toji-motion.glow"), added("toji-motion.blur")))))
     }
 
+    @Test fun packsShowTheirOwnPictureOrTheirCoverEffect() {
+        fun pack(name: String, extra: Map<String, String>) = org.json.JSONObject(extra).put("kind", "effect").put("name", name)
+            .put("file", "effects/$name/$name.abmfx").put("bytes", 20).put("sha256", shaA)
+            .put("contents", org.json.JSONArray(listOf("one", "two").map { org.json.JSONObject().put("id", "maker.$it").put("name", it).put("version", 1) }))
+        val packs = listOf(pack("covered", mapOf("cover" to "maker.two")), pack("pictured", mapOf("thumbnail" to "effects/pictured/thumb.webp")),
+            pack("unknown", mapOf("cover" to "maker.nine", "thumbnail" to "../x.webp")))
+        val items = parseCommunityIndex(org.json.JSONObject().put("format", "absentmotion-community").put("version", 2).put("items", org.json.JSONArray(packs)).toString(), 60).items
+        assertEquals(listOf("maker.two", "maker.one", "maker.one"), items.map { it.coverContent()?.id })
+        assertEquals(listOf(null, "effects/pictured/thumb.webp", null), items.map { it.thumbnail })
+        assertNull(items.last().cover)
+    }
+
+    @Test fun packPicturesDownloadSideBySide() {
+        val started = System.nanoTime()
+        val order = inParallel(24, 12) { i -> Thread.sleep(100); i }
+        val ms = (System.nanoTime() - started) / 1_000_000
+        assertEquals((0 until 24).toList(), order)
+        assertTrue("24 pictures of 100 ms took $ms ms", ms < 1200)
+    }
+
     @Test fun effectThumbnailsMustSitInTheItemFolderWithTheRightKindAndSize() {
         fun entry(thumbnail: Any, hero: Any) = org.json.JSONObject().put("id", "alice.glow").put("name", "Glow").put("version", 1)
             .put("thumbnail", thumbnail).put("hero", hero).toString()
