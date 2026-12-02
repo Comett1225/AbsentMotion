@@ -289,6 +289,20 @@ of Skia, effects and texts), `android/` (the phone app, built with Gradle from t
 `cd pc && ./gradlew createDistributable`), and `macos/`, `windows/` and `linux/` for each desktop system. Skia is built from
 source. See [`docs/BUILD.md`](docs/BUILD.md).
 
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by
+[SignPath Foundation](https://signpath.org/).
+
+- **What is signed:** the Windows files built from this repository by its GitHub Actions workflow: the engine
+  `amdesktop.dll`, the updater `AbsentMotionSetup.exe` and the setup program (`-windows-x64-setup.exe`). The app launcher
+  `AbsentMotion.exe` comes from the Java runtime's tools, and files made by other projects that ship inside the app, such as
+  the Java runtime and Skiko from JetBrains, are not signed with this certificate.
+- **Committers and reviewers:** the [repository](https://github.com/Comett1225/AbsentMotion) owner. Changes from anyone else
+  come as pull requests and are reviewed by the owner before they are merged.
+- **Approvers:** the repository owner approves every release signing request by hand.
+- **Privacy:** see the [privacy policy](PRIVACY.md) and the [code signing page](https://absentmotion.com/code-signing.html).
+
 ## Contributing and security
 
 Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening a pull request. To report a security problem, see
