@@ -47,6 +47,14 @@ object DeskLibrary {
         used = emptySet()
     }
 
+    @Synchronized fun forgetProjects(kept: Set<String>) {
+        val gone = prefs.all.keys.filter { key -> listOf("recent:", "folders:").any { key.startsWith(it) && key.length > it.length } && key.substringAfter(':') !in kept }
+        if (gone.isEmpty()) return
+        val edit = prefs.edit()
+        gone.forEach { edit.remove(it) }
+        edit.commit()
+    }
+
     val pinned: List<File> get() = read("pinned")
 
     val folders: List<File> get() = (read("folders:$project") + pinned).distinct()

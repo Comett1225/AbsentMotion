@@ -63,10 +63,10 @@ data class EffectCatalog(
     }
 
     fun search(query: String): List<EffectDefinition> {
-        val all = tiles
-        val byName = all.filter { e -> matchesSearch(query, e.name) || e.aliases.any { matchesSearch(query, it) } }
-            .sortedWith(compareBy({ e -> (e.aliases + e.name).minOf { searchRank(query, it) } }, { it.name.lowercase() }))
-        return byName + all.filter { it !in byName && matchesSearch(query, it.name, it.description, *it.aliases.toTypedArray()) }.sortedBy { it.name.lowercase() }
+        val (named, rest) = tiles.partition { e -> matchesSearch(query, e.name) || e.aliases.any { matchesSearch(query, it) } }
+        val byName = named.map { e -> Triple(e, (e.aliases + e.name).minOf { searchRank(query, it) }, e.name.lowercase()) }
+            .sortedWith(compareBy({ it.second }, { it.third })).map { it.first }
+        return byName + rest.filter { matchesSearch(query, it.name, it.description, *it.aliases.toTypedArray()) }.sortedBy { it.name.lowercase() }
     }
 
     val categories: List<Pair<String, String>> get() =

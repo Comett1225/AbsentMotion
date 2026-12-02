@@ -175,6 +175,9 @@
     <string name="mobile_data_refused">Niet gedownload: je koos ervoor geen mobiele data te gebruiken.</string>
     <string name="settings_open_xml">Importkaart tonen in de projectlijst</string>
     <string name="settings_vibration">Trillen</string>
+    <string name="settings_scrub_snap">Afspeelkop springt naar bladwijzers</string>
+    <string name="settings_discord_status">Tonen in Discord-status</string>
+    <string name="discord_editing_video">Bewerkt een video</string>
     <string name="settings_emoji">Emojistijl</string>
     <string name="settings_emoji_system">Systeem</string>
     <string name="settings_emoji_android">Android</string>
@@ -467,6 +470,7 @@
     <string name="library_err_package_large">Het pakket is te groot (meer dan %1$s MB uitgepakt)</string>
     <string name="library_err_too_many_files">Het pakket bevat te veel bestanden (meer dan %1$s)</string>
     <string name="library_err_xml_large">Dit bestand is te groot om te openen (meer dan 16 MB)</string>
+    <string name="library_err_project_too_large">Dit project is te groot (meer dan %1$s MB projectdata)</string>
     <string name="library_err_media_large">Het pakket is te groot (meer dan %1$s MB aan media)</string>
     <string name="library_err_not_backup">Dit bestand is geen back-up van AbsentMotion.</string>
     <string name="library_err_backup_project_large">Een project in de back-up is te groot.</string>
@@ -1317,6 +1321,7 @@
     <string name="layer_tool_ungroup">Groep opheffen</string>
     <string name="group_leave">Groep verlaten</string>
     <string name="ungroup_loses_style">Als je de groep opheft, verdwijnen de eigen effecten, snelheid, dekking en overvloeiing van de groep. De lagen behouden hun plek en uiterlijk.</string>
+    <string name="ungroup_mask_above">Na het opheffen van de groep knipt het uitknipmasker boven de groep alleen de bovenste laag bij.</string>
     <string name="layer_tool_camera_options">Camera-opties</string>
     <string name="layer_tool_voice_filters">Stemfilters</string>
     <string name="effects_category_audio">Audio</string>
@@ -1611,6 +1616,7 @@
     <string name="gpu_lost_software">De videokaart reageerde twee keer binnen een minuut niet meer, dus AbsentMotion tekent zonder die kaart tot de volgende start (trager). Het bijwerken van het grafische stuurprogramma kan dit oplossen.</string>
     <string name="speed_reverse">Omkeren</string>
     <string name="speed_reverse_remove_ai">Verwijder Vloeiend en Verbeteren uit deze clip voordat je hem omkeert</string>
+    <string name="speed_reverse_remove_object">Maak Object verwijderen op deze clip ongedaan voordat je hem omkeert</string>
     <string name="speed_seconds">Seconden</string>
     <string name="speed_reversing">Omkeren</string>
     <string name="speed_reverse_estimating">Resterende tijd berekenen…</string>
@@ -2288,6 +2294,7 @@
     <string name="preview_fast_blur">Snelle\nonscherpte</string>
     <string name="settings_auto_proxies">Proxy’s maken van grote video’s</string>
     <string name="settings_background_preview">Voorbeeld vooraf renderen als de app inactief is</string>
+    <string name="settings_lighter_preview">Lichtere voorvertoning voor deze computer</string>
     <string name="settings_proxy_size">Proxygrootte</string>
     <string name="settings_delete_proxies">Proxy’s verwijderen</string>
     <string name="settings_delete_proxies_title">Proxy’s verwijderen?</string>
@@ -2756,6 +2763,8 @@
     <string name="desk_update_reason_unknown">onbekende reden</string>
     <string name="desk_update_reason_blocked">de updater is gestopt voordat hij klaar was; beveiligingssoftware zoals Windows Defender heeft hem mogelijk geblokkeerd</string>
     <string name="desk_update_reason_locked">bestanden van de app waren nog in gebruik</string>
+    <string name="desk_update_reason_locked_by">bestanden van de app waren nog in gebruik door %1$s</string>
+    <string name="desk_update_reason_security">Windows-beveiliging of een ander antivirusprogramma heeft een van de bestanden verwijderd of geblokkeerd; sta het toe via Beveiligingsgeschiedenis in Windows-beveiliging en probeer het opnieuw</string>
     <string name="desk_update_reason_space">er was niet genoeg schijfruimte</string>
     <string name="desk_update_reason_payload">het updatebestand ontbrak of was beschadigd</string>
     <string name="desk_update_reason_old">de oude versie kon niet worden verwijderd</string>
@@ -2772,6 +2781,7 @@
     <string name="desk_menu_cut_layer">Laag knippen</string>
     <string name="desk_menu_copy_layer">Laag kopiëren</string>
     <string name="desk_menu_paste_layer">Laag plakken</string>
+    <string name="paste_no_media">Het klembord bevat geen afbeelding of video.</string>
     <string name="desk_menu_zoom_in">Inzoomen</string>
     <string name="desk_menu_zoom_out">Uitzoomen</string>
     <string name="desk_menu_actual_size">Werkelijke grootte</string>
@@ -3046,4 +3056,21 @@
     <string name="send_help_linux">Zorg dat beide apparaten op hetzelfde wifinetwerk zitten en dat geen firewall AbsentMotion blokkeert.</string>
     <string name="send_open_mac">Systeeminstellingen openen</string>
     <string name="send_open_windows">Windows-beveiliging openen</string>
+    <string name="ai_remove_object">Object verwijderen</string>
+    <string name="ai_model_remove_light">Object verwijderen-model (Licht)</string>
+    <string name="ai_model_remove_strong">Object verwijderen-model (Sterk)</string>
+    <string name="remove_light">Licht</string>
+    <string name="remove_light_hint">Snel. Goed voor kleine dingen. Downloadt %1$s één keer.</string>
+    <string name="remove_strong">Sterk</string>
+    <string name="remove_strong_hint">Beste invulling voor grote gebieden, maar trager. Downloadt %1$s één keer.</string>
+    <string name="remove_tap">Tikken</string>
+    <string name="remove_brush">Penseel</string>
+    <string name="remove_hint_tap">Tik op de persoon of het ding dat je wilt verwijderen.</string>
+    <string name="remove_hint_brush">Schilder over wat je wilt verwijderen.</string>
+    <string name="remove_grow">Vergroten</string>
+    <string name="remove_clear">Wissen</string>
+    <string name="remove_finding">Zoeken naar wat verwijderd moet worden…</string>
+    <string name="remove_filling">Achtergrond invullen…</string>
+    <string name="remove_nothing">Er is niets gekozen om te verwijderen</string>
+    <string name="remove_saving">Afbeelding opslaan…</string>
 </resources>

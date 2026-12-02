@@ -16,11 +16,14 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.flow.collectLatest
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -68,10 +71,12 @@ internal fun PosePanel(state: EditorState, layer: Layer, modifier: Modifier = Mo
     val bone = bones.getOrNull(chosen)
     SideEffect { state.keyTarget = bone?.let { KeyTarget(PropRef.shape(boneProperty(it.node, axis)), "0") } }
     val revision by state.engine.mediaRevision.collectAsState()
-    val joints by produceState<FloatArray?>(null, layer.id, layer.node, state.timeMs, state.playing, revision) {
-        value = if (state.playing) null else state.engine.modelJoints(layer.id, state.timeMs)
+    var joints by remember { mutableStateOf<FloatArray?>(null) }
+    LaunchedEffect(layer.id, layer.node, revision) {
+        snapshotFlow { state.timeMs.takeUnless { state.playing } }.collectLatest { timeMs -> joints = timeMs?.let { state.engine.modelJoints(layer.id, it) } }
     }
-    SideEffect { state.layerPoints = jointPoints(joints, bones, chosen) { chosen = it } }
+    val points = jointPoints(joints, bones, chosen) { chosen = it }
+    SideEffect { state.layerPoints = points }
     DisposableEffect(Unit) { onDispose { state.layerPoints = null } }
     Column(modifier.deskVerticalScroll().padding(horizontal = if (deskLayout) 8.dp else 6.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         if (deskLayout) {

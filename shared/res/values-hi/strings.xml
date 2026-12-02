@@ -175,6 +175,9 @@
     <string name="mobile_data_refused">डाउनलोड नहीं हुआ: आपने मोबाइल डेटा इस्तेमाल न करना चुना।</string>
     <string name="settings_open_xml">प्रोजेक्ट सूची में इम्पोर्ट कार्ड दिखाएँ</string>
     <string name="settings_vibration">वाइब्रेशन</string>
+    <string name="settings_scrub_snap">प्लेहेड बुकमार्क पर रुकेगा</string>
+    <string name="settings_discord_status">Discord स्टेटस में दिखाएं</string>
+    <string name="discord_editing_video">वीडियो एडिट कर रहे हैं</string>
     <string name="settings_emoji">इमोजी स्टाइल</string>
     <string name="settings_emoji_system">सिस्टम</string>
     <string name="settings_emoji_android">Android</string>
@@ -467,6 +470,7 @@
     <string name="library_err_package_large">पैकेज बहुत बड़ा है (अनपैक करने पर %1$s MB से ज़्यादा)</string>
     <string name="library_err_too_many_files">पैकेज में बहुत ज़्यादा फ़ाइलें हैं (%1$s से ज़्यादा)</string>
     <string name="library_err_xml_large">यह फ़ाइल खोलने के लिए बहुत बड़ी है (16 MB से ज़्यादा)</string>
+    <string name="library_err_project_too_large">यह प्रोजेक्ट बहुत बड़ा है (%1$s MB से ज़्यादा प्रोजेक्ट डेटा)</string>
     <string name="library_err_media_large">पैकेज बहुत बड़ा है (%1$s MB से ज़्यादा मीडिया)</string>
     <string name="library_err_not_backup">यह फ़ाइल AbsentMotion बैकअप नहीं है।</string>
     <string name="library_err_backup_project_large">बैकअप में एक प्रोजेक्ट बहुत बड़ा है।</string>
@@ -1317,6 +1321,7 @@
     <string name="layer_tool_ungroup">अनग्रुप करें</string>
     <string name="group_leave">ग्रुप से बाहर निकलें</string>
     <string name="ungroup_loses_style">अनग्रुप करने पर ग्रुप के अपने इफ़ेक्ट, स्पीड, ओपेसिटी और ब्लेंडिंग हट जाते हैं। उसकी लेयर्स अपनी जगह और लुक बनाए रखती हैं।</string>
+    <string name="ungroup_mask_above">अनग्रुप करने के बाद, ग्रुप के ऊपर की क्लिपिंग मास्क सिर्फ़ उसकी सबसे ऊपरी लेयर को क्लिप करती है।</string>
     <string name="layer_tool_camera_options">कैमरा विकल्प</string>
     <string name="layer_tool_voice_filters">वॉइस फ़िल्टर</string>
     <string name="effects_category_audio">ऑडियो</string>
@@ -1611,6 +1616,7 @@
     <string name="gpu_lost_software">एक मिनट में दो बार ग्राफ़िक्स कार्ड ने जवाब देना बंद कर दिया, इसलिए अगली बार शुरू होने तक AbsentMotion उसके बिना चित्र बनाता है (धीमा)। ग्राफ़िक्स ड्राइवर अपडेट करने से यह ठीक हो सकता है।</string>
     <string name="speed_reverse">रिवर्स</string>
     <string name="speed_reverse_remove_ai">रिवर्स करने से पहले इस क्लिप से स्मूद और एन्हांस हटाएँ</string>
+    <string name="speed_reverse_remove_object">रिवर्स करने से पहले इस क्लिप पर ऑब्जेक्ट हटाएं को अनडू करें</string>
     <string name="speed_seconds">सेकंड</string>
     <string name="speed_reversing">रीवर्स हो रहा है</string>
     <string name="speed_reverse_estimating">बचे समय का अनुमान लगाया जा रहा है…</string>
@@ -2288,6 +2294,7 @@
     <string name="preview_fast_blur">फ़ास्ट\nब्लर</string>
     <string name="settings_auto_proxies">बड़े वीडियो के प्रॉक्सी बनाएँ</string>
     <string name="settings_background_preview">रुकने पर प्रीव्यू प्री-रेंडर करें</string>
+    <string name="settings_lighter_preview">इस कंप्यूटर के लिए हल्का प्रीव्यू</string>
     <string name="settings_proxy_size">प्रॉक्सी का साइज़</string>
     <string name="settings_delete_proxies">प्रॉक्सी हटाएँ</string>
     <string name="settings_delete_proxies_title">प्रॉक्सी हटाएँ?</string>
@@ -2756,6 +2763,8 @@
     <string name="desk_update_reason_unknown">कारण पता नहीं है</string>
     <string name="desk_update_reason_blocked">अपडेटर पूरा होने से पहले रुक गया; Windows Defender जैसे सुरक्षा सॉफ़्टवेयर ने इसे रोका हो सकता है</string>
     <string name="desk_update_reason_locked">ऐप की फ़ाइलें अभी भी इस्तेमाल में थीं</string>
+    <string name="desk_update_reason_locked_by">ऐप की फ़ाइलें अभी भी %1$s द्वारा इस्तेमाल में थीं</string>
+    <string name="desk_update_reason_security">Windows सुरक्षा या किसी दूसरे एंटीवायरस ने इसकी एक फ़ाइल हटा दी या ब्लॉक कर दी; Windows सुरक्षा में Protection history के अंतर्गत इसे अनुमति दें और फिर से कोशिश करें</string>
     <string name="desk_update_reason_space">डिस्क में पर्याप्त जगह नहीं थी</string>
     <string name="desk_update_reason_payload">अपडेट फ़ाइल गायब या खराब थी</string>
     <string name="desk_update_reason_old">पुराना वर्शन हटाया नहीं जा सका</string>
@@ -2772,6 +2781,7 @@
     <string name="desk_menu_cut_layer">लेयर कट करें</string>
     <string name="desk_menu_copy_layer">लेयर कॉपी करें</string>
     <string name="desk_menu_paste_layer">लेयर पेस्ट करें</string>
+    <string name="paste_no_media">क्लिपबोर्ड में कोई तस्वीर या वीडियो नहीं है।</string>
     <string name="desk_menu_zoom_in">ज़ूम इन</string>
     <string name="desk_menu_zoom_out">ज़ूम आउट</string>
     <string name="desk_menu_actual_size">वास्तविक आकार</string>
@@ -3046,4 +3056,21 @@
     <string name="send_help_linux">पक्का करें कि दोनों डिवाइस एक ही Wi-Fi पर हैं और कोई फ़ायरवॉल AbsentMotion को नहीं रोक रहा।</string>
     <string name="send_open_mac">System Settings खोलें</string>
     <string name="send_open_windows">Windows Security खोलें</string>
+    <string name="ai_remove_object">ऑब्जेक्ट हटाएं</string>
+    <string name="ai_model_remove_light">ऑब्जेक्ट हटाने का मॉडल (लाइट)</string>
+    <string name="ai_model_remove_strong">ऑब्जेक्ट हटाने का मॉडल (स्ट्रॉन्ग)</string>
+    <string name="remove_light">लाइट</string>
+    <string name="remove_light_hint">तेज़। छोटी चीज़ों के लिए अच्छा। %1$s एक बार डाउनलोड होगा।</string>
+    <string name="remove_strong">स्ट्रॉन्ग</string>
+    <string name="remove_strong_hint">बड़े एरिया के लिए सबसे अच्छा फ़िल, लेकिन धीमा। %1$s एक बार डाउनलोड होगा।</string>
+    <string name="remove_tap">टैप</string>
+    <string name="remove_brush">ब्रश</string>
+    <string name="remove_hint_tap">जिस व्यक्ति या चीज़ को हटाना है उस पर टैप करें।</string>
+    <string name="remove_hint_brush">जिसे हटाना है उस पर पेंट करें।</string>
+    <string name="remove_grow">बढ़ाएं</string>
+    <string name="remove_clear">साफ़ करें</string>
+    <string name="remove_finding">हटाने वाली चीज़ ढूंढी जा रही है…</string>
+    <string name="remove_filling">बैकग्राउंड भरा जा रहा है…</string>
+    <string name="remove_nothing">हटाने के लिए कुछ चुना नहीं गया है</string>
+    <string name="remove_saving">तस्वीर सेव हो रही है…</string>
 </resources>

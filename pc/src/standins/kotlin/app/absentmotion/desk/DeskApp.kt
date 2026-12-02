@@ -86,6 +86,9 @@ import app.absentmotion.ui.editor.effects.AddedEffectImport
 import app.absentmotion.ui.editor.EditorScreen
 import app.absentmotion.ui.editor.LocalWide
 import app.absentmotion.ui.editor.MediaPicks
+import app.absentmotion.ui.editor.DeskDrop as DropZone
+import androidx.compose.ui.geometry.Offset
+import app.absentmotion.platform.mediaInbox
 import app.absentmotion.ui.editor.wideEditor
 import app.absentmotion.ui.export.ExportScreen
 import app.absentmotion.ui.export.PresetShareScreen
@@ -99,6 +102,8 @@ import app.absentmotion.ui.tutorial.tutorialPointer
 import app.absentmotion.ui.home.DeskHome
 import app.absentmotion.ui.home.ToastPill
 import app.absentmotion.ui.home.droppedFiles
+import app.absentmotion.ui.home.fileTransfer
+import app.absentmotion.ui.home.dropPosition
 import app.absentmotion.ui.home.DeskModal
 import app.absentmotion.ui.home.DeskMessage
 import app.absentmotion.ui.home.DeskSettings
@@ -121,6 +126,7 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.job
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
@@ -203,7 +209,7 @@ class DeskAppState {
     suspend fun maintainNow() {
         autoBackupIfDue(context, settings)
         sweepStorageDaily(context)
-        withContext(Dispatchers.IO) { runCatching { sweepStaleTemps(context.filesDir, context.cacheDir) }; runCatching { app.absentmotion.export.MediaStoreExport(context).discardAbandoned() }; runCatching { app.absentmotion.ai.AiModel.dropReplaced(context) } }
+        withContext(Dispatchers.IO) { runCatching { sweepStaleTemps(context.filesDir, context.cacheDir) }; runCatching { trimDeskCache(context.cacheDir) }; runCatching { app.absentmotion.export.MediaStoreExport(context).discardAbandoned() }; runCatching { app.absentmotion.ai.AiModel.dropReplaced(context) }; runCatching { DeskLibrary.forgetProjects(store.list(includeDamaged = true).mapTo(HashSet()) { it.id }) } }
     }
 
     suspend fun maintain() {
@@ -315,6 +321,7 @@ class DeskAppState {
             engine.audio?.release()
             saveThumbnail(scene, state.timeMs, state.projectId, xml)
         } finally {
+            withContext(NonCancellable) { runCatching { engine.forgetMedia() } }
             MultiSelect.clear()
             DeskLibrary.close()
             editor = null
@@ -387,11 +394,20 @@ class DeskAppState {
             return toast(R.string.library_err_unsupported_type)
         }
         val title = media.first().nameWithoutExtension.ifBlank { context.getString(R.string.home_new_project) }
-        val id = try { withContext(Dispatchers.IO) { store.create(Scene.create(title, 1920, 1080, 30, 0xFF000000.toInt())) } }
+        val scene = newProjectFor(media, title)
+        val id = try { withContext(Dispatchers.IO) { store.create(scene) } }
         catch (e: java.io.IOException) { toast(R.string.home_create_project_failed); return }
         projectsChanged++
         queueMedia(uris)
         openNow(id)
+    }
+
+    internal suspend fun newProjectFor(media: List<File>, title: String): Scene {
+        val visual = media.firstNotNullOfOrNull { f -> context.contentResolver.getType(Uri.fromFile(f))?.takeIf { it.startsWith("video/") || it.startsWith("image/") && it != "image/svg+xml" }?.let { f to it } }
+        val fitted = visual?.let { (f, type) -> app.absentmotion.media.mediaDeclaration(context, Uri.fromFile(f), type) }
+            ?.takeIf { it.width > 0 && it.height > 0 && (!it.type.startsWith("video/") || it.duration > 0) }
+            ?.let { runCatching { app.absentmotion.ui.home.mediaProject(title, it) }.getOrNull() }
+        return fitted ?: app.absentmotion.ui.home.Form(settings.newProject, emptyList(), app.absentmotion.ui.home.DefaultNames(context), false).apply { name = title }.scene()
     }
 
     internal suspend fun importHomeFiles(uris: List<Uri>, assets: Boolean): List<UiText> {
@@ -688,9 +704,38 @@ fun copyDrops(window: java.awt.Window) {
 
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 private class DeskDrop(private val app: DeskAppState, private val run: (suspend () -> Unit) -> Unit) : androidx.compose.ui.draganddrop.DragAndDropTarget {
+    private val zone = DropZone
+
+    private val androidx.compose.ui.draganddrop.DragAndDropEvent.at: Offset get() = dropPosition
+
+    override fun onMoved(event: androidx.compose.ui.draganddrop.DragAndDropEvent) {
+        if (app.editor == null) return
+        zone.outside = true
+        zone.at = event.at
+    }
+
+    override fun onExited(event: androidx.compose.ui.draganddrop.DragAndDropEvent) = leave()
+
+    override fun onEnded(event: androidx.compose.ui.draganddrop.DragAndDropEvent) = leave()
+
+    private fun leave() {
+        if (!zone.outside) return
+        zone.outside = false
+        zone.at = androidx.compose.ui.geometry.Offset.Unspecified
+    }
+
     override fun onDrop(event: androidx.compose.ui.draganddrop.DragAndDropEvent): Boolean {
+        leave()
+        val at = event.at
+        val toLibrary = zone.library.contains(at)
+        val frame = if (toLibrary) null else zone.frameAt(at)
         val dropped = event.droppedFiles()
-        if (dropped.isEmpty()) return false
+        if (dropped.isEmpty()) {
+            val editor = app.editor ?: return false
+            val incoming = DeskTransfer.read(event.fileTransfer(), mediaInbox(app.context))?.takeIf { !it.empty } ?: return false
+            MediaPicks.drop(editor.projectId, incoming, frame, !toLibrary)
+            return true
+        }
         val files = app.takePalettes(dropped)
         if (files.isEmpty()) return true
         run {
@@ -703,7 +748,10 @@ private class DeskDrop(private val app: DeskAppState, private val run: (suspend 
             } else {
                 val (projects, media) = regular.partition(DeskOpen::isProject)
                 if (projects.isNotEmpty()) app.importFiles(projects.map(Uri::fromFile))
-                if (media.isNotEmpty()) app.queueMedia(media.map(Uri::fromFile))
+                if (media.isNotEmpty() && !toLibrary) {
+                    frame?.let { f -> app.editor?.frame = f }
+                    app.queueMedia(media.map(Uri::fromFile))
+                }
             }
         }
         return true
@@ -715,7 +763,27 @@ private fun ToastHost(modifier: Modifier) {
     val toast = Toast.current.value ?: return
     LaunchedEffect(toast) {
         delay(if (toast.duration == Toast.LENGTH_LONG) 3500 else 2000)
-        if (Toast.current.value === toast) Toast.current.value = null
+        Toast.done(toast)
     }
     ToastPill(toast.text.toString(), modifier.padding(bottom = 48.dp))
+}
+
+private const val CacheKeepMs = 30L * 24 * 60 * 60 * 1000
+
+internal fun trimDeskCache(cache: File, now: Long = System.currentTimeMillis()): Int {
+    val root = cache.toPath()
+    val proxies = root.resolve("proxies")
+    fun old(path: java.nio.file.Path) = runCatching { now - java.nio.file.Files.getLastModifiedTime(path, java.nio.file.LinkOption.NOFOLLOW_LINKS).toMillis() > CacheKeepMs }.getOrDefault(false)
+    val stale = ArrayList<java.nio.file.Path>()
+    java.nio.file.Files.walkFileTree(root, object : java.nio.file.SimpleFileVisitor<java.nio.file.Path>() {
+        override fun preVisitDirectory(dir: java.nio.file.Path, attrs: java.nio.file.attribute.BasicFileAttributes) =
+            if (dir != root && (attrs.isOther || attrs.isSymbolicLink || dir.startsWith(proxies))) java.nio.file.FileVisitResult.SKIP_SUBTREE
+            else java.nio.file.FileVisitResult.CONTINUE
+        override fun visitFile(file: java.nio.file.Path, attrs: java.nio.file.attribute.BasicFileAttributes): java.nio.file.FileVisitResult {
+            if (attrs.isRegularFile && !attrs.isOther && !attrs.isSymbolicLink && old(file)) stale.add(file)
+            return java.nio.file.FileVisitResult.CONTINUE
+        }
+        override fun visitFileFailed(file: java.nio.file.Path, exc: java.io.IOException) = java.nio.file.FileVisitResult.CONTINUE
+    })
+    return stale.count { runCatching { java.nio.file.Files.deleteIfExists(it) }.getOrDefault(false) }
 }

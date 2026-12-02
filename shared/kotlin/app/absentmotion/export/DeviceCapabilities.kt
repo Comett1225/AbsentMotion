@@ -130,7 +130,7 @@ data class DeviceReport(
 
     fun check(s: ExportSettings, width: Int, height: Int, hasAudio: Boolean = true): Support {
         formatProblem(s, hasAudio, sdk)?.let { reason ->
-            val fixed = s.fixedFormat(sdk)
+            val fixed = s.fixedFormat(sdk).let { if (hasAudio && encodersFor(it.audio.codec.mime).isEmpty()) withAac(it) else it }
             return Support.Unsupported(reason, if (formatProblem(fixed, hasAudio, sdk) == null) fixed else alternative(s, width, height))
         }
         val all = encodersFor(s.codec.mime)
@@ -405,7 +405,8 @@ internal val ProbeSizes = VideoResolutions.map { it.shortSide }.flatMap { side -
 
 internal fun analyseEncoders(): List<EncoderCaps> = MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos
     .filter { it.isEncoder && !it.alias }
-    .flatMap { info -> info.supportedTypes.mapNotNull { mime -> runCatching { encoderCaps(info, mime) }.getOrNull() } }
+    .flatMap { info -> info.supportedTypes.mapNotNull { mime -> runCatching { encoderCaps(info, mime) }.getOrNull() } } +
+    listOfNotNull(EncoderCaps("ffamp-pcm", AudioCodec.Pcm.mime, false, maxChannels = 2).takeIf { app.absentmotion.platform.PlatformFeatures.ffamp })
 
 private fun encoderCaps(info: MediaCodecInfo, mime: String): EncoderCaps? {
     val caps = info.getCapabilitiesForType(mime)

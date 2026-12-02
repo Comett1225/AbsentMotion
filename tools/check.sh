@@ -93,7 +93,7 @@ textanim|sh tools/textanim.sh|the text animation host tests
 particles|sh tools/particles.sh|the particle host tests
 warp|sh tools/warp.sh|the path and puppet warp host tests
 easing|python3 tools/easing_check.py|the easing curves against their reference samples
-host-engine|if [ -f third_party/skia/out/mac-v2-2-arm64/libskia.a ]; then sh tools/render_bench/build.sh >/dev/null && python3 tools/pieces3d_check.py && python3 tools/crossing_check.py && python3 tools/puppet_check.py && python3 tools/crop_check.py && python3 tools/rays_check.py; else echo 'skipped: the host Skia build (third_party/skia/out/mac-v2-2-arm64) is missing'; fi|the 3D pieces, crossing layers, Puppet Pin, Crop and Rays checks against the host engine"
+host-engine|if [ -f third_party/skia/out/mac-v2-2-arm64/libskia.a ]; then sh tools/render_bench/build.sh >/dev/null && build/render_bench/current/engine_test && python3 tools/pieces3d_check.py && python3 tools/crossing_check.py && python3 tools/puppet_check.py && python3 tools/crop_check.py && python3 tools/rays_check.py; else echo 'skipped: the host Skia build (third_party/skia/out/mac-v2-2-arm64) is missing'; fi|the engine, 3D pieces, crossing layers, Puppet Pin, Crop and Rays checks against the host engine"
 
 printf '== Static checks and host tests (in the background)\n'
 while IFS='|' read -r name command hint; do

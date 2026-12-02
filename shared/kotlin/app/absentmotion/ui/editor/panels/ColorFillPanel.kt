@@ -88,6 +88,7 @@ internal fun ColorFillPanel(state: EditorState, layer: Layer, mediaTab: Boolean,
     val scope = LocalEditorScope.current
     val picker = rememberMediaPicker { uri ->
         if (uri != null) {
+            if (!state.settings.keepMediaCopies) runCatching { context.contentResolver.takePersistableUriPermission(uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION) }
             val id = layer.id
             val group = state.groupPath
             scope.launch {

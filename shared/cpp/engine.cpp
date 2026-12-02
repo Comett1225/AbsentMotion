@@ -46,6 +46,7 @@
 #include "include/gpu/ganesh/GrBackendSemaphore.h"
 #include "include/gpu/ganesh/GrBackendSurface.h"
 #include "include/gpu/ganesh/GrDirectContext.h"
+#include "include/gpu/ganesh/SkImageGanesh.h"
 #include "include/gpu/ganesh/SkSurfaceGanesh.h"
 #include "include/gpu/ganesh/gl/GrGLBackendSurface.h"
 #include "include/gpu/ganesh/gl/GrGLDirectContext.h"
@@ -953,12 +954,17 @@ sk_sp<SkImage> EngineImpl::copyFrame(AHardwareBuffer* buffer, bool opaque, int c
     sk_sp<SkImage> imported;
     if (this->gl())
         imported = fYuv.convert(fGanesh.get(), buffer, colorStandard, colorRange, opaque ? kOpaque_SkAlphaType : kPremul_SkAlphaType);
+    const bool converted = imported != nullptr;
     if (!imported) imported = this->importFrame(buffer, opaque, colorStandard, colorRange, &rawYuv, key);
     if (!imported) return nullptr;
     auto bounds = SkIRect::MakeWH(imported->width(), imported->height());
     if (crop.right > crop.left && crop.bottom > crop.top &&
         !bounds.intersect(SkIRect::MakeLTRB(crop.left, crop.top, crop.right, crop.bottom))) return nullptr;
     const float fit = maxSide > 0 ? std::min(1.0f, (float)maxSide / std::max(bounds.width(), bounds.height())) : 1.0f;
+    if (converted && fit == 1 && bounds == SkIRect::MakeWH(imported->width(), imported->height())) {
+        fGanesh->flushAndSubmit(GrSyncCpu::kYes);
+        return imported;
+    }
     const auto info = SkImageInfo::Make(std::max(1, (int)std::lround(bounds.width() * fit)), std::max(1, (int)std::lround(bounds.height() * fit)),
             kRGBA_8888_SkColorType, opaque ? kOpaque_SkAlphaType : kPremul_SkAlphaType, SkColorSpace::MakeSRGB());
     auto surface = fGraphite ? SkSurfaces::RenderTarget(fRecorder.get(), info)
@@ -1015,6 +1021,9 @@ bool EngineImpl::setPicture(const std::string& uri, int64_t layerId, AHardwareBu
         const SkPixmap source(info, pixels, rowBytes);
         image = SkImages::RasterFromPixmapCopy(source);
         if (image && fRecorder) image = SkImages::TextureFromImage(fRecorder.get(), image.get(), {uri.find('#') == std::string::npos});
+        else if (image && fGanesh && uri.find('#') == std::string::npos) {
+            if (auto texture = SkImages::TextureFromImage(fGanesh.get(), image.get(), skgpu::Mipmapped::kYes, skgpu::Budgeted::kNo)) image = std::move(texture);
+        }
         if (!opaque) mask = AlphaMask(source);
     }
     if (!image && buffer) return false;
@@ -1389,6 +1398,8 @@ void EngineImpl::trim() {
     fTrails.clear();
     fEffects.forgetHeld();
     fUploads.clear();
+    for (auto& [key, video] : fVideoFrames) video.flows.clear();
+    while (!fImported.empty()) this->forgetImported(fImported.begin()->first);
     this->syncPipelines();
     if (fGanesh && !fGpuFailed) {
         fGanesh->freeGpuResources();

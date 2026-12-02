@@ -261,7 +261,7 @@ suspend fun deviceMedia(context: Context, demoOnly: Boolean = false): List<Devic
         .sortedWith(compareByDescending<DeviceMedia> { it.date }.thenByDescending { it.uri.lastPathSegment?.toLongOrNull() ?: 0L }.thenBy { it.name })
 }
 
-private val thumbnailCache = object : android.util.LruCache<String, Bitmap>(12 * 1024 * 1024) {
+private val thumbnailCache = object : android.util.LruCache<String, Bitmap>((if (app.absentmotion.platform.PlatformFeatures.desktop) 96 else 12) * 1024 * 1024) {
     override fun sizeOf(key: String, value: Bitmap) = value.allocationByteCount
 }
 private val thumbnailLocks = Array(16) { Mutex() }

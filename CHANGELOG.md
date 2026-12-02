@@ -6,6 +6,48 @@ All notable changes to AbsentMotion are listed here, newest first. The format fo
 Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stands for the feature set as it stood on
 2026-10-12.
 
+## [5.4.4] - 2026-12-02
+
+### Added
+- Remove Object (AI): tap or paint over a person or thing and fill it with background; Light (MI-GAN) and Strong (LaMa) models, video uses background from other frames, macOS subject finder for tapping.
+- Discord status on computers (Rich Presence with the AbsentMotion logo), switch in Settings > Editor.
+- Computers: double-click a value box to type the number in place; the number pad only for touch input.
+- Windows: one setup .exe download, AbsentMotion's own launcher (starts from any folder name, also with Arabic letters and on Windows 10 before 1903 through the folder's short name), JetBrains-signed runtime files.
+- Settings > Editor > Playhead sticks to bookmarks (phones scrub freely again by default).
+- Customize quick settings shows a pretend drawer; the AbsentMotion card stays first and a cog at the bottom opens Settings.
+- Presets screen: a Save Preset pill at the top saves the selected layer as a new preset (same as ••• > Save Preset).
+- Paste (Ctrl/Cmd+V) a copied picture, GIF, video or https link, and drop pictures and videos from a browser or folder onto the Media panel (list only), the timeline (at the drop time) or the preview; Android: keyboard paste and drops from other apps.
+- Timeline: Shift+drag draws a selection box also when it starts on a clip, Cmd/Ctrl+drag adds to the selection.
+- Computers: the engine draws with OpenGL when Vulkan does not start (Windows, Linux), before falling back to the processor.
+- Playing at 0.5x or 0.25x (hold Play > Speed) plays the sound slowed in real time, the same as the export of a slowed clip (Keep pitch respected); the speed can change while playing without a gap.
+- MOV exports hold uncompressed 16-bit PCM sound (sowt) and start with it when MOV is picked; AAC stays a choice; MP4 stays AAC (32-bit Compatible build: AAC only).
+- Settings > Playback > Lighter preview for this computer (on for 2 cores, 8 GB or less, or no graphics card).
+
+### Changed
+- Paste Style also pastes the transform with its keyframes, like Alight Motion.
+- Auto Beats place beats along the music's local tempo (no gaps in quiet parts or after tempo changes).
+- Effect previews of downloaded and Community effects use real CC0 photos; moving effects are animated.
+- Windows setup: repair, antivirus and free-space messages, file-by-file update when a file is held; the first screen shows the install folder with Change… (default unchanged), checks a chosen folder and moves an existing install there; an old MSI that cannot be removed no longer stops the update.
+- Faster: keyed Swing/Spin/Pulse Size on long clips, Windows AI tools, effect search, preview, 4K exports, project open and delete.
+- Fonts: engine check on import, Symbol and Mac Roman fonts get a Unicode map, colour fonts per glyph, uppercase previews, safer font names.
+- Import from link follows redirects (Dropbox, Google Drive, GitHub) with every hop checked; bigger own projects import back.
+- Low-end computers: background preview pacing on computers, CPU drawing in place, one reader per timeline strip with key-frame tiles, drags drawn at most every 16 ms, fewer decoded frames kept, preview copies of 1080p clips with the lighter preview.
+
+### Fixed
+- Copy Background cleared the canvas outside the layer; Ungroup breaking the look of groups with 3D content (now greyed out for them); transition removal re-trimming clips; masks left outside groups.
+- Computers: the Done screen's looping preview and the media viewer made a new picture every frame (memory grew ~45 MB/s until the computer slowed down); cancelling an export waited for a stuck encoder; Media Foundation encoders and decoders are shut down when closed and a stalled hardware encoder times out; graphics memory freed around exports; Java heap capped at 35% and returned after 30 s; exports run below normal priority and software encoders leave one core free.
+- "Frame N could not be drawn" on computers; background exports not saved after the app was closed; 540p H.264 hardware encoder; exports needing twice the space.
+- Windows: the JVM could crash at start on a damaged start-up archive (app-*.jsa); the archive's checksums are now checked, only the first AbsentMotion process for a folder writes it, an empty one is removed, and after a start that died before the app ran the launcher removes it and starts without archives (off for that version after a second time).
+- Crash reading unreadable gallery videos on Windows; 5.1 sound too loud on computers; Linux camera drift; memory kept after exports and closed projects.
+- Phones: MOV exports were relabelled MP4 files whose AAC sound Apple's players refused (silent in QuickTime, Safari, iPhone); FFamp now writes real MOV files (64-bit builds). AAC packet times wandered up to 23 ms (drift and clicks in some players); they now follow the sample count.
+- An export (video, GIF, picture) that finished while the app was out of sight was lost when the app was swiped away afterwards although the notification said Export finished; it is saved at once now.
+- Cloud backup stopping after big exports; linked folders losing access; voice-over silence when the screen times out.
+- Pose panel bones missing when the model loaded after the panel opened.
+- Bounce easing: the last arc that does not fit before the end keyframe is drawn cut off, like Alight Motion, when a third of it fits and it is at least a tenth of the transition (GitHub #47).
+- No Back button in the Audio (volume) panel on computers.
+- Computers: background (white) flash between clips while playing when a clip's first frame took over a second; with the lighter preview, several layers of one video showing none.
+- Computers: exports with a clip FFamp cannot read came out black with only the sound (KB-sized); the background export now uses the clip's ready preview copy, otherwise stops with the clip's name and reason; first and middle frames of the written video are compared with the drawn ones (next encoder on a mismatch); an MP4/MOV whose video track got no pictures fails instead of being written sound-only.
+
 ## [5.4.3] - 2026-12-01
 
 ### Added

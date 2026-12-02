@@ -150,6 +150,8 @@ internal val android.media.MediaCodecInfo.hardware: Boolean get() = false
 internal val android.media.MediaCodecInfo.alias: Boolean get() = false
 internal val android.content.pm.PackageInfo.versionCodeLong: Long get() = versionCode.toLong()
 internal fun android.media.MediaMetadataRetriever.scaledFrame(timeUs: Long, option: Int, width: Int, height: Int): Bitmap? = getScaledFrameAtTime(timeUs, option, width, height)
+
+internal fun android.media.MediaMetadataRetriever.tileFrame(timeUs: Long, nearUs: Long, width: Int, height: Int): Bitmap? = tileAt(timeUs, nearUs, width, height)
 internal fun webpFormat(lossless: Boolean) = if (lossless) android.graphics.Bitmap.CompressFormat.WEBP_LOSSLESS else android.graphics.Bitmap.CompressFormat.WEBP_LOSSY
 
 class MediaPicker(private val launchBlock: () -> Unit) { fun launch() = launchBlock() }
@@ -247,7 +249,7 @@ fun effectsMessageOnHome() = false
 
 fun exportScope(own: kotlinx.coroutines.CoroutineScope): kotlinx.coroutines.CoroutineScope = app.absentmotion.export.DeskExports.scope
 
-fun exportEngine(engine: app.absentmotion.engine.EngineThread): app.absentmotion.engine.EngineThread = app.absentmotion.export.DeskExports.engine()
+fun exportEngine(engine: app.absentmotion.engine.EngineThread): app.absentmotion.engine.EngineThread = app.absentmotion.export.DeskExports.engine().also { engine.trimMemory() }
 
 fun exportDone(result: app.absentmotion.export.ExportResult) = app.absentmotion.export.DeskExports.saved(result)
 
@@ -263,6 +265,8 @@ object PlatformFeatures {
 }
 
 fun textFieldFocused(): Boolean = app.absentmotion.desk.DeskTyping.active > 0
+
+fun weakComputer(): Boolean = app.absentmotion.engine.GpuGuard.weak()
 
 fun systemDark(context: Context): Boolean = app.absentmotion.desk.DeskOs.systemDark()
 
@@ -425,6 +429,8 @@ internal suspend fun desktopClipSmooth(context: android.content.Context, engine:
 
 internal fun desktopFaces(argb: IntArray, width: Int, height: Int, turn: Int): List<app.absentmotion.ai.FaceBox> = app.absentmotion.ai.desktopFaces(argb, width, height, turn)
 
+internal fun systemSubjects(argb: IntArray, width: Int, height: Int, orientation: Int): ByteArray? = app.absentmotion.ai.macSubjects(argb, width, height, orientation)
+
 internal fun desktopCutout(handle: Long, bitmap: android.graphics.Bitmap, size: Int): Int = app.absentmotion.ai.DeskAiNative.cutout(handle, bitmap, size)
 
 internal suspend fun desktopGifVideo(context: Context, uri: Uri): app.absentmotion.media.GifVideo? = app.absentmotion.media.convertDesktopGif(context, uri)
@@ -435,6 +441,20 @@ fun rawFrameImage(rgba: ByteArray, width: Int, height: Int): ImageBitmap = org.j
     installPixels(org.jetbrains.skia.ImageInfo(width, height, org.jetbrains.skia.ColorType.RGBA_8888, org.jetbrains.skia.ColorAlphaType.UNPREMUL), rgba, width * 4)
     setImmutable()
 }.asComposeImageBitmap()
+
+fun playFrames(input: java.io.InputStream, width: Int, height: Int, show: (ImageBitmap) -> Boolean) {
+    val info = org.jetbrains.skia.ImageInfo(width, height, org.jetbrains.skia.ColorType.RGBA_8888, org.jetbrains.skia.ColorAlphaType.UNPREMUL)
+    val ring = Array(3) { org.jetbrains.skia.Bitmap() }
+    val bytes = ByteArray(width * height * 4)
+    var next = 0
+    while (input.readNBytes(bytes, 0, bytes.size) == bytes.size) {
+        val bitmap = ring[next]
+        next = (next + 1) % ring.size
+        bitmap.installPixels(info, bytes, width * 4)
+        bitmap.setImmutable()
+        if (!show(bitmap.asComposeImageBitmap())) return
+    }
+}
 
 fun releaseFrameImage(image: ImageBitmap) {
     javax.swing.SwingUtilities.invokeLater { runCatching { image.asSkiaBitmap().close() } }
@@ -469,3 +489,16 @@ fun mediaTrouble(context: Context, uri: android.net.Uri): String? =
     uri.toFile()?.let { file -> runCatching { app.absentmotion.media.MediaEngine.current.trouble(file) }.getOrNull() }?.let { context.getString(it) }
 
 internal fun systemFontFamily(file: java.io.File): String? = android.graphics.fonts.SystemFonts.familyOf(file)
+
+internal fun engineOpensFont(bytes: ByteArray, faces: Int): Boolean = try { app.absentmotion.pc.engine.DesktopNative.fontOpens(bytes, faces) } catch (_: LinkageError) { true }
+
+fun markLayerCopy() = app.absentmotion.desk.DeskTransfer.markLayers()
+
+fun layerCopyOnClipboard(context: Context?): Boolean = app.absentmotion.desk.DeskTransfer.layersOnClipboard()
+
+internal suspend fun clipboardMedia(context: Context): app.absentmotion.ui.editor.Incoming? =
+    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { app.absentmotion.desk.DeskTransfer.clipboard(mediaInbox(context)) }
+
+fun mediaInbox(context: Context): java.io.File = java.io.File(context.filesDir, "pasted")
+
+fun addToLibrary(uris: List<android.net.Uri>) = app.absentmotion.desk.DeskLibrary.remember(uris.mapNotNull { it.toFile() })

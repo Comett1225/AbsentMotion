@@ -54,6 +54,8 @@ internal object FfampNative {
     external fun audioShape(audio: Long): LongArray
     external fun audioRead(audio: Long, start: Long, frames: Int, out: FloatArray): Boolean
     external fun audioClose(audio: Long)
+    external fun merge(video: String, audio: String, output: String): String?
+    external fun rewrap(input: String, output: String): String?
     external fun picture(y: ByteBuffer, u: ByteBuffer, v: ByteBuffer, yRow: Int, uvRow: Int, width: Int, height: Int, coefficients: IntArray): Long
     external fun pictureBuffer(picture: Long): android.hardware.HardwareBuffer?
     external fun pictureRelease(picture: Long)

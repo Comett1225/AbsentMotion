@@ -154,20 +154,12 @@ suspend fun slotPicture(context: Context, uri: String, video: Boolean): androidx
 class MediaPicker(private val launchBlock: () -> Unit) { fun launch() = launchBlock() }
 @androidx.compose.runtime.Composable
 fun rememberVideosPicker(onResult: (List<Uri>) -> Unit): MediaPicker {
-    val context = LocalContext.current
-    val launcher = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickMultipleVisualMedia()) { uris ->
-        uris.forEach { runCatching { context.contentResolver.takePersistableUriPermission(it, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION) } }
-        onResult(uris)
-    }
+    val launcher = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickMultipleVisualMedia(), onResult)
     return MediaPicker { launcher.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.VideoOnly)) }
 }
 @androidx.compose.runtime.Composable
 fun rememberMediaPicker(videoOnly: Boolean = false, imageOnly: Boolean = false, onResult: (Uri?) -> Unit): MediaPicker {
-    val context = LocalContext.current
-    val launcher = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) runCatching { context.contentResolver.takePersistableUriPermission(uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION) }
-        onResult(uri)
-    }
+    val launcher = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia(), onResult)
     val wanted = when {
         videoOnly -> androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.VideoOnly
         imageOnly -> androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly
@@ -230,7 +222,7 @@ fun encodeRgba(pixels: ByteArray, width: Int, height: Int, settings: app.absentm
             app.absentmotion.export.ImageKind.Webp, app.absentmotion.export.ImageKind.WebpLossless -> webpFormat(kind == app.absentmotion.export.ImageKind.WebpLossless)
             else -> android.graphics.Bitmap.CompressFormat.PNG
         }
-        app.absentmotion.export.exportCheck(bitmap.compress(format, if (kind.lossy) settings.imageQuality else 100, out)) {
+        app.absentmotion.export.exportCheck(bitmap.compress(format, imageQuality(kind, settings.imageQuality, Build.VERSION.SDK_INT), out)) {
             app.absentmotion.i18n.txt(R.string.export_error_encode_image, app.absentmotion.i18n.txt(kind.label))
         }
     } finally {
@@ -305,6 +297,8 @@ object PlatformFeatures {
 }
 
 fun textFieldFocused(): Boolean = app.absentmotion.desk.DeskTyping.active > 0
+
+fun weakComputer(): Boolean = false
 
 fun systemDark(context: Context): Boolean =
     context.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK == android.content.res.Configuration.UI_MODE_NIGHT_YES
@@ -461,6 +455,12 @@ fun DialogStatusBarIcons(darkIcons: Boolean) {
 
 fun sheetDialogProperties() = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
 
+internal fun imageQuality(kind: app.absentmotion.export.ImageKind, quality: Int, sdk: Int): Int = when {
+    !kind.lossy -> 100
+    kind == app.absentmotion.export.ImageKind.Webp && sdk == 29 -> quality.coerceAtMost(99)
+    else -> quality
+}
+
 @Suppress("DEPRECATION")
 internal fun webpFormat(lossless: Boolean) = when {
     Build.VERSION.SDK_INT < 30 -> android.graphics.Bitmap.CompressFormat.WEBP
@@ -560,6 +560,8 @@ internal suspend fun desktopClipSmooth(context: android.content.Context, engine:
 
 internal fun desktopFaces(argb: IntArray, width: Int, height: Int, turn: Int): List<app.absentmotion.ai.FaceBox> = error("Desktop only")
 
+internal fun systemSubjects(argb: IntArray, width: Int, height: Int, orientation: Int): ByteArray? = null
+
 internal fun desktopCutout(handle: Long, bitmap: android.graphics.Bitmap, size: Int): Int = error("Desktop only")
 
 internal suspend fun desktopGifVideo(context: Context, uri: Uri): app.absentmotion.media.GifVideo? = null
@@ -619,11 +621,22 @@ fun folderReachable(context: android.content.Context, folder: String): Boolean {
     }.getOrNull() == true
 }
 
+private val android.content.UriPermission.modes: Int
+    get() = (if (isReadPermission) android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION else 0) or (if (isWritePermission) android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION else 0)
+
 fun forgetFolder(context: android.content.Context, folder: String) {
     val tree = android.net.Uri.parse(folder)
+    val kept = if (folder in LinkedMediaTrees.saved(context)) android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION else 0
     context.contentResolver.persistedUriPermissions.filter { it.uri == tree }.forEach {
-        val flags = (if (it.isReadPermission) android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION else 0) or (if (it.isWritePermission) android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION else 0)
-        runCatching { context.contentResolver.releasePersistableUriPermission(tree, flags) }
+        val flags = it.modes and kept.inv()
+        if (flags != 0) runCatching { context.contentResolver.releasePersistableUriPermission(tree, flags) }
+    }
+}
+
+fun keepFolderGrants(context: android.content.Context) {
+    val resolver = context.contentResolver
+    resolver.persistedUriPermissions.filter { android.provider.DocumentsContract.isTreeUri(it.uri) }.forEach {
+        runCatching { resolver.takePersistableUriPermission(it.uri, it.modes) }
     }
 }
 
@@ -651,3 +664,29 @@ fun mediaTrouble(context: android.content.Context, uri: android.net.Uri): String
         runCatching { app.absentmotion.media.MediaBackend.rescue?.reads(context, uri, "video/") == true }.getOrDefault(false)
     return if (decodable) null else context.getString(R.string.media_error_no_decoder)
 }
+
+@Volatile private var layerCopiedAt = 0L
+
+fun markLayerCopy() { layerCopiedAt = System.currentTimeMillis() }
+
+fun layerCopyOnClipboard(context: Context?): Boolean {
+    if (context == null) return false
+    val copied = runCatching { context.getSystemService(android.content.ClipboardManager::class.java)?.primaryClipDescription?.timestamp }.getOrNull() ?: return true
+    return copied <= layerCopiedAt
+}
+
+internal fun clipIncoming(clip: android.content.ClipData?): app.absentmotion.ui.editor.Incoming? {
+    if (clip == null || clip.itemCount == 0) return null
+    val items = (0 until clip.itemCount).map { clip.getItemAt(it) }
+    val files = items.mapNotNull { it.uri }.filter { it.scheme == "content" || it.scheme == "file" }
+    if (files.isNotEmpty()) return app.absentmotion.ui.editor.Incoming(files)
+    val links = items.flatMap { app.absentmotion.ui.editor.mediaLinks(it.htmlText, null, it.text?.toString()) }.distinct()
+    return app.absentmotion.ui.editor.Incoming(links = links)
+}
+
+internal suspend fun clipboardMedia(context: Context): app.absentmotion.ui.editor.Incoming? =
+    clipIncoming(runCatching { context.getSystemService(android.content.ClipboardManager::class.java)?.primaryClip }.getOrNull())
+
+fun mediaInbox(context: Context): java.io.File = java.io.File(context.cacheDir, "pasted")
+
+fun addToLibrary(uris: List<android.net.Uri>) = Unit

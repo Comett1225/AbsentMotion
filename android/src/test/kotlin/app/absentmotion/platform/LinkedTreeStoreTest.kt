@@ -100,4 +100,17 @@ class LinkedTreeStoreTest {
         assertEquals(listOf("a.jpg", "b.jpg", "c.jpg"), LinkedTreeStore.walk("root") { cyclic[it] }.map { it.name })
         assertEquals(listOf("a.jpg", "b.jpg"), LinkedTreeStore.walk("root", maxFiles = 2) { cyclic[it] }.map { it.name })
     }
+
+    @Test fun savedDurationsReadBackAndSkipFailedReads() {
+        val entries = mapOf(
+            "content://a/tree/1/document/v.mp4" to LinkedTreeStore.Meta("1700000000000:5000", 12_345),
+            "content://a/tree/1/document/s.mp3" to LinkedTreeStore.Meta("1:2", 9_000, "Title\twith tab", "Album\nline", "Artist"),
+            "content://a/tree/1/document/broken.mp4" to LinkedTreeStore.Meta("3:4", 0),
+        )
+        val back = LinkedTreeStore.decodeMeta(LinkedTreeStore.encodeMeta(entries))
+        assertEquals(entries["content://a/tree/1/document/v.mp4"], back["content://a/tree/1/document/v.mp4"])
+        assertEquals(LinkedTreeStore.Meta("1:2", 9_000, "Title with tab", "Album line", "Artist"), back["content://a/tree/1/document/s.mp3"])
+        assertNull(back["content://a/tree/1/document/broken.mp4"])
+        assertEquals(emptyMap<String, LinkedTreeStore.Meta>(), LinkedTreeStore.decodeMeta("garbage\n\nx\ty"))
+    }
 }

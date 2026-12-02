@@ -9,6 +9,7 @@ import android.net.Uri
 import android.util.Log
 import app.absentmotion.platform.PlatformFeatures
 import app.absentmotion.platform.scaledFrame
+import app.absentmotion.platform.tileFrame
 import java.io.IOException
 import java.nio.ByteBuffer
 import java.util.concurrent.ConcurrentHashMap
@@ -29,6 +30,7 @@ internal interface Demuxer {
 internal interface FrameGrabber {
     fun extractMetadata(key: Int): String?
     fun scaledFrame(timeUs: Long, option: Int, width: Int, height: Int): Bitmap?
+    fun tileFrame(timeUs: Long, nearUs: Long, width: Int, height: Int): Bitmap? = scaledFrame(timeUs, MediaMetadataRetriever.OPTION_CLOSEST, width, height)
     fun release()
 }
 
@@ -125,5 +127,6 @@ private class SystemDemuxer(private val extractor: MediaExtractor) : Demuxer {
 private class SystemGrabber(private val retriever: MediaMetadataRetriever) : FrameGrabber {
     override fun extractMetadata(key: Int): String? = retriever.extractMetadata(key)
     override fun scaledFrame(timeUs: Long, option: Int, width: Int, height: Int): Bitmap? = retriever.scaledFrame(timeUs, option, width, height)
+    override fun tileFrame(timeUs: Long, nearUs: Long, width: Int, height: Int): Bitmap? = retriever.tileFrame(timeUs, nearUs, width, height)
     override fun release() = retriever.release()
 }

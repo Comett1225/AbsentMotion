@@ -9,9 +9,12 @@ import android.content.mime
 
 object DeskGallery {
     private val images = setOf("png", "jpg", "jpeg", "webp", "gif", "bmp", "heic", "heif", "svg", "tif", "tiff")
-    private val videos = setOf("mp4", "mov", "m4v", "webm", "mkv", "avi", "wmv", "asf")
+    private val videos = DeskFiles.videoExtensions
     private val ids = ConcurrentHashMap<Long, File>()
-    private val durations = ConcurrentHashMap<String, Long>()
+    private val durationFile get() = File(android.content.Desk.context.cacheDir, "device-media.json")
+    private val durations: ConcurrentHashMap<String, Long> by lazy {
+        ConcurrentHashMap<String, Long>().also { map -> runCatching { org.json.JSONObject(durationFile.readText()).let { json -> json.keys().forEach { map[it] = json.optLong(it) } } } }
+    }
 
     private fun scan(video: Boolean): List<File> = DeskLibrary.files(if (video) videos else images)
 
@@ -25,7 +28,16 @@ object DeskGallery {
 
     fun fileOf(id: Long): File? = ids[id]
 
-    private fun duration(file: File): Long = durations.getOrPut("${file.path}:${file.lastModified()}") { DeskMedia.probe(file)["duration"]?.toLongOrNull() ?: 0L }
+    private fun stamp(file: File) = "${file.path}:${file.length()}:${file.lastModified()}"
+
+    private fun duration(file: File): Long = durations.getOrPut(stamp(file)) { DeskMedia.probe(file)["duration"]?.toLongOrNull() ?: 0L }
+
+    private fun saveDurations() = runCatching {
+        val json = org.json.JSONObject()
+        durations.forEach { (key, ms) -> if (stamp(File(key.substringBeforeLast(':').substringBeforeLast(':'))) == key) json.put(key, ms) }
+        durationFile.parentFile?.mkdirs()
+        durationFile.writeText(json.toString())
+    }
 
     fun query(uri: Uri, projection: Array<String>?, selection: String? = null, args: Array<String>? = null): Cursor? {
         val text = uri.toString()
@@ -34,7 +46,11 @@ object DeskGallery {
         val columns = projection ?: arrayOf("_id", "_display_name", "bucket_id", "bucket_display_name", "date_added", "date_modified", "mime_type")
         val byNameAndSize = selection != null && args?.size == 2 && "_display_name" in selection && "_size" in selection
         val files = scan(video).filter { !byNameAndSize || it.name == args!![0] && it.length().toString() == args[1] }.map { it to it.lastModified() }.sortedByDescending { it.second }.map { it.first }
-        if (video && "duration" in columns) files.parallelStream().forEach { duration(it) }
+        if (video && "duration" in columns) {
+            val known = durations.size
+            files.parallelStream().forEach { duration(it) }
+            if (durations.size != known) saveDurations()
+        }
         val rows = files.map { f ->
             Array<Any?>(columns.size) { i ->
                 when (columns[i]) {

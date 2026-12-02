@@ -1,5 +1,6 @@
 package app.absentmotion
 
+import app.absentmotion.ui.editor.editorDrop
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
@@ -264,6 +265,7 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch(Dispatchers.IO) { app.absentmotion.ai.AiDevice.recover(applicationContext) }
         lifecycleScope.launch(Dispatchers.IO) {
             runCatching { app.absentmotion.export.MediaStoreExport(applicationContext).discardAbandoned() }
+            runCatching { app.absentmotion.platform.keepFolderGrants(applicationContext) }
             runCatching { app.absentmotion.library.sweepStaleTemps(filesDir, cacheDir) }
             runCatching { app.absentmotion.ai.AiModel.dropReplaced(applicationContext) }
         }
@@ -374,7 +376,7 @@ class MainActivity : ComponentActivity() {
                         LowMemoryNotice()
                     }
                 } else {
-                    Box(Modifier.fillMaxSize().enterZoom()) {
+                    Box(Modifier.fillMaxSize().enterZoom().editorDrop(open)) {
                         val embed = EmbedRequest.templateId
                         if (embed != null) CompositionLocalProvider(LocalDensity provides dense) { TemplateEditor(embed, engine, settings, onClose = { endEmbed(open) }) { scene -> embedTemplate(open, scene) } }
                         else {
@@ -1012,6 +1014,7 @@ class MainActivity : ComponentActivity() {
         dropVideoThumbnails()
         dropShapeIcons()
         engine.trimMemory()
+        app.absentmotion.ai.BackgroundRemoval.release()
     }
 
     override fun onResume() {

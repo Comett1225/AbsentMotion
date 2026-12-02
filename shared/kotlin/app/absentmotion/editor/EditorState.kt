@@ -23,7 +23,6 @@ import app.absentmotion.model.PropRef
 import app.absentmotion.model.Scene
 import app.absentmotion.model.nestedHostTime
 import app.absentmotion.model.nestedTime
-import app.absentmotion.model.withValueLinksFollowing
 import app.absentmotion.model.withOutlinesFollowing
 
 enum class EditorPanel(@StringRes val title: Int) {
@@ -351,6 +350,8 @@ class EditorState(
 
     val selected: Layer? get() = selectedId?.let { scene.layerAt(it, sampleMs) }
 
+    val selectedLayer: Layer? get() = selectedId?.let(scene::layer)
+
     val timeMs: Int get() = scene.frameStart(frame)
 
     val sampleMs: Int get() = scene.frameTime(frame)
@@ -412,11 +413,11 @@ class EditorState(
         if (previous != null && (key != previous.key || pivot != previous.pivotId)) endGesture()
         val before = scene
         val direct = change(before)
-        val changed = direct.withValueLinksFollowing(before).withMattesFollowing(before).withOutlinesFollowing(before).withFacePathsFollowing().withStabPathsFollowing()
+        val changed = direct.withMattesFollowing(before).withOutlinesFollowing(before).withFacePathsFollowing().withStabPathsFollowing()
         if (direct.node !== before.node) lockRefusal(before, direct, groupPath.indices.any { root.focused(groupPath.take(it))?.layer(groupPath[it])?.locked == true })?.let { return hint(it) }
         if (playing) {
             val recording = liveRecording ?: LiveRecording(before, key, settings.overwriteRecording, pivot, ::normalizedPoint)
-            val fresh = if (key == null) emptySet() else direct.layers.filter { before.layer(it.id)?.node?.let { old -> old !== it.node && old != it.node } == true }.map { it.id }.toSet()
+            val fresh = if (key == null) emptySet() else before.layers.associateBy { it.id }.let { was -> direct.layers.filter { was[it.id]?.node?.let { old -> old !== it.node && old != it.node } == true }.map { it.id }.toSet() }
             if (recording.capture(before, changed, frame, fresh)) {
                 liveRecording = recording
                 record(recording.render(changed, false))
@@ -477,7 +478,7 @@ class EditorState(
 
     val gestureOpen: Boolean get() = history.gesturing
 
-    fun amend(next: Scene) = history.amend(root.withFocused(groupPath, next.withValueLinksFollowing(scene).withMattesFollowing(scene).withOutlinesFollowing(scene)))
+    fun amend(next: Scene) = history.amend(root.withFocused(groupPath, next.withMattesFollowing(scene).withOutlinesFollowing(scene)))
 
     internal fun forgetEdit(after: Scene?): Boolean = after != null && scene.node === after.node && history.forget(root)
 
@@ -487,7 +488,7 @@ class EditorState(
 
     private fun record(next: Scene) {
         val before = scene
-        history.edit(recordingKey, root.withFocused(groupPath, next.withValueLinksFollowing(before).withMattesFollowing(before).withOutlinesFollowing(before)), R.string.history_record_keyframes)
+        history.edit(recordingKey, root.withFocused(groupPath, next.withMattesFollowing(before).withOutlinesFollowing(before)), R.string.history_record_keyframes)
     }
 
     private fun recordFrames(first: Int, last: Int) {

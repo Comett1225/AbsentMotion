@@ -401,7 +401,7 @@ void LeadIn(Anim* location, float frame) {
 
 int IntAttr(const XmlNode& n, const char* key, int fallback) {
     const char* v = n.attr(key);
-    return v ? (int)strtol(v, nullptr, 10) : fallback;
+    return v ? (int)std::clamp(std::strtoll(v, nullptr, 10), (long long)INT32_MIN, (long long)INT32_MAX) : fallback;
 }
 
 int FpsAttr(const XmlNode& n) {

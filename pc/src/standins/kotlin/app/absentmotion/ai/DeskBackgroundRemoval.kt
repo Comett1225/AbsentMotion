@@ -94,6 +94,8 @@ internal object BackgroundRemoval {
         return synchronized(this) { nativeMatte(model(context), rgb, width, height) }
     }
 
+    fun missingBytes(context: Context): Long = 0L
+
     @Synchronized
     fun release() {
         if (handle != 0L) nativeRelease(handle)

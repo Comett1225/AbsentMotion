@@ -128,10 +128,12 @@ private fun StillImage(uri: Uri, modifier: Modifier = Modifier) {
     }
 }
 
+internal fun previewSample(side: Int): Int = maxOf(1, (side + MaxSide - 1) / MaxSide)
+
 private suspend fun loadImage(context: Context, uri: Uri): ImageBitmap? = withContext(Dispatchers.IO) {
     runCatching {
         (if (Build.VERSION.SDK_INT >= 28) ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, uri)) { decoder, info, _ ->
-            decoder.setTargetSampleSize(maxOf(1, maxOf(info.size.width, info.size.height) / MaxSide))
+            decoder.setTargetSampleSize(previewSample(maxOf(info.size.width, info.size.height)))
         } else sampledBitmap(MaxSide) { context.contentResolver.openInputStream(uri) })?.asImageBitmap()
     }.getOrNull()
 }

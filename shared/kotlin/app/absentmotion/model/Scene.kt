@@ -236,7 +236,7 @@ fun Scene.pinnedPath(layer: Layer): Layer {
 fun Layer.withPinnedClock(): Layer =
     if (nested == null || node["retimeLength"] != null) this else copy(node = node.with("retimeLength", "${endTime - startTime + nestedCut}"))
 
-data class Layer(val node: XmlNode, val t: Float = 0f, val snap: ClosedFloatingPointRange<Float> = t..t, val displayNumbers: Map<PropRef, FloatArray> = emptyMap()) {
+data class Layer(val node: XmlNode, val t: Float = 0f, val snap: ClosedFloatingPointRange<Float> = t..t) {
     val mediaFill: MediaFill? get() {
         if (fillType != "media") return null
         val uri = node["fillImage"] ?: node["fillVideo"] ?: return null
@@ -276,7 +276,7 @@ data class Layer(val node: XmlNode, val t: Float = 0f, val snap: ClosedFloatingP
     val tilt: FloatArray get() = transform("tilt", 0f, 0f)
 
     fun transform(name: String, vararg defaults: Float): FloatArray =
-        displayNumbers[PropRef(PropRef.Kind.Transform, name)]?.copyOf(defaults.size) ?: floats(node.child("transform")?.child(name)?.valueAt(t), defaults)
+        floats(node.child("transform")?.child(name)?.valueAt(t), defaults)
 
     fun propText(name: String): String? = element(PropRef.shape(name))?.valueAt(t)
 

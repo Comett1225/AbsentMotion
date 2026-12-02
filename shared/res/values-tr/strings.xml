@@ -175,6 +175,9 @@
     <string name="mobile_data_refused">İndirilmedi: mobil veri kullanmamayı seçtiniz.</string>
     <string name="settings_open_xml">Proje listesinde içe aktarma kartını göster</string>
     <string name="settings_vibration">Titreşim</string>
+    <string name="settings_scrub_snap">Oynatma başlığı yer imlerine yapışır</string>
+    <string name="settings_discord_status">Discord durumunda göster</string>
+    <string name="discord_editing_video">Bir video düzenliyor</string>
     <string name="settings_emoji">Emoji stili</string>
     <string name="settings_emoji_system">Sistem</string>
     <string name="settings_emoji_android">Android</string>
@@ -467,6 +470,7 @@
     <string name="library_err_package_large">Paket çok büyük (açıldığında %1$s MB\'tan fazla)</string>
     <string name="library_err_too_many_files">Paket çok fazla dosya içeriyor (%1$s sınırından fazla)</string>
     <string name="library_err_xml_large">Bu dosya açılamayacak kadar büyük (16 MB\'tan fazla)</string>
+    <string name="library_err_project_too_large">Bu proje çok büyük (%1$s MB\'den fazla proje verisi)</string>
     <string name="library_err_media_large">Paket çok büyük (%1$s MB\'tan fazla medya)</string>
     <string name="library_err_not_backup">Bu dosya bir AbsentMotion yedeği değil.</string>
     <string name="library_err_backup_project_large">Yedekteki bir proje çok büyük.</string>
@@ -1317,6 +1321,7 @@
     <string name="layer_tool_ungroup">Grubu çöz</string>
     <string name="group_leave">Gruptan çık</string>
     <string name="ungroup_loses_style">Grubu çözmek, grubun kendi efektlerini, hızını, opaklığını ve karışımını kaldırır. Katmanlar yerinde ve aynı görünümde kalır.</string>
+    <string name="ungroup_mask_above">Grubu çözdükten sonra, grubun üstündeki kırpma maskesi yalnızca en üstteki katmanı kırpar.</string>
     <string name="layer_tool_camera_options">Kamera seçenekleri</string>
     <string name="layer_tool_voice_filters">Ses filtreleri</string>
     <string name="effects_category_audio">Ses</string>
@@ -1611,6 +1616,7 @@
     <string name="gpu_lost_software">Ekran kartı bir dakika içinde iki kez yanıt vermeyi bıraktı, bu yüzden AbsentMotion bir sonraki açılışa kadar ekran kartı olmadan çiziyor (daha yavaş). Grafik sürücüsünü güncellemek sorunu çözebilir.</string>
     <string name="speed_reverse">Tersine çevir</string>
     <string name="speed_reverse_remove_ai">Bu klibi tersine çevirmeden önce Yumuşat ve İyileştir\'i kaldırın</string>
+    <string name="speed_reverse_remove_object">Klibi ters çevirmeden önce bu klipteki Nesne kaldır işlemini geri al</string>
     <string name="speed_seconds">Saniye</string>
     <string name="speed_reversing">Ters çevriliyor</string>
     <string name="speed_reverse_estimating">Kalan süre hesaplanıyor…</string>
@@ -2288,6 +2294,7 @@
     <string name="preview_fast_blur">Hızlı\nBulanıklık</string>
     <string name="settings_auto_proxies">Büyük videolar için proxy oluştur</string>
     <string name="settings_background_preview">Boştayken önizlemeyi önceden işle</string>
+    <string name="settings_lighter_preview">Bu bilgisayar için daha hafif önizleme</string>
     <string name="settings_proxy_size">Proxy boyutu</string>
     <string name="settings_delete_proxies">Proxy\'leri sil</string>
     <string name="settings_delete_proxies_title">Proxy\'ler silinsin mi?</string>
@@ -2756,6 +2763,8 @@
     <string name="desk_update_reason_unknown">bilinmeyen neden</string>
     <string name="desk_update_reason_blocked">güncelleyici bitmeden durdu; Windows Defender gibi bir güvenlik yazılımı onu engellemiş olabilir</string>
     <string name="desk_update_reason_locked">uygulamanın dosyaları hâlâ kullanılıyordu</string>
+    <string name="desk_update_reason_locked_by">uygulamanın dosyaları hâlâ %1$s tarafından kullanılıyordu</string>
+    <string name="desk_update_reason_security">Windows Güvenliği veya başka bir antivirüs dosyalarından birini kaldırdı ya da engelledi; Windows Güvenliği\'ndeki Koruma geçmişi bölümünden izin verip yeniden deneyin</string>
     <string name="desk_update_reason_space">yeterli disk alanı yoktu</string>
     <string name="desk_update_reason_payload">güncelleme dosyası eksik ya da bozuktu</string>
     <string name="desk_update_reason_old">eski sürüm kaldırılamadı</string>
@@ -2772,6 +2781,7 @@
     <string name="desk_menu_cut_layer">Katmanı Kes</string>
     <string name="desk_menu_copy_layer">Katmanı Kopyala</string>
     <string name="desk_menu_paste_layer">Katmanı Yapıştır</string>
+    <string name="paste_no_media">Panoda resim veya video yok.</string>
     <string name="desk_menu_zoom_in">Yakınlaştır</string>
     <string name="desk_menu_zoom_out">Uzaklaştır</string>
     <string name="desk_menu_actual_size">Gerçek Boyut</string>
@@ -3046,4 +3056,21 @@
     <string name="send_help_linux">İki cihazın da aynı Wi-Fi ağında olduğundan ve hiçbir güvenlik duvarının AbsentMotion\'ı engellemediğinden emin ol.</string>
     <string name="send_open_mac">Sistem Ayarları\'nı aç</string>
     <string name="send_open_windows">Windows Güvenliği\'ni aç</string>
+    <string name="ai_remove_object">Nesne kaldır</string>
+    <string name="ai_model_remove_light">Nesne Kaldırma modeli (Hafif)</string>
+    <string name="ai_model_remove_strong">Nesne Kaldırma modeli (Güçlü)</string>
+    <string name="remove_light">Hafif</string>
+    <string name="remove_light_hint">Hızlı. Küçük şeyler için iyi. %1$s bir kez indirilir.</string>
+    <string name="remove_strong">Güçlü</string>
+    <string name="remove_strong_hint">Büyük alanlar için en iyi doldurma, ama daha yavaş. %1$s bir kez indirilir.</string>
+    <string name="remove_tap">Dokunma</string>
+    <string name="remove_brush">Fırça</string>
+    <string name="remove_hint_tap">Kaldırmak istediğiniz kişiye veya nesneye dokunun.</string>
+    <string name="remove_hint_brush">Kaldırmak istediğiniz yeri boyayın.</string>
+    <string name="remove_grow">Genişlet</string>
+    <string name="remove_clear">Temizle</string>
+    <string name="remove_finding">Kaldırılacak öğe bulunuyor…</string>
+    <string name="remove_filling">Arka plan dolduruluyor…</string>
+    <string name="remove_nothing">Kaldırmak için bir şey seçilmedi</string>
+    <string name="remove_saving">Resim kaydediliyor…</string>
 </resources>

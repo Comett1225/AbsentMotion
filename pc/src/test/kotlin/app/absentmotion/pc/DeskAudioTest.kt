@@ -94,9 +94,10 @@ class DeskAudioTest {
         assertEquals(0, lag)
         val (down, _) = decodeAll(surround)
         val stereo = floats("-i", surround.path, "-ac", "2")
+        val peak = (1 + 2 * kotlin.math.sqrt(0.5)).toFloat()
         for (f in 0 until stereo.size / 2 step 97) {
-            assertEquals((stereo[2 * f] * 32767f).toInt().toDouble(), down[2 * f].toDouble(), 1.0)
-            assertEquals((stereo[2 * f + 1] * 32767f).toInt().toDouble(), down[2 * f + 1].toDouble(), 1.0)
+            assertEquals((stereo[2 * f] / peak * 32767f).toInt().toDouble(), down[2 * f].toDouble(), 1.0)
+            assertEquals((stereo[2 * f + 1] / peak * 32767f).toInt().toDouble(), down[2 * f + 1].toDouble(), 1.0)
         }
     }
 

@@ -170,7 +170,7 @@ There are two builds: `foss`, which contains no Google libraries at all, and `co
 Not sure about your phone? The [phone checker](https://absentmotion.com/phone-checker.html) tells you
 which build to download.
 
-The desktop version runs on Macs with Apple silicon (`-macos-arm64.dmg`) or an Intel chip (`-macos-x64.dmg`) from macOS 11, on 64-bit Windows 10 and 11 with an Intel or AMD chip (`-windows-x64.msi`), and on Linux (`.deb`, AppImage and `.tar.gz`, `arm64` and `x86_64`) with glibc 2.35 or newer: Ubuntu 22.04, Debian 12 and later.
+The desktop version runs on Macs with Apple silicon (`-macos-arm64.dmg`) or an Intel chip (`-macos-x64.dmg`) from macOS 11, on 64-bit Windows 10 and 11 with an Intel or AMD chip (`-windows-x64-setup.exe`), and on Linux (`.deb`, AppImage and `.tar.gz`, `arm64` and `x86_64`) with glibc 2.35 or newer: Ubuntu 22.04, Debian 12 and later.
 
 ## Install on a Mac
 
@@ -189,7 +189,7 @@ After that it starts like any other app. Updates are offered inside the app: **S
 
 ## Install on Windows
 
-Download `AbsentMotion-*-windows-x64.msi` and open it. If your browser says the file isn't commonly downloaded, choose to
+Download `AbsentMotion-*-windows-x64-setup.exe` and open it. If your browser says the file isn't commonly downloaded, choose to
 keep it. It installs for your user only, without administrator rights, and adds AbsentMotion to the Start menu and the
 desktop. The installer is not signed, so Windows may say it protected your PC: click **More info**, then **Run anyway**. The first start after installing can take a little longer while Windows checks
 the new files. Remove it in **Settings** > **Apps**; your projects stay. Updates are offered inside the app: **Settings** > **Updates** > **Download update** > **Install and restart** saves your project, installs the new version for your user and opens it again.
@@ -294,10 +294,11 @@ source. See [`docs/BUILD.md`](docs/BUILD.md).
 Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by
 [SignPath Foundation](https://signpath.org/).
 
-- **What is signed:** the Windows files built from this repository by its GitHub Actions workflow: the engine
-  `amdesktop.dll`, the updater `AbsentMotionSetup.exe` and the setup program (`-windows-x64-setup.exe`). The app launcher
-  `AbsentMotion.exe` comes from the Java runtime's tools, and files made by other projects that ship inside the app, such as
-  the Java runtime and Skiko from JetBrains, are not signed with this certificate.
+- **What is signed:** the Windows files built from this repository by its GitHub Actions workflow: the app launcher
+  `AbsentMotion.exe`, the engine `amdesktop.dll`, the updater `AbsentMotionSetup.exe` and the setup program
+  (`-windows-x64-setup.exe`). Files made by other projects that ship inside the app are not signed with this certificate:
+  the Java runtime's files are signed by JetBrains and Microsoft, and Skiko's `skiko-windows-x64.dll` (JetBrains) comes
+  unsigned from its project.
 - **Committers and reviewers:** the [repository](https://github.com/Comett1225/AbsentMotion) owner. Changes from anyone else
   come as pull requests and are reviewed by the owner before they are merged.
 - **Approvers:** the repository owner approves every release signing request by hand.

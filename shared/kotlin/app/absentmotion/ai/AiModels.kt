@@ -23,13 +23,14 @@ import java.net.URL
 internal const val CUTOUT_PARAM_768 = "absent-cutout-768.param"
 internal const val CUTOUT_PARAM_1024 = "absent-cutout-1024.param"
 
-internal class ModelFile(val name: String, val url: String, val bytes: Long, val sha256: String)
+internal class ModelFile(val name: String, val url: String, val bytes: Long, val sha256: String, val wrong: Int = R.string.ai_model_download_wrong)
 
 internal const val MODEL_RELEASE = "$HOME_PAGE/releases/download/ai-models-1/"
 internal const val MODEL_RELEASE_2 = "$HOME_PAGE/releases/download/ai-models-2/"
 internal const val MODEL_RELEASE_3 = "$HOME_PAGE/releases/download/ai-models-3/"
 internal const val MODEL_RELEASE_5 = "$HOME_PAGE/releases/download/ai-models-5/"
 internal const val MODEL_RELEASE_6 = "$HOME_PAGE/releases/download/ai-models-6/"
+internal const val MODEL_RELEASE_7 = "$HOME_PAGE/releases/download/ai-models-7/"
 internal const val NOISE_MODEL = "deepfilternet3.amdf"
 
 internal object AddonRelease {
@@ -75,7 +76,13 @@ internal enum class AiModel(val folder: String, @StringRes val title: Int, val l
         hosted(CUTOUT_PARAM_1024, 19_356, "12cbc7eb86afccbee2dbcd79bee799171ee4adcf4d59f1ff0e9278341885b262", MODEL_RELEASE_3),
         hosted("absent-cutout.bin", 64_875_088, "14d86bb8fa66fc57d900dcf8bba6c823008917bcf2db4207188ba844957acff7", MODEL_RELEASE_3))),
     Noise("deepfilternet3", R.string.ai_model_noise, "DeepFilterNet3 (MIT or Apache-2.0)", 0.35, listOf(
-        hosted(NOISE_MODEL, 4_297_222, "ed99240a1f8c60b13c6419f56762fbc86c2925dd6df98ad653553b3c316b7aa5", MODEL_RELEASE_6)));
+        hosted(NOISE_MODEL, 4_297_222, "ed99240a1f8c60b13c6419f56762fbc86c2925dd6df98ad653553b3c316b7aa5", MODEL_RELEASE_6))),
+    RemoveLight("migan-512", R.string.ai_model_remove_light, "MI-GAN 512 (MIT)", 59.8, listOf(
+        hosted("migan-512.param", 32_365, "8d19a11820581e616e61c7a94351ce71d7052cd73a644f76791b045b3f84de25", MODEL_RELEASE_7),
+        hosted("migan-512.bin", 16_166_264, "0ffaf6b31639df0dc2e1fc82574a4c25d01d4473b74d496851b582f8ad4cfcdb", MODEL_RELEASE_7))),
+    RemoveStrong("big-lama", R.string.ai_model_remove_strong, "LaMa big-lama (Apache-2.0)", 883.0, listOf(
+        hosted("big-lama.param", 128_590, "c4e3aa29169731720e08f5768f67e2ca4fae846890d58522b4c0aabbaf5e755f", MODEL_RELEASE_7),
+        hosted("big-lama.bin", 102_172_944, "9aade5ef3043ca152e2bf2d74099c709f644c9bf088b379a66a3975d730f11e2", MODEL_RELEASE_7)));
 
     val bytes: Long get() = files.sumOf { it.bytes }
     val param: String? get() = files.firstOrNull { it.name.endsWith(".param") }?.name
@@ -156,7 +163,7 @@ internal suspend fun fetch(file: ModelFile, target: File, active: () -> Unit, pr
         val code = connection.responseCode
         val resume = have > 0 && code == HttpURLConnection.HTTP_PARTIAL
         check(code == HttpURLConnection.HTTP_OK || resume) { AppText.get(R.string.ai_download_failed_http, code.toString()) }
-        connection.inputStream.use { CaptionModel.receive(it, part, target, file.bytes, file.sha256, active, progress, resume, R.string.ai_model_download_wrong) }
+        connection.inputStream.use { CaptionModel.receive(it, part, target, file.bytes, file.sha256, active, progress, resume, file.wrong) }
     } catch (e: IOException) {
         ensureActive()
         throw e

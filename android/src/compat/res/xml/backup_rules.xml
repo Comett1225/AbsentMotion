@@ -5,6 +5,7 @@
     <exclude domain="file" path="models" />
     <exclude domain="file" path="downloader" />
     <exclude domain="external" path="compress" />
+    <exclude domain="external" path="export-staged" />
     <exclude domain="file" path="absent_bg.abg" />
     <exclude domain="file" path="absent_bg.abg.stamp" />
     <exclude domain="file" path="fonts/google" />

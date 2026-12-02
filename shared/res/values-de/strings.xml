@@ -175,6 +175,9 @@
     <string name="mobile_data_refused">Nicht heruntergeladen: Du hast mobile Daten abgelehnt.</string>
     <string name="settings_open_xml">Importkarte in der Projektliste anzeigen</string>
     <string name="settings_vibration">Vibration</string>
+    <string name="settings_scrub_snap">Abspielkopf rastet an Lesezeichen ein</string>
+    <string name="settings_discord_status">Im Discord-Status anzeigen</string>
+    <string name="discord_editing_video">Bearbeitet ein Video</string>
     <string name="settings_emoji">Emoji-Stil</string>
     <string name="settings_emoji_system">System</string>
     <string name="settings_emoji_android">Android</string>
@@ -467,6 +470,7 @@
     <string name="library_err_package_large">Das Paket ist zu groß (mehr als %1$s MB entpackt)</string>
     <string name="library_err_too_many_files">Das Paket enthält zu viele Dateien (mehr als %1$s)</string>
     <string name="library_err_xml_large">Diese Datei ist zu groß zum Öffnen (mehr als 16 MB)</string>
+    <string name="library_err_project_too_large">Dieses Projekt ist zu groß (mehr als %1$s MB Projektdaten)</string>
     <string name="library_err_media_large">Das Paket ist zu groß (mehr als %1$s MB Medien)</string>
     <string name="library_err_not_backup">Diese Datei ist keine AbsentMotion-Sicherung.</string>
     <string name="library_err_backup_project_large">Ein Projekt in der Sicherung ist zu groß.</string>
@@ -1317,6 +1321,7 @@
     <string name="layer_tool_ungroup">Gruppierung aufheben</string>
     <string name="group_leave">Gruppe verlassen</string>
     <string name="ungroup_loses_style">Beim Aufheben der Gruppierung werden die eigenen Effekte, Geschwindigkeit, Deckkraft und der Mischmodus der Gruppe entfernt. Ihre Ebenen behalten ihre Position und ihr Aussehen.</string>
+    <string name="ungroup_mask_above">Nach dem Auflösen der Gruppe beschneidet die Schnittmaske über der Gruppe nur noch deren oberste Ebene.</string>
     <string name="layer_tool_camera_options">Kameraoptionen</string>
     <string name="layer_tool_voice_filters">Stimmfilter</string>
     <string name="effects_category_audio">Audio</string>
@@ -1611,6 +1616,7 @@
     <string name="gpu_lost_software">Die Grafikkarte hat innerhalb einer Minute zweimal nicht mehr reagiert, daher zeichnet AbsentMotion bis zum nächsten Start ohne sie (langsamer). Ein Update des Grafiktreibers kann das beheben.</string>
     <string name="speed_reverse">Umkehren</string>
     <string name="speed_reverse_remove_ai">Entferne Glättung und Verbesserung aus diesem Clip, bevor du ihn umkehrst</string>
+    <string name="speed_reverse_remove_object">Mache „Objekt entfernen“ für diesen Clip rückgängig, bevor du ihn umkehrst</string>
     <string name="speed_seconds">Sekunden</string>
     <string name="speed_reversing">Wird umgekehrt</string>
     <string name="speed_reverse_estimating">Verbleibende Zeit wird berechnet…</string>
@@ -2288,6 +2294,7 @@
     <string name="preview_fast_blur">Schnelle\nUnschärfe</string>
     <string name="settings_auto_proxies">Proxys für große Videos erstellen</string>
     <string name="settings_background_preview">Vorschau im Leerlauf vorrendern</string>
+    <string name="settings_lighter_preview">Leichtere Vorschau für diesen Computer</string>
     <string name="settings_proxy_size">Proxy-Größe</string>
     <string name="settings_delete_proxies">Proxys löschen</string>
     <string name="settings_delete_proxies_title">Proxys löschen?</string>
@@ -2756,6 +2763,8 @@
     <string name="desk_update_reason_unknown">unbekannter Grund</string>
     <string name="desk_update_reason_blocked">das Update-Programm wurde vor dem Ende gestoppt; Sicherheitssoftware wie Windows Defender hat es vielleicht blockiert</string>
     <string name="desk_update_reason_locked">Dateien der App waren noch in Benutzung</string>
+    <string name="desk_update_reason_locked_by">Dateien der App waren noch durch %1$s in Benutzung</string>
+    <string name="desk_update_reason_security">Windows-Sicherheit oder ein anderes Virenschutzprogramm hat eine ihrer Dateien entfernt oder blockiert; erlaube sie unter Schutzverlauf in der Windows-Sicherheit und versuche es erneut</string>
     <string name="desk_update_reason_space">es war nicht genug Speicherplatz frei</string>
     <string name="desk_update_reason_payload">die Update-Datei fehlte oder war beschädigt</string>
     <string name="desk_update_reason_old">die alte Version konnte nicht entfernt werden</string>
@@ -2772,6 +2781,7 @@
     <string name="desk_menu_cut_layer">Ebene ausschneiden</string>
     <string name="desk_menu_copy_layer">Ebene kopieren</string>
     <string name="desk_menu_paste_layer">Ebene einfügen</string>
+    <string name="paste_no_media">Die Zwischenablage enthält kein Bild und kein Video.</string>
     <string name="desk_menu_zoom_in">Vergrößern</string>
     <string name="desk_menu_zoom_out">Verkleinern</string>
     <string name="desk_menu_actual_size">Originalgröße</string>
@@ -3046,4 +3056,21 @@
     <string name="send_help_linux">Achte darauf, dass beide Geräte im selben WLAN sind und keine Firewall AbsentMotion blockiert.</string>
     <string name="send_open_mac">Systemeinstellungen öffnen</string>
     <string name="send_open_windows">Windows-Sicherheit öffnen</string>
+    <string name="ai_remove_object">Objekt entfernen</string>
+    <string name="ai_model_remove_light">Objektentfernungsmodell (Leicht)</string>
+    <string name="ai_model_remove_strong">Objektentfernungsmodell (Stark)</string>
+    <string name="remove_light">Leicht</string>
+    <string name="remove_light_hint">Schnell. Gut für kleine Dinge. Lädt %1$s einmalig herunter.</string>
+    <string name="remove_strong">Stark</string>
+    <string name="remove_strong_hint">Beste Füllung für große Bereiche, aber langsamer. Lädt %1$s einmalig herunter.</string>
+    <string name="remove_tap">Tippen</string>
+    <string name="remove_brush">Pinsel</string>
+    <string name="remove_hint_tap">Tippe auf die Person oder das Ding, das entfernt werden soll.</string>
+    <string name="remove_hint_brush">Male über das, was entfernt werden soll.</string>
+    <string name="remove_grow">Vergrößern</string>
+    <string name="remove_clear">Leeren</string>
+    <string name="remove_finding">Suche nach dem zu Entfernenden…</string>
+    <string name="remove_filling">Hintergrund wird aufgefüllt…</string>
+    <string name="remove_nothing">Zum Entfernen ist nichts ausgewählt</string>
+    <string name="remove_saving">Bild wird gespeichert…</string>
 </resources>

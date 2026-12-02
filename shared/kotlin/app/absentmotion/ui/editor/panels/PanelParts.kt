@@ -340,11 +340,13 @@ internal class TapPair {
 internal fun Modifier.typeOnDoubleTap(enabled: Boolean = true, role: Role? = null, onSelect: () -> Unit = {}, onType: () -> Unit): Modifier {
     val taps = remember { TapPair() }
     val timeout = LocalViewConfiguration.current.doubleTapTimeoutMillis
-    val click = { if (taps.second(timeout)) onType() else onSelect() }
+    val slot = ValueBoxes.slot()
+    val click = { if (taps.second(timeout)) { slot?.let(ValueBoxes::opening); onType() } else { slot?.touch = false; onSelect() } }
     val latest by rememberUpdatedState(click)
-    return pointerInput(enabled) {
+    return then(ValueBoxes.place(slot)).pointerInput(enabled) {
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+            slot?.touch = down.type == androidx.compose.ui.input.pointer.PointerType.Touch
             taps.pressed(down.uptimeMillis)
             val handed = enabled && handedDown == down.id
             if (handed) handedDown = null

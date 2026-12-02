@@ -9,7 +9,7 @@ fun Layer.withEffect(index: Int, change: (XmlNode) -> XmlNode): Layer {
     }))
 }
 
-fun Layer.addEffect(effect: XmlNode) = copy(node = node.copy(children = node.children + effect.copy()))
+fun Layer.addEffect(effect: XmlNode) = copy(node = node.copy(children = node.children + effect.with("gen", null)))
 
 fun Scene.effectTargets(ids: Set<Long>): List<Layer> = layers.filter { it.id in ids && it.canAnimate }
 
@@ -26,7 +26,7 @@ fun Layer.removeEffect(index: Int): Layer {
 
 fun Layer.duplicateEffect(index: Int): Layer {
     var current = -1
-    return copy(node = node.copy(children = node.children.flatMap { if (it.name == "effect" && ++current == index) listOf(it, it.copy()) else listOf(it) }))
+    return copy(node = node.copy(children = node.children.flatMap { if (it.name == "effect" && ++current == index) listOf(it, it.with("gen", null)) else listOf(it) }))
 }
 
 fun Layer.moveEffect(from: Int, to: Int): Layer {

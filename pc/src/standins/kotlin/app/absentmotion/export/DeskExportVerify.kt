@@ -34,7 +34,48 @@ data class Verification(
 
 internal const val AudioOverhangUs = 100_000L
 
-internal fun judge(tracks: List<ProbedTrack>, expect: Expectation, firstFrame: Boolean?, lastFrame: Boolean?): List<UiText> {
+internal const val LookCells = 8
+internal const val LookSide = 32
+
+internal fun lookDistance(a: FloatArray, b: FloatArray): Float = a.indices.sumOf { abs(a[it] - b[it]).toDouble() }.toFloat() / a.size.coerceAtLeast(1)
+
+internal fun firstLooksRight(drawn: FrameLooks, decodedFirst: FloatArray): Boolean = lookDistance(drawn.first, decodedFirst) <= 0.2f
+
+internal fun middleLooksRight(drawn: FrameLooks, decodedFirst: FloatArray, decodedMiddle: FloatArray): Boolean {
+    if (lookDistance(drawn.middle, decodedMiddle) > 0.2f) return false
+    return !(lookDistance(decodedFirst, decodedMiddle) < 0.01f && lookDistance(drawn.first, drawn.middle) > 0.06f)
+}
+
+internal fun rgbaLook(rgba: ByteArray, width: Int, height: Int): FloatArray {
+    val sums = FloatArray(LookCells * LookCells)
+    val counts = IntArray(LookCells * LookCells)
+    for (y in 0 until height) for (x in 0 until width) {
+        val i = (y * width + x) * 4
+        val a = (rgba[i + 3].toInt() and 255) / 255f
+        val luma = (0.2126f * (rgba[i].toInt() and 255) + 0.7152f * (rgba[i + 1].toInt() and 255) + 0.0722f * (rgba[i + 2].toInt() and 255)) / 255f * a
+        val cell = y * LookCells / height * LookCells + x * LookCells / width
+        sums[cell] += luma
+        counts[cell]++
+    }
+    return FloatArray(sums.size) { sums[it] / counts[it].coerceAtLeast(1) }
+}
+
+private fun imageLook(image: java.awt.image.BufferedImage): FloatArray {
+    val argb = image.getRGB(0, 0, image.width, image.height, null, 0, image.width)
+    val rgba = ByteArray(argb.size * 4)
+    for (i in argb.indices) {
+        rgba[i * 4] = (argb[i] shr 16).toByte(); rgba[i * 4 + 1] = (argb[i] shr 8).toByte(); rgba[i * 4 + 2] = argb[i].toByte(); rgba[i * 4 + 3] = -1
+    }
+    return rgbaLook(rgba, image.width, image.height)
+}
+
+internal fun decodedLooks(file: File, looks: FrameLooks): Pair<Boolean?, Boolean?> {
+    val first = runCatching { MediaEngine.current.still(file, 0, LookSide) }.getOrNull()?.let(::imageLook) ?: return null to null
+    val middle = runCatching { MediaEngine.current.still(file, looks.middleUs / 1000, LookSide) }.getOrNull()?.let(::imageLook)
+    return firstLooksRight(looks, first) to middle?.let { middleLooksRight(looks, first, it) }
+}
+
+internal fun judge(tracks: List<ProbedTrack>, expect: Expectation, firstFrame: Boolean?, lastFrame: Boolean?, middleFrame: Boolean? = null, firstLooks: Boolean? = null): List<UiText> {
     val problems = ArrayList<UiText>()
     val video = tracks.filter { it.mime.startsWith("video/") }
     val audio = tracks.filter { it.mime.startsWith("audio/") }
@@ -56,6 +97,8 @@ internal fun judge(tracks: List<ProbedTrack>, expect: Expectation, firstFrame: B
     }
     if (expect.video && video.isNotEmpty()) {
         if (firstFrame == false) problems += txt(R.string.export_verify_first_frame)
+        else if (firstLooks == false) problems += txt(R.string.export_verify_first_look)
+        if (middleFrame == false) problems += txt(R.string.export_verify_middle_frame)
         if (lastFrame == false) problems += txt(R.string.export_verify_last_frame)
     }
     return problems
@@ -89,8 +132,9 @@ suspend fun verifyExport(context: Context, uri: Uri, expect: Expectation): Verif
             val frames = times(file, "frame", from).maxOrNull()
             if (packets == null) null else frames != null && packets - frames <= 1_000
         }
-        Verification(judge(tracks, expect, first, last), tracks.maxOfOrNull { it.durationUs } ?: 0, first, last, SystemClock.elapsedRealtime() - start,
-            unchecked = expect.video && video && first == null)
+        val (firstLooks, middle) = expect.looks?.takeIf { video && first == true }?.let { decodedLooks(file, it) } ?: (null to null)
+        Verification(judge(tracks, expect, first, last, middle, firstLooks), tracks.maxOfOrNull { it.durationUs } ?: 0, first, last, SystemClock.elapsedRealtime() - start,
+            middle, firstLooks, unchecked = expect.video && video && first == null)
     } catch (e: Exception) {
         Verification(listOf(txt(R.string.export_verify_unreadable, e.message ?: e.javaClass.simpleName)), 0, null, null, SystemClock.elapsedRealtime() - start)
     }

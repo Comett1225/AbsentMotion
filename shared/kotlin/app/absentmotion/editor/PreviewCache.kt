@@ -57,7 +57,10 @@ fun previewCacheBudget(memoryClassMb: Int, lowRam: Boolean, compatible: Boolean)
     return minOf(MAX_BUDGET, memoryClassMb.coerceAtLeast(16) * MIB * percent / 100)
 }
 
-fun rawStoreBudget(heapMax: Long): Long = minOf(4096 * MIB, heapMax * 2 / 5)
+const val LOW_RAM_BYTES = 8704 * MIB
+
+fun rawStoreBudget(heapMax: Long, physical: Long): Long =
+    minOf(4096 * MIB, heapMax * 2 / 5, if (physical > 0) physical / (if (physical <= LOW_RAM_BYTES) 16 else 8) else Long.MAX_VALUE)
 
 fun storeBudget(budget: Long, width: Int, height: Int): Long = maxOf(budget / 4, budget - POOL * 4L * width * height)
 
@@ -286,8 +289,9 @@ class FramePlayer internal constructor(private val store: FrameStore, val width:
 
     internal fun drop() {
         epoch.incrementAndGet()
-        synchronized(this) { decoded.clear(); recent.clear() }
+        val gone = synchronized(this) { decoded.values.toList().also { decoded.clear(); recent.clear() } }
         shown = null
+        if (store.raw) gone.forEach { releaseFrameImage(it.image) }
     }
 
     internal fun close() {
@@ -367,7 +371,7 @@ object PreviewCache {
             clear()
             val manager = context.applicationContext.getSystemService(ActivityManager::class.java)
             val raw = PlatformFeatures.desktop
-            val budget = if (raw) rawStoreBudget(Runtime.getRuntime().maxMemory())
+            val budget = if (raw) rawStoreBudget(Runtime.getRuntime().maxMemory(), ActivityManager.MemoryInfo().also { manager?.getMemoryInfo(it) }.totalMem)
                 else storeBudget(previewCacheBudget(manager?.memoryClass ?: 128, manager?.isLowRamDevice == true, Tier.compatible), width, height)
             store = FrameStore(0, budget, raw = raw)
             player = FramePlayer(store!!, width, height)
@@ -409,9 +413,13 @@ object PreviewCache {
                 if (!current()) return
                 while (!built.put(frame, stored)) if (!built.evictFarther(at, frame)) { revise(force = true); return }
                 revise()
-                if (encoder == null) continue
                 val elapsed = System.nanoTime() - started
-                if (elapsed > 80_000_000L) { slowUntilNs = System.nanoTime() + 10_000_000_000L; return }
+                if (elapsed > 80_000_000L) {
+                    slowUntilNs = System.nanoTime() + 10_000_000_000L
+                    if (!built.raw) return
+                    delay(10_000L)
+                    continue
+                }
                 delay(maxOf(30L, elapsed / 1_000_000))
             }
             revise(force = true)

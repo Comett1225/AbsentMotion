@@ -2,7 +2,10 @@ package app.absentmotion.export
 
 import app.absentmotion.model.Scene
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class StagedExportKeyTest {
@@ -23,5 +26,20 @@ class StagedExportKeyTest {
         assertNotEquals(key, StagedExports.key(Scene.parse(xml.replace("endTime=\"2000\"", "endTime=\"1500\"")), settings, ExportKind.Video, 0))
         assertNotEquals(key, StagedExports.key(scene, settings.copy(fps = 60), ExportKind.Video, 0))
         assertNotEquals(key, StagedExports.key(scene, settings.copy(codec = Codec.Hevc), ExportKind.Video, 0))
+    }
+
+    @Test fun anExportSavedAfterItsScreenClosedComesBackAsSaved() {
+        val file = java.io.File.createTempFile("staged", ".mp4").apply { deleteOnExit() }
+        assertNull(StagedExports.savedWhere(file))
+        StagedExports.markSaved(file, "Movies/AbsentMotion")
+        assertEquals("Movies/AbsentMotion", StagedExports.savedWhere(file))
+        java.io.File(file.path + ".saved").delete()
+    }
+
+    @Test fun anExportThatFinishesOutOfSightIsSavedWithoutWaitingForTheScreen() {
+        assertTrue(StagedExports.savesByItself(screenOpen = true, watched = false))
+        assertTrue(StagedExports.savesByItself(screenOpen = false, watched = false))
+        assertTrue(StagedExports.savesByItself(screenOpen = false, watched = true))
+        assertFalse(StagedExports.savesByItself(screenOpen = true, watched = true))
     }
 }

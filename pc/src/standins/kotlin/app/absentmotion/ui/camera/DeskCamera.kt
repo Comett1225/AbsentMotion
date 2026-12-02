@@ -46,9 +46,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.absentmotion.R
 import app.absentmotion.desk.DeskOs
+import app.absentmotion.export.MediaStoreExport
 import app.absentmotion.media.MediaEngine
 import app.absentmotion.platform.Hint
-import app.absentmotion.platform.LocalContext
 import app.absentmotion.ui.home.DeskButton
 import app.absentmotion.ui.home.DeskDialogHeader
 import app.absentmotion.ui.home.DeskDropdown
@@ -65,7 +65,7 @@ import java.io.File
 
 enum class CameraPhase { Starting, Live, NoCamera, Failed }
 
-class DeskCameraController(private val folder: File, private val scope: CoroutineScope) {
+class DeskCameraController(private val folder: File, private val scope: CoroutineScope, private val videos: File = folder) {
     var devices by mutableStateOf<CameraDevices?>(null)
         private set
     var video by mutableStateOf<CameraDevice?>(null)
@@ -170,8 +170,8 @@ class DeskCameraController(private val folder: File, private val scope: Coroutin
 
     fun startRecording() {
         if (recording || busy || phase != CameraPhase.Live) return
-        folder.mkdirs()
-        val file = File(folder, "video-${System.currentTimeMillis()}.mp4")
+        videos.mkdirs()
+        val file = File(videos, "video-${System.currentTimeMillis()}.mp4")
         target = file
         recording = true
         startedAt = System.currentTimeMillis()
@@ -198,9 +198,11 @@ class DeskCameraController(private val folder: File, private val scope: Coroutin
 
     fun close() {
         generation++
-        session?.let { active -> stopping = Thread({ active.stop() }, "am-camera-stop").apply { start() } }
+        val partial = target.takeIf { recording && !busy }
+        if (recording && !busy) { target = null; recording = false }
+        val active = session
         session = null
-        if (recording && !busy) { target?.delete(); target = null; recording = false }
+        if (active != null) stopping = Thread({ active.stop(); partial?.delete() }, "am-camera-stop").apply { start() } else partial?.delete()
     }
 
     private companion object {
@@ -210,9 +212,8 @@ class DeskCameraController(private val folder: File, private val scope: Coroutin
 
 @Composable
 fun CameraScreen(aspect: Float, onClose: () -> Unit, onCaptured: (Uri, Boolean) -> Unit) {
-    val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val camera = remember { DeskCameraController(File(context.cacheDir, "camera"), scope) }
+    val camera = remember { MediaStoreExport(android.content.Desk.context).let { DeskCameraController(it.folder("image/jpeg"), scope, it.folder("video/mp4")) } }
     var video by remember { mutableStateOf(false) }
     var seconds by remember { mutableStateOf(0) }
     LaunchedEffect(Unit) { camera.open() }

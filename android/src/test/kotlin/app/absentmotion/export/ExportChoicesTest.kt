@@ -87,6 +87,23 @@ class ExportChoicesTest {
         assertEquals(AudioCodec.Aac, withContainer(webm, Container.Mov, checkWithOpus).audio.codec)
     }
 
+    @Test fun movStartsWithPcmSoundAndAacStaysAChoice() {
+        val pcm = DeviceReport("k", report.encoders + EncoderCaps("ffamp-pcm", AudioCodec.Pcm.mime, false, maxChannels = 2))
+        val checkPcm: (ExportSettings) -> Support = { s -> pcm.check(s, s.shortSide, (s.shortSide * 16 / 9 + 1) and 1.inv()) }
+        val mov = withContainer(ExportSettings(1080, 30, Codec.H264), Container.Mov, checkPcm)
+        assertEquals(AudioCodec.Pcm, mov.audio.codec)
+        assertEquals(Support.Supported, checkPcm(mov))
+        val aacMov = mov.copy(audio = mov.audio.copy(codec = AudioCodec.Aac))
+        assertEquals(AudioCodec.Aac, withContainer(aacMov, Container.Mov, checkPcm).audio.codec)
+        assertEquals(AudioCodec.Aac, withContainer(mov, Container.Mp4, checkPcm).audio.codec)
+        assertEquals(AudioCodec.Aac, withContainer(ExportSettings(1080, 30, Codec.H264), Container.Mov, check).audio.codec)
+        val choices = audioCodecChoices(Container.Mov) { pcm.encodersFor(it).isNotEmpty() }.associate { it.value to it.reason }
+        assertNull(choices[AudioCodec.Pcm])
+        assertNull(choices[AudioCodec.Aac])
+        assertEquals(txt(R.string.export_reason_audio_container, "MP4", "PCM", "MOV"), audioCodecChoices(Container.Mp4) { true }.first { it.value == AudioCodec.Pcm }.reason)
+        assertEquals(txt(R.string.export_audio_summary_lossless, "PCM", "48 kHz", txt(R.string.export_channels_stereo)), audioSummary(AudioSettings(AudioCodec.Pcm, 128, 48000, 2)))
+    }
+
     @Test fun aPhoneWithoutAnOpusEncoderCannotPickWebMOrKeepOpusInMkv() {
         val mp4 = ExportSettings(1080, 30, Codec.H264)
         val choices = containerChoices(mp4, check).associate { it.value to it.reason }

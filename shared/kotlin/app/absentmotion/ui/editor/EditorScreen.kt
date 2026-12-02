@@ -48,6 +48,7 @@ import app.absentmotion.editor.EditorPanel
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.MultiSelect
 import app.absentmotion.editor.stepBack
+import app.absentmotion.editor.ungroupQuestion
 import app.absentmotion.editor.ungroupSelected
 import app.absentmotion.ui.editor.panels.FullColorPicker
 import app.absentmotion.ui.theme.Am
@@ -140,7 +141,7 @@ private fun EditorBody(state: EditorState, onExit: () -> Unit) {
     )
     if (state.ungroupAsk) androidx.compose.material3.AlertDialog(
         onDismissRequest = { state.ungroupAsk = false },
-        text = { Text(stringResource(R.string.ungroup_loses_style), color = Am.OnDark) },
+        text = { Text(stringResource(state.scene.ungroupQuestion(state.selectedId)), color = Am.OnDark) },
         confirmButton = { DialogPill(stringResource(R.string.layer_tool_ungroup)) { state.ungroupAsk = false; state.ungroupSelected() } },
         dismissButton = { DialogPill(stringResource(R.string.cancel), primary = false, editor = true) { state.ungroupAsk = false } },
         containerColor = Am.Field,
@@ -301,7 +302,7 @@ private fun Playback(state: EditorState) {
     LaunchedEffect(state.countInRemaining) {
         if (state.countInRemaining > 0) { kotlinx.coroutines.delay(1000); state.countInStep() }
     }
-    LaunchedEffect(state.playing, state.settings.playbackSpeed) {
+    LaunchedEffect(state.playing) {
         if (!state.playing) return@LaunchedEffect
         if (state.frame >= state.scene.lastFrame) state.frame = 0
         state.engine.timing()
@@ -310,18 +311,22 @@ private fun Playback(state: EditorState) {
         try {
             var startFrame = state.frame
             var startMs = state.scene.frameStart(startFrame)
-            val speed = state.settings.playbackSpeed
-            var audible = speed == 4 && audio?.play(startMs.toDouble()) == true
+            var speed = state.settings.playbackSpeed
+            var audible = audio?.play(startMs.toDouble(), speed / 4.0) == true
             var startNanos = withFrameNanos { it }
             var shown = startFrame
             while (state.playing) {
                 val now = withFrameNanos { it }
                 if (audible && audio?.interrupted == true) { state.playing = false; break }
+                if (state.settings.playbackSpeed != speed) {
+                    speed = state.settings.playbackSpeed
+                    if (audible) audio?.changeSpeed(speed / 4.0) else { startFrame = state.frame; startNanos = now }
+                }
                 if (state.frame != shown) {
                     startFrame = state.frame
                     startMs = state.scene.frameStart(startFrame)
                     startNanos = now
-                    audible = speed == 4 && audio?.play(startMs.toDouble()) == true
+                    audible = audio?.play(startMs.toDouble(), speed / 4.0) == true
                 }
                 val fps = state.scene.fps
                 val frame = if (audible) {
@@ -335,7 +340,7 @@ private fun Playback(state: EditorState) {
                         startFrame = 0
                         startMs = state.scene.frameStart(0)
                         startNanos = now
-                        audible = speed == 4 && audio?.play(startMs.toDouble()) == true
+                        audible = audio?.play(startMs.toDouble(), speed / 4.0) == true
                         state.frame = 0
                     } else {
                         state.parkAtEnd()
@@ -374,7 +379,7 @@ private fun MissingMediaCheck(state: EditorState) {
     if (names.isNotEmpty()) androidx.compose.material3.AlertDialog(
         onDismissRequest = { names = emptyList() },
         title = { Text(stringResource(R.string.export_missing_title), color = Am.OnDark) },
-        text = { Text(stringResource(R.string.editor_missing_media, names.joinToString("\n")), color = Am.OnDark) },
+        text = { Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState())) { Text(stringResource(R.string.editor_missing_media, names.joinToString("\n")), color = Am.OnDark) } },
         confirmButton = { DialogPill(stringResource(R.string.ok)) { names = emptyList() } },
         containerColor = Am.Field,
     )

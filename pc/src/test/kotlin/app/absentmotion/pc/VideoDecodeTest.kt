@@ -89,7 +89,54 @@ $layers
         assertEquals(mapOf(true to 0), black)
     }
 
-    internal fun sceneXml(file: File, w: Int, h: Int) = """<?xml version='1.0' encoding='UTF-8' ?>
+    @Test fun aClipWhoseFirstFrameTakesLongIsHeldInsteadOfShowingTheBackgroundWhilePlaying() {
+        val slow = out.resolve("slow-first-frame.mp4")
+        if (!slow.isFile) check(ProcessBuilder(app.absentmotion.Judge.ffmpeg, "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=7680x4320:rate=30:duration=4",
+            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "40", "-g", "120", "-pix_fmt", "yuv420p", slow.path).start().waitFor() == 0)
+        val quick = File("../testdata/media/test-video.mp4").canonicalFile
+        fun layer(id: Int, file: File, start: Int, end: Int, inMs: Int) =
+            """<shape id="$id" startTime="$start" endTime="$end" fillType="media" fillVideo="${file.absolutePath}" inTime="$inMs" outTime="${inMs + end - start + 1}" mediaFillMode="fill" s=".rect">
+    <transform><location value="640,360,0" /></transform><property name="size" type="vec2" value="1280,720" /></shape>"""
+        val xml = """<scene title="Slow" width="1280" height="720" bgcolor="#ffffffff" totalTime="1099" fps="120">
+  <media uri="${quick.absolutePath}" type="video/mp4" orientation="0" duration="5000000" width="1280" height="720" />
+  <media uri="${slow.absolutePath}" type="video/mp4" orientation="0" duration="4000000" width="7680" height="4320" />
+${layer(1, quick, 0, 999, 0)}
+${layer(2, slow, 1000, 1099, 3850)}
+</scene>"""
+        val engine = app.absentmotion.engine.EngineThread(0xff000000.toInt())
+        try {
+            engine.setScene(app.absentmotion.model.Scene.parse(xml))
+            engine.attachDesktop(this, 1, androidx.compose.ui.unit.IntSize(320, 180))
+            kotlinx.coroutines.runBlocking { engine.awaitMedia() }
+            @Suppress("UNCHECKED_CAST")
+            val videos = app.absentmotion.engine.EngineThread::class.java.getDeclaredField("videos").apply { isAccessible = true }.get(engine) as HashMap<String, AutoCloseable>
+            for (f in listOf(quick, slow)) if (videos[f.absolutePath] !is NativeVideoSource) videos.put(f.absolutePath, NativeVideoSource(f))?.close()
+            fun view(t: Int) = engine.setView(app.absentmotion.engine.PreviewView(t, 0.25f, 0f, 0f, handles = 0))
+            fun white() = listOf(0.25f, 0.5f, 0.75f).all { engine.pixelAt(it, it)?.and(0xffffff) == 0xffffff }
+            val first = view(990)
+            while (engine.rendered.value.serial < first || white()) Thread.sleep(1)
+            engine.setPlaying(true)
+            val start = System.nanoTime()
+            var renders = engine.renders
+            var blank = 0
+            var slowShown = false
+            while (!slowShown && System.nanoTime() - start < 20_000_000_000L) {
+                view(1000 + ((System.nanoTime() - start) / 1_000_000).toInt().coerceAtMost(99))
+                Thread.sleep(4)
+                if (engine.renders == renders) continue
+                renders = engine.renders
+                if (white()) blank++
+                slowShown = engine.rendered.value.timeMs >= 1000
+            }
+            println("[slow-first-frame] shown after ${(System.nanoTime() - start) / 1_000_000} ms, background frames $blank")
+            assertTrue("the slow clip never showed", slowShown)
+            assertEquals(0, blank)
+        } finally {
+            engine.close()
+        }
+    }
+
+    internal fun sceneXml(file: File, w: Int, h: Int) ="""<?xml version='1.0' encoding='UTF-8' ?>
 <scene title="Video" width="$w" height="$h" bgcolor="#ff000000" totalTime="4999" fps="30">
   <media uri="${file.absolutePath}" type="video/mp4" orientation="0" duration="5000000" width="$w" height="$h" />
   <shape id="1" startTime="0" endTime="4999" fillType="media" fillVideo="${file.absolutePath}" outTime="5000" mediaFillMode="fill" s=".rect">

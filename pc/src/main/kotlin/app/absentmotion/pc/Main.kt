@@ -43,6 +43,7 @@ import kotlin.math.roundToInt
 
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 fun main(args: Array<String>) {
+    System.getProperty("am.startMarker")?.let { runCatching { File(it).delete() } }
     if (args.firstOrNull() == app.absentmotion.engine.GpuGuard.PROBE) { app.absentmotion.engine.GpuGuard.probeChild(); return }
     System.setProperty("apple.awt.application.appearance", "system")
     app.absentmotion.ui.home.localFeed()?.let { app.absentmotion.ui.home.Updates.source = it }
@@ -86,6 +87,7 @@ fun main(args: Array<String>) {
         val desk = remember { DeskAppState() }
         val scope = rememberCoroutineScope()
         remember { desk.quitNow = { app.absentmotion.ui.home.UpdateInstall.rearm(); exitApplication() } }
+        LaunchedEffect(desk.settings.discordStatus) { DiscordPresence.enable(desk.settings.discordStatus) }
         LaunchedEffect(DeskOpen.raised.intValue) { if (DeskOpen.raised.intValue > 0) desk.hidden = false }
         DisposableEffect(Unit) {
             val platform = runCatching { java.awt.Desktop.getDesktop().takeIf { java.awt.Desktop.isDesktopSupported() && it.isSupported(java.awt.Desktop.Action.APP_QUIT_HANDLER) } }.getOrNull()

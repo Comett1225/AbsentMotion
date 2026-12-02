@@ -112,7 +112,6 @@ import app.absentmotion.ui.editor.panels.PanelDark
 import app.absentmotion.ui.editor.panels.keypadChar
 import app.absentmotion.ui.editor.panels.keypadOutside
 import app.absentmotion.ui.editor.panels.keypadRange
-import app.absentmotion.ui.editor.panels.keypadValue
 import androidx.compose.foundation.focusable
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.key
@@ -462,7 +461,7 @@ fun LayerPanel(state: EditorState, modifier: Modifier = Modifier) {
     val selected = state.selected ?: return
     val panel = state.panel
     app.absentmotion.ui.editor.panels.BorderShadowLifetime(state, selected.id, panel)
-    val layer = selected.copy(displayNumbers = linkedNumbers(state, selected, listOf(PropRef.Location, PropRef.Scale, PropRef.Rotation, PropRef.Pivot, PropRef.Opacity, PropRef.Tilt, PropRef.Skew)))
+    val layer = selected
     if (panel == EditorPanel.Effects) {
         key(selected.id) { app.absentmotion.ui.editor.panels.EffectsPanel(state, modifier) }
         return
@@ -506,14 +505,13 @@ fun LayerPanel(state: EditorState, modifier: Modifier = Modifier) {
             FrameButton(PanelIcons.Keyframe, stringResource(R.string.a11y_add_keyframe), cell.dimmed(), enabled = false)
             FrameButton(PanelIcons.Easing, stringResource(R.string.a11y_easing), cell.dimmed(), enabled = false)
         } else {
-            val linked = layer.element(target.ref)?.children?.any { it.name == "valueLink" } == true
             val onKeyframe = layer.onKeyframe(target.ref)
-            RecordingKeyframeButton(state, cell.tutorialGuard().tutorialTarget("keyframe"), !linked, { state.toggleKeyframe() }) {
+            RecordingKeyframeButton(state, cell.tutorialGuard().tutorialTarget("keyframe"), onClick = { state.toggleKeyframe() }) {
                 val description = stringResource(if (onKeyframe) R.string.a11y_remove_keyframe else R.string.a11y_add_keyframe)
                 PanelIcon(if (onKeyframe) PanelIcons.KeyframeRemove else PanelIcons.Keyframe, Am.OnDark, description = description)
                 HoldName(description)
             }
-            FrameButton(PanelIcons.Easing, stringResource(R.string.a11y_easing), cell.tutorialTarget("easing"), enabled = !linked) { if (layer.easing(target.ref) != null) state.easingOpen = true else state.hintEasing(layer.keyframes(target.ref).size) }
+            FrameButton(PanelIcons.Easing, stringResource(R.string.a11y_easing), cell.tutorialTarget("easing")) { if (layer.easing(target.ref) != null) state.easingOpen = true else state.hintEasing(layer.keyframes(target.ref).size) }
         }
         if (move) {
             Box(cell) {
@@ -652,6 +650,9 @@ private fun FrameButton(icon: ImageVector, description: String, modifier: Modifi
 fun ValueKeypad(request: KeypadRequest, onClose: () -> Unit, modifier: Modifier = Modifier) {
     val fields = request.fields
     if (fields.isEmpty()) return
+    BackHandler(onBack = onClose)
+    val anchor = remember(request) { app.absentmotion.ui.editor.panels.ValueBoxes.take(request) }
+    if (anchor != null) return app.absentmotion.ui.editor.panels.InlineValue(request, anchor, onClose, modifier)
     var active by remember(request) { mutableIntStateOf(request.active.coerceIn(0, fields.lastIndex)) }
     val texts = remember(request) { mutableStateListOf<String>().apply { fields.forEach { add(formatPlain(it.value)) } } }
     var selected by remember(request) { mutableStateOf(true) }
@@ -681,11 +682,10 @@ fun ValueKeypad(request: KeypadRequest, onClose: () -> Unit, modifier: Modifier 
         selected = false
     }
     fun done() {
-        request.onDone(fields.indices.map { if (texts[it] == formatPlain(fields[it].value)) fields[it].value else keypadValue(texts[it], fields[it].value, fields[it].min, fields[it].max) })
+        request.onDone(app.absentmotion.ui.editor.panels.typedValues(fields, texts))
         onClose()
     }
 
-    BackHandler(onBack = onClose)
     val silent = remember { MutableInteractionSource() }
     val keys = remember { androidx.compose.ui.focus.FocusRequester() }
     androidx.compose.runtime.LaunchedEffect(Unit) { runCatching { keys.requestFocus() } }

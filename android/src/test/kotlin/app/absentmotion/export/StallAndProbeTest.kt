@@ -127,6 +127,17 @@ class StallAndProbeTest {
         EncoderTrouble.bad.clear()
     }
 
+    @Test fun aClipThePhoneCannotDecodeStopsTheExportWithItsNameInsteadOfBlamingTheEncoder() = runBlocking {
+        val codec = IllegalStateException("Pending dequeue output buffer request cancelled").apply { stackTrace = arrayOf(StackTraceElement("android.media.MediaCodec", "native_dequeueOutputBuffer", "MediaCodec.java", -2)) }
+        val stopped = app.absentmotion.media.videoUnavailable("clip.mp4", codec)
+        assertEquals(app.absentmotion.i18n.txt(app.absentmotion.R.string.media_error_video_unavailable, listOf("clip.mp4:", app.absentmotion.i18n.txt(app.absentmotion.R.string.media_error_read_frames))), stopped.text)
+        var runs = 0
+        val thrown = runCatching { retryingEncoder({}) { runs++; EncoderTrouble.last = "encoder $runs"; throw stopped } }.exceptionOrNull()
+        assertEquals(1, runs)
+        assertTrue(thrown === stopped)
+        assertTrue(app.absentmotion.media.videoUnavailable("clip.mp4", stopped) === stopped)
+    }
+
     @Test fun anEncoderListThatThrowsOrHangsGivesUpWithNoAnswer() = runBlocking {
         assertEquals(listOf(1), finishedWithin(1_000, "t") { listOf(1) })
         assertNull(finishedWithin(1_000, "t") { throw IllegalStateException("mediaserver died") })

@@ -131,6 +131,23 @@ class DeskExportTest {
         }
     }
 
+    @Test fun movKeepsPcmSoundUncompressed() = runBlocking {
+        val dir = File("build/desk-export-pcm").canonicalFile.also { it.deleteRecursively(); it.mkdirs() }
+        System.setProperty("am.exports", dir.resolve("home").path)
+        System.setProperty("am.data", dir.resolve("data").path)
+        val engine = EngineThread(0xff000000.toInt(), Desk.context)
+        try {
+            val s = ExportSettings(360, 30, container = Container.Mov, audio = AudioSettings(AudioCodec.Pcm, 128, 48000, 2))
+            val file = Exporter(Desk.context, engine, MediaStoreExport(Desk.context)).export(ExportKind.Video, scene("media.xml"), s, 15, "pcm") {}.file()
+            val sound = streams(file).first { it.getString("codec_type") == "audio" }
+            assertEquals("pcm_s16le", sound.getString("codec_name"))
+            assertEquals("sowt", sound.getString("codec_tag_string"))
+            assertEquals(2.0, sound.getString("duration").toDouble(), 0.001)
+        } finally {
+            engine.close()
+        }
+    }
+
     @Test fun framesDrawnAheadMatchFramesDrawnOneByOne() = runBlocking {
         val scene = scene("media.xml", 999)
         val s = ExportSettings(360, 30)

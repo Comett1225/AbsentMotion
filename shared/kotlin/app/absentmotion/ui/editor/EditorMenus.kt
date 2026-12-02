@@ -51,6 +51,7 @@ import app.absentmotion.editor.MultiSelect
 import app.absentmotion.editor.openCrop
 import app.absentmotion.editor.keepCopy
 import app.absentmotion.model.replaceMedia
+import app.absentmotion.model.remapped
 import app.absentmotion.model.outlineShape
 import app.absentmotion.audio.soundUri
 import app.absentmotion.editor.canClip
@@ -109,6 +110,7 @@ import app.absentmotion.ui.editor.panels.Turn
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.isPlainGroup
 import app.absentmotion.editor.askUngroup
+import app.absentmotion.editor.canUngroup
 import app.absentmotion.editor.canPaste
 import app.absentmotion.editor.canSavePreset
 import app.absentmotion.editor.savePreset
@@ -201,7 +203,7 @@ internal fun LayerMenu(state: EditorState, onDismiss: () -> Unit) {
     var mediaInfo by remember { mutableStateOf(false) }
     var marking by remember { mutableStateOf(false) }
     val context = LocalContext.current
-    val media = state.selected?.mediaFill
+    val media = state.selectedLayer?.mediaFill
     val video = media?.takeIf { it.video }
     val mediaRecord = media?.let { state.scene.media(it.uri) }
     if (mediaInfo && mediaRecord != null) {
@@ -210,8 +212,8 @@ internal fun LayerMenu(state: EditorState, onDismiss: () -> Unit) {
     }
     val saveElement = rememberSaveToMyElements(state)
     MenuPopup(position, onDismiss) {
-        if (state.selected?.link == null && !MultiSelect.active) MenuRow(stringResource(R.string.menu_save_to_my_assets)) { saveElement(onDismiss) }
-        if (state.selected?.kind != "audio") {
+        if (state.selectedLayer?.link == null && !MultiSelect.active) MenuRow(stringResource(R.string.menu_save_to_my_assets)) { saveElement(onDismiss) }
+        if (state.selectedLayer?.kind != "audio") {
             MenuRow(stringResource(R.string.menu_flip_horizontally)) {
                 state.flip(horizontal = true)
                 onDismiss()
@@ -227,18 +229,18 @@ internal fun LayerMenu(state: EditorState, onDismiss: () -> Unit) {
             MenuRow(stringResource(R.string.menu_fit_to_canvas)) { scope.launch { state.compositionArea("fit"); onDismiss() } }
             MenuRow(stringResource(R.string.menu_fill_the_canvas)) { scope.launch { state.compositionArea("fill"); onDismiss() } }
             MenuRow(stringResource(R.string.menu_stretch_to_canvas)) { scope.launch { state.compositionArea("stretch"); onDismiss() } }
-            val group = state.selected?.isPlainGroup == true && !MultiSelect.active
-            MenuRow(stringResource(if (state.selected?.node?.get("clippingMask") == "true") R.string.menu_release_clipping_mask else R.string.menu_create_clipping_mask), enabled = state.canClip, divider = !group) {
+            val group = state.selectedLayer?.isPlainGroup == true && !MultiSelect.active
+            MenuRow(stringResource(if (state.selectedLayer?.node?.get("clippingMask") == "true") R.string.menu_release_clipping_mask else R.string.menu_create_clipping_mask), enabled = state.canClip, divider = !group) {
                 state.toggleClippingMask()
                 onDismiss()
             }
-            if (group) MenuRow(stringResource(R.string.layer_tool_ungroup), divider = true) { onDismiss(); state.askUngroup() }
-            MenuRow(stringResource(R.string.menu_convert_to_outline), enabled = state.selected?.let { it.kind == "text" || (it.kind == "shape" && (it.shape.isNotEmpty() || it.outlineShape != null)) } == true) {
+            if (group) MenuRow(stringResource(R.string.layer_tool_ungroup), enabled = state.selectedLayer?.canUngroup == true, divider = true) { onDismiss(); state.askUngroup() }
+            MenuRow(stringResource(R.string.menu_convert_to_outline), enabled = state.selectedLayer?.let { it.kind == "text" || (it.kind == "shape" && (it.shape.isNotEmpty() || it.outlineShape != null)) } == true) {
                 scope.launch { state.convertToOutline(); onDismiss() }
             }
         }
         if (video != null) {
-            MenuRow(stringResource(R.string.menu_extract_audio)) {
+            MenuRow(stringResource(R.string.menu_extract_audio), enabled = state.selectedLayer?.remapped != true) {
                 state.extractAudio()
                 onDismiss()
             }
@@ -254,7 +256,7 @@ internal fun LayerMenu(state: EditorState, onDismiss: () -> Unit) {
                 }
             }
         }
-        if (state.selected?.soundUri != null && !MultiSelect.active) MenuRow(stringResource(R.string.menu_mark_beats), enabled = !marking, busy = marking) {
+        if (state.selectedLayer?.soundUri != null && !MultiSelect.active) MenuRow(stringResource(R.string.menu_mark_beats), enabled = !marking, busy = marking) {
             marking = true
             scope.launch {
                 val note = state.markBeatsNote(context)
@@ -333,7 +335,7 @@ internal fun CopyPasteMenu(state: EditorState, below: Boolean = false, onDismiss
     val drop = with(LocalDensity.current) { 33.dp.roundToPx() }
     val phone = remember(drop) { RightEdge { it.top + drop } }
     val position = if (below) DropOrRise else phone
-    val layer = state.selected
+    val layer = state.selectedLayer
     val count = state.chosenLayers.size
     var styleOpen by remember { mutableStateOf(false) }
     var saved by remember { mutableStateOf<SavedPreset?>(null) }
@@ -401,7 +403,7 @@ internal fun toggleProxy(context: android.content.Context, uri: String, proxied:
 
 @Composable
 private fun LabelColours(state: EditorState, onDismiss: () -> Unit) {
-    val chosen = state.selected?.labelColour
+    val chosen = state.selectedLayer?.labelColour
     Row(
         Modifier.fillMaxWidth().height(40.dp).drawBehind { drawRect(MenuLine, size = Size(size.width, 1.dp.toPx())) }
             .horizontalScroll(rememberScrollState()).padding(start = 10.dp),

@@ -16,6 +16,7 @@
 
 #include "cpu.h"
 #include "cutout.h"
+#include "inpaint.h"
 #include "datareader.h"
 #include "gpu.h"
 #include "net.h"
@@ -317,6 +318,30 @@ Java_app_absentmotion_ai_AiNative_nativeClearCancel(JNIEnv *, jobject, jlong han
 extern "C" JNIEXPORT void JNICALL
 Java_app_absentmotion_ai_AiNative_nativeClose(JNIEnv *, jobject, jlong handle) {
     delete model(handle);
+}
+
+extern "C" JNIEXPORT jint JNICALL
+Java_app_absentmotion_ai_AiNative_nativeInpaint(JNIEnv *env, jobject, jlong handle, jintArray pixels, jbyteArray mask, jint width, jint height, jintArray output) {
+    Model *m = model(handle);
+    const int64_t count = static_cast<int64_t>(width) * height;
+    if (!m || width < 8 || height < 8 || env->GetArrayLength(pixels) < count || env->GetArrayLength(mask) < count || env->GetArrayLength(output) < count) return -1;
+    if (m->cancel) return 1;
+    std::vector<uint32_t> argb(static_cast<size_t>(count)), out(static_cast<size_t>(count));
+    std::vector<int8_t> hole(static_cast<size_t>(count));
+    env->GetIntArrayRegion(pixels, 0, static_cast<jsize>(count), reinterpret_cast<jint *>(argb.data()));
+    env->GetByteArrayRegion(mask, 0, static_cast<jsize>(count), reinterpret_cast<jbyte *>(hole.data()));
+    int code;
+    {
+        ncnn::Extractor ex = m->extractor();
+        code = inpaint::run(ex, static_cast<int>(m->net.input_names().size()), argb.data(), hole.data(), width, height, out.data());
+    }
+    if (m->blobVk) {
+        m->blobVk->clear();
+        m->stagingVk->clear();
+    }
+    if (code == 0 && m->cancel) code = 1;
+    if (code == 0) env->SetIntArrayRegion(output, 0, static_cast<jsize>(count), reinterpret_cast<const jint *>(out.data()));
+    return code;
 }
 
 extern "C" JNIEXPORT jint JNICALL

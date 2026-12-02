@@ -12,9 +12,11 @@ import app.absentmotion.platform.Uri
 import app.absentmotion.engine.EngineThread
 import app.absentmotion.library.CrashLogs
 import app.absentmotion.library.ImportLimits
+import app.absentmotion.library.Importer
 import app.absentmotion.library.MediaAccess
 import app.absentmotion.library.modelFolder
 import app.absentmotion.model.Scene
+import app.absentmotion.model.XmlNode
 import app.absentmotion.model.fontNames
 import app.absentmotion.model.mapMediaUris
 import app.absentmotion.model.mediaName
@@ -470,11 +472,12 @@ internal suspend fun writeProjectPackage(
             else -> uri
         }
     }
-    val portable = if (shared.all { (old, new) -> old == new }) xml
-        else Scene(scene.node.mapMediaUris { shared[it] ?: if (it.startsWith("file:", ignoreCase = true)) scene.mediaName(it) else it }).toXml()
+    val portable = (if (shared.all { (old, new) -> old == new }) xml
+        else Scene(scene.node.mapMediaUris { shared[it] ?: if (it.startsWith("file:", ignoreCase = true)) scene.mediaName(it) else it }).toXml()).toByteArray()
+    if (portable.size > Importer.OwnXml || scene.node.nodeCount() > XmlNode.PROJECT_NODES) throw ExportError(txt(R.string.library_err_project_too_large, (Importer.OwnXml shr 20).toString()))
     ZipOutputStream(out.buffered()).use { zip ->
         zip.setLevel(0)
-        zip.putNextEntry(ZipEntry("project.xml")); zip.write(portable.toByteArray()); zip.closeEntry()
+        zip.putNextEntry(ZipEntry("project.xml")); zip.write(portable); zip.closeEntry()
         uris.forEachIndexed { i, uri ->
             currentCoroutineContext().ensureActive()
             val file = scene.mediaName(uri)

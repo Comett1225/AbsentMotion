@@ -84,33 +84,3 @@ fun XmlNode.withoutAnyValueLinks(): XmlNode {
     val next = children.filterNot { it.name == "valueLink" }.map { it.withoutAnyValueLinks() }
     return if (next == children) this else copy(children = next)
 }
-
-fun Scene.withValueLinksFollowing(before: Scene): Scene {
-    val oldLayers = before.layers.associateBy { it.id }
-    val newLayers = layers.associateBy { it.id }
-    fun sameEffects(old: Layer, now: Layer): Boolean {
-        if (old.node === now.node) return true
-        val a = old.effects
-        val b = now.effects
-        return a.size == b.size && a.indices.all { a[it] === b[it] }
-    }
-    if (oldLayers.all { (id, old) -> newLayers[id]?.let { sameEffects(old, it) } == true }) return this
-    fun walk(node: XmlNode): XmlNode? {
-        if (node.name == "scene") return node
-        if (node.name == "valueLink" && node["kind"] == "effect") {
-            val id = node["layer"]?.toLongOrNull() ?: return node
-            val index = node["effect"]?.toIntOrNull() ?: return node
-            val oldEffects = oldLayers[id]?.effects ?: return node
-            val old = oldEffects.getOrNull(index) ?: return node
-            val next = newLayers[id]?.effects ?: return null
-            val moved = next.indexOfFirst { it === old }.takeIf { it >= 0 }
-                ?: index.takeIf { next.size == oldEffects.size && next.getOrNull(index)?.get("id") == old["id"] }
-                ?: next.indexOfFirst { it == old }.takeIf { it >= 0 }
-                ?: return null
-            return if (moved == index) node else node.with("effect", "$moved")
-        }
-        val children = node.children.mapNotNull(::walk)
-        return if (children == node.children) node else node.copy(children = children)
-    }
-    return Scene(node.copy(children = node.children.mapNotNull(::walk)))
-}

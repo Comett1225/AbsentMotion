@@ -69,3 +69,25 @@ internal class TruePeak {
 
     private companion object { const val TAPS = 12 }
 }
+
+internal class PlaySpeed(private val startMs: Double, speed: Double) {
+    private class Mark(val realMs: Double, val projectMs: Double, val speed: Double)
+    private val marks = java.util.concurrent.CopyOnWriteArrayList(listOf(Mark(0.0, startMs, speed)))
+    @Volatile var wanted = speed
+    var speed = speed
+        private set
+    var next = startMs
+        private set
+
+    fun block(writtenFrames: Long, rate: Int, frames: Int): Double {
+        val s = wanted
+        if (s != speed) { speed = s; marks += Mark(writtenFrames * 1000.0 / rate, next, s) }
+        return next.also { next += frames * 1000.0 * s / rate }
+    }
+
+    fun projectMs(clockMs: Double): Double {
+        val real = clockMs - startMs
+        val mark = marks.lastOrNull { it.realMs <= real } ?: marks.first()
+        return mark.projectMs + (real - mark.realMs) * mark.speed
+    }
+}

@@ -175,6 +175,9 @@
     <string name="mobile_data_refused">ডাউনলোড হয়নি: আপনি মোবাইল ডেটা ব্যবহার না করা বেছে নিয়েছেন।</string>
     <string name="settings_open_xml">প্রজেক্ট তালিকায় ইমপোর্ট কার্ড দেখান</string>
     <string name="settings_vibration">ভাইব্রেশন</string>
+    <string name="settings_scrub_snap">প্লেহেড বুকমার্কে আটকে যাবে</string>
+    <string name="settings_discord_status">Discord স্ট্যাটাসে দেখান</string>
+    <string name="discord_editing_video">ভিডিও এডিট করছে</string>
     <string name="settings_emoji">ইমোজি স্টাইল</string>
     <string name="settings_emoji_system">সিস্টেম</string>
     <string name="settings_emoji_android">Android</string>
@@ -467,6 +470,7 @@
     <string name="library_err_package_large">প্যাকেজটি খুব বড় (আনপ্যাক করা অবস্থায় %1$s MB-এর বেশি)</string>
     <string name="library_err_too_many_files">প্যাকেজে খুব বেশি ফাইল আছে (%1$s-এর বেশি)</string>
     <string name="library_err_xml_large">এই ফাইলটি খোলার জন্য খুব বড় (16 MB-এর বেশি)</string>
+    <string name="library_err_project_too_large">এই প্রজেক্টটি খুব বড় (%1$s MB-এর বেশি প্রজেক্ট ডেটা)</string>
     <string name="library_err_media_large">প্যাকেজটি খুব বড় (%1$s MB-এর বেশি মিডিয়া)</string>
     <string name="library_err_not_backup">এই ফাইলটি AbsentMotion-এর ব্যাকআপ নয়।</string>
     <string name="library_err_backup_project_large">ব্যাকআপের একটি প্রজেক্ট খুব বড়।</string>
@@ -1317,6 +1321,7 @@
     <string name="layer_tool_ungroup">আনগ্রুপ করুন</string>
     <string name="group_leave">গ্রুপ থেকে বের হন</string>
     <string name="ungroup_loses_style">আনগ্রুপ করলে গ্রুপের নিজস্ব ইফেক্ট, স্পিড, অপাসিটি ও ব্লেন্ডিং মুছে যায়। এর লেয়ারগুলো নিজেদের জায়গা ও লুক ধরে রাখে।</string>
+    <string name="ungroup_mask_above">আনগ্রুপ করার পর, গ্রুপের উপরের ক্লিপিং মাস্ক শুধু তার সবচেয়ে উপরের লেয়ারকে ক্লিপ করে।</string>
     <string name="layer_tool_camera_options">ক্যামেরা অপশন</string>
     <string name="layer_tool_voice_filters">ভয়েস ফিল্টার</string>
     <string name="effects_category_audio">অডিও</string>
@@ -1611,6 +1616,7 @@
     <string name="gpu_lost_software">এক মিনিটে দুইবার গ্রাফিক্স কার্ড সাড়া দেওয়া বন্ধ করেছে, তাই পরের বার চালু হওয়া পর্যন্ত AbsentMotion গ্রাফিক্স কার্ড ছাড়া আঁকছে (ধীর)। গ্রাফিক্স ড্রাইভার আপডেট করলে এটি ঠিক হতে পারে।</string>
     <string name="speed_reverse">রিভার্স</string>
     <string name="speed_reverse_remove_ai">এই ক্লিপটি রিভার্স করার আগে স্মুথ ও এনহ্যান্স সরান</string>
+    <string name="speed_reverse_remove_object">উল্টানোর আগে এই ক্লিপে অবজেক্ট সরান আনডু করুন</string>
     <string name="speed_seconds">সেকেন্ড</string>
     <string name="speed_reversing">রিভার্স করা হচ্ছে</string>
     <string name="speed_reverse_estimating">বাকি সময় হিসাব করা হচ্ছে…</string>
@@ -2288,6 +2294,7 @@
     <string name="preview_fast_blur">ফাস্ট\nব্লার</string>
     <string name="settings_auto_proxies">বড় ভিডিওর প্রক্সি বানান</string>
     <string name="settings_background_preview">থেমে থাকলে প্রিভিউ প্রি-রেন্ডার করুন</string>
+    <string name="settings_lighter_preview">এই কম্পিউটারের জন্য হালকা প্রিভিউ</string>
     <string name="settings_proxy_size">প্রক্সির সাইজ</string>
     <string name="settings_delete_proxies">প্রক্সি মুছুন</string>
     <string name="settings_delete_proxies_title">প্রক্সি মুছবেন?</string>
@@ -2756,6 +2763,8 @@
     <string name="desk_update_reason_unknown">কারণ জানা নেই</string>
     <string name="desk_update_reason_blocked">আপডেটার শেষ হওয়ার আগেই থেমে গেছে; Windows Defender-এর মতো নিরাপত্তা সফটওয়্যার এটি আটকে দিয়ে থাকতে পারে</string>
     <string name="desk_update_reason_locked">অ্যাপের ফাইলগুলো তখনও ব্যবহৃত হচ্ছিল</string>
+    <string name="desk_update_reason_locked_by">অ্যাপের ফাইলগুলো তখনও %1$s দ্বারা ব্যবহৃত হচ্ছিল</string>
+    <string name="desk_update_reason_security">Windows Security বা অন্য কোনো অ্যান্টিভাইরাস এর একটি ফাইল সরিয়ে দিয়েছে বা ব্লক করেছে; Windows Security-এর Protection history থেকে এটিকে অনুমতি দিয়ে আবার চেষ্টা করুন</string>
     <string name="desk_update_reason_space">ডিস্কে যথেষ্ট জায়গা ছিল না</string>
     <string name="desk_update_reason_payload">আপডেট ফাইলটি পাওয়া যায়নি বা নষ্ট ছিল</string>
     <string name="desk_update_reason_old">পুরোনো সংস্করণটি সরানো যায়নি</string>
@@ -2772,6 +2781,7 @@
     <string name="desk_menu_cut_layer">লেয়ার কাট</string>
     <string name="desk_menu_copy_layer">লেয়ার কপি</string>
     <string name="desk_menu_paste_layer">লেয়ার পেস্ট</string>
+    <string name="paste_no_media">ক্লিপবোর্ডে কোনো ছবি বা ভিডিও নেই।</string>
     <string name="desk_menu_zoom_in">জুম ইন</string>
     <string name="desk_menu_zoom_out">জুম আউট</string>
     <string name="desk_menu_actual_size">আসল সাইজ</string>
@@ -3046,4 +3056,21 @@
     <string name="send_help_linux">দুটি ডিভাইস একই Wi-Fi-তে আছে আর কোনো ফায়ারওয়াল AbsentMotion আটকাচ্ছে না, তা নিশ্চিত করুন।</string>
     <string name="send_open_mac">System Settings খুলুন</string>
     <string name="send_open_windows">Windows Security খুলুন</string>
+    <string name="ai_remove_object">অবজেক্ট সরান</string>
+    <string name="ai_model_remove_light">অবজেক্ট রিমুভ মডেল (লাইট)</string>
+    <string name="ai_model_remove_strong">অবজেক্ট রিমুভ মডেল (স্ট্রং)</string>
+    <string name="remove_light">লাইট</string>
+    <string name="remove_light_hint">দ্রুত। ছোট জিনিসের জন্য ভালো। %1$s একবার ডাউনলোড হবে।</string>
+    <string name="remove_strong">স্ট্রং</string>
+    <string name="remove_strong_hint">বড় এলাকার জন্য সবচেয়ে ভালো ফিল, তবে ধীর। %1$s একবার ডাউনলোড হবে।</string>
+    <string name="remove_tap">ট্যাপ</string>
+    <string name="remove_brush">ব্রাশ</string>
+    <string name="remove_hint_tap">যে ব্যক্তি বা জিনিস সরাতে চান তাতে ট্যাপ করুন।</string>
+    <string name="remove_hint_brush">যা সরাতে চান তার উপর ব্রাশ বুলান।</string>
+    <string name="remove_grow">বাড়ান</string>
+    <string name="remove_clear">মুছুন</string>
+    <string name="remove_finding">যা সরাতে হবে তা খোঁজা হচ্ছে…</string>
+    <string name="remove_filling">ব্যাকগ্রাউন্ড ভরাট করা হচ্ছে…</string>
+    <string name="remove_nothing">সরানোর জন্য কিছু বেছে নেওয়া হয়নি</string>
+    <string name="remove_saving">ছবি সেভ হচ্ছে…</string>
 </resources>

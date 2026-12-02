@@ -24,6 +24,10 @@ class ExtractAudioTest {
         assertEquals("0.5", video("""<gain value="0.5"/>""").extractedAudio(2)!!.node.child("gain")!!["value"])
     }
 
+    @Test fun aTimeRemappedVideoGivesNoAudioLayer() {
+        assertNull(video("""<timeRemap><kf t="0" v="0"/><kf t="1" v="0.5"/></timeRemap>""").extractedAudio(2))
+    }
+
     @Test fun onlyVideosGiveAudio() {
         assertNull(Scene.parse("""<scene><shape id="1" fillType="media" fillImage="content://p"/></scene>""").layer(1)!!.extractedAudio(2))
     }

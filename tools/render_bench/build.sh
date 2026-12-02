@@ -35,6 +35,7 @@ program() {
   link "$OUT/$1" "$OUT/$1.o"
 }
 program render_bench
+program engine_test
 [ -z "$EXTRA" ] || program steady_test
 if grep -q "struct ValueLink" "$SRC/scene.h"; then program link_test; fi
 echo "built $OUT/render_bench"

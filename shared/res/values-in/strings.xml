@@ -175,6 +175,9 @@
     <string name="mobile_data_refused">Tidak diunduh: Anda memilih tidak memakai data seluler.</string>
     <string name="settings_open_xml">Tampilkan kartu impor di daftar proyek</string>
     <string name="settings_vibration">Getaran</string>
+    <string name="settings_scrub_snap">Playhead menempel ke markah</string>
+    <string name="settings_discord_status">Tampilkan di status Discord</string>
+    <string name="discord_editing_video">Sedang mengedit video</string>
     <string name="settings_emoji">Gaya Emoji</string>
     <string name="settings_emoji_system">Sistem</string>
     <string name="settings_emoji_android">Android</string>
@@ -467,6 +470,7 @@
     <string name="library_err_package_large">Paket terlalu besar (lebih dari %1$s MB setelah diekstrak)</string>
     <string name="library_err_too_many_files">Paket memiliki terlalu banyak file (lebih dari %1$s)</string>
     <string name="library_err_xml_large">File ini terlalu besar untuk dibuka (lebih dari 16 MB)</string>
+    <string name="library_err_project_too_large">Proyek ini terlalu besar (lebih dari %1$s MB data proyek)</string>
     <string name="library_err_media_large">Paket terlalu besar (media lebih dari %1$s MB)</string>
     <string name="library_err_not_backup">File ini bukan cadangan AbsentMotion.</string>
     <string name="library_err_backup_project_large">Ada proyek di cadangan yang terlalu besar.</string>
@@ -1299,6 +1303,7 @@
     <string name="layer_tool_ungroup">Bubarkan grup</string>
     <string name="group_leave">Keluar dari grup</string>
     <string name="ungroup_loses_style">Membubarkan grup akan menghapus efek, kecepatan, opasitas, dan blending milik grup itu. Lapisan di dalamnya tetap di tempatnya dan terlihat sama.</string>
+    <string name="ungroup_mask_above">Setelah grup dipecah, masker kliping di atas grup hanya memotong lapisan teratasnya.</string>
     <string name="layer_tool_camera_options">Opsi Kamera</string>
     <string name="layer_tool_voice_filters">Filter suara</string>
     <string name="effects_category_audio">Audio</string>
@@ -1588,6 +1593,7 @@
     <string name="gpu_lost_software">Kartu grafis berhenti merespons dua kali dalam semenit, sehingga AbsentMotion menggambar tanpa kartu grafis hingga dibuka lagi (lebih lambat). Memperbarui driver grafis mungkin dapat memperbaikinya.</string>
     <string name="speed_reverse">Balikkan</string>
     <string name="speed_reverse_remove_ai">Hapus hasil Haluskan dan Tingkatkan dari klip ini sebelum membalikkannya</string>
+    <string name="speed_reverse_remove_object">Urungkan Hapus Objek pada klip ini sebelum membaliknya</string>
     <string name="speed_seconds">Detik</string>
     <string name="speed_reversing">Membalik</string>
     <string name="speed_reverse_estimating">Menghitung sisa waktu…</string>
@@ -2258,6 +2264,7 @@
     <string name="preview_fast_blur">Blur\nCepat</string>
     <string name="settings_auto_proxies">Buat proxy untuk video besar</string>
     <string name="settings_background_preview">Pra-render pratinjau saat diam</string>
+    <string name="settings_lighter_preview">Pratinjau lebih ringan untuk komputer ini</string>
     <string name="settings_proxy_size">Ukuran proxy</string>
     <string name="settings_delete_proxies">Hapus proxy</string>
     <string name="settings_delete_proxies_title">Hapus proxy?</string>
@@ -2720,6 +2727,8 @@
     <string name="desk_update_reason_unknown">alasan tidak diketahui</string>
     <string name="desk_update_reason_blocked">pembaru dihentikan sebelum selesai; perangkat lunak keamanan seperti Windows Defender mungkin memblokirnya</string>
     <string name="desk_update_reason_locked">file aplikasi masih digunakan</string>
+    <string name="desk_update_reason_locked_by">file aplikasi masih digunakan oleh %1$s</string>
+    <string name="desk_update_reason_security">Keamanan Windows atau antivirus lain menghapus atau memblokir salah satu filenya; izinkan di Riwayat perlindungan di Keamanan Windows lalu coba lagi</string>
     <string name="desk_update_reason_space">ruang disk tidak cukup</string>
     <string name="desk_update_reason_payload">file pembaruan hilang atau rusak</string>
     <string name="desk_update_reason_old">versi lama tidak dapat dihapus</string>
@@ -2736,6 +2745,7 @@
     <string name="desk_menu_cut_layer">Potong Lapisan</string>
     <string name="desk_menu_copy_layer">Salin Lapisan</string>
     <string name="desk_menu_paste_layer">Tempel Lapisan</string>
+    <string name="paste_no_media">Papan klip tidak berisi gambar atau video.</string>
     <string name="desk_menu_zoom_in">Perbesar</string>
     <string name="desk_menu_zoom_out">Perkecil</string>
     <string name="desk_menu_actual_size">Ukuran Sebenarnya</string>
@@ -3003,4 +3013,21 @@
     <string name="send_help_linux">Pastikan kedua perangkat di Wi-Fi yang sama dan tidak ada firewall yang memblokir AbsentMotion.</string>
     <string name="send_open_mac">Buka Pengaturan Sistem</string>
     <string name="send_open_windows">Buka Keamanan Windows</string>
+    <string name="ai_remove_object">Hapus Objek</string>
+    <string name="ai_model_remove_light">Model Hapus Objek (Ringan)</string>
+    <string name="ai_model_remove_strong">Model Hapus Objek (Kuat)</string>
+    <string name="remove_light">Ringan</string>
+    <string name="remove_light_hint">Cepat. Bagus untuk benda kecil. Mengunduh %1$s sekali.</string>
+    <string name="remove_strong">Kuat</string>
+    <string name="remove_strong_hint">Isian terbaik untuk area besar, tapi lebih lambat. Mengunduh %1$s sekali.</string>
+    <string name="remove_tap">Ketuk</string>
+    <string name="remove_brush">Kuas</string>
+    <string name="remove_hint_tap">Ketuk orang atau benda yang ingin dihapus.</string>
+    <string name="remove_hint_brush">Sapukan kuas pada yang ingin dihapus.</string>
+    <string name="remove_grow">Perbesar</string>
+    <string name="remove_clear">Hapus</string>
+    <string name="remove_finding">Mencari yang akan dihapus…</string>
+    <string name="remove_filling">Mengisi latar belakang…</string>
+    <string name="remove_nothing">Belum ada yang dipilih untuk dihapus</string>
+    <string name="remove_saving">Menyimpan gambar…</string>
 </resources>

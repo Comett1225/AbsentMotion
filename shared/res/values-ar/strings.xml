@@ -175,6 +175,9 @@
     <string name="mobile_data_refused">لم يتم التنزيل: اخترت عدم استخدام بيانات الجوال.</string>
     <string name="settings_open_xml">إظهار بطاقة الاستيراد في قائمة المشاريع</string>
     <string name="settings_vibration">الاهتزاز</string>
+    <string name="settings_scrub_snap">يلتصق رأس التشغيل بالإشارات المرجعية</string>
+    <string name="settings_discord_status">إظهار في حالة Discord</string>
+    <string name="discord_editing_video">تعديل فيديو</string>
     <string name="settings_emoji">نمط الإيموجي</string>
     <string name="settings_emoji_system">النظام</string>
     <string name="settings_emoji_android">Android</string>
@@ -467,6 +470,7 @@
     <string name="library_err_package_large">الحزمة كبيرة جدًا (أكثر من %1$s MB بعد فك الضغط)</string>
     <string name="library_err_too_many_files">تحتوي الحزمة على ملفات أكثر من اللازم (أكثر من %1$s)</string>
     <string name="library_err_xml_large">هذا الملف كبير جدًا لفتحه (أكثر من 16 MB)</string>
+    <string name="library_err_project_too_large">هذا المشروع كبير جدًا (أكثر من %1$s ميغابايت من بيانات المشروع)</string>
     <string name="library_err_media_large">الحزمة كبيرة جدًا (أكثر من %1$s MB من الوسائط)</string>
     <string name="library_err_not_backup">هذا الملف ليس نسخة احتياطية من AbsentMotion.</string>
     <string name="library_err_backup_project_large">يوجد مشروع كبير جدًا في النسخة الاحتياطية.</string>
@@ -1389,6 +1393,7 @@
     <string name="layer_tool_ungroup">فك التجميع</string>
     <string name="group_leave">الخروج من المجموعة</string>
     <string name="ungroup_loses_style">يزيل فك التجميع تأثيرات المجموعة نفسها وسرعتها وعتامتها ودمجها. وتحتفظ طبقاتها بمكانها ومظهرها.</string>
+    <string name="ungroup_mask_above">بعد فك التجميع، يقتصر القناع القاصّ الموجود فوق المجموعة على طبقتها العليا فقط.</string>
     <string name="layer_tool_camera_options">خيارات الكاميرا</string>
     <string name="layer_tool_voice_filters">فلاتر الصوت</string>
     <string name="effects_category_audio">الصوت</string>
@@ -1703,6 +1708,7 @@
     <string name="gpu_lost_software">توقفت بطاقة الرسومات عن الاستجابة مرتين خلال دقيقة، لذا يرسم AbsentMotion دونها حتى التشغيل التالي (أبطأ). قد يحل تحديث برنامج تشغيل الرسومات المشكلة.</string>
     <string name="speed_reverse">عكس</string>
     <string name="speed_reverse_remove_ai">أزل التنعيم والتحسين من هذا المقطع قبل عكسه</string>
+    <string name="speed_reverse_remove_object">تراجع عن «إزالة الكائن» في هذا المقطع قبل عكسه</string>
     <string name="speed_seconds">ثوانٍ</string>
     <string name="speed_reversing">جارٍ العكس</string>
     <string name="speed_reverse_estimating">جارٍ حساب الوقت المتبقي…</string>
@@ -2408,6 +2414,7 @@
     <string name="preview_fast_blur">ضبابية\nسريعة</string>
     <string name="settings_auto_proxies">إنشاء بدائل (proxy) لمقاطع الفيديو الكبيرة</string>
     <string name="settings_background_preview">تصيير المعاينة مسبقًا أثناء الخمول</string>
+    <string name="settings_lighter_preview">معاينة أخف لهذا الكمبيوتر</string>
     <string name="settings_proxy_size">حجم البديل</string>
     <string name="settings_delete_proxies">حذف البدائل</string>
     <string name="settings_delete_proxies_title">حذف البدائل؟</string>
@@ -2900,6 +2907,8 @@
     <string name="desk_update_reason_unknown">سبب غير معروف</string>
     <string name="desk_update_reason_blocked">توقّف المحدِّث قبل أن ينتهي؛ ربما حظره برنامج أمان مثل Windows Defender</string>
     <string name="desk_update_reason_locked">كانت ملفات التطبيق لا تزال قيد الاستخدام</string>
+    <string name="desk_update_reason_locked_by">كانت ملفات التطبيق لا تزال قيد الاستخدام من %1$s</string>
+    <string name="desk_update_reason_security">أزال أمان Windows أو برنامج مكافحة فيروسات آخر أحد ملفات التطبيق أو حظره؛ اسمح به من «سجلّ الحماية» في أمان Windows ثم حاول مرة أخرى</string>
     <string name="desk_update_reason_space">لم تكن هناك مساحة كافية على القرص</string>
     <string name="desk_update_reason_payload">ملف التحديث مفقود أو تالف</string>
     <string name="desk_update_reason_old">تعذّرت إزالة الإصدار القديم</string>
@@ -2916,6 +2925,7 @@
     <string name="desk_menu_cut_layer">قص الطبقة</string>
     <string name="desk_menu_copy_layer">نسخ الطبقة</string>
     <string name="desk_menu_paste_layer">لصق الطبقة</string>
+    <string name="paste_no_media">الحافظة لا تحتوي على صورة أو فيديو.</string>
     <string name="desk_menu_zoom_in">تكبير</string>
     <string name="desk_menu_zoom_out">تصغير</string>
     <string name="desk_menu_actual_size">الحجم الفعلي</string>
@@ -3218,4 +3228,21 @@
     <string name="send_help_linux">تأكد من أن الجهازين على شبكة Wi-Fi نفسها وأن جدار الحماية لا يحظر AbsentMotion.</string>
     <string name="send_open_mac">فتح إعدادات النظام</string>
     <string name="send_open_windows">فتح أمن Windows</string>
+    <string name="ai_remove_object">إزالة الكائن</string>
+    <string name="ai_model_remove_light">نموذج إزالة الكائنات (خفيف)</string>
+    <string name="ai_model_remove_strong">نموذج إزالة الكائنات (قوي)</string>
+    <string name="remove_light">خفيف</string>
+    <string name="remove_light_hint">سريع. مناسب للأشياء الصغيرة. يُنزَّل %1$s مرة واحدة.</string>
+    <string name="remove_strong">قوي</string>
+    <string name="remove_strong_hint">أفضل ملء للمساحات الكبيرة، لكنه أبطأ. يُنزَّل %1$s مرة واحدة.</string>
+    <string name="remove_tap">نقر</string>
+    <string name="remove_brush">فرشاة</string>
+    <string name="remove_hint_tap">اضغط على الشخص أو الشيء الذي تريد إزالته.</string>
+    <string name="remove_hint_brush">ارسم فوق ما تريد إزالته.</string>
+    <string name="remove_grow">توسيع</string>
+    <string name="remove_clear">مسح</string>
+    <string name="remove_finding">جارٍ البحث عما سيُزال…</string>
+    <string name="remove_filling">جارٍ ملء الخلفية…</string>
+    <string name="remove_nothing">لم يتم اختيار شيء للإزالة</string>
+    <string name="remove_saving">جارٍ حفظ الصورة…</string>
 </resources>

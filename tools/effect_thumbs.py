@@ -25,6 +25,7 @@ APP_PATH = f"/data/user/0/{PKG}/{APP_DIR}"
 OUT_DIR = f"/sdcard/Android/data/{PKG}/files"
 RENDER, THUMB, SAME = 384, 192, 2.0
 HERO, HERO_QUALITY = 720, 55
+SAMPLE = 512
 OPTION = 128
 BASE_FPS, ANIM_FPS, ANIM_BYTES, SLOW_BYTES, PRESET_FRAMES = 12, 30, 400_000, 150_000, 30
 FREE = {"cc0", "pd"}
@@ -59,19 +60,19 @@ def download(title, path):
     image.save(path, quality=92)
 
 
-def photo(name, work, made):
+def photo(name, work, made, side=RENDER):
     if name in made:
         return made[name]
     spec = SHOWCASE["photos"][name]
     if "grid" in spec:
-        made[name] = Image.new("RGB", (RENDER, RENDER), (38, 40, 50))
+        made[name] = Image.new("RGB", (side, side), (38, 40, 50))
         draw = ImageDraw.Draw(made[name])
-        for k in range(0, RENDER + 1, spec["grid"]):
-            draw.line([(k, 0), (k, RENDER)], fill=(78, 82, 98), width=2)
-            draw.line([(0, k), (RENDER, k)], fill=(78, 82, 98), width=2)
+        for k in range(0, side + 1, spec["grid"]):
+            draw.line([(k, 0), (k, side)], fill=(78, 82, 98), width=2)
+            draw.line([(0, k), (side, k)], fill=(78, 82, 98), width=2)
         return made[name]
     if "from" in spec:
-        base = photo(spec["from"], work, made)
+        base = photo(spec["from"], work, made, side)
         lo, hi = spec["cut"]
         mask = base.convert("L").point(lambda v: max(0, min(255, round((v / 255 - lo) / (hi - lo) * 255))))
         made[name] = Image.composite(base, Image.new("RGB", base.size, spec["backdrop"]), mask)
@@ -80,12 +81,19 @@ def photo(name, work, made):
     if not source.exists():
         download(spec["commons"], source)
     image = Image.open(source).convert("RGB")
-    cx, cy, side = spec["crop"]
-    s = side * min(image.size)
+    cx, cy, part = spec["crop"]
+    s = part * min(image.size)
     x = min(max(cx * image.width - s / 2, 0), image.width - s)
     y = min(max(cy * image.height - s / 2, 0), image.height - s)
-    made[name] = image.resize((RENDER, RENDER), Image.LANCZOS, box=(x, y, x + s, y + s))
+    made[name] = image.resize((side, side), Image.LANCZOS, box=(x, y, x + s, y + s))
     return made[name]
+
+
+def photos(work):
+    work.mkdir(parents=True, exist_ok=True)
+    made = {}
+    for name in ("colour", "landscape", "portrait", "sunset", "greenscreen"):
+        photo(name, work, made, HERO).save(work / f"{name}.png")
 
 
 def before(image, at):
@@ -356,8 +364,15 @@ def main():
     args.add_argument("--sheet", type=Path, help="also write a contact sheet of the thumbnails here")
     args.add_argument("--only-options", action="store_true", help="render only the per-option pictures of choice settings listed under \"options\"")
     args.add_argument("--heroes", action="store_true", help="write only the large effect-page pictures (thumb/<key>.hero.avif)")
+    args.add_argument("--photos", action="store_true", help="only write the photos Community effect thumbnails are rendered on (<work>/<name>.png) and stop")
+    args.add_argument("--sample", type=Path, help="only write the photo the app previews added effects on (WebP) and stop")
     args.add_argument("keys", nargs="*", help="only these effects (default: every effect in index.json)")
     opts = args.parse_args()
+    if opts.photos:
+        return photos(opts.work)
+    if opts.sample:
+        opts.work.mkdir(parents=True, exist_ok=True)
+        return save_still(photo("colour", opts.work, {}, SAMPLE), opts.sample, 80, method=6)
     index = json.loads((PACK / "index.json").read_text())
     keys = opts.keys or index + [s["key"] for k in index for s in json.loads((PACK / f"{k}.json").read_text()).get("shortcuts", [])]
     missing = [k for k in keys if k not in SHOWCASE["effects"]]

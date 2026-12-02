@@ -47,10 +47,8 @@ import app.absentmotion.ui.home.handCursor
 import app.absentmotion.ui.theme.Am
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withContext
-import org.jetbrains.skia.ColorAlphaType
-import org.jetbrains.skia.ColorType
-import org.jetbrains.skia.ImageInfo
 import java.io.File
 
 private const val PreviewSide = 720
@@ -121,7 +119,7 @@ private fun MoviePreview(uri: Uri, active: Boolean) {
     var frame by remember { mutableStateOf<ImageBitmap?>(null) }
     LaunchedEffect(uri, active) {
         val file = uri.toFile()?.takeIf { active } ?: return@LaunchedEffect
-        withContext(Dispatchers.IO) { play(file) { frame = it; isActive } }
+        runInterruptible(Dispatchers.IO) { play(file) { frame = it; isActive } }
     }
     Box(Modifier.fillMaxSize()) {
         frame?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
@@ -137,13 +135,7 @@ private fun play(file: File, show: (ImageBitmap) -> Boolean) {
     val h = maxOf(2, (h0 * scale).toInt() and 1.inv())
     val stream = app.absentmotion.media.MediaEngine.current.play(file, 0, w, h, true)
     try {
-        val info = ImageInfo(w, h, ColorType.RGBA_8888, ColorAlphaType.UNPREMUL)
-        val input = stream.input
-        while (true) {
-            val bytes = input.readNBytes(w * h * 4)
-            if (bytes.size < w * h * 4) return
-            if (!show(org.jetbrains.skia.Image.makeRaster(info, bytes, w * 4).toComposeImageBitmap())) return
-        }
+        app.absentmotion.platform.playFrames(stream.input, w, h, show)
     } finally {
         stream.close()
     }

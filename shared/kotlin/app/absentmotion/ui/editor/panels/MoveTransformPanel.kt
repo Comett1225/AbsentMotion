@@ -26,11 +26,13 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.flow.collectLatest
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
@@ -107,15 +109,19 @@ private fun PositionTab(state: EditorState, layer: Layer, onFlip: (() -> Unit)?)
         val fields = listOf(KeypadField("X", at[0]), KeypadField("Y", at[1]), KeypadField("Z", at[2]))
         state.keypad = KeypadRequest(fields, active) { v -> state.editSelected { it.withTransform("location", v[0], v[1], v[2]) } }
     }
-    val others by produceState(emptyList<SnapOther>(), layer.id, state.scene.layers, state.timeMs, state.playing) {
-        if (state.playing) return@produceState
-        kotlinx.coroutines.delay(120)
-        value = state.scene.layers.filter { it.id != layer.id && it.kind != "audio" && it.activeAt(state.sampleMs) }.map { o ->
-            val at = state.scene.place(o, state.sampleMs)
-            SnapOther(at.x, at.y, state.engine.layerBounds(o.id, state.timeMs))
+    var others by remember { mutableStateOf(emptyList<SnapOther>()) }
+    LaunchedEffect(layer.id, state.scene.layers) {
+        snapshotFlow { state.timeMs.takeUnless { state.playing } }.collectLatest { timeMs ->
+            if (timeMs == null) return@collectLatest
+            kotlinx.coroutines.delay(120)
+            others = state.scene.layers.filter { it.id != layer.id && it.kind != "audio" && it.activeAt(state.sampleMs) }.map { o ->
+                val at = state.scene.place(o, state.sampleMs)
+                SnapOther(at.x, at.y, state.engine.layerBounds(o.id, timeMs))
+            }
         }
     }
-    val box by produceState<FloatArray?>(null, layer.node, state.timeMs, state.playing) { if (!state.playing) value = state.engine.layerBounds(layer.id, state.timeMs) }
+    var box by remember { mutableStateOf<FloatArray?>(null) }
+    LaunchedEffect(layer.node) { snapshotFlow { state.timeMs.takeUnless { state.playing } }.collectLatest { timeMs -> if (timeMs != null) box = state.engine.layerBounds(layer.id, timeMs) } }
     val start by rememberUpdatedState { state.scene.snapAxesFor(layer, state.sampleMs, box, others) }
     val now by rememberUpdatedState(layer)
     val tick = rememberHaptic(state)
@@ -362,8 +368,11 @@ private class BoxAt(val sides: Sides, val sx: Float, val sy: Float)
 
 @Composable
 private fun layerBox(state: EditorState, layer: Layer): Pair<BoxAt?, Pair<Float, Float>?> {
-    val measured by produceState<BoxAt?>(null, layer.node, state.sampleMs, state.playing) {
-        if (!state.playing) value = state.engine.layerQuad(layer.id, state.sampleMs)?.let { q -> BoxAt(sidesOf(q), layer.scale[0], layer.scale[1]) }
+    var measured by remember { mutableStateOf<BoxAt?>(null) }
+    LaunchedEffect(layer.node) {
+        snapshotFlow { state.sampleMs.takeUnless { state.playing } }.collectLatest { sampleMs ->
+            if (sampleMs != null) measured = state.engine.layerQuad(layer.id, sampleMs)?.let { q -> BoxAt(sidesOf(q), layer.scale[0], layer.scale[1]) }
+        }
     }
     return measured to measured?.let { m ->
         val x = m.sides.x * if (m.sx != 0f) abs(layer.scale[0] / m.sx) else 1f
@@ -590,10 +599,13 @@ internal fun pivotFrame(matrix: FloatArray, quad: FloatArray?): PivotFrame {
 @Composable
 private fun PivotTab(state: EditorState, layer: Layer, onFlip: (() -> Unit)?) {
     val at = layer.pivot
-    val frame by produceState<PivotFrame?>(null, layer.id, layer.node, state.timeMs, state.playing) {
-        if (state.playing) return@produceState
-        val m = state.engine.layerMatrix(layer.id, state.timeMs)
-        value = m?.let { pivotFrame(it, state.engine.layerQuad(layer.id, state.timeMs)) }
+    var frame by remember { mutableStateOf<PivotFrame?>(null) }
+    LaunchedEffect(layer.id, layer.node) {
+        snapshotFlow { state.timeMs.takeUnless { state.playing } }.collectLatest { timeMs ->
+            if (timeMs == null) return@collectLatest
+            val m = state.engine.layerMatrix(layer.id, timeMs)
+            frame = m?.let { pivotFrame(it, state.engine.layerQuad(layer.id, timeMs)) }
+        }
     }
     val now by rememberUpdatedState(layer)
     val seen by rememberUpdatedState(frame)

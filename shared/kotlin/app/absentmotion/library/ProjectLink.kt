@@ -38,11 +38,12 @@ internal fun projectFileLink(text: String): URI? {
     return uri.takeIf { it.scheme.equals("https", true) || it.scheme.equals("http", true) && isAlightShare(it) }
 }
 
-internal fun projectFileHttp(link: URI) = linkHttp { url ->
+internal fun projectFileHttp(link: URI) = linkHttp { url -> projectFileHop(link, url) }
+
+internal fun projectFileHop(link: URI, url: URI): Boolean =
     if (isAlightShare(link)) alightPage(url) || alightArchive(url)
-    else projectFileLink(url.toString()) != null && url.scheme.equals("https", true) &&
-        link.host.equals(url.host, true) && (url.port.takeUnless { it == -1 } ?: 443) == (link.port.takeUnless { it == -1 } ?: 443)
-}
+    else projectFileLink(url.toString()) != null && url.scheme.equals("https", true) && (standardHttps(url) ||
+        link.host.equals(url.host, true) && (url.port.takeUnless { it == -1 } ?: 443) == (link.port.takeUnless { it == -1 } ?: 443))
 
 internal fun linkHttp(quiet: Boolean = false, timeout: Int = 10_000, allows: (URI) -> Boolean) = TrustedHttp(object : UpdateSource {
     override val releases = ""

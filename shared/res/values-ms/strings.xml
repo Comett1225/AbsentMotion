@@ -175,6 +175,9 @@
     <string name="mobile_data_refused">Tidak dimuat turun: anda memilih untuk tidak menggunakan data mudah alih.</string>
     <string name="settings_open_xml">Paparkan kad import dalam senarai projek</string>
     <string name="settings_vibration">Getaran</string>
+    <string name="settings_scrub_snap">Kepala main melekat pada penanda buku</string>
+    <string name="settings_discord_status">Tunjuk dalam status Discord</string>
+    <string name="discord_editing_video">Sedang mengedit video</string>
     <string name="settings_emoji">Gaya Emoji</string>
     <string name="settings_emoji_system">Sistem</string>
     <string name="settings_emoji_android">Android</string>
@@ -467,6 +470,7 @@
     <string name="library_err_package_large">Pakej terlalu besar (lebih daripada %1$s MB selepas dibuka)</string>
     <string name="library_err_too_many_files">Pakej mempunyai terlalu banyak fail (lebih daripada %1$s)</string>
     <string name="library_err_xml_large">Fail ini terlalu besar untuk dibuka (lebih daripada 16 MB)</string>
+    <string name="library_err_project_too_large">Projek ini terlalu besar (lebih daripada %1$s MB data projek)</string>
     <string name="library_err_media_large">Pakej terlalu besar (lebih daripada %1$s MB media)</string>
     <string name="library_err_not_backup">Fail ini bukan sandaran AbsentMotion.</string>
     <string name="library_err_backup_project_large">Satu projek dalam sandaran terlalu besar.</string>
@@ -1299,6 +1303,7 @@
     <string name="layer_tool_ungroup">Nyahkumpul</string>
     <string name="group_leave">Keluar daripada kumpulan</string>
     <string name="ungroup_loses_style">Menyahkumpul akan membuang kesan, kelajuan, kelegapan dan campuran kumpulan itu sendiri. Lapisan di dalamnya kekal pada tempatnya dan rupanya.</string>
+    <string name="ungroup_mask_above">Selepas nyahkumpul, topeng keratan di atas kumpulan hanya memotong lapisan paling atasnya.</string>
     <string name="layer_tool_camera_options">Pilihan Kamera</string>
     <string name="layer_tool_voice_filters">Penapis suara</string>
     <string name="effects_category_audio">Audio</string>
@@ -1588,6 +1593,7 @@
     <string name="gpu_lost_software">Kad grafik berhenti bertindak balas dua kali dalam seminit, jadi AbsentMotion melukis tanpanya sehingga permulaan seterusnya (lebih perlahan). Mengemas kini pemacu grafik mungkin membetulkannya.</string>
     <string name="speed_reverse">Songsang</string>
     <string name="speed_reverse_remove_ai">Buang Licin dan Tingkatkan daripada klip ini sebelum menyongsangkannya</string>
+    <string name="speed_reverse_remove_object">Buat asal Buang Objek pada klip ini sebelum membalikkannya</string>
     <string name="speed_seconds">Saat</string>
     <string name="speed_reversing">Membalikkan</string>
     <string name="speed_reverse_estimating">Mengira masa yang tinggal…</string>
@@ -2258,6 +2264,7 @@
     <string name="preview_fast_blur">Kabur\nPantas</string>
     <string name="settings_auto_proxies">Buat proksi untuk video besar</string>
     <string name="settings_background_preview">Pra-render pratonton semasa rehat</string>
+    <string name="settings_lighter_preview">Pratonton lebih ringan untuk komputer ini</string>
     <string name="settings_proxy_size">Saiz proksi</string>
     <string name="settings_delete_proxies">Padam proksi</string>
     <string name="settings_delete_proxies_title">Padam proksi?</string>
@@ -2720,6 +2727,8 @@
     <string name="desk_update_reason_unknown">sebab tidak diketahui</string>
     <string name="desk_update_reason_blocked">pengemas kini berhenti sebelum selesai; perisian keselamatan seperti Windows Defender mungkin telah menyekatnya</string>
     <string name="desk_update_reason_locked">fail aplikasi masih digunakan</string>
+    <string name="desk_update_reason_locked_by">fail aplikasi masih digunakan oleh %1$s</string>
+    <string name="desk_update_reason_security">Keselamatan Windows atau antivirus lain telah mengalih keluar atau menyekat salah satu fail aplikasi; benarkannya di Sejarah perlindungan dalam Keselamatan Windows dan cuba semula</string>
     <string name="desk_update_reason_space">ruang cakera tidak mencukupi</string>
     <string name="desk_update_reason_payload">fail kemas kini hilang atau rosak</string>
     <string name="desk_update_reason_old">versi lama tidak dapat dibuang</string>
@@ -2736,6 +2745,7 @@
     <string name="desk_menu_cut_layer">Potong Lapisan</string>
     <string name="desk_menu_copy_layer">Salin Lapisan</string>
     <string name="desk_menu_paste_layer">Tampal Lapisan</string>
+    <string name="paste_no_media">Papan keratan tiada gambar atau video.</string>
     <string name="desk_menu_zoom_in">Zum Masuk</string>
     <string name="desk_menu_zoom_out">Zum Keluar</string>
     <string name="desk_menu_actual_size">Saiz Sebenar</string>
@@ -3003,4 +3013,21 @@
     <string name="send_help_linux">Pastikan kedua-dua peranti pada Wi-Fi yang sama dan tiada tembok api menyekat AbsentMotion.</string>
     <string name="send_open_mac">Buka Tetapan Sistem</string>
     <string name="send_open_windows">Buka Keselamatan Windows</string>
+    <string name="ai_remove_object">Buang Objek</string>
+    <string name="ai_model_remove_light">Model Buang Objek (Ringan)</string>
+    <string name="ai_model_remove_strong">Model Buang Objek (Kuat)</string>
+    <string name="remove_light">Ringan</string>
+    <string name="remove_light_hint">Pantas. Sesuai untuk benda kecil. Muat turun %1$s sekali.</string>
+    <string name="remove_strong">Kuat</string>
+    <string name="remove_strong_hint">Isian terbaik untuk kawasan besar, tetapi lebih perlahan. Muat turun %1$s sekali.</string>
+    <string name="remove_tap">Ketik</string>
+    <string name="remove_brush">Berus</string>
+    <string name="remove_hint_tap">Ketik orang atau benda yang hendak dibuang.</string>
+    <string name="remove_hint_brush">Sapu pada bahagian yang hendak dibuang.</string>
+    <string name="remove_grow">Kembangkan</string>
+    <string name="remove_clear">Kosongkan</string>
+    <string name="remove_finding">Mencari yang hendak dibuang…</string>
+    <string name="remove_filling">Mengisi latar belakang…</string>
+    <string name="remove_nothing">Tiada apa dipilih untuk dibuang</string>
+    <string name="remove_saving">Menyimpan imej…</string>
 </resources>

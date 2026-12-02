@@ -20,32 +20,54 @@ import kotlinx.coroutines.withContext
 import org.jetbrains.skia.Codec
 import org.jetbrains.skia.Data
 
-private class Animation(val frames: List<ImageBitmap>, val durations: IntArray)
+private class Animation(val frames: List<ImageBitmap>, val durations: IntArray, val bytes: Long)
 
-private val animations = object : LinkedHashMap<String, Animation>(64, 0.75f, true) {
-    override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Animation>?) = size > 48
+private val animations = LinkedHashMap<String, Animation>(64, 0.75f, true)
+
+private fun keep(path: String, animation: Animation) = synchronized(animations) {
+    animations[path] = animation
+    var total = animations.values.sumOf { it.bytes }
+    val oldest = animations.values.iterator()
+    while (total > CacheBytes && animations.size > 1) { total -= oldest.next().bytes; oldest.remove() }
 }
 
-private fun decode(bytes: ByteArray): Animation? = runCatching {
+internal fun decodeFrames(bytes: ByteArray): Pair<List<org.jetbrains.skia.Bitmap>, IntArray>? = runCatching {
     val codec = Codec.makeFromData(Data.makeFromBytes(bytes))
-    val count = codec.frameCount.coerceAtLeast(1)
-    val info = codec.framesInfo
-    val frames = (0 until count).map { i ->
+    val info = codec.imageInfo.withColorAlphaType(org.jetbrains.skia.ColorAlphaType.PREMUL)
+    val count = codec.frameCount.coerceAtLeast(1).let { if (it * info.width.toLong() * info.height * 4 > AnimationBytes) 1 else it }
+    val frames = codec.framesInfo
+    val decoded = ArrayList<org.jetbrains.skia.Bitmap>(count)
+    for (i in 0 until count) {
         val bitmap = org.jetbrains.skia.Bitmap()
-        bitmap.allocPixels(codec.imageInfo)
-        codec.readPixels(bitmap, i)
+        val prior = frames.getOrNull(i)?.requiredFrame?.takeIf { i > 0 && it in 0 until i }
+        if (prior == null) {
+            bitmap.allocPixels(info)
+            bitmap.erase(0)
+            codec.readPixels(bitmap, i)
+        } else {
+            bitmap.installPixels(info, decoded[prior].readPixels(info, info.minRowBytes, 0, 0), info.minRowBytes)
+            if (runCatching { codec.readPixels(bitmap, i, prior) }.isFailure) { bitmap.erase(0); codec.readPixels(bitmap, i) }
+        }
         bitmap.setImmutable()
-        bitmap.asComposeImageBitmap()
+        decoded += bitmap
     }
-    Animation(frames, IntArray(count) { info.getOrNull(it)?.duration?.coerceAtLeast(20) ?: 100 })
+    decoded to IntArray(count) { frames.getOrNull(it)?.duration?.coerceAtLeast(20) ?: 100 }
 }.getOrNull()
+
+private fun decode(bytes: ByteArray): Animation? {
+    val (frames, durations) = decodeFrames(bytes) ?: return null
+    return Animation(frames.map { it.asComposeImageBitmap() }, durations, frames.sumOf { it.width.toLong() * it.height * 4 })
+}
+
+private const val CacheBytes = 48L shl 20
+private const val AnimationBytes = 32L shl 20
 
 @Composable
 fun EffectPicture(catalog: app.absentmotion.effects.EffectCatalog, path: String?, scale: ContentScale) {
     if (path == null) return
     val animation by key(path) {
         produceState(synchronized(animations) { animations[path] }, catalog) {
-            if (value == null) value = withContext(Dispatchers.IO) { catalog.bytes(path)?.let(::decode) }?.also { synchronized(animations) { animations[path] = it } }
+            if (value == null) value = withContext(Dispatchers.IO) { catalog.bytes(path)?.let(::decode) }?.also { keep(path, it) }
         }
     }
     val shown = animation ?: return

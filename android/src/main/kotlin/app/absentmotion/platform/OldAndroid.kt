@@ -61,6 +61,8 @@ internal fun MediaMetadataRetriever.scaledFrame(timeUs: Long, option: Int, width
     grab(timeUs, option, width, height)
         ?: if (option == MediaMetadataRetriever.OPTION_CLOSEST) grab(timeUs, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, width, height) else null
 
+internal fun MediaMetadataRetriever.tileFrame(timeUs: Long, nearUs: Long, width: Int, height: Int): Bitmap? = scaledFrame(timeUs, MediaMetadataRetriever.OPTION_CLOSEST, width, height)
+
 private fun MediaMetadataRetriever.grab(timeUs: Long, option: Int, width: Int, height: Int): Bitmap? =
     if (Build.VERSION.SDK_INT >= 27) getScaledFrameAtTime(timeUs, option, width, height)
     else getFrameAtTime(timeUs, option)?.let { fitBitmap(it, width, height) }
@@ -82,3 +84,5 @@ internal fun sampledBitmap(maxSide: Int, open: () -> InputStream?): Bitmap? {
 }
 
 internal fun systemFontFamily(file: java.io.File): String? = null
+
+internal fun engineOpensFont(bytes: ByteArray, faces: Int): Boolean = try { app.absentmotion.engine.NativeEngine.fontOpens(bytes, faces) } catch (_: LinkageError) { true }

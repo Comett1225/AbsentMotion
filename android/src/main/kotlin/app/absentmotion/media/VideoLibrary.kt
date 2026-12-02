@@ -24,6 +24,7 @@ import app.absentmotion.model.exportFrameMs
 import app.absentmotion.model.feedbackStep
 import app.absentmotion.model.feedbackTrail
 import app.absentmotion.model.localMs
+import app.absentmotion.model.mediaName
 import app.absentmotion.model.needs
 import app.absentmotion.model.pairAround
 import app.absentmotion.model.VideoTiming
@@ -54,6 +55,9 @@ object DebugFrameInterpolation {
 
     internal fun params() = floatArrayOf(divisor.toFloat(), levels.toFloat(), iterations.toFloat(), warps.toFloat(), alpha, fuse.toFloat())
 }
+
+internal fun videoUnavailable(name: String, failure: Exception): ExportError = (failure as? ExportError)?.takeIf { it.text.id == R.string.media_error_video_unavailable }
+    ?: ExportError(txt(R.string.media_error_video_unavailable, listOf("$name:", (failure as? ExportError)?.text ?: txt(R.string.media_error_read_frames))))
 
 class VideoLibrary(context: Context, private val engine: EngineThread) {
     private val context = context.applicationContext
@@ -217,6 +221,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
         private var publishedSharp = false
         private var source: String? = null
         private var proxy: String? = null
+        private var exactCopy: String? = null
         private var proxyRevision = -1
         val generation = engine.generation
         val version = fileVersion(context.contentResolver, Uri.parse(uri))
@@ -279,7 +284,18 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
             catch (e: Exception) {
                 Log.w("AMVideo", "Cannot decode $uri layer $id at ${request.timeMs} ms", e)
                 decoderLock.withLock { decoder?.close(); decoder = null }
-                throw e
+                val copy = VideoProxies.ready(context, uri, version)?.takeIf { exactCopy == null }
+                if (copy != null) try {
+                    exactCopy = copy
+                    decode(request, sample, exact = true)
+                    Log.w("AMVideo", "Exporting $uri layer $id from its preview copy")
+                    return
+                } catch (again: CancellationException) { throw again }
+                catch (again: Exception) {
+                    Log.w("AMVideo", "Cannot decode the preview copy of $uri either", again)
+                    decoderLock.withLock { decoder?.close(); decoder = null }
+                }
+                throw videoUnavailable(request.scene.mediaName(uri), e)
             }
         }
 
@@ -329,7 +345,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
                 proxyRevision = VideoProxies.revision.value
                 proxy = VideoProxies.ready(context, uri, version)
             }
-            val wanted = if (exact) uri else proxy ?: uri
+            val wanted = if (exact) exactCopy ?: uri else proxy ?: uri
             if (full && wanted == uri) return null
             if (request.playing) { sharp?.close(); sharp = null }
             if (!full && this.source != wanted) { decoder?.close(); decoder = null; publishedPts = null; publishedMix = null; publishedMosh = null; publishedSharp = false }

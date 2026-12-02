@@ -269,6 +269,7 @@ import android.provider.OpenableColumns
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
@@ -407,7 +408,8 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
     }
     val sequenceMs = sequenceSample?.frameMs
     var sizeFailed by remember { mutableStateOf(false) }
-    val measuredBytes by produceState<Long?>(null, kind, scene, settings.getValue(kind), frame, hasAudio, includeAddedEffects, community, phase is Phase.Idle) {
+    val measuredCommunity = community?.copy(title = "", description = "", creator = "", tags = emptyList(), confirmed = false, guidelinesConfirmed = false)
+    val measuredBytes by produceState<Long?>(null, kind, scene, settings.getValue(kind), frame, hasAudio, includeAddedEffects, measuredCommunity, phase is Phase.Idle) {
         value = null
         sizeFailed = false
         if (kind in MeasuredKinds && phase is Phase.Idle) {
@@ -643,7 +645,8 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
                 fun staged() = stageKey?.let { StagedExports.find(context, it, name, stageExt, stageMime) }
                 if (!alsoTemplate && preset == null) staged()?.let { ready ->
                     outcome = true
-                    phase = Phase.Done(chosen, ExportResult(listOf(ready.uri), ready.mime, ""), ready)
+                    val savedWhere = withContext(Dispatchers.IO) { runCatching { StagedExports.savedWhere(ready.file) }.getOrNull() }
+                    phase = Phase.Done(chosen, ExportResult(listOf(ready.uri), ready.mime, savedWhere.orEmpty()), ready, saved = savedWhere != null)
                     return@launch
                 }
                 val stage = stageKey?.let { StagedExports.store(context, it) }
@@ -704,7 +707,16 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
                 }
                 outcome = true
                 if (background) app.absentmotion.platform.exportDone(result)
-                phase = Phase.Done(chosen, result, staged())
+                val ready = staged()
+                phase = Phase.Done(chosen, result, ready)
+                if (ready != null && StagedExports.savesByItself(scope.isActive, ExportRun.visible)) withContext(NonCancellable + Dispatchers.IO) {
+                    runCatching {
+                        val (uri, target) = savedIn(videos.takeIf { chosen == ExportKind.Video || chosen == ExportKind.Gif }, defaultStore) { StagedExports.save(context.applicationContext, ready, it) }
+                        val where = target.location("${if (chosen == ExportKind.Video) "Movies" else "Pictures"}/${app.absentmotion.export.AppFolder}")
+                        StagedExports.markSaved(ready.file, where)
+                        uri to where
+                    }.onFailure { Log.w("AMExport", "could not save the export that finished out of sight", it) }.getOrNull()
+                }?.let { (uri, where) -> phase = Phase.Done(chosen, ExportResult(listOf(uri), ready.mime, where, result.verification), ready, saved = true) }
                 if (preset != null) {
                     withContext(NonCancellable + Dispatchers.IO) {
                         runCatching { app.absentmotion.library.PresetStore(context).setPlaceholder(preset.preset.id, preset.choice) }
@@ -1219,8 +1231,10 @@ private fun AudioFields(s: ExportSettings, hasAudio: Boolean, hasEncoder: (Strin
     val change = { next: AudioSettings -> onChange(fitBitrate(s.copy(audio = next), fits)) }
     Hint(if (hasAudio) audioHint(s).text() else stringResource(R.string.export_audio_hint_silent))
     Field(stringResource(R.string.export_codec)) { Segments(audioCodecChoices(s.container, hasEncoder), a.codec, { it.label }, onReason) { change(a.copy(codec = it)) } }
-    Field(stringResource(R.string.export_bit_rate), "${a.bitrateKbps} kbps") {
-        Segments(bitrateChoices(null) { kbps -> txt(R.string.export_support_audio_settings, a.codec.label).takeIf { !fits(s.copy(audio = a.copy(bitrateKbps = kbps))) } }, a.bitrateKbps, { "$it" }, onReason) { change(a.copy(bitrateKbps = it)) }
+    val pcm = a.codec == AudioCodec.Pcm
+    Field(stringResource(R.string.export_bit_rate), if (pcm) stringResource(R.string.export_lossless) else "${a.bitrateKbps} kbps") {
+        Segments(bitrateChoices(null) { kbps -> if (pcm) txt(R.string.export_reason_lossless, a.codec.label) else txt(R.string.export_support_audio_settings, a.codec.label).takeIf { !fits(s.copy(audio = a.copy(bitrateKbps = kbps))) } },
+            if (pcm) -1 else a.bitrateKbps, { "$it" }, onReason) { change(a.copy(bitrateKbps = it)) }
     }
     Field(stringResource(R.string.export_sample_rate)) {
         Segments(sampleRateChoices(if (a.codec == AudioCodec.Opus) AudioCodec.Opus.label else null), a.effectiveRate, { khz(it) }, onReason) { change(a.copy(sampleRate = it)) }
@@ -2154,6 +2168,7 @@ private fun PlaceholderField(scene: Scene, engine: EngineThread, share: PresetSh
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val picker = app.absentmotion.platform.rememberMediaPicker { uri ->
+        if (uri != null) runCatching { context.contentResolver.takePersistableUriPermission(uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION) }
         if (uri != null) scope.launch {
             val media = app.absentmotion.media.mediaDeclaration(context, uri)
             if (media != null) share.onChoice(app.absentmotion.library.PresetPlaceholder.Media(media))

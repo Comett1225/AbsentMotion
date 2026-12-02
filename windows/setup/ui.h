@@ -51,10 +51,17 @@ public:
     }
     int WaitChoice() {
         std::unique_lock<std::mutex> l(m_);
-        cv_.wait(l, [&] { return choice_ != 0; });
-        int c = choice_;
+        cv_.wait(l, [&] { return choice_ != 0 || headless_; });
+        int c = choice_ ? choice_ : 2;
         choice_ = 0;
         return c;
+    }
+    void Headless() {
+        {
+            std::lock_guard<std::mutex> l(m_);
+            headless_ = true;
+        }
+        cv_.notify_all();
     }
     void RequestClose() {
         close_ = true;
@@ -66,12 +73,14 @@ public:
 
     std::wstring title;
     std::wstring version;
+    std::atomic<HWND> window{nullptr};
 
 private:
     std::mutex m_;
     std::condition_variable cv_;
     Screen screen_;
     int choice_ = 0;
+    bool headless_ = false;
     std::atomic<uint64_t> done_{0};
     std::atomic<uint64_t> total_{0};
     std::atomic<bool> close_{false};

@@ -124,16 +124,15 @@ internal class LiveRecording(
     }
 
     fun capture(before: Scene, after: Scene, frame: Int, fresh: Set<Long> = emptySet()): Boolean {
-        if (before.fps != after.fps || before.layers.map { it.id } != after.layers.map { it.id }) return false
-        for (layer in before.layers) {
-            val next = after.layer(layer.id) ?: continue
-            if (layer.startTime != next.startTime || layer.endTime != next.endTime) return false
-        }
+        val olds = before.layers
+        val nexts = after.layers
+        if (before.fps != after.fps || olds.map { it.id } != nexts.map { it.id }) return false
+        for (i in olds.indices) if (olds[i].startTime != nexts[i].startTime || olds[i].endTime != nexts[i].endTime) return false
         class Found(val address: RecordedProperty, val old: XmlNode, val layer: Layer, val node: XmlNode, val value: String, val effect: String?)
         val found = ArrayList<Found>()
         var whole = false
         fun walk(layer: Layer, next: Layer, old: XmlNode, node: XmlNode, path: List<Int>, effect: String?) {
-            if (old.name != node.name || old["name"] != node["name"] || old["id"] != node["id"] || node.name == "scene") return
+            if (old === node || old.name != node.name || old["name"] != node["name"] || old["id"] != node["id"] || node.name == "scene") return
             val address = RecordedProperty(layer.id, path)
             val pivot = pivotId == layer.id && node.name == "pivot" && path.size == 2
             if (pivotId == null || pivot) {
@@ -155,7 +154,7 @@ internal class LiveRecording(
             val previous = old.children.filter { it.name != "kf" }
             node.children.filter { it.name != "kf" }.forEachIndexed { i, child -> previous.getOrNull(i)?.let { walk(layer, next, it, child, path + i, inner) } }
         }
-        for (layer in before.layers) walk(layer, after.layer(layer.id)!!, layer.node, after.layer(layer.id)!!.node, emptyList(), null)
+        for (i in olds.indices) walk(olds[i], nexts[i], olds[i].node, nexts[i].node, emptyList(), null)
         if (whole) return false
         for (f in found) append(tracks.getOrPut(f.address) { Track(f.old, tolerance(after, f.layer, f.node, frame, f.effect), f.effect) }, f.layer, f.node, frame, f.value, after)
         return found.isNotEmpty()

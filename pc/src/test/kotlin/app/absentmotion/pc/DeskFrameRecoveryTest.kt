@@ -3,6 +3,7 @@ package app.absentmotion.pc
 import android.content.Desk
 import app.absentmotion.engine.EngineThread
 import app.absentmotion.export.ExportDebug
+import app.absentmotion.export.ExportError
 import app.absentmotion.export.ExportSettings
 import app.absentmotion.export.exportSize
 import app.absentmotion.export.frameCount
@@ -14,6 +15,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 import java.io.File
 
@@ -88,8 +90,100 @@ class DeskFrameRecoveryTest {
             if (gpu) assertEquals("a second lost graphics card within a minute moves the preview to the processor", 0, DesktopNative.gpuState())
             assertTrue("the processor draws the project", drawn != null && drawn.any { it.toInt() != 0 && it.toInt() != -1 })
         } finally {
-            DesktopNative.useSoftware(false)
+            app.absentmotion.engine.GpuGuard.useProcessor(false)
             ExportDebug.lostReads.set(0)
+            engine.close()
+        }
+    }
+
+    @Test fun aFrameTheGraphicsCardCannotDrawAgainIsDrawnOnTheProcessor() = runBlocking {
+        val repo = File("..").canonicalFile
+        val scene = Scene.parse(repo.resolve("testdata/scenes/media.xml").readText().replace(Regex("totalTime=\"\\d+\""), "totalTime=\"333\"")
+            .replace("\"testdata/", "\"" + repo.resolve("testdata").toURI().toString().replaceFirst("file:/", "file:///") + "/"))
+        val s = ExportSettings(360, 30)
+        val (w, h) = exportSize(scene, s.shortSide, even = true)
+        val frames = frameCount(scene, s.fps)
+        val engine = EngineThread(0xff000000.toInt(), Desk.context)
+        try {
+            engine.effects.first { it.definitions.isNotEmpty() }
+            val waited = ArrayList<ByteArray>()
+            engine.exportSession(scene.toXml(), s.smoothing, s.fps) {
+                for (k in 0 until frames) waited += ByteArray(w * h * 4).also { assertTrue(stillInto(frameTimeMs(scene, s.fps, k), w, h, it)) }
+            }
+            assumeTrue(DesktopNative.gpuState() == 1)
+            val drawn = ArrayList<ByteArray>()
+            engine.exportSession(scene.toXml(), s.smoothing, s.fps) {
+                val buffer = ByteArray(w * h * 4)
+                for (k in 0 until frames) {
+                    if (k == 4) { ExportDebug.lostReads.set(1); ExportDebug.lostDraws.set(1) }
+                    assertEquals("frame $k", if (k == 0) 0 else 1, frameInto(frameTimeMs(scene, s.fps, k), w, h, buffer))
+                    if (k > 0) drawn += buffer.copyOf()
+                    if (k == 4) assertEquals("the export goes on drawing on the processor", 0, DesktopNative.gpuState())
+                }
+                assertEquals(1, lastFrameInto(buffer))
+                drawn += buffer.copyOf()
+            }
+            for (k in 0 until frames) {
+                val apart = waited[k].indices.filter { it % 4 != 3 }.sumOf { kotlin.math.abs((waited[k][it].toInt() and 255) - (drawn[k][it].toInt() and 255)) }.toDouble() / (w * h * 3)
+                assertTrue("frame $k drawn on the processor is $apart away from the graphics card's", apart < 4)
+            }
+            val later = EngineThread(0xff000000.toInt(), Desk.context)
+            try {
+                later.effects.first { it.definitions.isNotEmpty() }
+                later.exportSession(scene.toXml(), s.smoothing, s.fps) { assertTrue(stillInto(frameTimeMs(scene, s.fps, 1), w, h, ByteArray(w * h * 4))) }
+                assertEquals("the next export draws on the graphics card again", 1, DesktopNative.gpuState())
+            } finally { later.close() }
+            engine.exportSession(scene.toXml(), s.smoothing, s.fps) { assertTrue(stillInto(frameTimeMs(scene, s.fps, 1), w, h, ByteArray(w * h * 4))) }
+            assertEquals("the same engine draws its next export on the graphics card", 1, DesktopNative.gpuState())
+        } finally {
+            app.absentmotion.engine.GpuGuard.useProcessor(false)
+            ExportDebug.lostReads.set(0)
+            ExportDebug.lostDraws.set(0)
+            engine.close()
+        }
+    }
+
+    @Test fun anExportGoesOnTheProcessorEvenAfterAnotherEngineMovedTheAppThere() = runBlocking {
+        val repo = File("..").canonicalFile
+        val scene = Scene.parse(repo.resolve("testdata/scenes/media.xml").readText().replace(Regex("totalTime=\"\\d+\""), "totalTime=\"333\"")
+            .replace("\"testdata/", "\"" + repo.resolve("testdata").toURI().toString().replaceFirst("file:/", "file:///") + "/"))
+        val s = ExportSettings(360, 30)
+        val (w, h) = exportSize(scene, s.shortSide, even = true)
+        val engine = EngineThread(0xff000000.toInt(), Desk.context)
+        try {
+            engine.effects.first { it.definitions.isNotEmpty() }
+            engine.exportSession(scene.toXml(), s.smoothing, s.fps) { assertTrue(stillInto(frameTimeMs(scene, s.fps, 1), w, h, ByteArray(w * h * 4))) }
+            assumeTrue(DesktopNative.gpuState() == 1)
+            engine.exportSession(scene.toXml(), s.smoothing, s.fps) {
+                val buffer = ByteArray(w * h * 4)
+                for (k in 0 until frameCount(scene, s.fps)) {
+                    if (k == 4) { app.absentmotion.engine.GpuGuard.useProcessor(true); ExportDebug.lostReads.set(1); ExportDebug.lostDraws.set(1) }
+                    assertEquals("frame $k", if (k == 0) 0 else 1, frameInto(frameTimeMs(scene, s.fps, k), w, h, buffer))
+                }
+                assertEquals(1, lastFrameInto(buffer))
+            }
+        } finally {
+            app.absentmotion.engine.GpuGuard.useProcessor(false)
+            ExportDebug.lostReads.set(0)
+            ExportDebug.lostDraws.set(0)
+            engine.close()
+        }
+    }
+
+    @Test fun aVideoFileThatCannotBeReadStopsTheExportInsteadOfComingOutBlack() = runBlocking {
+        val repo = File("..").canonicalFile
+        val broken = File("build/frame-recovery").also { it.mkdirs() }.resolve("broken.mp4").apply { writeText("not a video") }
+        val scene = Scene.parse(repo.resolve("testdata/scenes/media.xml").readText().replace(Regex("totalTime=\"\\d+\""), "totalTime=\"333\"")
+            .replace("\"testdata/media/test-video.mp4\"", "\"" + broken.toURI().toString().replaceFirst("file:/", "file:///") + "\"")
+            .replace("\"testdata/", "\"" + repo.resolve("testdata").toURI().toString().replaceFirst("file:/", "file:///") + "/"))
+        val s = ExportSettings(360, 30)
+        val (w, h) = exportSize(scene, s.shortSide, even = true)
+        val engine = EngineThread(0xff000000.toInt(), Desk.context)
+        try {
+            engine.effects.first { it.definitions.isNotEmpty() }
+            val stopped = runCatching { engine.exportSession(scene.toXml(), s.smoothing, s.fps) { frameInto(frameTimeMs(scene, s.fps, 0), w, h, ByteArray(w * h * 4)) } }.exceptionOrNull()
+            assertTrue("${stopped?.message}", (stopped as? ExportError)?.message.orEmpty().startsWith("Video is unavailable: test-video.mp4"))
+        } finally {
             engine.close()
         }
     }

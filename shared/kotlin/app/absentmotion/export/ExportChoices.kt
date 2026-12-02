@@ -21,7 +21,9 @@ fun khz(rate: Int): String = if (rate % 1000 == 0) "${rate / 1000} kHz" else Str
 
 fun channelsLabel(channels: Int): UiText = txt(if (channels == 1) R.string.export_channels_mono else R.string.export_channels_stereo)
 
-fun audioSummary(a: AudioSettings): UiText = txt(R.string.export_audio_summary, a.codec.label, "${a.bitrateKbps}", khz(a.effectiveRate), channelsLabel(a.channels))
+fun audioSummary(a: AudioSettings): UiText =
+    if (a.codec == AudioCodec.Pcm) txt(R.string.export_audio_summary_lossless, a.codec.label, khz(a.effectiveRate), channelsLabel(a.channels))
+    else txt(R.string.export_audio_summary, a.codec.label, "${a.bitrateKbps}", khz(a.effectiveRate), channelsLabel(a.channels))
 
 fun audioOnlySummary(s: ExportSettings): UiText =
     if (s.audioFormat.lossless) txt(R.string.export_audio_summary_lossless, txt(s.audioFormat.label), khz(audioRate(s)), channelsLabel(s.audio.channels))
@@ -63,7 +65,7 @@ fun containerChoices(s: ExportSettings, check: (ExportSettings) -> Support): Lis
 }
 
 fun withContainer(s: ExportSettings, c: Container, check: (ExportSettings) -> Support): ExportSettings {
-    val sounds = (listOf(s.audio.codec) + audioCodecsFor(c)).distinct().filter { it in audioCodecsFor(c) }
+    val sounds = (listOfNotNull(s.audio.codec.takeIf { c != Container.Mov || s.container == c }) + audioCodecsFor(c)).distinct().filter { it in audioCodecsFor(c) }
     val options = (listOf(s.codec) + videoCodecsFor(c)).distinct().filter { it in videoCodecsFor(c) }
         .flatMap { codec -> sounds.map { s.copy(container = c, codec = codec, audio = s.audio.copy(codec = it)) } }
     return options.firstOrNull { check(it) is Support.Supported } ?: options.firstOrNull { check(it) !is Support.Unsupported }

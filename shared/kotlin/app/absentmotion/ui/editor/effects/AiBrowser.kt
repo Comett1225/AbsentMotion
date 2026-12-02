@@ -153,6 +153,15 @@ internal fun AiBackdrop(modifier: Modifier, action: AiAction? = null) {
                 drawRect(Color.White.copy(alpha = 0.85f), Offset(cx - unit * 0.22f, cy - unit * 0.22f), androidx.compose.ui.geometry.Size(unit * 0.44f, unit * 0.44f), style = stroke)
                 drawLine(Color.White.copy(alpha = 0.85f), Offset(cx + unit * 0.02f, cy - unit * 0.02f), Offset(cx + unit * 0.15f, cy - unit * 0.15f), unit * 0.025f, StrokeCap.Round)
             }
+            AiAction.Remove -> {
+                drawCircle(Color.White.copy(alpha = 0.35f), unit * 0.1f, Offset(cx, cy - unit * 0.12f))
+                drawPath(Path().apply {
+                    moveTo(cx - unit * 0.22f, cy + unit * 0.22f)
+                    cubicTo(cx - unit * 0.22f, cy - unit * 0.05f, cx + unit * 0.22f, cy - unit * 0.05f, cx + unit * 0.22f, cy + unit * 0.22f)
+                    close()
+                }, Color.White.copy(alpha = 0.35f))
+                drawLine(Color.White.copy(alpha = 0.85f), Offset(cx - unit * 0.26f, cy + unit * 0.26f), Offset(cx + unit * 0.26f, cy - unit * 0.26f), unit * 0.05f, StrokeCap.Round)
+            }
             AiAction.Smooth, AiAction.Reverse, null -> Unit
         }
     }
@@ -179,7 +188,7 @@ internal fun AiTile(action: AiAction, layer: Layer?, tools: AiTools) {
 
 private const val PICK_SIDE = 640
 
-private suspend fun pickFrame(context: Context, uri: String, timeUs: Long): ImageBitmap? = withContext(Dispatchers.IO) {
+internal suspend fun pickFrame(context: Context, uri: String, timeUs: Long): ImageBitmap? = withContext(Dispatchers.IO) {
     val retriever = MediaMetadataRetriever()
     try {
         retriever.setDataSource(context, Uri.parse(openableUri(uri)))
@@ -193,7 +202,7 @@ private suspend fun pickFrame(context: Context, uri: String, timeUs: Long): Imag
     }
 }
 
-private suspend fun pickPicture(context: Context, uri: String, turn: Int): ImageBitmap? = withContext(Dispatchers.IO) {
+internal suspend fun pickPicture(context: Context, uri: String, turn: Int): ImageBitmap? = withContext(Dispatchers.IO) {
     val picture = runCatching { decodePicture(context.contentResolver, Uri.parse(openableUri(uri)), PICK_SIDE) }.getOrNull() ?: return@withContext null
     if (Math.floorMod(turn, 360) == 0) return@withContext picture.asImageBitmap()
     runCatching {
@@ -202,7 +211,7 @@ private suspend fun pickPicture(context: Context, uri: String, turn: Int): Image
     }.getOrElse { picture.asImageBitmap() }
 }
 
-private fun fitted(picture: ImageBitmap, width: Float, height: Float): Rect {
+internal fun fitted(picture: ImageBitmap, width: Float, height: Float): Rect {
     val scale = minOf(width / picture.width, height / picture.height)
     val w = picture.width * scale
     val h = picture.height * scale
@@ -570,7 +579,7 @@ internal fun AiSmoothDialog(tools: AiTools, scene: Scene) {
 }
 
 @Composable
-private fun <T> Pills(options: List<T>, selected: T, enabled: Boolean, label: @Composable (T) -> String, risk: (T) -> Risk? = { null },
+internal fun <T> Pills(options: List<T>, selected: T, enabled: Boolean, label: @Composable (T) -> String, risk: (T) -> Risk? = { null },
                       ask: (Risk?, () -> Unit) -> Unit = { _, go -> go() }, onPick: (T) -> Unit) {
     Row(Modifier.padding(top = 6.dp).fillMaxWidth().heightIn(min = 36.dp).alpha(if (enabled) 1f else 0.4f).clip(RoundedCornerShape(6.dp)).background(Am.PanelInset)) {
         for (option in options) {

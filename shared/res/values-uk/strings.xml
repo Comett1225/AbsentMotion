@@ -175,6 +175,9 @@
     <string name="mobile_data_refused">Не завантажено: ви вирішили не використовувати мобільні дані.</string>
     <string name="settings_open_xml">Показувати картку імпорту у списку проєктів</string>
     <string name="settings_vibration">Вібрація</string>
+    <string name="settings_scrub_snap">Курсор прилипає до закладок</string>
+    <string name="settings_discord_status">Показувати в статусі Discord</string>
+    <string name="discord_editing_video">Редагує відео</string>
     <string name="settings_emoji">Стиль емодзі</string>
     <string name="settings_emoji_system">Системний</string>
     <string name="settings_emoji_android">Android</string>
@@ -467,6 +470,7 @@
     <string name="library_err_package_large">Пакет завеликий (понад %1$s MB після розпакування)</string>
     <string name="library_err_too_many_files">Пакет містить забагато файлів (понад %1$s)</string>
     <string name="library_err_xml_large">Цей файл завеликий для відкриття (понад 16 MB)</string>
+    <string name="library_err_project_too_large">Цей проєкт занадто великий (понад %1$s МБ даних проєкту)</string>
     <string name="library_err_media_large">Пакет завеликий (понад %1$s MB медіа)</string>
     <string name="library_err_not_backup">Цей файл не є резервною копією AbsentMotion.</string>
     <string name="library_err_backup_project_large">Проєкт у резервній копії завеликий.</string>
@@ -1353,6 +1357,7 @@
     <string name="layer_tool_ungroup">Розгрупувати</string>
     <string name="group_leave">Вийти з групи</string>
     <string name="ungroup_loses_style">Розгрупування прибирає власні ефекти, швидкість, непрозорість і режим накладання групи. Її шари зберігають своє місце та вигляд.</string>
+    <string name="ungroup_mask_above">Після розгрупування маска обрізання над групою обрізає лише її верхній шар.</string>
     <string name="layer_tool_camera_options">Параметри камери</string>
     <string name="layer_tool_voice_filters">Голосові фільтри</string>
     <string name="effects_category_audio">Аудіо</string>
@@ -1657,6 +1662,7 @@
     <string name="gpu_lost_software">Відеокарта двічі за хвилину перестала відповідати, тому AbsentMotion малює без неї до наступного запуску (повільніше). Оновлення графічного драйвера може це виправити.</string>
     <string name="speed_reverse">Реверс</string>
     <string name="speed_reverse_remove_ai">Перед реверсом приберіть із цього кліпу «Згладити» і «Покращити»</string>
+    <string name="speed_reverse_remove_object">Скасуйте «Видалити об’єкт» на цьому кліпі, перш ніж його реверсувати</string>
     <string name="speed_seconds">Секунди</string>
     <string name="speed_reversing">Реверсування</string>
     <string name="speed_reverse_estimating">Оцінюємо час, що залишився…</string>
@@ -2348,6 +2354,7 @@
     <string name="preview_fast_blur">Швидке\nрозмиття</string>
     <string name="settings_auto_proxies">Створювати проксі для великих відео</string>
     <string name="settings_background_preview">Рендерити попередній перегляд у фоні</string>
+    <string name="settings_lighter_preview">Полегшений попередній перегляд для цього комп’ютера</string>
     <string name="settings_proxy_size">Розмір проксі</string>
     <string name="settings_delete_proxies">Видалити проксі</string>
     <string name="settings_delete_proxies_title">Видалити проксі?</string>
@@ -2828,6 +2835,8 @@
     <string name="desk_update_reason_unknown">невідома причина</string>
     <string name="desk_update_reason_blocked">програма оновлення зупинилася, не завершивши роботу; її могла заблокувати захисна програма, наприклад Windows Defender</string>
     <string name="desk_update_reason_locked">файли застосунку ще використовувалися</string>
+    <string name="desk_update_reason_locked_by">файли застосунку ще використовувалися програмою %1$s</string>
+    <string name="desk_update_reason_security">Безпека Windows або інший антивірус видалив чи заблокував один із його файлів; дозвольте це в Журналі захисту в «Безпеці Windows» і спробуйте ще раз</string>
     <string name="desk_update_reason_space">на диску бракувало місця</string>
     <string name="desk_update_reason_payload">файл оновлення був відсутній або пошкоджений</string>
     <string name="desk_update_reason_old">не вдалося видалити стару версію</string>
@@ -2844,6 +2853,7 @@
     <string name="desk_menu_cut_layer">Вирізати шар</string>
     <string name="desk_menu_copy_layer">Копіювати шар</string>
     <string name="desk_menu_paste_layer">Вставити шар</string>
+    <string name="paste_no_media">У буфері обміну немає зображення чи відео.</string>
     <string name="desk_menu_zoom_in">Збільшити</string>
     <string name="desk_menu_zoom_out">Зменшити</string>
     <string name="desk_menu_actual_size">Реальний розмір</string>
@@ -3132,4 +3142,21 @@
     <string name="send_help_linux">Переконайтеся, що обидва пристрої в одній мережі Wi-Fi і брандмауер не блокує AbsentMotion.</string>
     <string name="send_open_mac">Відкрити Системні параметри</string>
     <string name="send_open_windows">Відкрити Безпеку Windows</string>
+    <string name="ai_remove_object">Видалити об’єкт</string>
+    <string name="ai_model_remove_light">Модель видалення об’єктів (легка)</string>
+    <string name="ai_model_remove_strong">Модель видалення об’єктів (потужна)</string>
+    <string name="remove_light">Легка</string>
+    <string name="remove_light_hint">Швидко. Добре для дрібних об’єктів. Завантажує %1$s один раз.</string>
+    <string name="remove_strong">Потужна</string>
+    <string name="remove_strong_hint">Найкраще заповнення великих ділянок, але повільніше. Завантажує %1$s один раз.</string>
+    <string name="remove_tap">Дотик</string>
+    <string name="remove_brush">Пензлик</string>
+    <string name="remove_hint_tap">Торкніться людини або предмета, який потрібно видалити.</string>
+    <string name="remove_hint_brush">Зафарбуйте те, що потрібно видалити.</string>
+    <string name="remove_grow">Розширити</string>
+    <string name="remove_clear">Очистити</string>
+    <string name="remove_finding">Пошук того, що видалити…</string>
+    <string name="remove_filling">Заповнення фону…</string>
+    <string name="remove_nothing">Нічого не вибрано для видалення</string>
+    <string name="remove_saving">Збереження зображення…</string>
 </resources>

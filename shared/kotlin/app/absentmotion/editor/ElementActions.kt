@@ -53,13 +53,11 @@ suspend fun EditorState.saveToMyElements(store: ProjectStore): Boolean {
 internal val PLAIN_GROUP_ATTRS = setOf("id", "label", "startTime", "endTime", "tag", "parent")
 internal val PLACEMENT = setOf("location", "scale", "rotation", "pivot")
 
-private fun Layer.flatOnScreen(): Boolean {
-    val transform = node.child("transform")
-    fun zero(name: String, from: Int) = transform?.child(name)?.let { e ->
-        (listOf(e["value"]) + e.children.filter { it.name == "kf" }.map { it["v"] }).all { v -> v == null || v.split(',').drop(from).all { (it.trim().toFloatOrNull() ?: 0f) == 0f } }
-    } ?: true
-    return kind != "model" && kind != "camera" && kind != "light" && zero("location", 2) && zero("tilt", 0)
-}
+internal fun Layer.zeroFrom(name: String, from: Int): Boolean = node.child("transform")?.child(name)?.let { e ->
+    (listOf(e["value"]) + e.children.filter { it.name == "kf" }.map { it["v"] }).all { v -> v == null || v.split(',').drop(from).all { (it.trim().toFloatOrNull() ?: 0f) == 0f } }
+} ?: true
+
+internal fun Layer.flatOnScreen(): Boolean = kind != "model" && kind != "camera" && kind != "light" && zeroFrom("location", 2) && zeroFrom("tilt", 0)
 
 internal fun Layer.flattensIntoAsset(): Boolean = nested?.let { inner -> (inner.retime == "off" || inner.retime == "freeze" && endTime - startTime <= inner.totalTime + 1) && inner.layers.all { it.endTime <= endTime - startTime && it.flatOnScreen() } } == true &&
     flatOnScreen() && node.attrs.keys.all { it in PLAIN_GROUP_ATTRS } &&

@@ -44,6 +44,7 @@ enum class Container(val label: String, val ext: String, val mime: String) {
 enum class AudioCodec(val label: String, val mime: String) {
     Aac("AAC", "audio/mp4a-latm"),
     Opus("Opus", "audio/opus"),
+    Pcm("PCM", "audio/raw"),
 }
 
 data class AudioSettings(
@@ -75,7 +76,8 @@ fun videoCodecsFor(container: Container): List<Codec> = when (container) {
 }
 
 fun audioCodecsFor(container: Container): List<AudioCodec> = when (container) {
-    Container.Mp4, Container.Mov -> listOf(AudioCodec.Aac)
+    Container.Mp4 -> listOf(AudioCodec.Aac)
+    Container.Mov -> listOf(AudioCodec.Pcm, AudioCodec.Aac)
     Container.WebM -> listOf(AudioCodec.Opus)
     Container.Mkv -> listOf(AudioCodec.Aac, AudioCodec.Opus)
 }

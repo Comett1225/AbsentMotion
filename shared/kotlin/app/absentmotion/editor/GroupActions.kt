@@ -1,9 +1,12 @@
 package app.absentmotion.editor
 
+import app.absentmotion.R
 import app.absentmotion.ai.cutoutMatte
 import app.absentmotion.model.FrameRef
 import app.absentmotion.model.HoldEasing
 import app.absentmotion.model.formatFloats
+import app.absentmotion.model.isKeyframed
+import app.absentmotion.model.isMask
 import app.absentmotion.model.keyframeAt
 import app.absentmotion.model.keyframes
 import app.absentmotion.model.mediaUris
@@ -62,6 +65,7 @@ internal fun Scene.withFocused(path: List<Long>, edited: Scene): Scene {
     val inner = Scene(edited.node.copy(children = kept + others))
     val placed = replaceInside(path, inner)
     val withAdded = if (added.isEmpty()) placed else Scene(placed.node.copy(children = added + placed.node.children))
+    if (original == null || inner.node.mediaUris().containsAll(original.node.mediaUris())) return withAdded
     return withAdded.withoutOrphanMedia(node.mediaUris())
 }
 
@@ -78,7 +82,23 @@ private fun Scene.replaceInside(path: List<Long>, inner: Scene): Scene {
     return Scene(node.copy(children = node.children.map { if (it === group) it.withChild("scene", next.node) else it }))
 }
 
-internal fun Layer.ungroupLosesStyle(): Boolean = isPlainGroup && !flattensIntoAsset()
+internal val Layer.canUngroup: Boolean get() = isPlainGroup && zeroFrom("location", 2) && nested!!.layers.all { it.flatOnScreen() }
+
+private val UNGROUP_KEEPS = PLAIN_GROUP_ATTRS + setOf("inTime", "retimeLength", "speed")
+
+private fun Layer.ungroupKeepsLook(): Boolean = flattensIntoAsset() || nested?.retime == "off" && flatOnScreen() &&
+    node.attrs.keys.all { it in UNGROUP_KEEPS } &&
+    node.children.all { it.name == "scene" || it.name == "speedMap" && !it.isKeyframed || it.name == "transform" && it.children.all { part -> part.name in PLACEMENT } }
+
+internal fun Scene.ungroupLosesStyle(id: Long): Boolean {
+    val list = layers
+    val index = list.indexOfFirst { it.id == id }
+    val group = list.getOrNull(index)?.takeIf { it.isPlainGroup } ?: return false
+    return !group.ungroupKeepsLook() || index + 1 < list.size && list.isMask(index + 1)
+}
+
+internal fun Scene.ungroupQuestion(id: Long?): Int =
+    if (id?.let { layer(it) }?.ungroupKeepsLook() == true) R.string.ungroup_mask_above else R.string.ungroup_loses_style
 
 internal fun Scene.ungrouped(id: Long): Scene? {
     val group = layer(id)?.takeIf { it.isPlainGroup } ?: return null
@@ -107,6 +127,7 @@ internal fun Scene.ungrouped(id: Long): Scene? {
     val plainAttrs = LinkedHashMap(group.node.attrs.filterKeys { it in PLAIN_GROUP_ATTRS })
     val plainChildren = listOf(clipped.node) + listOfNotNull(group.node.child("transform")?.let { t -> t.copy(children = t.children.filter { it.name in PLACEMENT }) })
     val plain = Layer(XmlNode("embedScene", plainAttrs, plainChildren))
+    if (!plain.flattensIntoAsset()) return null
     val placed = Scene(node.copy(children = node.children.map { if (it.name in Scene.LAYER_TAGS && Layer(it).id == id) plain.node else it }))
     val host = placed.layers.filter { it.id != id && it.node["parent"]?.toLongOrNull() == id }
         .fold(placed) { acc, child -> acc.update(child.id) { acc.flattened(it) ?: it.copy(node = it.node.with("parent", null)) } }
@@ -119,7 +140,8 @@ internal fun Scene.ungrouped(id: Long): Scene? {
 }
 
 fun EditorState.askUngroup() {
-    if (selected?.ungroupLosesStyle() == true) ungroupAsk = true else ungroupSelected()
+    val id = selectedId?.takeIf { scene.layer(it)?.canUngroup == true } ?: return
+    if (scene.ungroupLosesStyle(id)) ungroupAsk = true else ungroupSelected()
 }
 
 fun EditorState.ungroupSelected(): Boolean {

@@ -253,7 +253,7 @@ fun HomeScreen(
     }
     fun delete(ids: Set<String>) {
         projects = projects.filter { it.id !in ids }
-        scope.launch { withContext(Dispatchers.IO) { ids.forEach { store.delete(it, context.getExternalFilesDir(null)?.resolve("ai")) } }; version++ }
+        scope.launch { withContext(Dispatchers.IO) { store.delete(ids, context.getExternalFilesDir(null)?.resolve("ai")) }; version++ }
     }
     val pills = remember { HomeImportPills() }
     var pickerAssets by rememberSaveable { mutableStateOf(false) }

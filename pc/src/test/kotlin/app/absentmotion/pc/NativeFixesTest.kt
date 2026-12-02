@@ -93,6 +93,30 @@ class NativeFixesTest {
         }
     }
 
+    @Test fun twoLayersOnTheSameFrameOfOneVideoBothShowIt() {
+        val file = File("../testdata/media/test-video.mp4").canonicalFile
+        val source = NativeVideoSource(file)
+        val handle = DesktopNative.create()
+        val video = VideoDecodeTest()
+        try {
+            DesktopNative.setScene(handle, video.sceneXml(file, 1280, 720))
+            fun timed(block: () -> Unit): Long = System.nanoTime().let { start -> block(); System.nanoTime() - start }
+            source.showLayer(handle, file.path, 1, 0, true)
+            val alone = timed { for (k in 1..30) assertEquals(1, source.showLayer(handle, file.path, 1, video.frameUs(k), true)) }
+            source.showLayer(handle, file.path, 1, 0, true)
+            val both = timed {
+                for (k in 1..30) {
+                    assertEquals(1, source.showLayer(handle, file.path, 1, video.frameUs(k), true))
+                    assertEquals(1, source.showLayer(handle, file.path, 2, video.frameUs(k), true))
+                }
+            }
+            println("[same frame on two layers] alone=${alone / 1_000_000}ms both=${both / 1_000_000}ms")
+        } finally {
+            source.close()
+            DesktopNative.destroy(handle)
+        }
+    }
+
     @Test fun errorDiffusionDitherRunsOnDesktop() {
         val root = File("..").canonicalFile
         fun frame(pattern: Int) = DesktopEngine(root.resolve("shared/assets"), root).use { engine ->

@@ -87,25 +87,6 @@ class ValueLinksTest {
         assertEquals(whole, whole.withValue(rotation.ref, "45"))
     }
 
-    @Test fun effectLinksFollowReorderingAndRemoval() {
-        val effect = XmlNode("effect", mapOf("id" to "absent.spin"), listOf(XmlNode("property", mapOf("name" to "rpm", "type" to "float", "value" to "10"))))
-        val other = XmlNode("effect", mapOf("id" to "absent.swing"))
-        val before = scene().update(1) { it.addEffect(effect).addEffect(other) }.withValueLink(2, rotation, ValueLink(1, NumberRef(PropRef.effect(0, "rpm"))))
-        val moved = before.update(1) { it.moveEffect(0, 1) }.withValueLinksFollowing(before)
-        assertEquals(1, moved.layer(2)!!.element(rotation.ref)!!.valueLink(0)!!.source.ref.effectIndex)
-        val removed = moved.update(1) { it.removeEffect(1) }.withValueLinksFollowing(moved)
-        assertNull(removed.layer(2)!!.element(rotation.ref)!!.valueLink(0))
-        assertEquals(before.layer(2)!!.keyframes(rotation.ref), removed.layer(2)!!.keyframes(rotation.ref))
-    }
-
-    @Test fun editingTheOriginalOfADuplicatedEffectKeepsItsLinks() {
-        val effect = XmlNode("effect", mapOf("id" to "absent.swing"), listOf(XmlNode("property", mapOf("name" to "angle", "type" to "float", "value" to "10"))))
-        val linked = scene().update(1) { it.addEffect(effect) }.withValueLink(2, rotation, ValueLink(1, NumberRef(PropRef.effect(0, "angle"))))
-        val duplicated = linked.update(1) { it.duplicateEffect(0) }.withValueLinksFollowing(linked)
-        val edited = duplicated.update(1) { l -> l.withEffect(0) { it.withEffectProperty("angle", "float", "40", 0f, 0f..0f) } }.withValueLinksFollowing(duplicated)
-        assertEquals(0, edited.layer(2)!!.element(rotation.ref)!!.valueLink(0)!!.source.ref.effectIndex)
-    }
-
     @Test fun parentAndEffectCyclesAreRefused() {
         val base = scene().update(2) { it.copy(node = it.node.with("parent", "1")) }
         assertFalse(base.canLink(1, x, ValueLink(2, x)))

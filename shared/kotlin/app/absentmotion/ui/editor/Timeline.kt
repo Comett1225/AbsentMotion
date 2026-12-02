@@ -143,6 +143,7 @@ import app.absentmotion.editor.groupLayersCentred
 import app.absentmotion.editor.chosenLayers
 import app.absentmotion.editor.isPlainGroup
 import app.absentmotion.editor.askUngroup
+import app.absentmotion.editor.canUngroup
 import app.absentmotion.editor.EditorPanel
 import app.absentmotion.editor.MultiSelect
 import app.absentmotion.editor.EditorState
@@ -437,7 +438,7 @@ private fun DesktopTimelineMenu(view: TimelineView) {
                 if (MultiSelect.active && MultiSelect.ids.size > 1) DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.multi_stretch_timing), fontSize = 14.sp) }, enabled = state.chosenLayers.any { it.endTime > it.startTime }, onClick = { close { state.playing = false; stretch = MultiSelect.ids } })
                 if (layer?.isPlainGroup == true && !MultiSelect.active) {
                     DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.layer_tool_edit_group), fontSize = 14.sp) }, onClick = { close { state.enterGroup(id) } })
-                    DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.layer_tool_ungroup), fontSize = 14.sp) }, onClick = { close { state.askUngroup() } })
+                    DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.layer_tool_ungroup), fontSize = 14.sp) }, enabled = layer.canUngroup, onClick = { close { state.askUngroup() } })
                 }
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(if (layer?.hidden == true) R.string.a11y_show_layer else R.string.a11y_hide_layer), fontSize = 14.sp) }, onClick = { close { state.toggleHidden(id) } })
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.rename), fontSize = 14.sp) }, enabled = !MultiSelect.active, onClick = { close { view.renameId = id } })
@@ -609,6 +610,8 @@ internal object TimelineMath {
     }
 
     fun bookmarkFrames(scene: Scene): Set<Int> = scene.bookmarks.mapTo(HashSet()) { scene.frameAt(it) }
+
+    fun scrubSnapTargets(scene: Scene, desk: Boolean, enabled: Boolean): Set<Int> = if (desk || !enabled) emptySet() else bookmarkFrames(scene)
 
     fun scrubTarget(wantedMs: Float, bookmarks: Collection<Int>, fps: Int, zoneMs: Float, lastFrame: Int): MoveTarget {
         val limit = lastFrame + 1
@@ -980,10 +983,12 @@ private class TimelineView(val state: EditorState, density: Density, private val
     private var rubberY = 0f
     private var rubberAt: Offset? = null
     private var rubberJob: Job? = null
+    private var rubberKeep = emptySet<Long>()
 
-    fun rubberStart(at: Offset) {
-        rubberTime = timeScale().time(at.x)
+    fun rubberStart(at: Offset, keep: Set<Long> = emptySet()) {
+        rubberTime = timeScale().time(max(at.x, headerWidth))
         rubberY = at.y + scroll
+        rubberKeep = keep
     }
 
     fun rubberTo(at: Offset) {
@@ -1040,7 +1045,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
             val layer = layerAt(row) ?: return@mapNotNull null
             val clip = Rect(time.x(layer.startTime.toFloat()), rowTop(row), time.x(layer.endTime + 1f), rowTop(row) + rowH)
             layer.id.takeIf { clip.overlaps(rect) && !layer.locked }
-        }.toSet()
+        }.toSet() + rubberKeep
         state.deselectLayer()
         MultiSelect.ids = ids
         MultiSelect.active = ids.isNotEmpty()
@@ -1370,7 +1375,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
             abs(moved.x) > abs(moved.y) -> {
                 state.playing = false
                 scrubRawMs = null
-                snapTargets = if (deskLayout) emptySet() else TimelineMath.bookmarkFrames(state.scene)
+                snapTargets = TimelineMath.scrubSnapTargets(state.scene, deskLayout, state.settings.scrubSnap)
                 Drag.Scrub
             }
             else -> Drag.Scroll
@@ -1770,6 +1775,7 @@ private suspend fun PointerInputScope.desktopTimelineGestures(view: TimelineView
         var drag: Drag? = null
         var resizing = false
         var rubbering = false
+        var boxing = false
         var moved = false
         var previous = Offset.Zero
         var lastClickId: Long? = null
@@ -1843,6 +1849,8 @@ private suspend fun PointerInputScope.desktopTimelineGestures(view: TimelineView
                 resizing = view.nearHeaderEdge(at.x)
                 view.resizingHeader = resizing
                 rubbering = false
+                boxing = !plain && (hit is Hit.Bar || hit is Hit.Header)
+                val keep = if (command) MultiSelect.ids + listOfNotNull(view.state.selectedId) else emptySet()
                 view.desktopCancel = false
                 view.desktopDragging = true
                 val pressedId = (hit as? Hit.Bar)?.id ?: (hit as? Hit.Header)?.id
@@ -1866,9 +1874,10 @@ private suspend fun PointerInputScope.desktopTimelineGestures(view: TimelineView
                         if (plain && view.lift(h.id, at, 4.dp.toPx(), false)) drag = Drag.Lift
                     }
                     Hit.Ruler -> { view.state.transitionButtonDismissed = false; view.seek(at.x) }
-                    Hit.Empty, is Hit.Row -> view.rubberStart(at)
+                    Hit.Empty, is Hit.Row -> view.rubberStart(at, keep)
                     else -> Unit
                 }
+                if (boxing) view.rubberStart(at, keep)
                 view.cancelAction = { view.endDrag(drag, Velocity.Zero, false); view.rubberEnd(); drag = null }
                 change.consume()
                 continue
@@ -1887,7 +1896,7 @@ private suspend fun PointerInputScope.desktopTimelineGestures(view: TimelineView
                     drag == Drag.Lift -> view.liftDrag(at, true)
                     drag != null -> drag?.let { view.dragBy(it, at - previous, at) }
                     hit == Hit.Ruler || hit == Hit.Readout && moved -> view.seekDrag(at)
-                    moved && (hit == Hit.Empty || hit is Hit.Row) -> {
+                    moved && (hit == Hit.Empty || hit is Hit.Row || boxing) -> {
                         rubbering = true
                         view.rubberTo(at)
                     }
@@ -2080,7 +2089,7 @@ private fun DrawScope.drawTimeline(view: TimelineView, measurer: TextMeasurer, s
             drawRect(Am.Accent.copy(alpha = 0.14f), rect.topLeft, rect.size)
             drawRect(Am.Accent, rect.topLeft, rect.size, style = Stroke(1.dp.toPx()))
         }
-        if (DeskDrop.item != null && DeskDrop.at.isSpecified) view.frameAtWindow(DeskDrop.at)?.let { frame ->
+        if ((DeskDrop.item != null || DeskDrop.outside) && DeskDrop.at.isSpecified) view.frameAtWindow(DeskDrop.at)?.let { frame ->
             val x = time.x(state.scene.frameStart(frame).toFloat())
             drawLine(Am.Accent, Offset(x, view.rulerH), Offset(x, size.height), 2.dp.toPx())
         }

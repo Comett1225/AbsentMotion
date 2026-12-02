@@ -69,10 +69,22 @@ class GroupAndSnapTest {
         assertEquals(listOf(1L to false, 9L to true, 4L to false), both.flags())
         assertEquals(listOf(2L to false, 3L to false), both.group().nested!!.flags())
         val withBase = s.grouped(setOf(1, 2), null, 9, "G")
-        assertEquals(listOf(9L to false, 3L to true, 4L to false), withBase.flags())
-        assertEquals(listOf(1L to false, 2L to true), withBase.group().nested!!.flags())
-        assertEquals(listOf(9L, 2L, 3L, 4L), s.grouped(setOf(1, 4), null, 9, "G").layers.map { it.id })
+        assertEquals(listOf(9L to false, 4L to false), withBase.flags())
+        assertEquals(listOf(1L to false, 2L to true, 3L to true), withBase.group().nested!!.flags())
+        assertEquals(listOf(9L, 4L), s.grouped(setOf(1, 4), null, 9, "G").layers.map { it.id })
         assertEquals(s, s.grouped(setOf(4), null, 9, "G"))
+    }
+
+    @Test fun aMaskBetweenItsChosenLayerAndAHigherChosenLayerGoesIntoTheGroupWithIt() {
+        val s = scene(layer(1, 0, 999), layer(2, 0, 999), layer(3, 0, 999, extra = mapOf("clippingMask" to "true")), layer(4, 0, 999))
+        fun Scene.flags() = layers.map { it.id to (it.node["clippingMask"] == "true") }
+        val out = s.grouped(setOf(2, 4), null, 9, "G")
+        assertEquals(listOf(1L to false, 9L to false), out.flags())
+        assertEquals(listOf(2L to false, 3L to true, 4L to false), out.group().nested!!.flags())
+        assertEquals(listOf("normal", "normal", "mask"), s.grouped(setOf(2, 4), "mask", 9, "G").group().nested!!.layers.map { it.blend })
+        val masked = s.grouped(setOf(1, 2), "mask", 9, "G")
+        assertEquals(listOf("normal", "mask"), masked.group().nested!!.layers.map { it.blend })
+        assertEquals(listOf(9L to false, 3L to true, 4L to false), masked.flags())
     }
 
     @Test fun maskAndExcludeGoOnTheTopLayerInsideTheGroup() {

@@ -1,5 +1,6 @@
 package app.absentmotion.export
 
+import app.absentmotion.platform.PlatformFeatures
 import app.absentmotion.platform.alias
 import app.absentmotion.platform.hardware
 import app.absentmotion.platform.intOr
@@ -28,6 +29,9 @@ import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileDescriptor
+import java.io.FileInputStream
+import java.io.FileOutputStream
+import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.concurrent.atomic.AtomicInteger
@@ -106,16 +110,17 @@ private fun MediaCodecInfo.encodeSize(mime: String, width: Int, height: Int, pad
     return (w to h).takeIf { caps.isSizeSupported(w, h) }
 }
 
+internal fun <T> encoderOrder(candidates: List<T>, bad: (T) -> Boolean, hardware: (T) -> Boolean, exact: (T) -> Boolean): List<T> =
+    candidates.sortedWith(compareBy<T> { bad(it) }.thenByDescending { hardware(it) }.thenByDescending { exact(it) })
+
 private fun openVideoEncoder(
     s: ExportSettings, width: Int, height: Int, hot: Boolean, note: (UiText) -> Unit, bitrate: Int? = null, pad540p: Boolean,
 ): OpenedEncoder {
     val mime = s.codec.mime
     val all = MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos.filter { it.isEncoder && !it.alias && mime in it.supportedTypes }
     val requested = width to height
-    val infos = all.mapNotNull { info -> info.encodeSize(mime, width, height, pad540p)?.let { info to it } }
-        .ifEmpty { all.map { it to requested } }
-        .sortedWith(compareBy<Pair<MediaCodecInfo, Pair<Int, Int>>> { it.first.name in EncoderTrouble.bad }
-            .thenBy { it.second != requested }.thenByDescending { it.first.hardware })
+    val infos = encoderOrder(all.mapNotNull { info -> info.encodeSize(mime, width, height, pad540p)?.let { info to it } }
+        .ifEmpty { all.map { it to requested } }, { it.first.name in EncoderTrouble.bad }, { it.first.hardware }, { it.second == requested })
     if (infos.isEmpty()) throw ExportError(txt(R.string.export_error_cannot_encode, s.codec.label, "${width}x$height"))
     var last: Throwable? = null
     for ((info, size) in infos) {
@@ -197,8 +202,11 @@ private suspend fun encode(
     val stop = AtomicBoolean()
     val failure = AtomicReference<Throwable>()
     fun fail(t: Throwable) { failure.compareAndSet(null, t); stop.set(true) }
-    val mux = try { Mux(openSink(s.container, out, s.fps, fixedBt601(encoder.codecInfo), if (turn) 90 else 0), if (audio != null) 2 else 1, MuxBudgetBytes, stop::get, ::fail) }
-        catch (t: Throwable) { encoder.release(); throw t }
+    val pcm = audio != null && s.audio.codec == AudioCodec.Pcm
+    val picture = if (ffampWritesMov(s, audio != null, PlatformFeatures.ffamp)) File.createTempFile("export", ".mp4") else null
+    val pictureFile = picture?.let { RandomAccessFile(it, "rw") }
+    val mux = try { Mux(openSink(if (picture != null) Container.Mp4 else s.container, pictureFile?.fd ?: out, s.fps, fixedBt601(encoder.codecInfo), if (turn) 90 else 0), if (audio != null && !pcm) 2 else 1, MuxBudgetBytes, stop::get, ::fail) }
+        catch (t: Throwable) { encoder.release(); pictureFile?.close(); picture?.delete(); throw t }
     val videoDone = AtomicBoolean()
     val workers = ArrayList<Thread>()
     var surface: Surface? = null
@@ -209,7 +217,7 @@ private suspend fun encode(
         val input = encoder.createInputSurface().also { surface = it }
         encoder.start()
         worker("video") { drain(encoder, mux, videoDone, BASE_US, videoCrop = crop) }
-        if (audio != null) {
+        if (audio != null && !pcm) {
             val sound = s.audio
             val coder = createAudioEncoder(sound).also { audioEncoder = it }
             val aac = sound.codec == AudioCodec.Aac
@@ -304,7 +312,8 @@ private suspend fun encode(
         runInterruptible(Dispatchers.IO) { workers.forEach { it.join() } }
         failure.get()?.let { throw it }
         mux.finish()
-        if (s.container == Container.Mov) markQuickTime(out)
+        if (picture != null) writeMov(picture, audio.takeIf { pcm }, s, (scene.totalTime + 1) * 1000L, out, checkStorage)
+        else if (s.container == Container.Mov) markQuickTime(out)
     } finally {
         withContext(NonCancellable + Dispatchers.IO) {
             stop.set(true)
@@ -313,10 +322,36 @@ private suspend fun encode(
             runCatching { encoder.stop() }; encoder.release(); surface?.release()
             audioEncoder?.let { runCatching { it.stop() }; it.release() }
             mux.release()
+            pictureFile?.close()
+            picture?.delete()
             (audio as? java.io.Closeable)?.close()
         }
     }
     progress(1f)
+}
+
+internal fun ffampWritesMov(s: ExportSettings, hasAudio: Boolean, ffamp: Boolean): Boolean =
+    hasAudio && s.audio.codec == AudioCodec.Pcm || s.container == Container.Mov && ffamp
+
+private suspend fun writeMov(picture: File, pcm: AudioMix?, s: ExportSettings, totalUs: Long, out: FileDescriptor, checkStorage: () -> Unit) {
+    val sound = File.createTempFile("export", ".wav")
+    val joined = File(sound.path.removeSuffix(".wav") + ".mov")
+    try {
+        if (pcm != null) RandomAccessFile(sound, "rw").use { exportAudio(s.copy(audioFormat = AudioFormat.Wav16), totalUs, pcm, it.fd, checkStorage) {} }
+        withContext(Dispatchers.IO) {
+            val problem = if (pcm != null) app.absentmotion.ffamp.FfampNative.merge(picture.path, sound.path, joined.path)
+                else app.absentmotion.ffamp.FfampNative.rewrap(picture.path, joined.path)
+            problem?.let { throw ExportError(txt(R.string.library_text_value, it)) }
+            FileInputStream(joined).channel.use { input ->
+                val target = FileOutputStream(out).channel
+                var done = 0L
+                while (done < input.size()) done += input.transferTo(done, input.size() - done, target).also { if (it <= 0) throw java.io.IOException("copy stalled") }
+            }
+        }
+    } finally {
+        sound.delete()
+        joined.delete()
+    }
 }
 
 internal fun fixedBt601(info: MediaCodecInfo): Boolean = Build.VERSION.SDK_INT <= 30 && !info.hardware

@@ -120,64 +120,94 @@ private const val DESK = app.absentmotion.platform.PlatformFeatures.desktop
 
 @Composable
 fun SettingsDrawer(settings: AppSettings, drawer: androidx.compose.material3.DrawerState, onAdvanced: () -> Unit) {
-    var about by remember { mutableStateOf(false) }
-    var help by remember { mutableStateOf(false) }
-    var crashLogs by remember { mutableStateOf(false) }
-    var language by remember { mutableStateOf(false) }
-    var whatsNew by remember { mutableStateOf(false) }
+    var open by remember { mutableStateOf<String?>(null) }
     ModalDrawerSheet(
-        drawer, Modifier.width(280.dp), drawerShape = RectangleShape, drawerContainerColor = Am.HomeDrawer,
+        drawer, Modifier.width(DrawerWidth), drawerShape = RectangleShape, drawerContainerColor = Am.HomeDrawer,
         windowInsets = WindowInsets(0),
     ) {
-        Column(Modifier.fillMaxSize().background(Am.Card).windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.captionBar)).verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 8.dp)) {
-            Text(
-                stringResource(R.string.settings), Modifier.fillMaxWidth().heightIn(min = 50.dp).wrapContentHeight(Alignment.CenterVertically).padding(start = 11.dp),
-                color = Am.HomeInk, fontSize = 18.sp, fontWeight = FontWeight.Bold,
-            )
-            val links = LocalUriHandler.current
-            val found = rememberReportLinks()
-            var last: String? = null
-            for (id in settings.quickSettings) {
-                if (last != null && id != "discord" && last != "discord") Spacer(Modifier.height(CardGap))
-                last = id
-                androidx.compose.runtime.key(id) { when (id) {
-                    "app" -> AppCard(settings) { whatsNew = true }
-                    "advanced" -> LinkRow(stringResource(R.string.settings_advanced_open), onClick = onAdvanced)
-                    "language" -> LinkRow(stringResource(R.string.settings_language), currentLanguage(LocalContext.current).nativeName) { language = true }
-                    "help" -> LinkRow(stringResource(R.string.settings_help)) { help = true }
-                    "tutorial" -> app.absentmotion.ui.tutorial.TutorialRows(settings)
-                    "about" -> LinkRow(stringResource(R.string.settings_about)) { about = true }
-                    "report" -> Row(Modifier.padding(horizontal = 6.dp).fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Pill(stringResource(R.string.settings_report_issue), PanelColor, Am.HomeInk, Modifier.weight(1f).fillMaxHeight(), pad = 8.dp) { runCatching { links.openUri(found.form) } }
-                        Pill(stringResource(R.string.settings_suggest_feature), PanelColor, Am.HomeInk, Modifier.weight(1f).fillMaxHeight(), pad = 8.dp) { runCatching { links.openUri(found.feature) } }
-                    }
-                    "discord" -> Text(
-                        stringResource(R.string.join_discord),
-                        Modifier.padding(horizontal = 6.dp).clickable { runCatching { links.openUri(found.discord) } }.padding(horizontal = 15.dp, vertical = 10.dp),
-                        color = Am.HomeInk, fontSize = 13.sp, textDecoration = TextDecoration.Underline,
-                    )
-                    "crash" -> LinkRow(stringResource(R.string.crash_logs)) { crashLogs = true }
-                    "theme" -> QuickCard { ThemeRow(settings) }
-                    "accent" -> QuickCard { AccentRow(settings) }
-                    "font" -> QuickCard { FontRow(settings) }
-                    "duration" -> QuickCard { DurationRow(settings) }
-                    "vibration" -> QuickCard { SwitchRow(stringResource(R.string.settings_vibration), settings.vibration, enabled = true) { settings.vibration = it } }
-                    "transition" -> QuickCard { SwitchRow(stringResource(R.string.settings_transition_in_preview), settings.transitionInPreview, enabled = true) { settings.transitionInPreview = it } }
-                } }
+        Column(Modifier.fillMaxSize().background(Am.Card).windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.captionBar)).navigationBarsPadding()) {
+            Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
+                DrawerTitle()
+                var last: String? = null
+                for (id in settings.quickSettings) {
+                    if (quickGap(last, id)) Spacer(Modifier.height(CardGap))
+                    last = id
+                    androidx.compose.runtime.key(id) { QuickItem(id, settings, onAdvanced) { open = it } }
+                }
             }
+            DrawerCog(onAdvanced)
         }
     }
-    if (language) LanguageDialog { language = false }
-    if (help) HelpScreen { help = false }
-    if (about) AboutScreen(settings) { about = false }
-    if (crashLogs) CrashLogsScreen { crashLogs = false }
-    if (whatsNew) CurrentWhatsNew(settings) { whatsNew = false }
+    when (open) {
+        "language" -> LanguageDialog { open = null }
+        "help" -> HelpScreen { open = null }
+        "about" -> AboutScreen(settings) { open = null }
+        "crash" -> CrashLogsScreen { open = null }
+        "whatsNew" -> CurrentWhatsNew(settings) { open = null }
+    }
+}
+
+internal val DrawerWidth = 280.dp
+
+internal fun quickGap(last: String?, id: String): Boolean = last != null && id != "discord" && last != "discord"
+
+@Composable
+internal fun DrawerTitle() = Text(
+    stringResource(R.string.settings), Modifier.fillMaxWidth().heightIn(min = 50.dp).wrapContentHeight(Alignment.CenterVertically).padding(start = 11.dp),
+    color = Am.HomeInk, fontSize = 18.sp, fontWeight = FontWeight.Bold,
+)
+
+@Composable
+internal fun DrawerCog(onClick: () -> Unit) {
+    Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier.size(56.dp).clip(RoundedCornerShape(50)).background(PanelColor).deskPress(28.dp)
+                .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick),
+            contentAlignment = Alignment.Center,
+        ) { Icon(ChromeIcons.Gear, stringResource(R.string.camera_open_settings), Modifier.size(26.dp), tint = Am.HomeInk) }
+    }
+}
+
+@Composable
+internal fun QuickItem(id: String, settings: AppSettings, onAdvanced: () -> Unit, onOpen: (String) -> Unit) {
+    when (id) {
+        "app" -> AppCard(settings) { onOpen("whatsNew") }
+        "advanced" -> LinkRow(stringResource(R.string.settings_advanced_open), onClick = onAdvanced)
+        "language" -> LinkRow(stringResource(R.string.settings_language), currentLanguage(LocalContext.current).nativeName) { onOpen(id) }
+        "help" -> LinkRow(stringResource(R.string.settings_help)) { onOpen(id) }
+        "tutorial" -> app.absentmotion.ui.tutorial.TutorialRows(settings)
+        "about" -> LinkRow(stringResource(R.string.settings_about)) { onOpen(id) }
+        "report" -> {
+            val links = LocalUriHandler.current
+            val found = rememberReportLinks()
+            Row(Modifier.padding(horizontal = 6.dp).fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Pill(stringResource(R.string.settings_report_issue), PanelColor, Am.HomeInk, Modifier.weight(1f).fillMaxHeight(), pad = 8.dp) { runCatching { links.openUri(found.form) } }
+                Pill(stringResource(R.string.settings_suggest_feature), PanelColor, Am.HomeInk, Modifier.weight(1f).fillMaxHeight(), pad = 8.dp) { runCatching { links.openUri(found.feature) } }
+            }
+        }
+        "discord" -> {
+            val links = LocalUriHandler.current
+            val found = rememberReportLinks()
+            Text(
+                stringResource(R.string.join_discord),
+                Modifier.padding(horizontal = 6.dp).clickable { runCatching { links.openUri(found.discord) } }.padding(horizontal = 15.dp, vertical = 10.dp),
+                color = Am.HomeInk, fontSize = 13.sp, textDecoration = TextDecoration.Underline,
+            )
+        }
+        "crash" -> LinkRow(stringResource(R.string.crash_logs)) { onOpen(id) }
+        "theme" -> QuickCard { ThemeRow(settings) }
+        "accent" -> QuickCard { AccentRow(settings) }
+        "font" -> QuickCard { FontRow(settings) }
+        "duration" -> QuickCard { DurationRow(settings) }
+        "vibration" -> QuickCard { SwitchRow(stringResource(R.string.settings_vibration), settings.vibration, enabled = true) { settings.vibration = it } }
+        "transition" -> QuickCard { SwitchRow(stringResource(R.string.settings_transition_in_preview), settings.transitionInPreview, enabled = true) { settings.transitionInPreview = it } }
+    }
 }
 
 internal val QuickDefault = listOf("app", "advanced", "theme", "language", "help", "tutorial", "about", "report", "discord", "crash")
 internal val QuickAll = QuickDefault + listOf("accent", "font", "duration", "vibration", "transition")
 
-internal fun quickSettings(saved: List<String>?): List<String> = saved?.map { it.trim() }?.filter { it in QuickAll }?.distinct() ?: QuickDefault
+internal fun quickSettings(saved: List<String>?): List<String> = saved?.let { (listOf("app") + it.map(String::trim)).filter { id -> id in QuickAll }.distinct() } ?: QuickDefault
 
 @Composable
 internal fun quickLabel(id: String): String = when (id) {
@@ -264,7 +294,9 @@ internal fun CustomizationRows(settings: AppSettings) {
 internal fun EditorRows(settings: AppSettings) {
     DurationRow(settings)
     if (!DESK) SwitchRow(stringResource(R.string.settings_vibration), settings.vibration, enabled = true) { settings.vibration = it }
+    if (!DESK) SwitchRow(stringResource(R.string.settings_scrub_snap), settings.scrubSnap, enabled = true) { settings.scrubSnap = it }
     SwitchRow(stringResource(R.string.settings_transition_in_preview), settings.transitionInPreview, enabled = true) { settings.transitionInPreview = it }
+    if (DESK) SwitchRow(stringResource(R.string.settings_discord_status), settings.discordStatus, enabled = true) { settings.discordStatus = it }
     Divider(10.dp)
     ChoicesBlock(R.string.settings_emoji) {
         Choices(listOf(R.string.settings_emoji_system, R.string.settings_emoji_android), if (settings.androidEmoji) 1 else 0) { settings.androidEmoji = it == 1 }
@@ -281,6 +313,10 @@ internal fun PlaybackSettings(settings: AppSettings) {
 
 @Composable
 internal fun PreviewRows(settings: AppSettings) {
+    if (DESK && settings.weakComputer) {
+        SwitchRow(stringResource(R.string.settings_lighter_preview), settings.lighterPreview, enabled = true) { settings.lighterPreview = it }
+        Divider(10.dp)
+    }
     ChoicesBlock(R.string.preview_quality) {
         Choices(PreviewQuality.entries.map { it.label }, settings.previewQuality.ordinal) { settings.previewQuality = PreviewQuality.entries[it] }
     }
@@ -723,9 +759,8 @@ private fun ThemeRow(settings: AppSettings) {
             }
         }
     }
-    Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(horizontal = 15.dp), verticalAlignment = Alignment.CenterVertically) {
-        SettingLabel(R.string.theme_select, Modifier.weight(1f))
-        PickerBox(settings.themeLabel.text(), null, open, { open = true }, { open = false }) {
+    PickerRow(R.string.theme_select) { wide ->
+        PickerBox(settings.themeLabel.text(), null, open, { open = true }, { open = false }, wide) {
             for ((id, label) in settings.themes) ThemeItem(label.text(), id == settings.theme) { open = false; if (id != settings.theme) app.absentmotion.ui.theme.ThemeFade.change { settings.theme = id } }
             Box(Modifier.fillMaxWidth().height(1.dp).background(ListLineColor))
             ThemeItem(stringResource(R.string.settings_import_theme), false) { open = false; picker.launch() }
@@ -774,9 +809,10 @@ private fun HomePictureRows(settings: AppSettings) {
 private val AccentNames = listOf(R.string.accent_blue, R.string.accent_green, R.string.accent_purple, R.string.accent_pink)
 
 @Composable
-private fun PickerBox(label: String, swatch: Color?, open: Boolean, onOpen: () -> Unit, onDismiss: () -> Unit, items: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+private fun PickerBox(label: String, swatch: Color?, open: Boolean, onOpen: () -> Unit, onDismiss: () -> Unit, wide: Boolean = false, items: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
     val shape = RoundedCornerShape(10.dp)
-    Box(Modifier.size(if (DESK) 190.dp else 150.dp, if (DESK) 34.dp else 37.dp)) {
+    val height = if (DESK) 34.dp else 37.dp
+    Box(if (wide) Modifier.fillMaxWidth().height(height) else Modifier.size(if (DESK) 190.dp else 150.dp, height)) {
         Row(
             Modifier.fillMaxSize().clip(shape).background(Am.Card).deskPress(10.dp).clickable(onClick = onOpen).padding(start = 10.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -786,6 +822,19 @@ private fun PickerBox(label: String, swatch: Color?, open: Boolean, onOpen: () -
             Icon(HomeIcons.ChevronDown, null, Modifier.size(24.dp), tint = Am.Navy)
         }
         RefMenu(open, onDismiss, Am.Navy, shape, Modifier.width(210.dp), maxHeight = 327.dp, content = items)
+    }
+}
+
+@Composable
+private fun PickerRow(@StringRes label: Int, picker: @Composable (Boolean) -> Unit) {
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+        if (maxWidth < 330.dp) Column(Modifier.fillMaxWidth().padding(horizontal = 15.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            SettingLabel(label, Modifier)
+            picker(true)
+        } else Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(horizontal = 15.dp), verticalAlignment = Alignment.CenterVertically) {
+            SettingLabel(label, Modifier.weight(1f))
+            picker(false)
+        }
     }
 }
 
@@ -806,9 +855,8 @@ private fun AccentRow(settings: AppSettings) {
         else -> stringResource(R.string.accent_custom)
     }
     fun choose(value: Int?) { open = false; if (value != settings.accent) app.absentmotion.ui.theme.ThemeFade.change { settings.accent = value } }
-    Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(horizontal = 15.dp), verticalAlignment = Alignment.CenterVertically) {
-        SettingLabel(R.string.settings_theme_color, Modifier.weight(1f))
-        PickerBox(label, current?.let(::Color) ?: ownColour, open, { open = true }, { open = false }) {
+    PickerRow(R.string.settings_theme_color) { wide ->
+        PickerBox(label, current?.let(::Color) ?: ownColour, open, { open = true }, { open = false }, wide) {
             ThemeItem(stringResource(R.string.accent_default), current == null, ownColour) { choose(null) }
             Accents.Presets.forEachIndexed { i, colour -> ThemeItem(stringResource(AccentNames[i]), current == colour, Color(colour)) { choose(colour) } }
             Box(Modifier.fillMaxWidth().height(1.dp).background(ListLineColor))
@@ -838,9 +886,8 @@ private fun FontRow(settings: AppSettings) {
     LaunchedEffect(fonts, current) { if (current != null && fonts.none { it.xml == current }) settings.uiFont = null }
     val label = current?.let { name -> fonts.firstOrNull { it.xml == name }?.let(::fontLabel) } ?: stringResource(R.string.ui_font_default)
     fun choose(value: String?) { open = false; settings.uiFont = value }
-    Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(horizontal = 15.dp), verticalAlignment = Alignment.CenterVertically) {
-        SettingLabel(R.string.settings_app_font, Modifier.weight(1f))
-        PickerBox(label, null, open, { open = true }, { open = false }) {
+    PickerRow(R.string.settings_app_font) { wide ->
+        PickerBox(label, null, open, { open = true }, { open = false }, wide) {
             ThemeItem(stringResource(R.string.ui_font_default), current == null) { choose(null) }
             Box(Modifier.fillMaxWidth().height(1.dp).background(ListLineColor))
             for (font in fonts) ThemeItem(fontLabel(font), font.xml == current) { choose(font.xml) }

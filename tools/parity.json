@@ -411,6 +411,16 @@
       "note": "ncnn on the CPU; face enhancement uses macOS Vision, so Faces is hidden on Windows and Linux"
     },
     {
+      "id": "ai.remove_object",
+      "name": "Remove Object (inpainting, pictures and videos)",
+      "where": "ai/ObjectRemoval.kt",
+      "android": "untested",
+      "macos": "untested",
+      "windows": "untested",
+      "linux": "untested",
+      "note": "MI-GAN (Light) and LaMa (Strong) through ncnn on the CPU; tapping uses macOS Vision instance masks on macOS 14+, the app's background model elsewhere"
+    },
+    {
       "id": "ai.noise",
       "name": "Reduce noise (audio)",
       "where": "ai/NoiseReduction.kt",
@@ -449,6 +459,16 @@
       "windows": "untested",
       "linux": "untested",
       "note": "PlayBar is not used on desktop, so the transport bar has its own Copy and paste button; Cut is Cmd/Ctrl+X and the Edit menu"
+    },
+    {
+      "id": "menu.paste_media",
+      "name": "Paste a copied picture, GIF, video, media file or https link into the project with Cmd/Ctrl+V",
+      "where": "ui/editor/MediaInbox.kt, MediaPicks.kt, desk/DeskTransfer.kt, AndroidPlatform.kt clipboardMedia",
+      "android": "untested",
+      "macos": "works",
+      "windows": "untested",
+      "linux": "untested",
+      "note": "A layer copied in AbsentMotion is pasted instead while nothing newer was copied (desktop: a private clipboard marker; Android: the clipboard time). Android needs a keyboard (Ctrl+V); not tried on a device"
     },
     {
       "id": "menu.parent",
@@ -798,7 +818,7 @@
       "macos": "works",
       "windows": "untested",
       "linux": "untested",
-      "note": ""
+      "note": "Shift+drag (or Cmd/Ctrl+drag to add) draws a selection box over clips too, and scrolls near the edges; Shift+click still selects rows"
     },
     {
       "id": "tl.layers",
@@ -918,7 +938,17 @@
       "macos": "works",
       "windows": "untested",
       "linux": "untested",
-      "note": "desktop only by design"
+      "note": "desktop only by design; in the editor a drop on the Media panel only adds to the media list, on the timeline it adds a layer at the drop time, anywhere else at the playhead (DeskPasteDropTest)"
+    },
+    {
+      "id": "dk.drop_browser",
+      "name": "Drop pictures, GIFs and videos dragged from a browser (picture data, links, <img> sources) into the editor",
+      "where": "desk/DeskApp.kt DeskDrop, desk/DeskTransfer.kt, ui/editor/MediaInbox.kt, android ui/editor/EditorDrop.kt",
+      "android": "partial",
+      "macos": "works",
+      "windows": "untested",
+      "linux": "untested",
+      "note": "https links only, at most 512 MB, picture or video types; Android takes drops from other apps (split screen, DeX) anywhere in the editor and adds them at the playhead; the Mac is covered by DeskPasteDropTest with Compose drop events, not a real browser"
     },
     {
       "id": "export.video",
@@ -929,6 +959,16 @@
       "windows": "works",
       "linux": "works",
       "note": "encoded by FFamp: H.264 and HEVC by VideoToolbox on the Mac and Media Foundation on Windows, x264 and x265 on Linux and on the Mac when VideoToolbox refuses (above 4096 px), SVT-AV1, libvpx and libopus for AV1, VP9 and Opus; no FFmpeg in any desktop build since 5.5. FFamp's export check writes every combination the export screen offers on the Mac, Windows and Linux and FFmpeg judges them as an outside tool (tests/export_check.py)"
+    },
+    {
+      "id": "export.mov.pcm",
+      "name": "MOV export with uncompressed 16-bit PCM sound (the default for MOV, AAC still selectable)",
+      "where": "ExportOptions.kt, ExportChoices.kt, VideoExport.kt joinPcm, STANDINS FfampEngine",
+      "android": "works",
+      "macos": "works",
+      "windows": "works",
+      "linux": "untested",
+      "note": "stored as sowt; phones write the picture with MediaMuxer and FFamp joins it with a WAV of the mix, so the 32-bit Compatible build (no FFamp) greys PCM out and keeps AAC"
     },
     {
       "id": "export.gif",
@@ -1636,6 +1676,11 @@
       "desktop": null,
       "feature": "home.open_with",
       "reason": "Android share and VIEW intent entry; desktop imports with File > Import Project and drag and drop"
+    },
+    "app/absentmotion/ui/editor/EditorDrop.kt": {
+      "desktop": "pc/src/standins/kotlin/app/absentmotion/desk/DeskTransfer.kt",
+      "feature": "dk.drop_browser",
+      "reason": "Android drag and drop from other apps (split screen, DeX) into the editor; computers read drops and the clipboard in DeskTransfer and place them with shared/kotlin/app/absentmotion/ui/editor/DeskDrop.kt"
     },
     "app/absentmotion/MainActivity.kt": {
       "desktop": "pc/src/standins/kotlin/app/absentmotion/desk/DeskApp.kt",

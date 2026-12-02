@@ -223,10 +223,10 @@ internal fun Layer.withoutMotionMarks(slot: MotionSlot): Layer {
     return copy(node = n)
 }
 
-fun Layer.withoutMotion(slot: MotionSlot): Layer {
+fun Layer.withoutMotion(slot: MotionSlot, restore: Boolean = true): Layer {
     val record = motion(slot)
     var l = withoutMotionMarks(slot)
-    if (record?.transition != true) return l
+    if (record?.transition != true || !restore) return l
     if (slot == MotionSlot.Out && record.extend in 1 until l.length) l = l.trimmedTo(l.startTime, l.endTime - record.extend)
     if (slot == MotionSlot.In) {
         if (record.shift > 0) l = l.movedTo(l.startTime + record.shift)
@@ -236,14 +236,16 @@ fun Layer.withoutMotion(slot: MotionSlot): Layer {
 }
 
 fun Scene.withoutMotion(id: Long, slot: MotionSlot): Scene {
-    val record = layer(id)?.motion(slot)
-    var s = update(id) { it.withoutMotion(slot) }
-    if (record != null && record.transition && slot != MotionSlot.Loop) {
-        val other = if (slot == MotionSlot.In) MotionSlot.Out else MotionSlot.In
-        val back = s.layer(record.partner)?.motion(other)
-        if (back?.transition == true && back.partner == id) s = s.update(record.partner) { it.withoutMotion(other) }
-    }
-    return s
+    val record = layer(id)?.motion(slot)?.takeIf { it.transition && slot != MotionSlot.Loop } ?: return update(id) { it.withoutMotion(slot) }
+    val other = if (slot == MotionSlot.In) MotionSlot.Out else MotionSlot.In
+    val partner = layer(record.partner)?.takeIf { p -> p.motion(other)?.let { it.transition && it.partner == id } == true }
+        ?: return update(id) { it.withoutMotion(slot) }
+    val (a, b) = if (slot == MotionSlot.Out) layer(id)!! to partner else partner to layer(id)!!
+    val into = b.motion(MotionSlot.In)!!
+    val made = a.motion(MotionSlot.Out)!!.extend + into.extend + into.shift
+    val near = (2000 / fps.coerceAtLeast(1)).coerceAtLeast(1)
+    val restore = made == 0 || a.endTime - b.startTime - made in -near until into.ms
+    return update(id) { it.withoutMotion(slot, restore) }.update(partner.id) { it.withoutMotion(other, restore) }
 }
 
 fun Scene.withAnimation(id: Long, slot: MotionSlot, motionId: String?, ms: Int): Scene {

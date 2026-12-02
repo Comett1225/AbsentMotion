@@ -66,10 +66,8 @@ import app.absentmotion.ui.theme.Am
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withContext
-import org.jetbrains.skia.ColorAlphaType
-import org.jetbrains.skia.ColorType
-import org.jetbrains.skia.ImageInfo
 import java.io.File
 import java.util.Locale
 
@@ -146,12 +144,17 @@ private fun VideoStage(file: File, facts: Map<String, String>, playing: Boolean,
     var restart by remember { mutableIntStateOf(0) }
     var scrubbing by remember { mutableStateOf(false) }
     val currentPlaying by rememberUpdatedState(playing)
+    val sound = remember(file) { android.media.MediaPlayer().apply { runCatching { setDataSource(file.path); prepare() } } }
+    DisposableEffect(sound) { onDispose { sound.release() } }
     LaunchedEffect(file, playing, restart, scrubbing) {
         if (!playing || scrubbing) return@LaunchedEffect
         val from = if (position >= duration - 80) 0L else position
-        withContext(Dispatchers.IO) {
-            streamFrames(file, facts, from) { image, ms -> if (isActive) { frame = image; position = ms }; isActive }
-        }
+        try {
+            runCatching { sound.seekTo(from, android.media.MediaPlayer.SEEK_CLOSEST); sound.start() }
+            runInterruptible(Dispatchers.IO) {
+                streamFrames(file, facts, from) { image, ms -> if (isActive) { frame = image; position = ms }; isActive }
+            }
+        } finally { runCatching { sound.pause() } }
         if (isActive && currentPlaying) { position = duration; setPlaying(false) }
     }
     LaunchedEffect(file, playing, scrubbing, restart) {
@@ -221,15 +224,8 @@ private fun streamFrames(file: File, facts: Map<String, String>, fromMs: Long, s
     val h = maxOf(2, (sh * scale).toInt() and 1.inv())
     val stream = app.absentmotion.media.MediaEngine.current.play(file, fromMs, w, h, false)
     try {
-        val info = ImageInfo(w, h, ColorType.RGBA_8888, ColorAlphaType.UNPREMUL)
-        val input = stream.input
         val started = System.nanoTime()
-        while (true) {
-            val bytes = input.readNBytes(w * h * 4)
-            if (bytes.size < w * h * 4) return
-            val at = fromMs + (System.nanoTime() - started) / 1_000_000
-            if (!show(org.jetbrains.skia.Image.makeRaster(info, bytes, w * 4).toComposeImageBitmap(), at)) return
-        }
+        app.absentmotion.platform.playFrames(stream.input, w, h) { show(it, fromMs + (System.nanoTime() - started) / 1_000_000) }
     } finally {
         stream.close()
     }

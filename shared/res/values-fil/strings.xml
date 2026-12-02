@@ -175,6 +175,9 @@
     <string name="mobile_data_refused">Hindi na-download: pinili mong huwag gumamit ng mobile data.</string>
     <string name="settings_open_xml">Ipakita ang import card sa listahan ng proyekto</string>
     <string name="settings_vibration">Vibration</string>
+    <string name="settings_scrub_snap">Dumidikit ang playhead sa mga bookmark</string>
+    <string name="settings_discord_status">Ipakita sa Discord status</string>
+    <string name="discord_editing_video">Nag-e-edit ng video</string>
     <string name="settings_emoji">Estilo ng emoji</string>
     <string name="settings_emoji_system">Sistema</string>
     <string name="settings_emoji_android">Android</string>
@@ -467,6 +470,7 @@
     <string name="library_err_package_large">Masyadong malaki ang package (higit sa %1$s MB kapag na-unpack)</string>
     <string name="library_err_too_many_files">Sobra ang file sa package (higit sa %1$s)</string>
     <string name="library_err_xml_large">Masyadong malaki ang file na ito para buksan (mahigit 16 MB)</string>
+    <string name="library_err_project_too_large">Masyadong malaki ang project na ito (higit sa %1$s MB ng project data)</string>
     <string name="library_err_media_large">Masyadong malaki ang package (higit sa %1$s MB ng media)</string>
     <string name="library_err_not_backup">Hindi ito backup ng AbsentMotion.</string>
     <string name="library_err_backup_project_large">Masyadong malaki ang isang proyekto sa backup.</string>
@@ -1317,6 +1321,7 @@
     <string name="layer_tool_ungroup">I-ungroup</string>
     <string name="group_leave">Lumabas sa grupo</string>
     <string name="ungroup_loses_style">Tinatanggal ng pag-ungroup ang sariling mga epekto, bilis, opacity at blending ng grupo. Nananatili ang puwesto at hitsura ng mga layer nito.</string>
+    <string name="ungroup_mask_above">Pagkatapos i-ungroup, ang clipping mask sa itaas ng group ay nagki-clip lang sa pinakataas nitong layer.</string>
     <string name="layer_tool_camera_options">Mga opsyon sa kamera</string>
     <string name="layer_tool_voice_filters">Mga voice filter</string>
     <string name="effects_category_audio">Audio</string>
@@ -1611,6 +1616,7 @@
     <string name="gpu_lost_software">Dalawang beses huminto sa pagtugon ang graphics card sa loob ng isang minuto, kaya gumuguhit ang AbsentMotion nang wala nito hanggang sa susunod na pagbukas (mas mabagal). Maaaring maayos ito ng pag-update sa graphics driver.</string>
     <string name="speed_reverse">I-reverse</string>
     <string name="speed_reverse_remove_ai">Alisin ang I-smooth at I-enhance sa clip na ito bago ito i-reverse</string>
+    <string name="speed_reverse_remove_object">I-undo ang Alisin ang object sa clip na ito bago ito i-reverse</string>
     <string name="speed_seconds">Segundo</string>
     <string name="speed_reversing">Binabaliktad</string>
     <string name="speed_reverse_estimating">Kinakalkula ang natitirang oras…</string>
@@ -2288,6 +2294,7 @@
     <string name="preview_fast_blur">Mabilis\nBlur</string>
     <string name="settings_auto_proxies">Gumawa ng mga proxy ng malalaking video</string>
     <string name="settings_background_preview">I-pre-render ang preview habang nakatigil</string>
+    <string name="settings_lighter_preview">Mas magaan na preview para sa computer na ito</string>
     <string name="settings_proxy_size">Laki ng proxy</string>
     <string name="settings_delete_proxies">Burahin ang mga proxy</string>
     <string name="settings_delete_proxies_title">Burahin ang mga proxy?</string>
@@ -2756,6 +2763,8 @@
     <string name="desk_update_reason_unknown">hindi alam na dahilan</string>
     <string name="desk_update_reason_blocked">huminto ang updater bago matapos; maaaring hinarangan ito ng security software tulad ng Windows Defender</string>
     <string name="desk_update_reason_locked">ginagamit pa ang mga file ng app</string>
+    <string name="desk_update_reason_locked_by">ginagamit pa ng %1$s ang mga file ng app</string>
+    <string name="desk_update_reason_security">Windows Security o ibang antivirus ang nag-alis o humarang sa isa sa mga file nito; payagan ito sa Protection history sa Windows Security at subukan ulit</string>
     <string name="desk_update_reason_space">kulang ang espasyo sa disk</string>
     <string name="desk_update_reason_payload">nawawala o sira ang update file</string>
     <string name="desk_update_reason_old">hindi maalis ang lumang bersyon</string>
@@ -2772,6 +2781,7 @@
     <string name="desk_menu_cut_layer">I-cut ang Layer</string>
     <string name="desk_menu_copy_layer">Kopyahin ang Layer</string>
     <string name="desk_menu_paste_layer">I-paste ang Layer</string>
+    <string name="paste_no_media">Walang larawan o video sa clipboard.</string>
     <string name="desk_menu_zoom_in">Mag-zoom In</string>
     <string name="desk_menu_zoom_out">Mag-zoom Out</string>
     <string name="desk_menu_actual_size">Totoong Laki</string>
@@ -3046,4 +3056,21 @@
     <string name="send_help_linux">Tiyaking nasa iisang Wi-Fi ang dalawang device at walang firewall na humaharang sa AbsentMotion.</string>
     <string name="send_open_mac">Buksan ang System Settings</string>
     <string name="send_open_windows">Buksan ang Windows Security</string>
+    <string name="ai_remove_object">Alisin ang object</string>
+    <string name="ai_model_remove_light">Modelo ng Pag-alis ng Object (Light)</string>
+    <string name="ai_model_remove_strong">Modelo ng Pag-alis ng Object (Strong)</string>
+    <string name="remove_light">Light</string>
+    <string name="remove_light_hint">Mabilis. Maganda para sa maliliit na bagay. Dina-download ang %1$s nang isang beses.</string>
+    <string name="remove_strong">Strong</string>
+    <string name="remove_strong_hint">Pinakamagandang punan para sa malalaking bahagi, pero mas mabagal. Dina-download ang %1$s nang isang beses.</string>
+    <string name="remove_tap">Tap</string>
+    <string name="remove_brush">Brush</string>
+    <string name="remove_hint_tap">I-tap ang tao o bagay na aalisin.</string>
+    <string name="remove_hint_brush">Pinturahan ang aalisin.</string>
+    <string name="remove_grow">Palakihin</string>
+    <string name="remove_clear">I-clear</string>
+    <string name="remove_finding">Hinahanap ang aalisin…</string>
+    <string name="remove_filling">Pinupunan ang background…</string>
+    <string name="remove_nothing">Walang napiling aalisin</string>
+    <string name="remove_saving">Sine-save ang larawan…</string>
 </resources>

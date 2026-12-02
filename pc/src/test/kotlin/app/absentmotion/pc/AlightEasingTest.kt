@@ -58,4 +58,13 @@ class AlightEasingTest {
         assertEquals(0.16f, ease("bounce 0.6666667 1.0", 0.8f), 1e-3f)
         assertEquals(1f, ease("bounce 0.3 0.8", 0.97f), 1e-6f)
     }
+
+    @Test fun aCutLastBounceIsDrawnWhenAThirdOfItFitsAndItIsATenthLong() {
+        assertEquals(0.0298f, ease("bounce 0.333333 1.0", 0.9705f), 4e-3f)
+        assertEquals(0.827f, ease("bounce 0.92 0.5", 0.9705f), 4e-3f)
+        assertEquals(0.756f, ease("bounce 0.33 0.8", 0.9705f), 4e-3f)
+        assertEquals(1f, ease("bounce 0.356 1.0", 0.9705f), 1e-6f)
+        assertEquals(1f, ease("bounce 0.098 1.0", 0.9705f), 1e-6f)
+        assertEquals(1f, ease("bounce 0.333333 1.0", 1f), 1e-6f)
+    }
 }

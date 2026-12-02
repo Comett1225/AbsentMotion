@@ -106,7 +106,6 @@ import kotlinx.coroutines.withContext
 internal fun EffectSettings(state: EditorState, layer: Layer, instance: XmlNode, definition: EffectDefinition,
                             active: EffectParam?, select: (EffectParam?) -> Unit, scroll: ScrollState? = null) {
     val index = state.effectIndex
-    val displayed = app.absentmotion.ui.editor.linkedNumbers(state, layer, definition.params.map { PropRef.effect(index, it.id) })
     val enabled = definition.available
     val turn = effectTurn(definition, state.effectIndex)
     if (turn != null && enabled) TurnHook(state, turn)
@@ -124,7 +123,7 @@ internal fun EffectSettings(state: EditorState, layer: Layer, instance: XmlNode,
     val mix = definition.key in PieceEffects && (definition.key != "particles" || instance.effectProperty("depth")?.valueAt(layer.t) == "true")
     if (mix && !deskLayout) MixPiecesRow(state, layer, enabled)
     fun raw(param: EffectParam): String =
-        displayed[PropRef.effect(index, param.id)]?.take(param.default.split(',').size)?.joinToString(",") ?: instance.effectProperty(param.id)?.valueAt(layer.t) ?: param.missingDefault
+        instance.effectProperty(param.id)?.valueAt(layer.t) ?: param.missingDefault
     fun set(param: EffectParam, text: String, gesture: Boolean = false) {
         if (state.selectedId != layer.id || state.effectIndex != index || state.selected?.effects?.getOrNull(index)?.get("id") != instance["id"]) return
         select(param)

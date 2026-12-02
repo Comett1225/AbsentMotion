@@ -59,7 +59,16 @@ internal object MediaPicks {
 
     private class SharedPicks(val project: String, val media: List<Pair<Uri, String>>)
 
-    val waiting: Int get() = pictures.size + sounds.size + shared.size
+    private class Drop(val project: String, val incoming: Incoming, val frame: Int?, val layer: Boolean, val at: Long = System.currentTimeMillis())
+
+    private val pastes = mutableStateListOf<Pair<String, Long>>()
+    private val drops = mutableStateListOf<Drop>()
+
+    val waiting: Int get() = pictures.size + sounds.size + shared.size + pastes.size + drops.size
+
+    fun paste(project: String) { pastes += project to System.currentTimeMillis() }
+
+    fun drop(project: String, incoming: Incoming, frame: Int?, layer: Boolean) { drops += Drop(project, incoming, frame, layer) }
 
     fun addPictures(uris: List<Uri>) { pictures += uris.map { it to System.currentTimeMillis() } }
 
@@ -84,6 +93,12 @@ internal object MediaPicks {
             try {
                 for ((uri, mime) in pick.media) state.addPicked(context, uri, alwaysCopy = true, mime = mime)
             } finally { state.addingMedia = false }
+        }
+        val pasted = pastes.toList().also { pastes.clear() }.count { it.first == state.projectId && now - it.second <= FRESH_MS }
+        repeat(pasted) { state.pasteClipboard(context) }
+        while (drops.isNotEmpty()) {
+            val drop = drops.removeAt(0)
+            if (drop.project == state.projectId && now - drop.at <= FRESH_MS) state.receive(context, drop.incoming, drop.frame, drop.layer)
         }
     }
 

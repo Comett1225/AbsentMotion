@@ -8,6 +8,7 @@ import app.absentmotion.desk.DeskProbe
 import app.absentmotion.engine.EngineThread
 import app.absentmotion.engine.PreviewView
 import app.absentmotion.export.ExportDebug
+import app.absentmotion.library.AppSettings
 import app.absentmotion.model.Scene
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -29,7 +30,7 @@ class ProxyWorkflowTest {
         folder.mkdirs()
         VideoProxies.dir(context).deleteRecursively()
         context.getSharedPreferences("settings", Context.MODE_PRIVATE).edit()
-            .putBoolean(VideoProxies.SETTING, true).putBoolean(VideoProxies.USE, true).putInt(VideoProxies.SIZE, 360).apply()
+            .putBoolean(VideoProxies.SETTING, true).putBoolean(VideoProxies.USE, true).putInt(VideoProxies.SIZE, 360).putBoolean(AppSettings.LIGHTER_PREVIEW, false).apply()
         VideoProxies.paused = false
         VideoProxies.forgetChecks()
         VideoProxies.settingChanged()
@@ -58,6 +59,21 @@ class ProxyWorkflowTest {
         val stamps = VideoSources.timestamps(context, uri)
         assertTrue(stamps.toList().zipWithNext { a, b -> b - a }.contains(50_000))
         assertTrue(ProxyRules.sameFrames(stamps, VideoSources.timestamps(context, proxy.toURI().toString())))
+    }
+
+    @Test fun aFullHdClipGetsAPreviewCopyOnlyWithTheLighterPreview() = runBlocking {
+        val source = clip("full.mp4", "red", "1920x1080", 1)
+        val uri = source.toURI().toString()
+        VideoProxies.request(context, uri)
+        settle(uri)
+        assertFalse(VideoProxies.has(context, uri))
+        context.getSharedPreferences("settings", Context.MODE_PRIVATE).edit().putBoolean(AppSettings.LIGHTER_PREVIEW, true).apply()
+        VideoProxies.settingChanged()
+        VideoProxies.request(context, uri)
+        settle(uri)
+        assertTrue(VideoProxies.has(context, uri))
+        val proxy = File(java.net.URI(checkNotNull(VideoProxies.ready(context, uri, mediaVersion(context, uri)))))
+        assertEquals(640 to 360, checkNotNull(DeskProbe.of(proxy).video).let { it.width to it.height })
     }
 
     @Test fun removeProxyDeletesItAndTheAutomaticRuleDoesNotMakeItAgain() = runBlocking {
@@ -150,6 +166,30 @@ class ProxyWorkflowTest {
             assertTrue("export after a new engine ${renewed.slice(at until at + 4)}", (renewed[at].toInt() and 0xff) > 150 && (renewed[at + 2].toInt() and 0xff) < 100)
         } finally {
             ExportDebug.lostReads.set(0)
+            engine.close()
+        }
+    }
+
+    @Test fun aBackgroundExportEngineUsesTheReadyPreviewCopyWhenTheOriginalCannotBeRead() = runBlocking {
+        val original = clip("unreadable.mp4", "blue", "320x180", 1)
+        val uri = original.toURI().toString()
+        val key = checkNotNull(ProxyRules.key(uri, mediaVersion(context, uri)))
+        clip("copy.mp4", "red", "320x180", 1).copyTo(File(VideoProxies.dir(context).apply { mkdirs() }, "$key.mp4"), overwrite = true)
+        val stamp = original.lastModified()
+        original.writeBytes(ByteArray(original.length().toInt()))
+        original.setLastModified(stamp)
+        VideoProxies.settingChanged()
+        val scene = Scene.parse(
+            """<scene width="320" height="180" fps="30" totalTime="1000" bgcolor="#ff000000">
+            <shape id="1" startTime="0" endTime="1000" fillType="media" fillVideo="$uri" outTime="1000" mediaFillMode="stretch" s=".rect"><transform><location value="160,90,0"/></transform><property name="size" type="vec2" value="320,180"/></shape></scene>"""
+        )
+        val engine = EngineThread(0xff000000.toInt(), context)
+        try {
+            engine.effects.first { it.definitions.isNotEmpty() }
+            val still = checkNotNull(engine.exportSession(scene.toXml()) { still(100, 32, 18) })
+            val at = (9 * 32 + 16) * 4
+            assertTrue("export ${still.slice(at until at + 4)}", (still[at].toInt() and 0xff) > 150 && (still[at + 2].toInt() and 0xff) < 100)
+        } finally {
             engine.close()
         }
     }

@@ -114,13 +114,14 @@ internal fun FontBrowser(library: FontLibrary, onSelect: (String) -> Unit, onClo
     val closeSearch = { search = null; source = FontSource.All }
     BackHandler { when { drawer -> drawer = false; search != null -> closeSearch(); else -> onClose() } }
     val favourites = remember(revision) { library.favourites.toSet() }
+    val imported = remember(revision) { library.importedFonts() }
     val results = remember(revision, categories, sorting, language, search, source, google, device) {
         fun kept(all: List<FontEntry>) = all.filter { entry ->
-            val matchesCategory = categories.isEmpty() || entry.category in categories || (110 in categories && entry.name.xml in favourites)
+            val matchesCategory = categories.isEmpty() || (entry.category in categories && (entry.category != 100 || entry.name.source == "imported")) || (110 in categories && entry.name.xml in favourites)
             matchesCategory && (language == 0 || language in entry.languages || entry.category == 100)
         }.let { filtered -> if (sorting == "Alphabetical") filtered.sortedBy { it.name.label.lowercase() } else filtered }
         val realCategories = categories.filter { it in 1..5 }
-        GoogleFonts.arrange(kept(library.importedFonts().map { FontEntry(it, 100, emptySet()) }), kept(FontCatalog.entries),
+        GoogleFonts.arrange(kept(imported.map { FontEntry(it, 100, emptySet()) }), kept(FontCatalog.entries),
             kept(device.map { FontEntry(it, 100, emptySet()) }),
             google.filter { realCategories.isEmpty() || it.category in realCategories }, search.orEmpty(), source)
     }
@@ -252,7 +253,7 @@ internal fun FontBrowser(library: FontLibrary, onSelect: (String) -> Unit, onClo
     deleting?.let { entry -> AlertDialog(onDismissRequest = { deleting = null }, title = { Text(stringResource(R.string.remove_this_imported_font)) }, text = { Text(entry.name.label) },
         confirmButton = { DialogPill(stringResource(R.string.delete_font)) { library.deleteImported(entry.name.xml); deleting = null; revision++ } },
         dismissButton = { DialogPill(stringResource(R.string.cancel), primary = false, editor = true) { deleting = null } }, containerColor = Am.Field, titleContentColor = Am.OnDark, textContentColor = Am.OnDark) }
-    error?.let { failure -> AlertDialog(onDismissRequest = { error = null }, title = { Text(stringResource(failure.title)) }, text = { Text(stringResource(failure.body, failure.detail)) }, confirmButton = { DialogPill(stringResource(R.string.ok)) { error = null } }, containerColor = Am.Field, titleContentColor = Am.OnDark, textContentColor = Am.OnDark) }
+    error?.let { failure -> AlertDialog(onDismissRequest = { error = null }, title = { Text(stringResource(failure.title)) }, text = { Column(Modifier.verticalScroll(rememberScrollState())) { Text(stringResource(failure.body, failure.detail)) } }, confirmButton = { DialogPill(stringResource(R.string.ok)) { error = null } }, containerColor = Am.Field, titleContentColor = Am.OnDark, textContentColor = Am.OnDark) }
 }
 
 private val DrawerShape = RoundedCornerShape(8.dp)
@@ -312,8 +313,11 @@ internal fun rememberFontFamily(library: FontLibrary, name: String, download: Bo
 
 @Composable
 internal fun FontPreview(library: FontLibrary, name: String, content: String, modifier: Modifier = Modifier) {
+    val shown by produceState(content, name, content) {
+        value = withContext(Dispatchers.IO) { if (library.renderFile(name)?.let { app.absentmotion.fonts.uppercaseOnly(it, library.fontIndex(name)) } == true) content.uppercase() else content }
+    }
     Box(modifier, contentAlignment = Alignment.Center) {
-        Text(content, fontFamily = rememberFontFamily(library, name, download = false), color = Am.OnDark, fontSize = 20.sp, maxLines = 1, softWrap = false,
+        Text(shown, fontFamily = rememberFontFamily(library, name, download = false), color = Am.OnDark, fontSize = 20.sp, maxLines = 1, softWrap = false,
             style = TextStyle(platformStyle = app.absentmotion.platform.fontPreviewStyle(), textDirection = androidx.compose.ui.text.style.TextDirection.Content))
     }
 }

@@ -44,6 +44,7 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
+import app.absentmotion.library.AppSettings
 import app.absentmotion.library.openableUri
 import app.absentmotion.ai.AudioCopy
 import app.absentmotion.platform.PlatformFeatures
@@ -284,7 +285,8 @@ object VideoProxies {
         if (done.isFile) kept(key, uri)
         if (done.isFile || failures >= (if (force) Int.MAX_VALUE else ProxyRules.MAX_TRIES)) { settled += uri; return }
         val info = sourceInfo(context, uri)
-        if (PlatformFeatures.desktop && info.hdr || !force && !ProxyRules.needed(info.width, info.height, VideoSources.syncGapUs(context, uri), info.hdr)) { settled += uri; return }
+        val lighter = !force && !info.hdr && min(info.width, info.height) >= ProxyRules.MAX_SHORT_SIDE && AppSettings.lighterPreview(context)
+        if (PlatformFeatures.desktop && info.hdr || !force && !lighter && !ProxyRules.needed(info.width, info.height, VideoSources.syncGapUs(context, uri), info.hdr)) { settled += uri; return }
         if (reuseEarlier(context, File(folder, "${ProxyRules.earlierKey(uri, version)}.mp4"), done, info)) {
             kept(key, uri)
             settled += uri
@@ -292,7 +294,7 @@ object VideoProxies {
             return
         }
         val short = shortSide(context)
-        val needed = ProxyRules.bytes(info.width, info.height, info.fps, info.durationUs, short, force)
+        val needed = ProxyRules.bytes(info.width, info.height, info.fps, info.durationUs, short, force || lighter)
         if (needed > BUDGET_BYTES) { settled += uri; return }
         trim(folder, BUDGET_BYTES - needed)
         if (!ProxyRules.roomFor(folder.usableSpace, needed)) {
@@ -308,9 +310,9 @@ object VideoProxies {
             var shown = 0f
             val progress = { p: Float -> if (p - shown >= 0.01f) { shown = p; making.update { it + (uri to p) } } }
             val finished = if (PlatformFeatures.desktop) {
-                val (width, height) = ProxyRules.size(info.width, info.height, short, force)
+                val (width, height) = ProxyRules.size(info.width, info.height, short, force || lighter)
                 makeProxyOnDesktop(uri, part, width, height, ProxyRules.bitrate(width, height, info.fps), info.durationUs, cancelled, progress)
-            } else transcode(context, uri, part, cancelled, plan = { w, h, fps -> proxyPlan(w, h, fps, short, force) }, rotation = info.rotation, progress = progress)
+            } else transcode(context, uri, part, cancelled, plan = { w, h, fps -> proxyPlan(w, h, fps, short, force || lighter) }, rotation = info.rotation, progress = progress)
             if (!finished || cancelled()) { part.delete(); return }
             if (!ProxyRules.sameFrames(VideoSources.timestamps(context, uri), VideoSources.timestamps(context, Uri.fromFile(part).toString()))) {
                 part.delete()

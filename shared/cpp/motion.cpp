@@ -78,11 +78,29 @@ double Sum120(const LayerEffect& e, const char* name, const Layer& l, double sec
     const Anim* f = Find(e, name);
     const double span = std::round((l.endTime - l.startTime) * 0.12) / 120;
     if (!f || (f->keys.empty() && f->links.empty()) || !(span > 0)) return Integral(e, name, l, seconds, fallback);
-    double sum = 0;
     const long n = std::lround(seconds * 120);
-    for (long k = 0; k <= n; k++) sum += f->get(0, (float)(k / 120.0 / span), fallback) / 120;
-    for (long k = n + 1; k < 0; k++) sum -= f->get(0, (float)(k / 120.0 / span), fallback) / 120;
-    return sum;
+    const long first = n >= 0 ? 0 : n + 1, last = n >= 0 ? n : -1;
+    const auto at = [&](long k) { return (float)(k / 120.0 / span); };
+    const auto value = [&](long k) { return (double)(f->get(0, at(k), fallback) / 120); };
+    long from = first, to = last + 1;
+    double sum = 0;
+    const float head = f->keys.empty() ? 0 : f->keys.front().t, tail = f->keys.empty() ? 0 : std::max(head, f->keys.back().t);
+    if (f->links.empty() && !f->hasLead && !f->keys.empty() && std::isfinite(head) && std::isfinite(tail) && first <= last) {
+        const auto split = [&](long lo, long hi, auto past) {
+            while (lo < hi) {
+                const long mid = lo + (hi - lo) / 2;
+                if (past(at(mid))) hi = mid;
+                else lo = mid + 1;
+            }
+            return lo;
+        };
+        from = split(first, last + 1, [&](float t) { return t > head; });
+        to = split(from, last + 1, [&](float t) { return t > head && t >= tail; });
+        if (from > first) sum += value(first) * (double)(from - first);
+        if (to <= last) sum += value(to) * (double)(last + 1 - to);
+    }
+    for (long k = from; k < to; k++) sum += value(k);
+    return n >= 0 ? sum : -sum;
 }
 
 uint64_t Mix(uint64_t x) {

@@ -17,22 +17,25 @@ internal fun modelFolder(uri: String): File? {
 }
 
 class MediaAccess private constructor(private val filesDir: File?, private val own: List<File> = emptyList()) {
-    fun allows(uri: String): Boolean {
+    fun allows(uri: String): Boolean = allows(uri, app.absentmotion.platform.PlatformFeatures.userFiles)
+
+    private fun allows(uri: String, userFiles: Boolean): Boolean {
         if (filesDir == null) return true
         return when (uri.substringBefore(':', "").lowercase()) {
             "content" -> uri.startsWith("content://", ignoreCase = true) && uri.substring("content://".length).substringBefore('/').isNotEmpty()
-            "file" -> inMediaFolder(filesDir, uri) || own.any { inside(it, uri) } || app.absentmotion.platform.PlatformFeatures.userFiles && !inside(filesDir, uri)
+            "file" -> inMediaFolder(filesDir, uri) || own.any { inside(it, uri) } || userFiles && !inside(filesDir, uri)
             else -> false
         }
     }
 
-    fun defused(uri: String): String = if (filesDir == null || uri.isEmpty() || uri.startsWith(BLOCKED) || allows(uri)) uri else BLOCKED + uri
+    fun defused(uri: String, userFiles: Boolean = app.absentmotion.platform.PlatformFeatures.userFiles): String =
+        if (filesDir == null || uri.isEmpty() || uri.startsWith(BLOCKED) || allows(uri, userFiles)) uri else BLOCKED + uri
 
     fun imported(uri: String): String = if (filesDir != null && (uri.startsWith("content:", ignoreCase = true) || uri.startsWith("file:", ignoreCase = true))) BLOCKED + uri else defused(uri)
 
     fun importedFont(font: String): File? {
         if (filesDir == null || !font.startsWith("imported?")) return null
-        val name = File(font.substringAfter("name=", "").substringBefore('&')).name.takeIf(::safeSegment) ?: return null
+        val name = File(app.absentmotion.fonts.FontName.parse(font).family).name.takeIf(::safeSegment) ?: return null
         return File(filesDir, "fonts/imported/$name").takeIf { it.isFile }
     }
 

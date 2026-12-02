@@ -17,7 +17,7 @@ dependency is added, removed or upgraded, update this file in the same change.
 **Contents**
 
 1. Engine libraries (C and C++): Skia and the libraries it links, whisper.cpp and ggml, RNNoise, ncnn, glslang, the RIFE warp layer, LAME, FFamp with its codec libraries (macOS app: Opus, LAME, mpg123, libvorbis, libogg, OpenAPV, libvpx, dav1d, SVT-AV1, Xvid; Windows and Linux apps: the same plus x264, x265, libde265, vo-aacenc and OpenCORE AMR, and on Linux libmpeg2, libjpeg-turbo and the libva headers; 64-bit Android apps: Xvid), the AppImage runtime (Linux AppImage only), and the video downloader add-on (CPython and yt-dlp, downloaded at run time)
-2. Machine learning models: OpenAI Whisper weights, RIFE and Real-ESRGAN weights, the AI background removal 2.0 model and the DeepFilterNet3 noise reduction weights (all downloaded at run time), the built-in background removal model
+2. Machine learning models: OpenAI Whisper weights, RIFE and Real-ESRGAN weights, the AI background removal 2.0 model, the DeepFilterNet3 noise reduction weights and the MI-GAN and LaMa object removal weights (all downloaded at run time), the built-in background removal model
 3. Kotlin and Compose libraries, including those bundled in the desktop apps (OpenJDK, Compose Desktop, Skiko, kotlinx)
 4. Fonts, icons and effect thumbnails
 5. Appendix: licence texts
@@ -556,6 +556,23 @@ can remove the add-on.
 - Used in: Reduce Noise. The model is **not** part of the app: it is downloaded the first time Reduce Noise runs, after
   the app has shown its size, checked against its SHA-256, and removable in Settings. Without it the app uses RNNoise.
 
+### Remove Object models (MI-GAN and LaMa)
+
+- Version: Light is the MI-GAN `migan_512_places2.pt` checkpoint (SHA-256
+  `1d6087eee0aac8923ad2606be5d8caeb4824d3e4de331995e420c74e124a466a`) of https://github.com/Picsart-AI-Research/MI-GAN at
+  commit `2b793c5ece43f4253e32d4afc257120a5deed6f5`, converted to ncnn (fp16) as `migan-512.param` and `migan-512.bin`.
+  Strong is the LaMa `big-lama` generator from `big-lama.zip` (SHA-256
+  `f1b358ca24093b93a106183b98a3dea6e8ed09f3b43ea7251eb2c81e7b4575f6`, linked from https://github.com/advimman/lama at
+  commit `786f5936b27fb3dacd2b1ad799e4de968ea697e7`), converted to ncnn (fp16) as `big-lama.param` and `big-lama.bin`; for
+  the conversion its Fourier transforms were rewritten as matrix products and its discriminator was left out. Both are
+  published as assets of this repository's `ai-models-7` release.
+- Licence: MI-GAN code and weights MIT (`LICENSE` and `LICENSE-WEIGHTS`, text in appendix A.35); LaMa code and weights
+  Apache-2.0 (text in appendix A.21).
+- Copyright: Copyright (c) 2024 Picsart AI Research (PAIR) (MI-GAN); Copyright 2021 Samsung Research (LaMa).
+- URL: https://github.com/Picsart-AI-Research/MI-GAN and https://github.com/advimman/lama
+- Used in: Remove Object (Light and Strong). The models are **not** part of the app: each is downloaded the first time it
+  is used, after the app has shown its size, checked against its SHA-256, and removable in Settings.
+
 ### Face detection model (built in)
 
 - Version: `shared/assets/faces/face_detection_yunet_2023mar.onnx` (232,589 bytes, SHA-256
@@ -845,9 +862,12 @@ The effect thumbnails (`shared/assets/effects/thumb/*.webp`, 192 x 192 pixels) a
 under CC0 1.0, a public domain dedication (https://creativecommons.org/publicdomain/zero/1.0/), so no credit is required;
 they are listed for the record. The licence of each was checked on 2026-10-19 on the file's Commons page and in its
 metadata (`License`: `cc0`, `Credit`: own work); the script checks it again whenever it downloads a photograph. Only the
-small thumbnails ship; the photographs are not in the repository or the app. Which effect uses which photograph, the crop
-and the effect settings are in `tools/effect_showcase.json`. The green and black backgrounds of the Chroma Key and Luma
-Key thumbnails are drawn by the script.
+small thumbnails and one photograph ship: `shared/assets/effects/sample.webp` (512 x 512 pixels), a crop of "Ara ararauna
+portrait Rhodes" made by `tools/effect_thumbs.py --sample`, on which the app previews added and downloaded effects. The
+other photographs are not in the repository or the app. Which effect uses which photograph, the crop and the effect
+settings are in `tools/effect_showcase.json`. The green and black backgrounds of the Chroma Key and Luma Key thumbnails
+are drawn by the script. The thumbnails of Community effects (in the AbsentMotion Community repository, not in this
+repository or the app) are rendered by `tools/community_thumbs.py` on five of the same photographs.
 
 The pictures of the help (`site/assets/img/*.webp`) are annotated screenshots of the app, made by `tools/help_shots.py`.
 They show four of the photographs below ("Ruby Mountain refected in Diablo Lake", "Sunset rolling waves", "Ara ararauna
@@ -6381,4 +6401,33 @@ FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+~~~~
+
+### A.35 MI-GAN (MIT)
+
+From `LICENSE` and `LICENSE-WEIGHTS` (the same text) of https://github.com/Picsart-AI-Research/MI-GAN at commit
+`2b793c5ece43f4253e32d4afc257120a5deed6f5`.
+
+~~~~text
+MIT License
+
+Copyright (c) 2024 Picsart AI Research (PAIR)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ~~~~

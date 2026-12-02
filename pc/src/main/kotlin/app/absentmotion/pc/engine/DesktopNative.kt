@@ -41,10 +41,15 @@ object DesktopNative {
     }
 
     external fun detectFaces(pixels: IntArray, width: Int, height: Int): FloatArray?
+    external fun subjectLabels(pixels: IntArray, width: Int, height: Int): ByteArray?
     external fun create(): Long
     external fun gpuState(): Int
     external fun useSoftware(on: Boolean)
     external fun gpuLost(handle: Long): Boolean
+    external fun trim(handle: Long)
+    external fun exportPriority(low: Boolean)
+    external fun lowerThread()
+    external fun gpuBytes(handle: Long): Long
     external fun gpuName(): String
     external fun destroy(handle: Long)
     external fun loadEffect(handle: Long, xml: String): String
@@ -86,6 +91,7 @@ object DesktopNative {
     external fun layerOutline(handle: Long, id: Long, timeMs: Double): String?
     external fun shapeIcon(handle: Long, xml: String, size: Int, color: Int): ByteArray?
     external fun ease(easing: String, u: Float): Float
+    external fun fontOpens(data: ByteArray, faces: Int): Boolean
     external fun shapeOutline(scene: String, t: Float, rounded: Boolean): String?
     external fun encodeWebp(rgba: ByteArray, width: Int, height: Int, quality: Int, lossless: Boolean): ByteArray?
     external fun ffampVideoOpen(path: String): Long
@@ -93,6 +99,7 @@ object DesktopNative {
     external fun ffampVideoFrame(handle: Long, video: Long, uri: String, timeUs: Long, exact: Boolean): Int
     external fun ffampVideoFrameLayer(handle: Long, video: Long, uri: String, layer: Long, timeUs: Long, waitMs: Int): Int
     external fun ffampVideoClose(video: Long)
+    external fun ffampFewerFrames(on: Boolean)
     external fun blipTimes(text: String, speed: Float, pause: Float, every: Int): FloatArray
     external fun pickFiles(owner: Long, mode: Int, multiple: Boolean, title: String, name: String, filters: Array<String>): Array<String>?
     external fun exportFolder(root: String): String?

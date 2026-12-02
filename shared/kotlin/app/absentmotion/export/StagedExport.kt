@@ -23,6 +23,12 @@ object StagedExports {
 
     fun store(context: Context, key: String): ExportStore? = app.absentmotion.platform.stagedExportDir(context)?.let { StageStore(context.applicationContext, it, key) }
 
+    fun savedWhere(file: File): String? = File(file.path + ".saved").takeIf { it.isFile }?.readText()
+
+    fun markSaved(file: File, where: String) = File(file.path + ".saved").writeText(where)
+
+    fun savesByItself(screenOpen: Boolean, watched: Boolean): Boolean = !screenOpen || !watched
+
     fun save(context: Context, staged: StagedExport, store: ExportStore): Uri =
         store.save(null, "${staged.name}.${staged.ext}", staged.mime) { out -> staged.file.inputStream().use { it.copyTo(out) } }
 }

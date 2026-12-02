@@ -51,7 +51,7 @@ internal fun videoBytesFrom(file: File, fromUs: Long): Long {
 }
 
 internal fun audioTrackBytes(scene: Scene, s: ExportSettings, hasAudio: Boolean): Long =
-    if (!hasAudio) 0L else (s.audio.bitrateKbps * 1000L / 8.0 * (scene.totalTime + 1) / 1000.0).toLong()
+    if (!hasAudio) 0L else ((if (s.audio.codec == AudioCodec.Pcm) s.audio.sampleRate * s.audio.channels * 2.0 else s.audio.bitrateKbps * 1000L / 8.0) * (scene.totalTime + 1) / 1000.0).toLong()
 
 internal suspend fun measureVideoBytes(engine: EngineThread, scene: Scene, s: ExportSettings, cacheDir: File, hasAudio: Boolean = false): Long {
     val f = s.fixedFormat().let { if (it.interpolation == FrameInterpolation.Ai) it.copy(interpolation = FrameInterpolation.Flow) else it }
@@ -69,7 +69,7 @@ internal suspend fun measureVideoBytes(engine: EngineThread, scene: Scene, s: Ex
         file.delete()
     }
     if (!hasAudio) return video
-    val sound = f.copy(audioFormat = if (f.audio.codec == AudioCodec.Opus) AudioFormat.Ogg else AudioFormat.M4a)
+    val sound = f.copy(audioFormat = when (f.audio.codec) { AudioCodec.Opus -> AudioFormat.Ogg; AudioCodec.Pcm -> AudioFormat.Wav16; AudioCodec.Aac -> AudioFormat.M4a })
     return video + try { measureAudioBytes(sound, (scene.totalTime + 1) * 1000L, { ExportAudio.mixFor?.invoke(scene, f.audio.effectiveRate) }, cacheDir) }
         catch (e: kotlinx.coroutines.CancellationException) { throw e }
         catch (e: Exception) { audioTrackBytes(scene, f, true) }

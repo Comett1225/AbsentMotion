@@ -175,6 +175,9 @@
     <string name="mobile_data_refused">بارگیری نشد: انتخاب کردید از داده همراه استفاده نشود.</string>
     <string name="settings_open_xml">نمایش کارت ورود در فهرست پروژه‌ها</string>
     <string name="settings_vibration">لرزش</string>
+    <string name="settings_scrub_snap">پلی‌هد به نشانک‌ها می‌چسبد</string>
+    <string name="settings_discord_status">نمایش در وضعیت Discord</string>
+    <string name="discord_editing_video">در حال ویرایش یک ویدیو</string>
     <string name="settings_emoji">سبک ایموجی</string>
     <string name="settings_emoji_system">سیستم</string>
     <string name="settings_emoji_android">اندروید</string>
@@ -467,6 +470,7 @@
     <string name="library_err_package_large">بسته بیش از حد بزرگ است (بیشتر از %1$s MB پس از باز شدن)</string>
     <string name="library_err_too_many_files">بسته فایل‌های بیش از حد زیادی دارد (بیشتر از %1$s)</string>
     <string name="library_err_xml_large">این فایل برای باز شدن بیش از حد بزرگ است (بیشتر از 16 MB)</string>
+    <string name="library_err_project_too_large">این پروژه خیلی بزرگ است (بیش از %1$s مگابایت داده پروژه)</string>
     <string name="library_err_media_large">بسته بیش از حد بزرگ است (بیش از %1$s MB رسانه)</string>
     <string name="library_err_not_backup">این فایل پشتیبان AbsentMotion نیست.</string>
     <string name="library_err_backup_project_large">یک پروژه در پشتیبان بیش از حد بزرگ است.</string>
@@ -1317,6 +1321,7 @@
     <string name="layer_tool_ungroup">لغو گروه‌بندی</string>
     <string name="group_leave">خروج از گروه</string>
     <string name="ungroup_loses_style">با لغو گروه‌بندی، افکت‌ها، سرعت، شفافیت و ترکیب خود گروه حذف می‌شوند. لایه‌های آن جا و ظاهرشان را حفظ می‌کنند.</string>
+    <string name="ungroup_mask_above">پس از لغو گروه‌بندی، ماسک برش بالای گروه فقط بالاترین لایهٔ آن را برش می‌دهد.</string>
     <string name="layer_tool_camera_options">گزینه‌های دوربین</string>
     <string name="layer_tool_voice_filters">فیلترهای صدا</string>
     <string name="effects_category_audio">صدا</string>
@@ -1611,6 +1616,7 @@
     <string name="gpu_lost_software">کارت گرافیک دو بار در یک دقیقه پاسخ نداد، پس AbsentMotion تا شروع بعدی بدون آن ترسیم می‌کند (کندتر). به‌روزرسانی درایور گرافیک ممکن است این مشکل را حل کند.</string>
     <string name="speed_reverse">معکوس</string>
     <string name="speed_reverse_remove_ai">پیش از معکوس کردن این کلیپ، نرم‌سازی و بهبود را از آن حذف کنید</string>
+    <string name="speed_reverse_remove_object">پیش از معکوس کردن این کلیپ، «حذف شیء» آن را واگرد کنید</string>
     <string name="speed_seconds">ثانیه</string>
     <string name="speed_reversing">در حال معکوس‌سازی</string>
     <string name="speed_reverse_estimating">در حال محاسبه زمان باقی‌مانده…</string>
@@ -2288,6 +2294,7 @@
     <string name="preview_fast_blur">بلور\nسریع</string>
     <string name="settings_auto_proxies">ساخت پراکسی برای ویدیوهای بزرگ</string>
     <string name="settings_background_preview">پیش‌رندر پیش‌نمایش هنگام بیکاری</string>
+    <string name="settings_lighter_preview">پیش‌نمایش سبک‌تر برای این رایانه</string>
     <string name="settings_proxy_size">اندازهٔ پراکسی</string>
     <string name="settings_delete_proxies">حذف پراکسی‌ها</string>
     <string name="settings_delete_proxies_title">پراکسی‌ها حذف شوند؟</string>
@@ -2756,6 +2763,8 @@
     <string name="desk_update_reason_unknown">دلیل نامشخص</string>
     <string name="desk_update_reason_blocked">به‌روزرسان پیش از پایان متوقف شد؛ ممکن است نرم‌افزار امنیتی مانند Windows Defender آن را مسدود کرده باشد</string>
     <string name="desk_update_reason_locked">فایل‌های برنامه هنوز در حال استفاده بودند</string>
+    <string name="desk_update_reason_locked_by">فایل‌های برنامه هنوز در حال استفاده توسط %1$s بودند</string>
+    <string name="desk_update_reason_security">امنیت ویندوز یا آنتی‌ویروس دیگری یکی از فایل‌های آن را حذف یا مسدود کرده است؛ آن را در سابقه محافظت امنیت ویندوز مجاز کنید و دوباره امتحان کنید</string>
     <string name="desk_update_reason_space">فضای دیسک کافی نبود</string>
     <string name="desk_update_reason_payload">فایل به‌روزرسانی موجود نبود یا آسیب دیده بود</string>
     <string name="desk_update_reason_old">نسخه قدیمی حذف نشد</string>
@@ -2772,6 +2781,7 @@
     <string name="desk_menu_cut_layer">برش لایه</string>
     <string name="desk_menu_copy_layer">کپی لایه</string>
     <string name="desk_menu_paste_layer">چسباندن لایه</string>
+    <string name="paste_no_media">کلیپ‌بورد هیچ تصویر یا ویدیویی ندارد.</string>
     <string name="desk_menu_zoom_in">بزرگ‌نمایی</string>
     <string name="desk_menu_zoom_out">کوچک‌نمایی</string>
     <string name="desk_menu_actual_size">اندازه واقعی</string>
@@ -3046,4 +3056,21 @@
     <string name="send_help_linux">مطمئن شوید هر دو دستگاه روی یک Wi-Fi هستند و هیچ دیوار آتشی AbsentMotion را مسدود نمی‌کند.</string>
     <string name="send_open_mac">باز کردن تنظیمات سیستم</string>
     <string name="send_open_windows">باز کردن امنیت Windows</string>
+    <string name="ai_remove_object">حذف شیء</string>
+    <string name="ai_model_remove_light">مدل حذف شیء (سبک)</string>
+    <string name="ai_model_remove_strong">مدل حذف شیء (قوی)</string>
+    <string name="remove_light">سبک</string>
+    <string name="remove_light_hint">سریع. برای چیزهای کوچک خوب است. یک‌بار %1$s دانلود می‌شود.</string>
+    <string name="remove_strong">قوی</string>
+    <string name="remove_strong_hint">بهترین پرکردن برای ناحیه‌های بزرگ، اما کندتر. یک‌بار %1$s دانلود می‌شود.</string>
+    <string name="remove_tap">ضربه</string>
+    <string name="remove_brush">قلم‌مو</string>
+    <string name="remove_hint_tap">روی شخص یا چیزی که باید حذف شود ضربه بزنید.</string>
+    <string name="remove_hint_brush">روی چیزی که باید حذف شود رنگ بزنید.</string>
+    <string name="remove_grow">گسترش</string>
+    <string name="remove_clear">پاک کردن</string>
+    <string name="remove_finding">در حال یافتن آنچه باید حذف شود…</string>
+    <string name="remove_filling">در حال پر کردن پس‌زمینه…</string>
+    <string name="remove_nothing">چیزی برای حذف انتخاب نشده</string>
+    <string name="remove_saving">در حال ذخیره تصویر…</string>
 </resources>

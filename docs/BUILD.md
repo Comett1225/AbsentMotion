@@ -285,7 +285,7 @@ type 2 runtime; every download is checked against its SHA-256. Use it on a Mac w
         FFAMP_DEPS=/src/<FFamp libraries> ./gradlew -p pc test createDistributable packageDeb &&
         linux/package.sh <version>'
 
-`linux/skia.sh` builds Skia with `linux/skia-args.gn` (Ganesh and Vulkan, no OpenGL, fontconfig, Skia's own FreeType) into
+`linux/skia.sh` builds Skia with `linux/skia-args.gn` (Ganesh with Vulkan and OpenGL, fontconfig, Skia's own FreeType) into
 `third_party/skia/out/linux-arm64` or `out/linux-x64` (about 175 MB; about 25 minutes in Docker on an Apple-silicon Mac).
 It needs the pinned Skia source with its dependencies, as `tools/build_skia.sh` leaves `third_party/skia` (or
 any such checkout through `SKIA_DIR`), and applies the patches in `tools/skia-patches` the same way that script does (the
@@ -338,7 +338,8 @@ restart. It saves the open project, closes, replaces itself and opens again. Not
 
 | System | Installed by | What the update installs | How it is applied |
 |---|---|---|---|
-| Windows | per-user MSI | `AbsentMotion-<v>-windows-x64.msi` | a hidden PowerShell script waits for the app to exit, runs `msiexec /i ... INSTALLDIR=<current folder> /passive /norestart` (a major upgrade otherwise moves a custom install back to the default folder), then starts the launcher, found through the Uninstall entry if the old path is gone |
+| Windows | the setup (`-windows-x64-setup.exe`) | `AbsentMotion-<v>-windows-x64.ampack` | a copy of the installed `AbsentMotionSetup.exe` runs with `--update`: it unpacks and checks the new version next to the app, waits for the app to close, swaps the folders and opens the app again (`windows/README.md`) |
+| Windows, installed from an MSI (5.4.3 and older) | per-user MSI | from 5.3: `AbsentMotion-<v>-windows-x64-setup.exe`; 5.0.3 to 5.2.3: `AbsentMotion-<v>-windows-x64.msi` | from 5.3 the downloaded setup runs with `--update` and moves the install off Windows Installer; 5.0.3 to 5.2.3 run a hidden PowerShell script with `msiexec /i ... INSTALLDIR=<current folder> /passive /norestart`, which is why a release still carries the MSI |
 | macOS | DMG, app in a user-writable folder | `AbsentMotion-<v>-macos-<arch>-update.zip` (the signed `.app`, made with `ditto -c -k --keepParent`) | the app is unpacked next to the installed one, checked with `codesign --verify`, then a shell script swaps the folders and runs `open` |
 | Linux, user install (`install.sh`) | `.tar.gz` | `AbsentMotion-<v>-linux-<arch>.tar.gz` | the folder `~/.local/opt/absentmotion` is swapped and `install.sh` refreshes the menu entry |
 | Linux AppImage | `.AppImage` | `AbsentMotion-<v>-linux-<arch>.AppImage` | the file is replaced in place |
@@ -362,7 +363,7 @@ java tools/UpdateSign.java manifest <version> <min-updater> <private-key-file> <
 java tools/UpdateSign.java verify <out-dir>/update-manifest.json <out-dir>/update-manifest.json.sig <public-key-file>
 ```
 
-Run `manifest` last, after every desktop file of the release is final (the MSI, both macOS update zips and both DMGs, the `.deb`s,
+Run `manifest` last, after every desktop file of the release is final (the Windows setup, `.ampack` and MSI, both macOS update zips and both DMGs, the `.deb`s,
 AppImages and tarballs; a file that is missing from the list cannot be downloaded by the app), and upload both output files with the release. Key rotation: ship an app with both public keys in `UPDATE_KEYS`,
 sign with the new key once most users have it.
 

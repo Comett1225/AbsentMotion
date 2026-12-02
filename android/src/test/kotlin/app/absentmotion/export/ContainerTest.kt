@@ -185,6 +185,15 @@ class ContainerTest {
         assertEquals(80_000_000L, plain.preRollNs)
     }
 
+    @Test fun phonesWithFfampWriteEveryMovThroughIt() {
+        val mov = ExportSettings(1080, 30, container = Container.Mov)
+        assertTrue(ffampWritesMov(mov, hasAudio = true, ffamp = true))
+        assertTrue(ffampWritesMov(mov, hasAudio = false, ffamp = true))
+        assertTrue(ffampWritesMov(mov.copy(audio = AudioSettings(AudioCodec.Pcm)), hasAudio = true, ffamp = true))
+        assertFalse(ffampWritesMov(mov, hasAudio = true, ffamp = false))
+        assertFalse(ffampWritesMov(ExportSettings(1080, 30), hasAudio = true, ffamp = true))
+    }
+
     @Test fun quickTimeBrandReplacesEveryBrand() {
         val ftyp = hex("00000018" + "66747970" + "6d703432" + "00000000" + "69736f6d" + "6d703432") + hex("0000000866726565")
         val patched = quickTimeBrands(ftyp)!!
@@ -249,7 +258,7 @@ class ContainerTest {
         assertEquals(128, restored.audio.bitrateKbps)
         assertEquals(30, restored.fps)
         assertEquals(Container.Mov, restored.container)
-        assertEquals(AudioCodec.Aac, restored.audio.codec)
+        assertEquals(AudioCodec.Pcm, restored.audio.codec)
     }
 
     @Test fun aVideoExportUsesTheProjectsFrameRateAndAtMostItsResolution() {
@@ -271,7 +280,7 @@ class ContainerTest {
     @Test fun aacTimestampsFollowTheSampleRate() {
         val times = AacTimestamps(2048, 48000)
         assertEquals(0L, times.map(42_666))
-        assertEquals(21_334L, times.map(64_000))
+        assertEquals(21_333L, times.map(64_000))
         assertEquals(48000L * 2 + 2048, aacInputFrames(2_000_000, 2048, 48000))
     }
 }

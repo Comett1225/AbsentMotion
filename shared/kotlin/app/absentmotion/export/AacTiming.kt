@@ -1,5 +1,7 @@
 package app.absentmotion.export
 
+internal const val AacFrameSamples = 1024
+
 internal fun aacDelayFrames(reported: Int?): Int = reported?.takeIf { it >= 0 } ?: 2048
 internal fun aacInputFrames(contentUs: Long, delayFrames: Int, rate: Int = ExportAudio.SAMPLE_RATE): Long =
     contentUs * rate / 1_000_000 + delayFrames.coerceAtLeast(0)
@@ -11,12 +13,12 @@ internal class AacTimestamps(
     private val rate: Int = ExportAudio.SAMPLE_RATE,
     private val negative: Boolean = true,
 ) {
-    private var alreadyAligned: Boolean? = null
+    private var firstFrame: Long? = null
+    private var packets = 0L
 
     fun map(ptsUs: Long): Long? {
-        if (alreadyAligned == null) alreadyAligned = ptsUs < 0
-        val shifted = ptsUs - if (alreadyAligned == true) 0 else delayFrames * 1_000_000L / rate
-        val aligned = if (shifted < 0 && shifted >= -1_000_000.0 / rate) 0 else shifted
-        return aligned.takeIf { negative || it >= 0 }
+        val start = firstFrame ?: (Math.round(ptsUs * rate / 1e6) - if (ptsUs < 0) 0 else delayFrames).also { firstFrame = it }
+        val frame = start + AacFrameSamples * packets++
+        return Math.round(frame * 1e6 / rate).takeIf { negative || it >= 0 }
     }
 }

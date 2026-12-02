@@ -45,6 +45,7 @@ import app.absentmotion.editor.endShifts
 import app.absentmotion.model.cutBetween
 import app.absentmotion.model.shownName
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -323,7 +324,7 @@ internal fun MultiBar(state: EditorState, modifier: Modifier) {
     BoxWithConstraints(modifier.padding(6.dp)) {
     val cell = minOf(40.dp, maxWidth / 8.7f)
     Row(Modifier.fillMaxSize().clip(RoundedCornerShape(3.dp)).background(Am.PanelInset), verticalAlignment = Alignment.CenterVertically) {
-        val end = layers.isNotEmpty() && state.timeMs >= layers.maxOf { it.endTime }
+        val end by remember(state, layers) { derivedStateOf { layers.isNotEmpty() && state.timeMs >= layers.maxOf { it.endTime } } }
         val context = LocalContext.current
         val copied = EffectClipboard.effects
         var moreMenu by remember { mutableStateOf(false) }
@@ -376,11 +377,13 @@ internal fun MultiBar(state: EditorState, modifier: Modifier) {
         BarButton(if (end) ChromeIcons.SkipForward else ChromeIcons.SkipBack, stringResource(if (end) R.string.structure_move_ends else R.string.structure_move_starts), Modifier.width(cell).fillMaxHeight(), layers.isNotEmpty()) {
             state.moveClipEdges(end, false)
         }
-        BarButton(PanelIcons.TrimLeft, stringResource(R.string.a11y_trim_start), Modifier.width(cell).fillMaxHeight(), layers.any { state.scene.trimStartAt(it, state.frame) != null }) { state.trimChosen(true) }
-        BarButton(PanelIcons.Split, stringResource(R.string.timeline_split), Modifier.width(cell).fillMaxHeight(), layers.any { state.scene.canSplitAt(it, state.frame) }) { state.split() }
-        val shifts = remember(state.scene, ids, state.frame) { state.scene.endShifts(ids, state.frame, state.sampleMs) }
-        val grows = shifts.any { it > 0 }
-        BarButton(PanelIcons.TrimRight, stringResource(if (grows) R.string.a11y_extend_end else R.string.a11y_trim_end), Modifier.width(cell).fillMaxHeight(), shifts.any { it != 0 }) { state.endChosenAtPlayhead() }
+        val trims by remember(state, layers) { derivedStateOf { layers.any { state.scene.trimStartAt(it, state.frame) != null } } }
+        val splits by remember(state, layers) { derivedStateOf { layers.any { state.scene.canSplitAt(it, state.frame) } } }
+        BarButton(PanelIcons.TrimLeft, stringResource(R.string.a11y_trim_start), Modifier.width(cell).fillMaxHeight(), trims) { state.trimChosen(true) }
+        BarButton(PanelIcons.Split, stringResource(R.string.timeline_split), Modifier.width(cell).fillMaxHeight(), splits) { state.split() }
+        val shifts by remember(state, ids) { derivedStateOf { state.scene.endShifts(ids, state.frame, state.sampleMs).let { s -> s.any { it > 0 } to s.any { it != 0 } } } }
+        val (grows, ends) = shifts
+        BarButton(PanelIcons.TrimRight, stringResource(if (grows) R.string.a11y_extend_end else R.string.a11y_trim_end), Modifier.width(cell).fillMaxHeight(), ends) { state.endChosenAtPlayhead() }
         Spacer(Modifier.weight(1f))
         BarButton(ChromeIcons.Transition, stringResource(R.string.transition_add_between), Modifier.width(cell).fillMaxHeight().alpha(if (cuts.isNotEmpty()) 1f else DimAlpha)) {
             if (cuts.isNotEmpty()) { state.playing = false; transition = cuts }

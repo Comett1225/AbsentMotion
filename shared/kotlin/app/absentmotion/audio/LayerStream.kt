@@ -245,7 +245,7 @@ internal class LayerStream(val uri: String, startMs: Double, val loopMs: Double?
 
     fun mix(
         dst: FloatArray, from: Int, to: Int, posMs: Double, stepMs: Double, g0: Float, g1: Float, quality: Int,
-        clipMs0: Double, dtMs: Double, clipLenMs: Double, waitUntil: Long = 0, keepPitch: Boolean = false,
+        clipMs0: Double, dtMs: Double, clipLenMs: Double, waitUntil: Long = 0, pitchMs: Double = 0.0,
     ): Boolean {
         val r = rate
         val count = to - from
@@ -256,7 +256,7 @@ internal class LayerStream(val uri: String, startMs: Double, val loopMs: Double?
         }
         val pos0 = posMs * r / 1000.0
         val step = stepMs * r / 1000.0
-        voice.begin(pos0, step, count, if (keepPitch) dtMs * r / 1000.0 else 0.0)
+        voice.begin(pos0, step, count, pitchMs * r / 1000.0)
         val ok = lock.withLock {
             keepFrom = voice.base - KEEP
             changed.signalAll()
@@ -312,11 +312,11 @@ internal class LayerStream(val uri: String, startMs: Double, val loopMs: Double?
 internal fun List<AudioClip>.audibleAfter(startMs: Double, sound: (String) -> Boolean?): Boolean = any { it.endMs > startMs && sound(it.uri) != false }
 
 internal fun mixStreams(
-    clips: List<AudioClip>, out: FloatArray, frames: Int, t0: Double, rate: Int, quality: Int, rack: FxRack,
+    clips: List<AudioClip>, out: FloatArray, frames: Int, t0: Double, rate: Int, quality: Int, rack: FxRack, speed: Double = 1.0,
     stream: (AudioClip) -> LayerStream?,
 ) {
     java.util.Arrays.fill(out, 0, 2 * frames, 0f)
-    val dt = 1000.0 / rate
+    val dt = 1000.0 * speed / rate
     val waitUntil = System.nanoTime() + 4_000_000L
     for (clip in clips) {
         stream(clip)?.let { clip.resolveDuration(it.durationUs) }
@@ -328,7 +328,7 @@ internal fun mixStreams(
             next = span.to
             val source = stream(clip) ?: break
             if (!span.inMedia) { source.restart(); continue }
-            if (source.mix(dst, span.from, span.to, span.pos, span.step, span.g0, span.g1, quality, span.clipMs0, dt, span.lengthMs, waitUntil, clip.keepPitch)) rendered = true
+            if (source.mix(dst, span.from, span.to, span.pos, span.step, span.g0, span.g1, quality, span.clipMs0, dt, span.lengthMs, waitUntil, if (clip.keepPitch) 1000.0 / rate else 0.0)) rendered = true
         }
         rack.finish(clip, out, frames, rendered)
     }

@@ -50,6 +50,7 @@ internal object AiNative {
     external fun nativeClose(handle: Long)
     external fun nativeUpscale(handle: Long, input: IntArray, width: Int, height: Int, netScale: Int, outScale: Int, tile: Int, overlap: Int, output: IntArray): Int
     external fun nativeCutout(handle: Long, bitmap: Bitmap, size: Int): Int
+    external fun nativeInpaint(handle: Long, pixels: IntArray, mask: ByteArray, width: Int, height: Int, output: IntArray): Int
     external fun nativeInterpolate(handle: Long, first: IntArray, second: IntArray, width: Int, height: Int, t: Float, padding: Int, maxPixels: Int, output: IntArray): Int
 }
 
@@ -71,6 +72,11 @@ internal class AiNet private constructor(private val handle: Long, private val g
     suspend fun interpolate(first: IntArray, second: IntArray, width: Int, height: Int, t: Float, padding: Int, maxPixels: Int = Int.MAX_VALUE,
                             output: IntArray = IntArray(width * height)): IntArray {
         checkResult(blocking { AiNative.nativeInterpolate(handle, first, second, width, height, t, padding, maxPixels, output) })
+        return output
+    }
+
+    suspend fun inpaint(pixels: IntArray, mask: ByteArray, width: Int, height: Int, output: IntArray = IntArray(width * height)): IntArray {
+        checkResult(blocking { AiNative.nativeInpaint(handle, pixels, mask, width, height, output) })
         return output
     }
 

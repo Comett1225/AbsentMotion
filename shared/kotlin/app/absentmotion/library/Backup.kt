@@ -3,6 +3,10 @@ package app.absentmotion.library
 import app.absentmotion.platform.drain
 import app.absentmotion.platform.readAtMost
 import app.absentmotion.R
+import app.absentmotion.fonts.FontImportError
+import app.absentmotion.fonts.MAX_FONT_BYTES
+import app.absentmotion.fonts.checkedFont
+import app.absentmotion.fonts.FontName
 import app.absentmotion.i18n.txt
 import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
@@ -108,7 +112,8 @@ object Backup {
             val moved = moved(text)
             val node = runCatching { Scene.parse(moved).node }.getOrNull() ?: return moved
             val links = renamed.entries.associate { (old, new) -> store.linkOf(old) to store.linkOf(new) }
-            val defused = (if (defuse) node.mapMediaUris(access::defused) else node).mapLinks { links[it] ?: it }.mapFonts(fonts)
+            val userLinks = app.absentmotion.platform.PlatformFeatures.userFiles && oldRoot == rootUri(root)
+            val defused = (if (defuse) node.mapMediaUris { access.defused(it, userLinks) } else node).mapLinks { links[it] ?: it }.mapFonts(fonts)
             return if (defused == node) moved else Scene(defused).toXml()
         }
         fun freshId(id: String): String =
@@ -144,7 +149,7 @@ object Backup {
             } while (changed)
             val nodes = unsure.mapValues { (_, text) -> runCatching { Scene.parse(text.readText()).node }.getOrNull() }
             val open = if (final) HashSet() else nodes.filterValues { node ->
-                node?.values("font")?.any { font -> font.removePrefix("imported?name=").let { it != font && safeSegment(it) && File(root, "fonts/imported/$it").exists() } } == true
+                node?.values("font")?.any { font -> FontName.parse(font).takeIf { it.source == "imported" }?.family?.let { safeSegment(it) && File(root, "fonts/imported/$it").exists() } == true } == true
             }.keys.toHashSet()
             do {
                 val links = open.map(store::linkOf).toSet()
@@ -235,9 +240,13 @@ object Backup {
                         texts += place
                         writeAtomically(place, content)
                     } else {
+                        val checked = if (font) {
+                            val bytes = input.readAtMost(MAX_FONT_BYTES + 1).takeIf { it.size <= MAX_FONT_BYTES } ?: return
+                            try { checkedFont(bytes).first } catch (e: FontImportError) { return }
+                        } else null
                         val part = File(target.parentFile, target.name + ".part")
                         try {
-                            part.outputStream().use { input.copyTo(it); it.fd.sync() }
+                            part.outputStream().use { if (checked != null) it.write(checked) else input.copyTo(it); it.fd.sync() }
                             var place = target
                             if (font && target.exists()) {
                                 if (target.length() == part.length() && target.readBytes().contentEquals(part.readBytes())) {
@@ -246,6 +255,7 @@ object Backup {
                                 }
                                 place = generateSequence(1) { it + 1 }.map { File(target.parentFile, "${target.nameWithoutExtension}-$it.${target.extension}") }.first { !it.exists() }
                                 fonts["imported?name=${target.name}"] = "imported?name=${place.name}"
+                                fonts[FontName("imported", target.name).xml] = FontName("imported", place.name).xml
                             }
                             if (!part.renameTo(place)) throw java.io.IOException("Cannot restore ${place.name}")
                             created += place
@@ -266,7 +276,7 @@ object Backup {
                         val id = parts[1].removeSuffix(".xml")
                         if (!scenes.add(id)) throw ImportFailed(txt(R.string.library_err_backup_changed))
                         val text = readText(body)
-                        if (!ProjectId.matches(id) || runCatching { XmlNode.parse(text.removePrefix("\uFEFF"), XmlNode.IMPORT_NODES) }.getOrNull().let { it == null || Importer.checkScene(it) != null }) rejected += id
+                        if (!ProjectId.matches(id) || runCatching { XmlNode.parse(text.removePrefix("\uFEFF"), XmlNode.PROJECT_NODES) }.getOrNull().let { it == null || Importer.checkScene(it) != null }) rejected += id
                         else {
                             val file = File.createTempFile("restore-", ".part", projects).also { staged += it }
                             file.writeText(text)

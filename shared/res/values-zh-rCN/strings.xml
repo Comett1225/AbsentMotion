@@ -175,6 +175,9 @@
     <string name="mobile_data_refused">未下载：你选择了不使用移动数据。</string>
     <string name="settings_open_xml">在项目列表中显示导入卡片</string>
     <string name="settings_vibration">振动</string>
+    <string name="settings_scrub_snap">播放头吸附到书签</string>
+    <string name="settings_discord_status">在 Discord 状态中显示</string>
+    <string name="discord_editing_video">正在编辑视频</string>
     <string name="settings_emoji">表情符号样式</string>
     <string name="settings_emoji_system">系统</string>
     <string name="settings_emoji_android">Android</string>
@@ -467,6 +470,7 @@
     <string name="library_err_package_large">包过大（解压后超过 %1$s MB）</string>
     <string name="library_err_too_many_files">包中的文件过多（超过 %1$s）</string>
     <string name="library_err_xml_large">此文件过大，无法打开（超过16 MB）</string>
+    <string name="library_err_project_too_large">此项目过大（项目数据超过 %1$s MB）</string>
     <string name="library_err_media_large">包过大（媒体超过 %1$s MB）</string>
     <string name="library_err_not_backup">此文件不是AbsentMotion备份。</string>
     <string name="library_err_backup_project_large">备份中的某个项目过大。</string>
@@ -1299,6 +1303,7 @@
     <string name="layer_tool_ungroup">取消编组</string>
     <string name="group_leave">退出组</string>
     <string name="ungroup_loses_style">取消编组会移除组自身的特效、速度、不透明度和混合模式。组内图层的位置和外观保持不变。</string>
+    <string name="ungroup_mask_above">取消编组后，编组上方的剪切蒙版只会剪切其最上层。</string>
     <string name="layer_tool_camera_options">相机选项</string>
     <string name="layer_tool_voice_filters">人声滤镜</string>
     <string name="effects_category_audio">音频</string>
@@ -1588,6 +1593,7 @@
     <string name="gpu_lost_software">一分钟内显卡两次停止响应，因此 AbsentMotion 在下次启动前不使用显卡绘制（较慢）。更新显卡驱动程序可能会解决此问题。</string>
     <string name="speed_reverse">倒放</string>
     <string name="speed_reverse_remove_ai">请先移除此片段的流畅处理和增强，再进行倒放</string>
+    <string name="speed_reverse_remove_object">倒放前，请先撤销此片段上的“移除对象”</string>
     <string name="speed_seconds">秒</string>
     <string name="speed_reversing">正在倒放</string>
     <string name="speed_reverse_estimating">正在估算剩余时间…</string>
@@ -2258,6 +2264,7 @@
     <string name="preview_fast_blur">快速\n模糊</string>
     <string name="settings_auto_proxies">为大视频生成代理文件</string>
     <string name="settings_background_preview">空闲时预渲染预览</string>
+    <string name="settings_lighter_preview">此电脑使用较轻量的预览</string>
     <string name="settings_proxy_size">代理文件大小</string>
     <string name="settings_delete_proxies">删除代理文件</string>
     <string name="settings_delete_proxies_title">删除代理文件？</string>
@@ -2720,6 +2727,8 @@
     <string name="desk_update_reason_unknown">原因未知</string>
     <string name="desk_update_reason_blocked">更新程序在完成前停止了；可能是Windows Defender等安全软件将其阻止</string>
     <string name="desk_update_reason_locked">App的文件仍在使用中</string>
+    <string name="desk_update_reason_locked_by">App的文件仍在被%1$s使用中</string>
+    <string name="desk_update_reason_security">Windows 安全中心或其他杀毒软件删除或阻止了其中一个文件；请在 Windows 安全中心的“保护历史记录”中允许，然后重试</string>
     <string name="desk_update_reason_space">磁盘空间不足</string>
     <string name="desk_update_reason_payload">更新文件丢失或已损坏</string>
     <string name="desk_update_reason_old">无法移除旧版本</string>
@@ -2736,6 +2745,7 @@
     <string name="desk_menu_cut_layer">剪切图层</string>
     <string name="desk_menu_copy_layer">复制图层</string>
     <string name="desk_menu_paste_layer">粘贴图层</string>
+    <string name="paste_no_media">剪贴板中没有图片或视频。</string>
     <string name="desk_menu_zoom_in">放大</string>
     <string name="desk_menu_zoom_out">缩小</string>
     <string name="desk_menu_actual_size">实际大小</string>
@@ -3003,4 +3013,21 @@
     <string name="send_help_linux">请确认两台设备在同一个 Wi-Fi 上，并且没有防火墙阻止 AbsentMotion。</string>
     <string name="send_open_mac">打开系统设置</string>
     <string name="send_open_windows">打开 Windows 安全中心</string>
+    <string name="ai_remove_object">移除对象</string>
+    <string name="ai_model_remove_light">移除对象模型（轻量）</string>
+    <string name="ai_model_remove_strong">移除对象模型（强力）</string>
+    <string name="remove_light">轻量</string>
+    <string name="remove_light_hint">速度快，适合小物体。首次需下载 %1$s。</string>
+    <string name="remove_strong">强力</string>
+    <string name="remove_strong_hint">大面积填充效果最好，但速度较慢。首次需下载 %1$s。</string>
+    <string name="remove_tap">点按</string>
+    <string name="remove_brush">画笔</string>
+    <string name="remove_hint_tap">点按要移除的人或物。</string>
+    <string name="remove_hint_brush">在要移除的部分上涂抹。</string>
+    <string name="remove_grow">扩展</string>
+    <string name="remove_clear">清除</string>
+    <string name="remove_finding">正在查找要移除的内容…</string>
+    <string name="remove_filling">正在填充背景…</string>
+    <string name="remove_nothing">未选择要移除的内容</string>
+    <string name="remove_saving">正在保存图片…</string>
 </resources>

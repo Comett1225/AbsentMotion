@@ -175,6 +175,9 @@
     <string name="mobile_data_refused">Non téléchargé : vous avez choisi de ne pas utiliser les données mobiles.</string>
     <string name="settings_open_xml">Afficher la carte d’importation dans la liste des projets</string>
     <string name="settings_vibration">Vibration</string>
+    <string name="settings_scrub_snap">La tête de lecture s\'accroche aux repères</string>
+    <string name="settings_discord_status">Afficher dans le statut Discord</string>
+    <string name="discord_editing_video">Montage d’une vidéo</string>
     <string name="settings_emoji">Style des émojis</string>
     <string name="settings_emoji_system">Système</string>
     <string name="settings_emoji_android">Android</string>
@@ -467,6 +470,7 @@
     <string name="library_err_package_large">Le paquet est trop volumineux (plus de %1$s MB après décompression)</string>
     <string name="library_err_too_many_files">Le paquet contient trop de fichiers (plus de %1$s)</string>
     <string name="library_err_xml_large">Ce fichier est trop volumineux pour être ouvert (plus de 16 MB)</string>
+    <string name="library_err_project_too_large">Ce projet est trop volumineux (plus de %1$s Mo de données de projet)</string>
     <string name="library_err_media_large">Le paquet est trop volumineux (plus de %1$s MB de médias)</string>
     <string name="library_err_not_backup">Ce fichier n’est pas une sauvegarde AbsentMotion.</string>
     <string name="library_err_backup_project_large">Un projet de la sauvegarde est trop volumineux.</string>
@@ -1335,6 +1339,7 @@
     <string name="layer_tool_ungroup">Dissocier</string>
     <string name="group_leave">Quitter le groupe</string>
     <string name="ungroup_loses_style">La dissociation supprime les effets, la vitesse, l’opacité et le mode de fusion du groupe. Ses calques conservent leur position et leur apparence.</string>
+    <string name="ungroup_mask_above">Après le dégroupage, le masque d’écrêtage au-dessus du groupe n’écrête que son calque du haut.</string>
     <string name="layer_tool_camera_options">Options de caméra</string>
     <string name="layer_tool_voice_filters">Filtres vocaux</string>
     <string name="effects_category_audio">Audio</string>
@@ -1634,6 +1639,7 @@
     <string name="gpu_lost_software">La carte graphique a cessé de répondre deux fois en une minute, AbsentMotion dessine donc sans elle jusqu’au prochain démarrage (plus lent). Mettre à jour le pilote graphique peut régler le problème.</string>
     <string name="speed_reverse">Inverser</string>
     <string name="speed_reverse_remove_ai">Retirez Fluidifier et Améliorer de ce clip avant de l’inverser</string>
+    <string name="speed_reverse_remove_object">Annulez « Supprimer l’objet » sur ce clip avant de l’inverser</string>
     <string name="speed_seconds">Secondes</string>
     <string name="speed_reversing">Inversion</string>
     <string name="speed_reverse_estimating">Estimation du temps restant…</string>
@@ -2318,6 +2324,7 @@
     <string name="preview_fast_blur">Flou\nrapide</string>
     <string name="settings_auto_proxies">Créer des proxys pour les grandes vidéos</string>
     <string name="settings_background_preview">Précalculer l’aperçu pendant les pauses</string>
+    <string name="settings_lighter_preview">Aperçu allégé pour cet ordinateur</string>
     <string name="settings_proxy_size">Taille des proxys</string>
     <string name="settings_delete_proxies">Supprimer les proxys</string>
     <string name="settings_delete_proxies_title">Supprimer les proxys ?</string>
@@ -2792,6 +2799,8 @@
     <string name="desk_update_reason_unknown">raison inconnue</string>
     <string name="desk_update_reason_blocked">le programme de mise à jour s’est arrêté avant la fin ; un logiciel de sécurité comme Windows Defender l’a peut-être bloqué</string>
     <string name="desk_update_reason_locked">des fichiers de l’app étaient encore utilisés</string>
+    <string name="desk_update_reason_locked_by">des fichiers de l’app étaient encore utilisés par %1$s</string>
+    <string name="desk_update_reason_security">Sécurité Windows ou un autre antivirus a supprimé ou bloqué l’un de ses fichiers ; autorisez-le dans Historique de protection de Sécurité Windows, puis réessayez</string>
     <string name="desk_update_reason_space">il n’y avait pas assez d’espace disque</string>
     <string name="desk_update_reason_payload">le fichier de mise à jour était absent ou endommagé</string>
     <string name="desk_update_reason_old">l’ancienne version n’a pas pu être supprimée</string>
@@ -2808,6 +2817,7 @@
     <string name="desk_menu_cut_layer">Couper le calque</string>
     <string name="desk_menu_copy_layer">Copier le calque</string>
     <string name="desk_menu_paste_layer">Coller le calque</string>
+    <string name="paste_no_media">Le presse-papiers ne contient ni image ni vidéo.</string>
     <string name="desk_menu_zoom_in">Zoom avant</string>
     <string name="desk_menu_zoom_out">Zoom arrière</string>
     <string name="desk_menu_actual_size">Taille réelle</string>
@@ -3089,4 +3099,21 @@
     <string name="send_help_linux">Vérifiez que les deux appareils sont sur le même Wi-Fi et qu’aucun pare-feu ne bloque AbsentMotion.</string>
     <string name="send_open_mac">Ouvrir Réglages Système</string>
     <string name="send_open_windows">Ouvrir Sécurité Windows</string>
+    <string name="ai_remove_object">Supprimer l’objet</string>
+    <string name="ai_model_remove_light">Modèle de suppression d’objet (Léger)</string>
+    <string name="ai_model_remove_strong">Modèle de suppression d’objet (Puissant)</string>
+    <string name="remove_light">Léger</string>
+    <string name="remove_light_hint">Rapide. Idéal pour les petits éléments. Télécharge %1$s une fois.</string>
+    <string name="remove_strong">Puissant</string>
+    <string name="remove_strong_hint">Meilleur remplissage pour les grandes zones, mais plus lent. Télécharge %1$s une fois.</string>
+    <string name="remove_tap">Toucher</string>
+    <string name="remove_brush">Pinceau</string>
+    <string name="remove_hint_tap">Touchez la personne ou l’objet à supprimer.</string>
+    <string name="remove_hint_brush">Peignez ce que vous voulez supprimer.</string>
+    <string name="remove_grow">Agrandir</string>
+    <string name="remove_clear">Effacer</string>
+    <string name="remove_finding">Recherche de ce à supprimer…</string>
+    <string name="remove_filling">Remplissage de l’arrière-plan…</string>
+    <string name="remove_nothing">Aucun élément sélectionné à supprimer</string>
+    <string name="remove_saving">Enregistrement de l’image…</string>
 </resources>

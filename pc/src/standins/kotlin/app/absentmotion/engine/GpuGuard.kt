@@ -1,5 +1,7 @@
 package app.absentmotion.engine
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import app.absentmotion.R
 import app.absentmotion.pc.engine.DesktopNative
 import java.io.File
@@ -12,6 +14,20 @@ object GpuGuard {
     @Volatile private var pending: CompletableFuture<Boolean?>? = null
     @Volatile var software = false
         private set
+    @Volatile var processorOnly = false
+        private set
+    var noGpu by androidx.compose.runtime.mutableStateOf(System.getenv("AM_SOFTWARE_RENDER") != null)
+        private set
+
+    @Synchronized fun useProcessor(on: Boolean) {
+        processorOnly = on
+        if (on) noGpu = true
+        DesktopNative.useSoftware(on)
+    }
+
+    fun weak(): Boolean = weak(Runtime.getRuntime().availableProcessors(), android.app.ActivityManager.MemoryInfo().totalMem, !noGpu)
+
+    fun weak(cores: Int, ram: Long, gpu: Boolean): Boolean = !gpu || cores <= 2 || ram in 1..app.absentmotion.editor.LOW_RAM_BYTES
 
     fun softwareFor(dir: File, version: String, probe: Boolean? = null): Pair<Boolean, Boolean> {
         val again = File(dir, "gpu-crashed")
@@ -91,7 +107,11 @@ object GpuGuard {
         }
     }
 
-    @Synchronized fun create(): Long {
+    @Synchronized fun create(processor: Boolean = false): Long {
+        if (processor) {
+            DesktopNative.useSoftware(true)
+            try { return DesktopNative.create() } finally { DesktopNative.useSoftware(processorOnly) }
+        }
         if (checked) return DesktopNative.create()
         checked = true
         val probe = pending?.let { future -> runCatching { future.get() }.getOrElse { e -> (e as? java.util.concurrent.ExecutionException)?.cause?.let { throw it }; null } }
@@ -100,12 +120,15 @@ object GpuGuard {
         val (cpu, crashed) = softwareFor(dir, app.absentmotion.desk.DeskInfo.version, probe)
         if (cpu) {
             software = true
-            DesktopNative.useSoftware(true)
+            useProcessor(true)
             runCatching { starting.delete() }
             if (crashed || probe == false) runCatching { app.absentmotion.desk.DeskNotify.show("AbsentMotion", app.absentmotion.i18n.AppText.get(R.string.gpu_software_fallback)) }
             return DesktopNative.create()
         }
         runCatching { dir.mkdirs(); starting.writeText("1") }
-        return DesktopNative.create().also { runCatching { starting.delete(); File(dir, "gpu-crashed").delete() } }
+        return DesktopNative.create().also {
+            if (DesktopNative.gpuState() != 1) noGpu = true
+            runCatching { starting.delete(); File(dir, "gpu-crashed").delete() }
+        }
     }
 }

@@ -65,8 +65,21 @@ class StylePasteTest {
         val keys = transform.child("location")!!.keyframes
         assertTrue(keys.any { it.gen == "in" })
         assertEquals(listOf(40f, 20f, 0f), keys.last().v.split(",").map { it.trim().toFloat() })
-        val styled = sliding.paste(source, StyleAll, 1).scene.layer(1)!!
-        assertNull(styled.node.child("transform")?.child("scale"))
+    }
+
+    @Test fun pasteStyleCarriesTheTransformKeyframesLikeAlightAndSinglePartsNeverMoveTheClip() {
+        fun kf(t: String, v: String, e: String? = null) = XmlNode("kf", listOfNotNull("t" to t, "v" to v, e?.let { "e" to it }).toMap())
+        val keyed = XmlNode("transform", children = listOf(
+            XmlNode("location", children = listOf(kf("0", "200,360,0"), kf("0.5", "640,200,0", "cubicBezier 0.7 0.0 0.3 1.0"), kf("1", "1080,360,0"))),
+            XmlNode("rotation", children = listOf(kf("0.2", "0"), kf("0.8", "180"))),
+            XmlNode("opacity", children = listOf(kf("0", "1"), kf("1", "0.3")))))
+        val source = box(9, 0, 3000, children = listOf(keyed))
+        val own = XmlNode("transform", children = listOf(XmlNode("location", mapOf("value" to "640,600,0"))))
+        val late = Scene.create("p", 1280, 720, 30, 0).add(box(1, 1000, 5000, children = listOf(own)))
+        val all = late.paste(source, StyleAll, 1).scene.layer(1)!!.node.child("transform")!!
+        for (name in listOf("location", "rotation", "opacity")) assertEquals(name, keyed.child(name), all.child(name))
+        for (part in StylePart.entries - StylePart.Transform)
+            assertEquals(part.name, own.child("location"), late.paste(source, setOf(part), 1).scene.layer(1)!!.node.child("transform")?.child("location"))
     }
 
     @Test fun transformPasteCarriesTheCopiedClipsKeyframes() {
@@ -77,6 +90,16 @@ class StylePasteTest {
         val transform = target.paste(source, setOf(StylePart.Transform), 1).scene.layer(1)!!.node.child("transform")!!
         assertEquals(listOf(0f to "0,0,0", 1f to "60,30,0"), transform.child("location")!!.keyframes.filter { it.gen == null }.map { it.t to it.v })
         assertEquals(listOf(0f to "1,1", 0.5f to "2,2"), transform.child("scale")!!.keyframes.filter { it.gen == null }.map { it.t to it.v })
+    }
+
+    @Test fun pasteStyleLeavesCamerasAndLightsWhereTheyAre() {
+        val source = box(9, 0, 2000, children = listOf(XmlNode("transform", children = listOf(XmlNode("location", mapOf("value" to "40,20,0"))))))
+        val own = XmlNode("transform", children = listOf(XmlNode("location", mapOf("value" to "640,360,-900"))))
+        val scene = Scene.create("p", 1280, 720, 30, 0).add(box(1, 0, 2000, "camera", listOf(own))).add(box(2, 0, 2000, "light", listOf(own)))
+        val out = scene.paste(source, StyleAll, 1, 2).scene
+        for (id in listOf(1L, 2L)) assertEquals(own, out.layer(id)!!.node.child("transform"))
+        assertEquals("40,20,0", scene.paste(box(9, 0, 2000, "camera", listOf(XmlNode("transform", children = listOf(XmlNode("location", mapOf("value" to "40,20,0")))))), setOf(StylePart.Transform), 1)
+            .scene.layer(1)!!.node.child("transform")!!.child("location")!!["value"])
     }
 
     private fun box(id: Long, start: Int, end: Int, kind: String = "shape", children: List<XmlNode> = emptyList()) =

@@ -54,7 +54,7 @@ internal suspend fun exportAudio(s: ExportSettings, totalUs: Long, mix: AudioMix
             val problem = ExportError(txt(R.string.library_text_value, sink.problem()))
             throw storageFailure(problem) { tempExportSpace(result) } ?: problem
         }
-        copyInto(result, out)
+        if (!adoptExport(out, result)) copyInto(result, out)
     } finally {
         watcher.cancel()
         withContext(NonCancellable) { sink.close(); result.delete(); log.delete() }

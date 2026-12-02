@@ -9,6 +9,7 @@ import java.io.File
 
 open class MediaMetadataRetriever : AutoCloseable {
     private var file: File? = null
+    private var stills: app.absentmotion.media.Stills? = null
     private val probe: Map<String, String> by lazy { file?.let { DeskMedia.probe(it) }.orEmpty() }
 
     fun setDataSource(context: Context?, uri: Uri) { file = uri.toFile() }
@@ -35,9 +36,15 @@ open class MediaMetadataRetriever : AutoCloseable {
     fun getFrameAtTime(): Bitmap? = getFrameAtTime(0)
     fun getScaledFrameAtTime(timeUs: Long, option: Int, width: Int, height: Int): Bitmap? =
         file?.let { DeskMedia.frame(it, timeUs / 1000, maxOf(width, height)) }?.let { Bitmap(it) }
+    fun tileAt(timeUs: Long, nearUs: Long, width: Int, height: Int): Bitmap? {
+        val source = file ?: return null
+        val side = maxOf(width, height)
+        val reader = stills?.takeIf { it.maxSide == side } ?: runCatching { app.absentmotion.media.Stills(source, side) }.getOrNull()?.also { stills?.close(); stills = it } ?: return null
+        return runCatching { reader.at(timeUs / 1000, nearUs / 1000) }.getOrNull()?.let { Bitmap(it) }
+    }
     val embeddedPicture: ByteArray? get() = null
-    fun release() {}
-    override fun close() {}
+    fun release() { stills?.close(); stills = null }
+    override fun close() = release()
 
     companion object {
         const val OPTION_PREVIOUS_SYNC = 0; const val OPTION_NEXT_SYNC = 1; const val OPTION_CLOSEST_SYNC = 2; const val OPTION_CLOSEST = 3

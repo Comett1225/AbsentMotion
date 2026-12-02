@@ -22,20 +22,16 @@ class ModderPackCheckTest {
         assumeTrue("pass -PmodderPack=<folder of effect .json> -PmodderPackOut=<folder> to run", pack != null)
         val out = File(requireNotNull(System.getProperty("am.modderPackOut")) { "pass -PmodderPackOut=<folder>" }).canonicalFile
         val renders = out.resolve("renders").also { it.mkdirs() }
+        val photos = File(requireNotNull(System.getProperty("am.effectPhotos")) { "pass -PeffectPhotos=<folder written by tools/effect_thumbs.py --photos>" })
         val meta = pack!!.resolve("meta.json").takeIf { it.isFile }?.let { JSONObject(it.readText()) } ?: JSONObject()
         val work = Files.createTempDirectory("modder-pack").toFile()
         val lines = mutableListOf<String>()
         val failed = mutableListOf<String>()
         try {
             NativeEngine().use { engine ->
-                check(engine.setPictureFile(CITY, File(System.getProperty("am.assets"), "presets/placeholders/city.webp").path))
+                for (name in EffectPhotos.values.toSet() + "sunset") check(engine.setPictureFile(PHOTO + name, photos.resolve("$name.png").path))
                 check(engine.setPictureFile(STAR, work.resolve("star.png").also { ImageIO.write(star(), "png", it) }.path))
-                val plain = listOf(false, true).associateWith { under ->
-                    listOf(CITY, STAR).map { picture ->
-                        engine.setScene(scene(null, picture, under))
-                        requireNotNull(engine.still(T, side, side)).also { ImageIO.write(image(it, side), "png", renders.resolve("_input.$picture${if (under) ".under" else ""}.png")) }
-                    }
-                }
+                val plain = mutableMapOf<String, ByteArray>()
                 for (file in pack.listFiles().orEmpty().filter { it.extension == "json" && it.name != "meta.json" }.sortedBy { it.name }) {
                     val key = file.nameWithoutExtension
                     val info = meta.optJSONObject(key) ?: JSONObject()
@@ -51,12 +47,18 @@ class ModderPackCheckTest {
         check(failed.isEmpty()) { "${failed.size} of ${lines.size} effects failed, see ${out.resolve("check.tsv")}: ${failed.joinToString()}" }
     }
 
-    private fun check(engine: NativeEngine, file: File, key: String, info: JSONObject, plains: Map<Boolean, List<ByteArray>>, renders: File, work: File): String? {
+    private fun check(engine: NativeEngine, file: File, key: String, info: JSONObject, plains: MutableMap<String, ByteArray>, renders: File, work: File): String? {
         val effect = file.inputStream().use { readAddedEffectEntries(file.name, it, work) }.single().second
             .getOrElse { return "parse: ${it.message ?: it.javaClass.simpleName}" }
         val definition = effect.definition
         val under = (listOfNotNull(definition.sksl) + definition.passes.mapNotNull { it.sksl }).any { "uniform shader backdrop" in it }
-        val plain = plains.getValue(under)
+        val photo = PHOTO + effectPhoto(definition.category)
+        val plain = listOf(photo, STAR).map { picture ->
+            plains.getOrPut("$picture.$photo.$under") {
+                engine.setScene(scene(null, picture, photo, under))
+                requireNotNull(engine.still(T, side, side)).also { ImageIO.write(image(it, side), "png", renders.resolve("_input.$picture${if (under) ".under" else ""}.png")) }
+            }
+        }
         val loaded = engine.loadEffect(definition.runtimeXml())
         if (loaded.substringBefore('\n') != "ok") return "compile: " + loaded.replace('\n', ' ').replace('\t', ' ').take(600)
         try {
@@ -69,12 +71,12 @@ class ModderPackCheckTest {
                 })
             }
             fun render(effect: XmlNode, picture: String, name: String): ByteArray {
-                engine.setScene(scene(effect, picture, under))
+                engine.setScene(scene(effect, picture, photo, under))
                 return requireNotNull(engine.still(T, side, side)) { "no picture" }.also { ImageIO.write(image(it, side), "png", renders.resolve("$key$name.png")) }
             }
-            val base = listOf(render(node, CITY, ""), render(node, STAR, ".star"))
-            val changed = changedNode?.let { listOf(render(it, CITY, ".changed"), render(it, STAR, ".star.changed")) }
-            engine.setScene(scene(node, CITY, under))
+            val base = listOf(render(node, photo, ""), render(node, STAR, ".star"))
+            val changed = changedNode?.let { listOf(render(it, photo, ".changed"), render(it, STAR, ".star.changed")) }
+            engine.setScene(scene(node, photo, photo, under))
             engine.still(T, hero, hero)?.let { ImageIO.write(image(it, hero), "png", renders.resolve("$key.hero.png")) }
             val same = { a: List<ByteArray>, b: List<ByteArray>, limit: Double -> a.indices.all { change(a[it], b[it]) < limit } }
             return when {
@@ -89,10 +91,10 @@ class ModderPackCheckTest {
         }
     }
 
-    private fun scene(effect: XmlNode?, picture: String = CITY, under: Boolean = false): String {
+    private fun scene(effect: XmlNode?, picture: String, photo: String, under: Boolean): String {
         val c = PROJECT / 2
         val below = XmlNode("shape", linkedMapOf("id" to "2", "startTime" to "0", "endTime" to "4000", "s" to ".rect", "fillType" to "media",
-            "fillImage" to (if (picture == CITY) STAR else CITY), "mediaFillMode" to "fill"),
+            "fillImage" to (if (picture == STAR) photo else STAR), "mediaFillMode" to "fill"),
             listOf(XmlNode("transform", children = listOf(XmlNode("location", mapOf("value" to "$c,$c,0")))),
                 XmlNode("property", mapOf("name" to "size", "type" to "vec2", "value" to "$PROJECT,$PROJECT"))))
         val layer = XmlNode("shape", linkedMapOf("id" to "1", "startTime" to "0", "endTime" to "4000",
@@ -147,7 +149,7 @@ class ModderPackCheckTest {
         (0 until a.size / 4).sumOf { i -> (0..2).sumOf { k -> abs(grey(a, i * 4, k) - grey(b, i * 4, k)) } } / (a.size / 4 * 3.0)
 
     private companion object {
-        const val CITY = "modder-pack-city"
+        const val PHOTO = "modder-pack-"
         const val STAR = "modder-pack-star"
         const val PROJECT = 1080
         const val T = 1000.0

@@ -1,5 +1,7 @@
 package app.absentmotion.library
 
+import app.absentmotion.R
+import app.absentmotion.i18n.AppText
 import app.absentmotion.model.Scene
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -424,7 +426,7 @@ internal suspend fun receiveProject(
     val (offer, arrival) = runInterruptible(Dispatchers.IO) {
         channel.timeoutMs = ReplyMs
         val offer = Offer.read(channel.expect(LinkChannel.Offer).json())
-        val arrival = plan(offer)
+        val arrival = try { plan(offer) } catch (e: LinkFailure) { channel.fail(e.problem, e.detail); throw e }
         channel.send(LinkChannel.Plan, arrival.json())
         offer to arrival
     }
@@ -504,13 +506,22 @@ internal fun arrivalPlan(store: ProjectStore, records: SentProjects, offer: Offe
 }
 
 internal fun arrive(store: ProjectStore, records: SentProjects, imported: String, arrival: Arrival, sender: Peer, offer: Offer): String {
-    val id = when (arrival.plan) {
-        Arrival.Replace -> arrival.target!!.also { store.replaceWith(it, imported) }
-        Arrival.Both -> imported.also { id -> store.text(id)?.let(::projectScene)?.let { store.save(id, it.withTitle(arrival.name ?: it.title)) } }
-        else -> imported
+    val id = try {
+        when (arrival.plan) {
+            Arrival.Replace -> arrival.target!!.also { store.replaceWith(it, imported) }
+            Arrival.Both -> imported.also { id -> store.text(id)?.let(::projectScene)?.let { store.save(id, it.withTitle(arrival.name ?: it.title)) } }
+            else -> imported
+        }
+    } catch (e: Exception) {
+        runCatching { store.delete(imported) }
+        throw e
     }
     store.text(id)?.let { records[id] = SentRecord(sender.id, offer.project, contentHash(it)) }
     return id
+}
+
+internal fun checkRoom(dir: File, needed: Long) {
+    if (dir.usableSpace in 1 until needed) throw LinkFailure(LinkProblem.Failed, AppText.get(R.string.ai_not_enough_storage, ((needed + (1 shl 20) - 1) shr 20).toString()))
 }
 
 internal fun pictureCount(scene: Scene): Int = scene.media.count { it.type.startsWith("image/") || it.type.startsWith("video/") }

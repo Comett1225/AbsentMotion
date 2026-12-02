@@ -21,6 +21,7 @@ import app.absentmotion.effects.EffectCatalog
 import app.absentmotion.export.CommunityThumbnail
 import app.absentmotion.fonts.FontImportError
 import app.absentmotion.fonts.FontLibrary
+import app.absentmotion.fonts.FontName
 import app.absentmotion.fonts.MAX_FONT_BYTES
 import app.absentmotion.fonts.checkedFont
 import app.absentmotion.model.Layer
@@ -120,10 +121,11 @@ class Importer(
             if (isModel(head)) throw ImportFailed(txt(R.string.library_err_is_model))
             val start = head.toString(Charsets.UTF_8).removePrefix("\uFEFF").trimStart()
             if (start.isNotEmpty() && !start.startsWith("<") && !start.startsWith("PROXY-CS5")) throw ImportFailed(txt(R.string.library_err_unsupported_type))
-            val text = stream().use { readText(it, MaxXml) }.removePrefix("\uFEFF")
+            val own = OwnMark in start
+            val text = stream().use { readText(it, if (own) OwnXml else MaxXml) }.removePrefix("\uFEFF")
             if (text.startsWith("PROXY-CS5")) throw ImportFailed(txt(R.string.fla_err_xfl_alone))
             if (!text.trimStart().startsWith("<")) throw ImportFailed(txt(R.string.library_err_unsupported_type))
-            listOf(add(store.newId(), check(text), emptyMap()))
+            listOf(add(store.newId(), check(text, own), emptyMap()))
         }
     } catch (e: OutOfMemoryError) {
         throw ImportFailed(txt(R.string.crash_reason_memory))
@@ -184,12 +186,12 @@ class Importer(
                     effectBytes += bytes.size.coerceAtMost(cap)
                     bundledEffects[name] = if (bytes.size <= cap && name !in bundledEffects) bytes else ByteArray(0)
                 } else if (name == declaredProject || declaredProject == null && name.endsWith(".xml", ignoreCase = true) && name !in mediaEntries) {
-                    val text = readText(input, MaxXml)
+                    val text = readText(input, if (ours) OwnXml else MaxXml)
                     val isScene = declaredProject != null || runCatching { XmlNode.parse(text.removePrefix("\uFEFF"), XmlNode.IMPORT_NODES).name == "scene" }.getOrDefault(false)
                     if (isScene) {
                         if (scenes.size >= limits.scenes) throw ImportFailed(txt(R.string.library_err_too_many_projects, limits.scenes.toString()))
                         sceneText += text.length
-                        if (sceneText > limits.sceneText) throw ImportFailed(txt(R.string.library_err_project_files_large))
+                        if (sceneText > if (ours) maxOf(limits.sceneText, OwnXml) else limits.sceneText) throw ImportFailed(txt(R.string.library_err_project_files_large))
                         scenes += text
                     }
                 }
@@ -201,7 +203,7 @@ class Importer(
             val used = HashSet<String>()
             val moved = scenes.mapIndexed { i, text ->
                 val id = ids[i]
-                val root = check(text)
+                val root = check(text, ours)
                 used += fontsOf(root)
                 val declared = Scene(root).media.associateBy { it.uri }
                 val entries = root.storedMediaUris().mapNotNull { uri ->
@@ -237,7 +239,7 @@ class Importer(
                 }
             }
             val renamedFonts = localFonts.filter { (old, new) -> old != new }
-            scenes.indices.mapTo(saved) { add(ids[it], check(scenes[it]).let { root -> if (renamedFonts.isEmpty()) root else root.mapFonts(renamedFonts) }, moved[it]) }
+            scenes.indices.mapTo(saved) { add(ids[it], check(scenes[it], ours).let { root -> if (renamedFonts.isEmpty()) root else root.mapFonts(renamedFonts) }, moved[it]) }
             ids.forEach { File(store.mediaDir(it), ImportMarker).delete(); store.mediaDir(it).delete() }
             val shared = community?.takeIf { saved.size == 1 }?.let { CommunityInfo.read(it, communityFiles) }
             return if (!ours) saved.map { if (asElement != null || it.element || bare) it else it.copy(template = true) }
@@ -314,8 +316,8 @@ class Importer(
         }
     }
 
-    private fun check(text: String): XmlNode {
-        val root = try { XmlNode.parse(text.removePrefix("\uFEFF"), XmlNode.IMPORT_NODES) } catch (e: Exception) { throw ImportFailed(txt(R.string.library_err_malformed_xml, e.message.toString())) }
+    private fun check(text: String, own: Boolean = false): XmlNode {
+        val root = try { XmlNode.parse(text.removePrefix("\uFEFF"), if (own) XmlNode.PROJECT_NODES else XmlNode.IMPORT_NODES) } catch (e: Exception) { throw ImportFailed(txt(R.string.library_err_malformed_xml, e.message.toString())) }
         checkScene(root)?.let { throw ImportFailed(it) }
         return root
     }
@@ -354,7 +356,7 @@ class Importer(
             }
             .map { (id, n) -> UiText.plural(R.plurals.library_report_effect_layers, n, id.substringAfterLast('.'), n.toString()) }
         val fonts = layers.filter { it.name == "text" }.mapNotNull { it["font"] }.filter { it.startsWith("imported") && !hasFont(it) }
-            .map { it.substringAfter("name=").substringBefore('&') }.distinct()
+            .map { FontName.parse(it).family }.distinct()
         val names = missing.map { uri -> scene.media(uri)?.filename?.takeIf { it.isNotEmpty() } ?: uri.substringAfterLast('/') }
         return listOf(
             txt(R.string.library_report_unknown) to unknown.map(::reportText), txt(R.string.library_report_cannot_run) to effects,
@@ -365,6 +367,8 @@ class Importer(
 
     companion object {
         private const val MaxXml = 16 shl 20
+        const val OwnXml = 64 shl 20
+        private const val OwnMark = " am=\"app.absentmotion\""
         private const val MaxFlaMedia = 256 shl 20
         private const val MaxThumb = 2 shl 20
         private const val MaxSide = 16384
@@ -427,7 +431,7 @@ class Importer(
             val (checked, kind) = try { checkedFont(bytes) } catch (e: FontImportError) { return null }
             if (!dir.isDirectory && !dir.mkdirs()) return null
             dir.listFiles()?.firstOrNull { it.isFile && it.length() == checked.size.toLong() && it.readBytes().contentEquals(checked) }?.let { return "imported?name=${it.name}" }
-            val clean = File(font.substringAfter("name=").substringBefore('&')).name.substringBeforeLast('.').replace(Regex("[^\\p{L}\\p{N} ._-]"), "_").take(80).ifBlank { "font" }
+            val clean = File(FontName.parse(font).family).name.substringBeforeLast('.').replace(Regex("[^\\p{L}\\p{N} ._-]"), "_").take(80).ifBlank { "font" }
             val target = (sequenceOf("$clean.${kind.extension}") + generateSequence(1) { it + 1 }.map { "$clean-$it.${kind.extension}" }).map { File(dir, it) }.first { !it.exists() }
             val part = File(dir, target.name + ".part")
             try {
@@ -483,7 +487,7 @@ class Importer(
 
         private fun readText(input: InputStream, limit: Int): String {
             val bytes = input.readAtMost(limit + 1)
-            if (bytes.size > limit) throw ImportFailed(txt(R.string.library_err_xml_large))
+            if (bytes.size > limit) throw ImportFailed(if (limit == MaxXml) txt(R.string.library_err_xml_large) else txt(R.string.library_err_project_too_large, (limit shr 20).toString()))
             return bytes.toString(Charsets.UTF_8)
         }
 

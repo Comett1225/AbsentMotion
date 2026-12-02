@@ -12,6 +12,7 @@ import app.absentmotion.i18n.txt
 import app.absentmotion.media.MediaEngine
 import app.absentmotion.media.MediaSink
 import app.absentmotion.model.Scene
+import app.absentmotion.pc.engine.DesktopNative
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
@@ -47,6 +48,7 @@ object ExportDebug {
     @Volatile var refuseHardware = false
     @Volatile var failPlayers = 0
     val lostReads = AtomicInteger()
+    val lostDraws = AtomicInteger()
 }
 
 object ExportAudio {
@@ -69,6 +71,21 @@ internal suspend fun <T> holdingVideo(hold: () -> Job?, release: () -> Job?, blo
         return block()
     } finally {
         withContext(NonCancellable) { release()?.join() }
+    }
+}
+
+internal object ExportPriority {
+    private var running = 0
+
+    @Synchronized fun enter() { if (running++ == 0) DesktopNative.exportPriority(true) }
+
+    @Synchronized fun leave() { if (--running == 0) DesktopNative.exportPriority(false) }
+
+    fun <T> lowered(block: () -> T): T {
+        if (app.absentmotion.desk.DeskOs.windows) return block()
+        var made: Result<T>? = null
+        thread(name = "am-export-open") { DesktopNative.lowerThread(); made = runCatching(block) }.join()
+        return made!!.getOrThrow()
     }
 }
 
@@ -98,6 +115,7 @@ internal object DeskEncoders {
     fun audio(codec: AudioCodec, kbps: Int = 0): List<String> = when (codec) {
         AudioCodec.Aac -> listOfNotNull("aac_at", "aac_mf".takeIf { kbps in 1..192 }, "aac")
         AudioCodec.Opus -> listOf("libopus", "opus")
+        AudioCodec.Pcm -> return listOf("pcm_s16le")
     }.filter { it in available }
 
     private val channelBits = mapOf("libopus" to 256_000, "opus" to 255_000, "aac_at" to 256_000, "aac" to 264_600)
@@ -196,8 +214,10 @@ internal suspend fun exportVideo(
     val log = exportTemp("log")
     val pcm = audio?.let { exportTemp("pcm") }
     var sink: MediaSink? = null
+    ExportPriority.enter()
     try {
-        if (audio != null && pcm != null) writePcm(audio, (scene.totalTime + 1) * 1000L, s.audio.effectiveRate, pcm) { progress(0f) }
+        val mixed = if (pcm != null) 0.05f else 0f
+        if (audio != null && pcm != null) writePcm(audio, (scene.totalTime + 1) * 1000L, s.audio.effectiveRate, pcm) { progress(it * mixed) }
         var trouble: Throwable? = null
         while (true) {
             val encoder = withContext(Dispatchers.IO) { names.firstOrNull { DeskEncoders.works(it, s, width, height) } }
@@ -206,7 +226,7 @@ internal suspend fun exportVideo(
             if (!DeskEncoders.hardware(encoder) && DeskEncoders.video(s.codec).any(DeskEncoders::hardware)) note(txt(R.string.desk_export_note_software))
             EncoderTrouble.last = encoder
             Log.i("AMExport", "encoding ${width}x$height at ${s.fps} fps with $encoder")
-            val running = MediaEngine.current.videoExport(encoder, s, width, height, pcm, result, log).also { sink = it }
+            val running = ExportPriority.lowered { MediaEngine.current.videoExport(encoder, s, width, height, pcm, result, log) }.also { sink = it }
             val buffers = frameBufferCount(width, height)
             val queue = ArrayBlockingQueue<ByteArray>(buffers)
             val free = ArrayBlockingQueue<ByteArray>(buffers)
@@ -218,6 +238,7 @@ internal suspend fun exportVideo(
                 return null
             }
             val writer = thread(name = "am-export-write") {
+                DesktopNative.lowerThread()
                 try {
                     val stdin = running.output
                     while (true) {
@@ -233,6 +254,8 @@ internal suspend fun exportVideo(
                     queue.clear()
                 }
             }
+            var drawnFirst: FloatArray? = null
+            var drawnLooks: FrameLooks? = null
             val ok = try {
                 try {
                     repeat(buffers) { free.add(ByteArray(width * height * 4)) }
@@ -251,7 +274,12 @@ internal suspend fun exportVideo(
                                     0 -> free.offer(pixels)
                                     else -> throw ExportError(txt(R.string.export_error_draw_frame, k.toString()))
                                 }
-                                progress((i + 1f) / count * 0.98f)
+                                if (sample == null && (k == 0 || k == frames / 2)) still(frameTimeMs(scene, s.fps, k), LookSide, LookSide)?.let { rgba ->
+                                    val seen = rgbaLook(rgba, LookSide, LookSide)
+                                    if (k == 0) drawnFirst = seen
+                                    if (k == frames / 2) drawnFirst?.let { drawnLooks = FrameLooks(k * 1_000_000L / s.fps, it, seen) }
+                                }
+                                progress(mixed + (i + 1f) / count * (0.98f - mixed))
                                 if (i % 30 == 0) tempExportSpace(result).requireStorage()
                                 pauseMs().takeIf { it > 0 }?.let { delay(it) }
                             }
@@ -286,11 +314,21 @@ internal suspend fun exportVideo(
             }
             if (problem != null) throw problem
             Log.i("AMExport", "${written.get()} frames written by $encoder")
+            running.close()
+            val looked = drawnLooks?.also(looks)?.let { withContext(Dispatchers.IO) { decodedLooks(result, it) } }
+            if (looked != null && (looked.first == false || looked.second == false) && names.isNotEmpty()) {
+                Log.w("AMExport", "$encoder wrote pictures that do not look like the drawn frames, trying the next encoder")
+                result.delete()
+                EncoderTrouble.blameLast()
+                note(txt(R.string.export_note_retry))
+                continue
+            }
             break
         }
-        beating(progress, 0.99f) { withContext(Dispatchers.IO) { copyInto(result, out) } }
+        beating(progress, 0.99f) { withContext(Dispatchers.IO) { if (!adoptExport(out, result)) copyInto(result, out) } }
     } finally {
         withContext(NonCancellable + Dispatchers.IO) {
+            ExportPriority.leave()
             sink?.close()
             result.delete(); log.delete(); pcm?.delete()
             (audio as? java.io.Closeable)?.close()

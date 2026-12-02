@@ -8,6 +8,8 @@ summary: Add photos and videos, change their speed with a ruler or a curve, reve
 
 Open the **Media** tab of the [Add menu](@add-menu) and tap a picture or video. It is added at the playhead and sized to fit the canvas, with the file's rotation respected. A video lasts as long as the file. You can also use **Camera** in the same tab to shoot something new.
 
+With a keyboard, {{keys:cmd V}} adds a picture, GIF, video or https link that you copied, for example with **Copy image** in a browser, at the playhead. A layer you copied in AbsentMotion is pasted instead, until you copy something else. You can also drag pictures and videos in from a browser or a folder: on a computer, drop them on the **Media** panel to add them to the media list only, on the timeline to add them at that time, or anywhere else to add them at the playhead. On a tablet, drag them from another app in split screen. A GIF stays animated.
+
 Photos and videos are rectangles with a picture fill, so all shape tools work on them: **Transform**, **Frame & Shadow**, **Opacity**, effects and so on.
 
 By default the app keeps a copy of added media inside the project (the setting **Keep a copy of imported media in the project**). Files over 32 MB show "Copying ... into the project..." while the copy is made. If there is not enough free space the project keeps using the original file instead.

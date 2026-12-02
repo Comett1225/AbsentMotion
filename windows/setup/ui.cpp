@@ -112,6 +112,7 @@ private:
             self = static_cast<Window*>(reinterpret_cast<CREATESTRUCTW*>(l)->lpCreateParams);
             SetWindowLongPtrW(h, GWLP_USERDATA, (LONG_PTR)self);
             self->hwnd_ = h;
+            self->s_.window = h;
         }
         return self ? self->Handle(m, w, l) : DefWindowProcW(h, m, w, l);
     }
@@ -383,7 +384,7 @@ private:
             swprintf_s(b, L"%.0f MB of %.0f MB", (double)s_.Done() / 1048576.0, (double)s_.Total() / 1048576.0);
             detail = b;
         }
-        Text(detail, detailFont_, D2D1::RectF(kPad, 184.f, kWidth - kPad, 236.f), 0xA3A9B4);
+        Text(detail, detailFont_, D2D1::RectF(kPad, 184.f, kWidth - kPad, bar ? 236.f : 264.f), 0xA3A9B4);
         if (screen_.progress) {
             wchar_t pct[16];
             swprintf_s(pct, L"%d%%", (int)std::lround(std::clamp(shown_, 0.0, 1.0) * 100.0));

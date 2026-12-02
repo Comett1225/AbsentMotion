@@ -1204,8 +1204,9 @@ std::string EffectRuntime::load(const std::string& xml) {
                 sk_sp<SkData> data = SkData::MakeUninitialized(size);
                 if (SkBase64::Decode(png, std::strlen(png), data->writable_data(), &size) != SkBase64::kNoError) return "shader error: bad image " + std::string(name);
                 sk_sp<SkImage> image = SkImages::DeferredFromEncodedData(SkData::MakeSubset(data.get(), 0, size));
-                image = image ? image->makeRasterImage() : nullptr;
                 if (!image || image->width() > 1024 || image->height() > 1024) return "shader error: bad image " + std::string(name);
+                image = image->makeRasterImage();
+                if (!image) return "shader error: bad image " + std::string(name);
                 d.images[name] = std::move(image);
             }
             for (const auto& c : root->children) {
@@ -1986,6 +1987,13 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
         c->saveLayer(&bounds, &p);
         c->restore();
     };
+    const auto hole = [&](SkCanvas* c) {
+        SkPaint out;
+        out.setBlendMode(SkBlendMode::kDstOut);
+        c->saveLayer(&bounds, &out);
+        shaped(c);
+        c->restore();
+    };
     const auto adjust = [&](SkCanvas* c) {
         if (own > 0) {
             c->saveLayerAlphaf(&bounds, own);
@@ -2075,7 +2083,8 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
         if (image && !failed) {
             SkPaint paint;
             paint.setImageFilter(this->chain(scene, layer, timeMs, at, bounds, local, placed, nullptr, under, -1, done + 1));
-            if (lift >= 0) paint.setBlendMode(masked && !spill ? SkBlendMode::kSrcOver : SkBlendMode::kSrc);
+            if (lift >= 0 && masked && spill) hole(canvas);
+            if (lift >= 0) paint.setBlendMode(masked ? SkBlendMode::kSrcOver : SkBlendMode::kSrc);
             canvas->saveLayer(&bounds, &paint);
             canvas->drawImageRect(image, imageGrid, SkSamplingOptions(SkFilterMode::kNearest));
             canvas->restore();
@@ -2154,7 +2163,19 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
     paint.setBlendMode(masked && !spill ? SkBlendMode::kSrcOver : SkBlendMode::kSrc);
     SkIRect taken, subset;
     SkMatrix fromDevice;
-    const sk_sp<SkImage> still = held(canvas, scene, layer, timeMs, bounds, &taken, &subset, &fromDevice);
+    sk_sp<SkImage> still = held(canvas, scene, layer, timeMs, bounds, &taken, &subset, &fromDevice);
+    if (!still && masked && spill) {
+        SkDevice* device = SkCanvasPriv::TopDevice(canvas);
+        if (device && device->localToDevice().invert(&fromDevice)) {
+            taken = device->localToDevice().mapRect(bounds).roundOut();
+            const sk_sp<SkSpecialImage> snap = taken.intersect(SkIRect::MakeWH(device->width(), device->height())) ? device->snapSpecial(taken, true) : nullptr;
+            if (snap) {
+                subset = snap->subset();
+                still = snap->asImage();
+            }
+        }
+    }
+    if (still && masked && spill) hole(canvas);
     if (still) {
         canvas->saveLayer(&bounds, nullptr);
         canvas->save();

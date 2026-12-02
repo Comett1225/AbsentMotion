@@ -60,6 +60,21 @@ class EffectSearchTest {
         }
     }
 
+    @Test fun theSearchOrderIsTheSameAsBeforeInEveryLanguageAndTyping() {
+        fun before(catalog: EffectCatalog, query: String): List<EffectDefinition> {
+            val all = catalog.definitions + catalog.definitions.flatMap { it.shortcutTiles() }
+            val byName = all.filter { e -> app.absentmotion.ui.editor.matchesSearch(query, e.name) || e.aliases.any { app.absentmotion.ui.editor.matchesSearch(query, it) } }
+                .sortedWith(compareBy({ e -> (e.aliases + e.name).minOf { searchRank(query, it) } }, { it.name.lowercase() }))
+            return byName + all.filter { it !in byName && app.absentmotion.ui.editor.matchesSearch(query, it.name, it.description, *it.aliases.toTypedArray()) }.sortedBy { it.name.lowercase() }
+        }
+        for (language in listOf("en", "de", "ru", "ja", "ar")) {
+            val translated = EffectCatalog.parse(language) { File("../shared/assets/effects", it).inputStream() }
+            val names = translated.definitions.take(40).map { it.name }
+            val queries = listOf("", " ", "a", "gl", "blur", "Écho", "colour", "3d") + names.flatMap { n -> listOf(n.take(1), n.take(3), n) }
+            repeat(2) { for (query in queries) assertEquals("$language: $query", before(translated, query).map { it.key + "/" + it.name }, translated.search(query).map { it.key + "/" + it.name }) }
+        }
+    }
+
     @Test fun everyEffectIsInOneOfAlightMotionsCategoriesInItsOrder() {
         val text = File("../tools/alight_categories.json").readText()
         val alight = JSONObject(text)

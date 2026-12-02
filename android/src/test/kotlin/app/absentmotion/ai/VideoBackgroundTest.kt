@@ -116,6 +116,14 @@ class VideoBackgroundTest {
         assertEquals(listOf("absent.timequant", "absent.glow"), inside[0].effects.map { it["id"] })
     }
 
+    @Test fun aClippingMaskOnTheVideoStaysAboveTheCutOutGroup() {
+        val text = XmlNode("text", linkedMapOf("id" to "5", "startTime" to "0", "endTime" to "3000", "clippingMask" to "true"))
+        val scene = Scene(Scene.create("t", 1080, 1920, 30, 0).node.copy(children = listOf(XmlNode("media", mapOf("uri" to "v.mp4")), video().node, text)))
+        val out = scene.withVideoMatte(scene.layer(1)!!, MediaDeclaration(XmlNode("media", mapOf("uri" to "m.mp4"))), 200, 100, 2, 3)!!
+        assertEquals(listOf(3L to null, 5L to "true"), out.layers.map { it.id to it.node["clippingMask"] })
+        assertEquals(listOf(1L, 2L), out.layer(3)!!.nested!!.layers.map { it.id })
+    }
+
     @Test fun animatedSizeMapsEveryKeyToTheFrameArea() {
         val sized = video().node.copy(children = video().node.children.map {
             if (it.name == "property" && it["name"] == "size") XmlNode("property", linkedMapOf("name" to "size", "type" to "vec2"), listOf(

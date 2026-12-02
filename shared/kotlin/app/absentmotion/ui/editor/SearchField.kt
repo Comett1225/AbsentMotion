@@ -47,8 +47,15 @@ import app.absentmotion.ui.HoldName
 private val Marks = Regex("\\p{M}+")
 private val Spaces = Regex("\\s+")
 
-private fun folded(text: String): String =
-    if (text.all { it < '\u0080' }) text.lowercase(Locale.ROOT) else Normalizer.normalize(text, Normalizer.Form.NFD).replace(Marks, "").lowercase(Locale.ROOT)
+private val foldedTexts = object : LinkedHashMap<String, String>(256, 0.75f, true) {
+    override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, String>) = size > 4096
+}
+
+private fun folded(text: String): String = synchronized(foldedTexts) {
+    foldedTexts.getOrPut(text) {
+        if (text.all { it < '\u0080' }) text.lowercase(Locale.ROOT) else Normalizer.normalize(text, Normalizer.Form.NFD).replace(Marks, "").lowercase(Locale.ROOT)
+    }
+}
 
 @Volatile private var lastWords: Pair<String, List<String>> = "" to emptyList()
 

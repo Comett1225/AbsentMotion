@@ -122,6 +122,8 @@ class NativeEngine(internal val backend: Backend) : AutoCloseable {
 
         fun captionCpuLevel(): Int = nativeCaptionCpuLevel()
 
+        fun fontOpens(bytes: ByteArray, faces: Int): Boolean = nativeFontOpens(bytes, faces)
+
         fun shapeOutline(scene: String, t: Float, rounded: Boolean): String? = nativeShapeOutline(scene.toByteArray(), t, rounded)
 
         fun vulkanDevice(): String? = nativeVulkanDevice()
@@ -176,6 +178,7 @@ class NativeEngine(internal val backend: Backend) : AutoCloseable {
         @JvmStatic private external fun nativeEase(easing: String, us: FloatArray): FloatArray
         @JvmStatic private external fun nativeBlipTimes(text: ByteArray, speed: Float, pause: Float, every: Int): FloatArray
         @JvmStatic private external fun nativeCaptionCpuLevel(): Int
+        @JvmStatic private external fun nativeFontOpens(data: ByteArray, faces: Int): Boolean
         @JvmStatic private external fun nativeVulkanDevice(): String?
         @JvmStatic private external fun nativeLayerBounds(engine: Long, layerId: Long, timeMs: Double): FloatArray?
         @JvmStatic private external fun nativeLayerQuad(engine: Long, layerId: Long, timeMs: Double): FloatArray?

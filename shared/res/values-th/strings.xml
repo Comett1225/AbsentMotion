@@ -175,6 +175,9 @@
     <string name="mobile_data_refused">ไม่ได้ดาวน์โหลด: คุณเลือกไม่ใช้อินเทอร์เน็ตมือถือ</string>
     <string name="settings_open_xml">แสดงการ์ดนำเข้าในรายการโปรเจกต์</string>
     <string name="settings_vibration">การสั่น</string>
+    <string name="settings_scrub_snap">หัวอ่านจะติดกับบุ๊กมาร์ก</string>
+    <string name="settings_discord_status">แสดงในสถานะ Discord</string>
+    <string name="discord_editing_video">กำลังแก้ไขวิดีโอ</string>
     <string name="settings_emoji">สไตล์อีโมจิ</string>
     <string name="settings_emoji_system">ระบบ</string>
     <string name="settings_emoji_android">Android</string>
@@ -467,6 +470,7 @@
     <string name="library_err_package_large">แพ็กเกจมีขนาดใหญ่เกินไป (เกิน %1$s MB เมื่อแตกไฟล์)</string>
     <string name="library_err_too_many_files">แพ็กเกจมีไฟล์มากเกินไป (เกิน %1$s)</string>
     <string name="library_err_xml_large">ไฟล์นี้มีขนาดใหญ่เกินไปที่จะเปิด (มากกว่า 16 MB)</string>
+    <string name="library_err_project_too_large">โปรเจกต์นี้ใหญ่เกินไป (ข้อมูลโปรเจกต์มากกว่า %1$s MB)</string>
     <string name="library_err_media_large">แพ็กเกจมีขนาดใหญ่เกินไป (สื่อเกิน %1$s MB)</string>
     <string name="library_err_not_backup">ไฟล์นี้ไม่ใช่ไฟล์สำรองข้อมูลของ AbsentMotion</string>
     <string name="library_err_backup_project_large">มีโปรเจกต์ในไฟล์สำรองข้อมูลที่มีขนาดใหญ่เกินไป</string>
@@ -1299,6 +1303,7 @@
     <string name="layer_tool_ungroup">ยกเลิกการจัดกลุ่ม</string>
     <string name="group_leave">ออกจากกลุ่ม</string>
     <string name="ungroup_loses_style">การยกเลิกการจัดกลุ่มจะลบเอฟเฟกต์ ความเร็ว ความทึบ และการผสมของตัวกลุ่มเอง ส่วนเลเยอร์ข้างในยังอยู่ที่เดิมและหน้าตาเหมือนเดิม</string>
+    <string name="ungroup_mask_above">หลังจากยกเลิกการจัดกลุ่ม มาสก์ตัดที่อยู่เหนือกลุ่มจะตัดเฉพาะเลเยอร์บนสุดของกลุ่มเท่านั้น</string>
     <string name="layer_tool_camera_options">ตัวเลือกกล้อง</string>
     <string name="layer_tool_voice_filters">ฟิลเตอร์เสียง</string>
     <string name="effects_category_audio">เสียง</string>
@@ -1588,6 +1593,7 @@
     <string name="gpu_lost_software">การ์ดจอหยุดตอบสนองสองครั้งภายในหนึ่งนาที AbsentMotion จึงวาดโดยไม่ใช้การ์ดจอจนกว่าจะเปิดครั้งถัดไป (ช้าลง) การอัปเดตไดรเวอร์กราฟิกอาจแก้ปัญหานี้ได้</string>
     <string name="speed_reverse">ย้อนกลับ</string>
     <string name="speed_reverse_remove_ai">นำ “ปรับให้ลื่น” และ “เพิ่มคุณภาพ” ออกจากคลิปนี้ก่อนย้อนกลับ</string>
+    <string name="speed_reverse_remove_object">เลิกทำ ลบวัตถุ ในคลิปนี้ก่อนย้อนกลับคลิป</string>
     <string name="speed_seconds">วินาที</string>
     <string name="speed_reversing">กำลังย้อนกลับ</string>
     <string name="speed_reverse_estimating">กำลังคำนวณเวลาที่เหลือ…</string>
@@ -2258,6 +2264,7 @@
     <string name="preview_fast_blur">เบลอ\nเร็ว</string>
     <string name="settings_auto_proxies">สร้างพร็อกซีของวิดีโอขนาดใหญ่</string>
     <string name="settings_background_preview">เรนเดอร์ตัวอย่างล่วงหน้าขณะไม่ได้ใช้งาน</string>
+    <string name="settings_lighter_preview">พรีวิวแบบเบากว่าสำหรับคอมพิวเตอร์เครื่องนี้</string>
     <string name="settings_proxy_size">ขนาดพร็อกซี</string>
     <string name="settings_delete_proxies">ลบพร็อกซี</string>
     <string name="settings_delete_proxies_title">ลบพร็อกซีไหม</string>
@@ -2720,6 +2727,8 @@
     <string name="desk_update_reason_unknown">ไม่ทราบสาเหตุ</string>
     <string name="desk_update_reason_blocked">ตัวอัปเดตหยุดก่อนทำเสร็จ ซอฟต์แวร์ความปลอดภัยอย่าง Windows Defender อาจบล็อกไว้</string>
     <string name="desk_update_reason_locked">ไฟล์ของแอปยังถูกใช้งานอยู่</string>
+    <string name="desk_update_reason_locked_by">ไฟล์ของแอปยังถูก %1$s ใช้งานอยู่</string>
+    <string name="desk_update_reason_security">Windows Security หรือแอนตี้ไวรัสอื่นลบหรือบล็อกไฟล์ของแอปไปหนึ่งไฟล์ ให้อนุญาตใน Protection history ของ Windows Security แล้วลองใหม่อีกครั้ง</string>
     <string name="desk_update_reason_space">พื้นที่ดิสก์ไม่พอ</string>
     <string name="desk_update_reason_payload">ไฟล์อัปเดตหายไปหรือเสียหาย</string>
     <string name="desk_update_reason_old">ลบเวอร์ชันเก่าไม่ได้</string>
@@ -2736,6 +2745,7 @@
     <string name="desk_menu_cut_layer">ตัดเลเยอร์</string>
     <string name="desk_menu_copy_layer">คัดลอกเลเยอร์</string>
     <string name="desk_menu_paste_layer">วางเลเยอร์</string>
+    <string name="paste_no_media">คลิปบอร์ดไม่มีรูปภาพหรือวิดีโอ</string>
     <string name="desk_menu_zoom_in">ซูมเข้า</string>
     <string name="desk_menu_zoom_out">ซูมออก</string>
     <string name="desk_menu_actual_size">ขนาดจริง</string>
@@ -3003,4 +3013,21 @@
     <string name="send_help_linux">ตรวจสอบว่าทั้งสองอุปกรณ์อยู่บน Wi-Fi เดียวกันและไม่มีไฟร์วอลล์บล็อก AbsentMotion</string>
     <string name="send_open_mac">เปิดการตั้งค่าระบบ</string>
     <string name="send_open_windows">เปิดความปลอดภัยของ Windows</string>
+    <string name="ai_remove_object">ลบวัตถุ</string>
+    <string name="ai_model_remove_light">โมเดลลบวัตถุ (เบา)</string>
+    <string name="ai_model_remove_strong">โมเดลลบวัตถุ (แรง)</string>
+    <string name="remove_light">เบา</string>
+    <string name="remove_light_hint">เร็ว เหมาะกับสิ่งเล็ก ๆ ดาวน์โหลด %1$s ครั้งเดียว</string>
+    <string name="remove_strong">แรง</string>
+    <string name="remove_strong_hint">เติมพื้นที่ใหญ่ได้ดีที่สุด แต่ช้ากว่า ดาวน์โหลด %1$s ครั้งเดียว</string>
+    <string name="remove_tap">แตะ</string>
+    <string name="remove_brush">แปรง</string>
+    <string name="remove_hint_tap">แตะคนหรือสิ่งที่ต้องการลบ</string>
+    <string name="remove_hint_brush">ระบายทับสิ่งที่ต้องการลบ</string>
+    <string name="remove_grow">ขยาย</string>
+    <string name="remove_clear">ล้าง</string>
+    <string name="remove_finding">กำลังค้นหาสิ่งที่จะลบ…</string>
+    <string name="remove_filling">กำลังเติมพื้นหลัง…</string>
+    <string name="remove_nothing">ยังไม่ได้เลือกสิ่งที่จะลบ</string>
+    <string name="remove_saving">กำลังบันทึกภาพ…</string>
 </resources>

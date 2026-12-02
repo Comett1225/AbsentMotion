@@ -3,6 +3,8 @@ package app.absentmotion.ui.home
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.drag
@@ -37,6 +39,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -48,6 +51,8 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntSize
@@ -56,7 +61,9 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import app.absentmotion.R
 import app.absentmotion.library.AppSettings
+import app.absentmotion.ui.editor.ChromeIcons
 import app.absentmotion.ui.editor.PanelIcons
+import app.absentmotion.ui.export.ExportIcons
 import app.absentmotion.ui.editor.effects.EffectIcons
 import app.absentmotion.ui.theme.Am
 import app.absentmotion.ui.theme.Motion
@@ -258,52 +265,99 @@ internal fun DragGrip(board: ToolBoard, id: String, page: Any, vibrate: Boolean,
 
 @Composable
 internal fun CustomizeQuickSheet(settings: AppSettings, onClose: () -> Unit) {
-    val shown = settings.quickSettings
-    val off = QuickAll.filterNot { it in shown }
+    ToolSheet(stringResource(R.string.settings_quick_customize), onClose, bottom = {
+        Row(Modifier.fillMaxWidth().background(Am.Card).padding(16.dp), Arrangement.spacedBy(12.dp)) {
+            BigButton(stringResource(R.string.audiofx_reset), Modifier.weight(1f), primary = false, enabled = settings.quickSettings != QuickDefault) { settings.quickSettings = QuickDefault }
+            BigButton(stringResource(R.string.done), Modifier.weight(1f), onClick = onClose)
+        }
+    }) { QuickEditor(settings) }
+}
+
+private val QuickSlot = 44.dp
+
+@Composable
+internal fun QuickEditor(settings: AppSettings) {
+    val shown = settings.quickSettings - "app"
+    val off = QuickAll.filterNot { it in settings.quickSettings }
     val board = remember { ToolBoard(shown) }
     board.order = shown
     val scope = rememberCoroutineScope()
-    ToolSheet(stringResource(R.string.settings_quick_customize), onClose, bottom = {
-        Row(Modifier.fillMaxWidth().background(Am.Card).padding(16.dp), Arrangement.spacedBy(12.dp)) {
-            BigButton(stringResource(R.string.audiofx_reset), Modifier.weight(1f), primary = false, enabled = shown != QuickDefault) { settings.quickSettings = QuickDefault }
-            BigButton(stringResource(R.string.done), Modifier.weight(1f), onClick = onClose)
-        }
-    }) {
-        Spacer(Modifier.height(12.dp))
-        Column(Modifier.fillMaxWidth().onPlaced { board.coords = it }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            shown.forEach { id ->
-                key(id) {
-                    QuickRow(id, true, Modifier.animateToolPlace(board, id, scope), { settings.quickSettings = settings.quickSettings - id }) {
-                        DragGrip(board, id, Unit, settings.vibration, scope) {
-                            val to = board.target() ?: return@DragGrip
-                            val next = movedToolOrder(board.order, board.order.indexOf(board.dragging), to)
-                            if (next != board.order) { board.order = next; settings.quickSettings = next }
+    val frame = RoundedCornerShape(12.dp)
+    Spacer(Modifier.height(12.dp))
+    BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        val width = minOf(DrawerWidth, maxWidth - QuickSlot * 2)
+        Column {
+            Box {
+                Box(Modifier.matchParentSize().padding(horizontal = QuickSlot).clip(frame).background(Am.Card).border(1.dp, Am.HomeLine, frame))
+                Column(Modifier.onPlaced { board.coords = it }) {
+                    QuickLine(width, null) { DrawerTitle() }
+                    QuickLine(width, false) { Inert(quickLabel("app")) { QuickItem("app", settings, {}, {}) } }
+                    var last: String? = "app"
+                    shown.forEach { id ->
+                        if (quickGap(last, id)) Spacer(Modifier.height(CardGap))
+                        last = id
+                        key(id) {
+                            Row(Modifier.animateToolPlace(board, id, scope), verticalAlignment = Alignment.CenterVertically) {
+                                QuickToggle(false) { settings.quickSettings = settings.quickSettings - id }
+                                Box(Modifier.width(width)) { Inert(quickLabel(id)) { QuickItem(id, settings, {}, {}) } }
+                                DragGrip(board, id, Unit, settings.vibration, scope) {
+                                    val to = board.target() ?: return@DragGrip
+                                    val next = movedToolOrder(board.order, board.order.indexOf(board.dragging), to)
+                                    if (next != board.order) { board.order = next; settings.quickSettings = next }
+                                }
+                            }
+                        }
+                    }
+                    QuickLine(width, false) { Inert(stringResource(R.string.camera_open_settings)) { DrawerCog {} } }
+                }
+            }
+            if (off.isNotEmpty()) {
+                Text(stringResource(R.string.tools_not_shown), Modifier.padding(start = QuickSlot + 4.dp, top = 20.dp, bottom = 8.dp), color = Am.HomeDim, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    off.forEach { id ->
+                        key(id) {
+                            QuickLine(width, true, { settings.quickSettings = settings.quickSettings + id }) {
+                                Box(Modifier.fillMaxWidth().clip(frame).background(Am.Card).padding(vertical = 6.dp)) { Inert(quickLabel(id)) { QuickItem(id, settings, {}, {}) } }
+                            }
                         }
                     }
                 }
             }
         }
-        if (off.isNotEmpty()) {
-            Text(stringResource(R.string.tools_not_shown), Modifier.padding(start = 4.dp, top = 20.dp, bottom = 8.dp), color = Am.HomeDim, fontSize = 13.sp, fontWeight = FontWeight.Medium)
-            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                off.forEach { id -> key(id) { QuickRow(id, false, Modifier, { settings.quickSettings = settings.quickSettings + id }) { Spacer(Modifier.size(44.dp)) } } }
-            }
+    }
+    Spacer(Modifier.height(24.dp))
+}
+
+@Composable
+private fun QuickLine(width: androidx.compose.ui.unit.Dp, add: Boolean?, onToggle: () -> Unit = {}, content: @Composable () -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        when (add) {
+            null -> Spacer(Modifier.size(QuickSlot))
+            false -> Box(Modifier.size(QuickSlot), contentAlignment = Alignment.Center) { Icon(ExportIcons.Lock, null, Modifier.size(18.dp), tint = Am.HomeMid) }
+            true -> QuickToggle(true, onToggle)
         }
-        Spacer(Modifier.height(24.dp))
+        Box(Modifier.width(width)) { content() }
+        Spacer(Modifier.size(QuickSlot))
     }
 }
 
 @Composable
-private fun QuickRow(id: String, on: Boolean, modifier: Modifier, onToggle: () -> Unit, end: @Composable () -> Unit) {
-    Row(
-        modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(12.dp)).background(Am.Card)
-            .toggleable(on, role = Role.Checkbox) { onToggle() }.padding(start = 14.dp, top = 6.dp, bottom = 6.dp, end = 2.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        CheckMark(on)
-        Spacer(Modifier.width(14.dp))
-        Text(quickLabel(id), Modifier.weight(1f), color = Am.Navy, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        end()
+private fun QuickToggle(add: Boolean, onClick: () -> Unit) {
+    Box(Modifier.size(QuickSlot).clip(CircleShape).clickable(role = Role.Button, onClick = onClick), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(24.dp).background(if (add) Am.Accent else Am.Warning, CircleShape), contentAlignment = Alignment.Center) {
+            Icon(
+                if (add) ChromeIcons.Plus else ChromeIcons.Minus, stringResource(if (add) R.string.palette_add else R.string.added_effect_remove),
+                Modifier.size(14.dp), tint = if (add) Am.OnAccent else Am.Card,
+            )
+        }
+    }
+}
+
+@Composable
+private fun Inert(label: String, content: @Composable () -> Unit) {
+    Box(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = label }.focusProperties { canFocus = false }) {
+        content()
+        Box(Modifier.matchParentSize().pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } })
     }
 }
 

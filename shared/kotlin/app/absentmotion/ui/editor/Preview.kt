@@ -108,6 +108,7 @@ import app.absentmotion.ui.editor.panels.EyedropperLoupe
 import app.absentmotion.ui.editor.panels.SnapScene
 import app.absentmotion.ui.editor.panels.pivotFrame
 import app.absentmotion.ui.editor.panels.previewSnapAxes
+import app.absentmotion.library.PreviewQuality
 import app.absentmotion.ui.editor.panels.snapScene
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import app.absentmotion.ui.theme.Am
@@ -148,12 +149,12 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
     val viewZoom = if (fixedView) 1f else state.canvasZoom
     val viewPan = if (fixedView) Offset.Zero else state.canvasPan
     val (scale, dx, dy) = previewFrame(size.width.toFloat(), size.height.toFloat(), with(LocalDensity.current) { reserveEnd.toPx() }, scene.width.toFloat(), scene.height.toFloat(), viewZoom, viewPan)
-    val divisor = state.settings.previewQuality.divisor
+    var gesture by remember { mutableIntStateOf(IDLE) }
+    val divisor = if (state.settings.quickerWhileMoving && (state.playing || gesture != IDLE)) PreviewQuality.Quarter.divisor else state.settings.previewQuality.divisor
     val quality = 1f / divisor
     val selection = if (MultiSelect.ids.isNotEmpty()) MultiSelect.ids.toList() else listOfNotNull(state.selectedId)
     val refPx = if (LocalWide.current) LocalDensity.current.density * PhoneWidth.value / 1080f else 0f
 
-    var gesture by remember { mutableIntStateOf(IDLE) }
     var tapGeneration by remember { mutableIntStateOf(0) }
     val handles = when {
         state.drawing != null -> state.drawing!!.handlesCode
@@ -242,11 +243,10 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
 
     val scope = rememberCoroutineScope()
     val tick = rememberHaptic(state)
-    val snapScene by produceState<SnapScene?>(null, state.selectedId, state.scene.layers, state.timeMs, state.playing) {
+    val snapScene by produceState<SnapScene?>(null, state.selectedId, state.scene.layers, state.playing) {
         val id = state.selectedId ?: return@produceState
         if (state.playing) return@produceState
-        delay(120)
-        value = state.snapScene(id)
+        snapshotFlow { state.timeMs }.collectLatest { delay(120); value = state.snapScene(id) }
     }
     val currentScale by rememberUpdatedState(scale)
     val currentOffset by rememberUpdatedState(Offset(dx, dy))

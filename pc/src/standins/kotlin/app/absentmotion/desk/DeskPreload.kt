@@ -35,6 +35,6 @@ object DeskPreload {
 
     private fun dropOldArchives() {
         val current = System.getProperty("am.cdsArchive")?.let(::File) ?: return
-        current.parentFile?.listFiles { f -> f.name.startsWith("app-") && f.extension == "jsa" && f.name != current.name }?.forEach { it.delete() }
+        current.parentFile?.listFiles { f -> f.name.startsWith("app-") && (f.extension == "jsa" || ".jsa." in f.name) && !f.name.startsWith(current.name) }?.forEach { it.delete() }
     }
 }

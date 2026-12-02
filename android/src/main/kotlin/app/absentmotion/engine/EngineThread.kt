@@ -476,6 +476,10 @@ class EngineThread(private val background: Int, context: Context? = null, privat
             try {
                 withContext(dispatcher) { check(!closed) { "engine closed" }; capturing = true }
                 videos?.withExact(scene, timeMs) {}
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w("AMVideo", "video frames are not ready at $timeMs ms", e)
             }
             finally {
                 withContext(NonCancellable + dispatcher) { capturing = false; renderNow() }

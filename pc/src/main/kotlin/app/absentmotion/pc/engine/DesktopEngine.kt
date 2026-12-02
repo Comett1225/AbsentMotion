@@ -68,13 +68,13 @@ class DesktopEngine(val assets: File, private val repo: File?, private val bundl
         val children = node.children.map(::prepare)
         if (node.name != "text") return node.copy(children = children)
         val font = node["font"].orEmpty()
-        val parts = font.substringAfter('?', "").split('&').mapNotNull { it.split('=', limit = 2).takeIf { p -> p.size == 2 }?.let { p -> p[0] to java.net.URLDecoder.decode(p[1], Charsets.UTF_8) } }.toMap()
-        val family = parts["name"] ?: "Roboto"
-        val weight = parts["weight"]?.toIntOrNull() ?: 400
-        val italic = parts["italic"] == "1"
+        val name = app.absentmotion.fonts.FontName.parse(font)
+        val family = name.family
+        val weight = name.weight
+        val italic = name.italic
         val folder = assets.resolve("fonts").resolve(family.replace(" ", ""))
         val files = folder.listFiles()?.filter { it.extension.lowercase() in setOf("ttf", "otf") }.orEmpty()
-        val imported = if (font.startsWith("imported?")) parts["name"]?.let { name -> DesktopPlatform.dataDir.resolve("fonts/imported").resolve(File(name).name).takeIf { it.isFile } } else null
+        val imported = if (name.source == "imported") DesktopPlatform.dataDir.resolve("fonts/imported").resolve(File(family).name).takeIf { it.isFile } else null
         val selected = imported ?: files.minByOrNull { f ->
             val name = f.name.lowercase()
             (if (italic == ("italic" in name)) 0 else 4) + (if ((weight >= 600) == ("bold" in name)) 0 else 2)

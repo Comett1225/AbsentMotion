@@ -14,6 +14,7 @@ import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
@@ -86,6 +87,15 @@ class FfampEngineTest {
         source.copyTo(file, overwrite = true)
         assertEquals(file.path, JSONObject(MediaEngine.current.probe(file)).getJSONObject("format").getString("filename"))
         assertEquals("1280", DeskMedia.probe(file)["width"])
+    }
+
+    @Test fun aVideoThatOpensButCannotBeReadIsNotDescribed() {
+        val folder = File(dir, "folder.mp4").also { it.mkdirs() }
+        val locked = File(dir, "locked.mp4").also { source.copyTo(it, overwrite = true) }
+        assertEquals(emptyMap<String, String>(), DeskMedia.probe(folder))
+        java.io.RandomAccessFile(locked, "rw").use { file ->
+            file.channel.lock().use { assertEquals(if (DeskOs.windows) emptyMap() else DeskMedia.probe(source), DeskMedia.probe(locked)) }
+        }
     }
 
     @Test fun importAndPlaybackRunWithoutFfmpeg() {
@@ -268,6 +278,38 @@ class FfampEngineTest {
         assertEquals(wanted.remaining(), mixed.remaining())
         val off = (0 until wanted.remaining()).maxOf { abs(wanted[it] - mixed[it]) }
         assertTrue("5.1 played as 16-bit stereo differs from FFmpeg by $off", off <= 2)
+        val timeline = floats(FfampEngine.pcm(loud, 0, 0, 44100, 2))
+        assertEquals(wanted.remaining(), timeline.size)
+        val apart = timeline.indices.maxOf { abs(timeline[it] * 32768 - wanted[it]) }
+        assertTrue("5.1 on the timeline differs from the normalised mix by $apart", apart <= 2)
+        val uri = Uri.fromFile(loud).toString()
+        PcmDecoder(context, uri).use { decoder ->
+            var loudest = 0
+            while (true) {
+                val chunk = decoder.next() ?: break
+                for (i in 0 until chunk.frames * 2) loudest = maxOf(loudest, abs(chunk.pcm[i].toInt()))
+            }
+            assertTrue("5.1 through the timeline decoder peaks at $loudest", loudest in 20000..31000)
+        }
+    }
+
+    @Test fun shortArraysAreRefusedBeforeTheEncoderReadsThem() {
+        val export = FfampNative.exportOpen(File(dir, "short.mp4").path, "h264", 256, 256, 30, 1_000_000, 0, 0, 48000, 2, null, false)
+        assertTrue(export != 0L)
+        try {
+            assertFalse(FfampNative.exportFrame(export, ByteArray(16)))
+        } finally {
+            FfampNative.exportClose(export)
+        }
+        val sound = FfampNative.soundOpen(File(dir, "short.wav").path, 0, 48000, 2, 0)
+        assertTrue(sound != 0L)
+        try {
+            assertFalse(FfampNative.soundWrite(sound, ByteArray(16), 1024, true))
+            assertFalse(FfampNative.soundWrite(sound, ByteArray(16), 1024, false))
+            assertTrue(FfampNative.soundWrite(sound, ByteArray(16), 2, true))
+        } finally {
+            FfampNative.soundClose(sound)
+        }
     }
 
     @Test fun sevenChannelSoundMixesToStereoLikeFfmpeg() {
@@ -275,15 +317,14 @@ class FfampEngineTest {
         for (name in listOf("seven.flac", "seven.wav")) {
             val file = File(dir, name)
             ffmpeg("-f", "lavfi", "-i", "aevalsrc=$tones:s=48000:d=1", "-channel_layout", "6.1", file.path)
-            val old = floats(app.absentmotion.Judge.engine.pcm(file, 0, 0, 48000, 2))
             val new = floats(FfampEngine.pcm(file, 0, 0, 48000, 2))
-            assertEquals(name, old.size, new.size)
-            val worst = old.indices.maxOf { abs(old[it] - new[it]) }
-            assertTrue("$name mixed to stereo differs from FFmpeg by $worst", worst < 1e-5f)
             val heard = ByteBuffer.wrap(FfampEngine.playback(file, 0, 48000).use { it.input.readBytes() }).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
             val wanted = ByteBuffer.wrap(app.absentmotion.Judge.engine.playback(file, 0, 48000).use { it.input.readBytes() }).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
             assertEquals(name, wanted.remaining(), heard.remaining())
             assertTrue(name, (0 until wanted.remaining()).all { abs(wanted[it] - heard[it]) <= 2 })
+            assertEquals(name, wanted.remaining(), new.size)
+            val worst = new.indices.maxOf { abs(new[it] * 32768 - wanted[it]) }
+            assertTrue("$name mixed to stereo differs from FFmpeg's normalised mix by $worst", worst <= 2)
         }
     }
 }

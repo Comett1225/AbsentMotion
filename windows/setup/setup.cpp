@@ -11,12 +11,13 @@
 #include <tlhelp32.h>
 
 #include <algorithm>
+#include <array>
 #include <atomic>
+#include <cmath>
 #include <exception>
 #include <functional>
 #include <memory>
 #include <mutex>
-#include <numeric>
 #include <set>
 #include <thread>
 #include <vector>
@@ -36,7 +37,6 @@ struct Options {
     DWORD waitPid = 0;
     bool launch = true;
     bool quiet = false;
-    bool fromTemp = false;
     bool probe = false;
 };
 
@@ -51,8 +51,8 @@ constexpr const char* kNoClose = "the app did not close";
 constexpr const char* kInUse = "files were in use";
 constexpr const char* kSpace = "not enough disk space";
 constexpr const char* kPayload = "the update file was missing or damaged";
-constexpr const char* kOld = "the old version could not be removed";
 constexpr const char* kPlace = "the new version could not be put in place";
+constexpr const char* kBlocked = "security software blocked or removed a file";
 
 [[noreturn]] void StopWith(const char* reason, const std::wstring& detail) { throw Stop{reason, detail}; }
 
@@ -182,6 +182,8 @@ std::wstring NameFor(const std::wstring& root) {
     return found;
 }
 
+std::wstring InstalledDir(const std::wstring& name);
+
 Options Parse() {
     Options o;
     bool named = false;
@@ -195,7 +197,6 @@ Options Parse() {
         else if (a == L"--probe") o.probe = true;
         else if (a == L"--quiet") o.quiet = true;
         else if (a == L"--no-launch") o.launch = false;
-        else if (a == L"--from-temp") o.fromTemp = true;
         else if (a == L"--dir") o.dir = Full(next());
         else if (a == L"--name") {
             o.name = next();
@@ -203,10 +204,11 @@ Options Parse() {
         }
         else if (a == L"--wait-pid") o.waitPid = (DWORD)_wtoi64(next().c_str());
         else if (a == L"--result") o.result = next();
-        else if (a == L"--log") o.log = next();
+        else if (a == L"--log") o.log = Full(next());
         else if (a == L"--payload") o.payload = Full(next());
     }
     LocalFree(argv);
+    if (o.dir.empty() && o.mode == Mode::Install) o.dir = InstalledDir(o.name);
     if (o.dir.empty()) o.dir = o.mode == Mode::Uninstall ? Parent(SelfPath()) : Join(Known(FOLDERID_UserProgramFiles), o.name);
     if (!named && o.mode != Mode::Install) {
         std::wstring found = NameFor(o.dir);
@@ -225,7 +227,8 @@ Payload ReadPayload(const std::wstring& self) {
     Handle h(OpenRead(self));
     if (!h.Valid()) FailLast(L"Could not open the installer");
     Trailer t{};
-    if (!FindTrailer(h.Get(), t)) Fail(L"This installer has no AbsentMotion inside. Download it again.");
+    if (!FindTrailer(h.Get(), t))
+        Fail(PayloadEnd(h.Get()) > ImageEnd(h.Get()) ? L"The installer is incomplete. Download it again." : L"This installer has no AbsentMotion inside. Download it again.");
     p.base = t.offset;
     p.size = t.size;
     memcpy(p.sha, t.sha256, sizeof p.sha);
@@ -255,7 +258,14 @@ Payload ReadPayload(const std::wstring& self) {
     p.chunks.resize(p.header.chunks);
     if (!p.chunks.empty()) take(p.chunks.data(), p.chunks.size() * sizeof(ChunkEntry));
     for (const ChunkEntry& c : p.chunks)
-        if (c.file >= p.files.size() || c.raw > kChunk || c.packed > kChunk + kChunk / 2 || c.offset + c.packed > p.size) Fail(L"The installer is damaged. Download it again.");
+        if (c.file >= p.files.size() || c.raw > kChunk || c.packed > kChunk + kChunk / 2 || c.offset + c.packed > p.size || c.fileOffset + c.raw > p.files[c.file].size)
+            Fail(L"The installer is damaged. Download it again.");
+    for (uint32_t i = 0; i < p.header.files; ++i) {
+        const FileEntry& f = p.files[i];
+        if ((uint64_t)f.firstChunk + f.chunkCount > p.chunks.size()) Fail(L"The installer is damaged. Download it again.");
+        for (uint32_t k = f.firstChunk; k < f.firstChunk + f.chunkCount; ++k)
+            if (p.chunks[k].file != i) Fail(L"The installer is damaged. Download it again.");
+    }
     return p;
 }
 
@@ -294,29 +304,75 @@ void MakeDirs(const Payload& p, const std::wstring& dest) {
         if (!CreateDirectoryW(Long(Join(dest, d)).c_str(), nullptr) && GetLastError() != ERROR_ALREADY_EXISTS) FailLast(L"Could not make a folder");
 }
 
-HANDLE CreateOut(const std::wstring& path) {
-    return CreateFileW(Long(path).c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+bool Security(DWORD e) { return e == ERROR_VIRUS_INFECTED || e == ERROR_VIRUS_DELETED; }
+
+HANDLE OpenRetry(const std::wstring& path, DWORD access, DWORD share, DWORD create) {
+    for (DWORD wait = 50;; wait *= 2) {
+        HANDLE h = CreateFileW(Long(path).c_str(), access, share, nullptr, create, FILE_ATTRIBUTE_NORMAL, nullptr);
+        DWORD e = GetLastError();
+        if (h != INVALID_HANDLE_VALUE || wait > 3200 || (e != ERROR_SHARING_VIOLATION && e != ERROR_LOCK_VIOLATION && e != ERROR_ACCESS_DENIED && e != ERROR_USER_MAPPED_FILE)) {
+            SetLastError(e);
+            return h;
+        }
+        Sleep(wait);
+    }
 }
 
-void Extract(const Payload& p, const std::wstring& dest, Shared& s) {
+HANDLE CreateOut(const std::wstring& path) { return OpenRetry(path, GENERIC_WRITE, 0, CREATE_ALWAYS); }
+
+std::wstring BlockedText(const std::wstring& rel) {
+    return L"Windows Security or another antivirus removed or blocked " + rel + L". Allow it in Windows Security > Protection history, then try again.";
+}
+
+[[noreturn]] void Blocked(const std::wstring& rel, DWORD code) { throw Error(BlockedText(rel), Security(code) ? code : ERROR_VIRUS_DELETED); }
+
+[[noreturn]] void WriteFailed(const std::wstring& rel) {
+    DWORD e = GetLastError();
+    if (Security(e)) Blocked(rel, e);
+    throw Error(L"Could not write " + rel + L": " + SystemMessage(e), e);
+}
+
+bool Put(HANDLE h, uint64_t at, const void* p, uint32_t n) {
+    OVERLAPPED o{};
+    o.Offset = (DWORD)at;
+    o.OffsetHigh = (DWORD)(at >> 32);
+    DWORD put = 0;
+    if (WriteFile(h, p, n, &put, &o) && put == n) return true;
+    if (!GetLastError()) SetLastError(ERROR_WRITE_FAULT);
+    return false;
+}
+
+using Sums = std::vector<std::array<uint8_t, 32>>;
+
+void Digest(const void* p, uint32_t n, uint8_t* out) { BCryptHash(BCRYPT_SHA256_ALG_HANDLE, nullptr, 0, (PUCHAR)p, n, out, 32); }
+
+void Extract(const Payload& p, const std::wstring& dest, Shared& s, Sums& sums, const std::vector<char>& only = {}) {
     MakeDirs(p, dest);
     size_t n = p.files.size();
+    auto wanted = [&](size_t i) { return only.empty() || only[i]; };
     std::vector<HANDLE> open(n, INVALID_HANDLE_VALUE);
     std::unique_ptr<std::atomic<uint32_t>[]> left(new std::atomic<uint32_t>[n]);
     for (size_t i = 0; i < n; ++i) {
         left[i] = p.files[i].chunkCount;
-        if (p.files[i].chunkCount == 1) continue;
+        if (!wanted(i) || p.files[i].chunkCount == 1) continue;
         HANDLE h = CreateOut(Join(dest, p.paths[i]));
         if (h == INVALID_HANDLE_VALUE) {
+            DWORD e = GetLastError();
             for (HANDLE o : open)
                 if (o != INVALID_HANDLE_VALUE) CloseHandle(o);
-            FailLast(L"Could not write " + p.paths[i]);
+            SetLastError(e);
+            WriteFailed(p.paths[i]);
         }
         if (p.files[i].chunkCount == 0) CloseHandle(h);
         else open[i] = h;
     }
-    std::vector<uint32_t> order(p.chunks.size());
-    std::iota(order.begin(), order.end(), 0u);
+    std::vector<uint32_t> order;
+    uint64_t total = 0;
+    for (uint32_t k = 0; k < (uint32_t)p.chunks.size(); ++k)
+        if (wanted(p.chunks[k].file)) {
+            order.push_back(k);
+            total += p.chunks[k].raw;
+        }
     std::stable_sort(order.begin(), order.end(), [&](uint32_t a, uint32_t b) { return p.chunks[a].raw > p.chunks[b].raw; });
     uint32_t biggest = 0;
     for (const ChunkEntry& c : p.chunks) biggest = std::max(biggest, c.packed);
@@ -324,8 +380,8 @@ void Extract(const Payload& p, const std::wstring& dest, Shared& s) {
     std::atomic<uint64_t> done{0};
     std::atomic<bool> stop{false};
     std::mutex errorLock;
-    std::wstring error;
-    s.Progress(0, p.header.rawTotal);
+    std::exception_ptr error;
+    s.Progress(0, total);
     auto work = [&] {
         DECOMPRESSOR_HANDLE d = nullptr;
         try {
@@ -345,23 +401,23 @@ void Extract(const Payload& p, const std::wstring& dest, Shared& s) {
                     if (!Decompress(d, packed.data(), c.packed, raw.data(), c.raw, &got) || got != c.raw) Fail(L"The installer is damaged. Download it again.");
                     data = raw.data();
                 }
+                Digest(data, c.raw, sums[order[k]].data());
                 const FileEntry& f = p.files[c.file];
                 if (f.chunkCount == 1) {
                     Handle out(CreateOut(Join(dest, p.paths[c.file])));
-                    if (!out.Valid()) FailLast(L"Could not write " + p.paths[c.file]);
-                    WriteAt(out.Get(), 0, data, c.raw);
+                    if (!out.Valid() || !Put(out.Get(), 0, data, c.raw)) WriteFailed(p.paths[c.file]);
                 } else {
-                    WriteAt(open[c.file], c.fileOffset, data, c.raw);
+                    if (!Put(open[c.file], c.fileOffset, data, c.raw)) WriteFailed(p.paths[c.file]);
                     if (--left[c.file] == 0) {
                         CloseHandle(open[c.file]);
                         open[c.file] = INVALID_HANDLE_VALUE;
                     }
                 }
-                s.Progress(done += c.raw, p.header.rawTotal);
+                s.Progress(done += c.raw, total);
             }
-        } catch (const Error& e) {
+        } catch (const Error&) {
             std::lock_guard<std::mutex> l(errorLock);
-            if (error.empty()) error = e.message;
+            if (!error) error = std::current_exception();
             stop = true;
         }
         if (d) CloseDecompressor(d);
@@ -375,8 +431,94 @@ void Extract(const Payload& p, const std::wstring& dest, Shared& s) {
             CloseHandle(h);
             h = INVALID_HANDLE_VALUE;
         }
-    if (!error.empty()) Fail(error);
+    if (error) std::rethrow_exception(error);
     if (s.CloseRequested()) throw Cancelled{};
+}
+
+size_t Check(const Payload& p, const std::wstring& dest, const Sums& sums, std::vector<char>& bad, DWORD& code) {
+    size_t n = p.files.size(), first = SIZE_MAX;
+    bad.assign(n, 0);
+    std::atomic<size_t> next{0};
+    std::mutex lock;
+    auto work = [&] {
+        std::vector<uint8_t> buf(kChunk);
+        for (size_t i; (i = next++) < n;) {
+            const FileEntry& f = p.files[i];
+            DWORD e = 0;
+            Handle h(OpenRetry(Join(dest, p.paths[i]), GENERIC_READ, FILE_SHARE_READ, OPEN_EXISTING));
+            LARGE_INTEGER size{};
+            if (!h.Valid()) e = GetLastError();
+            else if (!GetFileSizeEx(h.Get(), &size) || (uint64_t)size.QuadPart != f.size) e = ERROR_FILE_CORRUPT;
+            for (uint32_t k = f.firstChunk; !e && k < f.firstChunk + f.chunkCount; ++k) {
+                const ChunkEntry& c = p.chunks[k];
+                OVERLAPPED o{};
+                o.Offset = (DWORD)c.fileOffset;
+                o.OffsetHigh = (DWORD)(c.fileOffset >> 32);
+                DWORD got = 0;
+                uint8_t sum[32];
+                if (!ReadFile(h.Get(), buf.data(), c.raw, &got, &o)) e = GetLastError();
+                else if (got != c.raw) e = ERROR_FILE_CORRUPT;
+                else if (Digest(buf.data(), got, sum), memcmp(sum, sums[k].data(), sizeof sum) != 0) e = ERROR_FILE_CORRUPT;
+            }
+            if (!e) continue;
+            bad[i] = 1;
+            std::lock_guard<std::mutex> l(lock);
+            if (i < first) {
+                first = i;
+                code = e;
+            }
+        }
+    };
+    unsigned count = std::clamp(std::thread::hardware_concurrency(), 2u, 8u);
+    std::vector<std::thread> threads;
+    for (unsigned i = 0; i < count; ++i) threads.emplace_back(work);
+    for (std::thread& t : threads) t.join();
+    return first;
+}
+
+void Unpack(const Payload& p, const std::wstring& dest, Shared& s) {
+    Sums sums(p.chunks.size());
+    Extract(p, dest, s, sums);
+    for (int round = 0;; ++round) {
+        std::vector<char> bad;
+        DWORD code = 0;
+        size_t first = Check(p, dest, sums, bad, code);
+        if (first == SIZE_MAX) return;
+        Log(L"check: " + p.paths[first] + L": " + SystemMessage(code) + L", " + std::to_wstring(std::count(bad.begin(), bad.end(), 1)) + L" files, round " + std::to_wstring(round));
+        if (round == 2) Blocked(p.paths[first], code);
+        Sleep(1000u << round);
+        Extract(p, dest, s, sums, bad);
+    }
+}
+
+size_t Missing(const Payload& p, const std::wstring& root) {
+    for (size_t i = 0; i < p.files.size(); ++i) {
+        WIN32_FILE_ATTRIBUTE_DATA a{};
+        if (!GetFileAttributesExW(Long(Join(root, p.paths[i])).c_str(), GetFileExInfoStandard, &a) || (((uint64_t)a.nFileSizeHigh << 32) | a.nFileSizeLow) != p.files[i].size)
+            return i;
+    }
+    return SIZE_MAX;
+}
+
+std::wstring Size(uint64_t bytes) {
+    wchar_t t[32];
+    if (bytes >= (1ull << 30)) swprintf_s(t, L"%.1f GB", (double)bytes / 1073741824.0);
+    else swprintf_s(t, L"%.0f MB", std::max(1.0, std::ceil((double)bytes / 1048576.0)));
+    return t;
+}
+
+void NeedSpace(const Payload& p, const std::wstring& root) {
+    const uint64_t need = p.header.rawTotal + (uint64_t)p.files.size() * 4096 + (64ull << 20);
+    std::wstring at = root;
+    while (!Exists(at) && Parent(at).size() < at.size()) at = Parent(at);
+    ULARGE_INTEGER avail{};
+    if (!GetDiskFreeSpaceExW((at + L"\\").c_str(), &avail, nullptr, nullptr) || avail.QuadPart >= need) return;
+    wchar_t vol[MAX_PATH] = {};
+    std::wstring drive = GetVolumePathNameW(at.c_str(), vol, MAX_PATH) ? vol : at;
+    if (drive.size() > 3 && drive.back() == L'\\') drive.pop_back();
+    if (drive.size() == 3 && drive[1] == L':') drive.pop_back();
+    Log(L"free " + std::to_wstring(avail.QuadPart) + L", need " + std::to_wstring(need));
+    throw Error(L"AbsentMotion needs " + Size(need) + L" of free space on " + drive + L". Free up " + Size(need - avail.QuadPart) + L", then try again.", ERROR_DISK_FULL);
 }
 
 uint64_t CountFiles(const std::wstring& dir) {
@@ -502,6 +644,54 @@ int MoveFiles(const std::wstring& from, const std::wstring& to, const std::vecto
         else Log(L"could not keep " + rel + L": " + SystemMessage(GetLastError()));
     }
     return moved;
+}
+
+void Recover(const std::wstring& root) {
+    const std::wstring old = root + L".old";
+    if (!Exists(old)) return;
+    if (!Exists(root) && Exists(Join(old, kAppName))) {
+        Log(L"putting back the version left in " + old);
+        if (!MoveRetry(old, root, 20000)) Log(L"could not put it back: " + SystemMessage(GetLastError()));
+        return;
+    }
+    std::set<std::wstring> known;
+    if (!ReadList(old, known)) ReadList(root, known);
+    int kept = Exists(root) ? MoveFiles(old, root, AddedFiles(old, known)) : 0;
+    Log(L"removing the leftover " + old + (kept ? L", kept " + std::to_wstring(kept) + L" files you added" : L""));
+    DeleteTree(old);
+}
+
+bool SwapFiles(const std::wstring& root, const std::wstring& staging, const std::wstring& old, const Payload& p) {
+    std::set<std::wstring> known;
+    if (!ReadList(root, known)) for (const std::wstring& rel : p.paths) known.insert(Lower(rel));
+    std::vector<std::wstring> all, aside, in;
+    FilesUnder(root, L"", all);
+    auto put = [](const std::wstring& from, const std::wstring& to) {
+        MakeParents(Parent(to));
+        return MoveRetry(from, to, 3000);
+    };
+    auto undo = [&](const std::wstring& rel) {
+        DWORD e = GetLastError();
+        Log(L"could not move " + rel + L": " + SystemMessage(e));
+        for (auto i = in.rbegin(); i != in.rend(); ++i) MoveFileExW(Long(Join(root, *i)).c_str(), Long(Join(staging, *i)).c_str(), 0);
+        for (auto i = aside.rbegin(); i != aside.rend(); ++i)
+            if (!MoveFileExW(Long(Join(old, *i)).c_str(), Long(Join(root, *i)).c_str(), 0)) Log(L"could not put back " + *i + L": " + SystemMessage(GetLastError()));
+        if (!CountFiles(old)) DeleteTree(old);
+        SetLastError(e);
+        return false;
+    };
+    for (const std::wstring& rel : all)
+        if (OwnedByApp(rel, known)) {
+            if (!put(Join(root, rel), Join(old, rel))) return undo(rel);
+            aside.push_back(rel);
+        }
+    for (const std::wstring& rel : p.paths) {
+        if (!put(Join(staging, rel), Join(root, rel))) return undo(rel);
+        in.push_back(rel);
+    }
+    Log(L"moved " + std::to_wstring(aside.size()) + L" old and " + std::to_wstring(in.size()) + L" new files one by one");
+    DeleteTree(staging);
+    return true;
 }
 
 std::wstring Lockers(const std::wstring& folder) {
@@ -724,20 +914,31 @@ std::wstring FindMsi(const std::wstring& root) {
     return {};
 }
 
+std::wstring InstalledDir(const std::wstring& name) {
+    const std::wstring key = L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\" + KeyName(name);
+    std::wstring where = ReadString(HKEY_CURRENT_USER, key.c_str(), L"InstallLocation");
+    if (where.empty() || ReadString(HKEY_CURRENT_USER, key.c_str(), L"UninstallString").find(kSetupName) == std::wstring::npos) return {};
+    return Full(where);
+}
+
 bool RemoveMsi(const std::wstring& code, const std::wstring& root, const std::wstring& logDir) {
     std::wstring msiexec = SystemFile(L"msiexec.exe"), log = Join(logDir, L"update-msi-remove.log");
+    bool rollback = true;
     for (int attempt = 0;; ++attempt) {
-        std::wstring cmd = Quote(msiexec) + L" /x " + code + L" INSTALLDIR=" + Quote(root + L"\\") + L" MSIRESTARTMANAGERCONTROL=Disable /qn /norestart /L*v " + Quote(log);
+        std::wstring cmd = Quote(msiexec) + L" /x " + code + L" INSTALLDIR=" + Quote(root + L"\\") + L" MSIRESTARTMANAGERCONTROL=Disable" + (rollback ? L"" : L" DISABLEROLLBACK=1") +
+                           L" /qn /norestart /L*v " + Quote(log);
         DWORD exit = RunAndWait(msiexec, cmd, 900000);
-        Log(L"msiexec /x " + code + L" exit " + std::to_wstring(exit));
+        Log(L"msiexec /x " + code + (rollback ? L"" : L" without rollback") + L" exit " + std::to_wstring(exit));
         if (exit == ERROR_SUCCESS || exit == ERROR_SUCCESS_REBOOT_REQUIRED || exit == ERROR_SUCCESS_REBOOT_INITIATED || exit == ERROR_UNKNOWN_PRODUCT) return true;
         if (exit == ERROR_INSTALL_ALREADY_RUNNING && attempt < 40) {
             Sleep(3000);
             continue;
         }
-        return false;
+        if (!rollback) return false;
+        rollback = false;
     }
 }
+
 
 std::wstring InstalledVersion(const std::wstring& root) {
     Handle h(CreateFileW(Long(Join(root, L"app\\AbsentMotion.cfg")).c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0, nullptr));
@@ -758,6 +959,19 @@ void SetString(HKEY k, const wchar_t* name, const std::wstring& v) {
 }
 
 void SetDword(HKEY k, const wchar_t* name, DWORD v) { RegSetValueExW(k, name, 0, REG_DWORD, reinterpret_cast<const BYTE*>(&v), sizeof v); }
+
+void HideMsi(const std::wstring& code) {
+    const std::wstring key = L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\" + code;
+    for (HKEY base : {HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE}) {
+        HKEY k = nullptr;
+        if (RegOpenKeyExW(base, key.c_str(), 0, KEY_SET_VALUE | KEY_WOW64_64KEY, &k) != ERROR_SUCCESS) continue;
+        SetDword(k, L"SystemComponent", 1);
+        RegCloseKey(k);
+        Log(L"left the MSI product " + code + L" registered with its Apps entry hidden");
+        return;
+    }
+    Log(L"left the MSI product " + code + L" registered; its Apps entry could not be hidden without administrator rights");
+}
 
 void Register(const Options& o, const std::wstring& version, uint64_t bytes) {
     HKEY k = nullptr;
@@ -825,6 +1039,15 @@ void Associate(const Options& o) {
     SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
 }
 
+void DropIfEmpty(const std::wstring& sub) {
+    HKEY k = nullptr;
+    if (RegOpenKeyExW(HKEY_CURRENT_USER, sub.c_str(), 0, KEY_READ, &k) != ERROR_SUCCESS) return;
+    DWORD keys = 1, values = 1;
+    RegQueryInfoKeyW(k, nullptr, nullptr, nullptr, &keys, nullptr, nullptr, &values, nullptr, nullptr, nullptr, nullptr);
+    RegCloseKey(k);
+    if (!keys && !values) RegDeleteKeyW(HKEY_CURRENT_USER, sub.c_str());
+}
+
 void Unassociate(const Options& o) {
     const std::wstring id = ProgId(o), classes = L"Software\\Classes\\";
     for (const wchar_t* ext : kExtensions) {
@@ -839,28 +1062,42 @@ void Unassociate(const Options& o) {
             RegCloseKey(k);
         }
     }
+    for (const wchar_t* ext : kExtensions) {
+        DropIfEmpty(classes + ext + L"\\OpenWithProgids");
+        DropIfEmpty(classes + ext);
+    }
     RegDeleteTreeW(HKEY_CURRENT_USER, (classes + id).c_str());
     SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
 }
 
 std::vector<std::wstring> LinkPlaces(const Options& o) {
-    return {Join(Known(FOLDERID_Programs), o.name + L".lnk"), Join(Known(FOLDERID_Desktop), o.name + L".lnk")};
+    std::vector<std::wstring> out;
+    for (const KNOWNFOLDERID* id : {&FOLDERID_Programs, &FOLDERID_Desktop}) {
+        std::wstring dir = Known(*id);
+        out.push_back(dir.empty() ? dir : Join(dir, o.name + L".lnk"));
+    }
+    return out;
 }
 
-void MakeLink(const std::wstring& lnk, const std::wstring& folder) {
+bool MakeLink(const std::wstring& lnk, const std::wstring& folder) {
     std::wstring exe = Join(folder, kAppName);
     IShellLinkW* link = nullptr;
-    if (FAILED(CoCreateInstance(CLSID_ShellLink, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&link)))) return;
-    link->SetPath(exe.c_str());
-    link->SetWorkingDirectory(folder.c_str());
-    link->SetIconLocation(exe.c_str(), 0);
-    link->SetDescription(L"AbsentMotion");
-    IPersistFile* file = nullptr;
-    if (SUCCEEDED(link->QueryInterface(IID_PPV_ARGS(&file)))) {
-        file->Save(lnk.c_str(), TRUE);
-        file->Release();
+    HRESULT hr = lnk.empty() ? E_INVALIDARG : CoCreateInstance(CLSID_ShellLink, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&link));
+    if (SUCCEEDED(hr)) {
+        link->SetPath(exe.c_str());
+        link->SetWorkingDirectory(folder.c_str());
+        link->SetIconLocation(exe.c_str(), 0);
+        link->SetDescription(L"AbsentMotion");
+        IPersistFile* file = nullptr;
+        hr = link->QueryInterface(IID_PPV_ARGS(&file));
+        if (SUCCEEDED(hr)) {
+            hr = file->Save(lnk.c_str(), TRUE);
+            file->Release();
+        }
+        link->Release();
     }
-    link->Release();
+    if (FAILED(hr)) Log(L"shortcut " + lnk + L" not made: " + SystemMessage((DWORD)hr));
+    return SUCCEEDED(hr);
 }
 
 std::wstring LinkTarget(const std::wstring& lnk) {
@@ -900,6 +1137,19 @@ int Fault(const Options& o, Shared& s, const std::wstring& headline, const std::
     return 1;
 }
 
+bool AskRetry(const Options& o, Shared& s, const std::wstring& headline, const std::wstring& message) {
+    Log(L"failed: " + message);
+    if (o.quiet) return false;
+    Screen f;
+    f.look = Look::Failed;
+    f.headline = headline;
+    f.detail = message;
+    f.primary = L"Try again";
+    f.secondary = L"Cancel";
+    s.Show(f);
+    return s.WaitChoice() == 1;
+}
+
 bool AskWhileRunning(const Options& o, Shared& s) {
     while (!Running(o.dir).empty()) {
         if (o.quiet) {
@@ -932,13 +1182,15 @@ bool AskOlder(const Options& o, Shared& s, const std::wstring& installed, const 
     return s.WaitChoice() == 1;
 }
 
-bool MoveAside(const Options& o, Shared& s, const std::wstring& root, const std::wstring& old) {
+int MoveAside(const Options& o, Shared& s, const std::wstring& root, const std::wstring& staging, const std::wstring& old, const Payload& p) {
     for (;;) {
-        if (MoveRetry(root, old, o.quiet ? 20000 : 3000)) return true;
+        if (MoveRetry(root, old, o.quiet ? 5000 : 3000)) return 1;
+        Log(L"the app folder could not be renamed: " + SystemMessage(GetLastError()));
+        if (SwapFiles(root, staging, old, p)) return 2;
         DWORD e = GetLastError();
         if (o.quiet) {
             SetLastError(e);
-            return false;
+            return 0;
         }
         std::wstring who = Lockers(root);
         Screen q;
@@ -950,7 +1202,7 @@ bool MoveAside(const Options& o, Shared& s, const std::wstring& root, const std:
         s.Show(q);
         if (s.WaitChoice() != 1) {
             SetLastError(e);
-            return false;
+            return 0;
         }
     }
 }
@@ -964,10 +1216,124 @@ void TryLaunch(const std::wstring& root) {
     }
 }
 
-int Install(const Options& o, Shared& s, const Payload& p) {
+bool Protected(const std::wstring& root) {
+    for (const KNOWNFOLDERID* id : {&FOLDERID_Windows, &FOLDERID_ProgramFiles, &FOLDERID_ProgramFilesX86, &FOLDERID_ProgramData}) {
+        const std::wstring dir = Known(*id);
+        if (!dir.empty() && (CompareStringOrdinal(root.c_str(), -1, dir.c_str(), -1, TRUE) == CSTR_EQUAL || StartsWithFolder(root, dir))) return true;
+    }
+    return false;
+}
+
+std::wstring Unusable(const Payload& p, const std::wstring& root, DWORD& code) {
+    code = 0;
+    if (Protected(root)) return L"Windows protects this folder, so AbsentMotion could not update itself there. Choose another folder.";
+    size_t longest = 0;
+    for (const std::wstring& rel : p.paths)
+        if (rel.size() > 4 && (_wcsicmp(rel.c_str() + rel.size() - 4, L".dll") == 0 || _wcsicmp(rel.c_str() + rel.size() - 4, L".exe") == 0)) longest = std::max(longest, rel.size());
+    if (root.size() + 1 + longest >= MAX_PATH) return L"The folder path is too long for Windows: " + root + L". Install into a folder with a shorter path.";
+    MakeParents(Parent(root));
+    code = ERROR_ACCESS_DENIED;
+    if (!Writable(Parent(root)))
+        return L"Windows does not allow changes in " + Parent(root) + L". If Controlled folder access is on, allow AbsentMotion Setup in Windows Security, then try again.";
+    try {
+        NeedSpace(p, root);
+    } catch (const Error& e) {
+        code = e.code;
+        return e.message;
+    }
+    code = 0;
+    return {};
+}
+
+std::wstring PickFolder(Shared& s, std::wstring start) {
+    std::wstring out;
+    IFileOpenDialog* d = nullptr;
+    if (FAILED(CoCreateInstance(CLSID_FileOpenDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&d)))) return out;
+    DWORD flags = 0;
+    d->GetOptions(&flags);
+    d->SetOptions(flags | FOS_PICKFOLDERS | FOS_FORCEFILESYSTEM | FOS_PATHMUSTEXIST);
+    while (!start.empty() && !Exists(start) && Parent(start).size() < start.size()) start = Parent(start);
+    IShellItem* at = nullptr;
+    if (SUCCEEDED(SHCreateItemFromParsingName(start.c_str(), nullptr, IID_PPV_ARGS(&at)))) {
+        d->SetFolder(at);
+        at->Release();
+    }
+    IShellItem* picked = nullptr;
+    PWSTR path = nullptr;
+    if (SUCCEEDED(d->Show(s.window)) && SUCCEEDED(d->GetResult(&picked)) && SUCCEEDED(picked->GetDisplayName(SIGDN_FILESYSPATH, &path))) out = Full(path);
+    CoTaskMemFree(path);
+    if (picked) picked->Release();
+    d->Release();
+    return out;
+}
+
+bool ChooseFolder(Options& o, Shared& s, const Payload& p, bool existed) {
+    std::wstring why;
+    for (;;) {
+        Screen q;
+        q.look = why.empty() ? Look::Question : Look::Failed;
+        q.headline = why.empty() ? (existed ? L"Reinstall " : L"Install ") + o.name : L"Choose another folder";
+        q.detail = why.empty() ? L"Folder: " + o.dir : why;
+        q.primary = why.empty() ? (existed ? L"Reinstall" : L"Install") : L"Change\u2026";
+        q.secondary = why.empty() ? L"Change\u2026" : L"Cancel";
+        s.Show(q);
+        const int c = s.WaitChoice();
+        if (c == 3 || (!why.empty() && c == 2)) return false;
+        if (why.empty() && c == 1) return true;
+        const std::wstring picked = PickFolder(s, why.empty() ? Parent(o.dir) : o.dir);
+        if (picked.empty()) continue;
+        const std::wstring last = picked.substr(picked.find_last_of(L'\\') + 1);
+        const bool ours = CompareStringOrdinal(last.c_str(), -1, o.name.c_str(), -1, TRUE) == CSTR_EQUAL || Exists(Join(picked, kAppName)) || Exists(Join(picked, kListName));
+        const std::wstring root = ours ? picked : Join(picked, o.name);
+        DWORD code = 0;
+        why = Unusable(p, root, code);
+        Log(L"folder picked: " + root + (why.empty() ? L"" : L": " + why));
+        if (why.empty()) {
+            o.dir = root;
+            existed = Exists(Join(root, kAppName)) || Exists(Join(root, kListName));
+        }
+    }
+}
+
+void PruneEmpty(const std::wstring& dir) {
+    WIN32_FIND_DATAW fd;
+    HANDLE f = FindFirstFileExW(Long(Join(dir, L"*")).c_str(), FindExInfoBasic, &fd, FindExSearchNameMatch, nullptr, 0);
+    if (f != INVALID_HANDLE_VALUE) {
+        do {
+            const std::wstring name = fd.cFileName;
+            if (name != L"." && name != L".." && (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) && !(fd.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT)) PruneEmpty(Join(dir, name));
+        } while (FindNextFileW(f, &fd));
+        FindClose(f);
+    }
+    RemoveDirectoryW(Long(dir).c_str());
+}
+
+void RemoveOwned(const std::wstring& dir) {
+    std::set<std::wstring> known;
+    ReadList(dir, known);
+    std::vector<std::wstring> all;
+    FilesUnder(dir, L"", all);
+    int left = 0;
+    for (const std::wstring& rel : all) {
+        if (!OwnedByApp(rel, known)) continue;
+        const std::wstring path = Long(Join(dir, rel));
+        SetFileAttributesW(path.c_str(), FILE_ATTRIBUTE_NORMAL);
+        if (!DeleteFileW(path.c_str())) ++left;
+    }
+    PruneEmpty(dir);
+    Log(L"removed the install in " + dir + (left ? L", " + std::to_wstring(left) + L" files could not be deleted" : L""));
+}
+
+int Install(Options o, Shared& s, const Payload& p) {
+    const std::wstring previous = InstalledDir(o.name);
+    if (!o.quiet && !ChooseFolder(o, s, p, Exists(Join(o.dir, kAppName)) || Exists(Join(o.dir, kListName)))) {
+        Log(L"cancelled at the folder step");
+        s.Quit();
+        return 2;
+    }
     const std::wstring root = o.dir, staging = root + L".new", old = root + L".old";
-    const bool existed = Exists(Join(root, kAppName));
-    const bool present = existed || Exists(root);
+    Recover(root);
+    const bool existed = Exists(Join(root, kAppName)) || Exists(Join(root, kListName));
     const std::wstring headline = existed ? L"Reinstalling " + o.name : L"Installing " + o.name;
     if (existed && !AskOlder(o, s, InstalledVersion(root), p.version)) {
         WriteResult(o.result, "fail a newer version is already installed");
@@ -976,87 +1342,125 @@ int Install(const Options& o, Shared& s, const Payload& p) {
         return 2;
     }
     Log(L"start install " + p.version + L" into " + root + L", files " + std::to_wstring(p.files.size()));
-    s.Show(Working(headline, L"Checking the download"));
-    try {
-        Verify(p);
-        if (Exists(staging)) DeleteTree(staging);
-        if (Exists(old)) DeleteTree(old);
-        s.Show(Working(headline, L""));
-        ULONGLONG t0 = GetTickCount64();
-        Extract(p, staging, s);
-        Log(L"unpacked in " + std::to_wstring(GetTickCount64() - t0) + L" ms");
-        Screen w = Working(headline, L"");
-        w.closable = false;
-        if (existed && !AskWhileRunning(o, s)) {
-            DeleteTree(staging);
-            s.Quit();
-            return 2;
-        }
-        w.headline = L"Finishing up";
-        w.detail = L"";
-        s.Show(w);
-        if (present && !MoveAside(o, s, root, old)) {
-            DWORD e = GetLastError();
-            DeleteTree(staging);
-            Fail(L"AbsentMotion is still in use: " + SystemMessage(e) + InUse(root));
-        }
-        s.Show(w);
-        if (!MoveRetry(staging, root, 20000)) {
-            DWORD e = GetLastError();
-            if (present) MoveFileExW(Long(old).c_str(), Long(root).c_str(), 0);
-            SetLastError(e);
-            FailLast(L"Could not put the new version in place");
-        }
-        Log(L"swapped in " + std::to_wstring(GetTickCount64() - t0) + L" ms");
-        WriteList(root, p);
-        if (present) {
-            std::set<std::wstring> known;
-            if (!ReadList(old, known)) for (const std::wstring& rel : p.paths) known.insert(Lower(rel));
-            int kept = MoveFiles(old, root, AddedFiles(old, known));
-            if (kept) Log(L"kept " + std::to_wstring(kept) + L" files you added");
-        }
+    for (;;) {
+        const bool present = Exists(root);
+        s.Show(Working(headline, L"Checking the download"));
         try {
-            Register(o, p.version, p.header.rawTotal);
-        } catch (const Error& e) {
-            Log(L"could not update the Apps entry: " + e.message);
-        }
-        Associate(o);
-        if (!existed)
-            for (const std::wstring& l : LinkPlaces(o)) MakeLink(l, root);
-        WriteResult(o.result, "exit 0");
-        if (o.launch) {
-            w.headline = L"Opening " + o.name;
+            Verify(p);
+            if (Exists(staging)) DeleteTree(staging);
+            DWORD code = 0;
+            if (const std::wstring why = Unusable(p, root, code); !why.empty()) throw Error(why, code);
+            s.Show(Working(headline, L""));
+            ULONGLONG t0 = GetTickCount64();
+            Unpack(p, staging, s);
+            Log(L"unpacked and checked in " + std::to_wstring(GetTickCount64() - t0) + L" ms");
+            Screen w = Working(headline, L"");
+            w.closable = false;
+            if (present && !AskWhileRunning(o, s)) {
+                DeleteTree(staging);
+                s.Quit();
+                return 2;
+            }
+            w.headline = L"Finishing up";
+            w.detail = L"";
             s.Show(w);
-            TryLaunch(root);
-            ULONGLONG end = GetTickCount64() + 60000;
-            while (!AppWindowVisible(root) && GetTickCount64() < end) Sleep(100);
-            Log(L"app window after " + std::to_wstring(GetTickCount64() - t0) + L" ms");
-        } else if (!o.quiet) {
-            Screen d;
-            d.look = Look::Done;
-            d.headline = o.name + L" is installed";
-            d.primary = L"Close";
-            s.Show(d);
-            s.WaitChoice();
+            const int aside = present ? MoveAside(o, s, root, staging, old, p) : 1;
+            if (!aside) {
+                DWORD e = GetLastError();
+                DeleteTree(staging);
+                Fail(L"AbsentMotion is still in use: " + SystemMessage(e) + InUse(root));
+            }
+            s.Show(w);
+            if (aside == 1 && !MoveRetry(staging, root, 20000)) {
+                DWORD e = GetLastError();
+                if (present) MoveFileExW(Long(old).c_str(), Long(root).c_str(), 0);
+                SetLastError(e);
+                FailLast(L"Could not put the new version in place");
+            }
+            size_t gone = aside == 1 ? Missing(p, root) : SIZE_MAX;
+            if (gone != SIZE_MAX) {
+                if (MoveRetry(root, staging, 20000) && present) MoveRetry(old, root, 20000);
+                Blocked(p.paths[gone], 0);
+            }
+            Log(L"swapped in " + std::to_wstring(GetTickCount64() - t0) + L" ms");
+            WriteList(root, p);
+            if (present) {
+                std::set<std::wstring> known;
+                if (!ReadList(old, known)) for (const std::wstring& rel : p.paths) known.insert(Lower(rel));
+                int kept = MoveFiles(old, root, AddedFiles(old, known));
+                if (kept) Log(L"kept " + std::to_wstring(kept) + L" files you added");
+            }
+            try {
+                Register(o, p.version, p.header.rawTotal);
+            } catch (const Error& e) {
+                Log(L"could not update the Apps entry: " + e.message);
+            }
+            Associate(o);
+            const std::vector<std::wstring> links = LinkPlaces(o);
+            if (!existed || !StartsWithFolder(LinkTarget(links[0]), root)) MakeLink(links[0], root);
+            std::wstring note;
+            if (!existed && !MakeLink(links[1], root)) note = L"Windows did not allow a shortcut on the desktop, so there is none. Open " + o.name + L" from the Start menu.";
+            WriteResult(o.result, "exit 0");
+            if (!note.empty() && !o.quiet) {
+                Screen d;
+                d.look = Look::Done;
+                d.headline = o.name + L" is installed";
+                d.detail = note;
+                d.primary = L"Close";
+                s.Show(d);
+                s.WaitChoice();
+            }
+            if (o.launch) {
+                w.headline = L"Opening " + o.name;
+                s.Show(w);
+                TryLaunch(root);
+                ULONGLONG end = GetTickCount64() + 60000;
+                while (!AppWindowVisible(root) && GetTickCount64() < end) Sleep(100);
+                Log(L"app window after " + std::to_wstring(GetTickCount64() - t0) + L" ms");
+            } else if (!o.quiet && note.empty()) {
+                Screen d;
+                d.look = Look::Done;
+                d.headline = o.name + L" is installed";
+                d.primary = L"Close";
+                s.Show(d);
+                s.WaitChoice();
+            }
+            s.Quit();
+            if (Exists(old)) DeleteTree(old);
+            if (!previous.empty() && CompareStringOrdinal(previous.c_str(), -1, root.c_str(), -1, TRUE) != CSTR_EQUAL && Exists(previous)) RemoveOwned(previous);
+            Log(L"done");
+            return 0;
+        } catch (const Cancelled&) {
+            Log(L"cancelled");
+            s.Quit();
+            DeleteTree(staging);
+            return 2;
+        } catch (const std::exception& x) {
+            const Error* e = dynamic_cast<const Error*>(&x);
+            const std::wstring message = e ? e->message : L"The installer stopped: " + Widen(x.what());
+            if (Exists(staging)) DeleteTree(staging);
+            const std::wstring title = o.name + L" was not installed";
+            if (e && e->code && !o.quiet) {
+                if (AskRetry(o, s, title, message)) continue;
+                WriteResult(o.result, "fail " + Narrow(message));
+                s.Quit();
+                return 1;
+            }
+            WriteResult(o.result, "fail " + Narrow(message));
+            return Fault(o, s, title, message);
         }
-        s.Quit();
-        if (Exists(old)) DeleteTree(old);
-        Log(L"done");
-        return 0;
-    } catch (const Cancelled&) {
-        Log(L"cancelled");
-        s.Quit();
-        DeleteTree(staging);
-        return 2;
-    } catch (const Error& e) {
-        if (Exists(staging)) DeleteTree(staging);
-        WriteResult(o.result, "fail " + Narrow(e.message));
-        return Fault(o, s, o.name + L" was not installed", e.message);
     }
+}
+
+[[noreturn]] void StopInUse(const Options& o, const std::wstring& root, DWORD e) {
+    const std::wstring who = Lockers(root);
+    if (!who.empty()) ResultLine(o.result, "held by " + Narrow(who));
+    StopWith(kInUse, L"Files of AbsentMotion were still in use: " + SystemMessage(e) + (who.empty() ? L"" : L"\nOpen in: " + who));
 }
 
 const char* WriteFailure(const Error& e) {
     if (e.code == ERROR_DISK_FULL || e.code == ERROR_HANDLE_DISK_FULL) return kSpace;
+    if (Security(e.code)) return kBlocked;
     return e.code ? kPlace : kPayload;
 }
 
@@ -1070,118 +1474,124 @@ int Update(const Options& o, Shared& s) {
     std::wstring msi, oldVersion;
     ULONGLONG t0 = GetTickCount64();
     try {
-        Stage(o, "verify");
-        Payload p;
         try {
-            if (o.payload.empty()) Fail(L"No update file was given");
-            p = ReadPayload(o.payload);
-            Verify(p);
-        } catch (const Error& e) {
-            StopWith(kPayload, e.message);
-        } catch (const std::exception&) {
-            StopWith(kPayload, L"The update file is damaged");
-        }
-        Log(L"start update " + p.version + L" into " + root + L", files " + std::to_wstring(p.files.size()));
-        w.headline = L"Updating to " + p.version;
-        w.detail = L"";
-        s.Show(w);
-        if (!Exists(Join(root, kAppName))) StopWith(kPlace, L"There is no AbsentMotion in " + root);
-        if (!Writable(Parent(root))) StopWith(kPlace, L"Windows does not allow changes in " + Parent(root));
-        oldVersion = InstalledVersion(root);
-        if (Exists(staging)) DeleteTree(staging);
-        if (Exists(old)) DeleteTree(old);
-        ULARGE_INTEGER space{};
-        if (GetDiskFreeSpaceExW(Parent(root).c_str(), &space, nullptr, nullptr) && space.QuadPart < p.header.rawTotal + (64ull << 20))
-            StopWith(kSpace, L"There is not enough free space on the disk");
-        msi = FindMsi(root);
-        try {
-            Extract(p, staging, s);
-        } catch (const Error& e) {
-            StopWith(WriteFailure(e), e.message);
-        }
-        Log(L"unpacked in " + std::to_wstring(GetTickCount64() - t0) + L" ms");
-        Stage(o, "close");
-        w.detail = L"Closing AbsentMotion";
-        s.Show(w);
-        if (o.waitPid) {
-            Handle app(OpenProcess(SYNCHRONIZE, FALSE, o.waitPid));
-            if (app.Valid() && WaitForSingleObject(app.Get(), 60000) == WAIT_TIMEOUT) {
-                Log(L"the app did not quit by itself");
-                if (AppWindowVisible(root)) {
-                    PostClose(Running(root));
-                    for (ULONGLONG end = GetTickCount64() + 10000; AppWindowVisible(root) && GetTickCount64() < end;) Sleep(100);
-                    if (AppWindowVisible(root)) StopWith(kNoClose, L"AbsentMotion did not close");
+            Stage(o, "verify");
+            Payload p;
+            try {
+                if (o.payload.empty()) Fail(L"No update file was given");
+                p = ReadPayload(o.payload);
+                Verify(p);
+            } catch (const Error& e) {
+                StopWith(kPayload, e.message);
+            } catch (const std::exception&) {
+                StopWith(kPayload, L"The update file is damaged");
+            }
+            Log(L"start update " + p.version + L" into " + root + L", files " + std::to_wstring(p.files.size()));
+            w.headline = L"Updating to " + p.version;
+            w.detail = L"";
+            s.Show(w);
+            Recover(root);
+            if (!Exists(Join(root, kAppName))) StopWith(kPlace, L"There is no AbsentMotion in " + root);
+            if (!Writable(Parent(root))) StopWith(kPlace, L"Windows does not allow changes in " + Parent(root));
+            oldVersion = InstalledVersion(root);
+            if (Exists(staging)) DeleteTree(staging);
+            msi = FindMsi(root);
+            try {
+                NeedSpace(p, root);
+                Unpack(p, staging, s);
+            } catch (const Error& e) {
+                StopWith(WriteFailure(e), e.message);
+            }
+            Log(L"unpacked in " + std::to_wstring(GetTickCount64() - t0) + L" ms");
+            Stage(o, "close");
+            w.detail = L"Closing AbsentMotion";
+            s.Show(w);
+            if (o.waitPid) {
+                Handle app(OpenProcess(SYNCHRONIZE, FALSE, o.waitPid));
+                if (app.Valid() && WaitForSingleObject(app.Get(), 60000) == WAIT_TIMEOUT) {
+                    Log(L"the app did not quit by itself");
+                    if (AppWindowVisible(root)) {
+                        PostClose(Running(root));
+                        for (ULONGLONG end = GetTickCount64() + 10000; AppWindowVisible(root) && GetTickCount64() < end;) Sleep(100);
+                        if (AppWindowVisible(root)) StopWith(kNoClose, L"AbsentMotion did not close");
+                    }
                 }
             }
-        }
-        for (ULONGLONG end = GetTickCount64() + 3000; !Running(root).empty() && GetTickCount64() < end;) Sleep(100);
-        if (!CloseAll(root)) StopWith(kNoClose, L"AbsentMotion did not close");
-        w.headline = L"Finishing up";
-        w.detail = L"";
-        s.Show(w);
-        if (!msi.empty()) {
-            Stage(o, "msi");
-            const std::wstring msiLink = Join(Known(FOLDERID_Desktop), std::wstring(L"AbsentMotion.lnk")), target = LinkTarget(msiLink);
-            desktop = Exists(msiLink) && (target.empty() || StartsWithFolder(Full(target), root));
-            if (!MoveRetry(root, old, 20000)) {
-                const DWORD e = GetLastError();
-                StopWith(kInUse, L"Files of AbsentMotion were still in use: " + SystemMessage(e) + InUse(root));
-            }
-            moved = true;
-            const std::wstring keptLink = msiLink + L".keep";
-            const bool kept = desktop && MoveFileExW(Long(msiLink).c_str(), Long(keptLink).c_str(), MOVEFILE_REPLACE_EXISTING);
-            const bool removed = RemoveMsi(msi, root, logDir);
-            if (kept && !MoveFileExW(Long(keptLink).c_str(), Long(msiLink).c_str(), MOVEFILE_REPLACE_EXISTING)) Log(L"could not put the desktop shortcut back: " + SystemMessage(GetLastError()));
-            if (!removed) {
-                if (MoveRetry(old, root, 20000)) moved = false;
-                StopWith(kOld, L"Windows Installer did not remove the old version");
-            }
-            msiRemoved = true;
-        }
-        Stage(o, "swap");
-        if (!moved) {
-            if (!MoveRetry(root, old, 20000)) {
-                const DWORD e = GetLastError();
-                StopWith(kInUse, L"Files of AbsentMotion were still in use: " + SystemMessage(e) + InUse(root));
-            }
-            moved = true;
-        }
-        if (!MoveRetry(staging, root, 20000)) {
-            std::wstring why = SystemMessage(GetLastError());
-            if (MoveRetry(old, root, 20000)) moved = false;
-            StopWith(kPlace, L"Could not put the new version in place: " + why);
-        }
-        Log(L"swapped in " + std::to_wstring(GetTickCount64() - t0) + L" ms");
-        WriteList(root, p);
-        {
-            std::set<std::wstring> known;
-            if (!ReadList(old, known)) for (const std::wstring& rel : p.paths) known.insert(Lower(rel));
-            int kept = MoveFiles(old, root, AddedFiles(old, known));
-            if (kept) Log(L"kept " + std::to_wstring(kept) + L" files you added");
-        }
-        Stage(o, "register");
-        try {
-            Register(o, p.version, p.header.rawTotal);
-        } catch (const Error& e) {
-            Log(L"could not update the Apps entry: " + e.message);
-        }
-        std::vector<std::wstring> links = LinkPlaces(o);
-        if (msiRemoved || !StartsWithFolder(LinkTarget(links[0]), root)) MakeLink(links[0], root);
-        if (msiRemoved && desktop) MakeLink(links[1], root);
-        Associate(o);
-        ResultLine(o.result, "ok " + Narrow(p.version));
-        if (o.launch) {
-            w.headline = L"Opening " + o.name;
+            for (ULONGLONG end = GetTickCount64() + 3000; !Running(root).empty() && GetTickCount64() < end;) Sleep(100);
+            if (!CloseAll(root)) StopWith(kNoClose, L"AbsentMotion did not close");
+            w.headline = L"Finishing up";
+            w.detail = L"";
             s.Show(w);
-            TryLaunch(root);
-            ULONGLONG end = GetTickCount64() + 60000;
-            while (!AppWindowVisible(root) && GetTickCount64() < end) Sleep(100);
-            Log(L"app window after " + std::to_wstring(GetTickCount64() - t0) + L" ms");
+            if (!msi.empty()) {
+                Stage(o, "msi");
+                const std::wstring msiLink = Join(Known(FOLDERID_Desktop), std::wstring(L"AbsentMotion.lnk")), target = LinkTarget(msiLink);
+                desktop = Exists(msiLink) && (target.empty() || StartsWithFolder(Full(target), root));
+                if (!MoveRetry(root, old, 20000)) StopInUse(o, root, GetLastError());
+                moved = true;
+                const std::wstring keptLink = msiLink + L".keep";
+                const bool kept = desktop && MoveFileExW(Long(msiLink).c_str(), Long(keptLink).c_str(), MOVEFILE_REPLACE_EXISTING);
+                msiRemoved = RemoveMsi(msi, root, logDir);
+                if (kept && !MoveFileExW(Long(keptLink).c_str(), Long(msiLink).c_str(), MOVEFILE_REPLACE_EXISTING)) Log(L"could not put the desktop shortcut back: " + SystemMessage(GetLastError()));
+                if (!msiRemoved) HideMsi(msi);
+            }
+            Stage(o, "swap");
+            bool files = false;
+            if (!moved) {
+                if (!MoveRetry(root, old, 5000)) {
+                    Log(L"the app folder could not be renamed: " + SystemMessage(GetLastError()));
+                    if (!SwapFiles(root, staging, old, p)) StopInUse(o, root, GetLastError());
+                    files = true;
+                }
+                moved = true;
+            }
+            if (!files && !MoveRetry(staging, root, 20000)) {
+                std::wstring why = SystemMessage(GetLastError());
+                if (MoveRetry(old, root, 20000)) moved = false;
+                StopWith(kPlace, L"Could not put the new version in place: " + why);
+            }
+            if (size_t gone = files ? SIZE_MAX : Missing(p, root); gone != SIZE_MAX) {
+                MoveRetry(root, staging, 20000);
+                StopWith(kBlocked, BlockedText(p.paths[gone]));
+            }
+            Log(L"swapped in " + std::to_wstring(GetTickCount64() - t0) + L" ms");
+            WriteList(root, p);
+            {
+                std::set<std::wstring> known;
+                if (!ReadList(old, known)) for (const std::wstring& rel : p.paths) known.insert(Lower(rel));
+                int kept = MoveFiles(old, root, AddedFiles(old, known));
+                if (kept) Log(L"kept " + std::to_wstring(kept) + L" files you added");
+            }
+            Stage(o, "register");
+            try {
+                Register(o, p.version, p.header.rawTotal);
+            } catch (const Error& e) {
+                Log(L"could not update the Apps entry: " + e.message);
+            }
+            std::vector<std::wstring> links = LinkPlaces(o);
+            if (msiRemoved || (msi.empty() && !StartsWithFolder(LinkTarget(links[0]), root))) MakeLink(links[0], root);
+            if (msiRemoved && desktop) MakeLink(links[1], root);
+            Associate(o);
+            ResultLine(o.result, "ok " + Narrow(p.version));
+            if (o.launch) {
+                w.headline = L"Opening " + o.name;
+                s.Show(w);
+                TryLaunch(root);
+                ULONGLONG end = GetTickCount64() + 60000;
+                while (!AppWindowVisible(root) && GetTickCount64() < end) Sleep(100);
+                Log(L"app window after " + std::to_wstring(GetTickCount64() - t0) + L" ms");
+            }
+            s.Quit();
+            if (Exists(old)) DeleteTree(old);
+            Log(L"done");
+            return 0;
+        } catch (const Stop&) {
+            throw;
+        } catch (const Cancelled&) {
+            throw;
+        } catch (const std::exception& x) {
+            const Error* e = dynamic_cast<const Error*>(&x);
+            StopWith(kPlace, e ? e->message : Widen(x.what()));
         }
-        s.Quit();
-        if (Exists(old)) DeleteTree(old);
-        Log(L"done");
-        return 0;
     } catch (const Stop& f) {
         Log(L"failed: " + Widen(f.reason) + L": " + f.detail);
         if (moved && !Exists(root) && Exists(old)) MoveRetry(old, root, 20000);
@@ -1222,10 +1632,40 @@ int Update(const Options& o, Shared& s) {
     }
 }
 
+std::wstring TempDir() {
+    std::wstring tmp(MAX_PATH + 1, L'\0');
+    tmp.resize(GetTempPathW((DWORD)tmp.size(), tmp.data()));
+    return tmp;
+}
+
+std::wstring Park(const std::wstring& root) {
+    const std::wstring self = SelfPath(), name = L"AbsentMotionSetup-" + std::to_wstring(GetCurrentProcessId()) + L".tmp";
+    if (!StartsWithFolder(self, root)) return {};
+    for (const std::wstring& dir : {TempDir(), Parent(root)})
+        if (MoveFileExW(Long(self).c_str(), Long(Join(dir, name)).c_str(), MOVEFILE_REPLACE_EXISTING)) return Join(dir, name);
+    Log(L"could not move the setup out of the app folder: " + SystemMessage(GetLastError()));
+    return {};
+}
+
+void Sweep(const std::wstring& root) {
+    const std::pair<std::wstring, const wchar_t*> places[] = {{TempDir(), L"AbsentMotionSetup-*.tmp"}, {TempDir(), L"AbsentMotionSetup-*.exe"}, {Parent(root), L"AbsentMotionSetup-*.tmp"}};
+    for (const auto& [dir, pattern] : places) {
+        WIN32_FIND_DATAW fd;
+        HANDLE f = FindFirstFileW(Join(dir, pattern).c_str(), &fd);
+        if (f == INVALID_HANDLE_VALUE) continue;
+        do DeleteFileW(Join(dir, fd.cFileName).c_str());
+        while (FindNextFileW(f, &fd));
+        FindClose(f);
+    }
+}
+
 int Uninstall(const Options& o, Shared& s) {
     const std::wstring root = o.dir, gone = root + L".remove";
     Log(L"uninstall " + root);
-    if (!Exists(Join(root, kAppName)) || !Exists(Join(root, kSetupName)))
+    Recover(root);
+    const std::wstring listed = InstalledDir(o.name);
+    const bool recorded = !listed.empty() && CompareStringOrdinal(listed.c_str(), -1, root.c_str(), -1, TRUE) == CSTR_EQUAL;
+    if (!Exists(Join(root, kListName)) && !(recorded && Exists(Join(root, kSetupName))))
         return Fault(o, s, o.name + L" was not removed", L"This folder is not an AbsentMotion install:\n" + root);
     if (!o.quiet) {
         Screen q;
@@ -1250,8 +1690,11 @@ int Uninstall(const Options& o, Shared& s) {
     int kept = 0;
     try {
         if (Exists(gone)) DeleteTree(gone);
+        if (Exists(root + L".new")) DeleteTree(root + L".new");
+        const std::wstring parked = Park(root);
         if (Exists(root) && !MoveRetry(root, gone, 10000)) {
             DWORD e = GetLastError();
+            if (!parked.empty()) MoveFileExW(Long(parked).c_str(), Long(Join(root, kSetupName)).c_str(), 0);
             Fail(L"Could not remove the app folder: " + SystemMessage(e) + InUse(root));
         }
         std::set<std::wstring> known;
@@ -1286,47 +1729,16 @@ int Uninstall(const Options& o, Shared& s) {
     return 0;
 }
 
-bool RelaunchFromTemp(const Options& o) {
-    std::wstring tmp(MAX_PATH + 1, L'\0');
-    tmp.resize(GetTempPathW((DWORD)tmp.size(), tmp.data()));
-    std::wstring copy = Join(tmp, L"AbsentMotionSetup-" + std::to_wstring(GetCurrentProcessId()) + L".exe");
-    if (!CopyFileW(SelfPath().c_str(), copy.c_str(), FALSE)) return false;
-    std::wstring cmd = Quote(copy) + L" --uninstall --from-temp --dir " + Quote(o.dir) + L" --name " + Quote(o.name) + (o.quiet ? L" --quiet" : L"") +
-                       (o.log.empty() ? L"" : L" --log " + Quote(o.log));
-    STARTUPINFOW si{sizeof si};
-    PROCESS_INFORMATION pi{};
-    if (!CreateProcessW(copy.c_str(), cmd.data(), nullptr, nullptr, FALSE, 0, nullptr, tmp.c_str(), &si, &pi)) return false;
-    CloseHandle(pi.hThread);
-    CloseHandle(pi.hProcess);
-    return true;
-}
-
-void DeleteSelfLater() {
-    std::wstring sys(MAX_PATH, L'\0');
-    sys.resize(GetSystemDirectoryW(sys.data(), (UINT)sys.size()));
-    std::wstring cmd = Quote(Join(sys, L"cmd.exe")) + L" /d /c ping -n 3 127.0.0.1 >nul & del /f /q " + Quote(SelfPath());
-    STARTUPINFOW si{sizeof si};
-    PROCESS_INFORMATION pi{};
-    if (CreateProcessW(nullptr, cmd.data(), nullptr, nullptr, FALSE, CREATE_NO_WINDOW, nullptr, sys.c_str(), &si, &pi)) {
-        CloseHandle(pi.hThread);
-        CloseHandle(pi.hProcess);
-    }
-}
-
 int Run(HINSTANCE instance) {
     Options o = Parse();
     if (o.probe) return 0;
-    SetCurrentDirectoryW(Parent(SelfPath()).c_str());
-    if (o.log.empty()) {
-        std::wstring tmp(MAX_PATH + 1, L'\0');
-        tmp.resize(GetTempPathW((DWORD)tmp.size(), tmp.data()));
-        g_log = Join(tmp, L"AbsentMotion-setup.log");
-    } else {
-        g_log = o.log;
-    }
+    SetCurrentDirectoryW(Parent(SystemFile(L"x")).c_str());
+    g_log = o.log.empty() ? Join(TempDir(), L"AbsentMotion-setup.log") : o.log;
+    USHORT process = 0, native = 0;
+    if (IsWow64Process2(GetCurrentProcess(), &process, &native) && native != IMAGE_FILE_MACHINE_AMD64) Log(L"Windows runs this x64 setup on machine type " + std::to_wstring(native));
     if (o.mode == Mode::Update) ResultLine(o.result, "started", true);
+    Sweep(o.dir);
     CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
-    if (o.mode == Mode::Uninstall && !o.fromTemp && RelaunchFromTemp(o)) return 0;
     Shared s;
     s.title = o.name + (o.mode == Mode::Uninstall ? L" Uninstall" : (o.mode == Mode::Update ? L" Update" : L" Setup"));
     Payload p;
@@ -1365,10 +1777,17 @@ int Run(HINSTANCE instance) {
         s.Quit();
         CoUninitialize();
     });
-    if (!o.quiet) RunWindow(instance, s);
+    if (!o.quiet && RunWindow(instance, s) != 0) {
+        Log(L"the setup window could not be shown");
+        s.Headless();
+    }
     worker.join();
     if (lock.Valid()) ReleaseMutex(lock.Get());
-    if (o.fromTemp) DeleteSelfLater();
+    if (o.mode == Mode::Uninstall && code == 0 && o.log.empty()) {
+        std::lock_guard<std::mutex> l(g_logLock);
+        DeleteFileW(g_log.c_str());
+        g_log.clear();
+    }
     CoUninitialize();
     return code;
 }

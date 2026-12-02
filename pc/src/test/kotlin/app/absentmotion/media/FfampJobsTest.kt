@@ -13,6 +13,7 @@ import app.absentmotion.export.DeskEncoders
 import app.absentmotion.export.Expectation
 import app.absentmotion.export.ExportError
 import app.absentmotion.export.ExportSettings
+import app.absentmotion.export.FrameLooks
 import app.absentmotion.export.audioCodecsFor
 import app.absentmotion.export.verifyExport
 import app.absentmotion.export.videoCodecsFor
@@ -42,6 +43,18 @@ class FfampJobsTest {
     @Before fun withFfamp() {
         assumeTrue(app.absentmotion.platform.PlatformFeatures.ffamp)
         DesktopNative.hashCode()
+    }
+
+    @Test fun aBlackVideoWhoseProjectShowsPicturesIsReported() {
+        val black = File(dir, "black.mp4")
+        ffmpeg("-f", "lavfi", "-i", "color=black:size=320x240:rate=30:duration=1", "-c:v", "libx264", "-pix_fmt", "yuv420p", black.path)
+        fun verify(look: Float) = withoutFfmpeg { runBlocking {
+            verifyExport(context, Uri.fromFile(black), Expectation(true, false, 1_000_000, 33_333, FrameLooks(500_000, FloatArray(64) { look }, FloatArray(64) { look })))
+        } }
+        val drawnBright = verify(0.6f)
+        assertTrue("${drawnBright.problems}", drawnBright.firstLooks == false && drawnBright.middleFrame == false && !drawnBright.ok)
+        val drawnBlack = verify(0f)
+        assertTrue("${drawnBlack.problems}", drawnBlack.ok && drawnBlack.firstLooks == true)
     }
 
     private fun run(vararg command: String): String {
@@ -143,7 +156,7 @@ class FfampJobsTest {
             val video = stream(json, "video")!!
             val audio = stream(json, "audio")!!
             assertEquals(label, names[codec], video.getString("codec_name"))
-            assertEquals(label, if (sound == AudioCodec.Opus) "opus" else "aac", audio.getString("codec_name"))
+            assertEquals(label, when (sound) { AudioCodec.Opus -> "opus"; AudioCodec.Pcm -> "pcm_s16le"; else -> "aac" }, audio.getString("codec_name"))
             assertEquals(label, frames, video.getString("nb_read_packets").toInt())
             assertEquals(label, width to height, video.getInt("width") to video.getInt("height"))
             assertEquals(label, expected, json.getJSONObject("format").getString("duration").toDouble(), 0.05)

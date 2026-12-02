@@ -165,7 +165,7 @@ private fun Layer.recommendationTarget(look: app.absentmotion.effects.MediaLook,
 
 @Composable
 fun EffectBrowser(state: EditorState) {
-    val blocked = if (state.effectTargets == null) blockedCategory(state.selected) else null
+    val blocked = if (state.effectTargets == null) blockedCategory(state.selectedLayer) else null
     val context = LocalContext.current
     val importer = remember(state.engine, context) { AddedEffectImport(context) { state.engine } }
     CompositionLocalProvider(LocalBlockedCategory provides blocked, LocalAddedEffectImport provides importer) {
@@ -189,7 +189,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
     val shownRecommended = remember { arrayOf(emptyList<String>()) }
     val presetFavourites = remember { PresetFavouriteStore.get(context) }
     var favPage by remember { mutableStateOf(false) }
-    val layer = state.selected
+    val layer = state.selectedLayer
     val audio = layer?.kind == "audio"
     val hasSound = audio || layer?.mediaFill?.video == true
     var category by remember { mutableStateOf<String?>(state.effectCategory ?: if (audio) "audio" else null) }
@@ -465,8 +465,10 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
                 }
             }
         } else if (searching || category != null) {
-            val byName = if (audio || !searching) emptyList() else catalog.search(query)
-            val byPreset = if (audio || !searching) emptyList() else catalog.definitions.filter { d -> d !in byName && query.isNotBlank() && d.presets.any { matchesSearch(query, it.name) } }
+            val (byName, byPreset) = remember(catalog, query, audio, searching) {
+                val found = if (audio || !searching) emptyList() else catalog.search(query)
+                found to if (audio || !searching || query.isBlank()) emptyList() else catalog.definitions.filter { d -> d.presets.any { matchesSearch(query, it.name) } && d !in found }
+            }
             val addedPage = !searching && category == AddedEffectCategory
             val results = when {
                 !searching && creatorPage != null && folderCategories != null -> packCategory?.let { folderCategories[it] }.orEmpty()
@@ -497,7 +499,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
                     }
                     if (creators.isEmpty()) item(key = "added-empty", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) { AddedEffectsEmpty() }
                 }
-                items(actions, key = { "ai-${it.name}" }) { action -> AiTile(action, state.selected, ai) }
+                items(actions, key = { "ai-${it.name}" }) { action -> AiTile(action, layer, ai) }
                 items(results, key = { it.shortcut ?: it.id }) { effect ->
                     EffectTile(catalog, effect, 100f, { if (effect in byPreset) detail = effect else pick(effect) }, { detail = effect }, effect.id in favourites,
                         target = "effect_choice".takeIf { deskLayout && searching && effect.key == "vignette" && effect !in byPreset })
@@ -595,6 +597,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
     AiVideoDialog(ai, state.scene)
     AiNoiseDialog(ai)
     AiCutoutDialog(ai, state.scene)
+    AiRemoveDialog(ai, state.scene)
     AiEnhanceDialog(ai, state.scene) { catalog.find(QUICK_SHARPEN)?.let(::pick) }
     AiProgressDialog(ai)
     captionClip?.let { id -> CaptionsSheet(state, clipId = id) { captionClip = null; close() } }

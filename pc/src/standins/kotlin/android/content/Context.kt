@@ -134,9 +134,10 @@ object ContentResolver {
 
 fun Desk.mime(name: String): String? = when (name.substringAfterLast('.', "").lowercase()) {
     "mp4", "m4v" -> "video/mp4"; "mov" -> "video/quicktime"; "webm" -> "video/webm"; "mkv" -> "video/x-matroska"
-    "avi" -> "video/x-msvideo"; "wmv" -> "video/x-ms-wmv"; "asf" -> "video/x-ms-asf"
+    "avi" -> "video/x-msvideo"; "wmv" -> "video/x-ms-wmv"; "asf" -> "video/x-ms-asf"; "3gp" -> "video/3gpp"; "3g2" -> "video/3gpp2"; "mts", "m2ts" -> "video/mp2t"
     "png" -> "image/png"; "jpg", "jpeg" -> "image/jpeg"; "webp" -> "image/webp"; "gif" -> "image/gif"; "svg" -> "image/svg+xml"
-    "mp3" -> "audio/mpeg"; "wav" -> "audio/wav"; "m4a", "aac" -> "audio/mp4"; "ogg", "opus" -> "audio/ogg"; "flac" -> "audio/flac"; "wma" -> "audio/x-ms-wma"
+    "mp3" -> "audio/mpeg"; "wav" -> "audio/wav"; "m4a", "m4b", "aac" -> "audio/mp4"; "ogg", "oga", "opus" -> "audio/ogg"; "flac" -> "audio/flac"; "wma" -> "audio/x-ms-wma"
+    "aif", "aiff", "aifc" -> "audio/aiff"; "caf" -> "audio/x-caf"; "amr" -> "audio/amr"; "mka" -> "audio/x-matroska"; "weba" -> "audio/webm"
     "xml" -> "text/xml"; "json" -> "application/json"; "zip" -> "application/zip"
     else -> null
 }

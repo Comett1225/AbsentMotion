@@ -16,6 +16,7 @@ enum class AiKind(val xml: String, @StringRes val title: Int, val attribute: Str
     Smooth("smooth", R.string.smooth_clip, "fillVideo", false),
     Enhance("enhance", R.string.ai_enhance, "fillVideo"),
     Reverse("reverse", R.string.speed_reverse, null, false),
+    Remove("remove", R.string.ai_remove_object, "fillVideo"),
 }
 
 enum class NoiseSource(val xml: String, @StringRes val title: Int, @StringRes val hint: Int, val rumbleHz: Double, val blend: Double) {

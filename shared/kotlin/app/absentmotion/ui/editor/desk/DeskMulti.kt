@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -106,7 +107,8 @@ internal fun DeskMulti(state: EditorState, modifier: Modifier) {
     var stretch by remember { mutableStateOf<Set<Long>?>(null) }
     stretch?.let { StretchSheet(state, it) { stretch = null } }
     val some = layers.isNotEmpty()
-    val end = some && state.timeMs >= layers.maxOf { it.endTime }
+    val end by remember(state, layers) { derivedStateOf { layers.isNotEmpty() && state.timeMs >= layers.maxOf { it.endTime } } }
+    val splits by remember(state, layers) { derivedStateOf { layers.any { state.scene.canSplitAt(it, state.frame) } } }
     val copied = EffectClipboard.effects.isNotEmpty()
     val style = copiedLayerForStyle != null
     val noStyle = stringResource(R.string.desk_style_not_copied)
@@ -160,7 +162,7 @@ internal fun DeskMulti(state: EditorState, modifier: Modifier) {
             Toast.makeText(context, context.resources.getQuantityString(R.plurals.structure_audio_removed, n, n.toString()), Toast.LENGTH_SHORT).show()
         },
         MultiTile(ChromeIcons.Transition, R.string.transition_title, cuts.isNotEmpty(), noTransition, R.string.transition_add_between) { state.playing = false; transition = cuts },
-        MultiTile(PanelIcons.Split, R.string.timeline_split, layers.any { state.scene.canSplitAt(it, state.frame) }) { state.split() },
+        MultiTile(PanelIcons.Split, R.string.timeline_split, splits) { state.split() },
         MultiTile(if (end) ChromeIcons.SkipForward else ChromeIcons.SkipBack, if (end) R.string.structure_move_ends else R.string.structure_move_starts, some) { state.moveClipEdges(end, false) },
         MultiTile(SelectionIcons.Align[0], R.string.structure_align_starts, layers.size > 1, needsTwo) { state.alignClipTimes(0) },
         MultiTile(SelectionIcons.DistributeHorizontal, R.string.structure_distribute_starts, layers.size > 2, needsThree) { state.alignClipTimes(1) },

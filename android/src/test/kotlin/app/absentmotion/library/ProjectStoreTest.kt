@@ -12,6 +12,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.ByteArrayInputStream
+import java.io.File
 
 class ProjectStoreTest {
     @get:Rule val tmp = TemporaryFolder()
@@ -31,6 +32,20 @@ class ProjectStoreTest {
         assertEquals(setOf(shared, own), asked.toSet())
         assertTrue(used(shared))
         assertFalse(used(own))
+    }
+
+    @Test fun aLinkedFolderStaysInUseWhileAProjectOrTemplateHasAClipFromIt() {
+        val root = tmp.newFolder()
+        val store = ProjectStore(root)
+        val tree = "content://com.android.externalstorage.documents/tree/primary%3AMovies"
+        val clip = "$tree/document/primary%3AMovies%2Fclip.mp4"
+        assertFalse(store.mentions("$tree/document/"))
+        val id = store.create(scene(image(clip)))
+        assertTrue(store.mentions("$tree/document/"))
+        store.delete(id)
+        assertFalse(store.mentions("$tree/document/"))
+        File(root, "templates/t1").apply { mkdirs() }.resolve("scene.xml").writeText(scene(image(clip)).toXml())
+        assertTrue(store.mentions("$tree/document/"))
     }
 
     @Test fun listIsServedFromTheSavedIndexUntilAProjectChanges() {

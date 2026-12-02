@@ -385,7 +385,7 @@ internal fun EffectCatalog.changeAddedEffects(
 private fun removeEffectXml(id: String) = XmlNode("effect", mapOf("id" to id, "remove" to "true")).toXml()
 
 internal fun addedEffectSample(context: Context): Bitmap? =
-    context.assets.open("presets/placeholders/city.webp").use { BitmapFactory.decodeStream(it) }
+    context.assets.open("effects/sample.webp").use { BitmapFactory.decodeStream(it) }
 
 internal fun previewAddedEffect(native: NativeEngine, effect: AddedEffect, sample: Bitmap?): AddedEffectPreview {
     val definition = effect.definition.copy(id = "${AddedEffectPrefix}-preview.shader")

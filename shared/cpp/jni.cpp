@@ -15,6 +15,7 @@
 #include "easing.h"
 #include "engine.h"
 #include "scene.h"
+#include "text.h"
 #include "textanim.h"
 
 #define JNI_FN(name) Java_app_absentmotion_engine_NativeEngine_##name
@@ -290,6 +291,12 @@ JNIEXPORT jstring JNICALL JNI_FN(nativeShapeOutline)(JNIEnv* env, jclass, jbyteA
     std::string svg;
     if (!am::ShapeOutlineSvg(xml, t, rounded, &svg)) return nullptr;
     return env->NewStringUTF(svg.c_str());
+}
+
+JNIEXPORT jboolean JNICALL JNI_FN(nativeFontOpens)(JNIEnv* env, jclass, jbyteArray data, jint faces) {
+    std::vector<jbyte> bytes((size_t)env->GetArrayLength(data));
+    env->GetByteArrayRegion(data, 0, (jsize)bytes.size(), bytes.data());
+    return am::FontOpens(bytes.data(), bytes.size(), faces);
 }
 
 JNIEXPORT jfloatArray JNICALL JNI_FN(nativeBlipTimes)(JNIEnv* env, jclass, jbyteArray text, jfloat speed, jfloat pause, jint every) {

@@ -48,6 +48,42 @@ class BeatsTest {
     }
 
     @Test
+    fun keepsMarkingThroughQuietBarsAtAFractionalTempo() {
+        val pcm = FloatArray(120 * rate)
+        val random = Random(7)
+        for (i in pcm.indices) pcm[i] = (random.nextGaussian() * 0.002).toFloat()
+        val truth = generateSequence(250.0) { it + 60_000 / 97.3 }.takeWhile { it < 119_000 }.toList()
+        for (beat in truth) {
+            val amplitude = if (beat in 40_000.0..60_000.0) 0.05 else 0.7
+            val start = (beat * rate / 1000).toInt()
+            for (k in 0 until minOf(rate / 5, pcm.size - start)) {
+                val t = k.toDouble() / rate
+                pcm[start + k] += (amplitude * sin(2 * PI * 200 * t) * exp(-t * 25)).toFloat()
+            }
+        }
+        val found = Beats.detect(pcm, rate)
+        val missed = truth.filter { t -> found.none { abs(it - t) <= frameMs } }
+        assertTrue("missed ${missed.size} of ${truth.size}: ${missed.take(8)}", missed.isEmpty())
+        val extra = found.filter { f -> truth.none { abs(f - it) <= frameMs } }
+        assertTrue("extra beats $extra", extra.isEmpty())
+    }
+
+    @Test
+    fun marksAHitRightAtTheEndOfTheClip() {
+        val truth = List(20) { 250.0 + 500 * it }
+        val pcm = FloatArray(((truth.last() + 45) * rate / 1000).toInt())
+        for (beat in truth) {
+            val start = (beat * rate / 1000).toInt()
+            for (k in 0 until minOf(rate / 5, pcm.size - start)) {
+                val t = k.toDouble() / rate
+                pcm[start + k] += (0.7 * sin(2 * PI * 200 * t) * exp(-t * 25)).toFloat()
+            }
+        }
+        val found = Beats.detect(pcm, rate)
+        assertTrue("found ${found.takeLast(3)}", found.any { abs(it - truth.last()) <= frameMs })
+    }
+
+    @Test
     fun silenceHasNoBeats() {
         assertTrue(Beats.detect(FloatArray(10 * rate), rate).isEmpty())
     }

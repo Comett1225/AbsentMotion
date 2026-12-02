@@ -241,10 +241,12 @@ internal fun failureReason(context: Context, text: String): String = when {
     text == "the helper did not start" -> context.getString(R.string.desk_update_reason_helper)
     text == "the updater was stopped" || text == "the update helper was blocked" -> context.getString(R.string.desk_update_reason_blocked)
     text == "files were in use" -> context.getString(R.string.desk_update_reason_locked)
+    text.startsWith("files were in use (") -> context.getString(R.string.desk_update_reason_locked_by, text.removePrefix("files were in use (").removeSuffix(")"))
     text == "the system did not allow the app to be replaced" -> context.getString(R.string.desk_update_reason_system)
     text == "not enough disk space" -> context.getString(R.string.desk_update_reason_space)
     text == "the update file was missing or damaged" -> context.getString(R.string.desk_update_reason_payload)
     text == "the old version could not be removed" -> context.getString(R.string.desk_update_reason_old)
+    text == "security software blocked or removed a file" -> context.getString(R.string.desk_update_reason_security)
     text.startsWith("installer code ") -> context.getString(R.string.desk_update_reason_installer, text.removePrefix("installer code "))
     else -> context.getString(R.string.desk_update_reason_unknown)
 }

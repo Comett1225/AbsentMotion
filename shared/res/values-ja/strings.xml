@@ -175,6 +175,9 @@
     <string name="mobile_data_refused">ダウンロードしませんでした：モバイルデータを使わないことを選びました。</string>
     <string name="settings_open_xml">プロジェクト一覧に読み込みカードを表示</string>
     <string name="settings_vibration">振動</string>
+    <string name="settings_scrub_snap">再生ヘッドがブックマークに吸着</string>
+    <string name="settings_discord_status">Discordのステータスに表示</string>
+    <string name="discord_editing_video">動画を編集中</string>
     <string name="settings_emoji">絵文字スタイル</string>
     <string name="settings_emoji_system">システム</string>
     <string name="settings_emoji_android">Android</string>
@@ -467,6 +470,7 @@
     <string name="library_err_package_large">パッケージが大きすぎます（展開後%1$s MBを超えています）</string>
     <string name="library_err_too_many_files">パッケージ内のファイルが多すぎます（%1$s個を超えています）</string>
     <string name="library_err_xml_large">このファイルは大きすぎて開けません（16 MB超）</string>
+    <string name="library_err_project_too_large">このプロジェクトは大きすぎます（プロジェクトデータが %1$s MB を超えています）</string>
     <string name="library_err_media_large">パッケージが大きすぎます（メディアが%1$s MBを超えています）</string>
     <string name="library_err_not_backup">このファイルはAbsentMotionのバックアップではありません。</string>
     <string name="library_err_backup_project_large">バックアップ内のプロジェクトが大きすぎます。</string>
@@ -1299,6 +1303,7 @@
     <string name="layer_tool_ungroup">グループ解除</string>
     <string name="group_leave">グループから出る</string>
     <string name="ungroup_loses_style">グループを解除すると、グループ自体のエフェクト、速度、不透明度、ブレンドが削除されます。中のレイヤーの位置と見た目はそのままです。</string>
+    <string name="ungroup_mask_above">グループ解除後、グループの上にあるクリッピングマスクは最上位のレイヤーだけをクリップします。</string>
     <string name="layer_tool_camera_options">カメラオプション</string>
     <string name="layer_tool_voice_filters">ボイスフィルター</string>
     <string name="effects_category_audio">音声</string>
@@ -1588,6 +1593,7 @@
     <string name="gpu_lost_software">1分間に2回グラフィックカードが応答しなくなったため、次回起動まではグラフィックカードを使わずに描画します（低速）。グラフィックドライバーを更新すると直る場合があります。</string>
     <string name="speed_reverse">逆再生</string>
     <string name="speed_reverse_remove_ai">このクリップを逆再生する前に、スムーズと高画質化を解除してください</string>
+    <string name="speed_reverse_remove_object">逆再生する前に、このクリップの「オブジェクトを削除」を元に戻してください</string>
     <string name="speed_seconds">秒</string>
     <string name="speed_reversing">逆再生中</string>
     <string name="speed_reverse_estimating">残り時間を計算中…</string>
@@ -2258,6 +2264,7 @@
     <string name="preview_fast_blur">高速\nブラー</string>
     <string name="settings_auto_proxies">大きな動画のプロキシを作成</string>
     <string name="settings_background_preview">操作していない間にプレビューを事前レンダリング</string>
+    <string name="settings_lighter_preview">このコンピューター用の軽量プレビュー</string>
     <string name="settings_proxy_size">プロキシのサイズ</string>
     <string name="settings_delete_proxies">プロキシを削除</string>
     <string name="settings_delete_proxies_title">プロキシを削除しますか？</string>
@@ -2720,6 +2727,8 @@
     <string name="desk_update_reason_unknown">原因不明</string>
     <string name="desk_update_reason_blocked">アップデーターが完了前に止まった。Windows Defender などのセキュリティソフトがブロックした可能性がある</string>
     <string name="desk_update_reason_locked">アプリのファイルがまだ使用中だった</string>
+    <string name="desk_update_reason_locked_by">アプリのファイルがまだ%1$sによって使用中だった</string>
+    <string name="desk_update_reason_security">Windows セキュリティや他のウイルス対策ソフトが、そのファイルの一つを削除またはブロックした。Windows セキュリティの「保護の履歴」で許可してから、もう一度試してください</string>
     <string name="desk_update_reason_space">ディスクの空き容量が足りなかった</string>
     <string name="desk_update_reason_payload">アップデートファイルが見つからないか壊れていた</string>
     <string name="desk_update_reason_old">古いバージョンを削除できなかった</string>
@@ -2736,6 +2745,7 @@
     <string name="desk_menu_cut_layer">レイヤーをカット</string>
     <string name="desk_menu_copy_layer">レイヤーをコピー</string>
     <string name="desk_menu_paste_layer">レイヤーをペースト</string>
+    <string name="paste_no_media">クリップボードに画像も動画もありません。</string>
     <string name="desk_menu_zoom_in">拡大</string>
     <string name="desk_menu_zoom_out">縮小</string>
     <string name="desk_menu_actual_size">実際のサイズ</string>
@@ -3003,4 +3013,21 @@
     <string name="send_help_linux">両方のデバイスが同じ Wi-Fi にあり、ファイアウォールが AbsentMotion をブロックしていないことを確認してください。</string>
     <string name="send_open_mac">システム設定を開く</string>
     <string name="send_open_windows">Windows セキュリティを開く</string>
+    <string name="ai_remove_object">オブジェクトを削除</string>
+    <string name="ai_model_remove_light">オブジェクト削除モデル（軽量）</string>
+    <string name="ai_model_remove_strong">オブジェクト削除モデル（強力）</string>
+    <string name="remove_light">軽量</string>
+    <string name="remove_light_hint">高速。小さなものに向いています。%1$s を一度ダウンロードします。</string>
+    <string name="remove_strong">強力</string>
+    <string name="remove_strong_hint">大きな範囲に最適な埋め方ですが、処理は遅めです。%1$s を一度ダウンロードします。</string>
+    <string name="remove_tap">タップ</string>
+    <string name="remove_brush">ブラシ</string>
+    <string name="remove_hint_tap">削除したい人や物をタップしてください。</string>
+    <string name="remove_hint_brush">削除したい部分をブラシで塗ってください。</string>
+    <string name="remove_grow">拡張</string>
+    <string name="remove_clear">クリア</string>
+    <string name="remove_finding">削除する対象を検出しています…</string>
+    <string name="remove_filling">背景を埋めています…</string>
+    <string name="remove_nothing">削除する対象が選択されていません</string>
+    <string name="remove_saving">画像を保存しています…</string>
 </resources>

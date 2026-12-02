@@ -2,11 +2,10 @@ package app.absentmotion.fonts
 
 import app.absentmotion.R
 import app.absentmotion.i18n.AppText
-import app.absentmotion.platform.Uri
 
 data class FontName(val source: String, val family: String, val weight: Int = 400, val italic: Boolean = false) {
-    val xml: String get() = if (source == "imported") "imported?name=$family"
-        else "googlefonts?name=$family&weight=$weight" + if (italic) "&italic=1" else ""
+    val xml: String get() = if (source == "imported") "imported?name=${escape(family)}"
+        else "googlefonts?name=${escape(family)}&weight=$weight" + if (italic) "&italic=1" else ""
     val label: String get() = if (source == "imported") family.substringBeforeLast('.') else
         AppText.get(if (italic) R.string.library_font_label_italic else R.string.library_font_label, family, weights[weight]?.let { AppText.get(it) } ?: weight.toString())
     companion object {
@@ -17,12 +16,20 @@ data class FontName(val source: String, val family: String, val weight: Int = 40
             500 to R.string.library_font_medium, 600 to R.string.library_font_semi_bold, 700 to R.string.library_font_bold, 800 to R.string.library_font_extra_bold,
             900 to R.string.library_font_black,
         )
+        private fun escape(value: String) = buildString { value.forEach { if (it in "%&#+") append("%%%02X".format(it.code)) else append(it) } }
+        private val Escaped = Regex("(?:%[0-9A-Fa-f]{2})+")
+        private val Next = Regex("&(?=[A-Za-z_]+=)")
+        private fun unescape(value: String) = Escaped.replace(value) { found ->
+            val bytes = found.value.chunked(3).map { it.substring(1).toInt(16).toByte() }.toByteArray()
+            runCatching { Charsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(bytes)).toString() }.getOrDefault(found.value)
+        }
         fun parse(value: String): FontName {
             if (value.isEmpty()) return Default
-            val uri = Uri.parse("font://" + value.replaceFirst("?", "/?"))
-            return FontName(value.substringBefore('?'), uri.getQueryParameter("name") ?: "Roboto",
-                uri.getQueryParameter("weight")?.toIntOrNull()?.coerceIn(100, 900) ?: 400,
-                uri.getQueryParameter("italic") == "1")
+            val query = HashMap<String, String>()
+            value.substringAfter('?', "").split(Next).forEach { part -> part.split('=', limit = 2).takeIf { it.size == 2 }?.let { query.putIfAbsent(it[0], unescape(it[1])) } }
+            return FontName(value.substringBefore('?'), query["name"] ?: "Roboto",
+                query["weight"]?.toIntOrNull()?.coerceIn(100, 900) ?: 400,
+                query["italic"] == "1")
         }
     }
 }

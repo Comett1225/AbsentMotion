@@ -1,6 +1,7 @@
 #include "video.h"
 #include "absent/media.h"
 #include <algorithm>
+#include <atomic>
 #include <chrono>
 #include <cmath>
 #include <condition_variable>
@@ -43,6 +44,43 @@ namespace {
 constexpr int64_t kAhead = 3;
 constexpr auto kIdle = std::chrono::milliseconds(250);
 constexpr size_t kLanes = 8;
+constexpr auto kForgotten = std::chrono::seconds(10);
+constexpr int64_t kConvertedPixels = 2304 * 1296;
+std::atomic<bool> FewerFrames{false};
+
+int64_t Ahead() { return FewerFrames ? 1 : kAhead; }
+
+struct Buffers : std::enable_shared_from_this<Buffers> {
+    std::mutex lock;
+    std::vector<std::unique_ptr<std::vector<uint8_t>>> spare;
+
+    sk_sp<SkImage> wrap(const absent::Frame& frame) {
+        std::unique_ptr<std::vector<uint8_t>> pixels;
+        {
+            std::lock_guard<std::mutex> hold(lock);
+            if (!spare.empty()) {
+                pixels = std::move(spare.back());
+                spare.pop_back();
+            }
+        }
+        if (!pixels) pixels = std::make_unique<std::vector<uint8_t>>();
+        if (!absent::copyBGRA(frame, *pixels)) return nullptr;
+        struct Back {
+            std::weak_ptr<Buffers> home;
+            std::unique_ptr<std::vector<uint8_t>> pixels;
+        };
+        auto* back = new Back{weak_from_this(), std::move(pixels)};
+        auto data = SkData::MakeWithProc(back->pixels->data(), back->pixels->size(), [](const void*, void* c) {
+            std::unique_ptr<Back> done(static_cast<Back*>(c));
+            if (auto home = done->home.lock()) {
+                std::lock_guard<std::mutex> hold(home->lock);
+                if (home->spare.empty()) home->spare.push_back(std::move(done->pixels));
+            }
+        }, back);
+        const auto info = SkImageInfo::Make(frame.width, frame.height, kBGRA_8888_SkColorType, kUnpremul_SkAlphaType, SkColorSpace::MakeSRGB());
+        return SkImages::RasterFromData(info, std::move(data), (size_t)frame.width * 4);
+    }
+};
 
 bool Hardware(const char* backend) {
     for (const char* name : {"videotoolbox", "mediafoundation-gpu", "vaapi"}) if (std::strcmp(backend, name) == 0) return true;
@@ -57,13 +95,16 @@ struct Lane {
     std::mutex lock;
     std::condition_variable wake, ready;
     std::map<int64_t, absent::Frame> frames;
+    std::map<int64_t, sk_sp<SkImage>> pictures;
+    std::shared_ptr<Buffers> buffers = std::make_shared<Buffers>();
     std::set<int64_t> failed;
     int64_t want = -1;
     bool quit = false;
     std::thread worker;
     int64_t at = -1, shownIndex = -1, owner = INT64_MIN;
     uint64_t used = 0;
-    std::chrono::steady_clock::time_point usedAt;
+    std::chrono::steady_clock::time_point usedAt, shownAt;
+    bool warmed = false;
     sk_sp<SkImage> shown;
 
     ~Lane() {
@@ -102,26 +143,53 @@ struct Lane {
         }
     }
 
+    static bool Converted(const absent::Frame& frame) {
+#ifdef __APPLE__
+        return false;
+#else
+        return (int64_t)frame.width * frame.height <= kConvertedPixels;
+#endif
+    }
+
     void run() {
         std::unique_lock<std::mutex> hold(lock);
         while (!quit) {
             int64_t next = -1;
+            bool convert = false;
+            const int64_t ahead = Ahead();
             if (want >= 0) {
-                const int64_t end = std::min(want + kAhead, total - 1);
-                for (int64_t i = want; i <= end && next < 0; ++i) if (!frames.count(i) && !failed.count(i)) next = i;
+                const int64_t end = std::min(want + ahead, total - 1);
+                for (int64_t i = want; i <= end && next < 0; ++i) {
+                    const auto found = frames.find(i);
+                    if (found == frames.end() && !failed.count(i)) next = i, convert = i <= want + 1;
+                    else if (found != frames.end() && i <= want + 1 && !pictures.count(i) && !failed.count(i) && Converted(found->second)) next = i, convert = true;
+                }
             }
             if (next < 0) {
                 wake.wait(hold);
                 continue;
             }
+            absent::Frame frame;
+            const auto found = frames.find(next);
+            const bool decoded = found != frames.end();
+            if (decoded) frame = found->second;
             hold.unlock();
-            const uint64_t fed = decoder->fed();
-            absent::Frame frame = decode(next);
-            DesktopWorked(int64_t(decoder->fed() - fed) + 1);
+            if (!decoded) {
+                const uint64_t fed = decoder->fed();
+                frame = decode(next);
+                DesktopWorked(int64_t(decoder->fed() - fed) + 1);
+            }
+            sk_sp<SkImage> picture = frame && convert && Converted(frame) ? buffers->wrap(frame) : nullptr;
             hold.lock();
-            if (frame) frames[next] = std::move(frame); else failed.insert(next);
-            std::erase_if(frames, [&](const auto& e) { return e.first < want || e.first > want + kAhead; });
-            std::erase_if(failed, [&](int64_t i) { return i < want || i > want + kAhead; });
+            if (!frame) failed.insert(next);
+            else {
+                frames[next] = frame;
+                if (picture) pictures[next] = std::move(picture);
+                else if (convert && Converted(frame)) failed.insert(next);
+            }
+            std::erase_if(frames, [&](const auto& e) { return e.first < want || e.first > want + ahead; });
+            std::erase_if(pictures, [&](const auto& e) { return e.first < want || e.first > want + 1; });
+            std::erase_if(failed, [&](int64_t i) { return i < want || i > want + ahead; });
             ready.notify_all();
         }
     }
@@ -129,6 +197,7 @@ struct Lane {
     int show(jlong desktop, const std::string& uri, int64_t index, int waitMs, int64_t layer) {
         if (GrDirectContext* context = DesktopContext(desktop); shown && !shown->isValid(context ? context->asRecorder() : nullptr)) shown.reset();
         absent::Frame pick;
+        sk_sp<SkImage> picture;
         bool have = false, gone = false;
         {
             std::unique_lock<std::mutex> hold(lock);
@@ -138,15 +207,23 @@ struct Lane {
                 at = index;
                 return 0;
             }
-            ready.wait_for(hold, std::chrono::milliseconds(std::max(waitMs, 0)), [&] { return frames.count(index) || failed.count(index); });
+            ready.wait_for(hold, std::chrono::milliseconds(std::max(waitMs, 0)), [&] {
+                const auto found = frames.find(index);
+                return failed.count(index) || pictures.count(index) || (found != frames.end() && !Converted(found->second));
+            });
             auto found = frames.find(index);
             if (found != frames.end()) {
                 have = true;
-                if (shownIndex != index || !shown) pick = found->second;
+                if (shownIndex != index || !shown) {
+                    pick = found->second;
+                    if (auto converted = pictures.find(index); converted != pictures.end()) picture = converted->second;
+                }
             } else gone = failed.count(index) != 0;
         }
         if (pick) {
-            auto made = FfampImage(DesktopContext(desktop), pick);
+            GrDirectContext* context = DesktopContext(desktop);
+            sk_sp<SkImage> made = picture && context ? SkImages::TextureFromImage(context, picture.get()) : picture;
+            if (!made) made = FfampImage(context, pick);
             if (made) {
                 shown = std::move(made);
                 shownIndex = index;
@@ -165,10 +242,17 @@ struct Video {
     std::vector<int64_t> times;
     uint64_t turns = 0;
     double info[7] = {};
+    std::chrono::steady_clock::time_point batch, lastBatch;
+    bool shownSinceWarm = true;
 
     Lane* route(int64_t index, int64_t layer, bool warm = false) {
         const auto now = std::chrono::steady_clock::now();
-        const auto busy = [&](const Lane& lane) { return warm && lane.owner != layer && lane.at >= 0 && now - lane.usedAt < kIdle; };
+        if (warm && shownSinceWarm) {
+            lastBatch = batch;
+            batch = now;
+            shownSinceWarm = false;
+        }
+        const auto busy = [&](const Lane& lane) { return warm && lane.owner != layer && lane.at >= 0 && now - lane.usedAt < kIdle && (lane.warmed || lane.shownAt > lastBatch); };
         Lane* best = nullptr;
         int64_t gap = INT64_MAX;
         for (auto& lane : lanes) {
@@ -179,8 +263,9 @@ struct Video {
         }
         for (auto& lane : lanes) if (!best && lane->owner == layer) best = lane.get();
         for (auto& lane : lanes) if (!best && lane->at < 0) best = lane.get();
+        const size_t most = FewerFrames ? 2 : kLanes;
         const auto crowded = [&] { return !warm && lanes.size() < kLanes && std::all_of(lanes.begin(), lanes.end(), [&](const auto& lane) { return lane->used + lanes.size() > turns; }); };
-        if (!best && (lanes.size() < 3 || crowded())) {
+        if (!best && (lanes.size() < std::min<size_t>(3, most) || crowded())) {
             if (auto made = Lane::open(path)) best = lanes.emplace_back(std::move(made)).get();
         }
         if (!best) {
@@ -189,10 +274,27 @@ struct Video {
         }
         best->used = ++turns;
         best->usedAt = now;
+        best->warmed = warm;
+        if (!warm) {
+            best->shownAt = now;
+            shownSinceWarm = true;
+        }
         if (best->owner != layer) {
             best->owner = layer;
-            best->shown.reset();
-            best->shownIndex = -1;
+            if (best->shownIndex != index) {
+                best->shown.reset();
+                best->shownIndex = -1;
+            }
+        }
+        while (lanes.size() > 3) {
+            auto stale = std::min_element(lanes.begin(), lanes.end(), [](const auto& a, const auto& b) { return a->usedAt < b->usedAt; });
+            if (stale->get() == best || now - (*stale)->usedAt <= kForgotten) break;
+            lanes.erase(stale);
+        }
+        for (auto& lane : lanes) {
+            if (lane.get() == best || now - lane->usedAt < kIdle) continue;
+            std::lock_guard<std::mutex> hold(lane->lock);
+            lane->pictures.clear();
         }
         return best;
     }
@@ -242,4 +344,8 @@ JNIEXPORT jint JNICALL JNI(ffampVideoFrameLayer)(JNIEnv* e, jobject, jlong h, jl
     return video(v)->show(h, DesktopString(e, uri), timeUs, waitMs, layer);
 }
 JNIEXPORT void JNICALL JNI(ffampVideoClose)(JNIEnv*, jobject, jlong v) { delete video(v); }
+JNIEXPORT void JNICALL JNI(ffampFewerFrames)(JNIEnv*, jobject, jboolean on) {
+    FewerFrames = on == JNI_TRUE;
+    absent::keepFewerVideoFrames(on == JNI_TRUE);
+}
 }

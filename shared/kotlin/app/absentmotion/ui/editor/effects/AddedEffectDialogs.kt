@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -63,11 +64,9 @@ import app.absentmotion.library.ProjectStore
 import app.absentmotion.library.effectPacks
 import app.absentmotion.model.Scene
 import app.absentmotion.platform.ActivityResultContracts
-import app.absentmotion.platform.BitmapFactory
 import app.absentmotion.platform.Context
 import app.absentmotion.platform.MobileDataRefused
 import app.absentmotion.platform.Uri
-import app.absentmotion.platform.asImageBitmap
 import app.absentmotion.platform.rememberLauncherForActivityResult
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -669,9 +668,9 @@ private fun AddedEffectPreviewRow(preview: AddedEffectPreview, categories: Map<S
     val otherAuthor = installedEffect?.addedAuthor?.trim()?.takeUnless { it.equals(preview.effect.definition.addedAuthor.trim(), ignoreCase = true) }
     val effect = preview.effect
     val definition = effect.definition
-    val picture = remember(preview.picture) { decodeAddedEffectPicture(preview.picture) }
+    val picture by produceState<ImageBitmap?>(null, preview.picture) { value = withContext(Dispatchers.Default) { app.absentmotion.ui.home.decodeCommunityThumb(preview.picture) } }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        picture?.let { Image(it, null, Modifier.size(92.dp), contentScale = ContentScale.Fit) }
+        if (preview.picture != null) androidx.compose.foundation.layout.Box(Modifier.size(92.dp)) { picture?.let { Image(it, null, Modifier.size(92.dp), contentScale = ContentScale.Fit) } }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(definition.name, color = Am.Navy)
             if (effect.author.isNotBlank()) Text(stringResource(R.string.added_effect_author, effect.author), color = Am.HomeMid)
@@ -693,8 +692,4 @@ private fun AddedEffectPreviewRow(preview: AddedEffectPreview, categories: Map<S
             }
         }
     }
-}
-
-internal fun decodeAddedEffectPicture(bytes: ByteArray?): ImageBitmap? = bytes?.let {
-    BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap()
 }

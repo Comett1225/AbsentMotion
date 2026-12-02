@@ -227,6 +227,8 @@ fun ensureStorage() {
     if (freeSpace() < MinFreeBytes) throw StorageFullException()
 }
 
+internal fun needsSeek(mime: String) = mime !in setOf("application/octet-stream", "audio/mpeg", "image/gif")
+
 internal fun fdStream(fd: java.io.FileDescriptor): OutputStream = object : java.io.FilterOutputStream(java.io.FileOutputStream(fd)) {
     override fun write(b: ByteArray, off: Int, len: Int) = out.write(b, off, len)
     override fun close() = flush()
@@ -249,11 +251,19 @@ class TreeExport(context: Context, private val tree: Uri) : ExportStore {
     private fun create(name: String, mime: String): Uri? =
         documentOrNull { DocumentsContract.createDocument(resolver, parent(), mime, name) }
 
+    private fun seekable(file: android.os.ParcelFileDescriptor): Boolean {
+        if (runCatching { android.system.Os.lseek(file.fileDescriptor, 0, android.system.OsConstants.SEEK_CUR) }.isSuccess) return true
+        file.close()
+        return false
+    }
+
     private fun renames(document: Uri): Boolean = runCatching {
         resolver.query(document, arrayOf(DocumentsContract.Document.COLUMN_FLAGS), null, null, null)?.use { it.moveToFirst() && it.getInt(0) and DocumentsContract.Document.FLAG_SUPPORTS_RENAME != 0 }
     }.getOrNull() == true
 
-    override fun open(folder: String?, name: String, mime: String): OpenExport {
+    override fun open(folder: String?, name: String, mime: String): OpenExport = open(name, mime, seeks = needsSeek(mime))
+
+    private fun open(name: String, mime: String, seeks: Boolean): OpenExport {
         val part = create(name + PartName, "application/octet-stream")?.let { made ->
             if (renames(made) && pending.add(made.toString())) made else { runCatching { DocumentsContract.deleteDocument(resolver, made) }; null }
         }
@@ -263,7 +273,8 @@ class TreeExport(context: Context, private val tree: Uri) : ExportStore {
             if (part != null) pending.remove(part.toString())
         }
         val file = try {
-            documentOrNull { resolver.openFileDescriptor(document, "rw") } ?: documentOrNull { resolver.openFileDescriptor(document, "w") }
+            documentOrNull { resolver.openFileDescriptor(document, "rw") }
+                ?: documentOrNull { resolver.openFileDescriptor(document, "w") }?.takeIf { !seeks || seekable(it) }
                 ?: throw ExportError(txt(R.string.export_error_create, name, location("")))
         } catch (e: Exception) {
             runCatching { discard() }
@@ -280,7 +291,7 @@ class TreeExport(context: Context, private val tree: Uri) : ExportStore {
     }
 
     override fun save(folder: String?, name: String, mime: String, write: (OutputStream) -> Unit): Uri {
-        val file = open(folder, name, mime)
+        val file = open(name, mime, seeks = false)
         return try {
             fdStream(file.fd).use(write)
             file.publish()

@@ -591,6 +591,7 @@ void DrawOne(SkCanvas* canvas, const std::vector<Layer>& siblings, const Layer& 
              const MediaPictures& pictures, const Override& ov);
 void DrawList(SkCanvas* canvas, const std::vector<Layer>& layers, int width, int height, bool top, double timeMs,
               const MediaPictures& pictures);
+sk_sp<SkImage> Uploaded(const sk_sp<SkImage>& image, bool mipmapped);
 
 double DrawnTime(const Layer& group, double timeMs) {
     return NestedTime(group, std::max((double)group.startTime, std::min(timeMs, (double)group.endTime)));
@@ -623,10 +624,26 @@ void DrawGroup(SkCanvas* canvas, const Layer& l, double timeMs, const MediaPictu
         ~Context() { gScene = previous; gGroupDepth--; }
     } context(l);
     if (l.fixedPrecompose && l.innerWidth > 0 && l.innerHeight > 0) {
-        if (auto surface = canvas->makeSurface(SkImageInfo::MakeN32Premul(l.innerWidth, l.innerHeight))) {
-            surface->getCanvas()->drawColor((SkColor)l.innerBackground);
-            DrawList(surface->getCanvas(), l.inner(), l.innerWidth, l.innerHeight, false, inner, pictures);
-            canvas->drawImage(surface->makeImageSnapshot(), 0, 0, SkSamplingOptions(SkFilterMode::kLinear));
+        const float fit = std::min(1.0f, 4096.0f / std::max(l.innerWidth, l.innerHeight));
+        const SkISize size = {std::max(1, (int)std::lround(l.innerWidth * fit)), std::max(1, (int)std::lround(l.innerHeight * fit))};
+        const auto paint = [&](SkCanvas* c) {
+            if (fit < 1) c->scale((float)size.width() / l.innerWidth, (float)size.height() / l.innerHeight);
+            c->drawColor((SkColor)l.innerBackground);
+            DrawList(c, l.inner(), l.innerWidth, l.innerHeight, false, inner, pictures);
+        };
+        sk_sp<SkImage> image;
+        if (auto surface = canvas->makeSurface(SkImageInfo::MakeN32Premul(size.width(), size.height()))) {
+            paint(surface->getCanvas());
+            image = surface->makeImageSnapshot();
+        } else if (!canvas->recordingContext() && !canvas->recorder()) {
+            SkPictureRecorder recorder;
+            paint(recorder.beginRecording(SkRect::Make(size)));
+            image = Uploaded(SkImages::DeferredFromPicture(recorder.finishRecordingAsPicture(), size, nullptr, nullptr, SkImages::BitDepth::kU8,
+                                                           SkColorSpace::MakeSRGB()), false);
+        }
+        if (image) {
+            if (fit < 1) canvas->drawImageRect(image, SkRect::MakeIWH(l.innerWidth, l.innerHeight), SkSamplingOptions(SkFilterMode::kLinear));
+            else canvas->drawImage(image, 0, 0, SkSamplingOptions(SkFilterMode::kLinear));
             return;
         }
     }

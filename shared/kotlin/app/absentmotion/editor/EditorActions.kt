@@ -152,9 +152,10 @@ internal fun Scene.withTrims(ids: List<Long>, frame: Int, sampleMs: Int, start: 
 }
 
 fun EditorState.split() {
-    val next = scene.withSplits(chosenLayers.map { it.id }, frame, sampleMs) ?: return
+    val before = scene
+    val next = before.withSplits(chosenLayers.map { it.id }, frame, sampleMs) ?: return
     edit { next }
-    if (scene.node !== next.node) return
+    if (scene.node === before.node) return
     MultiSelect.clear()
     deselectLayer()
 }
@@ -332,6 +333,7 @@ val EditorState.chosenLayers: List<Layer>
 fun EditorState.copySelected() {
     copiedLayers = scene.layersToCopy(chosenLayers.map { it.id }.toSet())
     copiedMedia = scene.media
+    app.absentmotion.platform.markLayerCopy()
 }
 
 internal fun Scene.layersToCopy(ids: Set<Long>): List<Layer> {

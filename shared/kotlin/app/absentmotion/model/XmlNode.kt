@@ -29,6 +29,8 @@ data class XmlNode(
         )
     }
 
+    fun nodeCount(): Int = 1 + children.sumOf { it.nodeCount() }
+
     fun toXml(): String = StringBuilder("<?xml version='1.0' encoding='UTF-8' ?>\n").also { write(it, 0) }.toString()
 
     private fun write(out: StringBuilder, depth: Int) {
@@ -66,6 +68,8 @@ data class XmlNode(
         }
 
         const val IMPORT_NODES = 500_000
+
+        const val PROJECT_NODES = 2_000_000
 
         private const val MAX_DEPTH = 256
 

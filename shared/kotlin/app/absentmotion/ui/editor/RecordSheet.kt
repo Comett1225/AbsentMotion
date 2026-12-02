@@ -26,6 +26,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
@@ -33,6 +34,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -136,6 +138,11 @@ internal fun RecordSheet(state: EditorState, onClose: () -> Unit, start: (Contex
         } finally {
             withContext(NonCancellable + Dispatchers.IO) { take?.close() }
         }
+    }
+    val view = LocalView.current
+    DisposableEffect(live != null) {
+        view.keepScreenOn = live != null
+        onDispose { view.keepScreenOn = false }
     }
     LaunchedEffect(live) {
         if (live == null) return@LaunchedEffect

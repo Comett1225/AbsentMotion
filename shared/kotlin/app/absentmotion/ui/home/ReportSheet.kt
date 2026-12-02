@@ -79,23 +79,30 @@ internal data class ReportLinks(val issues: String, val discord: String, val for
             )
         }
 
+        private val busy = java.util.concurrent.locks.ReentrantLock()
+
         fun refresh(context: Context): ReportLinks {
-            fetched?.let { return it }
-            val now = stored(context)
-            val settings = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
-            if (!settings.getBoolean("checkUpdates", true) || !settings.getBoolean("updatesAsked", false)) return now
-            val readme = try {
-                TrustedHttp(ReadmeSource, 5_000, 5_000, quiet = true).get(ReadmeSource.releases, mapOf("Accept" to "application/vnd.github.raw")) { connection ->
-                    if (connection.responseCode != HttpURLConnection.HTTP_OK) null else connection.inputStream.use { it.readAtMost(1 shl 20) }.decodeToString()
-                }
-            } catch (e: Exception) {
-                Log.i("AMReport", "readme fetch failed: $e")
-                null
-            } ?: return now
-            val found = parseReportLinks(readme, now)
-            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("discord", found.discord).putString("form", found.form).putString("feature", found.feature).apply()
-            fetched = found
-            return found
+            if (!busy.tryLock()) { busy.lock(); busy.unlock(); return stored(context) }
+            try {
+                fetched?.let { return it }
+                val now = stored(context)
+                val settings = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+                if (!settings.getBoolean("checkUpdates", true) || !settings.getBoolean("updatesAsked", false)) return now
+                val readme = try {
+                    TrustedHttp(ReadmeSource, 5_000, 5_000, quiet = true).get(ReadmeSource.releases, mapOf("Accept" to "application/vnd.github.raw")) { connection ->
+                        if (connection.responseCode != HttpURLConnection.HTTP_OK) null else connection.inputStream.use { it.readAtMost(1 shl 20) }.decodeToString()
+                    }
+                } catch (e: Exception) {
+                    Log.i("AMReport", "readme fetch failed: $e")
+                    null
+                } ?: return now
+                val found = parseReportLinks(readme, now)
+                context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("discord", found.discord).putString("form", found.form).putString("feature", found.feature).apply()
+                fetched = found
+                return found
+            } finally {
+                busy.unlock()
+            }
         }
     }
 }

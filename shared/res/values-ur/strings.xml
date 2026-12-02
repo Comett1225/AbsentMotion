@@ -175,6 +175,9 @@
     <string name="mobile_data_refused">ڈاؤن لوڈ نہیں ہوا: آپ نے موبائل ڈیٹا استعمال نہ کرنا چنا۔</string>
     <string name="settings_open_xml">پروجیکٹ فہرست میں امپورٹ کارڈ دکھائیں</string>
     <string name="settings_vibration">وائبریشن</string>
+    <string name="settings_scrub_snap">پلے ہیڈ بک مارکس سے چپک جائے</string>
+    <string name="settings_discord_status">‏Discord اسٹیٹس میں دکھائیں</string>
+    <string name="discord_editing_video">ویڈیو ایڈٹ ہو رہی ہے</string>
     <string name="settings_emoji">ایموجی اسٹائل</string>
     <string name="settings_emoji_system">سسٹم</string>
     <string name="settings_emoji_android">Android</string>
@@ -467,6 +470,7 @@
     <string name="library_err_package_large">پیکج بہت بڑا ہے (کھلنے پر %1$s MB سے زیادہ)</string>
     <string name="library_err_too_many_files">پیکج میں فائلیں بہت زیادہ ہیں (%1$s سے زیادہ)</string>
     <string name="library_err_xml_large">یہ فائل کھولنے کے لیے بہت بڑی ہے (16 MB سے زیادہ)</string>
+    <string name="library_err_project_too_large">یہ پروجیکٹ بہت بڑا ہے (%1$s MB سے زیادہ پروجیکٹ ڈیٹا)</string>
     <string name="library_err_media_large">پیکج بہت بڑا ہے (میڈیا %1$s MB سے زیادہ)</string>
     <string name="library_err_not_backup">یہ فائل AbsentMotion بیک اپ نہیں ہے۔</string>
     <string name="library_err_backup_project_large">بیک اپ میں ایک پروجیکٹ بہت بڑا ہے۔</string>
@@ -1317,6 +1321,7 @@
     <string name="layer_tool_ungroup">گروپ ختم کریں</string>
     <string name="group_leave">گروپ سے باہر نکلیں</string>
     <string name="ungroup_loses_style">گروپ ختم کرنے سے گروپ کے اپنے ایفیکٹس، اسپیڈ، اوپیسٹی اور بلینڈنگ ہٹ جاتے ہیں۔ اس کی لیئرز اپنی جگہ اور شکل برقرار رکھتی ہیں۔</string>
+    <string name="ungroup_mask_above">گروپ ختم کرنے کے بعد، گروپ کے اوپر والا کلپنگ ماسک صرف اس کی سب سے اوپری لیئر کو کلپ کرتا ہے۔</string>
     <string name="layer_tool_camera_options">کیمرہ آپشنز</string>
     <string name="layer_tool_voice_filters">وائس فلٹرز</string>
     <string name="effects_category_audio">آڈیو</string>
@@ -1611,6 +1616,7 @@
     <string name="gpu_lost_software">ایک منٹ میں دو بار گرافکس کارڈ جواب دینا بند کر گیا، اس لیے AbsentMotion اگلی بار شروع ہونے تک اس کے بغیر ڈرا کرتا ہے (سست)۔ گرافکس ڈرائیور اپ ڈیٹ کرنے سے یہ ٹھیک ہو سکتا ہے۔</string>
     <string name="speed_reverse">ریورس</string>
     <string name="speed_reverse_remove_ai">اس کلپ کو ریورس کرنے سے پہلے اس سے اسموتھ اور اینہانس ہٹائیں</string>
+    <string name="speed_reverse_remove_object">ریورس کرنے سے پہلے اس کلپ پر آبجیکٹ ہٹائیں کو انڈو کریں</string>
     <string name="speed_seconds">سیکنڈ</string>
     <string name="speed_reversing">ریورس ہو رہا ہے</string>
     <string name="speed_reverse_estimating">باقی وقت کا حساب لگایا جا رہا ہے…</string>
@@ -2288,6 +2294,7 @@
     <string name="preview_fast_blur">فاسٹ\nبلر</string>
     <string name="settings_auto_proxies">بڑی ویڈیوز کی پروکسیز بنائیں</string>
     <string name="settings_background_preview">رکنے پر پری ویو پری رینڈر کریں</string>
+    <string name="settings_lighter_preview">اس کمپیوٹر کے لیے ہلکا پری ویو</string>
     <string name="settings_proxy_size">پروکسی کا سائز</string>
     <string name="settings_delete_proxies">پروکسیز حذف کریں</string>
     <string name="settings_delete_proxies_title">پروکسیز حذف کریں؟</string>
@@ -2756,6 +2763,8 @@
     <string name="desk_update_reason_unknown">وجہ معلوم نہیں</string>
     <string name="desk_update_reason_blocked">اپڈیٹر مکمل ہونے سے پہلے رک گیا؛ ہو سکتا ہے Windows Defender جیسے سیکیورٹی سافٹ ویئر نے اسے روکا ہو</string>
     <string name="desk_update_reason_locked">ایپ کی فائلیں ابھی استعمال میں تھیں</string>
+    <string name="desk_update_reason_locked_by">ایپ کی فائلیں ابھی %1$s کے استعمال میں تھیں</string>
+    <string name="desk_update_reason_security">‏Windows Security یا کسی اور اینٹی وائرس نے اس کی ایک فائل ہٹا دی یا بلاک کر دی؛ Windows Security میں Protection history کے تحت اسے اجازت دیں اور دوبارہ کوشش کریں</string>
     <string name="desk_update_reason_space">ڈسک میں کافی جگہ نہیں تھی</string>
     <string name="desk_update_reason_payload">اپڈیٹ فائل موجود نہیں تھی یا خراب تھی</string>
     <string name="desk_update_reason_old">پرانا ورژن ہٹایا نہیں جا سکا</string>
@@ -2772,6 +2781,7 @@
     <string name="desk_menu_cut_layer">لیئر کٹ کریں</string>
     <string name="desk_menu_copy_layer">لیئر کاپی کریں</string>
     <string name="desk_menu_paste_layer">لیئر پیسٹ کریں</string>
+    <string name="paste_no_media">کلپ بورڈ میں کوئی تصویر یا ویڈیو نہیں ہے۔</string>
     <string name="desk_menu_zoom_in">زوم اِن</string>
     <string name="desk_menu_zoom_out">زوم آؤٹ</string>
     <string name="desk_menu_actual_size">اصل سائز</string>
@@ -3046,4 +3056,21 @@
     <string name="send_help_linux">یقینی بنائیں کہ دونوں آلات ایک ہی Wi-Fi پر ہیں اور کوئی فائر وال AbsentMotion کو نہیں روک رہا۔</string>
     <string name="send_open_mac">سسٹم سیٹنگز کھولیں</string>
     <string name="send_open_windows">‏Windows سیکیورٹی کھولیں</string>
+    <string name="ai_remove_object">آبجیکٹ ہٹائیں</string>
+    <string name="ai_model_remove_light">آبجیکٹ ہٹانے کا ماڈل (لائٹ)</string>
+    <string name="ai_model_remove_strong">آبجیکٹ ہٹانے کا ماڈل (اسٹرونگ)</string>
+    <string name="remove_light">لائٹ</string>
+    <string name="remove_light_hint">تیز۔ چھوٹی چیزوں کے لیے اچھا۔ %1$s ایک بار ڈاؤن لوڈ ہوگا۔</string>
+    <string name="remove_strong">اسٹرونگ</string>
+    <string name="remove_strong_hint">بڑے علاقوں کے لیے بہترین فل، مگر سست۔ %1$s ایک بار ڈاؤن لوڈ ہوگا۔</string>
+    <string name="remove_tap">ٹیپ</string>
+    <string name="remove_brush">برش</string>
+    <string name="remove_hint_tap">جو شخص یا چیز ہٹانی ہو اس پر ٹیپ کریں۔</string>
+    <string name="remove_hint_brush">جو ہٹانا ہو اس پر برش چلائیں۔</string>
+    <string name="remove_grow">بڑھائیں</string>
+    <string name="remove_clear">صاف کریں</string>
+    <string name="remove_finding">ہٹانے والی چیز تلاش کی جا رہی ہے…</string>
+    <string name="remove_filling">بیک گراؤنڈ بھرا جا رہا ہے…</string>
+    <string name="remove_nothing">ہٹانے کے لیے کچھ منتخب نہیں ہے</string>
+    <string name="remove_saving">تصویر محفوظ ہو رہی ہے…</string>
 </resources>

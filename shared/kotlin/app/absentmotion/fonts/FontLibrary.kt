@@ -43,6 +43,7 @@ class FontLibrary(context: Context) {
     private val imported = File(this.context.filesDir, "fonts/imported").apply { mkdirs() }
     private val cache = File(this.context.filesDir, "fonts/google").apply { mkdirs() }
     private val builtin = File(this.context.filesDir, "fonts/builtin").apply { mkdirs() }
+    init { synchronized(ImportLock) { unicodeMapsOnce(imported, File(this.context.filesDir, "fonts/.unicode-maps")) } }
     private val bundledNames: Set<String> by lazy {
         this.context.assets.list("fonts").orEmpty().flatMap { folder ->
             this.context.assets.list("fonts/$folder").orEmpty().filter { it.endsWith(".ttf") }.map { "$folder/$it" }
@@ -90,8 +91,8 @@ class FontLibrary(context: Context) {
     }
     fun importedFonts(): List<FontName> = imported.listFiles()?.filter { it.isFile && !Files.isSymbolicLink(it.toPath()) && it.extension.lowercase() in ImportableSfntExtensions }
         ?.sortedByDescending { it.lastModified() }?.map { FontName("imported", it.name) } ?: emptyList()
-    private fun cachedFile(name: String): File = File(cache,
-        MessageDigest.getInstance("SHA-256").digest(name.toByteArray()).joinToString("") { "%02x".format(it) } + ".ttf")
+    private fun hash(text: String) = MessageDigest.getInstance("SHA-256").digest(text.toByteArray()).joinToString("") { "%02x".format(it) }
+    private fun cachedFile(name: String): File = File(cache, hash(name) + ".ttf")
     private val systemFiles: Map<String, List<File>> by lazy {
         (listOf(File("/system/fonts"), File("/product/fonts")).flatMap { it.listFiles()?.toList().orEmpty() } +
             if (Build.VERSION.SDK_INT >= 29) android.graphics.fonts.SystemFonts.getAvailableFonts().mapNotNull { it.file } else emptyList()).distinct()
@@ -164,23 +165,31 @@ class FontLibrary(context: Context) {
         return listOf(File("/system/fonts/$base-$suffix.ttf"), File("/system/fonts/$base.ttf"), File("/system/fonts/$base-VariableFont_wght.ttf"))
             .firstOrNull { it.isFile }
     }
-    fun renderFile(name: String): File? = localFile(name) ?: bundledAsset(FontName.parse(name), exact = false)?.let { bundledFile(it) }
+    private val unicodeCopies = ConcurrentHashMap<String, File>()
+    fun renderFile(name: String): File? = (localFile(name) ?: bundledAsset(FontName.parse(name), exact = false)?.let { bundledFile(it) })?.let { file ->
+        val key = "${file.path}:${file.length()}:${file.lastModified()}"
+        unicodeCopies[key]?.takeIf { it.isFile } ?: (unicodeCopy(file, File(context.cacheDir, "fonts/unicode/${hash(key)}.${file.extension}")) ?: file).also { unicodeCopies[key] = it }
+    }
     fun androidEmoji(): Boolean = context.getSharedPreferences("settings", Context.MODE_PRIVATE).getBoolean(ANDROID_EMOJI, false)
     fun emojiFile(flags: Boolean = false): File? =
         if (androidEmoji()) bundledFile(if (flags) EMOJI_FLAGS else EMOJI, "emoji") else null
     private val faces = ConcurrentHashMap<String, Pair<String, Typeface>>()
+    private val unloaded = ConcurrentHashMap.newKeySet<String>()
     fun cachedTypeface(name: String): Typeface? = faces[name]?.second
+    fun typefaceFellBack(name: String): Boolean = name in unloaded
     fun typeface(name: String): Typeface {
         val font = FontName.parse(name)
         val file = renderFile(name)
         val stamp = file?.let { it.path + ":" + it.lastModified() }.orEmpty()
         faces[name]?.takeIf { it.first == stamp }?.let { return it.second }
-        val variable = file?.name?.contains("-Variable") == true
-        val face = file?.takeUnless { it.path.startsWith("/system/") && systemFamily(name) != null }?.let { runCatching {
-            Typeface.Builder(it).setTtcIndex(fontIndex(name)).apply { if (variable) setFontVariationSettings("'wght' ${font.weight}") }.build()
+        val imported = font.source == "imported"
+        val variable = weightAxis(font, file)
+        val loaded = file?.takeUnless { it.path.startsWith("/system/") && systemFamily(name) != null }?.let { runCatching {
+            Typeface.Builder(it).setTtcIndex(fontIndex(name)).apply { if (variable) setFontVariationSettings("'wght' ${font.weight}"); if (imported) setWeight(400).setItalic(false) }.build()
         }.getOrNull() }
-            ?: Typeface.create(systemFamily(name) ?: font.family, Typeface.NORMAL)
-        return (if (font.source == "imported" || variable) face else if (android.os.Build.VERSION.SDK_INT >= 28) Typeface.create(face, font.weight, font.italic)
+        if (imported && file != null && loaded == null) unloaded += name else unloaded -= name
+        val face = loaded ?: Typeface.create(systemFamily(name) ?: font.family, Typeface.NORMAL)
+        return (if (imported || variable) face else if (android.os.Build.VERSION.SDK_INT >= 28) Typeface.create(face, font.weight, font.italic)
             else Typeface.create(face, when { font.weight >= 600 && font.italic -> Typeface.BOLD_ITALIC; font.weight >= 600 -> Typeface.BOLD; font.italic -> Typeface.ITALIC; else -> Typeface.NORMAL })).also { faces[name] = stamp to it }
     }
     class Imported(val fonts: List<FontName>, val failures: List<Pair<String, FontProblem>>)
@@ -221,10 +230,7 @@ class FontLibrary(context: Context) {
                 val pending = File.createTempFile(".font-", ".part", imported)
                 try {
                     pending.writeBytes(bytes)
-                    if (!PlatformFeatures.desktop && Build.VERSION.SDK_INT >= 29) {
-                        try { Font.Builder(pending).build() } catch (_: IOException) { throw FontImportError(FontProblem.Corrupted) }
-                        catch (_: IllegalArgumentException) { throw FontImportError(FontProblem.Corrupted) }
-                    }
+                    if (!PlatformFeatures.desktop && runCatching { Typeface.Builder(pending).setWeight(400).setItalic(false).build() }.getOrNull() == null) throw FontImportError(FontProblem.Corrupted)
                     var number = 0
                     lateinit var destination: File
                     while (true) {
@@ -307,6 +313,8 @@ class FontLibrary(context: Context) {
         }
     }
 }
+
+internal fun weightAxis(font: FontName, file: File?): Boolean = font.source != "imported" && file?.name?.contains("-Variable") == true
 
 internal fun sameWriting(a: java.util.Locale, b: java.util.Locale): Boolean {
     fun script(l: java.util.Locale) = l.script.ifEmpty { if (l.language == "zh") if (l.country in setOf("TW", "HK", "MO")) "Hant" else "Hans" else "" }

@@ -55,7 +55,7 @@ double Bounce(double L, double b, double u) {
     const double drop = L / 2;
     if (u < drop) return (u / drop) * (u / drop);
     double start = drop, length = L * b, height = b;
-    for (int i = 0; i < 10000 && height >= kMinBounce && start + length <= 1 + kBounceSlack; i++) {
+    for (int i = 0; i < 10000 && height >= kMinBounce && (start + length <= 1 + kBounceSlack || (u < 1 && length >= 0.1 && 3 * (1 - start) >= length)); i++) {
         if (u < start + length) return 1 - 4 * height * (u - start) * (start + length - u) / (length * length);
         start += length;
         length *= b;

@@ -274,10 +274,12 @@ internal object UpdateInstall {
     }
 
     fun failureOf(raw: String): String? {
-        val text = raw.lines().map { it.trim() }.lastOrNull { it.isNotEmpty() }.orEmpty()
+        val lines = raw.lines().map { it.trim() }.filter { it.isNotEmpty() }
+        val text = lines.lastOrNull().orEmpty()
         return when {
             text.isEmpty() || text == "ok" || text.startsWith("ok ") -> null
-            text == "started" || text.startsWith("stage") -> "the updater was stopped"
+            text == "started" || text.startsWith("stage") || text.startsWith("held by ") -> "the updater was stopped"
+            text == "fail files were in use" -> lines.lastOrNull { it.startsWith("held by ") }?.let { "files were in use (" + it.removePrefix("held by ").trim() + ")" } ?: "files were in use"
             text.startsWith("fail") -> text.removePrefix("fail").trim().ifEmpty { "unknown" }
             text.startsWith("exit") -> text.removePrefix("exit").trim().takeIf { it !in setOf("0", "3010") }?.let { "installer code " + it.ifEmpty { "unknown" } }
             else -> "unknown"

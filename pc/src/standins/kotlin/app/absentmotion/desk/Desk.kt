@@ -45,11 +45,13 @@ object DeskBack {
 
 object DeskFiles {
     var window: java.awt.Frame? = null
-    val mediaExtensions = setOf("mp4", "mov", "m4v", "webm", "mkv", "avi", "wmv", "asf", "png", "jpg", "jpeg", "webp", "gif", "bmp", "heic", "svg", "mp3", "wav", "m4a", "aac", "ogg", "opus", "flac", "wma")
+    val videoExtensions = setOf("mp4", "mov", "m4v", "webm", "mkv", "avi", "wmv", "asf", "3gp", "3g2", "mts", "m2ts")
 
-    val videoExtensions = setOf("mp4", "mov", "m4v", "webm", "mkv", "avi", "wmv", "asf")
+    val soundExtensions = setOf("mp3", "wav", "m4a", "m4b", "aac", "ogg", "oga", "opus", "flac", "wma", "aif", "aiff", "aifc", "caf", "amr", "mka", "weba")
 
     val imageExtensions = setOf("png", "jpg", "jpeg", "webp", "gif", "bmp", "heic", "svg")
+
+    val mediaExtensions = videoExtensions + imageExtensions + soundExtensions
 
     fun chooseFiles(media: Boolean, multiple: Boolean, videoOnly: Boolean = false, imageOnly: Boolean = false, title: String = when { videoOnly -> app.absentmotion.i18n.AppText.get(R.string.tools_choose_video); media -> app.absentmotion.i18n.AppText.get(R.string.desk_choose_media); else -> app.absentmotion.i18n.AppText.get(R.string.desk_choose_file) }, pictureExtensions: Set<String> = imageExtensions): List<File> {
         System.getProperty("am.pick")?.let { return it.split(File.pathSeparator).map(::File) }

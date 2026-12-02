@@ -6,6 +6,7 @@
 #include <deque>
 #include "absent/android.h"
 #include "absent/audio.h"
+#include "absent/tools.h"
 #include "ffamp_clock.h"
 
 using namespace absent;
@@ -38,6 +39,17 @@ const Track* trackOf(jlong h, jint t) {
     auto* f = opened(h);
     if (!f || t < 0 || size_t(t) >= f->reader->tracks().size()) return nullptr;
     return &f->reader->tracks()[size_t(t)];
+}
+
+std::string text(JNIEnv* env, jstring value) {
+    const char* chars = env->GetStringUTFChars(value, nullptr);
+    std::string copy(chars ? chars : "");
+    env->ReleaseStringUTFChars(value, chars);
+    return copy;
+}
+
+jstring problem(JNIEnv* env, bool ok, const std::string& error) {
+    return ok ? nullptr : env->NewStringUTF(error.empty() ? "cannot write the MOV file" : error.c_str());
 }
 
 int64_t micros(const Track& t, int64_t ticks, double start) {
@@ -260,5 +272,17 @@ JNIEXPORT jobject JNICALL Java_app_absentmotion_ffamp_FfampNative_pictureBuffer(
 JNIEXPORT void JNICALL Java_app_absentmotion_ffamp_FfampNative_pictureRelease(JNIEnv*, jobject, jlong picture) { AHardwareBuffer_release(reinterpret_cast<AHardwareBuffer*>(picture)); }
 
 JNIEXPORT void JNICALL Java_app_absentmotion_ffamp_FfampNative_audioClose(JNIEnv*, jobject, jlong a) { delete reinterpret_cast<Audio*>(a); }
+
+JNIEXPORT jstring JNICALL Java_app_absentmotion_ffamp_FfampNative_merge(JNIEnv* env, jobject, jstring video, jstring audio, jstring output) {
+    std::string error;
+    const bool ok = merge(text(env, video), text(env, audio), text(env, output), nullptr, &error);
+    return problem(env, ok, error);
+}
+
+JNIEXPORT jstring JNICALL Java_app_absentmotion_ffamp_FfampNative_rewrap(JNIEnv* env, jobject, jstring input, jstring output) {
+    std::string error;
+    const bool ok = rewrap(text(env, input), text(env, output), nullptr, &error);
+    return problem(env, ok, error);
+}
 
 }

@@ -89,5 +89,5 @@ private fun FontLibrary.layoutText(input: TextInput, layer: Layer): XmlNode {
         .with("_letterSpacing", "${paint.letterSpacing}").with("_lineSpacing", "${input.lineSpacing}")
         .with("_fontWeight", "${weight ?: name.weight}").with("_fontAxes", if (weight != null) "true" else null).with("_fontItalic", "${name.italic}").with("_emoji", input.emoji).with("_emojiFlags", input.flags)
         .with("_locale", input.locales.takeUnless { it.isEmpty }?.get(0)?.toLanguageTag())
-        .withChild("_layout", XmlNode("_layout", children = lines))
+        .let { if (typefaceFellBack(layer.font)) it else it.withChild("_layout", XmlNode("_layout", children = lines)) }
 }

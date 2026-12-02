@@ -64,7 +64,7 @@ class AudioEngine(context: Context) {
         }
     }
 
-    fun play(startMs: Double): Boolean {
+    fun play(startMs: Double, speed: Double = 1.0): Boolean {
         val previous = session
         previous?.halt()
         if (closed || !clips.audibleAfter(startMs, sounds::get)) { session = null; return false }
@@ -72,7 +72,7 @@ class AudioEngine(context: Context) {
         main.removeCallbacks(releaseIdle)
         releasing = false
         synchronized(streams) { streams.dropFailed() }
-        session = Session(startMs, previous).also { it.start() }
+        session = Session(startMs, speed, previous).also { it.start() }
         return true
     }
 
@@ -85,7 +85,9 @@ class AudioEngine(context: Context) {
 
     fun frameShown(frame: Int, ms: Int) { shownFrame = frame; shownMs = ms }
 
-    fun positionMs(): Double? = session?.clock?.positionMs()
+    fun positionMs(): Double? = session?.let { s -> s.clock.positionMs()?.let(s.pace::projectMs) }
+
+    fun changeSpeed(speed: Double) { session?.pace?.wanted = speed }
 
     fun release() {
         releasing = true
@@ -112,8 +114,9 @@ class AudioEngine(context: Context) {
 
     private fun closeOutput() = output.close()
 
-    private inner class Session(val startMs: Double, @Volatile private var previous: Session?) : Thread("am-audio-mixer") {
+    private inner class Session(val startMs: Double, speed: Double, @Volatile private var previous: Session?) : Thread("am-audio-mixer") {
         @Volatile var stopRequested = false
+        val pace = PlaySpeed(startMs, speed)
         val rate = DeskOutput.nativeRate
         val clock = DeskClock(startMs, rate).apply { submittedFrames = 0 }
         private val rack = FxRack(rate)
@@ -142,7 +145,7 @@ class AudioEngine(context: Context) {
                 clock.base = output.written
                 repeat(PRIME) {
                     if (stopRequested) return
-                    mixBlock(out, startMs + written * 1000.0 / rate)
+                    mixBlock(out, pace.block(written, rate, BLOCK))
                     if (stopRequested || !output.write(out, BLOCK)) return
                     written += BLOCK
                     clock.submittedFrames = written
@@ -150,8 +153,8 @@ class AudioEngine(context: Context) {
                 clock.wallStart = System.nanoTime()
                 clock.observe(output.position(), System.nanoTime())
                 while (!stopRequested) {
-                    val t0 = startMs + written * 1000.0 / rate
-                    keepStreams(t0)
+                    keepStreams(pace.next)
+                    val t0 = pace.block(written, rate, BLOCK)
                     mixBlock(out, t0)
                     if (stopRequested || !output.write(out, BLOCK)) break
                     written += BLOCK
@@ -191,7 +194,7 @@ class AudioEngine(context: Context) {
         }
 
         private fun mixBlock(out: FloatArray, t0: Double) {
-            mixStreams(clips, out, BLOCK, t0, rate, quality, rack, ::stream)
+            mixStreams(clips, out, BLOCK, t0, rate, quality, rack, pace.speed, ::stream)
             limiter.process(out, BLOCK)
             mix.measure(out, BLOCK)
             if (muted) out.fill(0f, 0, 2 * BLOCK)

@@ -22,6 +22,7 @@ import app.absentmotion.editor.duplicateChosen
 import app.absentmotion.editor.duplicateSelected
 import app.absentmotion.editor.pasteKeyframes
 import app.absentmotion.editor.pasteLayer
+import app.absentmotion.editor.canPaste
 import app.absentmotion.editor.split
 import app.absentmotion.editor.toggleBookmark
 import app.absentmotion.editor.skipBack
@@ -193,7 +194,7 @@ object DeskShortcuts {
             Shortcut.Duplicate -> if (picked) { if (MultiSelect.active) state.duplicateChosen() else state.duplicateSelected() } else return false
             Shortcut.Copy -> if (state.chosenLayers.isNotEmpty()) state.copySelected() else return false
             Shortcut.Cut -> if (state.chosenLayers.isNotEmpty()) { state.copySelected(); delete() } else return false
-            Shortcut.Paste -> state.pasteLayer()
+            Shortcut.Paste -> if (state.canPaste && app.absentmotion.platform.layerCopyOnClipboard(null)) state.pasteLayer() else app.absentmotion.ui.editor.MediaPicks.paste(state.projectId)
             Shortcut.Split -> if (picked) state.split() else return false
             Shortcut.CopyKeyframes -> return state.copyKeyframes()
             Shortcut.PasteKeyframes -> return state.pasteKeyframes()

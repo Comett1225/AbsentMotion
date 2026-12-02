@@ -13,12 +13,14 @@ BEGIN
     BEGIN
         BLOCK "040904b0"
         BEGIN
-            VALUE "CompanyName", "AbsentMotion"
-            VALUE "FileDescription", "AbsentMotion Setup"
+            VALUE "CompanyName", "The AbsentMotion authors"
+            VALUE "FileDescription", "@AM_DESCRIPTION@"
             VALUE "FileVersion", "@AM_VERSION@"
+            VALUE "InternalName", "@AM_TARGET@"
+            VALUE "LegalCopyright", "Copyright The AbsentMotion authors"
             VALUE "ProductName", "AbsentMotion"
             VALUE "ProductVersion", "@AM_VERSION@"
-            VALUE "OriginalFilename", "AbsentMotionSetup.exe"
+            VALUE "OriginalFilename", "@AM_TARGET@.exe"
         END
     END
     BLOCK "VarFileInfo"

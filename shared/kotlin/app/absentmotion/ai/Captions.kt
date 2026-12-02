@@ -36,8 +36,6 @@ import app.absentmotion.platform.drain
 import java.io.Closeable
 import java.io.File
 import java.io.InputStream
-import java.net.HttpURLConnection
-import java.net.URL
 import java.security.DigestInputStream
 import java.security.MessageDigest
 import java.util.function.IntConsumer
@@ -552,8 +550,9 @@ internal object CaptionModel {
     fun file(context: Context, highPrecision: Boolean = false) = File(context.filesDir, "models/${name(highPrecision)}")
     private fun oldFiles(context: Context) = OLD_NAMES.map { File(context.filesDir, "models/$it") }
     fun installed(context: Context, highPrecision: Boolean = false) = file(context, highPrecision).length() == bytes(highPrecision)
-    fun storedBytes(context: Context) = file(context).length() + file(context, true).length() + oldFiles(context).sumOf { it.length() }
-    fun remove(context: Context) { file(context).delete(); file(context, true).delete(); removeOld(context) }
+    private fun parts(context: Context) = listOf(false, true).map { File(file(context, it).path + ".part") }
+    fun storedBytes(context: Context) = file(context).length() + file(context, true).length() + (oldFiles(context) + parts(context)).sumOf { it.length() }
+    fun remove(context: Context) { file(context).delete(); file(context, true).delete(); parts(context).forEach { it.delete() }; removeOld(context) }
     fun removeOld(context: Context) = oldFiles(context).forEach { it.delete() }
 
     fun verify(context: Context, highPrecision: Boolean = false) {
@@ -567,24 +566,12 @@ internal object CaptionModel {
         known.edit().putString(file.path, stamp).apply()
     }
 
+    internal fun modelFile(highPrecision: Boolean) = ModelFile(name(highPrecision), "$RELEASE/${name(highPrecision)}", bytes(highPrecision), hash(highPrecision), R.string.ai_download_not_model)
+
     suspend fun download(context: Context, highPrecision: Boolean = false, progress: (Float) -> Unit) = withContext(Dispatchers.IO) {
         val target = file(context, highPrecision)
-        val part = File(target.path + ".part")
-        try {
-            check(target.parentFile!!.let { it.isDirectory || it.mkdirs() }) { AppText.get(R.string.ai_cannot_create_model_storage) }
-            app.absentmotion.platform.MobileData.check()
-            val connection = URL("$RELEASE/${name(highPrecision)}").openConnection() as HttpURLConnection
-            try {
-                connection.connectTimeout = 15_000
-                connection.readTimeout = 30_000
-                check(connection.responseCode == HttpURLConnection.HTTP_OK) { AppText.get(R.string.ai_download_failed_http, connection.responseCode.toString()) }
-                connection.inputStream.use { input -> receive(input, part, target, bytes(highPrecision), hash(highPrecision), { ensureActive() }, progress) }
-            } finally {
-                connection.disconnect()
-            }
-        } finally {
-            part.delete()
-        }
+        check(target.parentFile!!.let { it.isDirectory || it.mkdirs() }) { AppText.get(R.string.ai_cannot_create_model_storage) }
+        fetch(modelFile(highPrecision), target, { ensureActive() }, progress)
     }
 
     internal fun receive(input: InputStream, part: File, target: File, bytes: Long, sha256: String, active: () -> Unit, progress: (Float) -> Unit,

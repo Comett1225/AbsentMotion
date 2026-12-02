@@ -19,6 +19,7 @@ import app.absentmotion.model.withAnimation
 import app.absentmotion.model.withKeyframes
 import app.absentmotion.model.withTransition
 import app.absentmotion.model.withSplit
+import app.absentmotion.model.trimmedTo
 import org.json.JSONArray
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
@@ -216,6 +217,21 @@ class MotionsTest {
         assertEquals(0, gapB.motion(MotionSlot.In)!!.shift)
         assertNull(across.note)
         assertEquals(gapped.node, across.scene.withTransition(1, 2, null, 0).scene.node)
+    }
+
+    @Test fun removingATransitionAfterTrimmingTheClipsDoesNotTrimThemAgain() {
+        val start = scene(shape(1, 0, 2000), shape(2, 2000, 4000))
+        val joined = start.withTransition(1, 2, TransitionKind.CrossDissolve, 500).scene
+        val trimmed = joined.update(2) { it.trimmedTo(it.startTime + 1000, it.endTime) }
+        val removed = trimmed.withTransition(1, 2, null, 500).scene
+        assertEquals(2750, removed.layer(2)!!.startTime)
+        assertEquals(2250, removed.layer(1)!!.endTime)
+        assertNull(removed.layer(2)!!.motion(MotionSlot.In))
+        assertNull(removed.layer(1)!!.motion(MotionSlot.Out))
+        assertEquals(2750, trimmed.withAnimation(2, MotionSlot.In, null, 500).layer(2)!!.startTime)
+        val moved = joined.update(1) { it.movedTo(it.startTime + 1000) }.update(2) { it.movedTo(it.startTime + 1000) }.withTransition(1, 2, null, 500).scene
+        assertEquals(1000 to 3000, moved.layer(1)!!.let { it.startTime to it.endTime })
+        assertEquals(3000 to 5000, moved.layer(2)!!.let { it.startTime to it.endTime })
     }
 
     @Test fun aTransitionLongerThanAClipIsShortened() {

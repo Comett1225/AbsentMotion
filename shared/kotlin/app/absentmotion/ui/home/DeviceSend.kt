@@ -63,6 +63,7 @@ import app.absentmotion.R
 import app.absentmotion.effects.AddedEffectStore
 import app.absentmotion.export.ExportError
 import app.absentmotion.export.formatBytes
+import app.absentmotion.export.packageBytes
 import app.absentmotion.export.writeProjectPackage
 import app.absentmotion.i18n.AppText
 import app.absentmotion.library.Arrival
@@ -84,6 +85,7 @@ import app.absentmotion.library.SentProjects
 import app.absentmotion.library.SentRecord
 import app.absentmotion.library.arrivalPlan
 import app.absentmotion.library.arrive
+import app.absentmotion.library.checkRoom
 import app.absentmotion.library.contentHash
 import app.absentmotion.library.greet
 import app.absentmotion.library.lanHosts
@@ -137,6 +139,8 @@ internal class Listener {
         job?.cancel()
     }
 }
+
+private const val SpareRoom = 64L shl 20
 
 internal object DeviceSend {
     var importer: (suspend (File) -> List<ImportReport>)? = null
@@ -386,6 +390,7 @@ internal object DeviceSend {
         val store = ProjectStore(app)
         val records = SentProjects(sentFile(app))
         val id = receiveProject(link, File(app.cacheDir, "send"), { offer ->
+            checkRoom(app.filesDir, 2 * offer.size + SpareRoom)
             title = offer.title
             size = offer.size
             pictures = offer.pictures
@@ -421,7 +426,9 @@ internal object DeviceSend {
         val text = store.text(id) ?: throw LinkFailure(LinkProblem.Failed)
         val scene = store.load(id) ?: throw LinkFailure(LinkProblem.Failed)
         val effects = AddedEffectStore(app.filesDir).bundled(scene)
-        val file = File(File(app.cacheDir, "send").apply { mkdirs() }, "send-${UUID.randomUUID()}.absproj")
+        val folder = File(app.cacheDir, "send").apply { mkdirs() }
+        checkRoom(folder, scene.packageBytes() + SpareRoom)
+        val file = File(folder, "send-${UUID.randomUUID()}.absproj")
         try {
             file.outputStream().use { out ->
                 writeProjectPackage(scene, scene.toXml(), out, MediaAccess.forApp(app), { uri -> runCatching { app.contentResolver.openInputStream(Uri.parse(uri)) }.getOrNull() }, null, effects) {}

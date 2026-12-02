@@ -272,7 +272,7 @@
         if (rec.os === "windows" && link("dl-windows") !== "#all") {
           heading = "AbsentMotion for Windows";
           kids.push(el("p", { text: "For 64-bit Windows 10 and 11. If your browser says the file isn't commonly downloaded, keep it. If Windows says it protected your PC, choose More info, then Run anyway." }));
-          actions.push(el("a", { "class": "btn big", href: link("dl-windows") }, ["Download for Windows", el("span", { "class": "sub", text: "Installer (.msi), " + version })]));
+          actions.push(el("a", { "class": "btn big", href: link("dl-windows") }, ["Download for Windows", el("span", { "class": "sub", text: "Installer (.exe), " + version })]));
           break;
         }
         if (rec.os === "linux" && link("dl-linux-x86_64-appimage") !== "#all") {

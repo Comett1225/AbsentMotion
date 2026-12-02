@@ -43,6 +43,14 @@ class EffectPasteTest {
         assertEquals(scene, scene.withEffectsPasted(setOf(1L, 2L), emptyList()))
     }
 
+    @Test fun anAnimationsEffectPastedOrDuplicatedStaysWhenTheAnimationChanges() {
+        val made = effect("absent.blur").with("gen", "in")
+        val pasted = scene.withEffectsPasted(setOf(6L), listOf(made)).withAnimation(6, MotionSlot.In, "fade", 500)
+        assertEquals(listOf("absent.blur"), pasted.layer(6)!!.effects.map { it["id"] })
+        val twice = scene.update(1) { it.copy(node = it.node.copy(children = it.node.children + made)).duplicateEffect(1) }
+        assertEquals(listOf("absent.old", "absent.blur"), twice.layer(1)!!.withoutMotionMarks(MotionSlot.In).effects.map { it["id"] })
+    }
+
     @Test fun copyingASubsetKeepsTheLayerOrder() {
         EffectClipboard.copy(listOf(glow, shake, blur), setOf(2, 0))
         assertEquals(listOf(glow, blur), EffectClipboard.effects)

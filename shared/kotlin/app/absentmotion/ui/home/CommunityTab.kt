@@ -302,6 +302,7 @@ fun CommunityTab(modifier: Modifier, engine: (() -> EngineThread)? = null, onImp
     var selected by remember { mutableStateOf<CommunityItem?>(null) }
     val thumbs = remember { mutableStateMapOf<String, ImageBitmap?>() }
     val files = remember { mutableStateMapOf<String, String>() }
+    val keeper = remember { ThumbKeeper(thumbs, files) }
     val allowed = sessionAllowed
     var refused by remember { mutableStateOf(false) }
 
@@ -422,6 +423,7 @@ fun CommunityTab(modifier: Modifier, engine: (() -> EngineThread)? = null, onImp
                             engine = engine,
                             thumbs = thumbs,
                             files = files,
+                            keeper = keeper,
                             counts = counts,
                             onSelect = { selected = it }
                         )
@@ -619,6 +621,7 @@ private fun CommunityItemsPage(
     engine: (() -> EngineThread)?,
     thumbs: MutableMap<String, ImageBitmap?>,
     files: MutableMap<String, String>,
+    keeper: ThumbKeeper,
     counts: Map<String, Long>,
     onSelect: (CommunityItem) -> Unit
 ) {
@@ -649,9 +652,13 @@ private fun CommunityItemsPage(
         ) {
             val card: @Composable (CommunityItem) -> Unit = { item ->
                 val key = item.thumbKey
+                DisposableEffect(key) {
+                    keeper.shown(key)
+                    onDispose { keeper.hidden(key) }
+                }
                 LaunchedEffect(key) {
                     if (!thumbs.containsKey(key)) {
-                        val loaded = withContext(Dispatchers.IO) {
+                        val loaded = withRetries(3, 2000) { withContext(Dispatchers.IO) {
                             try {
                                 val first = item.coverContent()
                                 val own = if (item.kind == CommunityKind.Effect) client.thumbnail(item) else null
@@ -669,11 +676,11 @@ private fun CommunityItemsPage(
                             } catch (e: Exception) {
                                 Result.failure(e)
                             }
-                        }
+                        } }
                         loaded.onSuccess { (still, file) ->
                             file?.let { files[key] = it }
                             thumbs[key] = still
-                        }
+                        }.onFailure { thumbs[key] = null }
                     }
                 }
                 CommunityGridCard(
@@ -1120,6 +1127,34 @@ private fun CommunityDownloadBadge(count: Long, modifier: Modifier) {
 }
 
 private val CommunityItem.thumbKey: String get() = "${kind.id}/$name/$sha256"
+
+internal class ThumbKeeper(private val thumbs: MutableMap<String, ImageBitmap?>, private val files: MutableMap<String, String>, private val keep: Int = 60) {
+    private val live = HashMap<String, Int>()
+    private val idle = LinkedHashSet<String>()
+
+    fun shown(key: String) {
+        live[key] = (live[key] ?: 0) + 1
+        idle -= key
+    }
+
+    fun hidden(key: String) {
+        val left = (live[key] ?: 1) - 1
+        if (left > 0) { live[key] = left; return }
+        live -= key
+        idle += key
+        while (idle.size > keep) idle.first().let { idle -= it; thumbs -= it; files -= it }
+    }
+}
+
+internal suspend fun <T> withRetries(tries: Int, pause: Long, load: suspend () -> Result<T>): Result<T> {
+    var result = load()
+    for (n in 1 until tries) {
+        if (result.isSuccess) break
+        delay(pause * n)
+        result = load()
+    }
+    return result
+}
 
 internal fun decodeCommunityThumb(bytes: ByteArray?): ImageBitmap? {
     if (bytes == null || bytes.isEmpty()) return null
