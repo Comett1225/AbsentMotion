@@ -1,7 +1,7 @@
 # windows
 
 What only Windows uses: the native build (`build.ps1`, using `native/windows.cmake`), a compatibility header for MSVC
-(`native/compat`) and the app icon (`AbsentMotion.ico`, made from the Android store icon). The engine draws with Vulkan
+(`native/compat`) and the app icon (`AbsentMotion.ico`, made by `tools/icon/make_icon.py`). The engine draws with Vulkan
 (`../pc/native/gpu_vulkan.cpp`, shared with Linux), else with OpenGL 3.0 or newer (`../pc/native/gpu_gl.cpp`, for graphics cards
 without a Vulkan driver), else on the CPU; `AM_SKIP_VULKAN=1` skips Vulkan (OpenGL, else the CPU).
 

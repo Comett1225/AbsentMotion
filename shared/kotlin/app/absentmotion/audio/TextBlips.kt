@@ -44,7 +44,7 @@ internal object TextBlips {
         listeners.forEach { it() }
     }
 
-    fun clip(layer: Layer, track: LayerTrack?, wait: Boolean = true): AudioClip? {
+    fun clip(layer: Layer, track: LayerTrack?, wait: Boolean = true, id: Long = layer.id or (1L shl 62)): AudioClip? {
         if (layer.kind != "text" || layer.hidden || layer.element(GainRef)?.mutes == true) return null
         val effect = layer.effects.lastOrNull { it["id"] == "absent.textblips" && it["hidden"] != "true" } ?: return null
         val folder = dir ?: return null
@@ -90,7 +90,7 @@ internal object TextBlips {
         if (!build()) return null
         val plain = XmlNode("text", mapOf("id" to "${layer.id or (1L shl 62)}", "startTime" to "${layer.startTime}", "endTime" to "${layer.endTime}"), listOfNotNull(layer.node.child("gain")))
         val durationMs = if (custom == null) (times.last() + 0.3) * 1000.0 else (file.length() - 44) / 2.0 / RATE * 1000.0
-        return AudioClip(Layer(plain), Uri.fromFile(file).toString(), track, durationMs)
+        return AudioClip(Layer(plain), Uri.fromFile(file).toString(), track, durationMs, id)
     }
 
     private fun sweep(folder: File) {

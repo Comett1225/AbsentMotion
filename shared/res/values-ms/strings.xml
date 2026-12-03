@@ -177,6 +177,7 @@
     <string name="settings_vibration">Getaran</string>
     <string name="settings_scrub_snap">Kepala main melekat pada penanda buku</string>
     <string name="settings_discord_status">Tunjuk dalam status Discord</string>
+    <string name="settings_drag_past_edge">Seret melepasi tepi skrin</string>
     <string name="discord_editing_video">Sedang mengedit video</string>
     <string name="settings_emoji">Gaya Emoji</string>
     <string name="settings_emoji_system">Sistem</string>
@@ -1197,6 +1198,7 @@
     <string name="menu_convert_to_outline">Tukar kepada Garis Luar</string>
     <string name="menu_extract_audio">Ekstrak audio</string>
     <string name="menu_mark_beats">Tandakan Rentak</string>
+    <string name="menu_remove_all_bookmarks">Alih Keluar Semua Penanda Buku</string>
     <string name="menu_no_new_beats">Tiada rentak baharu ditemui</string>
     <string name="menu_beats_not_found">Rentak tidak ditemui</string>
     <plurals name="menu_beats_marked">

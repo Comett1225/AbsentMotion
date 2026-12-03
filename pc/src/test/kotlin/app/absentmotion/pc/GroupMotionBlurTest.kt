@@ -36,4 +36,67 @@ class GroupMotionBlurTest {
             assertEquals(0, gaps)
         }
     }
+
+    @Test fun aLayerMovingFromItsFirstFrameIsSmearedBothWaysLikeInAlightMotion() {
+        val scene = Scene.parse(
+            """<scene width="720" height="720" fps="30" totalTime="1000" bgcolor="#ff000000"><shape id="1" startTime="0" endTime="1000" fillType="color" s=".rect">
+            <transform><location><kf t="0" v="120,360,0"/><kf t="1" v="600,360,0"/></location></transform>
+            <property name="size" type="vec2" value="30,30"/><fillColor value="#ffffffff"/>$blur</shape></scene>"""
+        )
+        DesktopEngine(root.resolve("shared/assets"), root).use { engine ->
+            engine.setScene(scene, null)
+            val image = engine.render(0, 720, 720)
+            val lit = (0 until 720).filter { (image.getRGB(it, 360) shr 8 and 255) > 6 }
+            assertEquals("left edge, Alight Motion 83", 83.0, lit.first().toDouble(), 3.0)
+            assertEquals("right edge, Alight Motion 157", 157.0, lit.last().toDouble(), 3.0)
+        }
+    }
+
+    @Test fun aLayerStandingStillUntilItsFirstKeyIsNotCarriedBack() {
+        val scene = Scene.parse(
+            """<scene width="720" height="720" fps="30" totalTime="1000" bgcolor="#ff000000"><shape id="1" startTime="0" endTime="1000" fillType="color" s=".rect">
+            <transform><location><kf t="0.5" v="120,360,0"/><kf t="1" v="600,360,0"/></location></transform>
+            <property name="size" type="vec2" value="30,30"/><fillColor value="#ffffffff"/>$blur</shape></scene>"""
+        )
+        DesktopEngine(root.resolve("shared/assets"), root).use { engine ->
+            engine.setScene(scene, null)
+            val image = engine.render(490, 720, 720)
+            val lit = (0 until 720).filter { (image.getRGB(it, 360) shr 8 and 255) > 6 }
+            assertEquals("left edge stays at the still square's edge", 90.0, lit.first().toDouble(), 2.0)
+        }
+    }
+
+    @Test fun aGlowingLayerIsStillMotionBlurredAndTheBackgroundStaysAsItWas() {
+        val glow = """<effect id="absent.glow" hidden="false"><property name="alpha" type="float" value="0"/></effect>"""
+        val scene = Scene.parse(
+            """<scene width="720" height="720" fps="30" totalTime="1000" bgcolor="#ff203040"><shape id="1" startTime="0" endTime="1000" fillType="color" s=".rect">
+            <transform><location><kf t="0" v="120,360,0"/><kf t="1" v="600,360,0"/></location></transform>
+            <property name="size" type="vec2" value="30,30"/><fillColor value="#ffffffff"/>$glow$blur</shape></scene>"""
+        )
+        DesktopEngine(root.resolve("shared/assets"), root).use { engine ->
+            engine.setScene(scene, null)
+            val image = engine.render(500, 720, 720)
+            val lit = (0 until 720).filter { (image.getRGB(it, 360) shr 8 and 255) > 0x40 }
+            assertEquals("smeared width, 60 px square + 16 px blur", 76.0, (lit.last() - lit.first() + 1).toDouble(), 5.0)
+            assertEquals(0xff203040.toInt(), image.getRGB(100, 100))
+        }
+    }
+
+    @Test fun aFastThinGlowingLayerLeavesAnUnbrokenTrail() {
+        val glow = """<effect id="absent.glow" hidden="false"><property name="alpha" type="float" value="0"/></effect>"""
+        val marks = listOf("", glow).map { fx ->
+            val scene = Scene.parse(
+                """<scene width="1920" height="200" fps="30" totalTime="1000" bgcolor="#ff000000"><shape id="1" startTime="0" endTime="1000" fillType="color" s=".rect">
+                <transform><location><kf t="0" v="-1140,100,0"/><kf t="1" v="3060,100,0"/></location></transform>
+                <property name="size" type="vec2" value="1,1"/><fillColor value="#ffffffff"/>$fx$blur</shape></scene>"""
+            )
+            DesktopEngine(root.resolve("shared/assets"), root).use { engine ->
+                engine.setScene(scene, null)
+                val image = engine.render(500, 1920, 200)
+                val lit = (0 until 1920).map { (image.getRGB(it, 100) shr 8 and 255) > 0 }
+                (1 until 1920).count { lit[it] && !lit[it - 1] }
+            }
+        }
+        assertEquals("trail pieces without and with Glow", listOf(1, 1), marks)
+    }
 }

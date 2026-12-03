@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstring>
 #include <deque>
+#include <thread>
 #include "absent/android.h"
 #include "absent/audio.h"
 #include "absent/tools.h"
@@ -49,7 +50,23 @@ std::string text(JNIEnv* env, jstring value) {
 }
 
 jstring problem(JNIEnv* env, bool ok, const std::string& error) {
-    return ok ? nullptr : env->NewStringUTF(error.empty() ? "cannot write the MOV file" : error.c_str());
+    if (ok || env->ExceptionCheck()) return nullptr;
+    return env->NewStringUTF(error.empty() ? "cannot write the MOV file" : error.c_str());
+}
+
+Progress stepper(JNIEnv* env, jobject target) {
+    if (!target) return nullptr;
+    const jmethodID test = env->GetMethodID(env->GetObjectClass(target), "test", "(D)Z");
+    if (!test) {
+        env->ExceptionClear();
+        return nullptr;
+    }
+    const std::thread::id home = std::this_thread::get_id();
+    return [env, target, test, home](double done) {
+        if (std::this_thread::get_id() != home) return true;
+        if (env->ExceptionCheck()) return false;
+        return env->CallBooleanMethod(target, test, (jdouble)done) == JNI_TRUE && !env->ExceptionCheck();
+    };
 }
 
 int64_t micros(const Track& t, int64_t ticks, double start) {
@@ -273,15 +290,15 @@ JNIEXPORT void JNICALL Java_app_absentmotion_ffamp_FfampNative_pictureRelease(JN
 
 JNIEXPORT void JNICALL Java_app_absentmotion_ffamp_FfampNative_audioClose(JNIEnv*, jobject, jlong a) { delete reinterpret_cast<Audio*>(a); }
 
-JNIEXPORT jstring JNICALL Java_app_absentmotion_ffamp_FfampNative_merge(JNIEnv* env, jobject, jstring video, jstring audio, jstring output) {
+JNIEXPORT jstring JNICALL Java_app_absentmotion_ffamp_FfampNative_merge(JNIEnv* env, jobject, jstring video, jstring audio, jstring output, jobject progress) {
     std::string error;
-    const bool ok = merge(text(env, video), text(env, audio), text(env, output), nullptr, &error);
+    const bool ok = merge(text(env, video), text(env, audio), text(env, output), stepper(env, progress), &error);
     return problem(env, ok, error);
 }
 
-JNIEXPORT jstring JNICALL Java_app_absentmotion_ffamp_FfampNative_rewrap(JNIEnv* env, jobject, jstring input, jstring output) {
+JNIEXPORT jstring JNICALL Java_app_absentmotion_ffamp_FfampNative_rewrap(JNIEnv* env, jobject, jstring input, jstring output, jobject progress) {
     std::string error;
-    const bool ok = rewrap(text(env, input), text(env, output), nullptr, &error);
+    const bool ok = rewrap(text(env, input), text(env, output), stepper(env, progress), &error);
     return problem(env, ok, error);
 }
 

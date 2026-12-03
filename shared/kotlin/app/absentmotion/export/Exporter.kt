@@ -70,8 +70,8 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
             return CrashLogs.during("exporting ${kind.name.lowercase()}") { withContext(Dispatchers.Default) {
                 val xml = scene.toXml()
                 when (kind) {
-                    ExportKind.Video -> s.fixedFormat().let { f ->
-                        formatProblem(f, false, android.os.Build.VERSION.SDK_INT)?.let { throw ExportError(it) }
+                    ExportKind.Video -> s.fixedFormat(app.absentmotion.platform.platformSdk).let { f ->
+                        formatProblem(f, false, app.absentmotion.platform.platformSdk)?.let { throw ExportError(it) }
                         val started = android.os.SystemClock.elapsedRealtime()
                         var paused = 0L
                         var mix: AudioMix? = null

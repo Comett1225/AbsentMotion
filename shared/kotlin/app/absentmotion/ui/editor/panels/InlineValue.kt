@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -43,6 +44,7 @@ import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
@@ -56,10 +58,14 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.toSize
+import androidx.compose.ui.window.Popup
+import androidx.compose.ui.window.PopupProperties
+import app.absentmotion.ui.home.AtPosition
 import app.absentmotion.editor.KeypadField
 import app.absentmotion.editor.KeypadRequest
 import app.absentmotion.platform.PlatformFeatures
 import app.absentmotion.ui.theme.Am
+import kotlinx.coroutines.delay
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -145,6 +151,9 @@ internal fun InlineValue(request: KeypadRequest, anchor: ValueBoxes.Slot, onClos
     var edit by remember(request) { mutableStateOf(selectedAll(texts[active])) }
     var origin by remember { mutableStateOf<Offset?>(null) }
     val flags = remember(request) { BooleanArray(2) }
+    var settling by remember(request) { mutableStateOf(true) }
+    val settle = LocalViewConfiguration.current.doubleTapTimeoutMillis
+    LaunchedEffect(request) { delay(settle); settling = false }
     val boxes = ValueBoxes.group(anchor, fields.size, request.active)
     fun finish(apply: Boolean) {
         if (flags[1]) return
@@ -161,7 +170,7 @@ internal fun InlineValue(request: KeypadRequest, anchor: ValueBoxes.Slot, onClos
         when {
             hit == active || (boxes == null && anchor.rect.contains(at)) -> false
             hit != null -> { move(hit); true }
-            else -> { finish(true); true }
+            else -> { finish(!request.confirm); true }
         }
     }
     Box(modifier.then(ClosingElement(flags)).onGloballyPositioned { origin = it.positionInWindow() }.pointerInput(request) {
@@ -187,9 +196,9 @@ internal fun InlineValue(request: KeypadRequest, anchor: ValueBoxes.Slot, onClos
             if (boxes == null && fields.size > 1) Text(fields[active].label, Modifier.align(Alignment.CenterStart).padding(start = 4.dp), color = PanelCaption, fontSize = fontSize(here) * 0.75f, maxLines = 1)
             BasicTextField(
                 edit,
-                { next -> if (next.text.all { keypadChar(it) != null }) { edit = next; texts[active] = next.text } },
+                { next -> if ((!settling || next.text != edit.text) && next.text.all { keypadChar(it) != null }) { edit = next; texts[active] = next.text } },
                 Modifier.fillMaxWidth().focusRequester(focus)
-                    .onFocusChanged { if (it.isFocused) flags[0] = true else if (flags[0]) finish(true) }
+                    .onFocusChanged { if (it.isFocused) flags[0] = true else if (flags[0]) finish(!request.confirm) }
                     .onPreviewKeyEvent { event ->
                         if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                         when (event.key) {
@@ -207,5 +216,22 @@ internal fun InlineValue(request: KeypadRequest, anchor: ValueBoxes.Slot, onClos
             )
         }
         LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
+    }
+}
+
+@Composable
+internal fun TypedValue(field: KeypadField, modifier: Modifier = Modifier, enabled: Boolean = true, onDone: (Float) -> Unit, content: @Composable () -> Unit) {
+    if (PlatformFeatures.desktop) DeskTypedValue(field, modifier, enabled, onDone, content) else Box(modifier, Alignment.Center) { content() }
+}
+
+@Composable
+private fun DeskTypedValue(field: KeypadField, modifier: Modifier, enabled: Boolean, onDone: (Float) -> Unit, content: @Composable () -> Unit) {
+    var request by remember { mutableStateOf<KeypadRequest?>(null) }
+    val latest by rememberUpdatedState(field to onDone)
+    Box(modifier.typeOnDoubleTap(enabled) { request = KeypadRequest(listOf(latest.first), 0) { latest.second(it[0]) } }, Alignment.Center) { content() }
+    request?.let { open ->
+        Popup(AtPosition(IntOffset.Zero), { request = null }, PopupProperties(focusable = true)) {
+            app.absentmotion.ui.editor.ValueKeypad(open, { request = null }, Modifier.fillMaxSize())
+        }
     }
 }

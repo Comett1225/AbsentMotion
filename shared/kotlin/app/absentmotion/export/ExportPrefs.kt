@@ -50,5 +50,5 @@ internal fun settingsFromJson(o: JSONObject, fallback: ExportSettings): ExportSe
         pick("audioFormat", AudioFormat.entries, fallback.audioFormat),
         pick("interpolationLevel", SmoothLevel.entries, fallback.interpolationLevel),
         pick("motionBlur", MotionBlur.entries, fallback.motionBlur),
-    ).fixedFormat()
+    ).fixedFormat(app.absentmotion.platform.platformSdk)
 }

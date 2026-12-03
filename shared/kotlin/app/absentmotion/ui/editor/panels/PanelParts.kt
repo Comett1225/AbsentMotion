@@ -20,6 +20,15 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.runtime.LaunchedEffect
+import kotlinx.coroutines.delay
+import app.absentmotion.platform.PlatformFeatures
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.input.pointer.positionChange
@@ -115,11 +124,12 @@ internal fun NumberBox(
     modifier: Modifier = Modifier,
     shape: Shape = PanelShape,
     fontSize: Float = 15.5f,
-    onSelect: () -> Unit = {},
+    onSelect: (() -> Unit)? = null,
+    once: Boolean = onSelect == null,
     onType: (() -> Unit)? = null,
 ) {
     Box(
-        modifier.clip(shape).background(Am.Field).then(if (onType != null) Modifier.typeOnDoubleTap(onSelect = onSelect, onType = onType) else Modifier),
+        modifier.clip(shape).background(Am.Field).then(if (onType != null) Modifier.typeOnDoubleTap(onSelect = onSelect, once = once, onType = onType) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
         Text(text, color = color, fontSize = fontSize.sp, maxLines = 1, softWrap = false, textAlign = TextAlign.Center)
@@ -188,7 +198,7 @@ internal fun RulerSpinner(
             if (limit?.invoke(t) != true) { shift += px; dragging(t) }
             wheelEnd[0]?.cancel()
             wheelEnd[0] = scope.launch { kotlinx.coroutines.delay(300); if (running[0]) { running[0] = false; ended() } }
-        }).pointerInput(Unit) {
+        }).then(app.absentmotion.platform.dragPastEdge(vertical = false)).pointerInput(Unit) {
             val decay = splineBasedDecay<Float>(this)
             awaitEachGesture {
                 val down = awaitFirstDown(requireUnconsumed = false)
@@ -337,11 +347,15 @@ internal class TapPair {
 }
 
 @Composable
-internal fun Modifier.typeOnDoubleTap(enabled: Boolean = true, role: Role? = null, onSelect: () -> Unit = {}, onType: () -> Unit): Modifier {
+internal fun Modifier.typeOnDoubleTap(enabled: Boolean = true, role: Role? = null, onSelect: (() -> Unit)? = null, once: Boolean = onSelect == null, onType: () -> Unit): Modifier {
     val taps = remember { TapPair() }
     val timeout = LocalViewConfiguration.current.doubleTapTimeoutMillis
     val slot = ValueBoxes.slot()
-    val click = { if (taps.second(timeout)) { slot?.let(ValueBoxes::opening); onType() } else { slot?.touch = false; onSelect() } }
+    val click: () -> Unit = {
+        val typing = taps.second(timeout) || once && slot?.touch == false
+        slot?.let(ValueBoxes::opening)
+        if (typing) onType() else onSelect?.invoke()
+    }
     val latest by rememberUpdatedState(click)
     return then(ValueBoxes.place(slot)).pointerInput(enabled) {
         awaitEachGesture {
@@ -363,19 +377,35 @@ internal fun DoubleTapToType(
 ) {
     val requester = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
+    val focusManager = LocalFocusManager.current
     var focused by remember { mutableStateOf(false) }
     var typed by remember { mutableStateOf(TextFieldValue(value)) }
     val kept = remember { arrayOf(typed) }
     var last by remember(value) { mutableStateOf(value) }
+    val before = remember { arrayOf(value) }
+    var settling by remember { mutableStateOf(false) }
+    val settle = LocalViewConfiguration.current.doubleTapTimeoutMillis
+    if (settling) LaunchedEffect(Unit) { delay(settle); settling = false }
     val shown = when (value) { typed.text -> typed; kept[0].text -> kept[0]; else -> typed.copy(text = value) }
     SideEffect { kept[0] = shown }
+    fun send(next: TextFieldValue) {
+        typed = next
+        if (next.text != last) { last = next.text; onValue(next.text) }
+    }
+    val keys = if (!PlatformFeatures.desktop) Modifier else Modifier.onPreviewKeyEvent { event ->
+        if (event.type != KeyEventType.KeyDown || event.key != Key.Escape || !focused) return@onPreviewKeyEvent false
+        send(TextFieldValue(before[0]))
+        focusManager.clearFocus()
+        true
+    }
     Box(modifier, propagateMinConstraints = true) {
-        field(Modifier.focusRequester(requester).onFocusChanged { focused = it.isFocused }, shown) { next ->
-            typed = next
-            if (next.text != last) { last = next.text; onValue(next.text) }
-        }
+        field(Modifier.focusRequester(requester).onFocusChanged {
+            if (PlatformFeatures.desktop && it.isFocused && !focused) { before[0] = value; typed = TextFieldValue(value, TextRange(0, value.length)) }
+            focused = it.isFocused
+        }.then(keys), shown) { next -> if (!settling || next.text != shown.text) send(next) }
         if (doubleTap && !focused) Box(Modifier.matchParentSize().clearAndSetSemantics {}.focusProperties { canFocus = false }.typeOnDoubleTap(enabled) {
             typed = TextFieldValue(value, TextRange(0, value.length))
+            settling = PlatformFeatures.desktop
             requester.requestFocus()
             keyboard?.show()
         })

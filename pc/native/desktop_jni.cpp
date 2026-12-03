@@ -96,6 +96,7 @@ struct Desktop {
         fx.lifted = [this](const am::Layer& l) { return runtime.lifted(l); };
         fx.spills = [this](const am::Layer& l, double t) { return runtime.spills(l, t); };
         fx.behind = [this](const am::Layer& l) { return runtime.behind(l); };
+        fx.reach = [this](const am::Layer& l, double t) { return runtime.reach(l, t); };
         fx.wraps = [this](const am::Layer& l) { return runtime.wraps(l); };
         fx.steady = [this](const am::Layer& l, float a, float b) { return runtime.steady(l, a, b); };
         fx.turn = [this](const am::Layer& l, double t, SkPoint* c) { return runtime.turnCorners(l, t, c); };

@@ -177,6 +177,7 @@
     <string name="settings_vibration">진동</string>
     <string name="settings_scrub_snap">재생 헤드가 북마크에 스냅</string>
     <string name="settings_discord_status">Discord 상태에 표시</string>
+    <string name="settings_drag_past_edge">화면 가장자리 너머로 드래그</string>
     <string name="discord_editing_video">동영상 편집 중</string>
     <string name="settings_emoji">이모지 스타일</string>
     <string name="settings_emoji_system">시스템</string>
@@ -1197,6 +1198,7 @@
     <string name="menu_convert_to_outline">외곽선으로 변환</string>
     <string name="menu_extract_audio">오디오 추출</string>
     <string name="menu_mark_beats">비트 표시</string>
+    <string name="menu_remove_all_bookmarks">모든 북마크 제거</string>
     <string name="menu_no_new_beats">새 비트를 찾을 수 없습니다</string>
     <string name="menu_beats_not_found">비트를 찾을 수 없습니다</string>
     <plurals name="menu_beats_marked">

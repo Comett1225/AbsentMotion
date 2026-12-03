@@ -296,6 +296,7 @@ internal fun EditorRows(settings: AppSettings) {
     if (!DESK) SwitchRow(stringResource(R.string.settings_vibration), settings.vibration, enabled = true) { settings.vibration = it }
     if (!DESK) SwitchRow(stringResource(R.string.settings_scrub_snap), settings.scrubSnap, enabled = true) { settings.scrubSnap = it }
     SwitchRow(stringResource(R.string.settings_transition_in_preview), settings.transitionInPreview, enabled = true) { settings.transitionInPreview = it }
+    if (DESK && app.absentmotion.platform.PlatformFeatures.dragPastEdge) SwitchRow(stringResource(R.string.settings_drag_past_edge), settings.dragPastEdge, enabled = true) { settings.dragPastEdge = it }
     if (DESK) SwitchRow(stringResource(R.string.settings_discord_status), settings.discordStatus, enabled = true) { settings.discordStatus = it }
     Divider(10.dp)
     ChoicesBlock(R.string.settings_emoji) {
@@ -802,7 +803,10 @@ private fun HomePictureRows(settings: AppSettings) {
             settings.homePictureOpacity / 100f, { settings.homePictureOpacity = kotlin.math.round(it * 100).toInt() }, Modifier.width(146.dp),
             active = Am.HomeAccent, inactive = Am.SwitchOff,
         )
-        Text("${settings.homePictureOpacity}%", Modifier.width(44.dp), color = Am.HomeMid, fontSize = 14.sp, textAlign = androidx.compose.ui.text.style.TextAlign.End, maxLines = 1)
+        app.absentmotion.ui.editor.panels.TypedValue(app.absentmotion.editor.KeypadField(stringResource(R.string.draw_opacity), settings.homePictureOpacity.toFloat(), "%", 0f, 100f), Modifier.width(44.dp),
+            onDone = { settings.homePictureOpacity = kotlin.math.round(it).toInt() }) {
+            Text("${settings.homePictureOpacity}%", Modifier.fillMaxWidth(), color = Am.HomeMid, fontSize = 14.sp, textAlign = androidx.compose.ui.text.style.TextAlign.End, maxLines = 1)
+        }
     }
 }
 

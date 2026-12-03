@@ -28,8 +28,7 @@ val Layer.keepPitch: Boolean get() = node["keepPitch"] == "true"
 
 val Layer.soundUri: String? get() = if (kind == "audio") node["src"] else mediaFill?.takeIf { it.video }?.uri
 
-internal class AudioClip(layer: Layer, val uri: String, private val track: LayerTrack? = null, durationMs: Double = Double.POSITIVE_INFINITY) {
-    val id = layer.id
+internal class AudioClip(layer: Layer, val uri: String, private val track: LayerTrack? = null, durationMs: Double = Double.POSITIVE_INFINITY, val id: Long = layer.id) {
     val startMs = track?.startMs ?: layer.startTime
     val endMs = track?.endMs ?: (layer.endTime + 1)
     val inMs = layer.loopStart?.toDouble() ?: layer.node["inTime"]?.finiteDouble() ?: 0.0
@@ -116,15 +115,22 @@ internal class AudioClip(layer: Layer, val uri: String, private val track: Layer
     )
 
     companion object {
-        fun of(scene: Scene, wait: Boolean = true): List<AudioClip> = scene.layerTracks().flatMap { track ->
-            val layer = track.layer
-            val uri = layer.soundUri
-            val media = uri?.let { scene.media(it) ?: track.scene.media(it) }
-            listOfNotNull(
-                if (uri == null || layer.hidden || layer.remapped || layer.element(GainRef)?.mutes == true || media?.node?.get("audio") == "none") null
-                else AudioClip(layer, uri, track.takeIf { it.parents.isNotEmpty() }, media?.duration?.takeIf { it > 0 }?.div(1000.0) ?: Double.POSITIVE_INFINITY),
-                TextBlips.clip(layer, track.takeIf { it.parents.isNotEmpty() }, wait),
-            )
+        fun of(scene: Scene, wait: Boolean = true): List<AudioClip> {
+            val used = HashSet<Long>()
+            fun unique(key: Long): Long = generateSequence(key) { it + 1 }.first(used::add)
+            return scene.layerTracks().flatMap { track ->
+                val layer = track.layer
+                val uri = layer.soundUri
+                val media = uri?.let { scene.media(it) ?: track.scene.media(it) }
+                val instance = track.parents.fold(layer.id) { key, (parent, _) -> key * 31 + parent.id }
+                val key = unique(instance)
+                val blipKey = unique(instance or (1L shl 62))
+                listOfNotNull(
+                    if (uri == null || layer.hidden || layer.remapped || layer.element(GainRef)?.mutes == true || media?.node?.get("audio") == "none") null
+                    else AudioClip(layer, uri, track.takeIf { it.parents.isNotEmpty() }, media?.duration?.takeIf { it > 0 }?.div(1000.0) ?: Double.POSITIVE_INFINITY, key),
+                    TextBlips.clip(layer, track.takeIf { it.parents.isNotEmpty() }, wait, blipKey),
+                )
+            }
         }
     }
 }

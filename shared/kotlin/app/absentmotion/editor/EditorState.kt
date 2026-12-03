@@ -37,7 +37,7 @@ data class KeyTarget(val ref: PropRef, val default: String, val type: String = "
 
 data class KeypadField(val label: String, val value: Float, val unit: String = "", val min: Float = -Float.MAX_VALUE, val max: Float = Float.MAX_VALUE)
 
-data class KeypadRequest(val fields: List<KeypadField>, val active: Int, val onDone: (List<Float>) -> Unit)
+data class KeypadRequest(val fields: List<KeypadField>, val active: Int, val confirm: Boolean = false, val onDone: (List<Float>) -> Unit)
 
 class FullColor(val start: Int, val apply: (Int, drag: Boolean) -> Unit)
 

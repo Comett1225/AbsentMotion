@@ -80,6 +80,8 @@ import app.absentmotion.model.withAnimation
 import app.absentmotion.model.withTransition
 import app.absentmotion.platform.sheetDialogProperties
 import app.absentmotion.ui.editor.panels.ThinSlider
+import app.absentmotion.ui.editor.panels.TypedValue
+import app.absentmotion.editor.KeypadField
 import app.absentmotion.ui.theme.Am
 import app.absentmotion.ui.theme.Motion as ThemeMotion
 import app.absentmotion.ui.theme.Presence
@@ -303,11 +305,17 @@ internal fun Tile(label: String, chosen: Boolean, modifier: Modifier, onClick: (
 
 @Composable
 internal fun DurationLine(ms: Int, min: Int, max: Int, onChange: (Int) -> Unit, onDone: () -> Unit) {
-    Line(stringResource(R.string.mediainfo_duration)) {
+    val label = stringResource(R.string.mediainfo_duration)
+    Line(label) {
         ThinSlider(ms.toFloat(), { v -> ((v / 100f).roundToInt() * 100).coerceIn(min, max).takeIf { it != ms }?.let(onChange) }, Modifier.width(180.dp),
             valueRange = min.toFloat()..max.toFloat(), onValueChangeFinished = onDone, inactive = Am.Field)
-        Text(String.format(Locale.US, "%.1f s", ms / 1000f), Modifier.width(48.dp), color = Am.OnDark, fontSize = 14.sp, maxLines = 1,
-            textAlign = androidx.compose.ui.text.style.TextAlign.End)
+        TypedValue(KeypadField(label, ms / 1000f, "s", min / 1000f, max / 1000f), Modifier.width(48.dp), onDone = { v ->
+            ((v * 10).roundToInt() * 100).coerceIn(min, max).takeIf { it != ms }?.let(onChange)
+            onDone()
+        }) {
+            Text(String.format(Locale.US, "%.1f s", ms / 1000f), Modifier.fillMaxWidth(), color = Am.OnDark, fontSize = 14.sp, maxLines = 1,
+                textAlign = androidx.compose.ui.text.style.TextAlign.End)
+        }
     }
 }
 

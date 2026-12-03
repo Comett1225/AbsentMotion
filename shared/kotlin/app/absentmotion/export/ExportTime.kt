@@ -101,7 +101,7 @@ class ExportSizes(context: Context) {
         fun key(kind: ExportKind, s: ExportSettings, sampled: Boolean): String? {
             val how = if (sampled) "sampled" else "formula"
             return when (kind) {
-                ExportKind.Video -> s.fixedFormat().let { "video.$how.${it.codec.name}.${it.container.name}" }
+                ExportKind.Video -> s.fixedFormat(app.absentmotion.platform.platformSdk).let { "video.$how.${it.codec.name}.${it.container.name}" }
                 ExportKind.Gif -> "gif"
                 ExportKind.Sequence -> "sequence.$how.${s.image.name}"
                 ExportKind.Audio -> if (s.audioFormat == AudioFormat.Wav16 || s.audioFormat == AudioFormat.Wav24) null else "audio.$how.${s.audioFormat.name}"

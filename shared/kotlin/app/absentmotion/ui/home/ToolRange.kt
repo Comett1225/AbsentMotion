@@ -61,6 +61,8 @@ import app.absentmotion.ui.theme.Am
 import kotlinx.coroutines.delay
 import kotlin.math.abs
 import app.absentmotion.ui.HoldName
+import app.absentmotion.ui.editor.panels.TypedValue
+import app.absentmotion.editor.KeypadField
 
 private enum class Handle { Start, End }
 
@@ -161,8 +163,8 @@ internal fun RangePicker(
         }
         Spacer(Modifier.height(10.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Stepper(stringResource(R.string.tools_start), range.startUs, enabled, active == Handle.Start, { step(Handle.Start, false) }, { step(Handle.Start, true) }, Modifier.weight(1f))
-            Stepper(stringResource(R.string.tools_end), range.endUs, enabled, active == Handle.End, { step(Handle.End, false) }, { step(Handle.End, true) }, Modifier.weight(1f))
+            Stepper(stringResource(R.string.tools_start), range.startUs, durationUs, enabled, active == Handle.Start, { step(Handle.Start, false) }, { step(Handle.Start, true) }, { active = Handle.Start; place(Handle.Start, (it * 1e6).toLong()) }, Modifier.weight(1f))
+            Stepper(stringResource(R.string.tools_end), range.endUs, durationUs, enabled, active == Handle.End, { step(Handle.End, false) }, { step(Handle.End, true) }, { active = Handle.End; place(Handle.End, (it * 1e6).toLong()) }, Modifier.weight(1f))
         }
         Text(
             stringResource(R.string.tools_length, clock(range.lengthUs)), Modifier.fillMaxWidth().padding(top = 8.dp).height(20.dp),
@@ -172,7 +174,7 @@ internal fun RangePicker(
 }
 
 @Composable
-private fun Stepper(label: String, timeUs: Long, enabled: Boolean, selected: Boolean, onLess: () -> Unit, onMore: () -> Unit, modifier: Modifier) {
+private fun Stepper(label: String, timeUs: Long, durationUs: Long, enabled: Boolean, selected: Boolean, onLess: () -> Unit, onMore: () -> Unit, onTyped: (Float) -> Unit, modifier: Modifier) {
     Row(
         modifier.height(52.dp).alpha(if (enabled) 1f else 0.5f).clip(RoundedCornerShape(12.dp)).background(if (selected) Am.HomeLine else Am.Card),
         verticalAlignment = Alignment.CenterVertically,
@@ -181,9 +183,11 @@ private fun Stepper(label: String, timeUs: Long, enabled: Boolean, selected: Boo
             Icon(ExportIcons.Prev, stringResource(R.string.tools_earlier), Modifier.size(18.dp), tint = Am.Navy)
             HoldName(stringResource(R.string.tools_earlier))
         }
-        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(label, color = Am.HomeDim, fontSize = 12.sp, lineHeight = 14.sp, maxLines = 1)
-            Text(clock(timeUs), color = Am.Navy, fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+        TypedValue(KeypadField(label, timeUs / 1e6f, "s", 0f, durationUs / 1e6f), Modifier.weight(1f), enabled, onTyped) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(label, color = Am.HomeDim, fontSize = 12.sp, lineHeight = 14.sp, maxLines = 1)
+                Text(clock(timeUs), color = Am.Navy, fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+            }
         }
         Box(Modifier.size(48.dp).clickable(enabled = enabled, onClick = onMore), contentAlignment = Alignment.Center) {
             Icon(ExportIcons.Next, stringResource(R.string.tools_later), Modifier.size(18.dp), tint = Am.Navy)

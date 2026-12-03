@@ -29,6 +29,42 @@ internal fun Scene.withCopiedLayerIds(): Scene {
     return Scene(node.copy(children = node.children.map { if (it.name in Scene.LAYER_TAGS) copies.next().node else it }))
 }
 
+internal fun XmlNode.layerIds(): List<Long> = buildList {
+    fun collect(node: XmlNode) {
+        if (node.name in Scene.LAYER_TAGS) node["id"]?.toLongOrNull()?.let(::add)
+        node.children.forEach(::collect)
+    }
+    collect(this@layerIds)
+}
+
+internal fun XmlNode.duplicateLayerIds(): Boolean = layerIds().filter { it != 0L }.let { it.size != it.toHashSet().size }
+
+internal fun XmlNode.withUniqueLayerIds(taken: Set<Long> = emptySet()): XmlNode {
+    val used = HashSet(taken).apply { addAll(layerIds()) }
+    val seen = HashSet(taken)
+    var next = used.maxOrNull() ?: 9_999_999L
+    fun scene(node: XmlNode): XmlNode {
+        val owners = HashMap<Long, Long>()
+        val was = HashMap<Long, Long>()
+        val renumbered = node.children.map { child ->
+            if (child.name !in Scene.LAYER_TAGS) return@map child
+            val old = child["id"]?.toLongOrNull()?.takeIf { it != 0L }
+            val id = if (old != null && seen.add(old)) old else generateSequence { ++next }.first { used.add(it) }
+            if (old != null) owners.putIfAbsent(old, id)
+            if (old != null && id != old) was[id] = old
+            if (id == old) child else child.with("id", "$id")
+        }
+        return node.copy(children = renumbered.map { child ->
+            if (child.name !in Scene.LAYER_TAGS) return@map child
+            val parent = child["parent"]?.toLongOrNull()?.let(owners::get)
+            val linked = (if (parent == null || child["parent"] == "$parent") child else child.with("parent", "$parent")).withSiblingRefs(owners::get)
+                .with("noiseId", child["noiseId"] ?: child["id"]?.toLongOrNull()?.let(was::get)?.toString())
+            if (linked.name == "embedScene") linked.child("scene")?.let { linked.withChild("scene", scene(it)) } ?: linked else linked
+        })
+    }
+    return scene(this)
+}
+
 internal fun XmlNode.withSiblingRefs(map: (Long) -> Long?): XmlNode {
     var result = this
     for (name in listOf("noiseId", "pathLayer")) this[name]?.toLongOrNull()?.let(map)?.let { result = result.with(name, it.toString()) }

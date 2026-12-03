@@ -36,7 +36,7 @@ class FrameSinkSpec(val width: Int, val height: Int, val format: String, val rat
 
 class ReverseParts(val input: File, val output: File, val folder: File, val firstUs: Long, val lastUs: Long, val fps: Double, val total: Int, val perPart: Int, val sound: Boolean)
 
-class GifPlan(val source: File, val colour: File, val matte: File?, val width: Int, val height: Int)
+data class GifPlan(val source: File, val colour: File, val matte: File?, val width: Int, val height: Int, val fps: Int = 0)
 
 interface MediaEngine {
     fun probe(file: File, entries: String? = null): String
@@ -57,7 +57,7 @@ interface MediaEngine {
     fun trim(input: File, startUs: Long, endUs: Long, out: File, progress: (Float) -> Unit, alive: () -> Boolean)
     fun merge(inputs: List<File>, clips: List<app.absentmotion.tools.MergeFacts>, job: app.absentmotion.tools.MergeJob, out: File, progress: (Float) -> Unit, alive: () -> Boolean)
     fun reverse(parts: ReverseParts, progress: (Float) -> Unit, alive: () -> Boolean): Pair<Int, Int>?
-    fun gifVideo(plan: GifPlan, alive: () -> Boolean)
+    fun gifVideo(plan: GifPlan, alive: () -> Boolean): GifPlan
     fun steadyFrames(file: File, start: String, length: String, rate: String, width: Int = 0, height: Int = 0): MediaStream
     fun frameSink(out: File, spec: FrameSinkSpec): MediaSink
     fun speech(input: File, out: File, rate: Int, tempo: Float, pitch: Float, timeoutMs: Long): Boolean

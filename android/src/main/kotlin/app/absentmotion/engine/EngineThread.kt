@@ -767,7 +767,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
         awaitMedia()
         fontJob?.join()
         effectJob?.join()
-        val document = withContext(Dispatchers.Default) { Scene.parse(xml) }
+        val (document, sent) = withContext(Dispatchers.Default) { Scene.parseForEngine(xml) }
         fonts?.let { library -> document.fontNames().forEach { library.resolve(it) } }
         var shown: String? = null
         try {
@@ -778,7 +778,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
                 applyPending()
                 shown = scene
                 capturing = true
-                setEngineScene(xml, timeMs)
+                setEngineScene(sent, timeMs)
             }
             suspend fun draw(): Boolean = withContext(dispatcher) {
                 val start = System.nanoTime()
@@ -840,7 +840,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
         awaitMedia()
         fontJob?.join()
         effectJob?.join()
-        val document = withContext(Dispatchers.Default) { Scene.parse(xml) }
+        val (document, sent) = withContext(Dispatchers.Default) { Scene.parseForEngine(xml) }
         fonts?.let { library -> document.fontNames().forEach { library.resolve(it) } }
         var shown: String? = null
         var swapped = false
@@ -858,7 +858,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
                 shown = scene
                 capturing = true
                 swapped = true
-                setEngineScene(xml, 0)
+                setEngineScene(sent, 0)
             }
             ExportSession(document, smoothing, fps).block()
         } finally {

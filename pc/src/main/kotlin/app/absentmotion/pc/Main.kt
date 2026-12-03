@@ -73,6 +73,7 @@ fun main(args: Array<String>) {
     DeskInstance.serve { DeskOpen.offer(it); DeskOpen.raise() }
     Runtime.getRuntime().addShutdownHook(Thread { DeskOs.stopTools() })
     app.absentmotion.Tier.hashCode()
+    app.absentmotion.desk.DeskWrap.install()
     application {
         val prefs = remember { Preferences.userNodeForPackage(DesktopPlatform::class.java) }
         val placed = remember {
@@ -88,6 +89,7 @@ fun main(args: Array<String>) {
         val scope = rememberCoroutineScope()
         remember { desk.quitNow = { app.absentmotion.ui.home.UpdateInstall.rearm(); exitApplication() } }
         LaunchedEffect(desk.settings.discordStatus) { DiscordPresence.enable(desk.settings.discordStatus) }
+        LaunchedEffect(desk.settings.dragPastEdge) { app.absentmotion.desk.DeskWrap.edges.on = desk.settings.dragPastEdge && app.absentmotion.platform.PlatformFeatures.dragPastEdge }
         LaunchedEffect(DeskOpen.raised.intValue) { if (DeskOpen.raised.intValue > 0) desk.hidden = false }
         DisposableEffect(Unit) {
             val platform = runCatching { java.awt.Desktop.getDesktop().takeIf { java.awt.Desktop.isDesktopSupported() && it.isSupported(java.awt.Desktop.Action.APP_QUIT_HANDLER) } }.getOrNull()

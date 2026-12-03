@@ -177,6 +177,7 @@
     <string name="settings_vibration">Vibration</string>
     <string name="settings_scrub_snap">Abspielkopf rastet an Lesezeichen ein</string>
     <string name="settings_discord_status">Im Discord-Status anzeigen</string>
+    <string name="settings_drag_past_edge">Über den Bildschirmrand hinaus ziehen</string>
     <string name="discord_editing_video">Bearbeitet ein Video</string>
     <string name="settings_emoji">Emoji-Stil</string>
     <string name="settings_emoji_system">System</string>
@@ -1211,6 +1212,7 @@
     <string name="menu_convert_to_outline">In Kontur umwandeln</string>
     <string name="menu_extract_audio">Audio extrahieren</string>
     <string name="menu_mark_beats">Beats markieren</string>
+    <string name="menu_remove_all_bookmarks">Alle Lesezeichen entfernen</string>
     <string name="menu_no_new_beats">Keine neuen Beats gefunden</string>
     <string name="menu_beats_not_found">Beats konnten nicht gefunden werden</string>
     <plurals name="menu_beats_marked">

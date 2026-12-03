@@ -177,6 +177,7 @@
     <string name="settings_vibration">Vibration</string>
     <string name="settings_scrub_snap">La tête de lecture s\'accroche aux repères</string>
     <string name="settings_discord_status">Afficher dans le statut Discord</string>
+    <string name="settings_drag_past_edge">Faire glisser au-delà du bord de l’écran</string>
     <string name="discord_editing_video">Montage d’une vidéo</string>
     <string name="settings_emoji">Style des émojis</string>
     <string name="settings_emoji_system">Système</string>
@@ -1225,6 +1226,7 @@
     <string name="menu_convert_to_outline">Convertir en contour</string>
     <string name="menu_extract_audio">Extraire l’audio</string>
     <string name="menu_mark_beats">Marquer les temps</string>
+    <string name="menu_remove_all_bookmarks">Supprimer tous les repères</string>
     <string name="menu_no_new_beats">Aucun nouveau temps détecté</string>
     <string name="menu_beats_not_found">Impossible de détecter les temps</string>
     <plurals name="menu_beats_marked">

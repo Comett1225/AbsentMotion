@@ -177,6 +177,7 @@
     <string name="settings_vibration">لرزش</string>
     <string name="settings_scrub_snap">پلی‌هد به نشانک‌ها می‌چسبد</string>
     <string name="settings_discord_status">نمایش در وضعیت Discord</string>
+    <string name="settings_drag_past_edge">کشیدن فراتر از لبهٔ صفحه</string>
     <string name="discord_editing_video">در حال ویرایش یک ویدیو</string>
     <string name="settings_emoji">سبک ایموجی</string>
     <string name="settings_emoji_system">سیستم</string>
@@ -1211,6 +1212,7 @@
     <string name="menu_convert_to_outline">تبدیل به خط دور</string>
     <string name="menu_extract_audio">استخراج صدا</string>
     <string name="menu_mark_beats">علامت‌گذاری بیت‌ها</string>
+    <string name="menu_remove_all_bookmarks">حذف همه نشانک‌ها</string>
     <string name="menu_no_new_beats">بیت جدیدی پیدا نشد</string>
     <string name="menu_beats_not_found">بیت‌ها پیدا نشدند</string>
     <plurals name="menu_beats_marked">

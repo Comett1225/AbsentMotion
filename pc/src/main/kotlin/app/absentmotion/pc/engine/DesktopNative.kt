@@ -42,6 +42,7 @@ object DesktopNative {
 
     external fun detectFaces(pixels: IntArray, width: Int, height: Int): FloatArray?
     external fun subjectLabels(pixels: IntArray, width: Int, height: Int): ByteArray?
+    external fun warpPointer(x: Int, y: Int): Boolean
     external fun create(): Long
     external fun gpuState(): Int
     external fun useSoftware(on: Boolean)

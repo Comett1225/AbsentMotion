@@ -130,8 +130,8 @@ internal fun VoiceSheet(state: EditorState, onClose: () -> Unit) {
                         Line(stringResource(R.string.voice_voice), Modifier.clickable(enabled = inLanguage.isNotEmpty()) { menu = "voice" }) { Picked(voice?.name) }
                         Presence(menu == "voice") { ChoiceList(inLanguage.map { it.name }, { menu = null }) { voiceId = inLanguage[it].id } }
                     }
-                    Line(stringResource(R.string.voice_speed)) { Steps(speed, 50..200, 10, "$speed%") { speed = it } }
-                    Line(stringResource(R.string.voice_pitch)) { Steps(pitch, 50..200, 10, "$pitch%") { pitch = it } }
+                    Line(stringResource(R.string.voice_speed)) { Steps(speed, 50..200, 10, "$speed%", "%") { speed = it } }
+                    Line(stringResource(R.string.voice_pitch)) { Steps(pitch, 50..200, 10, "$pitch%", "%") { pitch = it } }
                     }
                     if (wide) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                         Column(Modifier.weight(1f)) { input() }

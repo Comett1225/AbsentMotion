@@ -256,9 +256,8 @@ fun estimateBytes(kind: ExportKind, scene: Scene, s: ExportSettings, hasAudio: B
     val frames = frameCount(scene, s.fps)
     return when (kind) {
         ExportKind.Video -> exportSize(scene, s.shortSide, true).let {
-            val video = videoBitrate(it.first, it.second, s, bitrates)
-            (video.toDouble() + if (hasAudio) s.audio.bitrateKbps * 1000 else 0) / 8 * seconds
-        }.toLong()
+            (videoBitrate(it.first, it.second, s, bitrates) / 8.0 * seconds).toLong() + audioTrackBytes(scene, s, hasAudio)
+        }
         ExportKind.Gif -> exportSize(scene, s.shortSide, false).let { it.first.toLong() * it.second * frames * GifBytesPerPixel }.toLong()
         ExportKind.Sequence -> exportSize(scene, s.shortSide, false).let {
             (it.first.toLong() * it.second * frames * s.image.bytesPerPixel)

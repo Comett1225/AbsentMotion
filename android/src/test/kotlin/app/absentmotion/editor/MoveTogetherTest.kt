@@ -2,6 +2,8 @@ package app.absentmotion.editor
 
 import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
+import app.absentmotion.model.isKeyframed
+import app.absentmotion.model.keyframes
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -50,4 +52,19 @@ class MoveTogetherTest {
         assertEquals(before.x - before.px, centred.place(group, 0).x - centred.place(group, 0).px, 1e-3f)
         assertEquals(before.y - before.py, centred.place(group, 0).y - centred.place(group, 0).py, 1e-3f)
     }
+
+    @Test fun animatedLayersMoveTheirWholeAnimationWithoutANewKeyframe() {
+        val keyed = XmlNode("shape", linkedMapOf("id" to "4", "startTime" to "0", "endTime" to "1000"), listOf(XmlNode("transform", children = listOf(
+            XmlNode("location", children = listOf(XmlNode("kf", linkedMapOf("t" to "0", "v" to "100,100,0")), XmlNode("kf", linkedMapOf("t" to "1", "v" to "500,100,0"))))))))
+        for (ms in listOf(500, 10, 990)) {
+            val keys = scene(keyed).movedTogether(setOf(4), ms, 0f, 0f, 1f, 10f, 20f).layer(4)!!.node.child("transform")!!.child("location")!!.keyframes
+            val values = keys.flatMap { k -> k.v.split(',').map { it.toFloat() } }
+            listOf(110f, 120f, 0f, 510f, 120f, 0f).forEachIndexed { i, v -> assertEquals("$ms", v, values[i], 1e-3f) }
+            assertEquals(2, keys.size)
+        }
+        val out = scene(keyed, layer(1, null, "300,300,0")).movedTogether(setOf(1, 4), 500, 0f, 0f, 1f, 10f, 20f)
+        assertEquals(false, out.layer(1)!!.node.child("transform")!!.child("location")!!.isKeyframed)
+        assertEquals(310f, world(out, 1).x, 1e-3f)
+    }
 }
+

@@ -355,8 +355,8 @@ private fun DeskTransport(state: EditorState, modifier: Modifier) {
                         Text("${(state.canvasZoom * 100).toInt()}%", color = Am.OnDark, fontSize = 12.sp, style = Tabular, maxLines = 1)
                     }
                 }
-                if (mute) DeskIcon(if (muted) PanelIcons.AudioMuted else AudioIcons.Speaker, stringResource(R.string.desk_mute), active = muted, size = 32.dp, iconSize = if (muted) DpSize(18.dp, 18.dp) else DpSize(24.dp, 24.dp)) { muted = !muted }
                 if (steps) DeskIcon(ChromeIcons.Plus, stringResource(R.string.a11y_zoom_in), size = 32.dp) { state.zoomStep(true) }
+                if (mute) DeskIcon(if (muted) PanelIcons.AudioMuted else AudioIcons.Speaker, stringResource(R.string.desk_mute), active = muted, size = 32.dp, iconSize = if (muted) DpSize(18.dp, 18.dp) else DpSize(24.dp, 24.dp)) { muted = !muted }
                 var copyMenu by remember { mutableStateOf(false) }
                 Box { DeskIcon(ChromeIcons.CopyPaste, stringResource(R.string.play_copy_paste), size = 32.dp) { copyMenu = true }; Presence(copyMenu) { CopyPasteMenu(state, below = true) { copyMenu = false } } }
                 DeskIcon(if (state.previewPanelOpen) ChromeIcons.PreviewModeOpen else ChromeIcons.PreviewMode, stringResource(R.string.play_preview_mode), active = state.previewPanelOpen, size = 32.dp, iconSize = DpSize(20.dp, 30.dp)) { state.previewPanelOpen = !state.previewPanelOpen }

@@ -502,13 +502,13 @@ internal object TestHooks {
         intent.takeIf { it.hasExtra("channels") }?.let { a = a.copy(channels = it.getIntExtra("channels", a.channels)) }
         s = s.copy(audio = a)
         val dir = activity.getExternalFilesDir(null)!!
-        val ext = mapOf(ExportKind.Video to s.fixedFormat().container.ext, ExportKind.Audio to s.audioFormat.ext, ExportKind.Gif to "gif", ExportKind.Frame to "png", ExportKind.FrameAs to s.image.ext, ExportKind.Xml to "xml", ExportKind.Package to "absproj")
+        val ext = mapOf(ExportKind.Video to s.fixedFormat(app.absentmotion.platform.platformSdk).container.ext, ExportKind.Audio to s.audioFormat.ext, ExportKind.Gif to "gif", ExportKind.Frame to "png", ExportKind.FrameAs to s.image.ext, ExportKind.Xml to "xml", ExportKind.Package to "absproj")
         val name = if (kind == ExportKind.Sequence) "export.seq" else "export"
         val job = activity.lifecycleScope.launch {
             try {
                 if (kind == ExportKind.Video) {
                     val probe = app.absentmotion.export.DeviceCapabilities.of(activity.applicationContext).load()?.probe
-                    Log.i("AMExport", "estimate ms=${app.absentmotion.export.ExportTimes(activity.applicationContext).estimateMs(s.fixedFormat(), scene, probe)}")
+                    Log.i("AMExport", "estimate ms=${app.absentmotion.export.ExportTimes(activity.applicationContext).estimateMs(s.fixedFormat(app.absentmotion.platform.platformSdk), scene, probe)}")
                 }
                 if (kind == ExportKind.Gif) Log.i("AMExport", "estimate ms=" + app.absentmotion.export.gifTimeMs(
                     app.absentmotion.export.frameCount(scene, s.fps), app.absentmotion.export.measureGif(engine, scene, s),

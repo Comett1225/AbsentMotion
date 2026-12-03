@@ -19,6 +19,7 @@ import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.openCrop
 import app.absentmotion.effects.EffectDefinition
 import app.absentmotion.model.Scene
+import app.absentmotion.model.effects
 import app.absentmotion.pc.engine.DesktopNative
 import app.absentmotion.ui.editor.DeskPreviewBounds
 import app.absentmotion.ui.editor.previewFrame
@@ -199,5 +200,24 @@ class CroppedSelectionTest {
         val handles = corners + corners.indices.map { i -> (corners[i].first + corners[(i + 1) % 4].first) / 2f to (corners[i].second + corners[(i + 1) % 4].second) / 2f }
         assertTrue("no frame handle at ${handles.filterNot { (x, y) -> marked(shown, x, y) }}", handles.all { (x, y) -> marked(shown, x, y) })
         for ((x, y) in listOf(140f to 240f, 940f to 240f, 940f to 840f, 140f to 840f)) assertFalse("a handle at the uncropped corner $x,$y", marked(shown, x, y))
+    }
+
+    private val tiles = """<effect id="absent.tiles"><property name="zoom" type="float" value="1" /><property name="mirror" type="bool" value="true" /></effect>"""
+
+    @Test fun theCropToolPutsANewCropBeforeTilesAndUndoTakesItAwayAgain() = desk("tiles", picture(tiles)) { editor, _ ->
+        fun ids() = runOnIdle { editor.selected!!.effects.map { it["id"] } }
+        runOnIdle { editor.openCrop() }
+        assertEquals(listOf("absent.crop", "absent.tiles"), ids())
+        runOnIdle { editor.undo() }
+        assertEquals(listOf("absent.tiles"), ids())
+        runOnIdle { editor.redo() }
+        assertEquals(listOf("absent.crop", "absent.tiles"), ids())
+    }
+
+    @Test fun aSavedCropAfterTilesStaysWhereItWasWhenTheCropToolOpens() = desk("saved", picture(tiles + crop(0.2f, 0f, 0f, 0f, hidden = true))) { editor, _ ->
+        runOnIdle { editor.openCrop() }
+        val effects = runOnIdle { editor.selected!!.effects }
+        assertEquals(listOf("absent.tiles", "absent.crop"), effects.map { it["id"] })
+        assertEquals(null, effects[1]["hidden"])
     }
 }

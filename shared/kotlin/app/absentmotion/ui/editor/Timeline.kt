@@ -149,6 +149,7 @@ import app.absentmotion.editor.MultiSelect
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.PreviewCache
 import app.absentmotion.editor.toggleBookmark
+import app.absentmotion.editor.removeAllBookmarks
 import app.absentmotion.editor.toggleHidden
 import app.absentmotion.editor.toggleLock
 import app.absentmotion.editor.setLock
@@ -452,6 +453,7 @@ private fun DesktopTimelineMenu(view: TimelineView) {
                 }
             } else {
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.timeline_add_bookmark), fontSize = 14.sp) }, onClick = { close { if (state.scene.bookmarks.none { state.scene.frameAt(it) == state.frame }) state.toggleBookmark() } })
+                DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.menu_remove_all_bookmarks), fontSize = 14.sp) }, enabled = state.scene.bookmarks.isNotEmpty(), onClick = { close { state.removeAllBookmarks() } })
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.menu_select_all_layers), fontSize = 14.sp) }, onClick = { close { state.selectAll() } })
             }
         }
@@ -1130,7 +1132,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
     private var others: List<Int> = emptyList()
 
     fun otherKeyFrames(layer: Layer): List<Int> {
-        val scope = state.keyScope?.takeIf { layer.id == state.selectedId && (it.effectIndex >= 0 || it.ref?.kind == app.absentmotion.model.PropRef.Kind.Effect) } ?: return emptyList()
+        val scope = state.keyScope?.takeIf { layer.id == state.selectedId } ?: return emptyList()
         val fps = state.scene.fps
         if (othersNode === layer.node && othersScope == scope && othersFps == fps) return others
         val shown = keyFrames(layer).toSet()
@@ -1814,6 +1816,7 @@ private suspend fun PointerInputScope.desktopTimelineGestures(view: TimelineView
             }
             if (event.type == PointerEventType.Press && event.buttons.isTertiaryPressed && down == null) {
                 view.stopMotion()
+                app.absentmotion.platform.dragPastEdgeNow()
                 grab = at
                 change.consume()
                 continue

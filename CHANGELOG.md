@@ -6,6 +6,26 @@ All notable changes to AbsentMotion are listed here, newest first. The format fo
 Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stands for the feature set as it stood on
 2026-10-12.
 
+## [5.4.5] - 2026-12-03
+
+### Added
+- Remove All Bookmarks in the clip's ••• menu and the timeline's right-click menu.
+- Computers: drag a value past the screen edge and keep going (macOS and Windows; Settings > Editor), type any number with one click (project size, value boxes, effect values, Freeze Frame, numbers beside sliders), mute button after zoom in on the play bar.
+
+### Changed
+- More Effects: the Toji Motion pack is a square tile with its logo and name instead of a row.
+- The New effects (Broken Glass, Stabilizer, Warm Glow) have thumbnails and effect pictures made from free-licence art: Pepper&Carrot by David Revoy (CC BY 4.0) and Big Buck Bunny by the Blender Foundation (CC BY 3.0).
+- While Move, Rotate, Scale or another property is open, the layer's other keyframes show as dim diamonds (before, only with an effect open).
+- The logo has smooth rounded corners everywhere like the logo inside the app: Windows icon (app, taskbar, title bar, setup file), computer notifications, site icons, store icon and README.
+- Tiles fill the whole frame on cropped clips and groups (also turned, cropped or fixed-size groups); the Crop tool keeps the tiles; Offset and Offset Vertically shift every other row or column like Alight Motion; tiles inside scaled and turned groups line up with Alight Motion; Tiles, a warp and Tiles again leaves no holes.
+- Closer to Alight Motion: Zoom Blur and Zoom Streaks blur length, Electric Edges light over the clip, Copy Background without a see-through hole, Motion Blur past the first and last keyframe and on clips with Glow or Copy Background, old Wave Warp sizes and Screen Space, Auto-Shake Speed ignored on import.
+
+### Fixed
+- Effects: Copy Background raised the alpha of see-through footage; a Crop after Tiles on a group changed the tile pattern; Tiles on a tilted layer bigger than the frame were cut at the frame; Electric Edges on see-through layers came out too bright; motion blur with Glow left dotted trails and redrew the whole frame for every sample (4K CPU export 1.6 s -> 0.65 s a frame).
+- Ungroup kept clips linked to a null inside the group and the size of Parenting Helper clips in scaled groups; old projects with repeated layer numbers open the same way every time and keep their randomness; clicking away from Freeze Frame froze the clip; the Frame tool of a group did not show that a frame was picked; ungrouping a group stretched one way moved layers linked to a turned null; layers pasted from a project of another size landed outside the frame; dragging several animated layers added a move keyframe to each instead of moving their whole animation; confirming an unchanged colour number changed the colour.
+- Export: MOV with PCM checks free space, shows progress and cancels; MKV and WebM seek from the start; a renamed export is saved again; computers never overwrite another file while writing and keep normal file permissions; the phone export check counted an empty sound track as sound; GIF size and frame rate; sound timing of short exports.
+- Computers: arrow keys and Enter on Home after closing a project; export preview of turned videos; non-Latin file names cleaned up on Windows; motion blur with frame smoothing matches the phone; HEVC on Windows falls back to x265 when no software HEVC encoder is listed.
+
 ## [5.4.4] - 2026-12-02
 
 ### Added

@@ -593,10 +593,10 @@ class EngineThread(private val background: Int, private val context: Context? = 
 
     internal suspend fun previewForTest(width: Int, height: Int): ByteArray? = withContext(dispatcher) { applyPending(0); engine().still(0.0, width, height) }
 
-    private suspend fun <T> withDocument(xml: String, timeMs: Int, block: suspend (Scene) -> T): T = captureLock.withLock {
+    private suspend fun <T> withDocument(xml: String, timeMs: Int, block: suspend (Scene, String) -> T): T = captureLock.withLock {
         awaitMedia()
         effectJob?.join()
-        val document = withContext(Dispatchers.Default) { Scene.parse(xml) }
+        val (document, sent) = withContext(Dispatchers.Default) { Scene.parseForEngine(xml) }
         fonts?.let { library -> document.fontNames().forEach { library.resolve(it) } }
         var shown: String? = null
         try {
@@ -606,9 +606,9 @@ class EngineThread(private val background: Int, private val context: Context? = 
                 applyPending(timeMs)
                 shown = shownXml
                 capturing = true
-                engine().setScene(fonts?.prepareText(xml, timeMs) ?: xml)
+                engine().setScene(fonts?.prepareText(sent, timeMs) ?: sent)
             }
-            block(document)
+            block(document, sent)
         } finally {
             withContext(NonCancellable + dispatcher) {
                 try { shown?.let { val at = view?.timeMs ?: 0; engine().setScene(fonts?.prepareText(it, at) ?: it); preparedAt = at } }
@@ -620,7 +620,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
     }
 
     suspend fun stillPng(xml: String, timeMs: Int, width: Int, height: Int, file: File): Boolean = runCatching {
-        withDocument(xml, timeMs) { document ->
+        withDocument(xml, timeMs) { document, _ ->
             val pixels = withContext(dispatcher) { syncVideo(document, timeMs, strict = true); engine().still(timeMs.toDouble(), width, height) }
             pixels != null && writePng(pixels, width, height, file)
         }
@@ -703,9 +703,9 @@ class EngineThread(private val background: Int, private val context: Context? = 
     }
 
     suspend fun <T> exportSession(xml: String, smoothing: Smoothing = Smoothing(), fps: Int = 0, block: suspend ExportSession.() -> T): T =
-        withDocument(xml, 0) { document ->
+        withDocument(xml, 0) { document, sent ->
             val interpolation = if (smoothing.active) DeskInterpolation.open(checkNotNull(context), smoothing, fps) else null
-            val session = ExportSession(document, interpolation, xml)
+            val session = ExportSession(document, interpolation, sent)
             try { session.block() } finally {
                 interpolation?.close()
                 if (session.processor) {

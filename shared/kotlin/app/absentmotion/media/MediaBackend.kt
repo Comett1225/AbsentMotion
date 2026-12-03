@@ -64,9 +64,16 @@ internal fun ffampRescues(known: MutableMap<String, Boolean>, key: String?, syst
 internal fun soundFound(systemLists: Boolean?, ffampDecodes: () -> Boolean, ffampLists: () -> Boolean?): Boolean =
     systemLists?.let { it || ffampDecodes() } ?: ffampLists() ?: true
 
-internal fun ffampHasTrack(context: Context, uri: Uri, kind: String): Boolean? = MediaBackend.rescue?.let { readers ->
-    runCatching { readers.demuxer(context, uri).run { try { (0 until trackCount).any { getTrackFormat(it).getString(MediaFormat.KEY_MIME)?.startsWith(kind) == true } } finally { release() } } }.getOrNull()
+private fun ffampFormats(context: Context, uri: Uri): List<MediaFormat>? = MediaBackend.rescue?.let { readers ->
+    runCatching { readers.demuxer(context, uri).run { try { (0 until trackCount).map(::getTrackFormat) } finally { release() } } }.getOrNull()
 }
+
+internal fun ffampHasTrack(context: Context, uri: Uri, kind: String): Boolean? =
+    ffampFormats(context, uri)?.any { it.getString(MediaFormat.KEY_MIME)?.startsWith(kind) == true }
+
+internal fun ffampTrackUs(context: Context, uri: Uri, kind: String): Long? =
+    ffampFormats(context, uri)?.firstOrNull { it.getString(MediaFormat.KEY_MIME)?.startsWith(kind) == true }
+        ?.let { if (it.containsKey(MediaFormat.KEY_DURATION)) it.getLong(MediaFormat.KEY_DURATION) else 0L }
 
 private fun systemReads(context: Context, uri: Uri, kind: String): Boolean {
     val extractor = MediaExtractor()

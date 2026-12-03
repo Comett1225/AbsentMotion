@@ -47,6 +47,7 @@ struct Anim {
     std::vector<Keyframe> keys;
     Keyframe lead;
     bool hasLead = false;
+    bool extend = false;
     std::vector<ValueLink> links;
     std::shared_ptr<const LinkContext> linkContext;
     int linkStart = 0, linkEnd = 0, linkRole = 0;
@@ -254,6 +255,7 @@ struct ShutterBlur {
 };
 
 bool MotionEffect(const std::string& id);
+bool TilesEffect(const std::string& id);
 bool TextEffect(const std::string& id);
 bool DrawingEffect(const std::string& id);
 const Anim* StrokeRecolor(const Layer& layer);
@@ -328,7 +330,7 @@ float DepthPerPixel(const Layer& layer, double timeMs);
 SkMatrix WorldMatrix(const Scene& scene, const Layer& layer, double timeMs);
 int64_t TopLayerAt(const Scene& scene, double timeMs, float x, float y, const MediaPictures& masks);
 SkRect SelectionBounds(const Layer& layer, double timeMs, const SkMatrix& matrix);
-SkRect DrawnBounds(const Layer& layer, double timeMs, const SkMatrix& matrix);
+SkRect DrawnBounds(const Layer& layer, double timeMs, const SkMatrix& matrix, size_t before = SIZE_MAX);
 struct LayerEffects;
 bool SelectionQuad(const Scene& scene, const Layer& layer, double timeMs, SkPoint corners[4], const LayerEffects* effects = nullptr);
 bool ContentIconBounds(const Layer& layer, SkRect* bounds);
@@ -371,6 +373,7 @@ struct LayerEffects {
     std::function<bool(const Layer&)> lifted;
     std::function<bool(const Layer&, double)> spills;
     std::function<bool(const Layer&)> behind;
+    std::function<float(const Layer&, double)> reach;
     std::function<bool(const Layer&)> wraps;
     std::function<bool(SkCanvas*, const Scene&, const Layer&, double, const SkRect&, const SkMatrix&, const std::function<void(SkCanvas*)>&,
                        const std::function<void(SkCanvas*)>&)> draw;

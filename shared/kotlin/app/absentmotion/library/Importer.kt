@@ -31,7 +31,7 @@ import app.absentmotion.model.XmlNode
 import app.absentmotion.model.mapMediaUris
 import app.absentmotion.model.mediaUris
 import app.absentmotion.model.storedMediaUris
-import app.absentmotion.model.withSiblingRefs
+import app.absentmotion.model.withUniqueLayerIds
 import org.json.JSONObject
 import java.io.File
 import java.io.IOException
@@ -329,7 +329,7 @@ class Importer(
                 asElement == false && root["type"] in setOf("element", "preset") -> root.with("type", null)
                 else -> root
             }
-            var scene = relink(Scene(uniqueLayerIds(target.mapMediaUris { moved[it] ?: access.imported(it) })))
+            var scene = relink(Scene(target.mapMediaUris { moved[it] ?: access.imported(it) }.withUniqueLayerIds()))
             val migrated = migration?.migrate(scene)
             if (migrated != null) scene = migrated.scene
             if (scene.title.isBlank()) scene = scene.withTitle(AppText.get(R.string.library_imported_project))
@@ -393,33 +393,6 @@ class Importer(
             "presetId", "templatePPId", "points", "color", "stroke", "style", "scaleLinked", "loop", "loopIn", "mixPieces", "threeD",
             "noiseId", "retimeLength", "pathLayer", "matteFrame", "matteEdge", "genIn", "genOut", "genLoop", "outlineShape", "outlineMark", "textMetrics", "blendSource",
         )
-
-        private fun uniqueLayerIds(root: XmlNode): XmlNode {
-            val taken = HashSet<Long>()
-            fun collect(node: XmlNode) {
-                if (node.name in Scene.LAYER_TAGS) node["id"]?.toLongOrNull()?.let(taken::add)
-                node.children.forEach(::collect)
-            }
-            collect(root)
-            val seen = HashSet<Long>()
-            fun scene(node: XmlNode): XmlNode {
-                val owners = HashMap<Long, Long>()
-                val renumbered = node.children.map { child ->
-                    if (child.name !in Scene.LAYER_TAGS) return@map child
-                    val old = child["id"]?.toLongOrNull()?.takeIf { it != 0L }
-                    val id = if (old != null && seen.add(old)) old else generateSequence { Layer.newId() }.first { taken.add(it) }
-                    if (old != null) owners.putIfAbsent(old, id)
-                    if (id == old) child else child.with("id", "$id")
-                }
-                return node.copy(children = renumbered.map { child ->
-                    if (child.name !in Scene.LAYER_TAGS) return@map child
-                    val parent = child["parent"]?.toLongOrNull()?.let(owners::get)
-                    val linked = (if (parent == null || child["parent"] == "$parent") child else child.with("parent", "$parent")).withSiblingRefs(owners::get)
-                    if (linked.name == "embedScene") linked.child("scene")?.let { linked.withChild("scene", scene(it)) } ?: linked else linked
-                })
-            }
-            return scene(root)
-        }
 
         private fun allLayers(scene: XmlNode): Sequence<XmlNode> = scene.children.asSequence().filter { it.name in Scene.LAYER_TAGS }
             .flatMap { sequenceOf(it) + (it.child("scene")?.let(::allLayers) ?: emptySequence()) }

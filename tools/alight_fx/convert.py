@@ -26,7 +26,7 @@ intBitsToFloat uintBitsToFloat packUnorm2x16 packSnorm2x16 packHalf2x16 unpackUn
 uint3 uint4 image coord screen layer fromLayer toLayer time duration orient main switch case default lerp""".split())
 ENGINE_NAMES = {"image", "size", "time", "layer", "fromLayer", "toLayer", "screen", "duration", "cycles", "orient", "paletteSize",
                 "paletteSpread", "swatches", "glyphCount", "glyphColumns", "glyphCell", "visible", "pixel", "sourceInset", "beat",
-                "beatTime", "beatIndex", "coord"}
+                "beatTime", "beatIndex", "coord", "cropped"}
 TYPES = set("void bool int float vec2 vec3 vec4 bvec2 bvec3 bvec4 ivec2 ivec3 ivec4 mat2 mat3 mat4 float2 float3 float4 half half2 half3 half4 "
             "float2x2 float3x3 float4x4 int2 int3 int4 bool2 bool3 bool4".split())
 QUALIFIERS = {"highp", "mediump", "lowp", "precise", "invariant", "flat", "smooth", "noperspective"}

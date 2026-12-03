@@ -4,17 +4,13 @@ import android.content.Context
 import android.net.Uri
 import app.absentmotion.ai.AiSmooth
 import app.absentmotion.export.FrameInterpolation
-import app.absentmotion.export.MotionBlur
-import app.absentmotion.export.SmoothLevel
 import app.absentmotion.export.Smoothing
 import app.absentmotion.media.VideoSources
+import app.absentmotion.media.smoothFrame
 import app.absentmotion.media.ptsAt
 import app.absentmotion.model.Scene
 import app.absentmotion.model.VideoTiming
 import app.absentmotion.model.videoTimeUs
-import app.absentmotion.model.pairAround
-import app.absentmotion.model.needs
-import app.absentmotion.model.localMs
 import app.absentmotion.model.exportFrameMs
 import app.absentmotion.model.moshPlan
 import app.absentmotion.model.layerTracks
@@ -40,26 +36,23 @@ internal class DeskInterpolation(private val context: Context, private val smoot
             if (times.size < 2) continue
             val timing = VideoTiming(layer)
             val mapped = position.ms
-            val around = layer.pairAround(mapped, childScene, times) ?: continue
-            val interpolate = smoothing.method != FrameInterpolation.Off && layer.needs(around, mapped, childScene, fps, position.rate)
-            if (!interpolate && smoothing.blur == MotionBlur.Off && (smoothing.method == FrameInterpolation.Off || fps == childScene.fps && position.rate == 1.0)) continue
+            val shown = track.timeAt(timeMs.toDouble(), true)?.ms?.toInt()
+            val frame = layer.smoothFrame(mapped, childScene, times, fps, position.rate, smoothing) {
+                shown?.let { times.ptsAt(layer.videoTimeUs(it, childScene, timing)) }
+            } ?: continue
             val reader = readers.getOrPut(fill.uri) { MediaEngine.current.videoSource(file, 8192, 16_000_000) }
             val variable = variableRates.getOrPut(fill.uri) { times.variableRate() }
             fun read(stamp: Long) = if (variable) reader.frameExact(stamp) else reader.frame((stamp + 999) / 1000)
-            if (!interpolate && smoothing.blur == MotionBlur.Off) {
-                if (smoothing.method != FrameInterpolation.Off && (fps != childScene.fps || position.rate != 1.0)) {
-                    val frame = checkNotNull(read(around.pair.a))
-                    check(engine.setLayerFrame(fill.uri, layer.id, frame.width, frame.height, frame.rgba))
-                }
+            val a = frame.pair.a
+            val b = frame.pair.b
+            if (a == b) {
+                val one = checkNotNull(read(a))
+                check(engine.setLayerFrame(fill.uri, layer.id, one.width, one.height, one.rgba))
                 continue
             }
-            val shown = track.timeAt(timeMs.toDouble(), true)?.ms?.toInt() ?: continue
-            val a = if (smoothing.method == FrameInterpolation.Off) times.ptsAt(layer.videoTimeUs(shown, childScene, timing)) else around.pair.a
-            val index = times.binarySearch(a).takeIf { it >= 0 } ?: continue
-            val b = if (smoothing.method != FrameInterpolation.Off && around.pair.b != a) around.pair.b else times.getOrNull(index + 1) ?: continue
-            if (b > fill.outTime.toLong() * 1000L - 500 || b <= a) continue
-            var t = if (interpolate) around.pair.t else 0f
-            if (smoothing.method == FrameInterpolation.Blend && smoothing.level == SmoothLevel.Low) t = ((t - 0.25f) * 2).coerceIn(0f, 1f)
+            if (b > fill.outTime.toLong() * 1000L - 500 || b < a) continue
+            val interpolate = frame.interpolating
+            val t = frame.pair.t
             val first = checkNotNull(read(a))
             val width = first.width
             val height = first.height
@@ -67,7 +60,7 @@ internal class DeskInterpolation(private val context: Context, private val smoot
             val second = checkNotNull(read(b))
             if (second.width != width || second.height != height) continue
             val after = second.rgba.copyOf()
-            val blur = if (smoothing.blur == MotionBlur.Off) 0f else (smoothing.blur.shutter / 360f * (timing.speed(layer.localMs(mapped, childScene)) * position.rate * 1_000_000f / fps) / (b - a) * smoothing.blurScale).toFloat()
+            val blur = frame.blur
             if (interpolate && smoothing.method == FrameInterpolation.Ai && net != null && t > 0.001f && t < 0.999f) {
                 fun argb(bytes: ByteArray) = IntArray(width * height) { i ->
                     ((bytes[4*i+3].toInt() and 255) shl 24) or ((bytes[4*i].toInt() and 255) shl 16) or
@@ -87,10 +80,9 @@ internal class DeskInterpolation(private val context: Context, private val smoot
                     continue
                 }
             }
-            val soft = interpolate && smoothing.method == FrameInterpolation.Blend && smoothing.level == SmoothLevel.High
             fun extra(stamp: Long): ByteArray? = read(stamp)?.takeIf { it.width == width && it.height == height }?.rgba?.copyOf()
-            val previous = if (soft) extra(times.getOrNull(index - 1)?.takeIf { it >= fill.inTime * 1000L - 500 } ?: a) else null
-            val following = if (soft) extra(times.getOrNull(index + 2)?.takeIf { it < fill.outTime.toLong() * 1000L - 500 } ?: b) else null
+            val previous = if (frame.soft) extra(frame.before) else null
+            val following = if (frame.soft) extra(frame.after) else null
             val mode = if (!interpolate) 0 else when (smoothing.method) { FrameInterpolation.Blend -> 1; else -> 2 }
             val params = smoothing.flowParams(floatArrayOf(4f, 5f, 6f, 1f, 0.15f, 4f))
             check(engine.interpolate(fill.uri, layer.id, width, height, before, after, previous, following, null, t, mode, blur, params))

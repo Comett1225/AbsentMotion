@@ -177,6 +177,7 @@
     <string name="settings_vibration">वाइब्रेशन</string>
     <string name="settings_scrub_snap">प्लेहेड बुकमार्क पर रुकेगा</string>
     <string name="settings_discord_status">Discord स्टेटस में दिखाएं</string>
+    <string name="settings_drag_past_edge">स्क्रीन के किनारे से आगे खींचना</string>
     <string name="discord_editing_video">वीडियो एडिट कर रहे हैं</string>
     <string name="settings_emoji">इमोजी स्टाइल</string>
     <string name="settings_emoji_system">सिस्टम</string>
@@ -1211,6 +1212,7 @@
     <string name="menu_convert_to_outline">आउटलाइन में बदलें</string>
     <string name="menu_extract_audio">ऑडियो निकालें</string>
     <string name="menu_mark_beats">बीट्स मार्क करें</string>
+    <string name="menu_remove_all_bookmarks">सभी बुकमार्क हटाएं</string>
     <string name="menu_no_new_beats">कोई नई बीट नहीं मिली</string>
     <string name="menu_beats_not_found">बीट्स नहीं मिलीं</string>
     <plurals name="menu_beats_marked">

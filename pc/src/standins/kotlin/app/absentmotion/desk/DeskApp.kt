@@ -131,7 +131,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -549,10 +548,7 @@ private fun DeskContent(app: DeskAppState, scale: Float) {
     }
     LaunchedEffect(app.editor) {
         val state = app.editor ?: return@LaunchedEffect
-        while (true) {
-            androidx.compose.runtime.snapshotFlow { MediaPicks.waiting }.first { it > 0 }
-            MediaPicks.deliver(state, app.context)
-        }
+        androidx.compose.runtime.snapshotFlow { MediaPicks.waiting }.collect { while (MediaPicks.waiting > 0) MediaPicks.deliver(state, app.context) }
     }
     val open = app.editor
     var firstRun by remember { mutableStateOf(FirstRun.of(app.settings, System.getProperty("am.onboarding"))) }

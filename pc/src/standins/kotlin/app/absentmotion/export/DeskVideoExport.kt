@@ -345,10 +345,10 @@ private fun noMediaCodec(): Nothing = throw ExportError(txt(R.string.export_erro
 
 internal fun openVideoEncoder(s: ExportSettings, width: Int, height: Int, hot: Boolean, note: (UiText) -> Unit = {}, bitrate: Int? = null): MediaCodec = noMediaCodec()
 
-internal fun drain(codec: MediaCodec, mux: Mux, stop: AtomicBoolean, ptsShift: Long, audioDelay: AtomicInteger? = null, totalUs: Long = Long.MAX_VALUE,
+internal fun drain(codec: MediaCodec, mux: Mux, stop: AtomicBoolean, ptsShift: Long, audioDelay: EncoderDelay? = null, totalUs: Long = Long.MAX_VALUE,
                    trace: Boolean = false, rate: Int = ExportAudio.SAMPLE_RATE, zeroStart: Boolean = false): Unit = noMediaCodec()
 
-internal fun feedAudio(codec: MediaCodec, mix: AudioMix, totalUs: Long, stop: AtomicBoolean, delay: AtomicInteger,
+internal fun feedAudio(codec: MediaCodec, mix: AudioMix, totalUs: Long, stop: AtomicBoolean, delay: EncoderDelay,
                        rate: Int = ExportAudio.SAMPLE_RATE, channels: Int = ExportAudio.CHANNELS, onFed: (Long) -> Unit = {}): Unit = noMediaCodec()
 
 internal fun toChannels(stereo: ShortArray, channels: Int): ShortArray =

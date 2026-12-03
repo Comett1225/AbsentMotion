@@ -19,7 +19,6 @@ import java.io.FileOutputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.concurrent.atomic.AtomicBoolean
-import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
@@ -219,7 +218,7 @@ private suspend fun encodeAudio(
     val failure = AtomicReference<Throwable>()
     fun fail(t: Throwable) { failure.compareAndSet(null, t); stop.set(true) }
     val mux = Mux(sink, 1, onError = ::fail)
-    val extra = AtomicInteger(primingFrames ?: if (zeroStart) 312 else 0)
+    val extra = EncoderDelay(primingFrames ?: if (zeroStart) 312 else 0, settled = primingFrames == null)
     val fed = AtomicLong()
     val total = aacInputFrames(totalUs, extra.get(), rate).coerceAtLeast(1)
     val workers = listOf(

@@ -147,7 +147,7 @@ internal fun TurnTab(state: EditorState, layer: Layer, turn: Turn) {
         }
     }
     Box(
-        Modifier.fillMaxSize().pointerInput(state) {
+        Modifier.fillMaxSize().then(app.absentmotion.platform.dragPastEdge()).pointerInput(state) {
             awaitEachGesture {
                 val down = awaitFirstDown(requireUnconsumed = false)
                 var fingers = 1

@@ -158,6 +158,13 @@ float Anim::get(int i, float t, float fallback) const {
         const float u = (t - lead.t) / (keys.front().t - lead.t);
         return at(lead.v) + (at(keys.front().v) - at(lead.v)) * u;
     }
+    if (extend && keys.size() > 1 && ((t < keys.front().t && keys.front().t <= 0) || (t > keys.back().t && keys.back().t >= 1)) && ShutterAnyTime()) {
+        const bool early = t < keys.front().t;
+        const Keyframe& a = early ? keys[0] : keys[keys.size() - 2];
+        const Keyframe& b = early ? keys[1] : keys.back();
+        if (b.t > a.t && (b.easing.type == Easing::kLinear || b.easing.type == Easing::kCubicBezier))
+            return at(a.v) + (at(b.v) - at(a.v)) * Ease(b.easing, (t - a.t) / (b.t - a.t));
+    }
     if (t <= keys.front().t) return at(keys.front().v);
     if (t >= keys.back().t) return at(keys.back().v);
     auto next = std::upper_bound(keys.begin(), keys.end(), t,
@@ -569,6 +576,7 @@ bool ParseLayer(const XmlNode& node, int fps, Layer* out) {
         l.pivot = ParseAnim(t->child("pivot"));
         l.scale = ParseAnim(t->child("scale"));
         l.rotation = ParseAnim(t->child("rotation"));
+        l.location.extend = l.scale.extend = l.rotation.extend = true;
         l.tilt = ParseAnim(t->child("tilt"));
         l.skew = ParseAnim(t->child("skew"));
         l.opacity = ParseAnim(t->child("opacity"));

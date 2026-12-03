@@ -286,8 +286,10 @@ class DeskHomeTest {
             onAllNodes(isRoot()).onFirst().performKeyInput { pressKey(Key.Enter) }
             waitUntil(timeoutMillis = 30_000) { app.editor != null }
             assertEquals(titles[columns], app.editor!!.project.title)
+            settle(600)
             runBlocking { app.closeEditor() }
             settle(1200)
+            shown(titles[0])
             onAllNodes(isRoot()).onFirst().performKeyInput { pressKey(Key.DirectionUp) }
             settle(600)
             onAllNodes(isRoot()).onFirst().performKeyInput { pressKey(Key.Enter) }

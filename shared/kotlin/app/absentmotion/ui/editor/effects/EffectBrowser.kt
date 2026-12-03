@@ -125,7 +125,6 @@ import app.absentmotion.ui.theme.Motion
 import app.absentmotion.ui.theme.withUiFont
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import app.absentmotion.library.installedIn
 import app.absentmotion.library.coverContent
 import kotlin.math.abs
 import kotlin.math.sign
@@ -490,8 +489,8 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
                     }
                 }
                 if (addedPage && creator == null) {
-                    items(officialPacks, key = { "pack-${it.name}" }, span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) { pack ->
-                        OfficialPackCard(pack, catalog) { if (app.absentmotion.ui.home.sessionAllowed) openPack = pack else askPack = pack }
+                    items(officialPacks, key = { "pack-${it.name}" }) { pack ->
+                        OfficialPackTile(pack, 100f) { if (app.absentmotion.ui.home.sessionAllowed) openPack = pack else askPack = pack }
                     }
                     item(key = "add-effect") { AddEffectTile(100f, pickFile) }
                     items(creatorTiles, key = { "creator-${it.key}" }) { (slug, effects) ->
@@ -783,23 +782,22 @@ internal fun officialEffectPacks(context: app.absentmotion.platform.Context): Li
 }.getOrDefault(emptyList())
 
 @Composable
-private fun OfficialPackCard(pack: app.absentmotion.library.CommunityItem, catalog: EffectCatalog, onOpen: () -> Unit) {
-    val installed = pack.installedIn(catalog)
-    Row(
-        Modifier.fillMaxWidth().padding(5.dp).clip(RoundedCornerShape(8.dp)).background(RecommendedBg).hoverFill(8.dp, Am.Field).handCursor()
-            .clickable(onClick = onOpen).padding(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(Modifier.size(44.dp).clip(RoundedCornerShape(8.dp)).background(Am.Accent), Alignment.Center) {
-            Icon(app.absentmotion.ui.home.HomeIcons.Folder, null, Modifier.size(24.dp), tint = Am.OnAccent)
+private fun OfficialPackTile(pack: app.absentmotion.library.CommunityItem, width: Float, onOpen: () -> Unit) {
+    val context = LocalContext.current
+    val logo by androidx.compose.runtime.produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, pack.name) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching { context.assets.open("effect-packs/${pack.name}.png").use { it.readBytes() } }.getOrNull()
+                ?.let { runCatching { app.absentmotion.platform.BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() }.getOrNull() }
         }
-        Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-            Text(pack.title, color = Am.OnDark, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(androidx.compose.ui.res.pluralStringResource(R.plurals.effects_count, pack.contents.size, pack.contents.size.toString()) + " · " + pack.creator,
-                color = Am.OnDarkDim, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+    Column(Modifier.width(width.dp).clip(RoundedCornerShape(6.dp)).hoverFill(6.dp, Am.Field).handCursor().clickable(onClick = onOpen).padding(5.dp),
+        horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.size((width - 7).dp).clip(RoundedCornerShape(5.dp)).background(RecommendedBg), Alignment.Center) {
+            logo?.let { androidx.compose.foundation.Image(it, pack.title, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
+                ?: Icon(app.absentmotion.ui.home.HomeIcons.Folder, null, Modifier.size(30.dp), tint = Am.OnDark)
         }
-        Text(stringResource(if (installed) R.string.community_downloaded else R.string.update_download), color = if (installed) Am.OnDarkDim else Am.Accent,
-            fontSize = 13.sp, fontWeight = FontWeight.Medium)
+        Text(pack.title, Modifier.fillMaxWidth().padding(top = 4.dp), color = Am.OnDark, fontSize = if (deskLayout) 12.sp else 8.sp,
+            lineHeight = if (deskLayout) 14.sp else 9.sp, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 

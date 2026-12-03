@@ -248,8 +248,14 @@ class TreeExport(context: Context, private val tree: Uri) : ExportStore {
         null
     }
 
-    private fun create(name: String, mime: String): Uri? =
-        documentOrNull { DocumentsContract.createDocument(resolver, parent(), mime, name) }
+    private fun create(name: String, mime: String, under: Uri = parent()): Uri? =
+        documentOrNull { DocumentsContract.createDocument(resolver, under, mime, name) }
+
+    private val folders = HashMap<String, Uri>()
+
+    private fun folder(name: String?): Uri = if (name == null) parent() else synchronized(folders) {
+        folders.getOrPut(name) { create(name, DocumentsContract.Document.MIME_TYPE_DIR) ?: throw ExportError(txt(R.string.export_error_create, name, location(""))) }
+    }
 
     private fun seekable(file: android.os.ParcelFileDescriptor): Boolean {
         if (runCatching { android.system.Os.lseek(file.fileDescriptor, 0, android.system.OsConstants.SEEK_CUR) }.isSuccess) return true
@@ -261,13 +267,13 @@ class TreeExport(context: Context, private val tree: Uri) : ExportStore {
         resolver.query(document, arrayOf(DocumentsContract.Document.COLUMN_FLAGS), null, null, null)?.use { it.moveToFirst() && it.getInt(0) and DocumentsContract.Document.FLAG_SUPPORTS_RENAME != 0 }
     }.getOrNull() == true
 
-    override fun open(folder: String?, name: String, mime: String): OpenExport = open(name, mime, seeks = needsSeek(mime))
+    override fun open(folder: String?, name: String, mime: String): OpenExport = open(folder(folder), name, mime, seeks = needsSeek(mime))
 
-    private fun open(name: String, mime: String, seeks: Boolean): OpenExport {
-        val part = create(name + PartName, "application/octet-stream")?.let { made ->
+    private fun open(dir: Uri, name: String, mime: String, seeks: Boolean): OpenExport {
+        val part = create(name + PartName, "application/octet-stream", dir)?.let { made ->
             if (renames(made) && pending.add(made.toString())) made else { runCatching { DocumentsContract.deleteDocument(resolver, made) }; null }
         }
-        val document = part ?: create(name, mime) ?: throw ExportError(txt(R.string.export_error_create, name, location("")))
+        val document = part ?: create(name, mime, dir) ?: throw ExportError(txt(R.string.export_error_create, name, location("")))
         fun discard() {
             DocumentsContract.deleteDocument(resolver, document)
             if (part != null) pending.remove(part.toString())
@@ -291,7 +297,7 @@ class TreeExport(context: Context, private val tree: Uri) : ExportStore {
     }
 
     override fun save(folder: String?, name: String, mime: String, write: (OutputStream) -> Unit): Uri {
-        val file = open(name, mime, seeks = false)
+        val file = open(folder(folder), name, mime, seeks = false)
         return try {
             fdStream(file.fd).use(write)
             file.publish()
@@ -328,5 +334,8 @@ class TreeExport(context: Context, private val tree: Uri) : ExportStore {
 
     override fun delete(uri: Uri) { runCatching { DocumentsContract.deleteDocument(resolver, uri) } }
 
-    override fun sequenceFolder(name: String, mime: String): String = name
+    override fun sequenceFolder(name: String, mime: String): String {
+        synchronized(folders) { folders.remove(name) }
+        return name
+    }
 }

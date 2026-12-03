@@ -177,6 +177,7 @@
     <string name="settings_vibration">Titreşim</string>
     <string name="settings_scrub_snap">Oynatma başlığı yer imlerine yapışır</string>
     <string name="settings_discord_status">Discord durumunda göster</string>
+    <string name="settings_drag_past_edge">Ekran kenarının ötesine sürükle</string>
     <string name="discord_editing_video">Bir video düzenliyor</string>
     <string name="settings_emoji">Emoji stili</string>
     <string name="settings_emoji_system">Sistem</string>
@@ -1211,6 +1212,7 @@
     <string name="menu_convert_to_outline">Dış çizgiye dönüştür</string>
     <string name="menu_extract_audio">Sesi çıkar</string>
     <string name="menu_mark_beats">Vuruşları işaretle</string>
+    <string name="menu_remove_all_bookmarks">Tüm yer imlerini kaldır</string>
     <string name="menu_no_new_beats">Yeni vuruş bulunamadı</string>
     <string name="menu_beats_not_found">Vuruşlar bulunamadı</string>
     <plurals name="menu_beats_marked">

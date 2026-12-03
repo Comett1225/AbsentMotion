@@ -4,12 +4,12 @@ import app.absentmotion.model.CROP_ID
 import app.absentmotion.model.CropBox
 import app.absentmotion.model.Layer
 import app.absentmotion.model.Scene
-import app.absentmotion.model.addEffect
 import app.absentmotion.model.cropIndex
 import app.absentmotion.model.effects
 import app.absentmotion.model.withCropBox
 import app.absentmotion.model.withCropKeyframes
 import app.absentmotion.model.withEffect
+import app.absentmotion.model.withNewCrop
 
 val Layer.canCrop: Boolean get() = kind !in Uncroppable
 
@@ -20,7 +20,7 @@ fun EditorState.openCrop() {
     val index = layer.cropIndex
     if (index < 0) {
         val crop = engine.effects.value.find(CROP_ID)?.takeIf { it.available } ?: return
-        editSelected { it.addEffect(crop.instance()) }
+        editSelected { it.withNewCrop(crop.instance()) }
     } else if (layer.effects[index]["hidden"] == "true") {
         editSelected { it.withEffect(index) { e -> e.with("hidden", null) } }
     }

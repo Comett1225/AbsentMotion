@@ -71,6 +71,8 @@ internal class MatroskaWriter(private val out: FileChannel, private val docType:
     private val cues = ArrayList<Cue>()
     private var cluster: ByteArrayOutputStream? = null
     private var clusterMs = 0L
+    private var clusterAt = 0L
+    private var clusterCued = false
     private val lastUs = LongArray(16) { Long.MIN_VALUE }
     private val stepUs = LongArray(16)
     private var endUs = 0L
@@ -153,9 +155,14 @@ internal class MatroskaWriter(private val out: FileChannel, private val docType:
         if (split) {
             flushCluster()
             clusterMs = ms
+            clusterAt = position() - segmentStart
+            clusterCued = false
             cluster = ByteArrayOutputStream().also { Ebml.uint(it, 0xE7, maxOf(ms, 0)) }
-            if (t.video && key || !video) cues += Cue(maxOf(ms, 0), track + 1, position() - segmentStart)
             if (ms < 0) clusterMs = 0
+        }
+        if (!clusterCued && (t.video && key || !video)) {
+            cues += Cue(maxOf(ms, 0), track + 1, clusterAt)
+            clusterCued = true
         }
         val relative = (ms - clusterMs).toInt()
         val block = cluster!!

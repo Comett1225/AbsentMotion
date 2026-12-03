@@ -177,6 +177,7 @@
     <string name="settings_vibration">振动</string>
     <string name="settings_scrub_snap">播放头吸附到书签</string>
     <string name="settings_discord_status">在 Discord 状态中显示</string>
+    <string name="settings_drag_past_edge">拖动越过屏幕边缘</string>
     <string name="discord_editing_video">正在编辑视频</string>
     <string name="settings_emoji">表情符号样式</string>
     <string name="settings_emoji_system">系统</string>
@@ -1197,6 +1198,7 @@
     <string name="menu_convert_to_outline">转换为轮廓</string>
     <string name="menu_extract_audio">提取音频</string>
     <string name="menu_mark_beats">标记节拍</string>
+    <string name="menu_remove_all_bookmarks">移除所有书签</string>
     <string name="menu_no_new_beats">未找到新节拍</string>
     <string name="menu_beats_not_found">无法识别节拍</string>
     <plurals name="menu_beats_marked">

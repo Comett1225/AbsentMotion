@@ -54,7 +54,7 @@ internal fun audioTrackBytes(scene: Scene, s: ExportSettings, hasAudio: Boolean)
     if (!hasAudio) 0L else ((if (s.audio.codec == AudioCodec.Pcm) s.audio.sampleRate * s.audio.channels * 2.0 else s.audio.bitrateKbps * 1000L / 8.0) * (scene.totalTime + 1) / 1000.0).toLong()
 
 internal suspend fun measureVideoBytes(engine: EngineThread, scene: Scene, s: ExportSettings, cacheDir: File, hasAudio: Boolean = false): Long {
-    val f = s.fixedFormat().let { if (it.interpolation == FrameInterpolation.Ai) it.copy(interpolation = FrameInterpolation.Flow) else it }
+    val f = s.fixedFormat(app.absentmotion.platform.platformSdk).let { if (it.interpolation == FrameInterpolation.Ai) it.copy(interpolation = FrameInterpolation.Flow) else it }
     val frames = frameCount(scene, f.fps)
     val (width, height) = exportSize(scene, f.shortSide, even = true)
     val sample = videoSizeSample(frames, f.fps, width.toLong() * height)

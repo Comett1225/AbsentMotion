@@ -14,6 +14,8 @@ third-party notices file is generated from it.
   as Discord publishes it, to link to the project's Discord server.
 - **Material Symbols** (https://github.com/google/material-design-icons, Apache-2.0): none are used.
 - **Own drawing**: made for AbsentMotion from circles, lines, rectangles and arcs; GPL-3.0 like the rest of the code (Apache-2.0 up to 4.x).
+- **Toji Motion logo** (`shared/assets/effect-packs/toji-motion.png`): the modder Toji Motion's own logo, shown only on the tile of
+  their effect pack in More Effects to name it; supplied by the project owner for that use.
 - **Effect thumbnails** are not icons: they are small renders of six CC0 photographs, listed in `THIRD_PARTY_NOTICES.md`
   (section 4, "Effect thumbnail photos").
 
@@ -23,7 +25,9 @@ strokes depending on the icon). Where the Notes column says "scaled" or "mirrore
 centre or flipped left to right; nothing else about the geometry was changed. "Moved" means shifted to sit inside the icon's
 own viewport (for example a 32 dp speaker). The path strings themselves live in the `*Icons.kt` files.
 
-The launcher icon is an own drawing, made by `tools/icon/make_icon.py` (source of the mark: `tools/icon/mark.svg`).
+The launcher icon is an own drawing, made by `tools/icon/make_icon.py` (source of the mark: `tools/icon/mark.svg`). The same
+script draws the rounded app icons (corners at 22% of the size, like the logo inside the app) for Windows, the site, the store
+listing and the README; the macOS and Linux icons keep their own padded frame.
 
 ## Counts
 

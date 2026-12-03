@@ -198,6 +198,12 @@ class AppSettings(private val context: Context) {
         get() = discordStatusState
         set(value) { discordStatusState = value; prefs.edit().putBoolean("discordStatus", value).apply() }
 
+    private var dragPastEdgeState by mutableStateOf(prefs.getBoolean("dragPastEdge", true))
+
+    var dragPastEdge: Boolean
+        get() = dragPastEdgeState
+        set(value) { dragPastEdgeState = value; prefs.edit().putBoolean("dragPastEdge", value).apply() }
+
     private var androidEmojiState by mutableStateOf(prefs.getBoolean(app.absentmotion.fonts.FontLibrary.ANDROID_EMOJI, false))
 
     var androidEmoji: Boolean

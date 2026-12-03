@@ -194,6 +194,7 @@ private fun Graph(state: EditorState, easing: Easing, overshoot: Boolean, modifi
     Box(modifier.background(GraphBg)) {
         Canvas(
             Modifier.fillMaxSize().clipToBounds().onSizeChanged { size = it }
+                .then(app.absentmotion.platform.dragPastEdge())
                 .pointerInput(Unit) {
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false)

@@ -177,6 +177,7 @@
     <string name="settings_vibration">Вибрация</string>
     <string name="settings_scrub_snap">Курсор прилипает к закладкам</string>
     <string name="settings_discord_status">Показывать в статусе Discord</string>
+    <string name="settings_drag_past_edge">Перетаскивание за край экрана</string>
     <string name="discord_editing_video">Редактирует видео</string>
     <string name="settings_emoji">Стиль эмодзи</string>
     <string name="settings_emoji_system">Системные</string>
@@ -1239,6 +1240,7 @@
     <string name="menu_convert_to_outline">Преобразовать в контур</string>
     <string name="menu_extract_audio">Извлечь аудио</string>
     <string name="menu_mark_beats">Отметить биты</string>
+    <string name="menu_remove_all_bookmarks">Удалить все закладки</string>
     <string name="menu_no_new_beats">Новые биты не найдены</string>
     <string name="menu_beats_not_found">Не удалось найти биты</string>
     <plurals name="menu_beats_marked">

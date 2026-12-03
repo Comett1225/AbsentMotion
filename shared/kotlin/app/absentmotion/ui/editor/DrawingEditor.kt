@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import app.absentmotion.ui.editor.panels.ThinSlider
+import app.absentmotion.ui.editor.panels.TypedValue
+import app.absentmotion.editor.KeypadField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -474,7 +476,8 @@ private fun FreehandPanel(mode: FreehandMode, wide: Boolean) {
                     Modifier.weight(1f).padding(horizontal = 6.dp), valueRange = 0f..BrushWidths.lastIndex.toFloat(),
                     active = Am.Accent, inactive = Am.FieldHi, thumb = Am.OnDark,
                 )
-                Box(Modifier.padding(end = 8.dp).size(35.dp, 22.dp).clip(RoundedCornerShape(4.dp)).background(Am.Field), Alignment.Center) {
+                TypedValue(KeypadField(stringResource(R.string.panel_size), mode.width.roundToInt().toFloat(), "", BrushWidths.first().toFloat(), BrushWidths.last().toFloat()),
+                    Modifier.padding(end = 8.dp).size(35.dp, 22.dp).clip(RoundedCornerShape(4.dp)).background(Am.Field), onDone = { mode.resize(it.roundToInt().toFloat()) }) {
                     Text("${mode.width.roundToInt()}", color = Am.Accent, fontSize = 12.sp, maxLines = 1)
                 }
             }
@@ -535,7 +538,7 @@ private fun PercentRow(label: String, value: Float, onChange: (Float) -> Unit) {
     Row(Modifier.fillMaxWidth().height(34.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(label, Modifier.width(72.dp).padding(end = 4.dp), color = Am.Caption, maxLines = 1, autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(8.sp, 12.sp, 0.5.sp))
         ThinSlider(value, { onChange((it * 100).roundToInt() / 100f) }, Modifier.weight(1f).padding(horizontal = 6.dp), active = Am.Accent, inactive = Am.FieldHi, thumb = Am.OnDark)
-        Box(Modifier.size(40.dp, 22.dp).clip(RoundedCornerShape(4.dp)).background(Am.Field), Alignment.Center) {
+        TypedValue(KeypadField(label, (value * 100).roundToInt().toFloat(), "%", 0f, 100f), Modifier.size(40.dp, 22.dp).clip(RoundedCornerShape(4.dp)).background(Am.Field), onDone = { onChange(it.roundToInt() / 100f) }) {
             Text("${(value * 100).roundToInt()}%", color = Am.Accent, fontSize = 12.sp, maxLines = 1)
         }
     }

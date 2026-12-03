@@ -337,6 +337,7 @@ private fun ProjectsPane(
     val seen = remember { HashSet<Any>() }
     val grid = rememberLazyGridState()
     val focus = remember { FocusRequester() }
+    LaunchedEffect(focus) { runCatching { focus.requestFocus() } }
     val ids = remember(cards) { cards.map { it.id }.toSet() }
 
     var columns by remember { mutableIntStateOf(1) }

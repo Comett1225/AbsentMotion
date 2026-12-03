@@ -4,6 +4,7 @@ import app.absentmotion.ui.editor.panels.buttonLabel
 import app.absentmotion.ui.adaptive.deskLayout
 import app.absentmotion.platform.Toast
 import app.absentmotion.editor.selectAll
+import app.absentmotion.editor.removeAllBookmarks
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -263,6 +264,10 @@ internal fun LayerMenu(state: EditorState, onDismiss: () -> Unit) {
                 Toast.makeText(context, note, Toast.LENGTH_SHORT).show()
                 onDismiss()
             }
+        }
+        if (state.scene.bookmarks.isNotEmpty() && !MultiSelect.active) MenuRow(stringResource(R.string.menu_remove_all_bookmarks)) {
+            state.removeAllBookmarks()
+            onDismiss()
         }
         if (mediaRecord != null) MenuRow(stringResource(R.string.media_info)) { mediaInfo = true }
         LabelColours(state, onDismiss)

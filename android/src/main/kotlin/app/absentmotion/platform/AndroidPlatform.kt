@@ -285,10 +285,13 @@ suspend fun trimCopyOnDesktop(uri: String, startUs: Long, endUs: Long, out: java
 
 suspend fun mergeOnDesktop(uris: List<String>, clips: List<app.absentmotion.tools.MergeFacts>, job: app.absentmotion.tools.MergeJob, out: java.io.File, progress: (Float) -> Unit) = Unit
 
+val platformSdk: Int get() = android.os.Build.VERSION.SDK_INT
+
 object PlatformFeatures {
     const val desktop = false
     const val ai = true
     const val aiFaces = true
+    const val dragPastEdge = false
     const val camera = true
     const val tools = true
     const val userFiles = false
@@ -307,6 +310,10 @@ fun systemDark(context: Context): Boolean =
 fun systemDarkLive(): Boolean = androidx.compose.foundation.isSystemInDarkTheme()
 
 fun androidx.compose.ui.Modifier.resizeCursor(horizontal: Boolean = true): androidx.compose.ui.Modifier = this
+
+fun dragPastEdgeNow(horizontal: Boolean = true, vertical: Boolean = true) {}
+
+fun dragPastEdge(horizontal: Boolean = true, vertical: Boolean = true): androidx.compose.ui.Modifier = androidx.compose.ui.Modifier
 
 @androidx.compose.runtime.Composable
 fun Hint(text: String, content: @androidx.compose.runtime.Composable () -> Unit) = content()

@@ -218,7 +218,7 @@ private fun VideoPreview(uri: Uri, large: Boolean = false, onTap: (() -> Unit)? 
     var surface by remember { mutableStateOf<Surface?>(null) }
     val asked = remember { arrayOfNulls<MediaPlayer>(1) }
     var sourced by remember { mutableStateOf<MediaPlayer?>(null) }
-    val player = remember(attempt, stopped) {
+    val player = remember(uri, attempt, stopped) {
         if (stopped) null else MediaPlayer().apply {
             setOnPreparedListener {
                 durationMs = it.duration

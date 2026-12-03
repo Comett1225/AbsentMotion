@@ -93,7 +93,7 @@ class MediaStoreExport(context: Context) : ExportStore {
             val dir = dir(base, folder)
             try {
                 Files.createDirectories(dir.toPath())
-                dir to Files.createTempFile(dir.toPath(), ".export-", ".part").toFile().also { if (base == preferred) moved.remove(preferred) else moved[preferred] = base }
+                dir to File.createTempFile(".export-", ".part", dir).also { if (base == preferred) moved.remove(preferred) else moved[preferred] = base }
             } catch (e: IOException) {
                 if (base == preferred) failure = folderError(dir, e)
                 null
@@ -199,7 +199,7 @@ class FolderExport(private val dir: File) : ExportStore {
         return Uri.fromFile(file)
     }
 
-    override fun delete(uri: Uri) { uri.path?.let { File(it).delete() } }
+    override fun delete(uri: Uri) { uri.toFile()?.delete() }
 
     override fun sequenceFolder(name: String, mime: String): String = freeFolder(dir, name)
 }
@@ -217,10 +217,29 @@ internal fun fdStream(fd: java.io.FileDescriptor): OutputStream = object : java.
 class BundleFolder(private val dir: File) : ExportStore {
     override fun open(folder: String?, name: String, mime: String): OpenExport {
         if (!dir.isDirectory) throw ExportError(txt(R.string.export_error_create, name, dir.path))
-        val file = freeFile(dir, name)
-        val access = try { java.io.RandomAccessFile(file, "rw") } catch (t: Throwable) { throw ExportError(txt(R.string.export_error_create, name, dir.path), t) }
-        tracked(access, file)
-        return OpenExport(access.fd, { untrack(access) }, { Uri.fromFile(file) }, { file.delete() })
+        val parent = if (folder == null) dir else File(dir, folder)
+        val part = try {
+            Files.createDirectories(parent.toPath())
+            generateSequence { File(parent, "$name.${java.util.UUID.randomUUID().toString().take(8)}.part") }.take(8).firstOrNull { it.createNewFile() } ?: throw IOException(parent.path)
+        } catch (t: Throwable) { throw ExportError(txt(R.string.export_error_create, name, parent.path), t) }
+        val access = try { java.io.RandomAccessFile(part, "rw") } catch (t: Throwable) { part.delete(); throw ExportError(txt(R.string.export_error_create, name, parent.path), t) }
+        tracked(access, part)
+        return OpenExport(access.fd, { untrack(access) }, {
+            val file = try {
+                generateSequence { freeFile(parent, name) }.take(100).firstOrNull { it.createNewFile() } ?: throw IOException(name)
+            } catch (e: IOException) {
+                part.delete()
+                throw ExportError(txt(R.string.export_error_create, name, parent.path), e)
+            }
+            try {
+                Files.move(part.toPath(), file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE)
+            } catch (e: IOException) {
+                part.delete()
+                file.delete()
+                throw ExportError(txt(R.string.export_error_create, name, parent.path), e)
+            }
+            Uri.fromFile(file)
+        }, { part.delete() })
     }
 
     override fun save(folder: String?, name: String, mime: String, write: (OutputStream) -> Unit): Uri {
@@ -239,7 +258,7 @@ class BundleFolder(private val dir: File) : ExportStore {
     override fun storage(mime: String): ExportSpace =
         if (dir.isDirectory) exportSpaceAt(dir, location("")) else ExportSpace(location(""), null)
 
-    override fun delete(uri: Uri) { uri.path?.let { File(it).delete() } }
+    override fun delete(uri: Uri) { uri.toFile()?.delete() }
 
     override fun sequenceFolder(name: String, mime: String): String = freeFolder(dir, name)
 }

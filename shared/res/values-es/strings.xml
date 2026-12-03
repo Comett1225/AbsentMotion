@@ -177,6 +177,7 @@
     <string name="settings_vibration">Vibración</string>
     <string name="settings_scrub_snap">El cabezal se ajusta a los marcadores</string>
     <string name="settings_discord_status">Mostrar en el estado de Discord</string>
+    <string name="settings_drag_past_edge">Arrastrar más allá del borde de la pantalla</string>
     <string name="discord_editing_video">Editando un video</string>
     <string name="settings_emoji">Estilo de emoji</string>
     <string name="settings_emoji_system">Sistema</string>
@@ -1225,6 +1226,7 @@
     <string name="menu_convert_to_outline">Convertir en contorno</string>
     <string name="menu_extract_audio">Extraer audio</string>
     <string name="menu_mark_beats">Marcar pulsos</string>
+    <string name="menu_remove_all_bookmarks">Quitar todos los marcadores</string>
     <string name="menu_no_new_beats">No se encontraron pulsos nuevos</string>
     <string name="menu_beats_not_found">No se pudieron encontrar los pulsos</string>
     <plurals name="menu_beats_marked">

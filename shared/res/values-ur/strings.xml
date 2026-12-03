@@ -177,6 +177,7 @@
     <string name="settings_vibration">وائبریشن</string>
     <string name="settings_scrub_snap">پلے ہیڈ بک مارکس سے چپک جائے</string>
     <string name="settings_discord_status">‏Discord اسٹیٹس میں دکھائیں</string>
+    <string name="settings_drag_past_edge">اسکرین کے کنارے سے آگے گھسیٹنا</string>
     <string name="discord_editing_video">ویڈیو ایڈٹ ہو رہی ہے</string>
     <string name="settings_emoji">ایموجی اسٹائل</string>
     <string name="settings_emoji_system">سسٹم</string>
@@ -1211,6 +1212,7 @@
     <string name="menu_convert_to_outline">آؤٹ لائن میں تبدیل کریں</string>
     <string name="menu_extract_audio">آڈیو نکالیں</string>
     <string name="menu_mark_beats">بیٹس مارک کریں</string>
+    <string name="menu_remove_all_bookmarks">تمام بک مارک ہٹائیں</string>
     <string name="menu_no_new_beats">کوئی نئے بیٹس نہیں ملے</string>
     <string name="menu_beats_not_found">بیٹس نہیں مل سکے</string>
     <plurals name="menu_beats_marked">

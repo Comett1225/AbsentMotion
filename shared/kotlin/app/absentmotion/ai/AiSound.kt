@@ -14,6 +14,7 @@ import app.absentmotion.export.AudioMix
 import app.absentmotion.export.AudioSettings
 import app.absentmotion.export.Mux
 import app.absentmotion.export.MuxerSink
+import app.absentmotion.export.EncoderDelay
 import app.absentmotion.export.aacDelayFrames
 import app.absentmotion.export.createAudioEncoder
 import app.absentmotion.export.drain
@@ -31,7 +32,6 @@ import java.io.Closeable
 import java.io.File
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
-import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
 import kotlin.math.roundToInt
@@ -173,7 +173,7 @@ private suspend fun convertSound(context: Context, uri: String, out: File, limit
         val mix = if (outRate == rate) feed.mix else Downsampled(feed::read, rate, outRate).mix
         val stop = AtomicBoolean()
         val failure = AtomicReference<Throwable>()
-        val delay = AtomicInteger(aacDelayFrames(null))
+        val delay = EncoderDelay(aacDelayFrames(null))
         val codec = createAudioEncoder(AudioSettings(AudioCodec.Aac, if (outRate >= 32_000) 160 else 64, outRate, 2))
         val mux = try { Mux(MuxerSink(out.path), 1) { failure.compareAndSet(null, it); stop.set(true) } } catch (t: Throwable) { codec.release(); throw t }
         val output = thread(name = "am-sound-out") {

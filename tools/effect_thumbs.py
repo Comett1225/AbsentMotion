@@ -29,6 +29,7 @@ SAMPLE = 512
 OPTION = 128
 BASE_FPS, ANIM_FPS, ANIM_BYTES, SLOW_BYTES, PRESET_FRAMES = 12, 30, 400_000, 150_000, 30
 FREE = {"cc0", "pd"}
+CREDITED = {"cc-by-3.0", "cc-by-4.0"}
 TYPES = {"point": "vec2", "color": "color", "switch": "bool", "text": "string"}
 UA = {"User-Agent": "AbsentMotion-effect-thumbs/1.0"}
 
@@ -47,13 +48,15 @@ def fetch(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120).read()
 
 
-def download(title, path):
+def download(title, path, credit=None):
     query = urllib.parse.urlencode({"action": "query", "titles": title, "prop": "imageinfo", "iiprop": "url|extmetadata",
                                     "iiurlwidth": 960, "format": "json", "formatversion": 2})
     info = json.loads(fetch("https://commons.wikimedia.org/w/api.php?" + query))["query"]["pages"][0]["imageinfo"][0]
     licence = info["extmetadata"].get("License", {}).get("value", "")
-    if licence not in FREE:
-        sys.exit(f"{title}: licence '{licence}', only CC0 or public domain photos may be used")
+    if licence in CREDITED and not credit:
+        sys.exit(f"{title}: licence '{licence}' needs a \"credit\" in tools/effect_showcase.json")
+    if licence not in FREE | CREDITED:
+        sys.exit(f"{title}: licence '{licence}', only CC0, public domain or credited CC BY 3.0/4.0 photos may be used")
     path.write_bytes(fetch(info["thumburl"]))
     image = Image.open(path).convert("RGB")
     image.thumbnail((1024, 1024), Image.LANCZOS)
@@ -79,7 +82,7 @@ def photo(name, work, made, side=RENDER):
         return made[name]
     source = work / f"source-{name}.jpg"
     if not source.exists():
-        download(spec["commons"], source)
+        download(spec["commons"], source, spec.get("credit"))
     image = Image.open(source).convert("RGB")
     cx, cy, part = spec["crop"]
     s = part * min(image.size)

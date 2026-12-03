@@ -31,6 +31,7 @@ public:
     bool spills(const Layer& layer, double timeMs) const;
     bool wraps(const Layer& layer) const;
     bool behind(const Layer& layer) const;
+    float reach(const Layer& layer, double timeMs) const;
     bool steady(const Layer& layer, float from, float to) const;
     bool grabs(const std::vector<Layer>& layers) const;
     bool turnCorners(const Layer& layer, double timeMs, SkPoint corners[4]) const;

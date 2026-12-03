@@ -355,6 +355,7 @@ private fun EffectSlider(value: Float, range: Pair<Float, Float>, default: Float
             progressBarRangeInfo = ProgressBarRangeInfo(value.coerceIn(low, high), low..high)
             if (enabled) setProgress { v -> start(); change(v.coerceIn(low, high)); end(); true }
         }
+        .then(if (enabled) app.absentmotion.platform.dragPastEdge(vertical = false) else Modifier)
         .pointerInput(enabled, low, high) {
             if (!enabled) return@pointerInput
             awaitEachGesture {

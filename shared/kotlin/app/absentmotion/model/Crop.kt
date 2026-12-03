@@ -82,6 +82,12 @@ fun cropRatio(visual: Float, layerWidth: Float, layerHeight: Float): Float = vis
 
 val Layer.cropIndex: Int get() = effects.indexOfFirst { it["id"] == CROP_ID }
 
+fun Layer.withNewCrop(crop: XmlNode): Layer {
+    val tiles = effects.indexOfFirst { it["id"] == "absent.tiles" }
+    val added = addEffect(crop)
+    return if (tiles < 0) added else added.moveEffect(added.effects.lastIndex, tiles)
+}
+
 fun Layer.cropBox(index: Int = cropIndex): CropBox {
     val effect = effects.getOrNull(index) ?: return CropBox()
     val v = CropSides.map { (effect.effectProperty(it)?.valueAt(t) ?: "0").finiteFloat() ?: 0f }

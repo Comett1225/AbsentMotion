@@ -42,6 +42,7 @@ internal fun EffectRuler(
     var carry by remember { mutableFloatStateOf(0f) }
     fun clamp(v: Float) = ((v / s).roundToInt() * s).coerceIn(min, max)
     Canvas(modifier
+        .then(if (enabled) app.absentmotion.platform.dragPastEdge(vertical = false) else Modifier)
         .pointerInput(enabled, s, min, max) {
             if (!enabled) return@pointerInput
             detectHorizontalDragGestures(

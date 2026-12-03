@@ -378,12 +378,15 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
             catch (e: Exception) { Log.w("AMExport", "Cannot sample GIF size", e); gifFailed = true }
         }
     }
+    val caps = remember { DeviceCapabilities.of(context) }
+    val report by caps.report.collectAsState()
     val videoSettings = settings.getValue(ExportKind.Video)
     var videoSizeFailed by remember { mutableStateOf(false) }
-    val videoBytes by produceState<Long?>(null, kind, scene, videoSettings, hasAudio, phase is Phase.Idle) {
+    val videoBytes by produceState<Long?>(null, kind, scene, videoSettings, hasAudio, phase is Phase.Idle, report) {
         value = null
         videoSizeFailed = false
         if (kind == ExportKind.Video && phase is Phase.Idle) {
+            if (caps.check(videoSettings, scene, hasAudio) is Support.Unsupported) { videoSizeFailed = true; return@produceState }
             try { delay(MeasureDelayMs * 2); value = app.absentmotion.export.measureVideoBytes(engine, scene, videoSettings, context.cacheDir, hasAudio) }
             catch (e: CancellationException) { throw e }
             catch (e: Exception) { Log.w("AMExport", "Cannot sample the video size", e); videoSizeFailed = true }
@@ -438,8 +441,6 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
         onDispose { lifecycle.removeObserver(observer); if (!ExportRun.running) ExportRun.visible = true }
     }
 
-    val caps = remember { DeviceCapabilities.of(context) }
-    val report by caps.report.collectAsState()
     var checking by remember { mutableStateOf(false) }
     var reportTried by remember { mutableStateOf(false) }
     LaunchedEffect(caps) {
@@ -635,19 +636,28 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
                     }
                     if (chosen != ExportKind.Package) exported = scene.withMissing(missing.toSet())
                 }
-                val stageKey = if (chosen in StagedKinds && !DESK) StagedExports.key(exported, s, chosen, frame, listOf(java.io.File(context.filesDir, "effects-added").lastModified(), java.io.File(context.filesDir, "fonts/google").lastModified(), java.io.File(context.filesDir, "fonts/imported").lastModified(), context.getSharedPreferences("settings", 0).getBoolean(app.absentmotion.fonts.FontLibrary.ANDROID_EMOJI, false)).hashCode().toLong()) else null
+                val stageKey = if (chosen in StagedKinds && !DESK) {
+                    val media = withContext(Dispatchers.IO) { StagedExports.mediaVersions(exported) { app.absentmotion.media.fileVersion(context.contentResolver, android.net.Uri.parse(it)) } }
+                    StagedExports.key(exported, s, chosen, frame, listOf(java.io.File(context.filesDir, "effects-added").lastModified(), java.io.File(context.filesDir, "fonts/google").lastModified(), java.io.File(context.filesDir, "fonts/imported").lastModified(), context.getSharedPreferences("settings", 0).getBoolean(app.absentmotion.fonts.FontLibrary.ANDROID_EMOJI, false)).hashCode().toLong(), media)
+                } else null
                 val (stageExt, stageMime) = when (chosen) {
                     ExportKind.Gif -> "gif" to "image/gif"
                     ExportKind.Frame -> ImageKind.Png.ext to ImageKind.Png.mime
                     ExportKind.FrameAs -> s.image.ext to s.image.mime
-                    else -> s.fixedFormat().let { it.container.ext to it.container.mime }
+                    else -> s.fixedFormat(app.absentmotion.platform.platformSdk).let { it.container.ext to it.container.mime }
                 }
                 fun staged() = stageKey?.let { StagedExports.find(context, it, name, stageExt, stageMime) }
                 if (!alsoTemplate && preset == null) staged()?.let { ready ->
-                    outcome = true
-                    val savedWhere = withContext(Dispatchers.IO) { runCatching { StagedExports.savedWhere(ready.file) }.getOrNull() }
-                    phase = Phase.Done(chosen, ExportResult(listOf(ready.uri), ready.mime, savedWhere.orEmpty()), ready, saved = savedWhere != null)
-                    return@launch
+                    val (reuse, checked, savedWhere) = withContext(Dispatchers.IO) {
+                        Triple(StagedExports.reusable(ready.file), StagedExports.checkedBefore(ready.file), runCatching { StagedExports.savedWhere(ready.file, ready.name) { uri ->
+                            runCatching { context.contentResolver.openAssetFileDescriptor(app.absentmotion.platform.Uri.parse(uri), "r")?.close() != null }.getOrDefault(false)
+                        } }.getOrNull())
+                    }
+                    if (reuse) {
+                        outcome = true
+                        phase = Phase.Done(chosen, ExportResult(listOf(ready.uri), ready.mime, savedWhere.orEmpty(), checked), ready, saved = savedWhere != null)
+                        return@launch
+                    }
                 }
                 val stage = stageKey?.let { StagedExports.store(context, it) }
                 activeExporter = when {
@@ -708,12 +718,13 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
                 outcome = true
                 if (background) app.absentmotion.platform.exportDone(result)
                 val ready = staged()
+                ready?.let { withContext(NonCancellable + Dispatchers.IO) { runCatching { StagedExports.markChecked(it.file, result.verification) } } }
                 phase = Phase.Done(chosen, result, ready)
                 if (ready != null && StagedExports.savesByItself(scope.isActive, ExportRun.visible)) withContext(NonCancellable + Dispatchers.IO) {
                     runCatching {
                         val (uri, target) = savedIn(videos.takeIf { chosen == ExportKind.Video || chosen == ExportKind.Gif }, defaultStore) { StagedExports.save(context.applicationContext, ready, it) }
                         val where = target.location("${if (chosen == ExportKind.Video) "Movies" else "Pictures"}/${app.absentmotion.export.AppFolder}")
-                        StagedExports.markSaved(ready.file, where)
+                        StagedExports.markSaved(ready.file, ready.name, uri.toString(), where)
                         uri to where
                     }.onFailure { Log.w("AMExport", "could not save the export that finished out of sight", it) }.getOrNull()
                 }?.let { (uri, where) -> phase = Phase.Done(chosen, ExportResult(listOf(uri), ready.mime, where, result.verification), ready, saved = true) }
@@ -796,6 +807,7 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
                 }
                 val folder = if (done.kind == ExportKind.Video) "Movies" else "Pictures"
                 val where = target.location("$folder/${app.absentmotion.export.AppFolder}")
+                withContext(Dispatchers.IO) { runCatching { StagedExports.markSaved(staged.file, staged.name, uri.toString(), where) } }
                 if (phase === done) phase = Phase.Done(done.kind, ExportResult(listOf(uri), staged.mime, where, done.result.verification), staged, saved = true)
                 app.absentmotion.platform.Toast.makeText(context, context.getString(R.string.compress_saved_to, where), app.absentmotion.platform.Toast.LENGTH_SHORT).show()
             } catch (e: CancellationException) {

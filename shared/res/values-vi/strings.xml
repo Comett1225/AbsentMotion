@@ -177,6 +177,7 @@
     <string name="settings_vibration">Rung</string>
     <string name="settings_scrub_snap">Đầu phát dính vào dấu trang</string>
     <string name="settings_discord_status">Hiển thị trong trạng thái Discord</string>
+    <string name="settings_drag_past_edge">Kéo vượt qua mép màn hình</string>
     <string name="discord_editing_video">Đang chỉnh sửa video</string>
     <string name="settings_emoji">Kiểu emoji</string>
     <string name="settings_emoji_system">Hệ thống</string>
@@ -1197,6 +1198,7 @@
     <string name="menu_convert_to_outline">Chuyển thành đường viền</string>
     <string name="menu_extract_audio">Tách âm thanh</string>
     <string name="menu_mark_beats">Đánh dấu nhịp</string>
+    <string name="menu_remove_all_bookmarks">Xóa tất cả dấu trang</string>
     <string name="menu_no_new_beats">Không tìm thấy nhịp mới</string>
     <string name="menu_beats_not_found">Không thể tìm thấy nhịp</string>
     <plurals name="menu_beats_marked">

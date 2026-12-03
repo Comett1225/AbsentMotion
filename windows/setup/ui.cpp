@@ -335,7 +335,7 @@ private:
     void Logo(float x, float y, float size) {
         float k = size / 108.f;
         brush_->SetColor(Color(0xFF5A36));
-        target_->FillRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(x, y, x + size, y + size), 26.f * k, 26.f * k), brush_);
+        target_->FillRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(x, y, x + size, y + size), 23.76f * k, 23.76f * k), brush_);
         D2D1::Matrix3x2F base = D2D1::Matrix3x2F::Scale(k, k) * D2D1::Matrix3x2F::Translation(x, y);
         target_->SetTransform(D2D1::Matrix3x2F::Rotation((float)spin_, D2D1::Point2F(54.f, 54.f)) * base);
         brush_->SetColor(Color(0xFFFFFF));

@@ -1,6 +1,8 @@
 package app.absentmotion.platform
 
 import app.absentmotion.R
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -253,10 +255,13 @@ fun exportEngine(engine: app.absentmotion.engine.EngineThread): app.absentmotion
 
 fun exportDone(result: app.absentmotion.export.ExportResult) = app.absentmotion.export.DeskExports.saved(result)
 
+const val platformSdk: Int = Int.MAX_VALUE
+
 object PlatformFeatures {
     const val desktop = true
     const val ai = true
     val aiFaces = app.absentmotion.desk.DeskOs.mac
+    val dragPastEdge = app.absentmotion.desk.DeskOs.mac || app.absentmotion.desk.DeskOs.windows
     const val camera = true
     const val tools = true
     const val userFiles = true
@@ -283,6 +288,15 @@ fun systemDarkLive(): Boolean {
 
 fun Modifier.resizeCursor(horizontal: Boolean = true): Modifier =
     pointerHoverIcon(androidx.compose.ui.input.pointer.PointerIcon(java.awt.Cursor(if (horizontal) java.awt.Cursor.E_RESIZE_CURSOR else java.awt.Cursor.N_RESIZE_CURSOR)))
+
+fun dragPastEdgeNow(horizontal: Boolean = true, vertical: Boolean = true) = app.absentmotion.desk.DeskWrap.edges.arm(horizontal, vertical)
+
+fun dragPastEdge(horizontal: Boolean = true, vertical: Boolean = true): Modifier = Modifier.pointerInput(horizontal, vertical) {
+    awaitEachGesture {
+        val down = awaitFirstDown(requireUnconsumed = false, pass = androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+        if (down.type == androidx.compose.ui.input.pointer.PointerType.Mouse) dragPastEdgeNow(horizontal, vertical)
+    }
+}
 
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable

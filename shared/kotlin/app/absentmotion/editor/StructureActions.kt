@@ -442,12 +442,16 @@ internal fun Scene.flattened(layer: Layer): Layer? {
     return moved.copy(node = moved.node.with("parent", null))
 }
 
-internal fun Scene.withWorldLocation(layer: Layer, timeMs: Int, change: (x: Float, y: Float) -> Pair<Float, Float>): Layer {
+private fun Scene.localLocation(layer: Layer, timeMs: Int, change: (x: Float, y: Float) -> Pair<Float, Float>): Pair<Float, Float>? {
     val world = place(layer, timeMs)
     val (x, y) = change(world.x, world.y)
-    val parent = chain(layer).getOrNull(1) ?: return layer.withTransform("location", x, y, layer.location[2])
-    val local = decompose(world.copy(x = x, y = y), place(parent, timeMs)) ?: return layer
-    return layer.withTransform("location", local.x, local.y, layer.location[2])
+    val parent = chain(layer).getOrNull(1) ?: return x to y
+    return decompose(world.copy(x = x, y = y), place(parent, timeMs))?.let { it.x to it.y }
+}
+
+internal fun Scene.withWorldLocation(layer: Layer, timeMs: Int, change: (x: Float, y: Float) -> Pair<Float, Float>): Layer {
+    val (x, y) = localLocation(layer, timeMs, change) ?: return layer
+    return layer.withTransform("location", x, y, layer.location[2])
 }
 
 internal fun Scene.unparentChildrenOf(ids: Set<Long>, atMs: Int? = null): Scene =
@@ -518,8 +522,10 @@ private val NotPlaced = setOf("camera", "light", "audio")
 
 internal fun Scene.movedTogether(ids: Set<Long>, timeMs: Int, aboutX: Float, aboutY: Float, factor: Float, dx: Float, dy: Float): Scene =
     updateAll(layers.filter { l -> l.id in ids && l.kind !in NotPlaced && chain(l).drop(1).none { it.id in ids } }.mapTo(HashSet()) { it.id }, timeMs) { layer ->
-        val placed = withWorldLocation(layer, timeMs) { x, y -> aboutX + (x - aboutX) * factor + dx to aboutY + (y - aboutY) * factor + dy }
-        if (factor == 1f) placed else placed.withTransform("scale", layer.scale[0] * factor, layer.scale[1] * factor)
+        val from = layer.location
+        val (toX, toY) = localLocation(layer, timeMs) { x, y -> aboutX + (x - aboutX) * factor + dx to aboutY + (y - aboutY) * factor + dy } ?: (from[0] to from[1])
+        val moved = layer.copy(node = layer.node.mapTransform("location") { v -> v[0] += toX - from[0]; v[1] += toY - from[1] })
+        if (factor == 1f) moved else moved.copy(node = moved.node.mapTransform("scale") { v -> v[0] *= factor; v[1] *= factor })
     }
 
 suspend fun EditorState.distributeSelection(horizontal: Boolean) {

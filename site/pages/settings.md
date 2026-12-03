@@ -24,6 +24,7 @@ On a computer, Settings is a window with its pages listed on the left. There the
 - **New Layer Length.** How long new layers last: 1 to 10, 15, 20, 25, 30, 45 or 60 seconds. The default is 2.
 - **Vibration.** Small vibrations on the timeline for snaps, long presses and reordering. On by default.
 - **Playhead sticks to bookmarks.** Phones and tablets, off by default. Turn it on and the playhead stops on each bookmark it passes while you drag the timeline.
+- **Drag past the screen edge.** Computers (Mac and Windows), on by default. While you drag a value, such as an effect slider or the Move pad, the pointer comes back on the other side of the screen when it reaches an edge, so the value keeps changing.
 - **Transition button in preview.** Off by default. The round button that adds a transition normally sits at the bottom right of the timeline area. Turn this on to have it at the bottom left of the preview instead. See [Transitions and animations](@animations).
 - **Emoji Style.** **SYSTEM** (your phone's emoji, the default) or **ANDROID** (the emoji font that comes with the app, the same on every phone).
 

@@ -317,6 +317,7 @@ fun EditorState.pasteEffectsOnChosen(): Pair<Int, Int> {
 
 private var copiedLayers: List<Layer> = emptyList()
 private var copiedMedia: List<MediaDeclaration> = emptyList()
+private var copiedFrame: Pair<Int, Int>? = null
 
 val EditorState.canPaste: Boolean get() = copiedLayers.isNotEmpty()
 val EditorState.pasteCount: Int get() = copiedLayers.size
@@ -333,6 +334,7 @@ val EditorState.chosenLayers: List<Layer>
 fun EditorState.copySelected() {
     copiedLayers = scene.layersToCopy(chosenLayers.map { it.id }.toSet())
     copiedMedia = scene.media
+    copiedFrame = scene.width to scene.height
     app.absentmotion.platform.markLayerCopy()
 }
 
@@ -365,12 +367,27 @@ fun EditorState.deleteChosen() {
 }
 
 fun EditorState.pasteLayer() {
-    val copies = copyLayers(copiedLayers, timeMs, move = scene::movedClip)
+    val copies = scene.pastedCopies(copiedLayers, copiedFrame, timeMs)
     if (copies.isEmpty()) return
     val wanted = copies.flatMap { it.node.mediaUris() }.toSet()
     edit { s -> copies.fold(copiedMedia.filter { it.uri in wanted }.fold(s) { acc, media -> acc.withMedia(media) }) { acc, layer -> acc.add(layer) } }
     MultiSelect.clear()
     deselectLayer()
+}
+
+internal fun Scene.pastedCopies(layers: List<Layer>, from: Pair<Int, Int>?, timeMs: Int): List<Layer> {
+    val copies = copyLayers(layers, timeMs, move = ::movedClip)
+    val (w, h) = from ?: return copies
+    if (w <= 0 || h <= 0 || w == width && h == height) return copies
+    val placed = copies.filter { it.node["parent"] == null && it.kind != "audio" }
+    if (placed.isEmpty()) return copies
+    fun middle(values: List<Float>, size: Int) = values.map { it.coerceIn(0f, size.toFloat()) }.let { (it.min() + it.max()) / 2f }
+    val x = middle(placed.map { it.location[0] }, w)
+    val y = middle(placed.map { it.location[1] }, h)
+    val dx = x * width / w - x
+    val dy = y * height / h - y
+    val ids = placed.mapTo(HashSet()) { it.id }
+    return copies.map { if (it.id in ids) it.copy(node = it.node.mapTransform("location") { v -> v[0] += dx; v[1] += dy }) else it }
 }
 
 fun EditorState.changeSettings(width: Int, height: Int, fps: Int, bgColor: Int) =

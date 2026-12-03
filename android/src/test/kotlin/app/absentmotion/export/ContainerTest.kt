@@ -102,6 +102,45 @@ class ContainerTest {
         }
     }
 
+    private fun cuesOf(seconds: Int, audioFirstUs: Long): List<Pair<Long, Long>> {
+        val file = File.createTempFile("cues", ".mkv")
+        try {
+            RandomAccessFile(file, "rw").use { raf ->
+                val writer = MatroskaWriter(raf.channel)
+                writer.start(listOf(
+                    MatroskaWriter.Track(true, "V_MPEG4/ISO/AVC", byteArrayOf(1, 2, 3), 320, 240, frameDurationNs(30)),
+                    MatroskaWriter.Track(false, "A_AAC", byteArrayOf(0x12, 0x10), sampleRate = 44100.0, channels = 2),
+                ))
+                for (k in 0 until seconds * 30) {
+                    writer.write(1, ByteArray(20), audioFirstUs + k * 1_000_000L / 30, true)
+                    writer.write(0, ByteArray(100) { k.toByte() }, k * 1_000_000L / 30, k % 30 == 0)
+                }
+                writer.finish()
+            }
+            val r = Reader(file.readBytes())
+            val header = r.element(0)
+            val segment = r.element((header.dataStart + header.size).toInt())
+            val top = r.children(segment)
+            val clusters = top.filter { it.id == 0x1F43B675L }.map { (it.start - segment.dataStart).toLong() }
+            val cues = top.firstOrNull { it.id == 0x1C53BB6BL } ?: return emptyList()
+            return r.children(cues).map { cue ->
+                val (time, position) = r.children(cue)
+                val (track, cluster) = r.children(position)
+                assertTrue(r.uint(cluster) in clusters)
+                assertEquals(1L, r.uint(track))
+                r.uint(time) to r.uint(cluster)
+            }
+        } finally {
+            file.delete()
+        }
+    }
+
+    @Test fun matroskaCuesTheFirstVideoKeyframeWhenSoundComesFirst() {
+        assertEquals(listOf(0L), cuesOf(1, 0).map { it.first })
+        assertEquals(listOf(0L), cuesOf(1, -46_000).map { it.first })
+        assertEquals(listOf(0L, 1000L, 2000L), cuesOf(3, 0).map { it.first })
+    }
+
     @Test fun annexBBecomesLengthPrefixed() {
         val annexB = hex("00000001674201" + "000001" + "68ce" + "00000001" + "65888000")
         assertEquals(listOf("674201", "68ce", "65888000"), NalUnits.split(annexB).map { it.joinToString("") { b -> "%02x".format(b) } })
@@ -230,6 +269,18 @@ class ContainerTest {
         assertEquals(txt(R.string.export_problem_android, "Ogg", "Opus", "10"), audioFormatProblem(AudioFormat.Ogg, 28))
         assertNull(audioFormatProblem(AudioFormat.Ogg, 29))
         assertNull(audioFormatProblem(AudioFormat.Flac, 28))
+    }
+
+    @Test fun av1InMp4IsMovedToAContainerThisAndroidCanWrite() {
+        val av1 = ExportSettings(1080, 30, Codec.Av1)
+        val fixed = av1.fixedFormat(30)
+        assertTrue(fixed.container == Container.WebM || fixed.container == Container.Mkv)
+        assertNull(formatProblem(fixed, hasAudio = true, sdk = 30))
+        assertEquals(txt(R.string.export_problem_android, "MP4", "APV", "16"), formatProblem(ExportSettings(1080, 30, Codec.Apv).fixedFormat(30), hasAudio = false, sdk = 30))
+        val sdk = app.absentmotion.platform.platformSdk
+        assertEquals(av1.fixedFormat(sdk).container.mime, ExportKind.Video.outputMime(av1))
+        assertEquals(sdk >= 34, ExportKind.Video.outputMime(av1) == Container.Mp4.mime)
+        assertEquals("video.sampled.Av1.${av1.fixedFormat(sdk).container.name}", ExportSizes.key(ExportKind.Video, av1, true))
     }
 
     @Test fun losslessWebpIsOnlyOfferedWhereItIsReallyLossless() {

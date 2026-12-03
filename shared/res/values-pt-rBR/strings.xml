@@ -177,6 +177,7 @@
     <string name="settings_vibration">Vibração</string>
     <string name="settings_scrub_snap">Cursor de reprodução gruda nos marcadores</string>
     <string name="settings_discord_status">Mostrar no status do Discord</string>
+    <string name="settings_drag_past_edge">Arrastar além da borda da tela</string>
     <string name="discord_editing_video">Editando um vídeo</string>
     <string name="settings_emoji">Estilo de emoji</string>
     <string name="settings_emoji_system">Sistema</string>
@@ -1225,6 +1226,7 @@
     <string name="menu_convert_to_outline">Converter em contorno</string>
     <string name="menu_extract_audio">Extrair áudio</string>
     <string name="menu_mark_beats">Marcar batidas</string>
+    <string name="menu_remove_all_bookmarks">Remover todos os marcadores</string>
     <string name="menu_no_new_beats">Nenhuma nova batida encontrada</string>
     <string name="menu_beats_not_found">Não foi possível encontrar as batidas</string>
     <plurals name="menu_beats_marked">

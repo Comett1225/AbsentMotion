@@ -86,6 +86,8 @@ import app.absentmotion.fonts.FontName
 import app.absentmotion.platform.LocalContext
 import app.absentmotion.ui.editor.panels.ThinSlider
 import app.absentmotion.ui.editor.panels.ThinSwitch
+import app.absentmotion.ui.editor.panels.TypedValue
+import app.absentmotion.editor.KeypadField
 import app.absentmotion.ui.editor.panels.buttonLabel
 import app.absentmotion.ui.editor.panels.colourText
 import app.absentmotion.ui.theme.Am
@@ -357,7 +359,7 @@ private fun SetupScreen(
                 Icon(ChromeIcons.ChevronRight, null, Modifier.size(24.dp), tint = Am.OnDark)
             }
             Line(stringResource(R.string.caption_size)) {
-                Steps(style.sizePercent, 50..200, 10, "${style.sizePercent}%") { onStyle(style.copy(sizePercent = it)) }
+                Steps(style.sizePercent, 50..200, 10, "${style.sizePercent}%", "%") { onStyle(style.copy(sizePercent = it)) }
             }
             CaptionColours(stringResource(R.string.color), style.color, { onStyle(style.copy(color = it)) }) {
                 state.fullColor = FullColor(style.color) { color, _ -> onStyle(style.copy(color = color)) }
@@ -531,12 +533,14 @@ internal fun Choices(options: List<String>, chosen: Int, onChoose: (Int) -> Unit
 }
 
 @Composable
-internal fun Steps(value: Int, range: IntRange, step: Int, text: String, onChange: (Int) -> Unit) {
+internal fun Steps(value: Int, range: IntRange, step: Int, text: String, unit: String = "", onChange: (Int) -> Unit) {
     ThinSlider(
         value.toFloat(), { onChange((it / step).roundToInt() * step) }, Modifier.width(180.dp),
         valueRange = range.first.toFloat()..range.last.toFloat(), inactive = Am.Field,
     )
-    Text(text, Modifier.width(44.dp), color = Am.OnDark, fontSize = 14.sp, maxLines = 1, textAlign = TextAlign.End)
+    TypedValue(KeypadField("", value.toFloat(), unit, range.first.toFloat(), range.last.toFloat()), Modifier.width(44.dp), onDone = { onChange(it.roundToInt().coerceIn(range)) }) {
+        Text(text, Modifier.fillMaxWidth(), color = Am.OnDark, fontSize = 14.sp, maxLines = 1, textAlign = TextAlign.End)
+    }
 }
 
 @Composable

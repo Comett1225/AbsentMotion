@@ -892,6 +892,22 @@ two screenshots.
 - "Fleabane With Black Background" by Tfbybyhf, own work, CC0 1.0,
   https://commons.wikimedia.org/wiki/File:Fleabane_With_Black_Background.jpg
 
+The thumbnails and large pictures (`*.hero.avif`) of Broken Glass, Stabilizer and Warm Glow are rendered by the same
+script from the three pictures below, also from Wikimedia Commons, under Creative Commons Attribution licences, so they
+are credited here. The licence of each was checked on 2026-12-03 on the file's Commons page and in its metadata; the
+script accepts a CC BY picture only when `tools/effect_showcase.json` records its credit. Each was cropped and scaled and
+the effect applied; the pictures themselves are not in the repository or the app.
+
+- "2021-10-10 Pepper" (Pepper&Carrot) by David Revoy, www.peppercarrot.com, CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/), https://commons.wikimedia.org/wiki/File:2021-10-10_Pepper_by-David-Revoy.jpg;
+  cropped and scaled; effect applied (Broken Glass).
+- "Big.Buck.Bunny.-.Landscape", a still of the film "Big Buck Bunny", (c) copyright 2008, Blender Foundation,
+  www.bigbuckbunny.org (screenshot by Church of emacs), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/),
+  https://commons.wikimedia.org/wiki/File:Big.Buck.Bunny.-.Landscape.png; cropped and scaled; effect applied (Stabilizer).
+- "2023-11-22 Cozy" (Pepper&Carrot) by David Revoy, www.peppercarrot.com, CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/), https://commons.wikimedia.org/wiki/File:2023-11-22_Cozy_by-David-Revoy.jpg;
+  cropped and scaled; effect applied (Warm Glow).
+
 ---
 
 ## 5. Appendix: licence texts

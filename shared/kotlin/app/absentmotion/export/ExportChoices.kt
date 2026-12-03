@@ -119,7 +119,7 @@ fun betterChoice(s: ExportSettings, support: Support, check: (ExportSettings) ->
     val sides = listOf(s.shortSide) + VideoResolutions.map { it.shortSide }.filter { it < s.shortSide }
     return sides.asSequence()
         .flatMap { side -> codecs.asSequence().map { s.copy(shortSide = side, codec = it) } }
-        .map { if (it.codec in videoCodecsFor(it.container)) it.fitAudio() else it.fixedFormat() }
+        .map { if (it.codec in videoCodecsFor(it.container)) it.fitAudio() else it.fixedFormat(app.absentmotion.platform.platformSdk) }
         .firstOrNull { it != s && check(it) is Support.Supported }
 }
 

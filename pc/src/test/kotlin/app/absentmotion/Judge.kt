@@ -317,7 +317,7 @@ object FfmpegJudge : MediaEngine {
         return null
     }
 
-    override fun gifVideo(plan: GifPlan, alive: () -> Boolean) {
+    override fun gifVideo(plan: GifPlan, alive: () -> Boolean): GifPlan {
         val encoder = if ("libx264" in DeskEncoders.available) listOf("-c:v", "libx264")
             else DeskEncoders.video(Codec.H264).firstOrNull { DeskEncoders.works(it, ExportSettings(minOf(plan.width, plan.height), 30), plan.width, plan.height) }?.let { listOf("-c:v", it, "-b:v", "20M") } ?: listOf("-c:v", "libx264")
         fun encode(file: File, mask: Boolean) {
@@ -334,6 +334,7 @@ object FfmpegJudge : MediaEngine {
         }
         encode(plan.colour, false)
         plan.matte?.let { encode(it, true) }
+        return plan
     }
 
     override fun steadyFrames(file: File, start: String, length: String, rate: String, width: Int, height: Int): MediaStream {

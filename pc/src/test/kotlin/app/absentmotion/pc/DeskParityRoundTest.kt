@@ -597,7 +597,9 @@ class DeskParityRoundTest {
             settle(600)
             onNode(hasText("30º") and hasClickAction()).performMouseInput { click() }
             settle()
-            assertNull(editor.keypad)
+            assertNotNull(editor.keypad)
+            runOnIdle { editor.keypad = null }
+            settle()
             onNode(hasText("30º") and hasClickAction()).performMouseInput { doubleClick() }
             settle()
             assertNotNull(editor.keypad)

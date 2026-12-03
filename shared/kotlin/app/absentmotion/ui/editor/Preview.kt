@@ -297,6 +297,7 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
                 val from = last
                 if (from == null) {
                     if (event.type != PointerEventType.Press || !event.buttons.isTertiaryPressed) continue
+                    app.absentmotion.platform.dragPastEdgeNow()
                     last = change.position
                     state.zoomShown++
                 } else if (event.buttons.isTertiaryPressed) {

@@ -71,4 +71,57 @@ class BackdropEffectsTest {
                 listOf(8, 32, 63, 94).map { image.getRGB(it, 50) })
         }
     }
+
+    @Test fun aSeeThroughLayerCopyingTheBackgroundLeavesItAsItWas() {
+        val scene = Scene.parse(
+            """<scene width="100" height="100" fps="30" totalTime="1000" bgcolor="#00000000">
+            <shape id="1" startTime="0" endTime="1000" fillType="color" s=".rect"><transform><location value="50,50,0"/></transform>
+            <property name="size" type="vec2" value="50,50"/><fillColor value="#ffff0000"/></shape>
+            <shape id="2" startTime="0" endTime="1000" fillType="color" s=".rect"><transform><location value="50,50,0"/></transform>
+            <property name="size" type="vec2" value="20,20"/><fillColor value="#80ffffff"/>
+            <effect id="absent.backdrop"><property name="mask" type="bool" value="true"/><property name="spill" type="bool" value="true"/></effect>
+            </shape></scene>"""
+        )
+        DesktopEngine(root.resolve("shared/assets"), root).use { engine ->
+            engine.setScene(scene, null)
+            val pixel = engine.render(0, 100, 100).getRGB(50, 50)
+            assertEquals("alpha", 255, pixel ushr 24)
+            assertEquals("red", 255.0, (pixel shr 16 and 255).toDouble(), 2.0)
+            assertEquals("green", 0.0, (pixel shr 8 and 255).toDouble(), 2.0)
+        }
+    }
+
+    @Test fun aBlurredCopyOfTheBackgroundFadesIntoThePictureWithoutARim() {
+        val scene = Scene.parse(
+            """<scene width="720" height="720" fps="30" totalTime="1000" bgcolor="#ff808080">
+            <shape id="1" startTime="0" endTime="1000" fillType="color" s=".rect"><transform><location value="360,360,0"/></transform>
+            <property name="size" type="vec2" value="200,150"/><fillColor value="#ffffffff"/>
+            <effect id="absent.backdrop"><property name="mask" type="bool" value="true"/><property name="spill" type="bool" value="true"/></effect>
+            <effect id="absent.blur"><property name="radius" type="float" value="20"/></effect>
+            </shape></scene>"""
+        )
+        DesktopEngine(root.resolve("shared/assets"), root).use { engine ->
+            engine.setScene(scene, null)
+            val image = engine.render(0, 720, 720)
+            assertEquals(listOf(0xff808080, 0xff808080, 0xff808080).map { it.toInt() }, listOf(160, 165, 360).map { image.getRGB(it, 360) })
+        }
+    }
+
+    @Test fun aCopyThatReachesOutsideOverHalfSeeThroughFootageKeepsItsAlpha() {
+        val scene = Scene.parse(
+            """<scene width="100" height="100" fps="30" totalTime="1000" bgcolor="#00000000">
+            <shape id="1" startTime="0" endTime="1000" fillType="color" s=".rect"><transform><location value="50,50,0"/></transform>
+            <property name="size" type="vec2" value="50,50"/><fillColor value="#80ff0000"/></shape>
+            <shape id="2" startTime="0" endTime="1000" fillType="color" s=".rect"><transform><location value="50,50,0"/></transform>
+            <property name="size" type="vec2" value="20,20"/><fillColor value="#ffffffff"/>
+            <effect id="absent.backdrop"><property name="mask" type="bool" value="true"/><property name="spill" type="bool" value="true"/></effect>
+            </shape></scene>"""
+        )
+        DesktopEngine(root.resolve("shared/assets"), root).use { engine ->
+            engine.setScene(scene, null)
+            val pixel = engine.render(0, 100, 100).getRGB(50, 50)
+            assertEquals("alpha", 128.0, (pixel ushr 24).toDouble(), 2.0)
+            assertEquals("red", 255.0, (pixel shr 16 and 255).toDouble(), 2.0)
+        }
+    }
 }

@@ -25,6 +25,7 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -34,7 +35,6 @@ import java.io.FileOutputStream
 import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
@@ -204,6 +204,16 @@ private suspend fun encode(
     fun fail(t: Throwable) { failure.compareAndSet(null, t); stop.set(true) }
     val pcm = audio != null && s.audio.codec == AudioCodec.Pcm
     val picture = if (ffampWritesMov(s, audio != null, PlatformFeatures.ffamp)) File.createTempFile("export", ".mp4") else null
+    picture?.takeIf { sample == null }?.let { scratch ->
+        val needed = movScratchBytes(scene, s, width, height, pcm)
+        val space = exportSpaceAt(scratch.absoluteFile.parentFile!!)
+        if (space.availableBytes?.let { it < needed + MinFreeBytes } == true) {
+            scratch.delete()
+            encoder.release()
+            throw StorageFullException(space, fileBytes = needed)
+        }
+    }
+    val drawnShare = if (picture != null) MovDrawnShare else 0.98f
     val pictureFile = picture?.let { RandomAccessFile(it, "rw") }
     val mux = try { Mux(openSink(if (picture != null) Container.Mp4 else s.container, pictureFile?.fd ?: out, s.fps, fixedBt601(encoder.codecInfo), if (turn) 90 else 0), if (audio != null && !pcm) 2 else 1, MuxBudgetBytes, stop::get, ::fail) }
         catch (t: Throwable) { encoder.release(); pictureFile?.close(); picture?.delete(); throw t }
@@ -221,7 +231,7 @@ private suspend fun encode(
             val sound = s.audio
             val coder = createAudioEncoder(sound).also { audioEncoder = it }
             val aac = sound.codec == AudioCodec.Aac
-            val delay = AtomicInteger(if (aac) aacDelayFrames(null) else OpusLookaheadFrames)
+            val delay = EncoderDelay(if (aac) aacDelayFrames(null) else OpusLookaheadFrames, settled = !aac)
             val totalUs = (scene.totalTime + 1) * 1000L
             worker("audio-out") { drain(coder, mux, stop, 0, delay.takeIf { aac }, totalUs, rate = sound.effectiveRate, zeroStart = !aac) }
             worker("audio-in") { feedAudio(coder, audio, totalUs, stop, delay, sound.effectiveRate, sound.channels) }
@@ -245,7 +255,7 @@ private suspend fun encode(
                     draw(k, (BASE_US + i * 1_000_000L / s.fps) * 1000)
                     spent[0] += System.nanoTime() - drawing
                     if (sample == null && (k == 0 || k == frames / 2)) look(k)
-                    progress((i + 1f) / count * 0.98f)
+                    progress((i + 1f) / count * drawnShare)
                     if (i % 30 == 0) checkStorage()
                     pauseMs().takeIf { it > 0 }?.let { delay(it) }
                 }
@@ -312,7 +322,7 @@ private suspend fun encode(
         runInterruptible(Dispatchers.IO) { workers.forEach { it.join() } }
         failure.get()?.let { throw it }
         mux.finish()
-        if (picture != null) writeMov(picture, audio.takeIf { pcm }, s, (scene.totalTime + 1) * 1000L, out, checkStorage)
+        if (picture != null) writeMov(picture, audio.takeIf { pcm }, s, (scene.totalTime + 1) * 1000L, out, checkStorage) { progress(MovDrawnShare + it * (1f - MovDrawnShare)) }
         else if (s.container == Container.Mov) markQuickTime(out)
     } finally {
         withContext(NonCancellable + Dispatchers.IO) {
@@ -333,19 +343,38 @@ private suspend fun encode(
 internal fun ffampWritesMov(s: ExportSettings, hasAudio: Boolean, ffamp: Boolean): Boolean =
     hasAudio && s.audio.codec == AudioCodec.Pcm || s.container == Container.Mov && ffamp
 
-private suspend fun writeMov(picture: File, pcm: AudioMix?, s: ExportSettings, totalUs: Long, out: FileDescriptor, checkStorage: () -> Unit) {
+internal const val MovDrawnShare = 0.9f
+private const val CopyChunkBytes = 8L shl 20
+
+internal fun movScratchBytes(scene: Scene, s: ExportSettings, width: Int, height: Int, pcm: Boolean): Long =
+    2 * ((videoBitrate(width, height, s) / 8.0 * (scene.totalTime + 1) / 1000.0).toLong() + audioTrackBytes(scene, s, pcm))
+
+internal fun movStep(done: Double, sound: Boolean): Float = if (sound) 0.3f + 0.5f * done.toFloat() else 0.8f * done.toFloat()
+
+private suspend fun writeMov(picture: File, pcm: AudioMix?, s: ExportSettings, totalUs: Long, out: FileDescriptor, checkStorage: () -> Unit, progress: (Float) -> Unit) {
     val sound = File.createTempFile("export", ".wav")
     val joined = File(sound.path.removeSuffix(".wav") + ".mov")
+    val job = currentCoroutineContext().job
     try {
-        if (pcm != null) RandomAccessFile(sound, "rw").use { exportAudio(s.copy(audioFormat = AudioFormat.Wav16), totalUs, pcm, it.fd, checkStorage) {} }
+        if (pcm != null) RandomAccessFile(sound, "rw").use { exportAudio(s.copy(audioFormat = AudioFormat.Wav16), totalUs, pcm, it.fd, checkStorage) { done -> progress(0.3f * done) } }
         withContext(Dispatchers.IO) {
-            val problem = if (pcm != null) app.absentmotion.ffamp.FfampNative.merge(picture.path, sound.path, joined.path)
-                else app.absentmotion.ffamp.FfampNative.rewrap(picture.path, joined.path)
+            val step = java.util.function.DoublePredicate { done -> progress(movStep(done, pcm != null)); job.isActive }
+            val problem = if (pcm != null) app.absentmotion.ffamp.FfampNative.merge(picture.path, sound.path, joined.path, step)
+                else app.absentmotion.ffamp.FfampNative.rewrap(picture.path, joined.path, step)
+            job.ensureActive()
             problem?.let { throw ExportError(txt(R.string.library_text_value, it)) }
+            RandomAccessFile(picture, "rw").use { it.setLength(0) }
+            sound.delete()
             FileInputStream(joined).channel.use { input ->
                 val target = FileOutputStream(out).channel
+                val size = input.size()
                 var done = 0L
-                while (done < input.size()) done += input.transferTo(done, input.size() - done, target).also { if (it <= 0) throw java.io.IOException("copy stalled") }
+                while (done < size) {
+                    job.ensureActive()
+                    checkStorage()
+                    done += input.transferTo(done, minOf(CopyChunkBytes, size - done), target).also { if (it <= 0) throw java.io.IOException("copy stalled") }
+                    progress(0.8f + 0.2f * done / size)
+                }
             }
         }
     } finally {
@@ -357,7 +386,7 @@ private suspend fun writeMov(picture: File, pcm: AudioMix?, s: ExportSettings, t
 internal fun fixedBt601(info: MediaCodecInfo): Boolean = Build.VERSION.SDK_INT <= 30 && !info.hardware
 
 internal fun drain(codec: MediaCodec, mux: Mux, stop: AtomicBoolean, ptsShift: Long,
-                  audioDelay: AtomicInteger? = null, totalUs: Long = Long.MAX_VALUE, trace: Boolean = false, rate: Int = ExportAudio.SAMPLE_RATE,
+                  audioDelay: EncoderDelay? = null, totalUs: Long = Long.MAX_VALUE, trace: Boolean = false, rate: Int = ExportAudio.SAMPLE_RATE,
                   zeroStart: Boolean = false, videoCrop: Pair<Int, Int>? = null) {
     var shift = ptsShift
     var first = !zeroStart
@@ -379,7 +408,7 @@ internal fun drain(codec: MediaCodec, mux: Mux, stop: AtomicBoolean, ptsShift: L
                 }
                 if (audioDelay != null) {
                     val frames = aacDelayFrames(format.intOr(MediaFormat.KEY_ENCODER_DELAY, -1))
-                    audioDelay.set(frames)
+                    audioDelay.found(frames)
                     audioTime?.delayFrames = frames
                     if (trace) android.util.Log.i("AMAac", "delay=$frames format=$format")
                     shift = frames * 1_000_000L / rate
@@ -419,7 +448,7 @@ internal fun drain(codec: MediaCodec, mux: Mux, stop: AtomicBoolean, ptsShift: L
     }
 }
 
-internal fun feedAudio(codec: MediaCodec, mix: AudioMix, totalUs: Long, stop: AtomicBoolean, delay: AtomicInteger,
+internal fun feedAudio(codec: MediaCodec, mix: AudioMix, totalUs: Long, stop: AtomicBoolean, delay: EncoderDelay,
                        rate: Int = ExportAudio.SAMPLE_RATE, channels: Int = ExportAudio.CHANNELS, onFed: (Long) -> Unit = {}) {
     val totalFrames = totalUs * rate / 1_000_000
     var fed = 0L
@@ -437,14 +466,18 @@ internal fun feedAudio(codec: MediaCodec, mix: AudioMix, totalUs: Long, stop: At
         }
         return 0
     }
-    while (fed < aacInputFrames(totalUs, delay.get(), rate) && !stop.get()) {
-        val want = minOf(rate / 2L, aacInputFrames(totalUs, delay.get(), rate) - fed).toInt()
-        val real = minOf(want.toLong(), (totalFrames - fed).coerceAtLeast(0)).toInt()
-        val pcm = if (real == 0) ShortArray(want * channels)
-            else toChannels(mix(fed * 1_000_000 / rate, (fed + real) * 1_000_000 / rate), channels).copyOf(want * channels)
-        var offset = 0
-        while (offset < pcm.size && !stop.get()) offset += queue(0, pcm, offset)
+    fun feedAll() {
+        while (fed < aacInputFrames(totalUs, delay.get(), rate) && !stop.get()) {
+            val want = minOf(rate / 2L, aacInputFrames(totalUs, delay.get(), rate) - fed).toInt()
+            val real = minOf(want.toLong(), (totalFrames - fed).coerceAtLeast(0)).toInt()
+            val pcm = if (real == 0) ShortArray(want * channels)
+                else toChannels(mix(fed * 1_000_000 / rate, (fed + real) * 1_000_000 / rate), channels).copyOf(want * channels)
+            var offset = 0
+            while (offset < pcm.size && !stop.get()) offset += queue(0, pcm, offset)
+        }
     }
+    feedAll()
+    if (delay.await(stop)) feedAll()
     queue(MediaCodec.BUFFER_FLAG_END_OF_STREAM, ShortArray(0), 0)
 }
 
@@ -479,7 +512,7 @@ internal fun startEncoder(format: MediaFormat, label: String): MediaCodec {
 internal fun exportAacForTest(file: File, totalUs: Long) {
     val stop = AtomicBoolean()
     val failure = AtomicReference<Throwable>()
-    val delay = AtomicInteger(aacDelayFrames(null))
+    val delay = EncoderDelay(aacDelayFrames(null))
     val codec = createAudioEncoder(AudioSettings())
     val mux = try { Mux(MuxerSink(file.path), 1) { failure.compareAndSet(null, it); stop.set(true) } }
         catch (t: Throwable) { codec.stop(); codec.release(); throw t }

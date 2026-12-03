@@ -17,6 +17,7 @@
 
 namespace absent {
 FILE* openFile(const std::string& path, const char* mode);
+void removeFile(const std::string& path);
 int64_t fileBytes(const std::string& path);
 }
 
@@ -110,6 +111,22 @@ absent::EncodeSpec SpecOf(const std::string& codec, int width, int height, int f
     return spec;
 }
 
+bool SoftwareBackend(const char* name) {
+    const std::string backend = name ? name : "";
+    return backend == "x264" || backend == "x265" || backend == "svt-av1" || backend == "libvpx" || backend == "openapv";
+}
+
+bool ListedSoftware(uint32_t codec) {
+    for (const absent::EncoderInfo& info : absent::encoders()) if (info.kind == absent::Kind::Video && !info.hardware && info.codec == codec) return true;
+    return false;
+}
+
+std::unique_ptr<absent::VideoEncoder> OpenNamed(const absent::EncodeSpec& spec) {
+    auto encoder = absent::VideoEncoder::open(spec);
+    if (encoder && SoftwareBackend(encoder->backend()) != spec.software && (spec.software || ListedSoftware(spec.codec))) return nullptr;
+    return encoder;
+}
+
 struct Export {
     std::string path;
     std::unique_ptr<absent::VideoEncoder> encoder;
@@ -128,7 +145,7 @@ struct Export {
     ~Export() {
         if (sound) fclose(sound);
         writer.reset();
-        if (!done) remove(path.c_str());
+        if (!done) absent::removeFile(path);
     }
 
     bool fail(const std::string& text) {
@@ -202,7 +219,7 @@ struct Sound {
 
     ~Sound() {
         writer.reset();
-        if (!done) remove(path.c_str());
+        if (!done) absent::removeFile(path);
     }
 };
 
@@ -214,7 +231,7 @@ struct Sink {
 
     ~Sink() {
         writer.reset();
-        if (!done) remove(path.c_str());
+        if (!done) absent::removeFile(path);
     }
 };
 
@@ -373,7 +390,10 @@ JNIEXPORT jstring JNICALL JNI(encoders)(JNIEnv* e, jobject) {
 JNIEXPORT jboolean JNICALL JNI(encoderWorks)(JNIEnv* e, jobject, jstring codec, jint width, jint height, jint fps, jint bitrate, jboolean software) {
     absent::EncodeSpec spec = SpecOf(DesktopString(e, codec), width, height, fps, bitrate, fps);
     spec.software = software == JNI_TRUE;
-    return spec.codec && Guarded(false, [&] { return absent::encoderWorks(spec); }) ? JNI_TRUE : JNI_FALSE;
+    return spec.codec && Guarded(false, [&] {
+        if (!OpenNamed(spec)) return false;
+        return absent::encoderWorks(spec);
+    }) ? JNI_TRUE : JNI_FALSE;
 }
 
 JNIEXPORT jlong JNICALL JNI(exportOpen)(JNIEnv* e, jobject, jstring path, jstring codec, jint width, jint height, jint fps, jint bitrate, jint sound, jint soundBitrate, jint rate, jint channels, jstring pcmPath, jboolean software) {
@@ -388,7 +408,7 @@ JNIEXPORT jlong JNICALL JNI(exportOpen)(JNIEnv* e, jobject, jstring path, jstrin
         spec.bgra = true;
         spec.software = software == JNI_TRUE;
         if (!spec.codec) return 0;
-        x.encoder = absent::VideoEncoder::open(spec);
+        x.encoder = OpenNamed(spec);
         x.writer = absent::Writer::open(file);
         if (!x.encoder || !x.writer) return 0;
         absent::TrackSpec picture;
@@ -698,7 +718,7 @@ JNIEXPORT jstring JNICALL JNI(speech)(JNIEnv* e, jobject, jstring input, jstring
     const std::string in = DesktopString(e, input), out = DesktopString(e, output);
     std::string error;
     const bool ok = Guarded(false, [&] { return absent::convertSpeech(in, out, rate, speed, pitch, &error); });
-    if (!ok) remove(out.c_str());
+    if (!ok) absent::removeFile(out);
     return Told(e, ok, error);
 }
 

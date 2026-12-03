@@ -445,7 +445,7 @@ object FfampEngine : MediaEngine {
         if (problem != null) throw fallback()
     }
 
-    private fun software(name: String) = name == "libx264" || name == "libx265"
+    internal fun software(name: String) = name.startsWith("lib")
 
     override fun encoders(): Set<String> = listed
 
@@ -560,11 +560,18 @@ object FfampEngine : MediaEngine {
         return made[0].toInt() to made[1].toInt()
     }
 
-    override fun gifVideo(plan: GifPlan, alive: () -> Boolean) {
+    override fun gifVideo(plan: GifPlan, alive: () -> Boolean): GifPlan {
         val made = FfampNative.gifVideo(plan.source.path, plan.colour.path, plan.matte?.path.orEmpty()) { alive() }
         if (!alive()) throw CancellationException()
         check(made != null && plan.colour.length() > 0 && (plan.matte == null || plan.matte.length() > 0)) { "GIF conversion failed" }
+        return madeGif(plan, made)
     }
+
+    internal fun madeGif(plan: GifPlan, made: DoubleArray): GifPlan = plan.copy(
+        width = made.getOrNull(0)?.toInt()?.takeIf { it > 0 } ?: plan.width,
+        height = made.getOrNull(1)?.toInt()?.takeIf { it > 0 } ?: plan.height,
+        fps = made.getOrNull(2)?.toInt()?.takeIf { it > 0 } ?: plan.fps,
+    )
 
     override fun steadyFrames(file: File, start: String, length: String, rate: String, width: Int, height: Int): MediaStream {
         val frames = Frames(file, width, height, RGB24, false)

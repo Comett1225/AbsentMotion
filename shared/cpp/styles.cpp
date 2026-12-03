@@ -32,6 +32,9 @@
 #include "include/effects/SkGradient.h"
 #include "include/effects/SkImageFilters.h"
 #include "include/effects/SkRuntimeEffect.h"
+#include "src/core/SkCanvasPriv.h"
+#include "src/core/SkDevice.h"
+#include "src/core/SkSpecialImage.h"
 #include "include/pathops/SkPathOps.h"
 #include "depth.h"
 #include "drawing.h"
@@ -41,6 +44,7 @@
 #include "text.h"
 
 namespace am {
+static bool ContentRect(const Layer& l, double timeMs, const SkMatrix& matrix, SkRect* out, bool drawn, bool cropped, size_t before);
 
 thread_local const std::function<void()>* gBreak = nullptr;
 
@@ -1393,7 +1397,8 @@ void DrawContent(SkCanvas* canvas, const std::vector<Layer>& siblings, const Lay
     SkRect effectArea = onPlane ? path.makeTransform(m).getBounds() : scenePath.getBounds();
     SkMatrix effectMatrix = m;
     if (effects && l.kind == "embedScene" && gEffects->wraps && gEffects->wraps(l)) {
-        const SkRect content = DrawnBounds(l, timeMs, m);
+        const auto tiles = std::find_if(l.effects.begin(), l.effects.end(), [](const LayerEffect& e) { return !e.hidden && TilesEffect(e.id); });
+        const SkRect content = DrawnBounds(l, timeMs, m, (size_t)(tiles - l.effects.begin()));
         if (content.isFinite() && !content.isEmpty()) effectArea = content;
     }
     if (effects && l.kind == "model") {
@@ -1636,6 +1641,62 @@ void DrawShuttered(SkCanvas* canvas, const std::vector<Layer>& siblings, const L
         if (steady) return SkVector{0, 0};
         return SiblingMatrix(siblings, l, at((double)to / samples)).mapPoint(middle) - SiblingMatrix(siblings, l, at((double)from / samples)).mapPoint(middle);
     };
+    if (SeesPrevious(siblings, l)) {
+        SkDevice* device = SkCanvasPriv::TopDevice(canvas);
+        SkMatrix fromDevice;
+        Override own = ov;
+        own.shuttered = true;
+        if (steady || !device || !device->localToDevice().invert(&fromDevice)) return DrawOne(canvas, siblings, l, timeMs, pictures, own);
+        const SkMatrix toDevice = device->localToDevice();
+        SkIRect region = SkIRect::MakeWH(device->width(), device->height());
+        const float reach = gEffects->reach && !l.projected && !ShadowOn(l) && !toDevice.hasPerspective() ? gEffects->reach(l, timeMs) : INFINITY;
+        if (std::isfinite(reach)) {
+            SkRect swept = SkRect::MakeEmpty(), drawn;
+            for (int i = 0; i <= samples; i++) {
+                const SkMatrix placed = SiblingMatrix(siblings, l, at((double)i / samples));
+                const float grow = reach * std::max(placed.getMaxScale(), 1.0f) + 2;
+                if (ContentRect(l, at((double)i / samples), placed, &drawn, true, false, SIZE_MAX)) swept.join(drawn.makeOutset(grow, grow));
+            }
+            if (!region.intersect(toDevice.mapRect(swept).roundOut())) return;
+        }
+        const sk_sp<SkSpecialImage> snap = device->snapSpecial(region, true);
+        if (!snap) return DrawOne(canvas, siblings, l, timeMs, pictures, own);
+        const sk_sp<SkImage> back = snap->asImage();
+        SkRect body;
+        const SkRect shown = ContentRect(l, timeMs, SiblingMatrix(siblings, l, timeMs), &body, true, false, SIZE_MAX) ? toDevice.mapRect(body) : SkRect::MakeEmpty();
+        const float spacing = std::clamp(std::min(shown.width(), shown.height()) / 2, 1.0f, 2.0f) / std::max(toDevice.getMaxScale(), 1e-3f);
+        const int64_t budget = std::max<int64_t>(samples, (int64_t)64 * 1920 * 1080 / std::max<int64_t>((int64_t)region.width() * region.height(), 1));
+        const int dense = (int)std::min<int64_t>(std::clamp((int)std::ceil(Reach(siblings, l, timeMs + lead - open / 2, open) / spacing), samples, 256), budget);
+        const SkMatrix local = canvas->getTotalMatrix();
+        canvas->save();
+        canvas->concat(fromDevice);
+        canvas->clipRect(SkRect::Make(region));
+        canvas->setMatrix(local);
+        SkPaint replace;
+        replace.setBlendMode(SkBlendMode::kSrc);
+        canvas->saveLayer(SkCanvas::SaveLayerRec(nullptr, &replace, SkCanvas::kF16ColorType));
+        SkPaint add;
+        add.setBlendMode(SkBlendMode::kPlus);
+        for (int i = 0; i < dense;) {
+            const double when = at((i + 0.5) / dense);
+            int same = 1;
+            while (i + same < dense && at((i + same + 0.5) / dense) == when) same++;
+            const float scale[20] = {1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, (float)same / dense, 0};
+            add.setColorFilter(SkColorFilters::Matrix(scale));
+            canvas->saveLayer(nullptr, &add);
+            canvas->save();
+            canvas->concat(fromDevice);
+            canvas->drawImageRect(back, SkRect::Make(snap->subset()), SkRect::Make(region), SkSamplingOptions(), nullptr, SkCanvas::kStrict_SrcRectConstraint);
+            canvas->restore();
+            DrawOne(canvas, siblings, l, when, pictures, own);
+            canvas->restore();
+            if (gBreak) (*gBreak)();
+            i += same;
+        }
+        canvas->restore();
+        canvas->restore();
+        return;
+    }
     if (l.kind == "embedScene" || HasRepeat(l) || EffectsApply(siblings, l)) {
         canvas->saveLayer(SkCanvas::SaveLayerRec(nullptr, &composite, SkCanvas::kF16ColorType));
         SkPaint add;
@@ -1831,7 +1892,7 @@ void DrawOne(SkCanvas* canvas, const std::vector<Layer>& siblings, const Layer& 
         return;
     }
     ShutterBlur shutter;
-    if (!ov.shuttered && ShutterBlurOf(l, timeMs, &shutter) && !SeesPrevious(siblings, l)) {
+    if (!ov.shuttered && ShutterBlurOf(l, timeMs, &shutter) && !(shutter.fast && SeesPrevious(siblings, l))) {
         DrawShuttered(canvas, siblings, l, timeMs, pictures, ov, shutter);
         return;
     }
@@ -2071,11 +2132,12 @@ static bool CutoutContains(const Layer& l, float t, const SkPath& path, const Sk
     return false;
 }
 
-static bool CropFrame(const Layer& l, float t, SkRect* box) {
-    const bool on = std::any_of(l.effects.begin(), l.effects.end(), [&](const LayerEffect& e) {
+static bool CropFrame(const Layer& l, float t, SkRect* box, size_t before = SIZE_MAX) {
+    const auto end = l.effects.begin() + (ptrdiff_t)std::min(before, l.effects.size());
+    const bool on = std::any_of(l.effects.begin(), end, [&](const LayerEffect& e) {
         return !e.hidden && e.id == "absent.crop" && (e.value("left", t, 0) > 0 || e.value("top", t, 0) > 0 || e.value("right", t, 0) > 0 || e.value("bottom", t, 0) > 0);
     });
-    if (on) *box = CroppedBox(l, t, l.effects.size());
+    if (on) *box = CroppedBox(l, t, before);
     return on;
 }
 
@@ -2117,12 +2179,12 @@ static float DrawnOutset(const Layer& l, float t) {
     return std::isfinite(most) ? most : 0;
 }
 
-static bool ContentRect(const Layer& l, double timeMs, const SkMatrix& matrix, SkRect* out, bool drawn = false, bool cropped = false) {
+static bool ContentRect(const Layer& l, double timeMs, const SkMatrix& matrix, SkRect* out, bool drawn = false, bool cropped = false, size_t before = SIZE_MAX) {
     const float t = l.localTime(timeMs);
     const SkPath shape = ShapePath(l, t);
     if (shape.isEmpty()) return false;
     SkRect crop;
-    const bool cut = cropped && CropFrame(l, t, &crop);
+    const bool cut = cropped && CropFrame(l, t, &crop, before);
     const float grow = drawn ? DrawnOutset(l, t) : 0;
     *out = matrix.mapRect((cut ? crop : shape.getBounds()).makeOutset(grow, grow));
     if (l.kind != "embedScene") return true;
@@ -2134,7 +2196,8 @@ static bool ContentRect(const Layer& l, double timeMs, const SkMatrix& matrix, S
     SkRect child;
     for (const Layer& c : l.inner()) {
         if (innerTime < 0 || !c.activeAt(innerTime) || c.kind == "nullobj" || c.kind == "camera" || c.kind == "light") continue;
-        if (!ContentRect(c, innerTime, SkMatrix::Concat(origin, SiblingMatrix(l.inner(), c, innerTime)), &child, drawn, cropped)) continue;
+        const bool tiled = drawn && gEffects && gEffects->wraps && gEffects->wraps(c);
+        if (!ContentRect(c, innerTime, SkMatrix::Concat(origin, SiblingMatrix(l.inner(), c, innerTime)), &child, drawn, cropped && !tiled)) continue;
         if (c.blending == "mask") {
             if (any && !content.intersect(child)) any = false;
             continue;
@@ -2144,7 +2207,7 @@ static bool ContentRect(const Layer& l, double timeMs, const SkMatrix& matrix, S
         else content = child;
         any = true;
     }
-    if (any && (!cut || content.intersect(*out))) *out = content;
+    if (any && (!(cut || (drawn && l.fixedPrecompose)) || content.intersect(*out))) *out = content;
     return true;
 }
 
@@ -2173,10 +2236,10 @@ static SkRect FrameBounds(const Layer& layer, double timeMs, const SkMatrix& mat
 
 SkRect SelectionBounds(const Layer& layer, double timeMs, const SkMatrix& matrix) { return FrameBounds(layer, timeMs, matrix, true); }
 
-SkRect DrawnBounds(const Layer& layer, double timeMs, const SkMatrix& matrix) {
+SkRect DrawnBounds(const Layer& layer, double timeMs, const SkMatrix& matrix, size_t before) {
     if (matrix.hasPerspective() || layer.kind != "embedScene") return FrameBounds(layer, timeMs, matrix, false);
     SkRect bounds = SkRect::MakeEmpty();
-    ContentRect(layer, timeMs, matrix, &bounds, true);
+    ContentRect(layer, timeMs, matrix, &bounds, true, true, before);
     return bounds;
 }
 

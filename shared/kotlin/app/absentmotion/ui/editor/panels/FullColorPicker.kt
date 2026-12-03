@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -144,13 +145,13 @@ internal fun FullColorPicker(settings: app.absentmotion.library.AppSettings, req
             }
             val sliders: @Composable () -> Unit = {
             if (tab == 0) {
-                SliderRow(hsva.s, listOf(Hsva(hsva.h, 0f, hsva.v, 1f).opaque(), Hsva(hsva.h, 1f, hsva.v, 1f).opaque()), false, "${(hsva.s * 100).roundToInt()}%", { setHsva(hsva.copy(s = it)) }, end) {
+                SliderRow(hsva.s, listOf(Hsva(hsva.h, 0f, hsva.v, 1f).opaque(), Hsva(hsva.h, 1f, hsva.v, 1f).opaque()), false, "${(hsva.s * 100).roundToInt()}%", { setHsva(hsva.copy(s = it)) }, end, 100f, "%") {
                     PanelIcon(PanelIcons.Saturation, Idle, size = 19.dp)
                 }
-                SliderRow(hsva.v, listOf(Color.Black, Hsva(hsva.h, hsva.s, 1f, 1f).opaque()), false, "${(hsva.v * 100).roundToInt()}%", { setHsva(hsva.copy(v = it)) }, end) {
+                SliderRow(hsva.v, listOf(Color.Black, Hsva(hsva.h, hsva.s, 1f, 1f).opaque()), false, "${(hsva.v * 100).roundToInt()}%", { setHsva(hsva.copy(v = it)) }, end, 100f, "%") {
                     PanelIcon(PanelIcons.Brightness, Idle, size = 19.dp)
                 }
-                SliderRow(hsva.a, alphaTrack(hsva.opaque()), true, "${(hsva.a * 100).roundToInt()}%", { setHsva(hsva.copy(a = it)) }, end) {
+                SliderRow(hsva.a, alphaTrack(hsva.opaque()), true, "${(hsva.a * 100).roundToInt()}%", { setHsva(hsva.copy(a = it)) }, end, 100f, "%") {
                     PanelIcon(PanelIcons.Opacity, Idle, size = 19.dp)
                 }
             } else {
@@ -160,10 +161,10 @@ internal fun FullColorPicker(settings: app.absentmotion.library.AppSettings, req
                     val low = (argb or (255 shl 24)) and (255 shl shift).inv()
                     SliderRow(
                         value / 255f, listOf(Color(low), Color(low or (255 shl shift))), false, "$value",
-                        { setArgb((argb and (255 shl shift).inv()) or ((it * 255f).roundToInt() shl shift), true) }, end,
+                        { setArgb((argb and (255 shl shift).inv()) or ((it * 255f).roundToInt() shl shift), true) }, end, 255f,
                     ) { Text(name, color = Idle, fontSize = 20.sp) }
                 }
-                SliderRow((argb ushr 24) / 255f, alphaTrack(Color(argb or (255 shl 24))), true, "${argb ushr 24}", { setArgb((argb and 0xFFFFFF) or ((it * 255f).roundToInt() shl 24), true) }, end) {
+                SliderRow((argb ushr 24) / 255f, alphaTrack(Color(argb or (255 shl 24))), true, "${argb ushr 24}", { setArgb((argb and 0xFFFFFF) or ((it * 255f).roundToInt() shl 24), true) }, end, 255f) {
                     PanelIcon(PanelIcons.Opacity, Idle, size = 19.dp)
                 }
             }
@@ -234,7 +235,10 @@ private fun Wheel(hsva: Hsva, start: Int, argb: Int, onChange: (Hsva) -> Unit, o
             val degrees = Math.toDegrees(atan2(p.y - WHEEL / 2 * u, p.x - WHEEL / 2 * u).toDouble()).toFloat()
             onChange(hsva.copy(h = (degrees + 360f) % 360f))
         }
-        Text("${hsva.h.roundToInt() % 360}°", Modifier.offset(0.dp, 189.px).fillMaxWidth(), color = Am.OnDark, fontSize = 30.sp, textAlign = TextAlign.Center)
+        val hue = (hsva.h.roundToInt() % 360).toFloat()
+        TypedValue(KeypadField("", hue, "°", 0f, 360f), Modifier.offset(0.dp, 189.px).fillMaxWidth().wrapContentWidth(), onDone = { if (it != hue) { onChange(hsva.copy(h = it % 360f)); onEnd() } }) {
+            Text("${hsva.h.roundToInt() % 360}°", color = Am.OnDark, fontSize = 30.sp, textAlign = TextAlign.Center)
+        }
         Box(Modifier.offset(((WHEEL - 197) / 2).px, 405.px)) { ColourCard(start, argb, 197.px, 141.px, onSave) }
         Box(Modifier.offset(0.dp, 560.px)) { HexText(argb, onHex) }
     }
@@ -264,7 +268,7 @@ private fun HexText(argb: Int, onClick: () -> Unit) {
 
 @Composable
 private fun SliderRow(
-    value: Float, track: List<Color>, checkered: Boolean, text: String, onChange: (Float) -> Unit, onEnd: () -> Unit, label: @Composable () -> Unit,
+    value: Float, track: List<Color>, checkered: Boolean, text: String, onChange: (Float) -> Unit, onEnd: () -> Unit, scale: Float, unit: String = "", label: @Composable () -> Unit,
 ) {
     val u = with(LocalDensity.current) { 1.px.toPx() }
     Box(Modifier.fillMaxWidth().height(124.px)) {
@@ -282,7 +286,12 @@ private fun SliderRow(
             }
             DragArea(Modifier.fillMaxSize().sliderSemantics(value, 0f..1f) { onChange(it); onEnd() }, onEnd) { p -> onChange(((p.x - SLIDER_PAD * u) / (SLIDER_SPAN * u)).coerceIn(0f, 1f)) }
         }
-        Box(Modifier.offset(932.px, 0.dp).size(138.px, 124.px), Alignment.CenterEnd) { Text(text, Modifier.padding(end = 9.px), color = Am.OnDark, fontSize = 16.sp, maxLines = 1, softWrap = false) }
+        Box(Modifier.offset(932.px, 0.dp).size(138.px, 124.px), Alignment.CenterEnd) {
+            val shown = (value * scale).roundToInt().toFloat()
+            TypedValue(KeypadField("", shown, unit, 0f, scale), onDone = { if (it != shown) { onChange(it / scale); onEnd() } }) {
+                Text(text, Modifier.padding(end = 9.px), color = Am.OnDark, fontSize = 16.sp, maxLines = 1, softWrap = false)
+            }
+        }
     }
 }
 

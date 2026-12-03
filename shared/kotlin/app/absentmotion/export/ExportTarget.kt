@@ -87,7 +87,7 @@ internal fun exportFolder(mime: String): String = when {
 }
 
 internal fun ExportKind.outputMime(settings: ExportSettings): String = when (this) {
-    ExportKind.Video -> settings.fixedFormat().container.mime
+    ExportKind.Video -> settings.fixedFormat(app.absentmotion.platform.platformSdk).container.mime
     ExportKind.Gif -> "image/gif"
     ExportKind.Audio -> settings.audioFormat.mime
     ExportKind.Frame -> ImageKind.Png.mime

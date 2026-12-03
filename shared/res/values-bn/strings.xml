@@ -177,6 +177,7 @@
     <string name="settings_vibration">ভাইব্রেশন</string>
     <string name="settings_scrub_snap">প্লেহেড বুকমার্কে আটকে যাবে</string>
     <string name="settings_discord_status">Discord স্ট্যাটাসে দেখান</string>
+    <string name="settings_drag_past_edge">স্ক্রিনের কিনারা ছাড়িয়ে টানা</string>
     <string name="discord_editing_video">ভিডিও এডিট করছে</string>
     <string name="settings_emoji">ইমোজি স্টাইল</string>
     <string name="settings_emoji_system">সিস্টেম</string>
@@ -1211,6 +1212,7 @@
     <string name="menu_convert_to_outline">আউটলাইনে রূপান্তর করুন</string>
     <string name="menu_extract_audio">অডিও এক্সট্রাক্ট করুন</string>
     <string name="menu_mark_beats">বিট মার্ক করুন</string>
+    <string name="menu_remove_all_bookmarks">সব বুকমার্ক সরান</string>
     <string name="menu_no_new_beats">নতুন কোনো বিট পাওয়া যায়নি</string>
     <string name="menu_beats_not_found">বিট খুঁজে পাওয়া যায়নি</string>
     <plurals name="menu_beats_marked">

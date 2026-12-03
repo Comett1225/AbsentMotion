@@ -127,12 +127,7 @@ private fun MoviePreview(uri: Uri, active: Boolean) {
 }
 
 private fun play(file: File, show: (ImageBitmap) -> Boolean) {
-    val facts = DeskMedia.probe(file)
-    val w0 = facts["width"]?.toIntOrNull() ?: return
-    val h0 = facts["height"]?.toIntOrNull() ?: return
-    val scale = minOf(1.0, PreviewSide.toDouble() / maxOf(w0, h0))
-    val w = maxOf(2, (w0 * scale).toInt() and 1.inv())
-    val h = maxOf(2, (h0 * scale).toInt() and 1.inv())
+    val (w, h) = playSize(DeskMedia.probe(file), PreviewSide) ?: return
     val stream = app.absentmotion.media.MediaEngine.current.play(file, 0, w, h, true)
     try {
         app.absentmotion.platform.playFrames(stream.input, w, h, show)

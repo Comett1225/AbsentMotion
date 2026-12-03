@@ -177,6 +177,7 @@
     <string name="settings_vibration">การสั่น</string>
     <string name="settings_scrub_snap">หัวอ่านจะติดกับบุ๊กมาร์ก</string>
     <string name="settings_discord_status">แสดงในสถานะ Discord</string>
+    <string name="settings_drag_past_edge">ลากเลยขอบหน้าจอ</string>
     <string name="discord_editing_video">กำลังแก้ไขวิดีโอ</string>
     <string name="settings_emoji">สไตล์อีโมจิ</string>
     <string name="settings_emoji_system">ระบบ</string>
@@ -1197,6 +1198,7 @@
     <string name="menu_convert_to_outline">แปลงเป็นโครงร่าง</string>
     <string name="menu_extract_audio">แยกเสียง</string>
     <string name="menu_mark_beats">ทำเครื่องหมายบีต</string>
+    <string name="menu_remove_all_bookmarks">ลบบุ๊กมาร์กทั้งหมด</string>
     <string name="menu_no_new_beats">ไม่พบบีตใหม่</string>
     <string name="menu_beats_not_found">ไม่พบบีต</string>
     <plurals name="menu_beats_marked">

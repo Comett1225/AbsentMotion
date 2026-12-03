@@ -8,6 +8,9 @@
     "flower": {"commons": "File:Fleabane With Black Background.jpg", "crop": [0.5, 0.5, 0.9]},
     "greenscreen": {"from": "flower", "backdrop": "#00b140", "cut": [0.12, 0.3]},
     "darkscreen": {"from": "flower", "backdrop": "#262626", "cut": [0.12, 0.3]},
+    "pepper": {"commons": "File:2021-10-10 Pepper by-David-Revoy.jpg", "crop": [0.42, 0.5, 0.85], "credit": "David Revoy, CC BY 4.0"},
+    "cozy": {"commons": "File:2023-11-22 Cozy by-David-Revoy.jpg", "crop": [0.56, 0.5, 1.0], "credit": "David Revoy, CC BY 4.0"},
+    "meadow": {"commons": "File:Big.Buck.Bunny.-.Landscape.png", "crop": [0.3, 0.5, 1.0], "credit": "(c) copyright Blender Foundation | www.bigbuckbunny.org, CC BY 3.0"},
     "grid": {"grid": 32}
   },
   "effects": {
@@ -247,6 +250,9 @@
     "contourstrips": {"photo": "portrait", "params": {"count": 24, "height": 2.5, "thickness": 0.4}},
     "ominodiffusion": {"photo": "portrait", "params": {"palette": 7, "steps": 30, "weight": 1.2}},
     "glowscan": {"photo": "landscape", "params": {"threshold": [0.25, 0.75]}, "animate": 16},
-    "ribbon": {"photo": "colour", "params": {"phase": [0, 3], "magnitude": 0.5, "width": 0.8, "tintAmount": 0.6}, "animate": 16}
+    "ribbon": {"photo": "colour", "params": {"phase": [0, 3], "magnitude": 0.5, "width": 0.8, "tintAmount": 0.6}, "animate": 16},
+    "brokenglass": {"photo": "pepper"},
+    "stabilizer": {"photo": "meadow", "half": 240, "keys": [[-26, 0], [-28, -6], [-23, 10], [-22, 8], [-6, 7], [8, -1], [6, 3], [16, -1], [20, 9], [19, -2], [25, -7], [28, 2], [14, -5], [7, -10], [4, -11], [-2, -4], [-3, -12], [-21, -8], [-20, -8], [-28, -2], [-26, 0]], "params": {"stabilization": 3}, "animate": 16, "xml": "<stabpath path=\"0.00,0.00000,0.00000,0 0.05,0.00625,0.01667,0 0.10,0.00417,-0.01250,0 0.15,0.01458,-0.00625,0 0.20,-0.00417,-0.00208,0 0.25,-0.01667,0.01458,0 0.30,0.00417,0.00625,0 0.35,-0.00208,0.01250,0 0.40,0.00208,-0.01042,0 0.45,0.01250,0.00833,0 0.50,0.00208,0.01458,0 0.55,-0.00625,-0.00833,0 0.60,0.01458,0.00208,0 0.65,0.01667,0.01042,0 0.70,0.00833,0.01042,0 0.75,0.00417,-0.00417,0 0.80,-0.01042,0.01250,0 0.85,0.01250,0.00625,0 0.90,-0.00208,0.00833,0 0.95,0.00625,0.00000,0 1.00,0.00000,0.00000,0\" zoom=\"1\"/>"},
+    "warmglow": {"photo": "cozy"}
   }
 }

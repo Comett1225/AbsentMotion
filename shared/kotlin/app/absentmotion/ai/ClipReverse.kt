@@ -14,6 +14,7 @@ import app.absentmotion.export.AudioMix
 import app.absentmotion.export.AudioSettings
 import app.absentmotion.export.Mux
 import app.absentmotion.export.MuxerSink
+import app.absentmotion.export.EncoderDelay
 import app.absentmotion.export.aacDelayFrames
 import app.absentmotion.export.createAudioEncoder
 import app.absentmotion.export.drain
@@ -51,7 +52,6 @@ import java.nio.ByteOrder
 import java.nio.channels.FileChannel
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
-import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
 import kotlin.math.ceil
@@ -267,7 +267,7 @@ internal object ClipReverse {
                 else Downsampled({ count -> alive(); back.read(count) }, rate, outRate).mix
             val stop = AtomicBoolean()
             val failure = AtomicReference<Throwable>()
-            val delay = AtomicInteger(aacDelayFrames(null))
+            val delay = EncoderDelay(aacDelayFrames(null))
             val codec = createAudioEncoder(AudioSettings(AudioCodec.Aac, if (outRate >= 32_000) 160 else 64, outRate, 2))
             val output = thread(name = "am-reverse-sound") {
                 try { drain(codec, mux, stop, 0, delay, spanUs, rate = outRate) } catch (t: Throwable) { failure.compareAndSet(null, t); stop.set(true) }

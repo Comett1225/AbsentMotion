@@ -18,6 +18,8 @@ import kotlin.math.roundToInt
 
 fun EditorState.toggleBookmark() = edit { it.withBookmarkToggled(frame) }
 
+fun EditorState.removeAllBookmarks() = edit { it.withoutBookmarks() }
+
 internal fun hasBookmarkNear(sorted: List<Int>, time: Int, tolerance: Double): Boolean {
     val at = sorted.binarySearch(time)
     if (at >= 0) return true

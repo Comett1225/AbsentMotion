@@ -58,6 +58,14 @@ bool TilesLayer(const std::string& id) {
 
 bool WrapsLayer(const std::string& id) { return TilesLayer(id) || id == "absent.mirror" || id == "absent.kaleidoscope" || id == "absent.offset"; }
 
+bool CroppedBefore(const Layer& layer, float t, size_t before) {
+    for (size_t k = 0; k < std::min(before, layer.effects.size()); k++) {
+        const LayerEffect& e = layer.effects[k];
+        if (!e.hidden && e.id == "absent.crop" && (e.value("left", t, 0) > 0 || e.value("top", t, 0) > 0 || e.value("right", t, 0) > 0 || e.value("bottom", t, 0) > 0)) return true;
+    }
+    return false;
+}
+
 constexpr float kGlowScanSmoothing = 0.0802f;
 constexpr float kGlowScanSharp = 0.92f;
 constexpr float kDarkGlowSpread = 0.14f;
@@ -75,6 +83,16 @@ SkRect Budgeted(const SkRect& wanted, const SkRect& local, const SkMatrix& matri
     if (wanted.width() <= limit && wanted.height() <= limit) return wanted;
     SkRect window = local.makeOutset(std::max(0.0f, (limit - local.width()) / 2), std::max(0.0f, (limit - local.height()) / 2));
     return window.intersect(wanted) ? window : SkRect::MakeEmpty();
+}
+
+sk_sp<SkBlender> CopyBlender(bool punched) {
+    const auto make = [](const char* sksl) {
+        auto result = SkRuntimeEffect::MakeForBlender(SkString(sksl));
+        return result.effect ? result.effect->makeBlender(nullptr) : nullptr;
+    };
+    thread_local sk_sp<SkBlender> refill = make("half4 main(half4 src, half4 dst) { return src + dst * (dst.a > 0 ? min(1.0, (1.0 - src.a) / dst.a) : 0.0); }");
+    thread_local sk_sp<SkBlender> cover = make("half4 main(half4 src, half4 dst) { return src + dst * (dst.a > 0 ? clamp(1.0 - src.a / dst.a, 0.0, 1.0) : 1.0); }");
+    return punched ? refill : cover;
 }
 
 const char* const kPuppetShader = R"(
@@ -863,6 +881,8 @@ uint32_t Closest(const std::vector<uint32_t>& colors, int r, int g, int b, uint3
 
 }
 
+bool TilesEffect(const std::string& id) { return TilesLayer(id); }
+
 struct Palette {
     std::vector<uint32_t> colors;
     float spread = 1;
@@ -1381,6 +1401,18 @@ sk_sp<SkImage> EffectRuntime::held(SkCanvas* canvas, const Scene& scene, const L
     return kept.image;
 }
 
+float EffectRuntime::reach(const Layer& layer, double timeMs) const {
+    const float t = layer.localTime(timeMs);
+    float most = 0;
+    for (const LayerEffect& e : layer.effects) {
+        if (e.hidden || e.id == kLift || e.id == "absent.motionblur" || e.id == "absent.shutterblur" || MotionEffect(e.id)) continue;
+        const Definition* d = find(e.id);
+        if (e.id == "absent.glow") most += GlowExtent([&](const char* name, int i, float fallback) { return Value(e, d ? &d->defaults : nullptr, name, i, t, fallback); });
+        else if (!d || !d->shader || !d->pointwise) return INFINITY;
+    }
+    return most;
+}
+
 bool EffectRuntime::reaches(const Layer& layer) const {
     return std::any_of(layer.effects.begin(), layer.effects.end(), [&](const LayerEffect& e) {
         if (e.hidden || e.id == kLift) return false;
@@ -1539,7 +1571,11 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
     bool wrapped = false;
     const auto kept = [&](size_t k) {
         if (!backdropWindow.isEmpty()) return backdropWindow;
-        if ((int)k < lastWrap) return *window;
+        if ((int)k < lastWrap) {
+            if (!TilesLayer(layer.effects[k].id)) return *window;
+            const SkRect around = Budgeted(window->makeOutset(window->width(), window->height()), *window, SkMatrix::Scale(tPixel, tPixel), kWrapPixels);
+            return around.isEmpty() ? *window : around;
+        }
         wrapped = wrapped || WrapsLayer(layer.effects[k].id);
         if (wrapped && !pointwiseAfter(k + 1)) {
             const SkRect wide = Budgeted(bounds.makeOutset(reach, reach), bounds, SkMatrix::Scale(tPixel, tPixel), kWrapPixels);
@@ -1572,6 +1608,10 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
         } else if (d && d->shader) {
             const bool backdropTiles = lift >= 0 && (int)k > lift && e.id == "absent.tiles";
             const SkRect& shaderArea = backdropTiles ? seen : area;
+            SkRect shown = e.id == "absent.tiles" && layer.kind == "embedScene" ? DrawnBounds(layer, timeMs, SkMatrix::I(), k) : SkRect::MakeEmpty();
+            if (!shown.isEmpty() && !shown.intersect(ShapePath(layer, t).getBounds())) shown = SkRect::MakeEmpty();
+            const SkRect& tiled = shown.isFinite() && !shown.isEmpty() ? shown : own();
+            const SkMatrix fromTile = SkMatrix::Translate(-area.left(), -area.top()) * placed * SkMatrix::Translate(tiled.left(), tiled.top());
             SkRuntimeShaderBuilder b(d->shader);
             const std::shared_ptr<const Palette> colors = d->palette ? this->palette(e, d, t) : nullptr;
             if (colors) {
@@ -1597,7 +1637,7 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
                 return *beat;
             };
             const auto fill = [&](SkRuntimeShaderBuilder& b, float s) {
-                const SkMatrix toShader = SkMatrix::Scale(s, s) * (backdropTiles ? SkMatrix::I() : fromLayer());
+                const SkMatrix toShader = SkMatrix::Scale(s, s) * (backdropTiles ? SkMatrix::I() : fromTile);
                 for (const SkRuntimeEffect::Uniform& u : b.effect()->uniforms()) {
                     const std::string name(u.name);
                     const int n = (int)(u.sizeInBytes() / 4);
@@ -1605,7 +1645,8 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
                     const bool automatic = !(defaults && defaults->count(name));
                     if (automatic && name == "size") v = {shaderArea.width() * s, shaderArea.height() * s};
                     else if (automatic && name == "time") v = {e.owner ? (float)((layer.steppedMs(timeMs) - e.ownerStart) / 1000.0) : seconds};
-                    else if (automatic && name == "layer") v = {std::max(own().width(), 1.0f), std::max(own().height(), 1.0f)};
+                    else if (automatic && name == "layer") v = {std::max(tiled.width(), 1.0f), std::max(tiled.height(), 1.0f)};
+                    else if (automatic && name == "cropped") v = {!backdropTiles && layer.kind != "embedScene" && CroppedBefore(layer, t, at) ? 1.0f : 0.0f};
                     else if (automatic && name == "fromLayer") v = columns(toShader);
                     else if (automatic && name == "toLayer") {
                         SkMatrix inverse;
@@ -1804,6 +1845,7 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
                 backdropWindow = Budgeted(bounds.makeOutset(reach, reach), bounds, SkMatrix::Scale(tPixel, tPixel), kWrapPixels);
             }
             if (cells) f = SkImageFilters::Crop(box, f);
+            if (e.id == "absent.tiles" && InsideGroup() && !layer.projected) f = SkImageFilters::Crop(SkRect::MakeXYWH(-area.left(), -area.top(), (float)scene.width, (float)scene.height), f);
         } else {
             continue;
         }
@@ -1975,6 +2017,7 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
     };
     const float own = std::clamp(setting("mix"), 0.0f, 1.0f);
     const bool masked = setting("mask") > 0.5f, spill = setting("spill") > 0.5f;
+    const bool punch = masked && spill && !layer.blending.empty() && layer.blending != "normal";
     sk_sp<SkImageFilter> early;
     if (lift > 0) {
         const float margin = std::max({(float)scene.width, (float)scene.height, bounds.width(), bounds.height()});
@@ -2083,8 +2126,9 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
         if (image && !failed) {
             SkPaint paint;
             paint.setImageFilter(this->chain(scene, layer, timeMs, at, bounds, local, placed, nullptr, under, -1, done + 1));
-            if (lift >= 0 && masked && spill) hole(canvas);
+            if (lift >= 0 && punch) hole(canvas);
             if (lift >= 0) paint.setBlendMode(masked ? SkBlendMode::kSrcOver : SkBlendMode::kSrc);
+            if (lift >= 0 && masked && spill) paint.setBlender(CopyBlender(punch));
             canvas->saveLayer(&bounds, &paint);
             canvas->drawImageRect(image, imageGrid, SkSamplingOptions(SkFilterMode::kNearest));
             canvas->restore();
@@ -2175,9 +2219,11 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
             }
         }
     }
-    if (still && masked && spill) hole(canvas);
+    if (still && punch) hole(canvas);
     if (still) {
-        canvas->saveLayer(&bounds, nullptr);
+        SkPaint refill;
+        if (masked && spill) refill.setBlender(CopyBlender(punch));
+        canvas->saveLayer(&bounds, &refill);
         canvas->save();
         canvas->concat(fromDevice);
         canvas->drawImageRect(still, SkRect::Make(subset), SkRect::Make(taken), SkSamplingOptions(), nullptr, SkCanvas::kStrict_SrcRectConstraint);

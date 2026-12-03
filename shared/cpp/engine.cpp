@@ -289,6 +289,7 @@ private:
         fx.lifted = [this](const Layer& layer) { return fEffects.lifted(layer); };
         fx.spills = [this](const Layer& layer, double time) { return fEffects.spills(layer, time); };
         fx.behind = [this](const Layer& layer) { return fEffects.behind(layer); };
+        fx.reach = [this](const Layer& layer, double time) { return fEffects.reach(layer, time); };
         fx.wraps = [this](const Layer& layer) { return fEffects.wraps(layer); };
         fx.steady = [this](const Layer& layer, float from, float to) { return fEffects.steady(layer, from, to); };
         fx.turn = [this](const Layer& layer, double time, SkPoint* corners) { return fEffects.turnCorners(layer, time, corners); };

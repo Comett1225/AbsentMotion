@@ -294,7 +294,7 @@ class FfampEngineTest {
     }
 
     @Test fun shortArraysAreRefusedBeforeTheEncoderReadsThem() {
-        val export = FfampNative.exportOpen(File(dir, "short.mp4").path, "h264", 256, 256, 30, 1_000_000, 0, 0, 48000, 2, null, false)
+        val export = FfampNative.exportOpen(File(dir, "short.mp4").path, "h264", 256, 256, 30, 1_000_000, 0, 0, 48000, 2, null, true)
         assertTrue(export != 0L)
         try {
             assertFalse(FfampNative.exportFrame(export, ByteArray(16)))

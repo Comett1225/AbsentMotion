@@ -23,10 +23,9 @@ object DeskNotify {
     private fun tray(title: String, text: String) {
         if (!java.awt.SystemTray.isSupported()) return
         val tray = java.awt.SystemTray.getSystemTray()
-        val image = java.awt.image.BufferedImage(16, 16, java.awt.image.BufferedImage.TYPE_INT_ARGB).apply {
-            createGraphics().apply { color = java.awt.Color(0xFF, 0x8A, 0x00); fillRoundRect(0, 0, 16, 16, 6, 6); dispose() }
-        }
-        val icon = java.awt.TrayIcon(image, "AbsentMotion")
+        val size = tray.trayIconSize.width.coerceAtLeast(16)
+        val image = DeskWindow.icons.filter { it.getWidth(null) >= size }.minByOrNull { it.getWidth(null) } ?: DeskWindow.icons.lastOrNull() ?: return
+        val icon = java.awt.TrayIcon(image, "AbsentMotion").apply { isImageAutoSize = true }
         tray.add(icon)
         icon.displayMessage(title, text, java.awt.TrayIcon.MessageType.INFO)
         Thread.sleep(8000)

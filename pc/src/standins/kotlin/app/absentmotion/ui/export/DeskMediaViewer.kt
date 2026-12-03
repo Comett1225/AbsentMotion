@@ -213,15 +213,18 @@ private fun clock(ms: Long): String {
     return String.format(Locale.ROOT, "%d:%02d", seconds / 60, seconds % 60)
 }
 
-private fun streamFrames(file: File, facts: Map<String, String>, fromMs: Long, show: (ImageBitmap, Long) -> Boolean) {
-    val w0 = facts["width"]?.toIntOrNull() ?: return
-    val h0 = facts["height"]?.toIntOrNull() ?: return
+internal fun playSize(facts: Map<String, String>, side: Int): Pair<Int, Int>? {
+    val w0 = facts["width"]?.toIntOrNull() ?: return null
+    val h0 = facts["height"]?.toIntOrNull() ?: return null
     val turned = facts["rotation"]?.toIntOrNull()?.let { it % 180 != 0 } == true
     val sw = if (turned) h0 else w0
     val sh = if (turned) w0 else h0
-    val scale = minOf(1.0, ViewerSide.toDouble() / maxOf(sw, sh))
-    val w = maxOf(2, (sw * scale).toInt() and 1.inv())
-    val h = maxOf(2, (sh * scale).toInt() and 1.inv())
+    val scale = minOf(1.0, side.toDouble() / maxOf(sw, sh))
+    return maxOf(2, (sw * scale).toInt() and 1.inv()) to maxOf(2, (sh * scale).toInt() and 1.inv())
+}
+
+private fun streamFrames(file: File, facts: Map<String, String>, fromMs: Long, show: (ImageBitmap, Long) -> Boolean) {
+    val (w, h) = playSize(facts, ViewerSide) ?: return
     val stream = app.absentmotion.media.MediaEngine.current.play(file, fromMs, w, h, false)
     try {
         val started = System.nanoTime()
