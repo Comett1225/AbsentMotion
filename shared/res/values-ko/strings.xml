@@ -1165,6 +1165,19 @@
     <string name="draw_pressure_off">끔</string>
     <string name="draw_pressure_stylus">스타일러스</string>
     <string name="draw_pressure_speed">속도</string>
+    <string name="draw_brush_type">브러시 종류</string>
+    <string name="draw_brush_classic">클래식</string>
+    <string name="draw_brush_digital_pen">디지털 펜</string>
+    <string name="draw_brush_hard">하드</string>
+    <string name="draw_brush_soft">소프트</string>
+    <string name="draw_brush_airbrush">에어브러시</string>
+    <string name="draw_brush_dip_pen">딥 펜</string>
+    <string name="draw_brush_felt_tip">펠트팁</string>
+    <string name="draw_brush_pencil">연필</string>
+    <string name="draw_brush_chalk">분필</string>
+    <string name="draw_brush_smart">스마트 가장자리</string>
+    <string name="draw_flow">플로우</string>
+    <string name="draw_grain">그레인</string>
     <string name="draw_erase">지우기</string>
     <string name="draw_erase_pixels">픽셀</string>
     <string name="draw_erase_strokes">획 전체</string>
@@ -1246,7 +1259,7 @@
     <string name="font_import_reasons_body">다음 파일을 가져오지 못했습니다:\n\n%1$s</string>
     <string name="font_import_reason_line">%1$s: %2$s</string>
     <string name="font_reason_not_font">글꼴 파일이 아님</string>
-    <string name="font_reason_unsupported">지원하지 않는 글꼴 형식입니다. TTF, OTF, TTC 또는 WOFF를 사용하세요.</string>
+    <string name="font_reason_unsupported">지원하지 않는 글꼴 형식입니다. TTF, OTF, TTC, WOFF 또는 WOFF2를 사용하세요.</string>
     <string name="font_reason_too_large">파일이 32 MB보다 큼</string>
     <string name="font_reason_duplicate">이미 가져온 글꼴입니다</string>
     <string name="font_reason_corrupted">글꼴 파일이 손상됨</string>
@@ -1260,6 +1273,11 @@
     <string name="font_title_category">%1$s 글꼴</string>
     <string name="font_title_filtered">필터링된 글꼴</string>
     <string name="font_menu">메뉴</string>
+    <string name="font_weight">굵기</string>
+    <string name="font_axis_width">너비</string>
+    <string name="font_axis_slant">기울기</string>
+    <string name="font_axis_italic">이탤릭</string>
+    <string name="font_axis_optical_size">옵티컬 사이즈</string>
     <string name="font_search">검색</string>
     <string name="font_imported">가져옴</string>
     <string name="font_source_all">전체</string>
@@ -1300,6 +1318,9 @@
     <string name="layer_tool_edit_text">텍스트 편집</string>
     <string name="layer_tool_edit_points">포인트 편집</string>
     <string name="layer_tool_edit_drawing">그림 편집</string>
+    <string name="layer_tool_draw_on_layer">레이어에 그리기</string>
+    <string name="mask_brush">마스크 브러시</string>
+    <string name="mask_cut_to_layer">선택 영역을 새 레이어로 잘라내기</string>
     <string name="layer_tool_edit_group">그룹 편집</string>
     <string name="layer_tool_frame">프레임</string>
     <string name="layer_tool_ungroup">그룹 해제</string>
@@ -1319,6 +1340,7 @@
     <string name="mediainfo_sample_rate">샘플 레이트</string>
     <string name="mediatab_search_hint">사진 및 동영상 검색</string>
     <string name="mediatab_all">전체</string>
+    <string name="mediatab_add_picked">추가 (%1$d)</string>
     <string name="mediatab_capture_failed">촬영물을 프로젝트에 추가할 수 없습니다.</string>
     <string name="play_undo">실행 취소</string>
     <string name="play_redo">다시 실행</string>
@@ -2268,6 +2290,7 @@
     <string name="settings_background_preview">쉬는 동안 미리보기 사전 렌더링</string>
     <string name="settings_lighter_preview">이 컴퓨터용 가벼운 미리보기</string>
     <string name="settings_proxy_size">프록시 크기</string>
+    <string name="settings_proxy_limit">프록시 저장 공간 제한</string>
     <string name="settings_delete_proxies">프록시 삭제</string>
     <string name="settings_delete_proxies_title">프록시를 삭제할까요?</string>
     <string name="menu_create_proxy">프록시 만들기</string>

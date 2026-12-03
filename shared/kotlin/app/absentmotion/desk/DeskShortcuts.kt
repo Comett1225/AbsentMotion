@@ -24,6 +24,11 @@ import app.absentmotion.editor.pasteKeyframes
 import app.absentmotion.editor.pasteLayer
 import app.absentmotion.editor.canPaste
 import app.absentmotion.editor.split
+import app.absentmotion.editor.trimStart
+import app.absentmotion.editor.trimEnd
+import app.absentmotion.editor.trimChosen
+import app.absentmotion.editor.endChosenAtPlayhead
+import app.absentmotion.editor.moveClipEdges
 import app.absentmotion.editor.toggleBookmark
 import app.absentmotion.editor.skipBack
 import app.absentmotion.editor.skipForward
@@ -71,6 +76,8 @@ enum class Shortcut(val group: Int, val label: Int, val defaults: List<MenuKey>,
     Paste(R.string.history_edit, R.string.desk_menu_paste_layer, listOf(cmd(Key.V))),
     Duplicate(R.string.history_edit, R.string.home_duplicate, listOf(cmd(Key.D))),
     Split(R.string.history_edit, R.string.timeline_split, listOf(cmd(Key.B))),
+    TrimStart(R.string.history_edit, R.string.a11y_trim_start, listOf(plain(Key.Q))),
+    TrimEnd(R.string.history_edit, R.string.a11y_trim_end, listOf(plain(Key.W))),
     Delete(R.string.history_edit, R.string.delete, listOf(plain(Key.Delete), plain(Key.Backspace), plain(Key.Delete, shift = true), plain(Key.Backspace, shift = true))),
     SelectAll(R.string.history_edit, R.string.menu_select_all_layers, listOf(cmd(Key.A))),
     CopyKeyframes(R.string.history_edit, R.string.desk_key_copy_keyframes, listOf(cmd(Key.C, shift = true))),
@@ -196,6 +203,18 @@ object DeskShortcuts {
             Shortcut.Cut -> if (state.chosenLayers.isNotEmpty()) { state.copySelected(); delete() } else return false
             Shortcut.Paste -> if (state.canPaste && app.absentmotion.platform.layerCopyOnClipboard(null)) state.pasteLayer() else app.absentmotion.ui.editor.MediaPicks.paste(state.projectId)
             Shortcut.Split -> if (picked) state.split() else return false
+            Shortcut.TrimStart -> when {
+                MultiSelect.active -> state.trimChosen(true)
+                state.selected?.let { state.timeMs < it.startTime } == true -> state.moveClipEdges(false, true)
+                state.selectedId != null -> state.trimStart()
+                else -> return false
+            }
+            Shortcut.TrimEnd -> when {
+                MultiSelect.active -> state.endChosenAtPlayhead()
+                state.selected?.let { state.sampleMs > it.endTime } == true -> state.moveClipEdges(true, true)
+                state.selectedId != null -> state.trimEnd()
+                else -> return false
+            }
             Shortcut.CopyKeyframes -> return state.copyKeyframes()
             Shortcut.PasteKeyframes -> return state.pasteKeyframes()
             Shortcut.AddKeyframe -> return state.addKeyframe()

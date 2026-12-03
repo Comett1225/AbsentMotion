@@ -11,7 +11,7 @@ Tap the **+** button and then **Text**. A text layer is added in the middle of t
 At the top of the editor:
 
 - **Alignment** cycles left, center, right and justify.
-- The **font name** (shown in its own style) opens a strip with your recent fonts, your favorites and **Show All Fonts**.
+- The **font name** (shown in its own style) opens a strip with your recent fonts, your favorites and **Show All Fonts**. Under it, **Weight** sets how thick the letters are when the font has more than one weight: any value from thin to heavy for a variable font, or one of the installed weights. A font with more variable settings (such as Width or Slant) shows them under **Advanced**. The diamond next to a setting adds a keyframe, so the letters can grow bolder or wider over time.
 - The **size** button (such as "18pt") opens a slider with 25 sizes from 5 to 144 pt.
 - The **color** swatch opens the color picker with the eyedropper.
 - The **tick** (Done) closes the editor.
@@ -52,7 +52,7 @@ While you search, a row of chips under the field shows **All**, **Imported**, **
 
 ### Your own fonts
 
-**Import Fonts** lets you pick font files from your phone. If a file cannot be used, a list says which ones failed. You can also pick a .zip file: every font inside it is imported. The font list ends with "Find more fonts on DaFont", which opens the DaFont website in your browser at your current search (AbsentMotion never downloads from DaFont itself): download a font there, import its .zip here, and check its licence before using it in a published video. Press and hold an imported font to remove it.
+**Import Fonts** lets you pick font files (TTF, OTF, TTC, WOFF or WOFF2) from your phone. Imported fonts of one family in different weights work together: **Weight** switches between them. If a file cannot be used, a list says which ones failed. You can also pick a .zip file: every font inside it is imported. The font list ends with "Find more fonts on DaFont", which opens the DaFont website in your browser at your current search (AbsentMotion never downloads from DaFont itself): download a font there, import its .zip here, and check its licence before using it in a published video. Press and hold an imported font to remove it.
 
 ## Animate text
 

@@ -292,7 +292,7 @@ class ZeroFfmpegTest {
         val fake = app.absentmotion.ui.camera.DeskCameraSource.fakeDevices
         val record = fresh("camera.mp4")
         val shown = java.util.concurrent.atomic.AtomicInteger()
-        val feed = MediaEngine.current.camera(app.absentmotion.ui.camera.CameraInput(fake.video[0], fake.audio[0]), record, { shown.incrementAndGet() }) { _, _ -> }
+        val feed = MediaEngine.current.camera(app.absentmotion.ui.camera.CameraInput(fake.video[0], fake.audio[0]), record, { _, _, _ -> shown.incrementAndGet() }) { _, _ -> }
         Thread.sleep(1500)
         assertTrue(feed.finish())
         assertTrue(shown.get() >= 8 && probe(record).video != null && probe(record).audio != null)

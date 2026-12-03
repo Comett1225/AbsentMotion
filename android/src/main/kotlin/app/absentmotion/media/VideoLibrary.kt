@@ -80,8 +80,9 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
         scope.launch {
             for (request in requests) lock.withLock {
                 if (paused || holds.get() > 0 || request !== latest) return@withLock
-                if (proxiesFor !== request.scene.node) {
+                if (proxiesFor !== request.scene.node || proxySettings != VideoProxies.settings.value) {
                     proxiesFor = request.scene.node
+                    proxySettings = VideoProxies.settings.value
                     request.scene.videoUris().forEach { VideoProxies.request(context, it) }
                 }
                 reconcile(request)
@@ -91,6 +92,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
     }
 
     private var proxiesFor: Any? = null
+    private var proxySettings = -1
 
     fun update(scene: Scene, timeMs: Int, playing: Boolean = false) {
         if (closed) return
@@ -210,12 +212,14 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
         const val RETRY_NS = 1_000_000_000L
         const val MAX_RETRIES = 3
         const val SHARP_AFTER_MS = 200L
+        const val SHARP_KEEP_MS = 1500L
     }
 
     private inner class Session(val id: Long, val uri: String) {
         private val decoderLock = Mutex()
         private val queue = Channel<Triple<Request, VideoSample, Boolean>>(Channel.CONFLATED)
         private var sharpJob: Job? = null
+        private var sharpRest: Job? = null
         private var decoder: VideoDecoder? = null
         private var sharp: VideoDecoder? = null
         private var publishedSharp = false
@@ -250,11 +254,16 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
                             Log.w("AMVideo", "Cannot show the full-quality frame of $uri layer $id", e)
                             decoderLock.withLock { sharp?.close(); sharp = null }
                         }
+                        sharpRest?.cancel()
+                        sharpRest = scope.launch {
+                            delay(SHARP_KEEP_MS)
+                            decoderLock.withLock { sharp?.close(); sharp = null }
+                        }
                         continue
                     }
                     try {
                         decode(request, layer, exact = false)
-                        if (!request.playing && proxy != null) {
+                        if (!request.playing && proxy != null && !publishedSharp) {
                             sharpJob?.cancel()
                             sharpJob = scope.launch {
                                 delay(SHARP_AFTER_MS)

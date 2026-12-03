@@ -3,6 +3,7 @@ package app.absentmotion.pc
 import app.absentmotion.model.Scene
 import app.absentmotion.pc.engine.DesktopEngine
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.awt.Color
 import java.awt.image.BufferedImage
@@ -282,7 +283,28 @@ class TilesWholeLayerTest {
             <property name="size" type="vec2" value="200,200"/><fillColor value="#ffff0000"/>$effects</shape>"""
         quadEngine { engine ->
             val plain = blackIn(engine.shot(tilted("")))
-            assertEquals(plain.toDouble(), blackIn(engine.shot(tilted(tiles()))).toDouble(), plain * 0.02)
+            val tiled = blackIn(engine.shot(tilted(tiles())))
+            assertTrue("$tiled black with Tiles, $plain without", tiled <= plain)
+        }
+    }
+
+    @Test fun tilesOnATiltedLayerFillTheWholeFrame() {
+        quadEngine { engine ->
+            for (tilt in listOf("25,0", "0,25", "-30,0", "15,15", "0,-20")) {
+                assertEquals("tilt $tilt", 0, blackIn(engine.shot(quadLayer(tiles(), """<tilt value="$tilt"/>"""))))
+            }
+        }
+    }
+
+    @Test fun tilesOnAZoomedLayerBiggerThanTheCaptureLimitWrapWithoutBlackBars() {
+        val zoomed = """<scale value="25,25"/>"""
+        val hue = """<effect id="absent.huesaturation" hidden="false"><property name="hue" type="float" value="0.3"/></effect>"""
+        quadEngine { engine ->
+            val pushed = engine.shot(quadLayer(tiles(mirror = false), zoomed, "100,100", "2540,100"))
+            assertEquals(listOf("green", "yellow", "red", "blue"), listOf(20 to 50, 20 to 150, 100 to 50, 100 to 150).map { (x, y) -> quadColour(pushed.getRGB(x, y)) })
+            assertEquals("pushed", 0, blackIn(pushed))
+            assertEquals("pushed under another effect", 0, blackIn(engine.shot(quadLayer(hue + tiles(mirror = false), zoomed, "100,100", "2540,100"))))
+            assertEquals("cropped tiles", 0, blackIn(engine.shot(quadLayer(tiles(mirror = false, zoom = 50f), zoomed, "100,100"))))
         }
     }
 }

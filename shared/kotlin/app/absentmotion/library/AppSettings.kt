@@ -234,7 +234,21 @@ class AppSettings(private val context: Context) {
 
     var proxySize: Int
         get() = proxySizeState
-        set(value) { proxySizeState = value; prefs.edit().putInt(app.absentmotion.media.VideoProxies.SIZE, value).apply() }
+        set(value) {
+            proxySizeState = value
+            prefs.edit().putInt(app.absentmotion.media.VideoProxies.SIZE, value).apply()
+            app.absentmotion.media.VideoProxies.settingChanged()
+        }
+
+    private var proxyLimitState by mutableIntStateOf(app.absentmotion.media.VideoProxies.limitGb(context))
+
+    var proxyLimitGb: Int
+        get() = proxyLimitState
+        set(value) {
+            proxyLimitState = value
+            prefs.edit().putInt(app.absentmotion.media.VideoProxies.LIMIT, value).apply()
+            app.absentmotion.media.VideoProxies.limitChanged(context)
+        }
 
     private var fullMotionBlurState by mutableStateOf(prefs.getBoolean("fullMotionBlur", false))
     private var backgroundPreviewState by mutableStateOf(if (prefs.contains("backgroundPreview")) prefs.getBoolean("backgroundPreview", true) else null)

@@ -9,12 +9,15 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import app.absentmotion.model.BrushLook
+import app.absentmotion.model.BrushPreset
 import app.absentmotion.model.Contour
 import app.absentmotion.model.DrawTool
 import app.absentmotion.model.Handle
 import app.absentmotion.model.Layer
 import app.absentmotion.model.Pt
 import app.absentmotion.model.Scene
+import app.absentmotion.model.StrokeTarget
 import app.absentmotion.model.XmlNode
 import app.absentmotion.model.asPoints
 import app.absentmotion.model.outlineShape
@@ -22,6 +25,14 @@ import app.absentmotion.model.contours
 import app.absentmotion.model.pointsLoseAnimation
 import app.absentmotion.model.formatColor
 import app.absentmotion.model.formatFloats
+import app.absentmotion.model.brushMaskInverted
+import app.absentmotion.model.brushMaskOn
+import app.absentmotion.model.copyLayers
+import app.absentmotion.model.hasBrushMask
+import app.absentmotion.model.maskable
+import app.absentmotion.model.paintable
+import app.absentmotion.model.pinnedPath
+import app.absentmotion.model.withBrushMask
 import app.absentmotion.model.parseSvgPath
 import app.absentmotion.model.strokes
 import app.absentmotion.model.withContours
@@ -59,9 +70,12 @@ private object DrawingDefaults {
     var penPressure by mutableStateOf(Pressure.Off)
     var brushPressure by mutableStateOf(Pressure.Stylus)
     var wholeStrokes by mutableStateOf(false)
+    var preset by mutableStateOf(BrushPreset.Classic)
+    var look by mutableStateOf<BrushLook?>(null)
+    var smartMask by mutableStateOf(false)
 }
 
-class FreehandMode(layerId: Long, created: Boolean) : DrawingMode(layerId, created) {
+class FreehandMode(layerId: Long, created: Boolean, val target: StrokeTarget = StrokeTarget.Drawing) : DrawingMode(layerId, created) {
     var tool by mutableStateOf(DrawingDefaults.tool)
         private set
     var color by mutableIntStateOf(DrawingDefaults.color)
@@ -78,6 +92,27 @@ class FreehandMode(layerId: Long, created: Boolean) : DrawingMode(layerId, creat
     var wholeStrokes: Boolean
         get() = DrawingDefaults.wholeStrokes
         set(value) { DrawingDefaults.wholeStrokes = value }
+
+    val preset: BrushPreset get() = DrawingDefaults.preset
+
+    var look: BrushLook?
+        get() = DrawingDefaults.look
+        set(value) { DrawingDefaults.look = value }
+
+    val strokeLook: BrushLook? get() = if (tool == DrawTool.Brush) look else null
+
+    var smart: Boolean
+        get() = target == StrokeTarget.Mask && DrawingDefaults.smartMask
+        set(value) { DrawingDefaults.smartMask = value }
+
+    val smartStroke: Boolean get() = smart && (tool == DrawTool.Brush || tool == DrawTool.Eraser && !wholeStrokes)
+
+    fun choose(preset: BrushPreset) {
+        DrawingDefaults.smartMask = false
+        DrawingDefaults.preset = preset
+        DrawingDefaults.look = preset.look
+        DrawingDefaults.brush.hardness = preset.hardness
+    }
 
     val savedTool: DrawTool get() = if (tool == DrawTool.Pen && pressure != Pressure.Off) DrawTool.Brush else tool
 
@@ -149,6 +184,27 @@ fun EditorState.startFreehand() {
 fun EditorState.editDrawing() {
     val layer = selected?.takeIf { it.kind == "drawing" } ?: return
     enter(layer, FreehandMode(layer.id, created = false), created = false)
+}
+
+fun EditorState.paintOnLayer() {
+    val layer = selected?.takeIf { it.paintable } ?: return
+    enter(layer, FreehandMode(layer.id, created = false, target = StrokeTarget.Paint), created = false)
+}
+
+fun EditorState.maskBrush() {
+    val layer = selected?.takeIf { it.maskable } ?: return
+    enter(layer, FreehandMode(layer.id, created = false, target = StrokeTarget.Mask), created = false)
+}
+
+fun EditorState.switchBrushMask(id: Long) = edit { it.update(id) { layer -> layer.withBrushMask(on = !layer.brushMaskOn) } }
+
+fun EditorState.cutBrushMask(id: Long) {
+    val layer = scene.layer(id)?.takeIf { it.hasBrushMask } ?: return
+    val piece = copyLayers(listOf(scene.pinnedPath(layer)), preserveOutsideParents = true, newId = scene::freeLayerId).single()
+        .withLabel(AppText.get(R.string.edit_layer_copy_name, layer.label)).withBrushMask(on = true, invert = !layer.brushMaskInverted)
+    edit { it.update(id) { l -> l.withBrushMask(on = true) }.addAbove(piece, id) }
+    if (drawing?.layerId == id) leaveDrawing()
+    selectedId = piece.id
 }
 
 fun EditorState.startVectorDrawing() {

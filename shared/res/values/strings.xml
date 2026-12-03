@@ -1198,6 +1198,19 @@
     <string name="draw_pressure_off">Off</string>
     <string name="draw_pressure_stylus">Stylus</string>
     <string name="draw_pressure_speed">Speed</string>
+    <string name="draw_brush_type">Brush type</string>
+    <string name="draw_brush_classic">Classic</string>
+    <string name="draw_brush_digital_pen">Digital Pen</string>
+    <string name="draw_brush_hard">Hard</string>
+    <string name="draw_brush_soft">Soft</string>
+    <string name="draw_brush_airbrush">Airbrush</string>
+    <string name="draw_brush_dip_pen">Dip Pen</string>
+    <string name="draw_brush_felt_tip">Felt Tip</string>
+    <string name="draw_brush_pencil">Pencil</string>
+    <string name="draw_brush_chalk">Chalk</string>
+    <string name="draw_brush_smart">Smart Edge</string>
+    <string name="draw_flow">Flow</string>
+    <string name="draw_grain">Grain</string>
     <string name="draw_erase">Erase</string>
     <string name="draw_erase_pixels">Pixels</string>
     <string name="draw_erase_strokes">Whole strokes</string>
@@ -1286,7 +1299,7 @@
     <string name="font_import_reasons_body">These files were not imported:\n\n%1$s</string>
     <string name="font_import_reason_line">%1$s: %2$s</string>
     <string name="font_reason_not_font">not a font file</string>
-    <string name="font_reason_unsupported">this font format is not supported. Use TTF, OTF, TTC or WOFF.</string>
+    <string name="font_reason_unsupported">this font format is not supported. Use TTF, OTF, TTC, WOFF or WOFF2.</string>
     <string name="font_reason_too_large">the file is larger than 32 MB</string>
     <string name="font_reason_duplicate">this font is already imported</string>
     <string name="font_reason_corrupted">the font file is damaged</string>
@@ -1300,6 +1313,11 @@
     <string name="font_title_category">%1$s Fonts</string>
     <string name="font_title_filtered">Filtered Fonts</string>
     <string name="font_menu">Menu</string>
+    <string name="font_weight">Weight</string>
+    <string name="font_axis_width">Width</string>
+    <string name="font_axis_slant">Slant</string>
+    <string name="font_axis_italic">Italic</string>
+    <string name="font_axis_optical_size">Optical Size</string>
     <string name="font_search">Search</string>
     <string name="font_imported">Imported</string>
     <string name="font_source_all">All</string>
@@ -1340,6 +1358,9 @@
     <string name="layer_tool_edit_text">Edit Text</string>
     <string name="layer_tool_edit_points">Edit Points</string>
     <string name="layer_tool_edit_drawing">Edit Drawing</string>
+    <string name="layer_tool_draw_on_layer">Draw on Layer</string>
+    <string name="mask_brush">Mask Brush</string>
+    <string name="mask_cut_to_layer">Cut Selection to New Layer</string>
     <string name="layer_tool_edit_group">Edit Group</string>
     <string name="layer_tool_frame">Frame</string>
     <string name="layer_tool_ungroup">Ungroup</string>
@@ -1359,6 +1380,7 @@
     <string name="mediainfo_sample_rate">Sample Rate</string>
     <string name="mediatab_search_hint">Search photos and videos</string>
     <string name="mediatab_all">All</string>
+    <string name="mediatab_add_picked">Add (%1$d)</string>
     <string name="mediatab_capture_failed">Could not add the capture to the project.</string>
     <string name="play_undo">Undo</string>
     <string name="play_redo">Redo</string>
@@ -2327,6 +2349,12 @@
     <string name="settings_proxy_360" translatable="false">360p</string>
     <string name="settings_proxy_540" translatable="false">540p</string>
     <string name="settings_proxy_720" translatable="false">720p</string>
+    <string name="settings_proxy_limit">Proxy storage limit</string>
+    <string name="settings_proxy_1gb" translatable="false">1 GB</string>
+    <string name="settings_proxy_2gb" translatable="false">2 GB</string>
+    <string name="settings_proxy_5gb" translatable="false">5 GB</string>
+    <string name="settings_proxy_10gb" translatable="false">10 GB</string>
+    <string name="settings_proxy_20gb" translatable="false">20 GB</string>
     <string name="settings_delete_proxies">Delete proxies</string>
     <string name="settings_delete_proxies_title">Delete proxies?</string>
     <string name="menu_create_proxy">Create proxy</string>

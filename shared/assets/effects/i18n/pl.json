@@ -10076,11 +10076,54 @@
    }
   },
   "brokenglass": {
-   "description": "Rozbija obraz jak szybę uderzoną blisko środka: pęknięcia rozchodzą się od punktu uderzenia, a każdy odłamek jest trochę przesunięty i obrócony. Odłamki określa, na ile kawałków się rozpada i jak daleko się przesuwają.",
+   "description": "Rozbija obraz jak szybę uderzoną w punkcie uderzenia: pęknięcia rozchodzą się od tego miejsca, potem odłamki odrywają się i rozlatują, obracając się w 3D i spadając. Animuj Postęp od 0 do 100%, aby przejść od całej szyby do latających kawałków. Zapisane projekty zachowują styl Klasyczny.",
    "name": "Stłuczone szkło",
    "params": {
+    "crackBright": {
+     "label": "Jasność pęknięć"
+    },
+    "crackWidth": {
+     "label": "Szerokość pęknięć"
+    },
+    "cracks": {
+     "label": "Linie pęknięć"
+    },
     "debris": {
      "label": "Odłamki"
+    },
+    "edges": {
+     "label": "Podświetlenie krawędzi"
+    },
+    "force": {
+     "label": "Siła"
+    },
+    "gravity": {
+     "label": "Grawitacja"
+    },
+    "impact": {
+     "label": "Punkt uderzenia"
+    },
+    "pieces": {
+     "label": "Fragmenty"
+    },
+    "progress": {
+     "label": "Postęp"
+    },
+    "seed": {
+     "label": "Ziarno losowe"
+    },
+    "spin": {
+     "label": "Wirowanie"
+    },
+    "style": {
+     "label": "Styl",
+     "options": [
+      "Klasyczny",
+      "Roztrzaskanie"
+     ]
+    },
+    "tilt": {
+     "label": "Przechył 3D"
     }
    }
   },

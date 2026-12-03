@@ -449,7 +449,7 @@ private fun DesktopTimelineMenu(view: TimelineView) {
                     val context = androidx.compose.ui.platform.LocalContext.current
                     val proxied = rememberProxied(video.uri)
                     DropdownMenuItem(colors = menuColors, text = { Text(stringResource(if (proxied) R.string.menu_remove_proxy else R.string.menu_create_proxy), fontSize = 14.sp) },
-                        onClick = { close { toggleProxy(context, video.uri, proxied) } })
+                        onClick = { close { toggleProxy(context, video.uri, proxied) } }, enabled = proxied || rememberProxyMakeable(video.uri))
                 }
             } else {
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.timeline_add_bookmark), fontSize = 14.sp) }, onClick = { close { if (state.scene.bookmarks.none { state.scene.frameAt(it) == state.frame }) state.toggleBookmark() } })
@@ -1522,7 +1522,10 @@ private class TimelineView(val state: EditorState, density: Density, private val
         if (autoJob?.isActive != true) autoJob = scope.launch { autoLoop() }
     }
 
+    private var edgeHeld = 0f
+
     private fun autoStop() {
+        edgeHeld = 0f
         autoAt = null
         panBias = 0f
     }
@@ -1552,8 +1555,9 @@ private class TimelineView(val state: EditorState, density: Density, private val
                     x < headerWidth + zone -> -(headerWidth + zone - x) / zone
                     else -> 0f
                 }.coerceIn(-1.5f, 1.5f)
+                edgeHeld = if (over == 0f || autoDrag != Drag.Scrub) 0f else edgeHeld + step
                 val before = viewStartMs
-                if (over != 0f) pan(over * 700.dp.px * step)
+                if (over != 0f) pan(over * 700.dp.px * step * 2f.pow(min(edgeHeld / 0.75f, 5f)))
                 viewStartMs - before
             } else {
                 val speed = push(at.x, autoFrom.x, headerWidth, size.width.toFloat())

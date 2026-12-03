@@ -10076,11 +10076,54 @@
    }
   },
   "brokenglass": {
-   "description": "Làm vỡ hình ảnh như một tấm kính bị đập gần giữa: các vết nứt lan ra từ điểm va chạm và mỗi mảnh bị dịch và xoay một chút. Mảnh vỡ đặt số mảnh vỡ và độ xa chúng di chuyển.",
+   "description": "Làm vỡ hình ảnh như một tấm kính bị đập vào điểm va chạm: các vết nứt lan ra từ đó, sau đó các mảnh vỡ bung ra và bay tung tóe, xoay trong 3D và rơi xuống. Tạo hoạt ảnh cho Tiến độ từ 0 đến 100% để chuyển từ kính nguyên vẹn sang các mảnh bay. Dự án đã lưu giữ nguyên kiểu Cổ điển.",
    "name": "Kính vỡ",
    "params": {
+    "crackBright": {
+     "label": "Độ sáng vết nứt"
+    },
+    "crackWidth": {
+     "label": "Độ rộng vết nứt"
+    },
+    "cracks": {
+     "label": "Đường nứt"
+    },
     "debris": {
      "label": "Mảnh vỡ"
+    },
+    "edges": {
+     "label": "Viền sáng"
+    },
+    "force": {
+     "label": "Lực"
+    },
+    "gravity": {
+     "label": "Trọng lực"
+    },
+    "impact": {
+     "label": "Điểm va chạm"
+    },
+    "pieces": {
+     "label": "Số mảnh"
+    },
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "seed": {
+     "label": "Hạt giống"
+    },
+    "spin": {
+     "label": "Quay"
+    },
+    "style": {
+     "label": "Kiểu",
+     "options": [
+      "Cổ điển",
+      "Vỡ tung"
+     ]
+    },
+    "tilt": {
+     "label": "Nghiêng 3D"
     }
    }
   },

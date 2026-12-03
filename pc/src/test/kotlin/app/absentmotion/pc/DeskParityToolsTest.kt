@@ -145,10 +145,15 @@ class DeskParityToolsTest {
             val camera = DeskCameraController(folder, scope)
             camera.open()
             waitFor("the live preview") { camera.phase == CameraPhase.Live }
-            val photo = camera.photo()!!
+            val photo = runBlocking { camera.photo() }!!
             val image = ImageIO.read(photo)
-            assertTrue("${image.width}x${image.height}", image.width >= 640 && image.height >= 360)
+            assertEquals(1280 to 720, image.width to image.height)
             camera.startRecording()
+            assertTrue(camera.starting && !camera.recording)
+            assertNull(runBlocking { camera.stopRecording() })
+            waitFor("the recording") { camera.recording }
+            assertFalse(camera.starting)
+            assertTrue(System.currentTimeMillis() - camera.startedAt < 1000)
             Thread.sleep(2500)
             val video = runBlocking { camera.stopRecording() }!!
             assertTrue(video.length() > 10_000)

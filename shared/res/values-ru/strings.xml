@@ -1207,6 +1207,19 @@
     <string name="draw_pressure_off">Выкл.</string>
     <string name="draw_pressure_stylus">Стилус</string>
     <string name="draw_pressure_speed">Скорость</string>
+    <string name="draw_brush_type">Тип кисти</string>
+    <string name="draw_brush_classic">Классика</string>
+    <string name="draw_brush_digital_pen">Цифровое перо</string>
+    <string name="draw_brush_hard">Жёсткая</string>
+    <string name="draw_brush_soft">Мягкая</string>
+    <string name="draw_brush_airbrush">Аэрограф</string>
+    <string name="draw_brush_dip_pen">Перо для туши</string>
+    <string name="draw_brush_felt_tip">Фломастер</string>
+    <string name="draw_brush_pencil">Карандаш</string>
+    <string name="draw_brush_chalk">Мел</string>
+    <string name="draw_brush_smart">Умный край</string>
+    <string name="draw_flow">Нажим краски</string>
+    <string name="draw_grain">Зерно</string>
     <string name="draw_erase">Стирание</string>
     <string name="draw_erase_pixels">Пиксели</string>
     <string name="draw_erase_strokes">Целые штрихи</string>
@@ -1300,7 +1313,7 @@
     <string name="font_import_reasons_body">Эти файлы не были импортированы:\n\n%1$s</string>
     <string name="font_import_reason_line">%1$s: %2$s</string>
     <string name="font_reason_not_font">не файл шрифта</string>
-    <string name="font_reason_unsupported">этот формат шрифта не поддерживается. Используйте TTF, OTF, TTC или WOFF.</string>
+    <string name="font_reason_unsupported">этот формат шрифта не поддерживается. Используйте TTF, OTF, TTC, WOFF или WOFF2.</string>
     <string name="font_reason_too_large">файл больше 32 MB</string>
     <string name="font_reason_duplicate">этот шрифт уже импортирован</string>
     <string name="font_reason_corrupted">файл шрифта повреждён</string>
@@ -1314,6 +1327,11 @@
     <string name="font_title_category">Шрифты: %1$s</string>
     <string name="font_title_filtered">Отфильтрованные шрифты</string>
     <string name="font_menu">Меню</string>
+    <string name="font_weight">Толщина</string>
+    <string name="font_axis_width">Ширина</string>
+    <string name="font_axis_slant">Наклон</string>
+    <string name="font_axis_italic">Курсив</string>
+    <string name="font_axis_optical_size">Оптический размер</string>
     <string name="font_search">Поиск</string>
     <string name="font_imported">Импортированные</string>
     <string name="font_source_all">Все</string>
@@ -1354,6 +1372,9 @@
     <string name="layer_tool_edit_text">Редактировать текст</string>
     <string name="layer_tool_edit_points">Редактировать точки</string>
     <string name="layer_tool_edit_drawing">Редактировать рисунок</string>
+    <string name="layer_tool_draw_on_layer">Рисовать на слое</string>
+    <string name="mask_brush">Кисть маски</string>
+    <string name="mask_cut_to_layer">Вырезать выделение на новый слой</string>
     <string name="layer_tool_edit_group">Редактировать группу</string>
     <string name="layer_tool_frame">Кадр</string>
     <string name="layer_tool_ungroup">Разгруппировать</string>
@@ -1373,6 +1394,7 @@
     <string name="mediainfo_sample_rate">Частота дискретизации</string>
     <string name="mediatab_search_hint">Поиск фото и видео</string>
     <string name="mediatab_all">Все</string>
+    <string name="mediatab_add_picked">Добавить (%1$d)</string>
     <string name="mediatab_capture_failed">Не удалось добавить запись в проект.</string>
     <string name="play_undo">Отменить</string>
     <string name="play_redo">Повторить</string>
@@ -2358,6 +2380,7 @@
     <string name="settings_background_preview">Предрендер предпросмотра в простое</string>
     <string name="settings_lighter_preview">Облегчённый предпросмотр для этого компьютера</string>
     <string name="settings_proxy_size">Размер прокси</string>
+    <string name="settings_proxy_limit">Лимит хранилища прокси</string>
     <string name="settings_delete_proxies">Удалить прокси</string>
     <string name="settings_delete_proxies_title">Удалить прокси?</string>
     <string name="menu_create_proxy">Создать прокси</string>

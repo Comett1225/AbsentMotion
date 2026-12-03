@@ -1179,6 +1179,19 @@
     <string name="draw_pressure_off">बंद</string>
     <string name="draw_pressure_stylus">स्टाइलस</string>
     <string name="draw_pressure_speed">गति</string>
+    <string name="draw_brush_type">ब्रश का प्रकार</string>
+    <string name="draw_brush_classic">क्लासिक</string>
+    <string name="draw_brush_digital_pen">डिजिटल पेन</string>
+    <string name="draw_brush_hard">हार्ड</string>
+    <string name="draw_brush_soft">सॉफ़्ट</string>
+    <string name="draw_brush_airbrush">एयरब्रश</string>
+    <string name="draw_brush_dip_pen">डिप पेन</string>
+    <string name="draw_brush_felt_tip">फ़ेल्ट टिप</string>
+    <string name="draw_brush_pencil">पेंसिल</string>
+    <string name="draw_brush_chalk">चॉक</string>
+    <string name="draw_brush_smart">स्मार्ट एज</string>
+    <string name="draw_flow">फ़्लो</string>
+    <string name="draw_grain">ग्रेन</string>
     <string name="draw_erase">मिटाएँ</string>
     <string name="draw_erase_pixels">पिक्सेल</string>
     <string name="draw_erase_strokes">पूरे स्ट्रोक</string>
@@ -1264,7 +1277,7 @@
     <string name="font_import_reasons_body">ये फ़ाइलें इंपोर्ट नहीं हुईं:\n\n%1$s</string>
     <string name="font_import_reason_line">%1$s: %2$s</string>
     <string name="font_reason_not_font">यह फ़ॉन्ट फ़ाइल नहीं है</string>
-    <string name="font_reason_unsupported">यह फ़ॉन्ट फ़ॉर्मेट सपोर्टेड नहीं है। TTF, OTF, TTC या WOFF इस्तेमाल करें।</string>
+    <string name="font_reason_unsupported">यह फ़ॉन्ट फ़ॉर्मेट सपोर्टेड नहीं है। TTF, OTF, TTC, WOFF या WOFF2 इस्तेमाल करें।</string>
     <string name="font_reason_too_large">फ़ाइल 32 MB से बड़ी है</string>
     <string name="font_reason_duplicate">यह फ़ॉन्ट पहले से इंपोर्ट है</string>
     <string name="font_reason_corrupted">फ़ॉन्ट फ़ाइल ख़राब है</string>
@@ -1278,6 +1291,11 @@
     <string name="font_title_category">%1$s फ़ॉन्ट</string>
     <string name="font_title_filtered">फ़िल्टर किए गए फ़ॉन्ट</string>
     <string name="font_menu">मेन्यू</string>
+    <string name="font_weight">वेट</string>
+    <string name="font_axis_width">चौड़ाई</string>
+    <string name="font_axis_slant">झुकाव</string>
+    <string name="font_axis_italic">इटैलिक</string>
+    <string name="font_axis_optical_size">ऑप्टिकल साइज़</string>
     <string name="font_search">खोजें</string>
     <string name="font_imported">इम्पोर्ट किया गया</string>
     <string name="font_source_all">सभी</string>
@@ -1318,6 +1336,9 @@
     <string name="layer_tool_edit_text">टेक्स्ट एडिट</string>
     <string name="layer_tool_edit_points">पॉइंट एडिट करें</string>
     <string name="layer_tool_edit_drawing">ड्रॉइंग एडिट करें</string>
+    <string name="layer_tool_draw_on_layer">लेयर पर ड्रॉ करें</string>
+    <string name="mask_brush">मास्क ब्रश</string>
+    <string name="mask_cut_to_layer">सिलेक्शन को नई लेयर में काटें</string>
     <string name="layer_tool_edit_group">ग्रुप एडिट करें</string>
     <string name="layer_tool_frame">फ़्रेम</string>
     <string name="layer_tool_ungroup">अनग्रुप करें</string>
@@ -1337,6 +1358,7 @@
     <string name="mediainfo_sample_rate">सैंपल रेट</string>
     <string name="mediatab_search_hint">फ़ोटो और वीडियो खोजें</string>
     <string name="mediatab_all">सभी</string>
+    <string name="mediatab_add_picked">जोड़ें (%1$d)</string>
     <string name="mediatab_capture_failed">कैप्चर प्रोजेक्ट में नहीं जोड़ा जा सका.</string>
     <string name="play_undo">अनडू</string>
     <string name="play_redo">रीडू</string>
@@ -2298,6 +2320,7 @@
     <string name="settings_background_preview">रुकने पर प्रीव्यू प्री-रेंडर करें</string>
     <string name="settings_lighter_preview">इस कंप्यूटर के लिए हल्का प्रीव्यू</string>
     <string name="settings_proxy_size">प्रॉक्सी का साइज़</string>
+    <string name="settings_proxy_limit">प्रॉक्सी स्टोरेज सीमा</string>
     <string name="settings_delete_proxies">प्रॉक्सी हटाएँ</string>
     <string name="settings_delete_proxies_title">प्रॉक्सी हटाएँ?</string>
     <string name="menu_create_proxy">प्रॉक्सी बनाएँ</string>

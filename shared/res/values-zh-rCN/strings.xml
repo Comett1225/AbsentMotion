@@ -1165,6 +1165,19 @@
     <string name="draw_pressure_off">关</string>
     <string name="draw_pressure_stylus">手写笔</string>
     <string name="draw_pressure_speed">速度</string>
+    <string name="draw_brush_type">画笔类型</string>
+    <string name="draw_brush_classic">经典</string>
+    <string name="draw_brush_digital_pen">数位笔</string>
+    <string name="draw_brush_hard">硬</string>
+    <string name="draw_brush_soft">软</string>
+    <string name="draw_brush_airbrush">喷枪</string>
+    <string name="draw_brush_dip_pen">蘸水笔</string>
+    <string name="draw_brush_felt_tip">马克笔</string>
+    <string name="draw_brush_pencil">铅笔</string>
+    <string name="draw_brush_chalk">粉笔</string>
+    <string name="draw_brush_smart">智能边缘</string>
+    <string name="draw_flow">流量</string>
+    <string name="draw_grain">颗粒</string>
     <string name="draw_erase">擦除</string>
     <string name="draw_erase_pixels">像素</string>
     <string name="draw_erase_strokes">整条笔画</string>
@@ -1246,7 +1259,7 @@
     <string name="font_import_reasons_body">以下文件未导入：\n\n%1$s</string>
     <string name="font_import_reason_line">%1$s：%2$s</string>
     <string name="font_reason_not_font">不是字体文件</string>
-    <string name="font_reason_unsupported">不支持此字体格式。请使用TTF、OTF、TTC或WOFF。</string>
+    <string name="font_reason_unsupported">不支持此字体格式。请使用请使用TTF、OTF、TTC、WOFF或WOFF2。</string>
     <string name="font_reason_too_large">文件大于32 MB</string>
     <string name="font_reason_duplicate">此字体已导入</string>
     <string name="font_reason_corrupted">字体文件已损坏</string>
@@ -1260,6 +1273,11 @@
     <string name="font_title_category">%1$s 字体</string>
     <string name="font_title_filtered">筛选后的字体</string>
     <string name="font_menu">菜单</string>
+    <string name="font_weight">粗细</string>
+    <string name="font_axis_width">宽度</string>
+    <string name="font_axis_slant">倾斜</string>
+    <string name="font_axis_italic">斜体</string>
+    <string name="font_axis_optical_size">光学尺寸</string>
     <string name="font_search">搜索</string>
     <string name="font_imported">已导入</string>
     <string name="font_source_all">全部</string>
@@ -1300,6 +1318,9 @@
     <string name="layer_tool_edit_text">编辑文本</string>
     <string name="layer_tool_edit_points">编辑点</string>
     <string name="layer_tool_edit_drawing">编辑绘画</string>
+    <string name="layer_tool_draw_on_layer">在图层上绘画</string>
+    <string name="mask_brush">蒙版画笔</string>
+    <string name="mask_cut_to_layer">将选区剪切到新图层</string>
     <string name="layer_tool_edit_group">编辑组</string>
     <string name="layer_tool_frame">帧</string>
     <string name="layer_tool_ungroup">取消编组</string>
@@ -1319,6 +1340,7 @@
     <string name="mediainfo_sample_rate">采样率</string>
     <string name="mediatab_search_hint">搜索照片和视频</string>
     <string name="mediatab_all">全部</string>
+    <string name="mediatab_add_picked">添加 (%1$d)</string>
     <string name="mediatab_capture_failed">无法将拍摄内容添加到项目。</string>
     <string name="play_undo">撤销</string>
     <string name="play_redo">重做</string>
@@ -2268,6 +2290,7 @@
     <string name="settings_background_preview">空闲时预渲染预览</string>
     <string name="settings_lighter_preview">此电脑使用较轻量的预览</string>
     <string name="settings_proxy_size">代理文件大小</string>
+    <string name="settings_proxy_limit">代理存储上限</string>
     <string name="settings_delete_proxies">删除代理文件</string>
     <string name="settings_delete_proxies_title">删除代理文件？</string>
     <string name="menu_create_proxy">创建代理文件</string>

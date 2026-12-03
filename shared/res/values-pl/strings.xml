@@ -1207,6 +1207,19 @@
     <string name="draw_pressure_off">Wył.</string>
     <string name="draw_pressure_stylus">Rysik</string>
     <string name="draw_pressure_speed">Prędkość</string>
+    <string name="draw_brush_type">Rodzaj pędzla</string>
+    <string name="draw_brush_classic">Klasyczny</string>
+    <string name="draw_brush_digital_pen">Pióro cyfrowe</string>
+    <string name="draw_brush_hard">Twardy</string>
+    <string name="draw_brush_soft">Miękki</string>
+    <string name="draw_brush_airbrush">Aerograf</string>
+    <string name="draw_brush_dip_pen">Stalówka</string>
+    <string name="draw_brush_felt_tip">Pisak</string>
+    <string name="draw_brush_pencil">Ołówek</string>
+    <string name="draw_brush_chalk">Kreda</string>
+    <string name="draw_brush_smart">Inteligentna krawędź</string>
+    <string name="draw_flow">Przepływ</string>
+    <string name="draw_grain">Ziarno</string>
     <string name="draw_erase">Wymaż</string>
     <string name="draw_erase_pixels">Piksele</string>
     <string name="draw_erase_strokes">Całe pociągnięcia</string>
@@ -1300,7 +1313,7 @@
     <string name="font_import_reasons_body">Nie zaimportowano tych plików:\n\n%1$s</string>
     <string name="font_import_reason_line">%1$s: %2$s</string>
     <string name="font_reason_not_font">to nie jest plik czcionki</string>
-    <string name="font_reason_unsupported">ten format czcionki nie jest obsługiwany. Użyj TTF, OTF, TTC lub WOFF.</string>
+    <string name="font_reason_unsupported">ten format czcionki nie jest obsługiwany. Użyj TTF, OTF, TTC, WOFF lub WOFF2.</string>
     <string name="font_reason_too_large">plik jest większy niż 32 MB</string>
     <string name="font_reason_duplicate">ta czcionka została już zaimportowana</string>
     <string name="font_reason_corrupted">plik czcionki jest uszkodzony</string>
@@ -1314,6 +1327,11 @@
     <string name="font_title_category">Czcionki: %1$s</string>
     <string name="font_title_filtered">Przefiltrowane czcionki</string>
     <string name="font_menu">Menu</string>
+    <string name="font_weight">Grubość</string>
+    <string name="font_axis_width">Szerokość</string>
+    <string name="font_axis_slant">Pochylenie</string>
+    <string name="font_axis_italic">Kursywa</string>
+    <string name="font_axis_optical_size">Rozmiar optyczny</string>
     <string name="font_search">Szukaj</string>
     <string name="font_imported">Zaimportowane</string>
     <string name="font_source_all">Wszystkie</string>
@@ -1354,6 +1372,9 @@
     <string name="layer_tool_edit_text">Edytuj tekst</string>
     <string name="layer_tool_edit_points">Edytuj punkty</string>
     <string name="layer_tool_edit_drawing">Edytuj rysunek</string>
+    <string name="layer_tool_draw_on_layer">Rysuj na warstwie</string>
+    <string name="mask_brush">Pędzel maski</string>
+    <string name="mask_cut_to_layer">Wytnij zaznaczenie do nowej warstwy</string>
     <string name="layer_tool_edit_group">Edytuj grupę</string>
     <string name="layer_tool_frame">Klatka</string>
     <string name="layer_tool_ungroup">Rozgrupuj</string>
@@ -1373,6 +1394,7 @@
     <string name="mediainfo_sample_rate">Częstotliwość próbkowania</string>
     <string name="mediatab_search_hint">Szukaj zdjęć i wideo</string>
     <string name="mediatab_all">Wszystkie</string>
+    <string name="mediatab_add_picked">Dodaj (%1$d)</string>
     <string name="mediatab_capture_failed">Nie udało się dodać nagrania do projektu.</string>
     <string name="play_undo">Cofnij</string>
     <string name="play_redo">Ponów</string>
@@ -2358,6 +2380,7 @@
     <string name="settings_background_preview">Renderuj wstępnie podgląd w czasie bezczynności</string>
     <string name="settings_lighter_preview">Lżejszy podgląd na tym komputerze</string>
     <string name="settings_proxy_size">Rozmiar proxy</string>
+    <string name="settings_proxy_limit">Limit miejsca na proxy</string>
     <string name="settings_delete_proxies">Usuń proxy</string>
     <string name="settings_delete_proxies_title">Usunąć proxy?</string>
     <string name="menu_create_proxy">Utwórz proxy</string>

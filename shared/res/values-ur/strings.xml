@@ -1179,6 +1179,19 @@
     <string name="draw_pressure_off">بند</string>
     <string name="draw_pressure_stylus">اسٹائلس</string>
     <string name="draw_pressure_speed">رفتار</string>
+    <string name="draw_brush_type">برش کی قسم</string>
+    <string name="draw_brush_classic">کلاسک</string>
+    <string name="draw_brush_digital_pen">ڈیجیٹل پین</string>
+    <string name="draw_brush_hard">ہارڈ</string>
+    <string name="draw_brush_soft">سافٹ</string>
+    <string name="draw_brush_airbrush">ایئر برش</string>
+    <string name="draw_brush_dip_pen">ڈپ پین</string>
+    <string name="draw_brush_felt_tip">فیلٹ ٹپ</string>
+    <string name="draw_brush_pencil">پنسل</string>
+    <string name="draw_brush_chalk">چاک</string>
+    <string name="draw_brush_smart">اسمارٹ ایج</string>
+    <string name="draw_flow">فلو</string>
+    <string name="draw_grain">گرین</string>
     <string name="draw_erase">مٹائیں</string>
     <string name="draw_erase_pixels">پکسلز</string>
     <string name="draw_erase_strokes">پوری لکیریں</string>
@@ -1264,7 +1277,7 @@
     <string name="font_import_reasons_body">یہ فائلیں درآمد نہیں ہوئیں:\n\n%1$s</string>
     <string name="font_import_reason_line">%1$s: %2$s</string>
     <string name="font_reason_not_font">یہ فونٹ فائل نہیں ہے</string>
-    <string name="font_reason_unsupported">یہ فونٹ فارمیٹ سپورٹ نہیں ہے۔ TTF، OTF، TTC یا WOFF استعمال کریں۔</string>
+    <string name="font_reason_unsupported">یہ فونٹ فارمیٹ سپورٹ نہیں ہے۔ TTF، OTF، TTC، WOFF یا WOFF2 استعمال کریں۔</string>
     <string name="font_reason_too_large">فائل 32 MB سے بڑی ہے</string>
     <string name="font_reason_duplicate">یہ فونٹ پہلے ہی درآمد ہو چکا ہے</string>
     <string name="font_reason_corrupted">فونٹ فائل خراب ہے</string>
@@ -1278,6 +1291,11 @@
     <string name="font_title_category">‏%1$s فونٹس</string>
     <string name="font_title_filtered">فلٹر شدہ فونٹس</string>
     <string name="font_menu">مینو</string>
+    <string name="font_weight">ویٹ</string>
+    <string name="font_axis_width">چوڑائی</string>
+    <string name="font_axis_slant">جھکاؤ</string>
+    <string name="font_axis_italic">اٹالک</string>
+    <string name="font_axis_optical_size">آپٹیکل سائز</string>
     <string name="font_search">تلاش</string>
     <string name="font_imported">درآمد شدہ</string>
     <string name="font_source_all">سب</string>
@@ -1318,6 +1336,9 @@
     <string name="layer_tool_edit_text">ٹیکسٹ میں ترمیم</string>
     <string name="layer_tool_edit_points">پوائنٹس میں ترمیم</string>
     <string name="layer_tool_edit_drawing">ڈرائنگ میں ترمیم</string>
+    <string name="layer_tool_draw_on_layer">لیئر پر ڈرا کریں</string>
+    <string name="mask_brush">ماسک برش</string>
+    <string name="mask_cut_to_layer">سلیکشن کو نئی لیئر میں کاٹیں</string>
     <string name="layer_tool_edit_group">گروپ میں ترمیم</string>
     <string name="layer_tool_frame">فریم</string>
     <string name="layer_tool_ungroup">گروپ ختم کریں</string>
@@ -1337,6 +1358,7 @@
     <string name="mediainfo_sample_rate">سیمپل ریٹ</string>
     <string name="mediatab_search_hint">تصاویر اور ویڈیوز تلاش کریں</string>
     <string name="mediatab_all">سب</string>
+    <string name="mediatab_add_picked">شامل کریں (%1$d)</string>
     <string name="mediatab_capture_failed">کیپچر پروجیکٹ میں شامل نہیں کیا جا سکا۔</string>
     <string name="play_undo">انڈو</string>
     <string name="play_redo">ریڈو</string>
@@ -2298,6 +2320,7 @@
     <string name="settings_background_preview">رکنے پر پری ویو پری رینڈر کریں</string>
     <string name="settings_lighter_preview">اس کمپیوٹر کے لیے ہلکا پری ویو</string>
     <string name="settings_proxy_size">پروکسی کا سائز</string>
+    <string name="settings_proxy_limit">پروکسی اسٹوریج کی حد</string>
     <string name="settings_delete_proxies">پروکسیز حذف کریں</string>
     <string name="settings_delete_proxies_title">پروکسیز حذف کریں؟</string>
     <string name="menu_create_proxy">پروکسی بنائیں</string>

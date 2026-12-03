@@ -1193,6 +1193,19 @@
     <string name="draw_pressure_off">No</string>
     <string name="draw_pressure_stylus">Pennino</string>
     <string name="draw_pressure_speed">Velocità</string>
+    <string name="draw_brush_type">Tipo di pennello</string>
+    <string name="draw_brush_classic">Classico</string>
+    <string name="draw_brush_digital_pen">Penna digitale</string>
+    <string name="draw_brush_hard">Duro</string>
+    <string name="draw_brush_soft">Morbido</string>
+    <string name="draw_brush_airbrush">Aerografo</string>
+    <string name="draw_brush_dip_pen">Pennino</string>
+    <string name="draw_brush_felt_tip">Pennarello</string>
+    <string name="draw_brush_pencil">Matita</string>
+    <string name="draw_brush_chalk">Gessetto</string>
+    <string name="draw_brush_smart">Bordo intelligente</string>
+    <string name="draw_flow">Flusso</string>
+    <string name="draw_grain">Grana</string>
     <string name="draw_erase">Cancella</string>
     <string name="draw_erase_pixels">Pixel</string>
     <string name="draw_erase_strokes">Tratti interi</string>
@@ -1282,7 +1295,7 @@
     <string name="font_import_reasons_body">Questi file non sono stati importati:\n\n%1$s</string>
     <string name="font_import_reason_line">%1$s: %2$s</string>
     <string name="font_reason_not_font">non è un file di font</string>
-    <string name="font_reason_unsupported">questo formato di font non è supportato. Usa TTF, OTF, TTC o WOFF.</string>
+    <string name="font_reason_unsupported">questo formato di font non è supportato. Usa TTF, OTF, TTC, WOFF o WOFF2.</string>
     <string name="font_reason_too_large">il file supera 32 MB</string>
     <string name="font_reason_duplicate">questo font è già stato importato</string>
     <string name="font_reason_corrupted">il file del font è danneggiato</string>
@@ -1296,6 +1309,11 @@
     <string name="font_title_category">Font %1$s</string>
     <string name="font_title_filtered">Font filtrati</string>
     <string name="font_menu">Menu</string>
+    <string name="font_weight">Spessore</string>
+    <string name="font_axis_width">Larghezza</string>
+    <string name="font_axis_slant">Inclinazione</string>
+    <string name="font_axis_italic">Corsivo</string>
+    <string name="font_axis_optical_size">Dimensione ottica</string>
     <string name="font_search">Cerca</string>
     <string name="font_imported">Importati</string>
     <string name="font_source_all">Tutti</string>
@@ -1336,6 +1354,9 @@
     <string name="layer_tool_edit_text">Modifica testo</string>
     <string name="layer_tool_edit_points">Modifica punti</string>
     <string name="layer_tool_edit_drawing">Modifica disegno</string>
+    <string name="layer_tool_draw_on_layer">Disegna sul livello</string>
+    <string name="mask_brush">Pennello maschera</string>
+    <string name="mask_cut_to_layer">Taglia selezione in un nuovo livello</string>
     <string name="layer_tool_edit_group">Modifica gruppo</string>
     <string name="layer_tool_frame">Fotogramma</string>
     <string name="layer_tool_ungroup">Separa gruppo</string>
@@ -1355,6 +1376,7 @@
     <string name="mediainfo_sample_rate">Frequenza di campionamento</string>
     <string name="mediatab_search_hint">Cerca foto e video</string>
     <string name="mediatab_all">Tutti</string>
+    <string name="mediatab_add_picked">Aggiungi (%1$d)</string>
     <string name="mediatab_capture_failed">Impossibile aggiungere la ripresa al progetto.</string>
     <string name="play_undo">Annulla</string>
     <string name="play_redo">Ripeti</string>
@@ -2328,6 +2350,7 @@
     <string name="settings_background_preview">Pre-rendering dell’anteprima a riposo</string>
     <string name="settings_lighter_preview">Anteprima più leggera per questo computer</string>
     <string name="settings_proxy_size">Dimensione proxy</string>
+    <string name="settings_proxy_limit">Limite di spazio dei proxy</string>
     <string name="settings_delete_proxies">Elimina proxy</string>
     <string name="settings_delete_proxies_title">Eliminare i proxy?</string>
     <string name="menu_create_proxy">Crea proxy</string>

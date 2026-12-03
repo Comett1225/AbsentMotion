@@ -135,7 +135,7 @@ internal fun EffectCatalog.sameAddedAuthor(effect: EffectDefinition): Boolean =
 
 private fun EffectParam.safe(): Boolean {
     if (!min.isFinite() || !max.isFinite() || !step.isFinite() || step <= 0f || min > max) return false
-    if (kind !in setOf("float", "angle", "point")) return true
+    if (kind !in setOf("float", "angle", "point", "wheel")) return true
     return default.split(',').all { it.trim().toFloatOrNull()?.isFinite() == true }
 }
 

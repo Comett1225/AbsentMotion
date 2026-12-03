@@ -166,7 +166,9 @@ class FontLibrary(context: Context) {
             .firstOrNull { it.isFile }
     }
     private val unicodeCopies = ConcurrentHashMap<String, File>()
-    fun renderFile(name: String): File? = (localFile(name) ?: bundledAsset(FontName.parse(name), exact = false)?.let { bundledFile(it) })?.let { file ->
+    @Volatile internal var fileLookups = 0
+        private set
+    fun renderFile(name: String): File? = (localFile(name).also { fileLookups++ } ?: bundledAsset(FontName.parse(name), exact = false)?.let { bundledFile(it) })?.let { file ->
         val key = "${file.path}:${file.length()}:${file.lastModified()}"
         unicodeCopies[key]?.takeIf { it.isFile } ?: (unicodeCopy(file, File(context.cacheDir, "fonts/unicode/${hash(key)}.${file.extension}")) ?: file).also { unicodeCopies[key] = it }
     }
@@ -191,6 +193,28 @@ class FontLibrary(context: Context) {
         val face = loaded ?: Typeface.create(systemFamily(name) ?: font.family, Typeface.NORMAL)
         return (if (imported || variable) face else if (android.os.Build.VERSION.SDK_INT >= 28) Typeface.create(face, font.weight, font.italic)
             else Typeface.create(face, when { font.weight >= 600 && font.italic -> Typeface.BOLD_ITALIC; font.weight >= 600 -> Typeface.BOLD; font.italic -> Typeface.ITALIC; else -> Typeface.NORMAL })).also { faces[name] = stamp to it }
+    }
+    private val faceInfo = ConcurrentHashMap<String, Pair<List<FontAxis>, FontFace?>>()
+    private fun info(file: File, index: Int) = faceInfo.getOrPut("${file.path}:${file.length()}:${file.lastModified()}:$index") { fontAxes(file, index) to fontFace(file, index) }
+    fun choices(name: String): FontChoices {
+        val font = FontName.parse(name)
+        val axes = renderFile(name)?.let { info(it, fontIndex(name)).first }.orEmpty()
+        if (axes.any { it.tag == "wght" }) return FontChoices(axes, emptyMap())
+        val weights = if (font.source == "imported") {
+            val own = localFile(name)?.let { info(it, 0).second } ?: return FontChoices(axes, emptyMap())
+            importedFonts().mapNotNull { other -> localFile(other.xml)?.let { info(it, 0).second }?.takeIf { it.family == own.family && it.italic == own.italic }?.let { it.weight to other.xml } }
+                .sortedBy { it.second != name }.distinctBy { it.first }.toMap()
+        } else {
+            val folder = FontName.assetFolder(font.family)
+            val bundled = bundledNames.filter { it.startsWith("$folder/") && it.endsWith("Italic.ttf") == font.italic && "-Variable" !in it }.map { if ("Bold" in it) 700 else 400 }
+            val listed = FontCatalog.entries.filter { it.name.family == font.family && it.name.italic == font.italic }.map { it.name.weight }
+            val cached = (100..900 step 100).filter { cachedFile(FontName("googlefonts", font.family, it, font.italic).xml).isFile }
+            val device = if (Build.VERSION.SDK_INT >= 29) systemFiles[familyKey(font.family)].orEmpty().flatMap { file ->
+                collectionFaces[file] ?: listOfNotNull(runCatching { Font.Builder(file).build() }.getOrNull())
+            }.filter { (it.style.slant == 1) == font.italic }.map { it.style.weight } else emptyList()
+            (bundled + listed + cached + device + font.weight).filter { it in 1..1000 }.distinct().associateWith { FontName("googlefonts", font.family, it, font.italic).xml }
+        }
+        return FontChoices(axes, if (weights.size > 1) weights.toSortedMap() else emptyMap())
     }
     class Imported(val fonts: List<FontName>, val failures: List<Pair<String, FontProblem>>)
     suspend fun import(uri: Uri): FontName = withContext(Dispatchers.IO) { store(displayName(uri), read(uri, MAX_FONT_BYTES)) }
@@ -313,6 +337,8 @@ class FontLibrary(context: Context) {
         }
     }
 }
+
+class FontChoices(val axes: List<FontAxis>, val weights: Map<Int, String>)
 
 internal fun weightAxis(font: FontName, file: File?): Boolean = font.source != "imported" && file?.name?.contains("-Variable") == true
 

@@ -208,6 +208,8 @@ internal object TestHooks {
             catch (e: Exception) { Log.e("AMCaps", "failed", e) }
         }
         intent.getStringExtra("mediabench")?.let { folder -> scope.launch(Dispatchers.IO) { runMediaBench(activity, folder) } }
+        if (intent.hasExtra("yuvpoison")) app.absentmotion.engine.NativeEngine.frameDebug(intent.getIntExtra("yuvpoison", 0))
+        if (intent.getBooleanExtra("framecheck", false)) Thread(FrameChecks::run, "am-frame-check").start()
         if (intent.getBooleanExtra("devicecheck", false)) scope.launch {
             try { checkDevice(activity) }
             catch (e: kotlinx.coroutines.CancellationException) { throw e }

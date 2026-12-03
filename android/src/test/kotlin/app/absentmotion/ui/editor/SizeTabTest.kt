@@ -1,6 +1,11 @@
 package app.absentmotion.ui.editor
 
+import app.absentmotion.ui.editor.panels.Sides
+import app.absentmotion.ui.editor.panels.boxless
+import app.absentmotion.ui.editor.panels.percentText
 import app.absentmotion.ui.editor.panels.sidesOf
+import app.absentmotion.ui.editor.panels.typedScale
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -27,5 +32,24 @@ class SizeTabTest {
         assertEquals(200f, turned.x, 1e-3f)
         assertEquals(100f, turned.y, 1e-3f)
         assertFalse(turned.upright)
+    }
+
+    @Test fun aNullOrALayerWithAnEmptyBoxIsSizedInPercent() {
+        assertTrue(boxless("nullobj", Sides(216f, 216f, false)))
+        assertTrue(boxless("nullobj", null))
+        assertTrue(boxless("text", Sides(0f, 0f, false)))
+        assertFalse(boxless("shape", Sides(200f, 0f, false)))
+        assertFalse(boxless("shape", null))
+        assertEquals("150.0%", percentText(1.5f))
+        assertEquals("-100.0%", percentText(-1f))
+        assertEquals("0.0%", percentText(-0f))
+    }
+
+    @Test fun aTypedPercentSetsThatAxisAndKeepsProportionsWhenLinked() {
+        assertArrayEquals(floatArrayOf(2f, 1f), typedScale(floatArrayOf(1f, 0.5f), true, 2f, true), 1e-6f)
+        assertArrayEquals(floatArrayOf(2f, 0.5f), typedScale(floatArrayOf(1f, 0.5f), true, 2f, false), 1e-6f)
+        assertArrayEquals(floatArrayOf(0.5f, 0.25f), typedScale(floatArrayOf(1f, 0.5f), false, 0.25f, true), 1e-6f)
+        assertArrayEquals(floatArrayOf(0.3f, 0.3f), typedScale(floatArrayOf(0f, 0f), false, 0.3f, true), 1e-6f)
+        assertArrayEquals(floatArrayOf(-1.5f, 1.5f), typedScale(floatArrayOf(-1f, 1f), true, -1.5f, true), 1e-6f)
     }
 }

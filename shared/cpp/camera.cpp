@@ -472,7 +472,14 @@ bool SeeLayers(const std::vector<Layer>& layers, int width, int height, bool top
             d = s.depth;
             drop = !s.visible;
             copy.projected = Solid(l, p) || (camera && now.tilt != SkM44() && Spatial(l, p, timeMs));
-            if (camera) AddCameraEffects(*camera, timeMs, d, smears ? Look(before, EffectivePlacement(layers, l, beforeMs)).location : s.location, s.location, &copy);
+            if (camera) {
+                SkPoint was = s.location;
+                if (smears) {
+                    const Seen earlier = Look(before, EffectivePlacement(layers, l, beforeMs));
+                    if (earlier.visible) was = earlier.location;
+                }
+                AddCameraEffects(*camera, timeMs, d, was, s.location, &copy);
+            }
         }
         copy.sight.depth = d;
         copies.push_back(std::move(copy));

@@ -77,9 +77,13 @@ bool KeepsEdges(const std::string& id) {
 
 const float kWrapPixels = 4096;
 
-SkRect Budgeted(const SkRect& wanted, const SkRect& local, const SkMatrix& matrix, float pixels) {
+float Limit(const SkMatrix& matrix, float pixels) {
     const float scale = matrix.hasPerspective() ? 1.0f : matrix.getMaxScale();
-    const float limit = pixels / (std::isfinite(scale) && scale > 0 ? scale : 1.0f);
+    return pixels / (std::isfinite(scale) && scale > 0 ? scale : 1.0f);
+}
+
+SkRect Budgeted(const SkRect& wanted, const SkRect& local, const SkMatrix& matrix, float pixels) {
+    const float limit = Limit(matrix, pixels);
     if (wanted.width() <= limit && wanted.height() <= limit) return wanted;
     SkRect window = local.makeOutset(std::max(0.0f, (limit - local.width()) / 2), std::max(0.0f, (limit - local.height()) / 2));
     return window.intersect(wanted) ? window : SkRect::MakeEmpty();
@@ -1543,8 +1547,7 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
     for (size_t k = 0; window && k < layer.effects.size(); k++) {
         if (!layer.effects[k].hidden && WrapsLayer(layer.effects[k].id)) lastWrap = (int)k;
     }
-    const float wrapReach = window ? std::max({reach, window->right() - bounds.left(), bounds.right() - window->left(), window->bottom() - bounds.top(),
-                                               bounds.bottom() - window->top()}) : reach;
+    const float wrapReach = window ? std::max({reach, area.width() - bounds.left(), bounds.right(), area.height() - bounds.top(), bounds.bottom()}) : reach;
     std::optional<SkRect> shape;
     size_t at = 0, shapeAt = 0;
     const auto own = [&]() -> const SkRect& {
@@ -1902,6 +1905,11 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
     }
     SkRect frame = SkRect::MakeIWH(scene.width, scene.height);
     if (InsideGroup() && area.isFinite()) frame.join(area);
+    const auto wrapAt = std::find_if(layer.effects.begin(), layer.effects.end(), [](const LayerEffect& e) { return !e.hidden && WrapsLayer(e.id); });
+    if (layer.projected && wrapAt != layer.effects.end()) {
+        SkRect plane = canvas->getLocalClipBounds();
+        if (plane.intersect(frame.makeOutset(frame.width() / 2, frame.height() / 2))) frame.join(plane);
+    }
     const SkRect bounds = WorldView() ? canvas->getLocalClipBounds() : frame;
     const int lift = liftAt(layer);
     const float t = layer.localTime(timeMs);
@@ -2136,7 +2144,25 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
         }
     }
     SkRect inside = local, layerBounds = bounds;
-    const sk_sp<SkImageFilter> captured = capture && !seesBehind && !window.isEmpty() ? record(source, nullptr, 0, &window) : nullptr;
+    const int firstWrap = capture && !seesBehind && wrapAt != layer.effects.end() ? (int)(wrapAt - layer.effects.begin()) : -1;
+    const float shrink = firstWrap >= 0 ? Limit(canvas->getTotalMatrix(), kWrapPixels) / std::max(at.width(), at.height()) : 1;
+    const bool reduced = shrink > 0 && shrink < 1;
+    sk_sp<SkImageFilter> captured = capture && !seesBehind && !window.isEmpty() && !reduced ? record(source, nullptr, 0, &window) : nullptr;
+    if (reduced) {
+        const SkRect whole = SkRect::MakeWH(at.width() * shrink, at.height() * shrink);
+        SkPictureRecorder recorder;
+        SkCanvas* c = recorder.beginRecording(whole);
+        c->scale(shrink, shrink);
+        c->translate(-at.left(), -at.top());
+        const sk_sp<SkImageFilter> prepared = firstWrap > 0 ? chain(scene, layer, timeMs, at, at, SkRect::MakeWH(at.width(), at.height()), placed, nullptr, under, firstWrap, 0, nullptr, sourceInset) : nullptr;
+        SkPaint p;
+        p.setImageFilter(prepared);
+        if (prepared) c->saveLayer(&at, &p);
+        source(c);
+        if (prepared) c->restore();
+        captured = SkImageFilters::MatrixTransform(SkMatrix::Scale(1 / shrink, 1 / shrink), SkSamplingOptions(SkFilterMode::kLinear),
+                                                   SkImageFilters::Picture(recorder.finishRecordingAsPicture(), whole));
+    }
     if (!capture && !bent && !seesBehind && lift < 0 && reaches(layer)) {
         SkRect wanted = at.makeOutset(2, 2);
         if (wanted.intersect(bounds.makeOutset(bounds.width() / 4, bounds.height() / 4))) layerBounds.join(wanted);
@@ -2149,8 +2175,8 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
         const float spread = InsideGroup() ? margin : 0;
         layerBounds.join(inside.makeOffset(at.left(), at.top()).makeOutset(spread, spread));
     }
-    sk_sp<SkImageFilter> filter = this->chain(scene, layer, timeMs, at, layerBounds, inside, placed, std::move(content), std::move(under), -1, -1,
-                                              capture && !window.isEmpty() ? &window : nullptr, sourceInset);
+    sk_sp<SkImageFilter> filter = this->chain(scene, layer, timeMs, at, layerBounds, inside, placed, std::move(content), std::move(under), -1, reduced ? firstWrap : -1,
+                                              capture && !window.isEmpty() ? &window : reduced ? &local : nullptr, sourceInset);
     if (!filter && lift < 0) return false;
     if (seesBehind) {
         float reach = 0;

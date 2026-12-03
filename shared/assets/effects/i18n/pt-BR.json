@@ -10076,11 +10076,54 @@
    }
   },
   "brokenglass": {
-   "description": "Estilhaça a imagem como um vidro atingido perto do meio: rachaduras saem do ponto de impacto e cada caco é deslocado e girado um pouco. Estilhaços define em quantos pedaços ela quebra e o quanto eles se movem.",
+   "description": "Quebra a imagem como um vidro atingido no ponto de impacto: as rachaduras se espalham a partir dele, depois os estilhaços se soltam e voam para longe, girando em 3D e caindo. Anime Progresso de 0 a 100% para ir do vidro inteiro aos pedaços voando. Projetos salvos mantêm o visual Clássico.",
    "name": "Vidro quebrado",
    "params": {
+    "crackBright": {
+     "label": "Brilho da rachadura"
+    },
+    "crackWidth": {
+     "label": "Largura da rachadura"
+    },
+    "cracks": {
+     "label": "Linhas de rachadura"
+    },
     "debris": {
      "label": "Estilhaços"
+    },
+    "edges": {
+     "label": "Realce das bordas"
+    },
+    "force": {
+     "label": "Força"
+    },
+    "gravity": {
+     "label": "Gravidade"
+    },
+    "impact": {
+     "label": "Ponto de impacto"
+    },
+    "pieces": {
+     "label": "Fragmentos"
+    },
+    "progress": {
+     "label": "Progresso"
+    },
+    "seed": {
+     "label": "Semente"
+    },
+    "spin": {
+     "label": "Giro"
+    },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Clássico",
+      "Estilhaçar"
+     ]
+    },
+    "tilt": {
+     "label": "Inclinação 3D"
     }
    }
   },

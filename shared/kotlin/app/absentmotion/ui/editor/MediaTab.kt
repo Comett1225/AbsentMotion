@@ -20,7 +20,10 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.LazyHorizontalGrid
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -38,6 +41,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.font.FontWeight
+import app.absentmotion.media.DeviceMedia
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
@@ -175,6 +182,9 @@ internal fun MediaTab(state: EditorState, modifier: Modifier, library: AddLibrar
     var search by remember { mutableStateOf("") }
     var searching by remember { mutableStateOf(false) }
     val focus = LocalFocusManager.current
+    val picks = library.picks
+    DisposableEffect(Unit) { onDispose { picks.clear() } }
+    BackHandler(picks.isNotEmpty()) { picks.clear() }
     BackHandler(searching) { focus.clearFocus(); searching = false }
     val query = debounced(search)
     val media = library.media
@@ -269,14 +279,16 @@ internal fun MediaTab(state: EditorState, modifier: Modifier, library: AddLibrar
             items(shown, key = { it.uri.toString() }) { file ->
                 val bitmap by produceState<android.graphics.Bitmap?>(cachedMediaThumbnail(file.uri), file.uri, file.modified, library.mediaRevision) { value = mediaThumbnail(context, file.uri, file.video) }
                 val press = remember { MutableInteractionSource() }
-                Box((if (tall) Modifier.fillMaxWidth() else Modifier.fillMaxHeight()).aspectRatio(1f).pressScale(press, TilePress).background(Color.Black).semantics { contentDescription = file.name }.clickable(press, LocalIndication.current, enabled = !state.addingMedia) {
-                    scope.launch {
-                        state.addingMedia = true
-                        try {
-                            state.addPicked(context, file.uri, video = file.video, svg = file.svg)
-                        } finally { state.addingMedia = false }
-                    }
-                }) {
+                val order = picks.indexOfFirst { it.uri == file.uri } + 1
+                Box((if (tall) Modifier.fillMaxWidth() else Modifier.fillMaxHeight()).aspectRatio(1f).pressScale(press, TilePress).background(Color.Black)
+                    .semantics { contentDescription = file.name; if (order > 0) selected = true }
+                    .combinedClickable(press, LocalIndication.current, enabled = !state.addingMedia, hapticFeedbackEnabled = state.settings.vibration,
+                        onLongClick = { if (picks.none { it.uri == file.uri }) picks += file }) {
+                        when {
+                            picks.isEmpty() -> state.addDeviceMedia(context, scope, listOf(file))
+                            !picks.removeAll { it.uri == file.uri } -> picks += file
+                        }
+                    }) {
                     bitmap?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
                     if (file.svg && bitmap == null) Text(file.name, Modifier.align(Alignment.Center).padding(6.dp), color = Am.OnDarkDim, fontSize = 11.sp, maxLines = 3,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center)
@@ -285,6 +297,12 @@ internal fun MediaTab(state: EditorState, modifier: Modifier, library: AddLibrar
                         val seconds = file.durationMs / 1000
                         Text("${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}",
                             Modifier.align(Alignment.BottomEnd).padding(4.dp).background(Color(0x66000000)), color = Color.White, fontSize = 10.sp)
+                    }
+                    if (order > 0) {
+                        Box(Modifier.matchParentSize().border(2.dp, Am.Accent))
+                        Box(Modifier.align(Alignment.TopEnd).padding(5.dp).size(22.dp).background(Am.Accent, CircleShape), Alignment.Center) {
+                            Text("$order", color = Am.OnAccent, fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                        }
                     }
                 }
             }
@@ -295,6 +313,34 @@ internal fun MediaTab(state: EditorState, modifier: Modifier, library: AddLibrar
             Box(Modifier.align(Alignment.TopCenter).presence(slide = -1f).fillMaxWidth().background(Am.Panel).padding(6.dp)) {
                 SearchField(search, { search = it }, Modifier.fillMaxWidth().height(36.dp), hint = stringResource(R.string.mediatab_search_hint), autoFocus = true,
                     onClose = { focus.clearFocus(); searching = false })
+            }
+        }
+    }
+}
+
+private fun EditorState.addDeviceMedia(context: Context, scope: kotlinx.coroutines.CoroutineScope, files: List<DeviceMedia>) {
+    scope.launch {
+        addingMedia = true
+        try {
+            for (file in files) addPicked(context, file.uri, video = file.video, svg = file.svg)
+        } finally { addingMedia = false }
+    }
+}
+
+@Composable
+internal fun BoxScope.MediaPickBar(state: EditorState, library: AddLibrary) {
+    val context = LocalContext.current
+    val scope = LocalEditorScope.current
+    val picks = library.picks
+    val count = remember { intArrayOf(0) }.also { if (picks.isNotEmpty()) it[0] = picks.size }[0]
+    Presence(picks.isNotEmpty()) {
+        Row(Modifier.matchParentSize().presence().background(Am.Button).pointerInput(Unit) {}.padding(horizontal = 8.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+            Box(Modifier.size(40.dp).clickable { picks.clear() }, Alignment.Center) {
+                Icon(ChromeIcons.CloseThick, stringResource(R.string.structure_cancel_selection), Modifier.size(18.dp), tint = Am.OnDark)
+            }
+            Box(Modifier.height(36.dp).background(Am.Accent, CircleShape).clickable(enabled = !state.addingMedia) { state.addDeviceMedia(context, scope, picks.toList()); picks.clear() }
+                .padding(horizontal = 20.dp), Alignment.Center) {
+                Text(stringResource(R.string.mediatab_add_picked, count), color = Am.OnAccent, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1)
             }
         }
     }

@@ -86,7 +86,7 @@ class FontFileTest {
     @Test fun everyFailureHasItsOwnReason() {
         assertEquals(FontProblem.NotFont, problem("PK\u0003\u0004 not a font at all".toByteArray()))
         assertEquals(FontProblem.NotFont, problem(ByteArray(0)))
-        assertEquals(FontProblem.Unsupported, problem("wOF2".toByteArray() + ByteArray(60)))
+        assertEquals(FontProblem.Corrupted, problem("wOF2".toByteArray() + ByteArray(60)))
         assertEquals(FontProblem.Unsupported, problem("%!PS-AdobeFont-1.0".toByteArray()))
         assertEquals(FontProblem.Corrupted, problem(real.copyOf(real.size / 2)))
         assertEquals(FontProblem.Corrupted, problem(sfnt("1", listOf("cmap", "head"))))

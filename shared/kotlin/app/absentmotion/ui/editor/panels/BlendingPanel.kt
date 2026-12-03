@@ -40,6 +40,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.absentmotion.R
 import app.absentmotion.editor.EditorState
+import app.absentmotion.editor.cutBrushMask
+import app.absentmotion.editor.maskBrush
+import app.absentmotion.editor.switchBrushMask
+import app.absentmotion.model.brushMaskOn
+import app.absentmotion.model.hasBrushMask
+import app.absentmotion.model.maskable
 import app.absentmotion.model.Layer
 import app.absentmotion.model.PropRef
 import app.absentmotion.model.blend
@@ -113,7 +119,25 @@ internal fun BlendingPanel(state: EditorState, layer: Layer, modifier: Modifier 
                     }
                 }
             }
+            if (layer.maskable) MaskBrushRows(state, layer)
         }
+    }
+}
+
+@Composable
+private fun MaskBrushRows(state: EditorState, layer: Layer) {
+    val masked = layer.hasBrushMask
+    Row(Modifier.fillMaxWidth().height(104.px).clip(PanelShape).background(RowFill).clickable { state.maskBrush() }, verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(R.string.mask_brush), Modifier.padding(start = 26.px).weight(1f), color = Am.OnDark, fontSize = 15.sp, maxLines = 1, softWrap = false)
+        if (masked) {
+            val on = layer.brushMaskOn
+            Box(Modifier.padding(end = 26.px).clip(PanelShape).background(if (on) Am.FieldHi else Am.Field).clickable { state.switchBrushMask(layer.id) }.padding(horizontal = 14.dp, vertical = 5.dp)) {
+                Text(stringResource(if (on) R.string.audio_choice_on else R.string.audio_choice_off), color = if (on) Am.Accent else Am.OnDark, fontSize = 13.sp, maxLines = 1)
+            }
+        }
+    }
+    if (masked) Row(Modifier.fillMaxWidth().height(104.px).clip(PanelShape).background(RowFill).clickable { state.cutBrushMask(layer.id) }, verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(R.string.mask_cut_to_layer), Modifier.padding(start = 26.px).weight(1f), color = Am.OnDark, fontSize = 15.sp, maxLines = 1, softWrap = false)
     }
 }
 

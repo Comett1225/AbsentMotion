@@ -24,6 +24,17 @@ fun Layer.textSpacing(name: String, fallback: Float): Float = node.children
 val Layer.fontWeight: Float? get() = effects.lastOrNull { it["id"] == app.absentmotion.engine.FONT_WEIGHT_EFFECT && it["hidden"] != "true" }
     ?.let { e -> (e.children.firstOrNull { it.name == "property" && it["name"] == "weight" }?.valueAt(t)?.finiteFloat() ?: 400f).coerceIn(1f, 1000f) }
 
+const val FONT_AXIS = "fontAxis."
+fun fontAxisRef(tag: String) = PropRef.shape(FONT_AXIS + tag)
+private fun XmlNode.isFontAxis() = name == "property" && this["name"]?.startsWith(FONT_AXIS) == true
+val Layer.fontAxes: Map<String, Float> get() = node.children.filter { it.isFontAxis() }.mapNotNull { p ->
+    p["name"]!!.removePrefix(FONT_AXIS).takeIf { it.length == 4 }?.let { tag -> p.valueAt(t)?.finiteFloat()?.let { tag to it } }
+}.toMap()
+val Layer.textWeight: Float? get() = fontWeight ?: fontAxes["wght"]?.coerceIn(1f, 1000f)
+val Layer.fontVariation: String? get() = (fontAxes - "wght").entries.takeIf { it.isNotEmpty() }?.joinToString(",") { "${it.key}=${it.value}" }
+fun Layer.withFontAxis(tag: String, value: Float) = withProp(FONT_AXIS + tag, "float", value)
+fun Layer.withoutStillFontAxes() = copy(node = node.copy(children = node.children.filterNot { it.isFontAxis() && !it.isKeyframed }))
+
 fun Layer.withResizedTextWrap(width: Int): Layer {
     val offset = when (textAlign) { "center" -> 0f; "right" -> -(width - wrapWidth) / 2f; else -> (width - wrapWidth) / 2f }
     if (offset == 0f) return withWrapWidth(width)

@@ -1179,6 +1179,19 @@
     <string name="draw_pressure_off">Kapalı</string>
     <string name="draw_pressure_stylus">Kalem</string>
     <string name="draw_pressure_speed">Hız</string>
+    <string name="draw_brush_type">Fırça türü</string>
+    <string name="draw_brush_classic">Klasik</string>
+    <string name="draw_brush_digital_pen">Dijital kalem</string>
+    <string name="draw_brush_hard">Sert</string>
+    <string name="draw_brush_soft">Yumuşak</string>
+    <string name="draw_brush_airbrush">Airbrush</string>
+    <string name="draw_brush_dip_pen">Hokka kalemi</string>
+    <string name="draw_brush_felt_tip">Keçeli kalem</string>
+    <string name="draw_brush_pencil">Kurşun kalem</string>
+    <string name="draw_brush_chalk">Tebeşir</string>
+    <string name="draw_brush_smart">Akıllı kenar</string>
+    <string name="draw_flow">Akış</string>
+    <string name="draw_grain">Tane</string>
     <string name="draw_erase">Sil</string>
     <string name="draw_erase_pixels">Pikseller</string>
     <string name="draw_erase_strokes">Tüm çizgiler</string>
@@ -1264,7 +1277,7 @@
     <string name="font_import_reasons_body">Bu dosyalar içe aktarılamadı:\n\n%1$s</string>
     <string name="font_import_reason_line">%1$s: %2$s</string>
     <string name="font_reason_not_font">yazı tipi dosyası değil</string>
-    <string name="font_reason_unsupported">bu yazı tipi biçimi desteklenmiyor. TTF, OTF, TTC veya WOFF kullanın.</string>
+    <string name="font_reason_unsupported">bu yazı tipi biçimi desteklenmiyor. TTF, OTF, TTC, WOFF veya WOFF2 kullanın.</string>
     <string name="font_reason_too_large">dosya 32 MB\'den büyük</string>
     <string name="font_reason_duplicate">bu yazı tipi zaten içe aktarılmış</string>
     <string name="font_reason_corrupted">yazı tipi dosyası bozuk</string>
@@ -1278,6 +1291,11 @@
     <string name="font_title_category">%1$s yazı tipleri</string>
     <string name="font_title_filtered">Filtrelenmiş yazı tipleri</string>
     <string name="font_menu">Menü</string>
+    <string name="font_weight">Kalınlık</string>
+    <string name="font_axis_width">Genişlik</string>
+    <string name="font_axis_slant">Eğim</string>
+    <string name="font_axis_italic">İtalik</string>
+    <string name="font_axis_optical_size">Optik boyut</string>
     <string name="font_search">Ara</string>
     <string name="font_imported">İçe aktarıldı</string>
     <string name="font_source_all">Tümü</string>
@@ -1318,6 +1336,9 @@
     <string name="layer_tool_edit_text">Metni düzenle</string>
     <string name="layer_tool_edit_points">Noktaları düzenle</string>
     <string name="layer_tool_edit_drawing">Çizimi düzenle</string>
+    <string name="layer_tool_draw_on_layer">Katmana çiz</string>
+    <string name="mask_brush">Maske fırçası</string>
+    <string name="mask_cut_to_layer">Seçimi yeni katmana kes</string>
     <string name="layer_tool_edit_group">Grubu düzenle</string>
     <string name="layer_tool_frame">Kare</string>
     <string name="layer_tool_ungroup">Grubu çöz</string>
@@ -1337,6 +1358,7 @@
     <string name="mediainfo_sample_rate">Örnekleme hızı</string>
     <string name="mediatab_search_hint">Fotoğraf ve video ara</string>
     <string name="mediatab_all">Tümü</string>
+    <string name="mediatab_add_picked">Ekle (%1$d)</string>
     <string name="mediatab_capture_failed">Çekim projeye eklenemedi.</string>
     <string name="play_undo">Geri al</string>
     <string name="play_redo">Yinele</string>
@@ -2298,6 +2320,7 @@
     <string name="settings_background_preview">Boştayken önizlemeyi önceden işle</string>
     <string name="settings_lighter_preview">Bu bilgisayar için daha hafif önizleme</string>
     <string name="settings_proxy_size">Proxy boyutu</string>
+    <string name="settings_proxy_limit">Proxy depolama sınırı</string>
     <string name="settings_delete_proxies">Proxy\'leri sil</string>
     <string name="settings_delete_proxies_title">Proxy\'ler silinsin mi?</string>
     <string name="menu_create_proxy">Proxy oluştur</string>

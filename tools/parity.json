@@ -125,8 +125,8 @@
     },
     {
       "id": "tool.edit_text",
-      "name": "Edit text with font browser, on-canvas wrap handle",
-      "where": "TextEditor.kt, FontBrowser.kt",
+      "name": "Edit text with font browser, weight and variable font axes, on-canvas wrap handle",
+      "where": "TextEditor.kt, FontBrowser.kt, FontLibrary.kt choices",
       "android": "works",
       "macos": "works",
       "windows": "untested",
@@ -152,6 +152,46 @@
       "windows": "untested",
       "linux": "untested",
       "note": "opened as a full-window dialog; mouse has constant pressure (no stylus pressure)"
+    },
+    {
+      "id": "tool.draw_on_layer",
+      "name": "Draw on Layer (freehand paint and eraser on an image, video, shape or text layer)",
+      "where": "LayerTools.kt, DrawingEditor.kt, DrawingMode.kt, model/DrawingModel.kt, shared/cpp/drawing.cpp, shared/cpp/styles.cpp",
+      "android": "works",
+      "macos": "works",
+      "windows": "untested",
+      "linux": "untested",
+      "note": "drawn by the shared engine on every platform"
+    },
+    {
+      "id": "tool.brush_presets",
+      "name": "Brush types for the freehand Brush (Classic, Digital Pen, Hard, Soft, Airbrush, Dip Pen, Felt Tip, Pencil, Chalk) with Spacing, Flow and Grain under Advanced",
+      "where": "DrawingEditor.kt (BrushSettings), DrawingMode.kt, model/DrawingModel.kt, shared/cpp/drawing.cpp",
+      "android": "works",
+      "macos": "works",
+      "windows": "untested",
+      "linux": "untested",
+      "note": "stamped dabs and grain are drawn by the shared engine; the live line while drawing is an outline preview without grain"
+    },
+    {
+      "id": "tool.mask_brush",
+      "name": "Mask Brush (paint to hide part of a layer, Restore, soft edges, on/off) and Cut Selection to New Layer",
+      "where": "panels/BlendingPanel.kt (MaskBrushRows), DrawingEditor.kt (MaskControls), DrawingMode.kt, model/DrawingModel.kt, shared/cpp/drawing.cpp, shared/cpp/styles.cpp",
+      "android": "works",
+      "macos": "works",
+      "windows": "untested",
+      "linux": "untested",
+      "note": "the mask is drawn by the shared engine; the cut part is a copy of the layer with the mask inverted"
+    },
+    {
+      "id": "tool.mask_smart_edge",
+      "name": "Mask Brush Smart Edge brush type (the mask follows edges in the picture, for hiding and Restore)",
+      "where": "editor/SmartBrush.kt, DrawingEditor.kt (FreehandOverlay, BrushLookRows, BrushSettings), DrawingMode.kt, model/DrawingModel.kt (Stroke.area), shared/cpp/drawing.cpp",
+      "android": "works",
+      "macos": "works",
+      "windows": "untested",
+      "linux": "untested",
+      "note": "the layer alone is drawn once by the engine and the painted area grows over similar colours inside the brush; the result is saved as filled mask areas"
     },
     {
       "id": "tool.group",
@@ -668,7 +708,7 @@
       "macos": "works",
       "windows": "untested",
       "linux": "untested",
-      "note": "Webcam dialog with live preview, photo and video through FFamp (AVFoundation on the Mac, Media Foundation on Windows, V4L2 with ALSA or PulseAudio on Linux), device and microphone pickers; tested with FFamp's test source, on Windows with files standing in for the camera and microphone, not with a real webcam on Windows or Linux; the system asks for camera permission only when the dialog opens"
+      "note": "Webcam dialog with live preview, full-size photos and video through FFamp (AVFoundation on the Mac, Media Foundation on Windows, V4L2 with ALSA or PulseAudio on Linux), device and microphone pickers, the project shape drawn over the picture, grid and timer like the phone, and the same question before a take is thrown away; tested with FFamp's test source, on Windows with files standing in for the camera and microphone, not with a real webcam on Windows or Linux; the system asks for camera permission only when the dialog opens"
     },
     {
       "id": "add.drag_to_timeline",
@@ -1451,6 +1491,16 @@
       "note": "macOS draws Apple Color Emoji (DeskEmojiTest); Windows and Linux rely on the system emoji font or the bundled one"
     },
     {
+      "id": "set.proxy_limit",
+      "name": "Proxy storage limit setting and proxies an open project uses are kept",
+      "where": "media/VideoProxies.kt (trim, inUse), home/SettingsDrawer.kt (PreviewCopyRows), library/AppSettings.kt, editor/EditorScreen.kt",
+      "android": "works",
+      "macos": "works",
+      "windows": "untested",
+      "linux": "untested",
+      "note": "shared code; the default 2 GB is the old fixed budget"
+    },
+    {
       "id": "set.preview_quality",
       "name": "Preview quality, audio resampling, preview copies",
       "where": "SettingsDrawer.kt PlaybackSettings",
@@ -1693,6 +1743,10 @@
     "app/absentmotion/audio/PcmDecoder.kt": {
       "desktop": "pc/src/standins/kotlin/app/absentmotion/audio/DeskPcmDecoder.kt",
       "reason": "MediaCodec audio decode"
+    },
+    "app/absentmotion/engine/PictureLoads.kt": {
+      "desktop": "pc/src/standins/kotlin/app/absentmotion/engine/DeskEngineThread.kt",
+      "reason": "rule for when a picture load clears the pre-rendered frames; the desktop applies the same rule in loadMedia"
     },
     "app/absentmotion/engine/EngineThread.kt": {
       "desktop": "pc/src/standins/kotlin/app/absentmotion/engine/DeskEngineThread.kt",

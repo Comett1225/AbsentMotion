@@ -333,6 +333,10 @@ internal fun PreviewCopyRows(settings: AppSettings) {
             settings.proxySize = ProxyRules.SHORT_SIDES[it]
         }
     }
+    ChoicesBlock(R.string.settings_proxy_limit) {
+        Choices(listOf(R.string.settings_proxy_1gb, R.string.settings_proxy_2gb, R.string.settings_proxy_5gb, R.string.settings_proxy_10gb, R.string.settings_proxy_20gb),
+            VideoProxies.LIMITS_GB.indexOf(settings.proxyLimitGb)) { settings.proxyLimitGb = VideoProxies.LIMITS_GB[it] }
+    }
     PreviewCopiesRow()
 }
 

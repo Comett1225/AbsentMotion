@@ -77,9 +77,8 @@ fun checkedFont(bytes: ByteArray): Pair<ByteArray, FontKind> {
     if (bytes.size > MAX_FONT_BYTES) throw FontImportError(FontProblem.TooLarge)
     val kind = fontKind(bytes) ?: throw FontImportError(if (tag(bytes, 0) == "typ1" || bytes.startsWith("%!PS-AdobeFont")) FontProblem.Unsupported else FontProblem.NotFont)
     val (font, faces) = when (kind) {
-        FontKind.Woff2 -> throw FontImportError(FontProblem.Unsupported)
-        FontKind.Woff -> {
-            val sfnt = try { woffToSfnt(bytes) } catch (e: FontImportError) { throw e } catch (_: Exception) { throw FontImportError(FontProblem.Corrupted) }
+        FontKind.Woff, FontKind.Woff2 -> {
+            val sfnt = try { if (kind == FontKind.Woff) woffToSfnt(bytes) else woff2ToSfnt(bytes) } catch (e: FontImportError) { throw e } catch (_: Exception) { throw FontImportError(FontProblem.Corrupted) }
             return checkedFont(sfnt)
         }
         FontKind.Ttc -> {
@@ -131,15 +130,18 @@ private fun checksum(data: ByteArray): Long {
     return sum and 0xFFFFFFFFL
 }
 
-internal fun withTable(font: ByteArray, tag: String, data: ByteArray): ByteArray {
-    val tables = (tables(font).filter { it.tag != tag } + Table(tag, data)).sortedBy { it.tag }
+internal fun withTable(font: ByteArray, tag: String, data: ByteArray): ByteArray =
+    sfnt(font.copyOfRange(0, 4), tables(font).filter { it.tag != tag } + Table(tag, data))
+
+private fun sfnt(flavor: ByteArray, list: List<Table>): ByteArray {
+    val tables = list.sortedBy { it.tag }
     val out = ByteArrayOutputStream()
     fun put16(v: Int) { out.write(v ushr 8 and 255); out.write(v and 255) }
     fun put32(v: Long) { put16((v ushr 16).toInt() and 0xFFFF); put16(v.toInt() and 0xFFFF) }
     var power = 1
     var log = 0
     while (power * 2 <= tables.size) { power *= 2; log++ }
-    out.write(font, 0, 4)
+    out.write(flavor, 0, 4)
     put16(tables.size); put16(power * 16); put16(log); put16(tables.size * 16 - power * 16)
     var offset = 12L + tables.size * 16
     val datas = tables.map { if (it.tag == "head" && it.data.size >= 12) it.data.copyOf().also { d -> d.fill(0, 8, 12) } else it.data }
@@ -249,6 +251,55 @@ private fun cmapOf(file: java.io.File, index: Int, collections: Boolean = true):
     }
 }.getOrNull()
 
+class FontAxis(val tag: String, val min: Float, val default: Float, val max: Float, val name: String?)
+
+class FontFace(val family: String, val weight: Int, val italic: Boolean)
+
+private fun tablesOf(file: java.io.File, index: Int, wanted: Set<String>): Map<String, ByteArray> = runCatching {
+    java.io.RandomAccessFile(file, "r").use { f ->
+        fun read(at: Long, size: Int) = ByteArray(size).also { f.seek(at); f.readFully(it) }
+        val at = if (tag(read(0, 4), 0) == "ttcf") u32(read(12L + index * 4, 4), 0) else 0L
+        val count = u16(read(at, 12), 4)
+        val records = read(at + 12, count * 16)
+        (0 until count).mapNotNull { i ->
+            val name = tag(records, i * 16)
+            val length = u32(records, i * 16 + 12)
+            if (name !in wanted || length > MAX_FONT_BYTES) null else name to read(u32(records, i * 16 + 8), length.toInt())
+        }.toMap()
+    }
+}.getOrDefault(emptyMap())
+
+private fun nameText(name: ByteArray, id: Int): String? {
+    fun rank(r: Int) = when { u16(name, r) == 3 && u16(name, r + 4) == 0x409 -> 0; u16(name, r) == 0 -> 1; u16(name, r) == 1 && u16(name, r + 4) == 0 -> 2; u16(name, r) == 3 -> 3; else -> 4 }
+    val r = (0 until u16(name, 2)).map { 6 + it * 12 }.filter { u16(name, it + 6) == id && rank(it) < 4 }.minByOrNull(::rank) ?: return null
+    val start = u16(name, 4) + u16(name, r + 10)
+    val length = u16(name, r + 8)
+    if (start + length > name.size) return null
+    return String(name, start, length, if (u16(name, r) == 1) Charsets.ISO_8859_1 else Charsets.UTF_16BE).trim().ifBlank { null }
+}
+
+fun fontAxes(file: java.io.File, index: Int = 0): List<FontAxis> {
+    val found = tablesOf(file, index, setOf("fvar", "name"))
+    val fvar = found["fvar"] ?: return emptyList()
+    val first = u16(fvar, 4)
+    val size = u16(fvar, 10)
+    fun fixed(at: Int) = u32(fvar, at).toInt() / 65536f
+    return (0 until u16(fvar, 8)).mapNotNull { i ->
+        val at = first + i * size
+        if (size < 20 || at + 20 > fvar.size || u16(fvar, at + 16) and 1 != 0) null
+        else FontAxis(tag(fvar, at), fixed(at + 4), fixed(at + 8), fixed(at + 12), found["name"]?.let { nameText(it, u16(fvar, at + 18)) })
+    }.filter { it.min <= it.default && it.default <= it.max && it.min < it.max }
+}
+
+fun fontFace(file: java.io.File, index: Int = 0): FontFace? {
+    val found = tablesOf(file, index, setOf("name", "OS/2", "head"))
+    val name = found["name"] ?: return null
+    val family = nameText(name, 16) ?: nameText(name, 1) ?: return null
+    val os2 = found["OS/2"]?.takeIf { it.size >= 64 }
+    return FontFace(family, os2?.let { u16(it, 4) }?.takeIf { it in 1..1000 } ?: 400,
+        os2?.let { u16(it, 62) and 1 != 0 } ?: found["head"]?.let { u16(it, 44) and 2 != 0 } ?: false)
+}
+
 private fun unicodeMapped(cmap: ByteArray) = (0 until u16(cmap, 2)).any { u16(cmap, 4 + it * 8) == 0 || u16(cmap, 4 + it * 8) == 3 && u16(cmap, 6 + it * 8) in setOf(1, 10) }
 
 fun unicodeCopy(file: java.io.File, target: java.io.File): java.io.File? = runCatching {
@@ -345,6 +396,210 @@ fun woffToSfnt(bytes: ByteArray): ByteArray {
         repeat((4 - table.data.size % 4) % 4) { out.write(0) }
     }
     return out.toByteArray()
+}
+
+private val Woff2Tags = ("cmap head hhea hmtx maxp name OS/2 post cvt_ fpgm glyf loca prep CFF_ VORG EBDT EBLC gasp hdmx kern LTSH PCLT VDMX vhea vmtx " +
+    "BASE GDEF GPOS GSUB EBSC JSTF MATH CBDT CBLC COLR CPAL SVG_ sbix acnt avar bdat bloc bsln cvar fdsc feat fmtx fvar gvar hsty just lcar mort morx " +
+    "opbd prop trak Zapf Silf Glat Gloc Feat Sill").split(' ').map { it.replace('_', ' ') }
+
+private fun corrupt(): Nothing = throw FontImportError(FontProblem.Corrupted)
+
+private class Bytes(val data: ByteArray, var at: Int = 0, val end: Int = data.size) {
+    fun need(n: Int) { if (n < 0 || at.toLong() + n > end) corrupt() }
+    fun u8(): Int { need(1); return data[at++].toInt() and 255 }
+    fun u16(): Int { need(2); return (u8() shl 8) or u8() }
+    fun s16(): Int = u16().toShort().toInt()
+    fun u32(): Long { need(4); return (u16().toLong() shl 16) or u16().toLong() }
+    fun skip(n: Int) { need(n); at += n }
+    fun bytes(n: Int): ByteArray { need(n); return data.copyOfRange(at, at + n).also { at += n } }
+    fun part(n: Int): Bytes { need(n); return Bytes(data, at, at + n).also { at += n } }
+    fun rest(): ByteArray = data.copyOfRange(at, end)
+    fun u255(): Int = when (val code = u8()) { 253 -> u16(); 255 -> u8() + 253; 254 -> u8() + 506; else -> code }
+    fun base128(): Long {
+        var value = 0L
+        for (i in 0 until 5) {
+            val b = u8()
+            if (i == 0 && b == 0x80 || value and 0xFE000000L != 0L) corrupt()
+            value = (value shl 7) or (b and 0x7F).toLong()
+            if (b and 0x80 == 0) return value
+        }
+        corrupt()
+    }
+}
+
+private class Glyphs(val glyf: ByteArray, val loca: ByteArray, val xMins: IntArray)
+
+private fun ByteArrayOutputStream.u16(v: Int) { write(v ushr 8 and 255); write(v and 255) }
+
+private fun glyphsOf(r: Bytes): Glyphs {
+    r.u16()
+    val options = r.u16()
+    val count = r.u16()
+    val format = r.u16()
+    val sizes = IntArray(7) { r.u32().also { if (it > MAX_FONT_BYTES) corrupt() }.toInt() }
+    val contours = r.part(sizes[0]); val points = r.part(sizes[1]); val flags = r.part(sizes[2]); val stream = r.part(sizes[3])
+    val composites = r.part(sizes[4]); val boxes = r.part(sizes[5]); val code = r.part(sizes[6])
+    val overlap = if (options and 1 != 0) r.bytes((count + 7) / 8) else null
+    val boxed = boxes.bytes(4 * ((count + 31) / 32))
+    fun bit(map: ByteArray, g: Int) = map[g shr 3].toInt() and (0x80 shr (g and 7)) != 0
+    fun sign(flag: Int, value: Int) = if (flag and 1 != 0) value else -value
+    val out = ByteArrayOutputStream()
+    val offsets = IntArray(count + 1)
+    val xMins = IntArray(count)
+    val align = if (format == 0) 2 else 4
+    for (g in 0 until count) {
+        offsets[g] = out.size()
+        val n = contours.s16()
+        val box = bit(boxed, g)
+        if (n == 0) { if (box) corrupt(); continue }
+        if (n < -1) corrupt()
+        if (n == -1) {
+            if (!box) corrupt()
+            val start = composites.at
+            var more: Boolean
+            var instructions = false
+            do {
+                val f = composites.u16()
+                composites.skip(2 + (if (f and 1 != 0) 4 else 2) + when { f and 8 != 0 -> 2; f and 0x40 != 0 -> 4; f and 0x80 != 0 -> 8; else -> 0 })
+                instructions = instructions || f and 0x100 != 0
+                more = f and 0x20 != 0
+            } while (more)
+            val bounds = IntArray(4) { boxes.s16() }
+            xMins[g] = bounds[0]
+            out.u16(0xFFFF); bounds.forEach { out.u16(it) }
+            out.write(composites.data, start, composites.at - start)
+            if (instructions) { val length = stream.u255(); out.u16(length); out.write(code.bytes(length)) }
+        } else {
+            val ends = IntArray(n)
+            var total = 0
+            for (c in 0 until n) { total += points.u255(); ends[c] = total - 1 }
+            if (total > 0xFFFF) corrupt()
+            val xs = IntArray(total); val ys = IntArray(total); val on = BooleanArray(total)
+            var x = 0; var y = 0
+            for (i in 0 until total) {
+                val flag = flags.u8()
+                on[i] = flag and 0x80 == 0
+                val f = flag and 0x7F
+                val dx: Int; val dy: Int
+                when {
+                    f < 10 -> { dx = 0; dy = sign(f, ((f and 14) shl 7) + stream.u8()) }
+                    f < 20 -> { dx = sign(f, (((f - 10) and 14) shl 7) + stream.u8()); dy = 0 }
+                    f < 84 -> { val b = f - 20; val c = stream.u8(); dx = sign(f, 1 + (b and 0x30) + (c shr 4)); dy = sign(f shr 1, 1 + ((b and 0x0C) shl 2) + (c and 0x0F)) }
+                    f < 120 -> { val b = f - 84; dx = sign(f, 1 + ((b / 12) shl 8) + stream.u8()); dy = sign(f shr 1, 1 + (((b % 12) shr 2) shl 8) + stream.u8()) }
+                    f < 124 -> { val a = stream.u8(); val b = stream.u8(); val c = stream.u8(); dx = sign(f, (a shl 4) + (b shr 4)); dy = sign(f shr 1, ((b and 15) shl 8) + c) }
+                    else -> { val a = stream.u8(); val b = stream.u8(); val c = stream.u8(); val d = stream.u8(); dx = sign(f, (a shl 8) + b); dy = sign(f shr 1, (c shl 8) + d) }
+                }
+                x += dx; y += dy
+                if (x !in -32768..32767 || y !in -32768..32767) corrupt()
+                xs[i] = x; ys[i] = y
+            }
+            val length = stream.u255()
+            val instructions = code.bytes(length)
+            val bounds = if (box) IntArray(4) { boxes.s16() } else intArrayOf(xs.min(), ys.min(), xs.max(), ys.max())
+            xMins[g] = bounds[0]
+            out.u16(n); bounds.forEach { out.u16(it) }
+            ends.forEach { out.u16(it) }
+            out.u16(length); out.write(instructions)
+            val marks = IntArray(total)
+            val xb = ByteArrayOutputStream(); val yb = ByteArrayOutputStream()
+            for (i in 0 until total) {
+                var m = if (on[i]) 1 else 0
+                if (i == 0 && overlap != null && bit(overlap, g)) m = m or 0x40
+                val ddx = xs[i] - (if (i > 0) xs[i - 1] else 0)
+                val ddy = ys[i] - (if (i > 0) ys[i - 1] else 0)
+                when { ddx == 0 -> m = m or 0x10; ddx in -255..255 -> { m = m or 0x02 or (if (ddx > 0) 0x10 else 0); xb.write(kotlin.math.abs(ddx)) } else -> { if (ddx !in -32768..32767) corrupt(); xb.u16(ddx) } }
+                when { ddy == 0 -> m = m or 0x20; ddy in -255..255 -> { m = m or 0x04 or (if (ddy > 0) 0x20 else 0); yb.write(kotlin.math.abs(ddy)) } else -> { if (ddy !in -32768..32767) corrupt(); yb.u16(ddy) } }
+                marks[i] = m
+            }
+            var i = 0
+            while (i < total) {
+                var j = i + 1
+                while (j < total && marks[j] == marks[i] && j - i <= 255) j++
+                if (j - i > 1) { out.write(marks[i] or 0x08); out.write(j - i - 1) } else out.write(marks[i])
+                i = j
+            }
+            xb.writeTo(out); yb.writeTo(out)
+        }
+        while (out.size() % align != 0) out.write(0)
+    }
+    offsets[count] = out.size()
+    if (format == 0 && out.size() > 0x1FFFE) corrupt()
+    val loca = ByteArrayOutputStream()
+    offsets.forEach { if (format == 0) loca.u16(it / 2) else { loca.u16(it ushr 16); loca.u16(it and 0xFFFF) } }
+    return Glyphs(out.toByteArray(), loca.toByteArray(), xMins)
+}
+
+private fun plainXMins(glyf: ByteArray, loca: ByteArray, long: Boolean, count: Int): IntArray = IntArray(count) { g ->
+    val r = Bytes(loca)
+    val (from, to) = if (long) { r.at = g * 4; r.u32().toInt() to r.u32().toInt() } else { r.at = g * 2; r.u16() * 2 to r.u16() * 2 }
+    if (to - from < 10 || to > glyf.size) 0 else Bytes(glyf, from + 2).s16()
+}
+
+private fun metricsOf(r: Bytes, xMins: IntArray, metrics: Int): ByteArray {
+    val flags = r.u8()
+    if (flags and 0xFC != 0 || flags and 3 == 0) corrupt()
+    val count = xMins.size
+    val wide = minOf(metrics, count)
+    val advances = IntArray(wide) { r.u16() }
+    val lsb = IntArray(count)
+    for (i in 0 until wide) lsb[i] = if (flags and 1 != 0) xMins[i] else r.s16()
+    for (i in wide until count) lsb[i] = if (flags and 2 != 0) xMins[i] else r.s16()
+    val out = ByteArrayOutputStream()
+    for (i in 0 until count) { if (i < wide) out.u16(advances[i]); out.u16(lsb[i]) }
+    return out.toByteArray()
+}
+
+fun woff2ToSfnt(bytes: ByteArray): ByteArray {
+    val head = Bytes(bytes)
+    if (head.u32() != 0x774F4632L) corrupt()
+    val flavor = bytes.copyOfRange(4, 8)
+    if (head.u32() == 0x74746366L) throw FontImportError(FontProblem.Unsupported)
+    if (head.u32() != bytes.size.toLong()) corrupt()
+    val count = head.u16()
+    head.skip(6)
+    val packed = head.u32()
+    head.at = 48
+    if (count < 1) corrupt()
+    class Entry(val tag: String, val original: Int, val stored: Int, val transformed: Boolean)
+    val entries = List(count) {
+        val flags = head.u8()
+        val tag = if (flags and 63 == 63) String(head.bytes(4), Charsets.ISO_8859_1) else Woff2Tags[flags and 63]
+        val original = head.base128()
+        val transformed = if (tag == "glyf" || tag == "loca") flags shr 6 != 3 else flags shr 6 != 0
+        val stored = if (transformed) head.base128() else original
+        if (original > MAX_FONT_BYTES || stored > MAX_FONT_BYTES) throw FontImportError(FontProblem.TooLarge)
+        Entry(tag, original.toInt(), stored.toInt(), transformed)
+    }
+    if (entries.map { it.tag }.toSet().size != count) corrupt()
+    val total = entries.sumOf { it.stored.toLong() }
+    if (total > MAX_FONT_BYTES) throw FontImportError(FontProblem.TooLarge)
+    if (head.at + packed > bytes.size) corrupt()
+    val data = ByteArray(total.toInt())
+    org.brotli.dec.BrotliInputStream(java.io.ByteArrayInputStream(bytes, head.at, packed.toInt())).use { input ->
+        var done = 0
+        while (done < data.size) { val n = input.read(data, done, data.size - done); if (n < 0) break; done += n }
+        if (done != data.size) corrupt()
+    }
+    var offset = 0
+    val raw = entries.associate { e -> e.tag to Bytes(data, offset, offset + e.stored).also { offset += e.stored } }
+    val transformed = entries.filter { it.transformed }.map { it.tag }.toSet()
+    if (("glyf" in transformed) != ("loca" in transformed) || !setOf("glyf", "loca", "hmtx").containsAll(transformed)) corrupt()
+    val glyphs = if ("glyf" in transformed) glyphsOf(raw.getValue("glyf")) else null
+    fun table(tag: String) = raw[tag]?.let { Bytes(it.data, it.at, it.end) } ?: corrupt()
+    val tables = entries.map { e ->
+        Table(e.tag, when {
+            glyphs != null && e.tag == "glyf" -> glyphs.glyf
+            glyphs != null && e.tag == "loca" -> glyphs.loca
+            e.tag == "hmtx" && e.transformed -> {
+                val glyphCount = table("maxp").also { it.skip(4) }.u16()
+                val xMins = glyphs?.xMins ?: plainXMins(table("glyf").rest(), table("loca").rest(), table("head").also { it.skip(50) }.s16() == 1, glyphCount)
+                if (xMins.size != glyphCount) corrupt()
+                metricsOf(table("hmtx"), xMins, table("hhea").also { it.skip(34) }.u16())
+            }
+            else -> table(e.tag).rest()
+        })
+    }
+    return sfnt(flavor, tables)
 }
 
 private fun inflate(bytes: ByteArray, offset: Int, length: Int, size: Int): ByteArray {

@@ -6,7 +6,9 @@
 #include "absent/probe.h"
 #include <algorithm>
 #include <atomic>
+#include <chrono>
 #include <cmath>
+#include <condition_variable>
 #include <cstring>
 #include <cstdio>
 #include <memory>
@@ -241,6 +243,11 @@ struct Camera {
     std::vector<uint8_t> pixels;
     int width = 0, height = 0;
     int serial = 0;
+    std::mutex stillLock;
+    std::condition_variable stillReady;
+    std::atomic<bool> wantStill{false};
+    std::vector<uint8_t> still;
+    int stillWidth = 0, stillHeight = 0;
 
     ~Camera() { session.reset(); }
 };
@@ -560,7 +567,7 @@ JNIEXPORT jdoubleArray JNICALL JNI(times)(JNIEnv* e, jobject, jstring path, jboo
     return result;
 }
 
-JNIEXPORT jstring JNICALL JNI(compress)(JNIEnv* e, jobject, jstring input, jstring output, jlong startUs, jlong endUs, jint width, jint height, jint fps, jint bitrate, jint sound, jint soundBitrate, jboolean software, jobject progress) {
+JNIEXPORT jstring JNICALL JNI(compress)(JNIEnv* e, jobject, jstring input, jstring output, jlong startUs, jlong endUs, jint width, jint height, jint fps, jint bitrate, jint sound, jint soundBitrate, jboolean software, jboolean proxy, jobject progress) {
     absent::CompressJob job;
     job.input = DesktopString(e, input);
     job.output = DesktopString(e, output);
@@ -573,6 +580,10 @@ JNIEXPORT jstring JNICALL JNI(compress)(JNIEnv* e, jobject, jstring input, jstri
     job.sound = sound == 0 ? absent::SoundChoice::None : sound == 1 ? absent::SoundChoice::Copy : absent::SoundChoice::Aac;
     job.audioBitrate = soundBitrate;
     job.software = software == JNI_TRUE;
+    if (proxy == JNI_TRUE) {
+        job.keySeconds = 0.25;
+        job.reorder = false;
+    }
     Stepper stepper(e, progress);
     std::string error;
     return Told(e, Guarded(false, [&] { return absent::compress(job, stepper.progress(), &error); }), error);
@@ -748,6 +759,15 @@ JNIEXPORT jlong JNICALL JNI(cameraOpen)(JNIEnv* e, jobject, jstring video, jstri
             raw->height = height;
             ++raw->serial;
         };
+        spec.stillWanted = [raw] { return raw->wantStill.load(); };
+        spec.still = [raw](const uint8_t* bgra, int width, int height, double) {
+            std::lock_guard<std::mutex> hold(raw->stillLock);
+            raw->still.assign(bgra, bgra + (size_t)width * (size_t)height * 4);
+            raw->stillWidth = width;
+            raw->stillHeight = height;
+            raw->wantStill = false;
+            raw->stillReady.notify_all();
+        };
         (void)maxWidth;
         made->session = absent::CaptureSession::open(spec);
         return made->session ? reinterpret_cast<jlong>(made.release()) : 0;
@@ -769,6 +789,22 @@ JNIEXPORT jint JNICALL JNI(cameraCopy)(JNIEnv* e, jobject, jlong h, jbyteArray o
     if (c.pixels.empty() || (size_t)e->GetArrayLength(out) != c.pixels.size()) return -1;
     e->SetByteArrayRegion(out, 0, (jsize)c.pixels.size(), reinterpret_cast<const jbyte*>(c.pixels.data()));
     return c.serial;
+}
+
+JNIEXPORT jbyteArray JNICALL JNI(cameraStill)(JNIEnv* e, jobject, jlong h, jintArray size, jint waitMs) {
+    Camera& c = *reinterpret_cast<Camera*>(h);
+    std::unique_lock<std::mutex> hold(c.stillLock);
+    c.still.clear();
+    c.wantStill = true;
+    const bool got = c.stillReady.wait_for(hold, std::chrono::milliseconds(waitMs), [&] { return !c.still.empty(); });
+    c.wantStill = false;
+    if (!got) return nullptr;
+    jbyteArray out = e->NewByteArray((jsize)c.still.size());
+    if (out) e->SetByteArrayRegion(out, 0, (jsize)c.still.size(), reinterpret_cast<const jbyte*>(c.still.data()));
+    const jint shape[2] = {c.stillWidth, c.stillHeight};
+    e->SetIntArrayRegion(size, 0, 2, shape);
+    std::vector<uint8_t>().swap(c.still);
+    return out;
 }
 
 JNIEXPORT jstring JNICALL JNI(cameraFailed)(JNIEnv* e, jobject, jlong h) {

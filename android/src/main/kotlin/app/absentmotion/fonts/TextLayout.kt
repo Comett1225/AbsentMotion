@@ -10,7 +10,7 @@ import app.absentmotion.model.*
 
 private class PreparedScene(val xml: String, val scene: Scene?, val texts: List<XmlNode>, val out: String)
 
-private data class TextInput(val node: XmlNode, val letterSpacing: Float, val lineSpacing: Float, val weight: Int?, val face: Typeface,
+private data class TextInput(val node: XmlNode, val letterSpacing: Float, val lineSpacing: Float, val weight: Int?, val variation: String?, val face: Typeface,
                              val file: String?, val index: Int, val emoji: String?, val flags: String?, val locales: LocaleList)
 
 @Volatile private var lastPrepared: PreparedScene? = null
@@ -39,15 +39,19 @@ private fun hasText(scene: XmlNode): Boolean = scene.children.any { it.name == "
 private fun FontLibrary.prepareText(scene: XmlNode, fps: Int, timeMs: Int, texts: MutableList<XmlNode>): XmlNode {
     val emoji = emojiFile()?.absolutePath
     val flags = emojiFile(flags = true)?.absolutePath
+    val locales = LocaleList.getDefault()
+    val files = HashMap<String, Pair<java.io.File?, Int>>()
     return scene.mapTimedLayers(fps, timeMs.toDouble()) { raw, localFps, localTime ->
         val node = raw.node
         if (node.name != "text") return@mapTimedLayers node
         val layer = raw.at(localTime.toInt(), localFps)
-        val weight = layer.fontWeight?.let { Math.round(it) }
+        val weight = layer.textWeight?.let { Math.round(it) }
+        val variation = layer.fontVariation
         val face = typeface(layer.font)
-        val file = renderFile(layer.font)?.takeUnless { weight == null && it.path.startsWith("/system/") && systemFamily(layer.font) != null }?.absolutePath
-        val input = TextInput(node, layer.textSpacing("letterspacing", 0f), layer.textSpacing("linespacing", 1f), weight, face, file,
-            fontIndex(layer.font), emoji, flags, LocaleList.getDefault())
+        val (found, index) = files.getOrPut(layer.font) { renderFile(layer.font) to fontIndex(layer.font) }
+        val file = found?.takeUnless { weight == null && variation == null && it.path.startsWith("/system/") && systemFamily(layer.font) != null }?.absolutePath
+        val input = TextInput(node, layer.textSpacing("letterspacing", 0f), layer.textSpacing("linespacing", 1f), weight, variation, face, file,
+            index, emoji, flags, locales)
         (synchronized(preparedTexts) { preparedTexts[input] } ?: layoutText(input, layer).also { synchronized(preparedTexts) { preparedTexts[input] = it } })
             .also(texts::add)
     }
@@ -61,7 +65,8 @@ private fun FontLibrary.layoutText(input: TextInput, layer: Layer): XmlNode {
         textSize = layer.textSize.coerceAtLeast(0.01f) * 3f
         typeface = input.face
         letterSpacing = input.letterSpacing
-        if (weight != null) setFontVariationSettings("'wght' $weight")
+        listOfNotNull(weight?.let { "'wght' $it" }).plus(input.variation?.split(',')?.map { "'${it.substringBefore('=')}' ${it.substringAfter('=')}" }.orEmpty())
+            .takeIf { it.isNotEmpty() }?.let { setFontVariationSettings(it.joinToString(", ")) }
     }
     val alignment = when (layer.textAlign) {
         "center" -> Layout.Alignment.ALIGN_CENTER
@@ -87,7 +92,7 @@ private fun FontLibrary.layoutText(input: TextInput, layer: Layer): XmlNode {
     return node.with("_fontPath", input.file).with("_fontFamily", systemFamily(layer.font) ?: name.family)
         .with("_fontIndex", "${input.index}")
         .with("_letterSpacing", "${paint.letterSpacing}").with("_lineSpacing", "${input.lineSpacing}")
-        .with("_fontWeight", "${weight ?: name.weight}").with("_fontAxes", if (weight != null) "true" else null).with("_fontItalic", "${name.italic}").with("_emoji", input.emoji).with("_emojiFlags", input.flags)
+        .with("_fontWeight", "${weight ?: name.weight}").with("_fontAxes", if (weight != null) "true" else null).with("_fontVariation", input.variation).with("_fontItalic", "${name.italic}").with("_emoji", input.emoji).with("_emojiFlags", input.flags)
         .with("_locale", input.locales.takeUnless { it.isEmpty }?.get(0)?.toLanguageTag())
         .let { if (typefaceFellBack(layer.font)) it else it.withChild("_layout", XmlNode("_layout", children = lines)) }
 }

@@ -1193,6 +1193,19 @@
     <string name="draw_pressure_off">Desligada</string>
     <string name="draw_pressure_stylus">Caneta</string>
     <string name="draw_pressure_speed">Velocidade</string>
+    <string name="draw_brush_type">Tipo de pincel</string>
+    <string name="draw_brush_classic">Clássico</string>
+    <string name="draw_brush_digital_pen">Caneta digital</string>
+    <string name="draw_brush_hard">Duro</string>
+    <string name="draw_brush_soft">Macio</string>
+    <string name="draw_brush_airbrush">Aerógrafo</string>
+    <string name="draw_brush_dip_pen">Caneta de tinta</string>
+    <string name="draw_brush_felt_tip">Marcador</string>
+    <string name="draw_brush_pencil">Lápis</string>
+    <string name="draw_brush_chalk">Giz</string>
+    <string name="draw_brush_smart">Borda inteligente</string>
+    <string name="draw_flow">Fluxo</string>
+    <string name="draw_grain">Granulado</string>
     <string name="draw_erase">Apagar</string>
     <string name="draw_erase_pixels">Pixels</string>
     <string name="draw_erase_strokes">Traços inteiros</string>
@@ -1282,7 +1295,7 @@
     <string name="font_import_reasons_body">Estes arquivos não foram importados:\n\n%1$s</string>
     <string name="font_import_reason_line">%1$s: %2$s</string>
     <string name="font_reason_not_font">não é um arquivo de fonte</string>
-    <string name="font_reason_unsupported">este formato de fonte não é suportado. Use TTF, OTF, TTC ou WOFF.</string>
+    <string name="font_reason_unsupported">este formato de fonte não é suportado. Use TTF, OTF, TTC, WOFF ou WOFF2.</string>
     <string name="font_reason_too_large">o arquivo tem mais de 32 MB</string>
     <string name="font_reason_duplicate">esta fonte já foi importada</string>
     <string name="font_reason_corrupted">o arquivo da fonte está danificado</string>
@@ -1296,6 +1309,11 @@
     <string name="font_title_category">Categoria: %1$s</string>
     <string name="font_title_filtered">Fontes filtradas</string>
     <string name="font_menu">Menu</string>
+    <string name="font_weight">Peso</string>
+    <string name="font_axis_width">Largura</string>
+    <string name="font_axis_slant">Inclinação</string>
+    <string name="font_axis_italic">Itálico</string>
+    <string name="font_axis_optical_size">Tamanho óptico</string>
     <string name="font_search">Pesquisar</string>
     <string name="font_imported">Importadas</string>
     <string name="font_source_all">Todas</string>
@@ -1336,6 +1354,9 @@
     <string name="layer_tool_edit_text">Editar texto</string>
     <string name="layer_tool_edit_points">Editar pontos</string>
     <string name="layer_tool_edit_drawing">Editar desenho</string>
+    <string name="layer_tool_draw_on_layer">Desenhar na camada</string>
+    <string name="mask_brush">Pincel de máscara</string>
+    <string name="mask_cut_to_layer">Recortar seleção para nova camada</string>
     <string name="layer_tool_edit_group">Editar grupo</string>
     <string name="layer_tool_frame">Quadro</string>
     <string name="layer_tool_ungroup">Desagrupar</string>
@@ -1355,6 +1376,7 @@
     <string name="mediainfo_sample_rate">Taxa de amostragem</string>
     <string name="mediatab_search_hint">Pesquisar fotos e vídeos</string>
     <string name="mediatab_all">Tudo</string>
+    <string name="mediatab_add_picked">Adicionar (%1$d)</string>
     <string name="mediatab_capture_failed">Não foi possível adicionar a captura ao projeto.</string>
     <string name="play_undo">Desfazer</string>
     <string name="play_redo">Refazer</string>
@@ -2328,6 +2350,7 @@
     <string name="settings_background_preview">Pré-renderizar a pré-visualização em repouso</string>
     <string name="settings_lighter_preview">Prévia mais leve para este computador</string>
     <string name="settings_proxy_size">Tamanho do proxy</string>
+    <string name="settings_proxy_limit">Limite de armazenamento do proxy</string>
     <string name="settings_delete_proxies">Excluir proxies</string>
     <string name="settings_delete_proxies_title">Excluir proxies?</string>
     <string name="menu_create_proxy">Criar proxy</string>

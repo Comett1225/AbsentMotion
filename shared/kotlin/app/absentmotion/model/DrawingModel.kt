@@ -4,6 +4,7 @@ import java.util.Locale
 import kotlin.math.ceil
 import kotlin.math.hypot
 import kotlin.math.max
+import kotlin.math.pow
 import kotlin.math.sqrt
 
 enum class DrawTool(val xml: String) {
@@ -16,14 +17,51 @@ enum class DrawTool(val xml: String) {
 
 data class StrokePoint(val x: Float, val y: Float, val pressure: Float)
 
-data class Stroke(val points: List<StrokePoint>, val color: Int, val tool: DrawTool, val width: Float, val hardness: Float = 1f) {
+data class BrushLook(
+    val brush: String, val minSize: Float = 0f, val curve: Float = 1f, val spacing: Float = 0f,
+    val flow: Float = 1f, val fade: Float = 0f, val grain: Float = 0f, val grainSize: Float = 1f,
+) {
+    fun size(pressure: Float) = minSize + (1f - minSize) * pressure.coerceIn(0f, 1f).pow(curve)
+
+    val coverage: Float get() = if (spacing > 0f) (1f - (1f - flow).pow(0.6f / spacing)).coerceIn(flow, 1f) else flow
+}
+
+enum class BrushPreset(val look: BrushLook?, val hardness: Float) {
+    Classic(null, 1f),
+    DigitalPen(BrushLook("digitalPen", minSize = 0.25f), 1f),
+    Hard(BrushLook("hard", minSize = 1f), 1f),
+    Soft(BrushLook("soft", minSize = 0.6f, spacing = 0.08f, flow = 0.3f, fade = 0.6f), 0f),
+    Airbrush(BrushLook("airbrush", minSize = 1f, spacing = 0.04f, flow = 0.05f, fade = 0.8f), 0f),
+    DipPen(BrushLook("dipPen", minSize = 0.05f, curve = 1.8f), 1f),
+    FeltTip(BrushLook("feltTip", minSize = 0.9f, flow = 0.75f), 0.9f),
+    Pencil(BrushLook("pencil", minSize = 0.6f, spacing = 0.08f, flow = 0.55f, fade = 0.7f, grain = 0.5f, grainSize = 2.5f), 0.8f),
+    Chalk(BrushLook("chalk", minSize = 0.85f, spacing = 0.06f, flow = 0.8f, fade = 0.4f, grain = 0.7f, grainSize = 4.5f), 0.6f),
+}
+
+private fun Float.text(digits: Int = 3) = String.format(Locale.US, "%.${digits}f", this)
+
+data class Stroke(val points: List<StrokePoint>, val color: Int, val tool: DrawTool, val width: Float, val hardness: Float = 1f, val look: BrushLook? = null, val area: Boolean = false) {
     fun toNode(): XmlNode = XmlNode(
         "stroke",
         linkedMapOf(
             "color" to formatColor(color), "width" to String.format(Locale.US, "%.1f", width), "type" to tool.xml,
             "points" to points.joinToString(";") { String.format(Locale.US, "%.2f,%.2f,%.2f", it.x, it.y, it.pressure) },
-        ).apply { if (hardness < 1f) put("hardness", String.format(Locale.US, "%.2f", hardness.coerceAtLeast(0f))) },
+        ).apply {
+            if (hardness < 1f) put("hardness", String.format(Locale.US, "%.2f", hardness.coerceAtLeast(0f)))
+            if (area && tool == DrawTool.Eraser) put("fill", "true")
+            look?.let { l ->
+                put("brush", l.brush)
+                if (l.minSize > 0f) put("minSize", l.minSize.text())
+                if (l.curve != 1f) put("curve", l.curve.text())
+                if (l.spacing > 0f) put("spacing", l.spacing.text())
+                if (l.flow < 1f) put("flow", l.flow.text())
+                if (l.fade > 0f) put("fade", l.fade.text())
+                if (l.grain > 0f) { put("grain", l.grain.text()); put("grainSize", l.grainSize.text()) }
+            }
+        },
     )
+
+    fun radius(pressure: Float) = width / 2 * if (tool != DrawTool.Brush) 1f else look?.size(pressure) ?: pressure
 
     fun touches(x: Float, y: Float, radius: Float): Boolean {
         if (tool == DrawTool.Eraser || points.isEmpty()) return false
@@ -37,7 +75,7 @@ data class Stroke(val points: List<StrokePoint>, val color: Int, val tool: DrawT
             }
             return inside
         }
-        fun reach(p: StrokePoint) = radius + width / 2 * (if (tool == DrawTool.Brush) p.pressure else 1f)
+        fun reach(p: StrokePoint) = radius + this.radius(p.pressure)
         if (points.size == 1) return hypot(points[0].x - x, points[0].y - y) <= reach(points[0])
         for (i in 0 until points.size - 1) {
             val a = points[i]
@@ -57,6 +95,11 @@ data class Stroke(val points: List<StrokePoint>, val color: Int, val tool: DrawT
             DrawTool.of(node["type"]),
             node["width"]?.finiteFloat() ?: 5f,
             node["hardness"]?.finiteFloat()?.coerceIn(0f, 1f) ?: 1f,
+            node["brush"]?.let { brush ->
+                fun number(name: String, fallback: Float) = node[name]?.finiteFloat() ?: fallback
+                BrushLook(brush, number("minSize", 0f), number("curve", 1f), number("spacing", 0f), number("flow", 1f), number("fade", 0f), number("grain", 0f), number("grainSize", 1f))
+            },
+            node["fill"] == "true" && DrawTool.of(node["type"]) == DrawTool.Eraser,
         )
     }
 }
@@ -104,11 +147,35 @@ fun List<Stroke>.touchedBy(path: List<StrokePoint>, radius: Float): Set<Int> {
     return hit
 }
 
-val Layer.strokes: List<Stroke> get() = node.children.filter { it.name == "stroke" }.map(Stroke::parse)
+enum class StrokeTarget(val holder: String?) { Drawing(null), Paint("paint"), Mask("brushMask") }
 
-fun Layer.withStroke(stroke: Stroke): Layer = copy(node = node.copy(children = node.children + stroke.toNode()))
+val Layer.strokes: List<Stroke> get() = strokesIn(StrokeTarget.Drawing)
 
-fun Layer.withoutStrokes(drop: Set<Int>): Layer {
-    var i = -1
-    return copy(node = node.copy(children = node.children.filter { it.name != "stroke" || ++i !in drop }))
+fun Layer.strokesIn(target: StrokeTarget): List<Stroke> =
+    (if (target.holder == null) node else node.child(target.holder))?.children.orEmpty().filter { it.name == "stroke" }.map(Stroke::parse)
+
+private fun Layer.withHolder(target: StrokeTarget, change: (XmlNode) -> XmlNode): Layer {
+    val holder = target.holder ?: return copy(node = change(node))
+    return copy(node = node.withChild(holder, change(node.child(holder) ?: XmlNode(holder))))
 }
+
+fun Layer.withStroke(stroke: Stroke, target: StrokeTarget = StrokeTarget.Drawing): Layer =
+    withHolder(target) { it.copy(children = it.children + stroke.toNode()) }
+
+fun Layer.withoutStrokes(drop: Set<Int>, target: StrokeTarget = StrokeTarget.Drawing): Layer {
+    var i = -1
+    return withHolder(target) { h -> h.copy(children = h.children.filter { it.name != "stroke" || ++i !in drop }) }
+}
+
+val Layer.paintable: Boolean get() = kind == "text" || kind == "shape"
+
+val Layer.maskable: Boolean get() = paintable || kind == "drawing" || kind == "embedScene"
+
+val Layer.brushMaskOn: Boolean get() = node.child("brushMask")?.get("on") != "false"
+
+val Layer.brushMaskInverted: Boolean get() = node.child("brushMask")?.get("invert") == "true"
+
+val Layer.hasBrushMask: Boolean get() = strokesIn(StrokeTarget.Mask).isNotEmpty()
+
+fun Layer.withBrushMask(on: Boolean = brushMaskOn, invert: Boolean = brushMaskInverted): Layer =
+    withHolder(StrokeTarget.Mask) { it.with("on", if (on) null else "false").with("invert", if (invert) "true" else null) }

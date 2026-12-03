@@ -12,15 +12,18 @@ private fun hasText(scene: XmlNode): Boolean = scene.children.any { it.name == "
 
 private fun FontLibrary.prepareText(scene: XmlNode, fps: Int, timeMs: Int): XmlNode {
     val (emoji, flags) = emojiPaths(androidEmoji())
+    val locale = java.util.Locale.getDefault().toLanguageTag()
+    val files = HashMap<String, Pair<String, Int>>()
     return scene.mapTimedLayers(fps, timeMs.toDouble()) { raw, localFps, localTime ->
         val node = raw.node
         if (node.name != "text") return@mapTimedLayers node
         val layer = raw.at(localTime.toInt(), localFps)
         val name = FontName.parse(layer.font)
-        node.with("_fontPath", (renderFile(layer.font) ?: android.content.AssetManager.root().resolve("fonts/Roboto/Roboto-Variable.ttf")).absolutePath)
-            .with("_fontFamily", name.family).with("_fontIndex", "${fontIndex(layer.font)}")
+        val (path, index) = files.getOrPut(layer.font) { (renderFile(layer.font) ?: android.content.AssetManager.root().resolve("fonts/Roboto/Roboto-Variable.ttf")).absolutePath to fontIndex(layer.font) }
+        node.with("_fontPath", path)
+            .with("_fontFamily", name.family).with("_fontIndex", "$index")
             .with("_letterSpacing", "${layer.textSpacing("letterspacing", 0f)}").with("_lineSpacing", "${layer.textSpacing("linespacing", 1f)}")
-            .with("_fontWeight", "${layer.fontWeight?.let { Math.round(it) } ?: name.weight}").with("_fontAxes", if (layer.fontWeight != null) "true" else null).with("_fontItalic", "${name.italic}").with("_emoji", emoji).with("_emojiFlags", flags).with("_locale", java.util.Locale.getDefault().toLanguageTag())
+            .with("_fontWeight", "${layer.textWeight?.let { Math.round(it) } ?: name.weight}").with("_fontAxes", if (layer.textWeight != null) "true" else null).with("_fontVariation", layer.fontVariation).with("_fontItalic", "${name.italic}").with("_emoji", emoji).with("_emojiFlags", flags).with("_locale", locale)
     }
 }
 

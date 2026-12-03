@@ -29,7 +29,7 @@ import javax.imageio.ImageIO
 class DeskPackTileTest {
     @get:Rule val data = TemporaryFolder()
 
-    @Test fun theTojiMotionPackIsASquareTileWithItsLogoAndName() {
+    @Test fun theOfficialPacksAreSquareTilesWithTheirLogosAndNames() {
         val previousData = System.getProperty("am.data")
         System.setProperty("am.data", data.root.absolutePath)
         try {
@@ -41,12 +41,14 @@ class DeskPackTileTest {
                 runBlocking { app.openNow(app.store.create(scene)); app.engine.awaitEffects() }
                 runOnIdle { app.editor!!.selectedId = 1; app.editor!!.effectBrowserOpen = true }
                 onNodeWithText(Strings.get(R.string.added_effect_category)).performClick()
-                onNodeWithText("Toji Motion").assertIsDisplayed()
-                waitUntil(timeoutMillis = 5_000) { onAllNodesWithContentDescription("Toji Motion").fetchSemanticsNodes().isNotEmpty() }
+                listOf("Toji Motion", "Ultra Motion").forEach { onNodeWithText(it).assertIsDisplayed() }
+                waitUntil(timeoutMillis = 5_000) { listOf("Toji Motion", "Ultra Motion").all { onAllNodesWithContentDescription(it).fetchSemanticsNodes().isNotEmpty() } }
                 File("build/shots").mkdirs()
                 ImageIO.write(onAllNodes(isRoot()).onFirst().captureToImage().toAwtImage(), "png", File("build/shots/pack-tile.png"))
-                val logos = onAllNodesWithContentDescription("Toji Motion", useUnmergedTree = true).fetchSemanticsNodes().map { it.boundsInRoot }
-                assertTrue("square tile $logos", logos.any { kotlin.math.abs(it.width - it.height) < 2f && it.width > 60f })
+                listOf("Toji Motion", "Ultra Motion").forEach { name ->
+                    val logos = onAllNodesWithContentDescription(name, useUnmergedTree = true).fetchSemanticsNodes().map { it.boundsInRoot }
+                    assertTrue("$name square tile $logos", logos.any { kotlin.math.abs(it.width - it.height) < 2f && it.width > 60f })
+                }
             }
         } finally {
             if (previousData == null) System.clearProperty("am.data") else System.setProperty("am.data", previousData)

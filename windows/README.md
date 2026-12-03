@@ -20,18 +20,13 @@ FFmpeg. FFamp decodes through Media Foundation (on the GPU when it can) and fall
 editions without it.
 
 `cd ..\pc`, then `gradlew createDistributable` builds the app and `gradlew packageAmpack` the Windows download (the
-one-file setup, see below). `gradlew packageMsi` builds the per-user MSI (Compose downloads WiX for it). The MSI is no longer
-offered for download; a release keeps it only as the update file for apps 5.0.3 to 5.2.3 installed from an MSI, which can
-install nothing else from inside the app. `packageMsi` then runs `msi.ps1` on the MSI: it takes out jpackage's unsigned custom-action DLL (its
-version check and the "folder is not empty" question) and the path check of the folder page, so an install runs no DLL from the
-package (Windows stops an install with error 1723 when antivirus or Smart App Control blocks one); WiX's signed action that
-empties the app folder runs only on uninstall.
+one-file setup, see below). There is no MSI any more: a release ships the setup and the `.ampack` only. Apps 5.0.3 to 5.2.3 that were installed from
+an MSI cannot install the setup by themselves; they download it and open it, and the setup takes over the MSI install (see below).
 
 ## launcher
 
 `setup/launcher.cpp` is the app's own `AbsentMotion.exe`. `gradlew createDistributable` builds it with the setup program
-(same CMake project) and copies it over jpackage's launcher in the app folder, so the one-file setup, the `.ampack` and the
-MSI (which jpackage makes from that folder) all carry it. It starts the app the way jpackage's launcher did: it reads
+(same CMake project) and copies it over jpackage's launcher in the app folder, so the one-file setup and the `.ampack` both carry it. It starts the app the way jpackage's launcher did: it reads
 `app\AbsentMotion.cfg` (class path, main class and `java-options`, with `$APPDIR`, `$BINDIR` and `$ROOTDIR` filled in),
 adds `-Djpackage.app-path`, appends the `app` folder to `PATH`, makes `runtime\bin` the DLL directory, loads `jli.dll` and
 calls `JLI_Launch` with the same arguments followed by its own command line (files opened through the file types or dropped
@@ -51,13 +46,26 @@ app image from `gradlew createDistributable` into `pc/build/compose/binaries/mai
 
 - `AbsentMotion-<version>-windows-x64-setup.exe`: the Windows download, one file to run. It installs for the current Windows
   account without admin rights, adds Start menu and desktop shortcuts and an Apps entry with an uninstaller, then opens the
-  app. Its first screen shows the folder: `%LOCALAPPDATA%\Programs\AbsentMotion`, or the folder of an existing install.
-  Change… opens the Windows folder picker; like other installers, the setup then installs into an `AbsentMotion` folder
-  inside the chosen one, or into the chosen folder itself when it is named AbsentMotion or already holds the app. A folder
-  Windows protects (Windows, Program Files, ProgramData, where the app could not update itself), one it may not write to, one
-  on a disk without room or with too long a path is refused with the reason, and Change… opens the picker again. Choosing
-  another folder for an existing install moves it: the old folder's app files are deleted, files you added there stay. The
-  Apps entry records the folder, so repairs, in-app updates and uninstalling use it. `--quiet` skips the screen; `--dir` sets the folder it shows.
+  app. Its first screen asks for the language, set to Windows' display language (the first of the user's preferred UI
+  languages the setup has, else the user locale, else English); the dropdown is a Windows menu with every language in its
+  own name. The whole window follows the choice. Arabic, Persian, Urdu and Hebrew mirror it: the close button, logo and
+  buttons swap sides and the bar fills from the right, while paths stay left to right. When the user picks a language other
+  than Windows' own and the app has it, the setup writes it to `%APPDATA%\AbsentMotion\prefs\language.properties`
+  (`tag=<language>`), the file the app's own language setting uses; Hebrew is offered in the setup only and its hint says
+  the app opens in English. Updates and uninstalls speak the app's language. The texts are in `setup/strings.h`, one block
+  per language, with `{name}`-style placeholders; names, numbers and paths go in Unicode isolates so they keep their own
+  direction.
+  The second screen shows the folder: `%LOCALAPPDATA%\Programs\AbsentMotion`, the folder of an existing install, or the
+  folder of an MSI install. Under it the setup shows how much it needs (the app, 4 KB a file and 64 MB to spare) and how much
+  is free on that drive, with a bar for how full the drive is. Browse… (or a click on the folder) opens the Windows folder
+  picker; like other installers, the setup then installs into an `AbsentMotion` folder inside the chosen one, or into the
+  chosen folder itself when it is named AbsentMotion or already holds the app. A folder Windows protects (Windows, Program
+  Files, ProgramData, where the app could not update itself), one it may not write to, one on a disk without room (the
+  message says how much to free up) or with too long a path shows the reason in red and Install stays off until another
+  folder is chosen. Back returns to the language. Choosing another folder for an existing install moves it: the old
+  folder's app files are deleted, files you added there stay. The Apps entry records the folder, so repairs, in-app
+  updates and uninstalling use it. `--quiet` skips both screens; `--dir` sets the folder it shows. If the disk fills up
+  while unpacking, the message also says how much is needed and how much to free up.
 - `AbsentMotion-<version>-windows-x64.ampack`: the same package without the program, for in-app updates. An app that finds
   `AbsentMotionSetup.exe` next to its launcher downloads the signed `.ampack` and runs a copy of its own setup program with no
   further clicks. The setup unpacks next to the app, waits for the app to quit, closes every program still running from the app folder (a polite
@@ -69,15 +77,15 @@ app image from `gradlew createDistributable` into `pc/build/compose/binaries/mai
   the update began (an export or an unsaved project kept it open) is asked to close once more and never ended: the update stops
   with `the app did not close`. If anything fails, the old version stays and opens again.
 
-`gradlew packageMsi` builds the setup program first and ships it next to `AbsentMotion.exe` (jpackage `--app-content`), so an
-MSI install updates through the setup from its next update on. That first setup update moves the install off Windows
-Installer: it moves the old folder aside, removes the MSI product with `msiexec /x` (passing `INSTALLDIR` for that folder and
+MSI installs made by 5.4.3 and older carry the setup next to `AbsentMotion.exe`, so they update through it. That first setup
+update moves the install off Windows Installer: it moves the old folder aside, removes the MSI product with `msiexec /x` (passing `INSTALLDIR` for that folder and
 `MSIRESTARTMANAGERCONTROL=Disable`, so nothing outside it is touched or closed), puts the new version in place and adds its
 own Apps entry, Start menu shortcut and `.absproj`/`.amproj` file types. If Windows Installer cannot remove the MSI (for
 example errors 1303 or 1307 when it may not write `Config.Msi` on another drive), the setup tries once more with
 `DISABLEROLLBACK=1`; if that fails too, the update still goes ahead: the MSI product stays registered with its Apps entry
 hidden (`SystemComponent`), so it cannot be uninstalled over the new files by mistake, its shortcuts keep working, and the
-next update tries to remove it again. `gradlew packageAmpack` writes the `.ampack` and the
+next update tries to remove it again. Running the setup by hand over an MSI install does the same: it picks the MSI
+install's folder, moves it aside after unpacking, removes the MSI product and keeps the desktop shortcut. `gradlew packageAmpack` writes the `.ampack` and the
 one-file setup into `pc/build/compose/binaries/main/ampack/`.
 
 During an update the setup appends to the `--result` file: `started`, then `stage verify`, `stage close`, `stage msi`,

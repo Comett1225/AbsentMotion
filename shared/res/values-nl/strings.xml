@@ -1179,6 +1179,19 @@
     <string name="draw_pressure_off">Uit</string>
     <string name="draw_pressure_stylus">Stylus</string>
     <string name="draw_pressure_speed">Snelheid</string>
+    <string name="draw_brush_type">Penseeltype</string>
+    <string name="draw_brush_classic">Klassiek</string>
+    <string name="draw_brush_digital_pen">Digitale pen</string>
+    <string name="draw_brush_hard">Hard</string>
+    <string name="draw_brush_soft">Zacht</string>
+    <string name="draw_brush_airbrush">Airbrush</string>
+    <string name="draw_brush_dip_pen">Doopveer</string>
+    <string name="draw_brush_felt_tip">Viltstift</string>
+    <string name="draw_brush_pencil">Potlood</string>
+    <string name="draw_brush_chalk">Krijt</string>
+    <string name="draw_brush_smart">Slimme rand</string>
+    <string name="draw_flow">Stroom</string>
+    <string name="draw_grain">Korrel</string>
     <string name="draw_erase">Gummen</string>
     <string name="draw_erase_pixels">Pixels</string>
     <string name="draw_erase_strokes">Hele lijnen</string>
@@ -1264,7 +1277,7 @@
     <string name="font_import_reasons_body">Deze bestanden zijn niet geïmporteerd:\n\n%1$s</string>
     <string name="font_import_reason_line">%1$s: %2$s</string>
     <string name="font_reason_not_font">geen lettertypebestand</string>
-    <string name="font_reason_unsupported">dit lettertypeformaat wordt niet ondersteund. Gebruik TTF, OTF, TTC of WOFF.</string>
+    <string name="font_reason_unsupported">dit lettertypeformaat wordt niet ondersteund. Gebruik TTF, OTF, TTC, WOFF of WOFF2.</string>
     <string name="font_reason_too_large">het bestand is groter dan 32 MB</string>
     <string name="font_reason_duplicate">dit lettertype is al geïmporteerd</string>
     <string name="font_reason_corrupted">het lettertypebestand is beschadigd</string>
@@ -1278,6 +1291,11 @@
     <string name="font_title_category">Lettertypen: %1$s</string>
     <string name="font_title_filtered">Gefilterde lettertypen</string>
     <string name="font_menu">Menu</string>
+    <string name="font_weight">Dikte</string>
+    <string name="font_axis_width">Breedte</string>
+    <string name="font_axis_slant">Schuinte</string>
+    <string name="font_axis_italic">Cursief</string>
+    <string name="font_axis_optical_size">Optische grootte</string>
     <string name="font_search">Zoeken</string>
     <string name="font_imported">Geïmporteerd</string>
     <string name="font_source_all">Alle</string>
@@ -1318,6 +1336,9 @@
     <string name="layer_tool_edit_text">Tekst bewerken</string>
     <string name="layer_tool_edit_points">Punten bewerken</string>
     <string name="layer_tool_edit_drawing">Tekening bewerken</string>
+    <string name="layer_tool_draw_on_layer">Tekenen op laag</string>
+    <string name="mask_brush">Maskerpenseel</string>
+    <string name="mask_cut_to_layer">Selectie knippen naar nieuwe laag</string>
     <string name="layer_tool_edit_group">Groep bewerken</string>
     <string name="layer_tool_frame">Frame</string>
     <string name="layer_tool_ungroup">Groep opheffen</string>
@@ -1337,6 +1358,7 @@
     <string name="mediainfo_sample_rate">Samplefrequentie</string>
     <string name="mediatab_search_hint">Foto\'s en video\'s zoeken</string>
     <string name="mediatab_all">Alle</string>
+    <string name="mediatab_add_picked">Toevoegen (%1$d)</string>
     <string name="mediatab_capture_failed">Kan de opname niet aan het project toevoegen.</string>
     <string name="play_undo">Ongedaan maken</string>
     <string name="play_redo">Opnieuw</string>
@@ -2298,6 +2320,7 @@
     <string name="settings_background_preview">Voorbeeld vooraf renderen als de app inactief is</string>
     <string name="settings_lighter_preview">Lichtere voorvertoning voor deze computer</string>
     <string name="settings_proxy_size">Proxygrootte</string>
+    <string name="settings_proxy_limit">Proxyopslaglimiet</string>
     <string name="settings_delete_proxies">Proxy’s verwijderen</string>
     <string name="settings_delete_proxies_title">Proxy’s verwijderen?</string>
     <string name="menu_create_proxy">Proxy maken</string>

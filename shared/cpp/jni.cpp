@@ -14,6 +14,7 @@
 
 #include "easing.h"
 #include "engine.h"
+#include "gl_yuv.h"
 #include "scene.h"
 #include "text.h"
 #include "textanim.h"
@@ -269,6 +270,14 @@ JNIEXPORT jint JNICALL JNI_FN(nativeCaptionCpuLevel)(JNIEnv*, jclass) {
 #else
     return 0;
 #endif
+}
+
+JNIEXPORT jintArray JNICALL JNI_FN(nativeFrameDebug)(JNIEnv* env, jclass, jint poison) {
+    const jint seen[] = {gFrameDebug.sampler, gFrameDebug.divisor, gFrameDebug.hits, gFrameDebug.layout, gFrameDebug.queue};
+    gFrameDebug = {poison};
+    jintArray out = env->NewIntArray(5);
+    if (out) env->SetIntArrayRegion(out, 0, 5, seen);
+    return out;
 }
 
 JNIEXPORT jfloatArray JNICALL JNI_FN(nativeEase)(JNIEnv* env, jclass, jstring easing, jfloatArray us) {

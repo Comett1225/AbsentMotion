@@ -1,0 +1,6 @@
+Draw on Layer, brush types and a Mask Brush with Smart Edge and Cut Selection to New Layer.
+Long-press to pick several photos and videos in the Media tab.
+Font Weight and WOFF2 fonts, Null scaling, and a Shatter style for Broken Glass.
+Proxy storage limit; preview copies follow Proxy size.
+Optimisations and features by platinumcm.
+Fixes for green video frames, Tiles on 3D-tilted layers and the camera.

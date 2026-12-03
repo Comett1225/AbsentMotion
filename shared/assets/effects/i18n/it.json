@@ -10076,11 +10076,54 @@
    }
   },
   "brokenglass": {
-   "description": "Frantuma l'immagine come una lastra di vetro colpita vicino al centro: le crepe partono dal punto d'impatto e ogni scheggia viene spostata e ruotata un poco. Frammenti imposta in quanti pezzi si rompe e quanto si spostano.",
+   "description": "Rompe l'immagine come un vetro colpito nel punto d'impatto: le crepe si allargano da lì, poi i frammenti si staccano e volano via, ruotando in 3D e cadendo. Anima Avanzamento da 0 a 100% per passare dal vetro intero ai pezzi che volano. I progetti salvati mantengono l'aspetto Classico.",
    "name": "Vetro rotto",
    "params": {
+    "crackBright": {
+     "label": "Luminosità crepe"
+    },
+    "crackWidth": {
+     "label": "Larghezza crepe"
+    },
+    "cracks": {
+     "label": "Linee di crepa"
+    },
     "debris": {
      "label": "Frammenti"
+    },
+    "edges": {
+     "label": "Riflesso dei bordi"
+    },
+    "force": {
+     "label": "Forza"
+    },
+    "gravity": {
+     "label": "Gravità"
+    },
+    "impact": {
+     "label": "Punto d'impatto"
+    },
+    "pieces": {
+     "label": "Pezzi"
+    },
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "seed": {
+     "label": "Seme"
+    },
+    "spin": {
+     "label": "Rotazione"
+    },
+    "style": {
+     "label": "Stile",
+     "options": [
+      "Classico",
+      "Frantumazione"
+     ]
+    },
+    "tilt": {
+     "label": "Inclinazione 3D"
     }
    }
   },

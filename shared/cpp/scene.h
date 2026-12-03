@@ -110,10 +110,17 @@ struct LayerEffect {
 struct FreehandStroke {
     int tool = 0;
     float width = 5, color[4] = {1, 1, 1, 1}, hardness = 1;
+    bool brushed = false;
+    float minSize = 0, curve = 1, spacing = 0, flow = 1, fade = 0, grain = 0, grainSize = 1;
     SkPath geometry;
     bool filled = false;
     std::vector<SkPoint> points;
-    std::vector<float> radius;
+    std::vector<float> radius, alpha;
+};
+
+struct BrushMask {
+    std::vector<FreehandStroke> strokes;
+    bool on = true, invert = false;
 };
 
 struct PathKnot {
@@ -178,7 +185,8 @@ struct Layer {
     std::vector<PathContour> contours;
     bool keyedPoints = false;
     bool outlineEdited = false;
-    std::vector<FreehandStroke> strokes;
+    std::vector<FreehandStroke> strokes, paint;
+    BrushMask brushMask;
     Camera camera;
     std::string lightType;
     std::vector<std::pair<int, uint32_t>> tints;

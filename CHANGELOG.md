@@ -6,6 +6,41 @@ All notable changes to AbsentMotion are listed here, newest first. The format fo
 Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stands for the feature set as it stood on
 2026-10-12.
 
+## [5.4.6] - 2026-12-03
+
+Optimisations and features contributed by platinumcm. Join their Discord: [discord.gg/devizon](https://discord.gg/devizon)
+
+### Added
+- Windows setup: a language step first, set to Windows' display language, with 27 languages in their own names (right to left for Arabic, Persian, Urdu and Hebrew) and the choice carried over to the app; the folder step shows how much AbsentMotion needs and how much is free, with the reason when a folder cannot be used; running the setup over an MSI install takes it over and removes the MSI; the MSI is no longer built.
+- Draw on Layer: the freehand tools paint straight onto an image, video, shape or text layer (a Draw on Layer tile after the layer's other tools); the strokes move, scale and fade with the layer, stay inside its box, and the eraser removes the layer's own pixels.
+- Brush types for the freehand Brush: Classic, Digital Pen, Hard, Soft, Airbrush, Dip Pen, Felt Tip, Pencil and Chalk, with Spacing, Flow and Grain under Advanced; soft, airbrush, pencil and chalk strokes build up, pencil and chalk have a paper grain, pens follow pressure or speed; drawings made before draw exactly as they did.
+- Mask Brush: paint to hide part of any layer and Restore to bring it back, with soft edges, the brush types and an On/Off switch (at the end of Opacity & Blend, and inside the Draw tool); Cut Selection to New Layer puts the painted part in its own copy of the layer at the same place; hidden parts are not picked when tapping.
+- Mask Brush: a Smart Edge brush type that follows the edges in the picture while you paint, also for Restore (platinumcm).
+- Media tab: long-press a photo or video to pick several (each shows its number, across albums and searches), then Add (n) adds them in that order; a plain tap still adds one at once.
+- Null layers can be scaled: X and Y percentages in the Size tab (ruler, typing and keyframes) and a frame with handles in the preview; children follow.
+- Fonts: WOFF2 import (font browser, .zip files and project packages); a Weight row under Show All Fonts (any weight of a variable font, with keyframes, or the installed weights of a family); other variable font axes such as Width, Slant, Italic and Optical Size under Advanced.
+- Broken Glass: a Shatter style that cracks from a draggable impact point and then flies apart (Pieces, Force, Spin, 3D Tilt and Gravity; crack settings under Advanced); new Broken Glass effects use it, saved ones keep the Classic look unchanged.
+- Added effects can have colour wheel settings (hue, amount and brightness on a small wheel with a draggable dot) that keyframe like a point.
+- Computers: Q trims the start and W trims the end of the chosen clips to the playhead, also in the Edit menu, changeable in Settings and listed on the keyboard shortcuts help page.
+- Settings: Proxy storage limit (1, 2, 5, 10 or 20 GB; 2 GB as before) (platinumcm).
+
+### Changed
+- Computers: the preview shows the proxy while playing or scrubbing and the original a moment after it stops, so a paused frame is sharp; the Proxy/Original switch still works (platinumcm).
+- Proxies an open project uses are never deleted to make room for others (platinumcm).
+- Faster editing: the pre-rendered preview keeps its frames when picture or video layers are added or removed and is redone only when a file really changed (phones and computers); each font is looked up once per text pass; video speed ramps are worked out once per clip instead of every frame; computers remember video probes and small thumbnails. Optimisations contributed by platinumcm.
+- Computers: holding the playhead at the timeline's edge scrolls faster the longer it is held (up to 32 times), so going back through a zoomed-in project no longer crawls.
+- More Effects: Ultra Motion has a square tile with its logo next to Toji Motion.
+- Preview copies (proxies): changing Proxy size makes them again at the new size; Create proxy goes before waiting automatic copies; copies wait while the preview plays instead of competing with it; Android 13 and later make automatic copies of HDR clips when the decoder gives SDR; on computers copies seek faster (a key frame every quarter second, no B-frames, one encoding pass) and the original video rests while its copy is shown; the phone closes the full-quality decoder 1.5 s after its paused frame.
+- Computer camera: the preview shows the camera's frames directly, photos are full size, and the project shape, a grid, a timer and the camera's reason for a failure show like on the phone.
+- 3D camera: Add Camera is greyed out inside a group; in Camera View a drag moves the picture with the finger (also for a turned camera) and pinching out zooms in; Orbit circles the point a turned or tilted camera looks at; Zoom works for orthographic cameras.
+- The new settings and help texts are translated into every language.
+
+### Fixed
+- Video frames turned solid green on some Android phones and tablets: on OpenGL after a zoomed-out picture layer (also on Adreno 610) or when the driver refused a frame, and on Vulkan with reused decoder buffers.
+- Tiles on a layer tilted in 3D left black wedges; a layer zoomed past the 4096 px capture limit lost the edge of its picture, so a shake or a high Crop showed black bars.
+- Camera: X or Esc while recording on a computer threw the take away without asking; the computer shutter worked while the camera reopened and the recording time started early; Discard after Close left the phone camera open; a parented 3D camera moved the wrong way when dragged; a streak on the frame where a layer comes out from behind the lens; the focus plane number of a parented camera; Create proxy did nothing on HDR clips on computers (now greyed out).
+- A pinch or drag that started on a layer shrunk to a point grabbed a handle that did nothing.
+
 ## [5.4.5] - 2026-12-03
 
 ### Added

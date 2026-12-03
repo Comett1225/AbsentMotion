@@ -748,8 +748,8 @@ struct Drawn {
     SkPath stroked;
 };
 
-Drawn DrawBody(SkCanvas* canvas, const Layer& l, double timeMs, float t, const SkMatrix& m, const SkPath& path, float alpha,
-               const MediaPictures& pictures, bool outline) {
+Drawn DrawLayerBody(SkCanvas* canvas, const Layer& l, double timeMs, float t, const SkMatrix& m, const SkPath& path, float alpha,
+                    const MediaPictures& pictures, bool outline) {
     Drawn drawn;
     if (l.kind == "model") {
         DrawModel(canvas, l, timeMs, alpha, pictures);
@@ -816,6 +816,29 @@ Drawn DrawBody(SkCanvas* canvas, const Layer& l, double timeMs, float t, const S
     canvas->restore();
     if (edged) canvas->restore();
     else if (stroked) drawn.stroked = DrawStroke(canvas, l, StrokeGeometry(l, path, t).makeTransform(m), t, alpha, outline);
+    return drawn;
+}
+
+Drawn DrawBody(SkCanvas* canvas, const Layer& l, double timeMs, float t, const SkMatrix& m, const SkPath& path, float alpha,
+               const MediaPictures& pictures, bool outline) {
+    const bool masked = BrushMasked(l);
+    if ((l.paint.empty() && !masked) || !(alpha > 0)) return DrawLayerBody(canvas, l, timeMs, t, m, path, alpha, pictures, outline);
+    SkPaint whole;
+    whole.setAlphaf(std::clamp(alpha, 0.0f, 1.0f));
+    canvas->saveLayer(nullptr, &whole);
+    const Drawn drawn = DrawLayerBody(canvas, l, timeMs, t, m, path, 1, pictures, outline);
+    canvas->save();
+    canvas->concat(m);
+    if (!l.paint.empty()) {
+        canvas->save();
+        const SkRect box = path.getBounds();
+        if (l.kind != "drawing" && !box.isEmpty()) canvas->clipRect(box, true);
+        DrawPaint(canvas, l);
+        canvas->restore();
+    }
+    if (masked) DrawBrushMask(canvas, l);
+    canvas->restore();
+    canvas->restore();
     return drawn;
 }
 
@@ -2149,6 +2172,7 @@ static bool ContainsOne(const std::vector<Layer>& siblings, const Layer& l, doub
     const SkPoint local = inverse.mapPoint(p);
     SkRect crop;
     if (CropFrame(l, l.localTime(timeMs), &crop) && !crop.contains(local.fX, local.fY)) return false;
+    if (BrushMasked(l) && BrushMaskHides(l, local)) return false;
     if (l.kind == "drawing") return DrawingContains(l, local);
     if (l.kind != "embedScene") {
         const float t = l.localTime(timeMs);
@@ -2307,7 +2331,8 @@ SkMatrix WorldMatrix(const Scene& scene, const Layer& layer, double timeMs) {
 }
 
 bool SelectionQuad(const Scene& scene, const Layer& layer, double timeMs, SkPoint corners[4], const LayerEffects* effects) {
-    SelectionBounds(layer, timeMs, SkMatrix::I()).toQuad(corners);
+    const float mark = std::min(scene.width, scene.height) * 0.1f;
+    (layer.kind == "nullobj" ? SkRect::MakeLTRB(-mark, -mark, mark, mark) : SelectionBounds(layer, timeMs, SkMatrix::I())).toQuad(corners);
     std::vector<Layer> storage;
     const std::vector<Layer>& list = SeenProject(scene, timeMs, &storage);
     const auto seen = std::find_if(list.begin(), list.end(), [&](const Layer& l) { return l.id == layer.id; });

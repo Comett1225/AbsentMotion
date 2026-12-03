@@ -628,6 +628,14 @@ inspected for a `META-INF/NOTICE` file.
 - URL: https://github.com/zxing/zxing
 - Used in: reading QR codes from pictures on Android and desktop.
 
+### Brotli decoder
+
+- Version: 0.1.2 (`org.brotli:dec`, Google's Java decoder).
+- Licence: MIT (text in appendix A.36).
+- Copyright: Copyright (c) 2009, 2010, 2013-2016 by the Brotli Authors.
+- URL: https://github.com/google/brotli
+- Used in: opening WOFF2 fonts that a user imports, on Android and desktop.
+
 ### kotlinx.coroutines
 
 - Version: 1.9.0 (`kotlinx-coroutines-core` and `kotlinx-coroutines-android`, declared by the app at the version Compose resolves).
@@ -717,6 +725,8 @@ Third-party parts of the runtime, with the file in the `legal` folder that holds
 
 - JetBrains annotations 23.0.0 (`org.jetbrains:annotations`) and JSpecify 1.0.0 (`org.jspecify:jspecify`): Apache-2.0
   (appendix A.21); copyright see upstream. URL: https://github.com/JetBrains/java-annotations and https://jspecify.dev/
+- Brotli decoder 0.1.2 (`org.brotli:dec`): MIT (appendix A.36); copyright the Brotli Authors. URL: https://github.com/google/brotli
+  Used for opening WOFF2 fonts.
 - org.json 20250517 (`org.json:json`): Public Domain, as its Maven POM states. Copyright: see upstream. URL: https://github.com/stleary/JSON-java
   Used for reading and writing JSON.
 - kXML 2 2.3.0 (`net.sf.kxml:kxml2`): a BSD-style licence for the kXML2 classes and Public Domain for the XmlPull API, as its
@@ -748,7 +758,9 @@ Third-party parts of the runtime, with the file in the `legal` folder that holds
 ### Test-only dependencies (not distributed)
 
 JUnit 4.13.2 (Eclipse Public License 1.0) is used by the unit tests only and is not part of any build output. In the
-Android build kXML 2 2.3.0 and org.json 20240303 are also test-only; the desktop apps bundle them (see above).
+Android build kXML 2 2.3.0 and org.json 20240303 are also test-only; the desktop apps bundle them (see above). The tests also read
+`testdata/fonts`, which is not part of any build: WOFF2 copies of the built-in Orbitron and Bebas Neue fonts (the same font data
+in another file format, under the SIL Open Font License 1.1) and a test font made by `tools/axis_test_font.py`.
 
 ### Adobe Animate file format references (no code included)
 
@@ -6446,4 +6458,30 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+~~~~
+
+### A.36 Brotli (MIT)
+
+From `LICENSE` of https://github.com/google/brotli.
+
+~~~~text
+Copyright (c) 2009, 2010, 2013-2016 by the Brotli Authors.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
 ~~~~

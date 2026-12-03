@@ -1,6 +1,8 @@
 package app.absentmotion.ui.editor
 
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.collectLatest
+import app.absentmotion.media.videoUris
 import app.absentmotion.ui.adaptive.deskLayout
 import app.absentmotion.platform.Log
 import app.absentmotion.platform.BackHandler
@@ -78,6 +80,12 @@ internal val LocalEditorScope = staticCompositionLocalOf<CoroutineScope> { error
 @Composable
 fun EditorScreen(state: EditorState, onExit: () -> Unit) {
     val scope = rememberCoroutineScope()
+    LaunchedEffect(state) {
+        androidx.compose.runtime.snapshotFlow { state.project }.collectLatest { project ->
+            app.absentmotion.media.VideoProxies.inUse(state, withContext(kotlinx.coroutines.Dispatchers.Default) { project.videoUris() })
+        }
+    }
+    DisposableEffect(state) { onDispose { app.absentmotion.media.VideoProxies.inUse(state, emptySet()) } }
     CompositionLocalProvider(LocalEditorScope provides scope, LocalDeskEditor provides deskLayout) {
         Box(Modifier.fillMaxSize().pointerInput(Unit) {
             awaitPointerEventScope {

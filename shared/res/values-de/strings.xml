@@ -1179,6 +1179,19 @@
     <string name="draw_pressure_off">Aus</string>
     <string name="draw_pressure_stylus">Stift</string>
     <string name="draw_pressure_speed">Tempo</string>
+    <string name="draw_brush_type">Pinselart</string>
+    <string name="draw_brush_classic">Klassisch</string>
+    <string name="draw_brush_digital_pen">Digitaler Stift</string>
+    <string name="draw_brush_hard">Hart</string>
+    <string name="draw_brush_soft">Weich</string>
+    <string name="draw_brush_airbrush">Airbrush</string>
+    <string name="draw_brush_dip_pen">Tintenfeder</string>
+    <string name="draw_brush_felt_tip">Filzstift</string>
+    <string name="draw_brush_pencil">Bleistift</string>
+    <string name="draw_brush_chalk">Kreide</string>
+    <string name="draw_brush_smart">Smarte Kante</string>
+    <string name="draw_flow">Fluss</string>
+    <string name="draw_grain">Körnung</string>
     <string name="draw_erase">Radieren</string>
     <string name="draw_erase_pixels">Pixel</string>
     <string name="draw_erase_strokes">Ganze Striche</string>
@@ -1264,7 +1277,7 @@
     <string name="font_import_reasons_body">Diese Dateien wurden nicht importiert:\n\n%1$s</string>
     <string name="font_import_reason_line">%1$s: %2$s</string>
     <string name="font_reason_not_font">keine Schriftdatei</string>
-    <string name="font_reason_unsupported">dieses Schriftformat wird nicht unterstützt. Verwende TTF, OTF, TTC oder WOFF.</string>
+    <string name="font_reason_unsupported">dieses Schriftformat wird nicht unterstützt. Verwende TTF, OTF, TTC, WOFF oder WOFF2.</string>
     <string name="font_reason_too_large">die Datei ist größer als 32 MB</string>
     <string name="font_reason_duplicate">diese Schriftart wurde bereits importiert</string>
     <string name="font_reason_corrupted">die Schriftdatei ist beschädigt</string>
@@ -1278,6 +1291,11 @@
     <string name="font_title_category">%1$s-Schriftarten</string>
     <string name="font_title_filtered">Gefilterte Schriftarten</string>
     <string name="font_menu">Menü</string>
+    <string name="font_weight">Stärke</string>
+    <string name="font_axis_width">Breite</string>
+    <string name="font_axis_slant">Neigung</string>
+    <string name="font_axis_italic">Kursiv</string>
+    <string name="font_axis_optical_size">Optische Größe</string>
     <string name="font_search">Suchen</string>
     <string name="font_imported">Importiert</string>
     <string name="font_source_all">Alle</string>
@@ -1318,6 +1336,9 @@
     <string name="layer_tool_edit_text">Text bearbeiten</string>
     <string name="layer_tool_edit_points">Punkte bearbeiten</string>
     <string name="layer_tool_edit_drawing">Zeichnung bearbeiten</string>
+    <string name="layer_tool_draw_on_layer">Auf Ebene zeichnen</string>
+    <string name="mask_brush">Maskenpinsel</string>
+    <string name="mask_cut_to_layer">Auswahl auf neue Ebene ausschneiden</string>
     <string name="layer_tool_edit_group">Gruppe bearbeiten</string>
     <string name="layer_tool_frame">Bild</string>
     <string name="layer_tool_ungroup">Gruppierung aufheben</string>
@@ -1337,6 +1358,7 @@
     <string name="mediainfo_sample_rate">Abtastrate</string>
     <string name="mediatab_search_hint">Fotos und Videos suchen</string>
     <string name="mediatab_all">Alle</string>
+    <string name="mediatab_add_picked">Hinzufügen (%1$d)</string>
     <string name="mediatab_capture_failed">Die Aufnahme konnte dem Projekt nicht hinzugefügt werden.</string>
     <string name="play_undo">Rückgängig</string>
     <string name="play_redo">Wiederholen</string>
@@ -2298,6 +2320,7 @@
     <string name="settings_background_preview">Vorschau im Leerlauf vorrendern</string>
     <string name="settings_lighter_preview">Leichtere Vorschau für diesen Computer</string>
     <string name="settings_proxy_size">Proxy-Größe</string>
+    <string name="settings_proxy_limit">Proxy-Speicherlimit</string>
     <string name="settings_delete_proxies">Proxys löschen</string>
     <string name="settings_delete_proxies_title">Proxys löschen?</string>
     <string name="menu_create_proxy">Proxy erstellen</string>

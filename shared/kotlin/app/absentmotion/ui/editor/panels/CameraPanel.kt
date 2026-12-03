@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.KeyTarget
+import app.absentmotion.editor.place
 import app.absentmotion.editor.KeypadField
 import app.absentmotion.editor.KeypadRequest
 import app.absentmotion.model.Layer
@@ -149,13 +150,13 @@ internal fun CameraPanel(state: EditorState, layer: Layer, modifier: Modifier = 
                         NumberRow(angleLabel, formatFixed(angle, 1) + "º", active == 0, perspective, { d -> active = 0; write(Angle, true) { it + d * Angle.perDp } }, { state.endGesture() }, { active = 0 },
                             { active = 0; state.askNumber(angleLabel, angle, Angle.unit, Angle.min, Angle.max) { v -> write(Angle, false) { v } } })
                         val zoom = cameraZoomOf(angle, size)
-                        NumberRow(zoomLabel, "${zoom.toInt()}", active == 1, perspective, { d -> active = 1; writeZoom(true) { it + d * size / 200f } }, { state.endGesture() }, { active = 1 },
+                        NumberRow(zoomLabel, "${zoom.toInt()}", active == 1, true, { d -> active = 1; writeZoom(true) { it + d * size / 200f } }, { state.endGesture() }, { active = 1 },
                             { active = 1; state.askNumber(zoomLabel, zoom, "", cameraZoomOf(Angle.max, size), cameraZoomOf(Angle.min, size)) { v -> if (v != zoom) writeZoom(false) { v } } })
                         if (desk) SortRow()
                     }
                     1 -> {
                         SwitchRow(stringResource(R.string.camerapanel_focus_blur), layer.blockOn("focus-blur")) { on -> state.editSelected { it.withBlock("focus-blur", on) } }
-                        val plane = layer.location[2] + layer.number(FocusDistance)
+                        val plane = state.scene.place(layer, state.sampleMs).z + layer.number(FocusDistance)
                         FieldRows(state, layer, rows, active, layer.blockOn("focus-blur"), { active = it }, ::write,
                             note = { f -> if (f === FocusDistance) stringResource(R.string.camerapanel_focus_plane, formatFixed(plane, 0)) else null })
                     }

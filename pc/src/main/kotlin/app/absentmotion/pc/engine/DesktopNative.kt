@@ -100,6 +100,7 @@ object DesktopNative {
     external fun ffampVideoFrame(handle: Long, video: Long, uri: String, timeUs: Long, exact: Boolean): Int
     external fun ffampVideoFrameLayer(handle: Long, video: Long, uri: String, layer: Long, timeUs: Long, waitMs: Int): Int
     external fun ffampVideoClose(video: Long)
+    external fun ffampVideoRest(video: Long): Int
     external fun ffampFewerFrames(on: Boolean)
     external fun blipTimes(text: String, speed: Float, pause: Float, every: Int): FloatArray
     external fun pickFiles(owner: Long, mode: Int, multiple: Boolean, title: String, name: String, filters: Array<String>): Array<String>?

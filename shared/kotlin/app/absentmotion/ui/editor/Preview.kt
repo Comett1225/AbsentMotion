@@ -80,7 +80,9 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.sp
 import app.absentmotion.editor.EditorPanel
 import app.absentmotion.editor.EditorState
+import app.absentmotion.editor.cameraDragged
 import app.absentmotion.editor.clearSelection
+import app.absentmotion.editor.viewedCamera
 import app.absentmotion.editor.MultiSelect
 import app.absentmotion.editor.place
 import app.absentmotion.editor.withWorldLocation
@@ -97,7 +99,6 @@ import app.absentmotion.model.Pt
 import app.absentmotion.platform.Matrix
 import app.absentmotion.engine.PreviewView
 import app.absentmotion.model.withGradient
-import app.absentmotion.model.cameraGesture
 import app.absentmotion.model.gradient
 import app.absentmotion.model.PropRef
 import app.absentmotion.model.textAlign
@@ -483,7 +484,8 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
                             gesture = HIDDEN
                             val move = (pan + held) / currentScale
                             held = Offset.Zero
-                            state.editSelected(key = "preview-gesture") { it.cameraGesture(move.x, move.y, zoom) }
+                            val lens = state.cameraMode && state.scene.viewedCamera(state.sampleMs)?.id == startLayer.id
+                            state.editSelected(key = "preview-gesture") { state.scene.cameraDragged(it, state.sampleMs, move.x, move.y, zoom, lens) }
                         } else if (moved && turning != null && !(canvasGesture && fingers > 1)) {
                             gesture = HIDDEN
                             turning(if (fingers > 1) Offset.Zero else (pan + held) / density, if (fingers > 1) event.calculateRotation() else 0f)

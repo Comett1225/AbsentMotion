@@ -83,6 +83,8 @@ bool IsRgb(uint32_t format) {
 
 }
 
+FrameDebug gFrameDebug;
+
 bool GlYuv::setUp() {
     const char* extensions = (const char*)glGetString(GL_EXTENSIONS);
     if (!extensions) return false;
@@ -130,6 +132,17 @@ sk_sp<SkImage> GlYuv::convert(GrDirectContext* context, AHardwareBuffer* buffer,
     AHardwareBuffer_Desc desc;
     AHardwareBuffer_describe(buffer, &desc);
     if (IsRgb(desc.format)) return nullptr;
+    if (gFrameDebug.poison & 15) {
+        if (!fPoison) glGenSamplers(1, &fPoison);
+        const GLint wrap = gFrameDebug.poison & 2 ? GL_MIRRORED_REPEAT : gFrameDebug.poison & 4 ? GL_CLAMP_TO_BORDER_EXT : GL_REPEAT;
+        glSamplerParameteri(fPoison, GL_TEXTURE_MIN_FILTER, gFrameDebug.poison & 1 ? GL_LINEAR_MIPMAP_LINEAR : GL_LINEAR);
+        glSamplerParameteri(fPoison, GL_TEXTURE_WRAP_S, wrap);
+        glSamplerParameteri(fPoison, GL_TEXTURE_WRAP_T, wrap);
+        glActiveTexture(GL_TEXTURE0);
+        glBindSampler(0, gFrameDebug.poison & 7 ? fPoison : 0);
+        glBindVertexArray(0);
+        glVertexAttribDivisor(0, gFrameDebug.poison & 8 ? 1 : 0);
+    }
     const EGLDisplay display = eglGetCurrentDisplay();
     const EGLint attributes[] = {EGL_IMAGE_PRESERVED_KHR, EGL_TRUE, EGL_NONE};
     EGLImageKHR image = fCreateImage(display, EGL_NO_CONTEXT, EGL_NATIVE_BUFFER_ANDROID, fClientBuffer(buffer), attributes);
@@ -163,8 +176,16 @@ sk_sp<SkImage> GlYuv::convert(GrDirectContext* context, AHardwareBuffer* buffer,
         glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
         glUseProgram(fProgram);
         glActiveTexture(GL_TEXTURE0);
+        glBindSampler(0, 0);
+        if (gFrameDebug.poison & 16) {
+            glDeleteTextures(1, &fExternal);
+            glGenTextures(1, &fExternal);
+        }
         glBindTexture(GL_TEXTURE_EXTERNAL_OES, fExternal);
-        fTargetTexture(GL_TEXTURE_EXTERNAL_OES, (GLeglImageOES)image);
+        while (glGetError() != GL_NO_ERROR) {}
+        fTargetTexture(GL_TEXTURE_EXTERNAL_OES, gFrameDebug.poison & 16 ? EGL_NO_IMAGE_KHR : (GLeglImageOES)image);
+        drawn = glGetError() == GL_NO_ERROR;
+        if (!drawn) LOGE("YUV frame image refused");
         glUniform1i(glGetUniformLocation(fProgram, "frame"), 0);
         if (!fDriver) {
             glUniformMatrix3fv(fMatrix, 1, GL_FALSE, matrix);
@@ -172,8 +193,13 @@ sk_sp<SkImage> GlYuv::convert(GrDirectContext* context, AHardwareBuffer* buffer,
         }
         glBindVertexArray(0);
         glBindBuffer(GL_ARRAY_BUFFER, 0);
+        glVertexAttribDivisor(0, 0);
         glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 0, quad);
         glEnableVertexAttribArray(0);
+        if (gFrameDebug.poison) {
+            glGetIntegerv(GL_SAMPLER_BINDING, &gFrameDebug.sampler);
+            glGetVertexAttribiv(0, GL_VERTEX_ATTRIB_ARRAY_DIVISOR, &gFrameDebug.divisor);
+        }
         glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
         glDisableVertexAttribArray(0);
     } else {

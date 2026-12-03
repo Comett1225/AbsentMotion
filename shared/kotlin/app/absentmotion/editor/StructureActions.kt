@@ -50,6 +50,9 @@ import kotlin.math.roundToInt
 import kotlin.math.tan
 import kotlin.math.sin
 import app.absentmotion.model.remapped
+import app.absentmotion.model.cameraFov
+import app.absentmotion.model.cameraZoomOf
+import app.absentmotion.model.withCameraFrameScaled
 import app.absentmotion.model.effectProperty
 import app.absentmotion.model.effects
 import app.absentmotion.model.finiteFloat
@@ -111,6 +114,7 @@ fun EditorState.addModel(uri: String, name: String) {
 internal val Scene.cameraZoom: Float get() = max(width, height) / tan(Math.toRadians(30.0)).toFloat() / 2f
 
 fun EditorState.addCamera() {
+    if (inGroup) return
     cameraTip = !cameraMode && scene.layers.none { it.kind == "camera" }
     val zoom = scene.cameraZoom
     val attrs = newLayerAttrs(numbered(AppText.get(R.string.model_layer_camera)))
@@ -452,6 +456,20 @@ private fun Scene.localLocation(layer: Layer, timeMs: Int, change: (x: Float, y:
 internal fun Scene.withWorldLocation(layer: Layer, timeMs: Int, change: (x: Float, y: Float) -> Pair<Float, Float>): Layer {
     val (x, y) = localLocation(layer, timeMs, change) ?: return layer
     return layer.withTransform("location", x, y, layer.location[2])
+}
+
+internal fun Scene.viewedCamera(timeMs: Int): Layer? =
+    layers.lastOrNull { it.kind == "camera" && it.activeAt(timeMs) } ?: layers.firstOrNull { it.kind == "camera" && !it.hidden }
+
+internal fun Scene.cameraDragged(layer: Layer, timeMs: Int, dx: Float, dy: Float, zoom: Float, throughLens: Boolean): Layer {
+    val (mx, my) = if (!throughLens) dx to dy else {
+        val world = place(layer, timeMs)
+        val reach = -max(-world.z, 1f) / cameraZoomOf(layer.at(timeMs, fps).cameraFov, max(width, height))
+        val turn = Math.toRadians(world.rot.toDouble())
+        ((dx * cos(turn) - dy * sin(turn)) * reach).toFloat() to ((dx * sin(turn) + dy * cos(turn)) * reach).toFloat()
+    }
+    val moved = if (mx != 0f || my != 0f) withWorldLocation(layer, timeMs) { x, y -> x + mx to y + my } else layer
+    return if (zoom != 1f) moved.withCameraFrameScaled(if (throughLens) 1f / zoom else zoom) else moved
 }
 
 internal fun Scene.unparentChildrenOf(ids: Set<Long>, atMs: Int? = null): Scene =

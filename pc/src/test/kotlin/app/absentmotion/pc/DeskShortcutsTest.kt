@@ -58,6 +58,8 @@ import java.awt.event.InputEvent
 import java.awt.event.KeyEvent.VK_B
 import java.awt.event.KeyEvent.VK_C
 import java.awt.event.KeyEvent.VK_D
+import java.awt.event.KeyEvent.VK_Q
+import java.awt.event.KeyEvent.VK_W
 import java.awt.event.KeyEvent.VK_J
 import java.awt.event.KeyEvent.VK_K
 import java.awt.event.KeyEvent.VK_V
@@ -298,6 +300,28 @@ class DeskShortcutsTest {
             assertEquals(before, s.state.scene.layers.size)
             assertTrue(s.press(VK_K, command))
             assertEquals(before + 1, s.state.scene.layers.size)
+        } finally { s.close() }
+    }
+
+    @Test fun qAndWTrimTheClipToThePlayheadAndExtendItFromOutside() {
+        val s = session("trim")
+        try {
+            val id = s.state.scene.layers.last().id
+            s.state.selectedId = id
+            val layer = s.state.scene.layer(id)!!
+            val start = s.state.scene.frameAt(layer.startTime)
+            val end = s.state.scene.frameAt(layer.endTime)
+            s.state.frame = start + 10
+            assertTrue(s.press(VK_Q))
+            assertEquals(start + 10, s.state.scene.frameAt(s.state.scene.layer(id)!!.startTime))
+            s.state.frame = end - 10
+            assertTrue(s.press(VK_W))
+            assertEquals(end - 10, s.state.scene.frameAt(s.state.scene.layer(id)!!.endTime))
+            s.state.frame = end + 5
+            assertTrue(s.press(VK_W))
+            assertTrue(s.state.scene.frameAt(s.state.scene.layer(id)!!.endTime) >= end + 5)
+            s.state.selectedId = null
+            assertFalse(s.press(VK_Q))
         } finally { s.close() }
     }
 

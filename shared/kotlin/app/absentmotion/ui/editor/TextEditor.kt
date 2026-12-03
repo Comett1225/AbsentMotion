@@ -38,8 +38,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.absentmotion.editor.EditorPanel
 import app.absentmotion.editor.EditorState
+import app.absentmotion.engine.FONT_WEIGHT_EFFECT
+import app.absentmotion.fonts.FontAxis
+import app.absentmotion.fonts.FontChoices
 import app.absentmotion.fonts.FontLibrary
 import app.absentmotion.fonts.FontName
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import app.absentmotion.model.*
 import app.absentmotion.ui.editor.panels.ColorPicker
 import app.absentmotion.ui.editor.panels.ColourSwatch
@@ -87,7 +94,7 @@ internal fun TextFontBrowser(state: EditorState, ui: TextEditUi) {
     val library = remember { state.engine.fonts ?: FontLibrary(context) }
     FontBrowser(library, onSelect = { name ->
         library.remember(name)
-        state.editSelected { it.withFont(name) }
+        state.editSelected { it.withFont(name).withoutStillFontAxes() }
         ui.browser = false
     }, onClose = { ui.browser = false })
 }
@@ -204,13 +211,16 @@ internal fun TextEditor(state: EditorState, ui: TextEditUi = remember { TextEdit
                                 onValueChangeFinished = { state.endGesture() })
                         }
                     }
-                    "font" -> FontStrip(library, layer.font, Modifier.padding(top = 42.dp),
-                        onPick = { name -> scope.launch {
-                            if (library.resolve(name, download = true) == null && FontName.parse(name).source == "googlefonts") {
-                                app.absentmotion.platform.Toast.makeText(context, context.getString(R.string.font_load_failed_body), app.absentmotion.platform.Toast.LENGTH_LONG).show()
-                            } else { library.remember(name); state.edit { it.update(layer.id, state.sampleMs) { l -> l.withFont(name) } } }
-                        } },
-                        onViewAll = { ui.restoreIme = ui.imeShown; keyboard?.hide(); ui.browser = true })
+                    "font" -> Column(Modifier.padding(top = 42.dp).fillMaxWidth().background(TextControl).verticalScroll(rememberScrollState())) {
+                        FontStrip(library, layer.font, Modifier,
+                            onPick = { name -> scope.launch {
+                                if (library.resolve(name, download = true) == null && FontName.parse(name).source == "googlefonts") {
+                                    app.absentmotion.platform.Toast.makeText(context, context.getString(R.string.font_load_failed_body), app.absentmotion.platform.Toast.LENGTH_LONG).show()
+                                } else { library.remember(name); state.edit { it.update(layer.id, state.sampleMs) { l -> l.withFont(name).withoutStillFontAxes() } } }
+                            } },
+                            onViewAll = { ui.restoreIme = ui.imeShown; keyboard?.hide(); ui.browser = true })
+                        FontStyleRows(state, layer, library)
+                    }
                     "color" -> ColorPicker(state, layer, Modifier.align(Alignment.TopEnd).padding(top = 42.dp).size(304.dp, 128.dp).background(Am.Panel))
                 }
             }
@@ -282,6 +292,93 @@ private fun FontStrip(library: FontLibrary, current: String, modifier: Modifier,
             Icon(TextIcons.ViewAll, null, Modifier.size(20.dp), tint = Am.OnDark)
             Spacer(Modifier.width(5.dp))
             Text(stringResource(R.string.show_all_fonts), color = Am.OnDark, fontSize = 16.sp)
+        }
+    }
+}
+
+@Composable
+private fun FontStyleRows(state: EditorState, layer: Layer, library: FontLibrary) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val downloads by library.revision.collectAsState()
+    val choices by produceState<FontChoices?>(null, layer.font, downloads) { value = withContext(Dispatchers.IO) { library.choices(layer.font) } }
+    val found = choices ?: return
+    val weight = found.axes.firstOrNull { it.tag == "wght" }
+    val others = found.axes.filter { it.tag != "wght" }
+    var advanced by remember { mutableStateOf(false) }
+    Column(Modifier.fillMaxWidth()) {
+        if (weight != null) {
+            val effect = layer.effects.indexOfLast { it["id"] == FONT_WEIGHT_EFFECT && it["hidden"] != "true" }
+            val name = FontName.parse(layer.font)
+            AxisRow(state, layer, stringResource(R.string.font_weight), if (effect >= 0) PropRef.effect(effect, "weight") else fontAxisRef("wght"),
+                layer.textWeight ?: if (name.source == "imported") weight.default else name.weight.toFloat(), weight.min.coerceAtLeast(1f), weight.max.coerceAtMost(1000f)) { l, v ->
+                if (effect >= 0) l.withEffect(effect) { it.withEffectProperty("weight", "float", formatFloats(floatArrayOf(v)), l.t, l.snap) } else l.withFontAxis("wght", v)
+            }
+        } else if (found.weights.isNotEmpty()) {
+            val stops = found.weights.keys.toList()
+            val at = found.weights.entries.indexOfFirst { it.value == layer.font }.takeIf { it >= 0 } ?: stops.indexOf(FontName.parse(layer.font).weight).coerceAtLeast(0)
+            Row(Modifier.fillMaxWidth().height(40.dp), verticalAlignment = Alignment.CenterVertically) {
+                AxisName(stringResource(R.string.font_weight))
+                AxisValue("${stops[at]}") {}
+                ThinSlider(at.toFloat(), { v ->
+                    val pick = found.weights.getValue(stops[v.roundToInt().coerceIn(stops.indices)])
+                    if (pick != layer.font) scope.launch {
+                        if (library.resolve(pick, download = true) == null && FontName.parse(pick).source == "googlefonts")
+                            app.absentmotion.platform.Toast.makeText(context, context.getString(R.string.font_load_failed_body), app.absentmotion.platform.Toast.LENGTH_LONG).show()
+                        else state.editSelected("font-weight") { it.withFont(pick) }
+                    }
+                }, Modifier.weight(1f).padding(horizontal = 9.dp), valueRange = 0f..(stops.size - 1f), onValueChangeFinished = { state.endGesture() })
+                Spacer(Modifier.width(36.dp))
+            }
+        }
+        if (others.isNotEmpty()) {
+            Row(Modifier.fillMaxWidth().height(34.dp).tutorialGuard().clickable { advanced = !advanced }.padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.shape_param_advanced), Modifier.weight(1f), color = if (advanced) Am.Accent else Am.OnDark, fontSize = 14.sp, maxLines = 1)
+                Icon(if (advanced) TextIcons.Up else TextIcons.Down, null, Modifier.padding(horizontal = 6.dp).size(16.dp), tint = if (advanced) Am.Accent else Am.OnDark)
+            }
+            if (advanced) others.forEach { axis ->
+                AxisRow(state, layer, axisLabel(axis), fontAxisRef(axis.tag), layer.fontAxes[axis.tag] ?: axis.default, axis.min, axis.max) { l, v -> l.withFontAxis(axis.tag, v) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun axisLabel(axis: FontAxis): String = when (axis.tag) {
+    "wdth" -> stringResource(R.string.font_axis_width)
+    "slnt" -> stringResource(R.string.font_axis_slant)
+    "ital" -> stringResource(R.string.font_axis_italic)
+    "opsz" -> stringResource(R.string.font_axis_optical_size)
+    else -> axis.name ?: axis.tag.trim()
+}
+
+@Composable
+private fun AxisName(text: String) = Text(text, Modifier.padding(start = 8.dp).width(76.dp), color = Am.OnDark, fontSize = 13.sp, maxLines = 1,
+    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+
+@Composable
+private fun AxisValue(text: String, type: () -> Unit) {
+    Box(Modifier.width(54.dp).height(30.dp).clip(RoundedCornerShape(4.dp)).background(Am.Field).tutorialGuard().typeOnDoubleTap(onType = type), contentAlignment = Alignment.Center) {
+        Text(text, color = Am.Accent, fontSize = 14.sp, maxLines = 1, softWrap = false)
+    }
+}
+
+@Composable
+private fun AxisRow(state: EditorState, layer: Layer, label: String, ref: PropRef, value: Float, min: Float, max: Float, set: (Layer, Float) -> Layer) {
+    val shown = value.coerceIn(min, max)
+    val fine = max - min < 20f
+    fun step(v: Float) = if (fine) (v * 10).roundToInt() / 10f else v.roundToInt().toFloat()
+    Row(Modifier.fillMaxWidth().height(40.dp), verticalAlignment = Alignment.CenterVertically) {
+        AxisName(label)
+        AxisValue(app.absentmotion.ui.editor.panels.formatPlain(step(shown))) { state.askNumber(label, step(shown), "", min, max) { v -> state.editSelected { set(it, v) } } }
+        ThinSlider(shown, { v -> state.editSelected("font-axis-${ref.name}") { set(it, step(v)) } }, Modifier.weight(1f).padding(horizontal = 9.dp),
+            valueRange = min..max, onValueChangeFinished = { state.endGesture() })
+        val keyed = layer.onKeyframe(ref)
+        val description = stringResource(if (keyed) R.string.a11y_remove_keyframe else R.string.a11y_add_keyframe)
+        Box(Modifier.size(36.dp).tutorialGuard().clickable {
+            state.editSelected { l -> (if (l.element(ref) == null) set(l, step(shown)) else l).withKeyframeToggled(ref, formatFloats(floatArrayOf(step(shown)))) }
+        }, contentAlignment = Alignment.Center) {
+            Icon(if (keyed) PanelIcons.KeyframeRemove else PanelIcons.Keyframe, description, Modifier.size(20.dp), tint = if (layer.keyframes(ref).isNotEmpty()) Am.Accent else Am.OnDark)
         }
     }
 }

@@ -65,6 +65,7 @@ dependencies {
     implementation("org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose:2.9.6")
     implementation("org.json:json:20250517")
     implementation("com.google.zxing:core:3.5.4")
+    implementation("org.brotli:dec:0.1.2")
     implementation("net.sf.kxml:kxml2:2.3.0")
     implementation("org.jetbrains.runtime:jbr-api:1.5.0")
     if (androidJar != null || System.getenv("AM_ANDROID_API") != null) compileOnly(androidApi)
@@ -115,11 +116,7 @@ compose.desktop {
     application {
         mainClass = "app.absentmotion.pc.MainKt"
         nativeDistributions {
-            targetFormats(when {
-                isWindows -> org.jetbrains.compose.desktop.application.dsl.TargetFormat.Msi
-                isMac -> org.jetbrains.compose.desktop.application.dsl.TargetFormat.Dmg
-                else -> org.jetbrains.compose.desktop.application.dsl.TargetFormat.Deb
-            })
+            if (!isWindows) targetFormats(if (isMac) org.jetbrains.compose.desktop.application.dsl.TargetFormat.Dmg else org.jetbrains.compose.desktop.application.dsl.TargetFormat.Deb)
             packageName = "AbsentMotion"
             packageVersion = rootDir.resolve("../version.properties").readLines().first { it.startsWith("versionName=") }.substringAfter('=').trim()
             jvmArgs += gcFlags + "-Dapple.awt.application.name=AbsentMotion"
@@ -140,14 +137,6 @@ compose.desktop {
             if (!isMac) vendor = "AbsentMotion"
             windows {
                 iconFile.set(file("../windows/AbsentMotion.ico"))
-                perUserInstall = true
-                dirChooser = true
-                menu = true
-                shortcut = true
-                menuGroup = "AbsentMotion"
-                upgradeUuid = "5b0e7a52-3c1f-4d8e-9a6b-2f4c8d1e7a30"
-                fileAssociation("application/x-absentmotion-project", "absproj", "AbsentMotion project")
-                fileAssociation("application/x-absentmotion-project", "amproj", "AbsentMotion project")
             }
             linux {
                 packageName = "absentmotion"
@@ -188,14 +177,6 @@ if (isWindows) tasks.withType<org.jetbrains.compose.desktop.application.tasks.Ab
     if (targetFormat == org.jetbrains.compose.desktop.application.dsl.TargetFormat.AppImage) {
         freeArgs.addAll("--app-content", setupDir.get().file("AbsentMotionSetup.exe").asFile.path)
         doLast { setupDir.get().file("AbsentMotion.exe").asFile.copyTo(destinationDir.get().file("AbsentMotion/AbsentMotion.exe").asFile, overwrite = true) }
-    }
-    if (targetFormat == org.jetbrains.compose.desktop.application.dsl.TargetFormat.Msi) {
-        appImage.set(tasks.named<org.jetbrains.compose.desktop.application.tasks.AbstractJPackageTask>(name.replace("package", "create").replace("Msi", "Distributable")).flatMap { it.destinationDir.dir("AbsentMotion") })
-        doLast {
-            destinationDir.get().asFile.listFiles { f -> f.extension == "msi" }.orEmpty().forEach { msi ->
-                check(ProcessBuilder("powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", file("../windows/msi.ps1").path, msi.path).inheritIO().start().waitFor() == 0) { "windows/msi.ps1 failed for $msi" }
-            }
-        }
     }
 }
 tasks.register<Exec>("packageAmpack") {

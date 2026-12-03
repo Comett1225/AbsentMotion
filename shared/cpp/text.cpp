@@ -56,7 +56,7 @@ struct TextLine {
     std::unique_ptr<Paragraph> paragraph;
 };
 struct TextLayout {
-    std::string content, family, path, align, emoji, flags, locale;
+    std::string content, family, path, align, emoji, flags, locale, variation;
     float size = 54, width = 512, height = 0, letterSpacing = 0, lineSpacing = 1;
     int weight = 400, index = 0;
     bool italic = false, imported = false, axes = false, wrap = true, pixel = false, androidLayout = false;
@@ -161,13 +161,24 @@ sk_sp<SkTypeface> TextFace(const TextLayout& text, const sk_sp<SkFontMgr>& manag
         }
         keep(file, base);
     }
-    if (base.axes.empty() || (text.imported && !text.axes)) return base.face;
-    const std::string key = file + "\n" + (base.weighted ? std::to_string(text.weight) : "-");
+    const bool weighs = !(text.imported && !text.axes);
+    if (base.axes.empty() || (!weighs && text.variation.empty())) return base.face;
+    const std::string key = file + "\n" + (base.weighted && weighs ? std::to_string(text.weight) : "-") + "\n" + text.variation;
     Cached made;
     if (find(key, &made)) return made.face;
+    std::map<SkFourByteTag, float> chosen;
+    for (size_t at = 0; at < text.variation.size();) {
+        const size_t end = std::min(text.variation.find(',', at), text.variation.size());
+        if (end >= at + 6 && text.variation[at + 4] == '=') {
+            const char* tag = text.variation.c_str() + at;
+            chosen[SkSetFourByteTag(tag[0], tag[1], tag[2], tag[3])] = strtof(tag + 5, nullptr);
+        }
+        at = end + 1;
+    }
     std::vector<SkFontArguments::VariationPosition::Coordinate> coordinates;
     for (const auto& axis : base.axes) {
-        const float value = axis.tag == SkSetFourByteTag('w', 'g', 'h', 't') ? text.weight : axis.def;
+        float value = axis.tag == SkSetFourByteTag('w', 'g', 'h', 't') && weighs ? text.weight : axis.def;
+        if (auto found = chosen.find(axis.tag); found != chosen.end() && std::isfinite(found->second)) value = found->second;
         coordinates.push_back({axis.tag, std::clamp(value, axis.min, axis.max)});
     }
     SkFontArguments arguments;
@@ -509,6 +520,7 @@ std::shared_ptr<TextLayout> ParseText(const XmlNode& n) {
     text->locale = attr(n, "_locale");
     text->imported = attr(n, "font").starts_with("imported?");
     text->axes = attr(n, "_fontAxes") == "true";
+    text->variation = attr(n, "_fontVariation");
     text->pixel = attr(n, "textMetrics") == "pixel";
     for (const auto& child : n.children) {
         if (child->name == "effect" && attr(*child, "id") == "absent.textpath" && attr(*child, "hidden") != "true") text->wrap = false;

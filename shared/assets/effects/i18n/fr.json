@@ -10076,11 +10076,54 @@
    }
   },
   "brokenglass": {
-   "description": "Brise l'image comme une vitre frappée près du centre : des fissures partent du point d'impact et chaque éclat est un peu décalé et tourné. Éclats règle en combien de morceaux elle se brise et jusqu'où ils bougent.",
+   "description": "Brise l’image comme une vitre frappée au point d’impact : les fissures s’en écartent, puis les éclats se détachent et volent en tous sens, en tournant en 3D et en tombant. Animez Progression de 0 à 100 % pour passer de la vitre intacte aux morceaux en vol. Les projets enregistrés gardent le style Classique.",
    "name": "Verre brisé",
    "params": {
+    "crackBright": {
+     "label": "Luminosité des fissures"
+    },
+    "crackWidth": {
+     "label": "Largeur des fissures"
+    },
+    "cracks": {
+     "label": "Lignes de fissure"
+    },
     "debris": {
      "label": "Éclats"
+    },
+    "edges": {
+     "label": "Reflet des bords"
+    },
+    "force": {
+     "label": "Force"
+    },
+    "gravity": {
+     "label": "Gravité"
+    },
+    "impact": {
+     "label": "Point d’impact"
+    },
+    "pieces": {
+     "label": "Morceaux"
+    },
+    "progress": {
+     "label": "Progression"
+    },
+    "seed": {
+     "label": "Graine"
+    },
+    "spin": {
+     "label": "Rotation"
+    },
+    "style": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Éclatement"
+     ]
+    },
+    "tilt": {
+     "label": "Inclinaison 3D"
     }
    }
   },

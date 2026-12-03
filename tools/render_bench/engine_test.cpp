@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 
+#include "drawing.h"
 #include "effects.h"
 #include "scene.h"
 #include "include/core/SkCanvas.h"
@@ -234,9 +235,95 @@ void HugeNumbers() {
            "numbers: integers past the int range are clamped, not wrapped");
 }
 
+SkColor At(const std::vector<uint8_t>& rgba, int width, int x, int y) {
+    const uint8_t* p = &rgba[((size_t)y * width + x) * 4];
+    return SK_R32_SHIFT == 0 ? SkColorSetARGB(p[3], p[0], p[1], p[2]) : SkColorSetARGB(p[3], p[2], p[1], p[0]);
+}
+
+bool Near(SkColor c, int r, int g, int b) {
+    return std::abs((int)SkColorGetR(c) - r) < 12 && std::abs((int)SkColorGetG(c) - g) < 12 && std::abs((int)SkColorGetB(c) - b) < 12;
+}
+
+std::string Boxed(const std::string& inside, const std::string& transform = "") {
+    return "<scene width=\"200\" height=\"200\" fps=\"30\" totalTime=\"1000\"><shape id=\"1\" startTime=\"0\" endTime=\"1000\" fillType=\"color\" s=\".rect\">"
+           "<transform><location value=\"100,100,0\"/>" + transform + "</transform><fillColor value=\"#ff0000ff\"/><property name=\"size\" type=\"vec2\" value=\"50,50\"/>" +
+           inside + "</shape></scene>";
+}
+
+void PaintOnLayers() {
+    am::Scene scene;
+    std::string error;
+    const std::string paint = "<paint><stroke color=\"#ffff0000\" width=\"10.0\" type=\"pen\" points=\"-80.00,-20.00,1.00;80.00,-20.00,1.00\"/>"
+                              "<stroke color=\"#ffffffff\" width=\"16.0\" type=\"eraser\" points=\"20.00,-80.00,1.00;20.00,80.00,1.00\"/></paint>";
+    Expect(am::ParseScene(Boxed(paint), &scene, &error) && scene.layers.size() == 1 && scene.layers[0].paint.size() == 2, "paint: strokes parse into the layer");
+    const std::vector<uint8_t> direct = Render(scene, false, 200, 200);
+    Expect(Near(At(direct, 200, 100, 80), 255, 0, 0), "paint: the pen stroke draws over the layer");
+    Expect(Near(At(direct, 200, 100, 120), 0, 0, 255), "paint: the layer shows where nothing was painted");
+    Expect(Near(At(direct, 200, 120, 120), 0, 0, 0), "paint: the eraser removes the layer's own pixels");
+    Expect(Near(At(direct, 200, 30, 80), 0, 0, 0), "paint: strokes stay inside the layer's box");
+    Expect(MostApart(direct, Render(scene, true, 200, 200)) <= 2, "paint: a picture recorder draws the same");
+    Expect(am::ParseScene(Boxed(paint, "<opacity value=\"0.5\"/>"), &scene, &error), "paint: faded scene parses");
+    Expect(Near(At(Render(scene, false, 200, 200), 200, 100, 80), 128, 0, 0), "paint: opacity fades the layer and its paint as one picture");
+}
+
+std::string Brushed(const std::string& look) {
+    std::string points;
+    for (int x = -80; x <= 80; x += 8) points += std::to_string(x) + ".00,0.00,1.00;";
+    return "<scene width=\"200\" height=\"200\" fps=\"30\" totalTime=\"1000\"><drawing id=\"1\" startTime=\"0\" endTime=\"1000\" fillType=\"none\">"
+           "<transform><location value=\"100,100,0\"/></transform><stroke color=\"#ffffffff\" width=\"30.0\" type=\"brush\" points=\"" + points + "\" " + look + "/></drawing></scene>";
+}
+
+void BrushLooks() {
+    am::Scene scene;
+    std::string error;
+    Expect(am::ParseScene(Brushed("hardness=\"0.00\" brush=\"soft\" minSize=\"0.600\" spacing=\"0.080\" flow=\"0.300\" fade=\"0.600\""), &scene, &error) &&
+           scene.layers.size() == 1 && scene.layers[0].strokes.size() == 1 && scene.layers[0].strokes[0].brushed, "brushes: a soft stroke parses");
+    const std::vector<uint8_t> soft = Render(scene, false, 200, 200);
+    const int middle = SkColorGetR(At(soft, 200, 100, 100)), edge = SkColorGetR(At(soft, 200, 100, 112));
+    Expect(middle > 150 && edge < middle - 60, "brushes: soft dabs are strong in the middle and fade to the edge");
+    Expect(MostApart(soft, Render(scene, true, 200, 200)) <= 2, "brushes: stamped dabs draw the same through a picture recorder");
+    Expect(am::ParseScene(Brushed("hardness=\"0.80\" brush=\"pencil\" minSize=\"0.700\" spacing=\"0.080\" flow=\"0.600\" fade=\"0.700\" grain=\"0.600\" grainSize=\"1.200\""), &scene, &error),
+           "brushes: a pencil stroke parses");
+    const std::vector<uint8_t> pencil = Render(scene, false, 200, 200);
+    int low = 255, high = 0;
+    for (int x = 40; x <= 160; x++) {
+        const int v = SkColorGetR(At(pencil, 200, x, 100));
+        low = std::min(low, v);
+        high = std::max(high, v);
+    }
+    Expect(high > 200 && high - low > 60, "brushes: pencil grain breaks up the stroke");
+    Expect(am::ParseScene(Brushed(""), &scene, &error), "brushes: a classic stroke parses");
+    const std::vector<uint8_t> classic = Render(scene, false, 200, 200);
+    Expect(am::ParseScene(Brushed("brush=\"hard\" minSize=\"1.000\""), &scene, &error), "brushes: a hard stroke parses");
+    Expect(MostApart(classic, Render(scene, false, 200, 200)) == 0, "brushes: a hard brush at full pressure is the classic brush");
+}
+
+void BrushMasks() {
+    am::Scene scene;
+    std::string error;
+    const std::string strokes = "<stroke color=\"#ffffffff\" width=\"20.0\" type=\"pen\" points=\"-80.00,0.00,1.00;80.00,0.00,1.00\"/>"
+                                "<stroke color=\"#ffffffff\" width=\"10.0\" type=\"eraser\" points=\"0.00,-80.00,1.00;0.00,80.00,1.00\"/>";
+    Expect(am::ParseScene(Boxed("<brushMask>" + strokes + "</brushMask>"), &scene, &error) && scene.layers.size() == 1 &&
+           scene.layers[0].brushMask.strokes.size() == 2 && am::BrushMasked(scene.layers[0]), "mask: strokes parse into the layer");
+    const std::vector<uint8_t> masked = Render(scene, false, 200, 200);
+    Expect(Near(At(masked, 200, 75, 100), 0, 0, 0), "mask: the brush hides the layer");
+    Expect(Near(At(masked, 200, 100, 100), 0, 0, 255), "mask: the restore brush brings it back");
+    Expect(Near(At(masked, 200, 75, 75), 0, 0, 255), "mask: the rest of the layer stays");
+    Expect(MostApart(masked, Render(scene, true, 200, 200)) <= 2, "mask: a picture recorder draws the same");
+    Expect(am::TopLayerAt(scene, 500, 75, 100, [](const std::string&, int64_t) { return sk_sp<SkImage>(); }) == 0, "mask: a hidden part is not picked");
+    Expect(am::ParseScene(Boxed("<brushMask invert=\"true\">" + strokes + "</brushMask>"), &scene, &error), "mask: inverted scene parses");
+    const std::vector<uint8_t> cut = Render(scene, false, 200, 200);
+    Expect(Near(At(cut, 200, 75, 100), 0, 0, 255) && Near(At(cut, 200, 75, 75), 0, 0, 0), "mask: inverted keeps only the painted part");
+    Expect(am::ParseScene(Boxed("<brushMask on=\"false\">" + strokes + "</brushMask>"), &scene, &error) && !am::BrushMasked(scene.layers[0]), "mask: switched off");
+    Expect(Near(At(Render(scene, false, 200, 200), 200, 75, 100), 0, 0, 255), "mask: switched off shows the whole layer");
+}
+
 }
 
 int main() {
+    PaintOnLayers();
+    BrushLooks();
+    BrushMasks();
     FixedGroups();
     AddedEffectImages();
     SpinSums();

@@ -344,6 +344,11 @@ JNIEXPORT jint JNICALL JNI(ffampVideoFrameLayer)(JNIEnv* e, jobject, jlong h, jl
     return video(v)->show(h, DesktopString(e, uri), timeUs, waitMs, layer);
 }
 JNIEXPORT void JNICALL JNI(ffampVideoClose)(JNIEnv*, jobject, jlong v) { delete video(v); }
+JNIEXPORT jint JNICALL JNI(ffampVideoRest)(JNIEnv*, jobject, jlong v) {
+    const jint rested = (jint)video(v)->lanes.size();
+    video(v)->lanes.clear();
+    return rested;
+}
 JNIEXPORT void JNICALL JNI(ffampFewerFrames)(JNIEnv*, jobject, jboolean on) {
     FewerFrames = on == JNI_TRUE;
     absent::keepFewerVideoFrames(on == JNI_TRUE);

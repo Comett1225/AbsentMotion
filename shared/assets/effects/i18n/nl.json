@@ -10076,11 +10076,54 @@
    }
   },
   "brokenglass": {
-   "description": "Laat het beeld versplinteren als een ruit die bij het midden is geraakt: scheuren lopen uit vanaf het inslagpunt en elke scherf schuift en draait een beetje. Scherven bepaalt in hoeveel stukken het breekt en hoe ver ze bewegen.",
+   "description": "Breekt het beeld als een ruit die bij het inslagpunt is geraakt: scheuren lopen daarvandaan uit, daarna breken de scherven los en vliegen uiteen, terwijl ze in 3D draaien en vallen. Animeer Voortgang van 0 naar 100% om van heel glas naar rondvliegende stukken te gaan. Opgeslagen projecten houden de klassieke look.",
    "name": "Gebroken glas",
    "params": {
+    "crackBright": {
+     "label": "Scheurhelderheid"
+    },
+    "crackWidth": {
+     "label": "Scheurbreedte"
+    },
+    "cracks": {
+     "label": "Scheurlijnen"
+    },
     "debris": {
      "label": "Scherven"
+    },
+    "edges": {
+     "label": "Randaccent"
+    },
+    "force": {
+     "label": "Kracht"
+    },
+    "gravity": {
+     "label": "Zwaartekracht"
+    },
+    "impact": {
+     "label": "Inslagpunt"
+    },
+    "pieces": {
+     "label": "Stukken"
+    },
+    "progress": {
+     "label": "Voortgang"
+    },
+    "seed": {
+     "label": "Seed"
+    },
+    "spin": {
+     "label": "Draaiing"
+    },
+    "style": {
+     "label": "Stijl",
+     "options": [
+      "Klassiek",
+      "Versplinteren"
+     ]
+    },
+    "tilt": {
+     "label": "3D-kanteling"
     }
    }
   },

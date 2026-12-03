@@ -64,7 +64,7 @@ internal object FfampNative {
     external fun soundFinish(handle: Long): String?
     external fun soundClose(handle: Long)
     external fun times(path: String, decoded: Boolean, from: Double): DoubleArray?
-    external fun compress(input: String, output: String, startUs: Long, endUs: Long, width: Int, height: Int, fps: Int, bitrate: Int, sound: Int, soundBitrate: Int, software: Boolean, progress: FfampProgress): String?
+    external fun compress(input: String, output: String, startUs: Long, endUs: Long, width: Int, height: Int, fps: Int, bitrate: Int, sound: Int, soundBitrate: Int, software: Boolean, proxy: Boolean, progress: FfampProgress): String?
     external fun trim(input: String, output: String, startUs: Long, endUs: Long, progress: FfampProgress): String?
     external fun extractAudio(input: String, output: String, how: Int, bitrate: Int, progress: FfampProgress): String?
     external fun reverse(input: String, output: String, startUs: Long, endUs: Long, progress: FfampProgress): DoubleArray?
@@ -83,6 +83,7 @@ internal object FfampNative {
     external fun cameraOpen(video: String, audio: String?, record: String?, maxWidth: Int): Long
     external fun cameraState(handle: Long): IntArray
     external fun cameraCopy(handle: Long, out: ByteArray): Int
+    external fun cameraStill(handle: Long, size: IntArray, waitMs: Int): ByteArray?
     external fun cameraFailed(handle: Long): String?
     external fun cameraFinish(handle: Long): String?
     external fun cameraClose(handle: Long)
@@ -156,7 +157,7 @@ internal abstract class NativeSink(unit: Int) : MediaSink() {
     }
 }
 
-private class CameraSession(input: CameraInput, record: File?, private val onFrame: (ByteArray) -> Unit, private val onEnd: (Int, String) -> Unit) : CameraFeed {
+private class CameraSession(input: CameraInput, record: File?, private val onFrame: (ByteArray, Int, Int) -> Unit, private val onEnd: (Int, String) -> Unit) : CameraFeed {
     private val lock = Any()
     private var handle = FfampNative.cameraOpen(if (input.fake) "test" else input.video.id, input.audio?.let { if (input.fake) "test" else it.id }, record?.path, 1920)
     @Volatile override var stopping = false
@@ -178,13 +179,19 @@ private class CameraSession(input: CameraInput, record: File?, private val onFra
                     val got = FfampNative.cameraCopy(handle, pixels)
                     if (got < 0) return@synchronized
                     seen = got
-                    val info = org.jetbrains.skia.ImageInfo(width, height, org.jetbrains.skia.ColorType.BGRA_8888, org.jetbrains.skia.ColorAlphaType.OPAQUE)
-                    org.jetbrains.skia.Image.makeRaster(info, pixels, width * 4).use { image -> image.encodeToData(org.jetbrains.skia.EncodedImageFormat.JPEG, 90)?.use { onFrame(it.bytes) } }
+                    onFrame(pixels, width, height)
                 }
                 Thread.sleep(30)
             }
             problem?.let { if (!stopping) onEnd(1, it) }
         }, "am-camera").apply { isDaemon = true }.start()
+    }
+
+    override fun photo(): ByteArray? {
+        val size = IntArray(2)
+        val pixels = synchronized(lock) { if (handle == 0L) null else FfampNative.cameraStill(handle, size, 3000) } ?: return null
+        val info = org.jetbrains.skia.ImageInfo(size[0], size[1], org.jetbrains.skia.ColorType.BGRA_8888, org.jetbrains.skia.ColorAlphaType.OPAQUE)
+        return org.jetbrains.skia.Image.makeRaster(info, pixels, size[0] * 4).use { image -> image.encodeToData(org.jetbrains.skia.EncodedImageFormat.JPEG, 95)?.use { it.bytes } }
     }
 
     override fun finish(timeoutMs: Long): Boolean {
@@ -500,8 +507,8 @@ object FfampEngine : MediaEngine {
 
     override fun compress(input: File, job: VideoJob, audio: Boolean, durationUs: Long, out: File, startUs: Long, endUs: Long, progress: (Float) -> Unit, alive: () -> Boolean) {
         val sound = if (!audio || job.audioKbps <= 0) 0 else if (job.copyAudio) 1 else 2
-        compress(out, software(DeskEncoders.video(Codec.H264).firstOrNull().orEmpty()), "libx264" in listed, { overBitrate(out, job.bitrate) }, alive) { target, software ->
-            FfampNative.compress(input.path, target.path, startUs, if (endUs > startUs) endUs else 0, job.width, job.height, job.fps, job.bitrate, sound, job.audioKbps * 1000, software) {
+        compress(out, software(DeskEncoders.video(Codec.H264).firstOrNull().orEmpty()), "libx264" in listed && !job.proxy, { overBitrate(out, job.bitrate) }, alive) { target, software ->
+            FfampNative.compress(input.path, target.path, startUs, if (endUs > startUs) endUs else 0, job.width, job.height, job.fps, job.bitrate, sound, job.audioKbps * 1000, software, job.proxy) {
                 progress(it.toFloat().coerceIn(0f, 1f))
                 alive()
             }
@@ -605,7 +612,7 @@ object FfampEngine : MediaEngine {
         return CameraDevices(of("video"), of("audio"))
     }
 
-    override fun camera(input: CameraInput, record: File?, onFrame: (ByteArray) -> Unit, onEnd: (Int, String) -> Unit): CameraFeed =
+    override fun camera(input: CameraInput, record: File?, onFrame: (ByteArray, Int, Int) -> Unit, onEnd: (Int, String) -> Unit): CameraFeed =
         CameraSession(input, record, onFrame, onEnd)
 
     override fun downloadOptions(plan: Plan, mode: SaveMode, dir: File): List<String> {

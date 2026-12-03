@@ -1179,6 +1179,19 @@
     <string name="draw_pressure_off">خاموش</string>
     <string name="draw_pressure_stylus">قلم</string>
     <string name="draw_pressure_speed">سرعت</string>
+    <string name="draw_brush_type">نوع قلم‌مو</string>
+    <string name="draw_brush_classic">کلاسیک</string>
+    <string name="draw_brush_digital_pen">قلم دیجیتال</string>
+    <string name="draw_brush_hard">سخت</string>
+    <string name="draw_brush_soft">نرم</string>
+    <string name="draw_brush_airbrush">ایربراش</string>
+    <string name="draw_brush_dip_pen">قلم مرکب</string>
+    <string name="draw_brush_felt_tip">ماژیک</string>
+    <string name="draw_brush_pencil">مداد</string>
+    <string name="draw_brush_chalk">گچ</string>
+    <string name="draw_brush_smart">لبهٔ هوشمند</string>
+    <string name="draw_flow">جریان</string>
+    <string name="draw_grain">دانه‌بندی</string>
     <string name="draw_erase">پاک کردن</string>
     <string name="draw_erase_pixels">پیکسل‌ها</string>
     <string name="draw_erase_strokes">کل خط‌ها</string>
@@ -1264,7 +1277,7 @@
     <string name="font_import_reasons_body">این فایل‌ها وارد نشدند:\n\n%1$s</string>
     <string name="font_import_reason_line">%1$s: %2$s</string>
     <string name="font_reason_not_font">فایل فونت نیست</string>
-    <string name="font_reason_unsupported">این قالب فونت پشتیبانی نمی‌شود. از TTF، OTF، TTC یا WOFF استفاده کنید.</string>
+    <string name="font_reason_unsupported">این قالب فونت پشتیبانی نمی‌شود. از TTF، OTF، TTC، WOFF یا WOFF2 استفاده کنید.</string>
     <string name="font_reason_too_large">حجم فایل بیشتر از 32 MB است</string>
     <string name="font_reason_duplicate">این فونت قبلاً وارد شده است</string>
     <string name="font_reason_corrupted">فایل فونت خراب است</string>
@@ -1278,6 +1291,11 @@
     <string name="font_title_category">فونت‌های %1$s</string>
     <string name="font_title_filtered">فونت‌های فیلترشده</string>
     <string name="font_menu">منو</string>
+    <string name="font_weight">ضخامت</string>
+    <string name="font_axis_width">عرض</string>
+    <string name="font_axis_slant">شیب</string>
+    <string name="font_axis_italic">ایتالیک</string>
+    <string name="font_axis_optical_size">اندازه نوری</string>
     <string name="font_search">جستجو</string>
     <string name="font_imported">واردشده</string>
     <string name="font_source_all">همه</string>
@@ -1318,6 +1336,9 @@
     <string name="layer_tool_edit_text">ویرایش متن</string>
     <string name="layer_tool_edit_points">ویرایش نقاط</string>
     <string name="layer_tool_edit_drawing">ویرایش نقاشی</string>
+    <string name="layer_tool_draw_on_layer">طراحی روی لایه</string>
+    <string name="mask_brush">قلم‌موی ماسک</string>
+    <string name="mask_cut_to_layer">برش انتخاب به لایه جدید</string>
     <string name="layer_tool_edit_group">ویرایش گروه</string>
     <string name="layer_tool_frame">فریم</string>
     <string name="layer_tool_ungroup">لغو گروه‌بندی</string>
@@ -1337,6 +1358,7 @@
     <string name="mediainfo_sample_rate">نرخ نمونه‌برداری</string>
     <string name="mediatab_search_hint">جستجوی عکس و ویدیو</string>
     <string name="mediatab_all">همه</string>
+    <string name="mediatab_add_picked">افزودن (%1$d)</string>
     <string name="mediatab_capture_failed">افزودن ضبط به پروژه ممکن نشد.</string>
     <string name="play_undo">واگرد</string>
     <string name="play_redo">ازنو</string>
@@ -2298,6 +2320,7 @@
     <string name="settings_background_preview">پیش‌رندر پیش‌نمایش هنگام بیکاری</string>
     <string name="settings_lighter_preview">پیش‌نمایش سبک‌تر برای این رایانه</string>
     <string name="settings_proxy_size">اندازهٔ پراکسی</string>
+    <string name="settings_proxy_limit">حد حافظهٔ پراکسی</string>
     <string name="settings_delete_proxies">حذف پراکسی‌ها</string>
     <string name="settings_delete_proxies_title">پراکسی‌ها حذف شوند؟</string>
     <string name="menu_create_proxy">ساخت پراکسی</string>

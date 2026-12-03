@@ -1207,6 +1207,19 @@
     <string name="draw_pressure_off">Вимк.</string>
     <string name="draw_pressure_stylus">Стилус</string>
     <string name="draw_pressure_speed">Швидкість</string>
+    <string name="draw_brush_type">Тип пензля</string>
+    <string name="draw_brush_classic">Класичний</string>
+    <string name="draw_brush_digital_pen">Цифрове перо</string>
+    <string name="draw_brush_hard">Жорсткий</string>
+    <string name="draw_brush_soft">М’який</string>
+    <string name="draw_brush_airbrush">Аерограф</string>
+    <string name="draw_brush_dip_pen">Перо для туші</string>
+    <string name="draw_brush_felt_tip">Фломастер</string>
+    <string name="draw_brush_pencil">Олівець</string>
+    <string name="draw_brush_chalk">Крейда</string>
+    <string name="draw_brush_smart">Розумний край</string>
+    <string name="draw_flow">Потік</string>
+    <string name="draw_grain">Зерно</string>
     <string name="draw_erase">Стирання</string>
     <string name="draw_erase_pixels">Пікселі</string>
     <string name="draw_erase_strokes">Цілі штрихи</string>
@@ -1300,7 +1313,7 @@
     <string name="font_import_reasons_body">Ці файли не імпортовано:\n\n%1$s</string>
     <string name="font_import_reason_line">%1$s: %2$s</string>
     <string name="font_reason_not_font">це не файл шрифту</string>
-    <string name="font_reason_unsupported">цей формат шрифту не підтримується. Використовуйте TTF, OTF, TTC або WOFF.</string>
+    <string name="font_reason_unsupported">цей формат шрифту не підтримується. Використовуйте TTF, OTF, TTC, WOFF або WOFF2.</string>
     <string name="font_reason_too_large">файл більший за 32 MB</string>
     <string name="font_reason_duplicate">цей шрифт уже імпортовано</string>
     <string name="font_reason_corrupted">файл шрифту пошкоджено</string>
@@ -1314,6 +1327,11 @@
     <string name="font_title_category">Шрифти: %1$s</string>
     <string name="font_title_filtered">Відфільтровані шрифти</string>
     <string name="font_menu">Меню</string>
+    <string name="font_weight">Насиченість</string>
+    <string name="font_axis_width">Ширина</string>
+    <string name="font_axis_slant">Нахил</string>
+    <string name="font_axis_italic">Курсив</string>
+    <string name="font_axis_optical_size">Оптичний розмір</string>
     <string name="font_search">Пошук</string>
     <string name="font_imported">Імпортовані</string>
     <string name="font_source_all">Усі</string>
@@ -1354,6 +1372,9 @@
     <string name="layer_tool_edit_text">Редагувати текст</string>
     <string name="layer_tool_edit_points">Редагувати точки</string>
     <string name="layer_tool_edit_drawing">Редагувати малюнок</string>
+    <string name="layer_tool_draw_on_layer">Малювати на шарі</string>
+    <string name="mask_brush">Пензель маски</string>
+    <string name="mask_cut_to_layer">Вирізати виділення на новий шар</string>
     <string name="layer_tool_edit_group">Редагувати групу</string>
     <string name="layer_tool_frame">Кадр</string>
     <string name="layer_tool_ungroup">Розгрупувати</string>
@@ -1373,6 +1394,7 @@
     <string name="mediainfo_sample_rate">Частота дискретизації</string>
     <string name="mediatab_search_hint">Шукати фото й відео</string>
     <string name="mediatab_all">Усі</string>
+    <string name="mediatab_add_picked">Додати (%1$d)</string>
     <string name="mediatab_capture_failed">Не вдалося додати знімок до проєкту.</string>
     <string name="play_undo">Скасувати</string>
     <string name="play_redo">Повторити</string>
@@ -2358,6 +2380,7 @@
     <string name="settings_background_preview">Рендерити попередній перегляд у фоні</string>
     <string name="settings_lighter_preview">Полегшений попередній перегляд для цього комп’ютера</string>
     <string name="settings_proxy_size">Розмір проксі</string>
+    <string name="settings_proxy_limit">Ліміт сховища проксі</string>
     <string name="settings_delete_proxies">Видалити проксі</string>
     <string name="settings_delete_proxies_title">Видалити проксі?</string>
     <string name="menu_create_proxy">Створити проксі</string>

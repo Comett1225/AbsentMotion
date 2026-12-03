@@ -7,7 +7,7 @@ import app.absentmotion.export.Smoothing
 import app.absentmotion.model.FramePair
 import app.absentmotion.model.Layer
 import app.absentmotion.model.Scene
-import app.absentmotion.model.VideoTiming
+import app.absentmotion.model.videoTiming
 import app.absentmotion.model.localMs
 import app.absentmotion.model.needs
 import app.absentmotion.model.pairAround
@@ -36,7 +36,7 @@ internal fun Layer.smoothFrame(timeMs: Double, scene: Scene, stamps: LongArray, 
     val soft = interpolating && method == FrameInterpolation.Blend && smoothing.level == SmoothLevel.High
     if ((soft || smoothing.blur != MotionBlur.Off) && pair.a == pair.b) step(pair.a, 1)?.let { pair = FramePair(pair.a, it, 0f) }
     val blur = if (smoothing.blur == MotionBlur.Off || pair.a == pair.b) 0f else {
-        val mediaUs = VideoTiming(this).speed(localMs(timeMs, scene)) * rate * 1e6 / fps
+        val mediaUs = videoTiming.speed(localMs(timeMs, scene)) * rate * 1e6 / fps
         (smoothing.blur.shutter / 360 * mediaUs / (pair.b - pair.a) * smoothing.blurScale).toFloat()
     }
     return SmoothFrame(pair, if (soft) step(pair.a, -1) ?: pair.a else pair.a, if (soft) step(pair.b, 1) ?: pair.b else pair.b, blur, soft && pair.a != pair.b, interpolating)

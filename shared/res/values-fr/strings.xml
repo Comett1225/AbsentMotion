@@ -1193,6 +1193,19 @@
     <string name="draw_pressure_off">Désactivée</string>
     <string name="draw_pressure_stylus">Stylet</string>
     <string name="draw_pressure_speed">Vitesse</string>
+    <string name="draw_brush_type">Type de pinceau</string>
+    <string name="draw_brush_classic">Classique</string>
+    <string name="draw_brush_digital_pen">Stylet numérique</string>
+    <string name="draw_brush_hard">Dur</string>
+    <string name="draw_brush_soft">Doux</string>
+    <string name="draw_brush_airbrush">Aérographe</string>
+    <string name="draw_brush_dip_pen">Plume à encre</string>
+    <string name="draw_brush_felt_tip">Feutre</string>
+    <string name="draw_brush_pencil">Crayon</string>
+    <string name="draw_brush_chalk">Craie</string>
+    <string name="draw_brush_smart">Contour intelligent</string>
+    <string name="draw_flow">Flux</string>
+    <string name="draw_grain">Grain</string>
     <string name="draw_erase">Gommer</string>
     <string name="draw_erase_pixels">Pixels</string>
     <string name="draw_erase_strokes">Traits entiers</string>
@@ -1282,7 +1295,7 @@
     <string name="font_import_reasons_body">Ces fichiers n’ont pas été importés :\n\n%1$s</string>
     <string name="font_import_reason_line">%1$s : %2$s</string>
     <string name="font_reason_not_font">ce fichier n’est pas une police</string>
-    <string name="font_reason_unsupported">ce format de police n’est pas pris en charge. Utilisez TTF, OTF, TTC ou WOFF.</string>
+    <string name="font_reason_unsupported">ce format de police n’est pas pris en charge. Utilisez TTF, OTF, TTC, WOFF ou WOFF2.</string>
     <string name="font_reason_too_large">le fichier dépasse 32 MB</string>
     <string name="font_reason_duplicate">cette police est déjà importée</string>
     <string name="font_reason_corrupted">le fichier de police est endommagé</string>
@@ -1296,6 +1309,11 @@
     <string name="font_title_category">Polices : %1$s</string>
     <string name="font_title_filtered">Polices filtrées</string>
     <string name="font_menu">Menu</string>
+    <string name="font_weight">Graisse</string>
+    <string name="font_axis_width">Largeur</string>
+    <string name="font_axis_slant">Inclinaison</string>
+    <string name="font_axis_italic">Italique</string>
+    <string name="font_axis_optical_size">Taille optique</string>
     <string name="font_search">Rechercher</string>
     <string name="font_imported">Importées</string>
     <string name="font_source_all">Toutes</string>
@@ -1336,6 +1354,9 @@
     <string name="layer_tool_edit_text">Modifier le texte</string>
     <string name="layer_tool_edit_points">Modifier les points</string>
     <string name="layer_tool_edit_drawing">Modifier le dessin</string>
+    <string name="layer_tool_draw_on_layer">Dessiner sur le calque</string>
+    <string name="mask_brush">Pinceau de masque</string>
+    <string name="mask_cut_to_layer">Couper la sélection vers un nouveau calque</string>
     <string name="layer_tool_edit_group">Modifier le groupe</string>
     <string name="layer_tool_frame">Image</string>
     <string name="layer_tool_ungroup">Dissocier</string>
@@ -1355,6 +1376,7 @@
     <string name="mediainfo_sample_rate">Fréquence d’échantillonnage</string>
     <string name="mediatab_search_hint">Rechercher des photos et vidéos</string>
     <string name="mediatab_all">Tout</string>
+    <string name="mediatab_add_picked">Ajouter (%1$d)</string>
     <string name="mediatab_capture_failed">Impossible d’ajouter la capture au projet.</string>
     <string name="play_undo">Annuler</string>
     <string name="play_redo">Rétablir</string>
@@ -2328,6 +2350,7 @@
     <string name="settings_background_preview">Précalculer l’aperçu pendant les pauses</string>
     <string name="settings_lighter_preview">Aperçu allégé pour cet ordinateur</string>
     <string name="settings_proxy_size">Taille des proxys</string>
+    <string name="settings_proxy_limit">Limite de stockage des proxys</string>
     <string name="settings_delete_proxies">Supprimer les proxys</string>
     <string name="settings_delete_proxies_title">Supprimer les proxys ?</string>
     <string name="menu_create_proxy">Créer un proxy</string>

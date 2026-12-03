@@ -10076,11 +10076,54 @@
    }
   },
   "brokenglass": {
-   "description": "Binabasag ang larawan na parang salaming tinamaan malapit sa gitna: lumalabas ang mga bitak mula sa tama at bahagyang inililipat at iniikot ang bawat piraso. Itinatakda ng Mga Basag kung ilang piraso ang mababasag at gaano kalayo ang galaw ng mga ito.",
+   "description": "Binabasag ang larawan na parang salamin na tinamaan sa punto ng tama: lumalabas ang mga bitak mula roon, saka kumakalas at lumilipad ang mga basag na piraso, umiikot sa 3D at nahuhulog. I-animate ang Progreso mula 0 hanggang 100% para pumunta mula buong salamin hanggang lumilipad na mga piraso. Nananatili ang Klasiko sa mga naka-save na proyekto.",
    "name": "Basag na Salamin",
    "params": {
+    "crackBright": {
+     "label": "Liwanag ng Bitak"
+    },
+    "crackWidth": {
+     "label": "Lapad ng Bitak"
+    },
+    "cracks": {
+     "label": "Linya ng Bitak"
+    },
     "debris": {
      "label": "Mga Basag"
+    },
+    "edges": {
+     "label": "Highlight ng Gilid"
+    },
+    "force": {
+     "label": "Lakas"
+    },
+    "gravity": {
+     "label": "Grabidad"
+    },
+    "impact": {
+     "label": "Punto ng tama"
+    },
+    "pieces": {
+     "label": "Mga piraso"
+    },
+    "progress": {
+     "label": "Progreso"
+    },
+    "seed": {
+     "label": "Seed"
+    },
+    "spin": {
+     "label": "Ikot"
+    },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Pagkabasag"
+     ]
+    },
+    "tilt": {
+     "label": "3D Tilt"
     }
    }
   },

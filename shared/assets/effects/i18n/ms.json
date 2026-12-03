@@ -10076,11 +10076,54 @@
    }
   },
   "brokenglass": {
-   "description": "Memecahkan gambar seperti kaca yang dihentam berhampiran tengah: retakan merebak dari titik hentaman dan setiap serpihan teranjak serta berputar sedikit. Serpihan menetapkan bilangan serpihan dan sejauh mana ia bergerak.",
+   "description": "Memecahkan gambar seperti kaca yang dihentam pada titik hentaman: retakan merebak dari situ, kemudian serpihan terlepas dan berterbangan, berputar dalam 3D dan jatuh. Animasikan Kemajuan daripada 0 hingga 100% untuk beralih daripada kaca utuh kepada kepingan yang berterbangan. Projek yang disimpan kekal dengan rupa Klasik.",
    "name": "Kaca Pecah",
    "params": {
+    "crackBright": {
+     "label": "Kecerahan Retak"
+    },
+    "crackWidth": {
+     "label": "Lebar Retak"
+    },
+    "cracks": {
+     "label": "Garisan Retak"
+    },
     "debris": {
      "label": "Serpihan"
+    },
+    "edges": {
+     "label": "Serlahan Tepi"
+    },
+    "force": {
+     "label": "Daya"
+    },
+    "gravity": {
+     "label": "Graviti"
+    },
+    "impact": {
+     "label": "Titik hentaman"
+    },
+    "pieces": {
+     "label": "Kepingan"
+    },
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "seed": {
+     "label": "Benih"
+    },
+    "spin": {
+     "label": "Putaran"
+    },
+    "style": {
+     "label": "Gaya",
+     "options": [
+      "Klasik",
+      "Hancur"
+     ]
+    },
+    "tilt": {
+     "label": "Condong 3D"
     }
    }
   },

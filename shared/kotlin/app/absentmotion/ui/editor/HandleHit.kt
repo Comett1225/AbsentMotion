@@ -12,6 +12,7 @@ internal object HandleHit {
     }
 
     fun at(handles: List<Offset>, touch: Offset, reach: Float): Int {
+        if (handles.all { (it - handles.first()).getDistance() < 1f }) return -1
         val distances = handles.map { (it - touch).getDistance() }
         val nearest = distances.indices.minByOrNull { distances[it] } ?: return -1
         return if (distances[nearest] < reach) nearest else -1

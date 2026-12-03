@@ -383,7 +383,7 @@ object FfmpegJudge : MediaEngine {
 
     override fun merge(inputs: List<File>, clips: List<app.absentmotion.tools.MergeFacts>, job: app.absentmotion.tools.MergeJob, out: File, progress: (Float) -> Unit, alive: () -> Boolean) = error("not a judge")
     override fun cameraDevices() = error("not a judge")
-    override fun camera(input: CameraInput, record: File?, onFrame: (ByteArray) -> Unit, onEnd: (Int, String) -> Unit) = error("not a judge")
+    override fun camera(input: CameraInput, record: File?, onFrame: (ByteArray, Int, Int) -> Unit, onEnd: (Int, String) -> Unit) = error("not a judge")
     override fun downloadOptions(plan: Plan, mode: SaveMode, dir: File) = error("not a judge")
     override fun downloaded(plan: Plan, mode: SaveMode, dir: File) = error("not a judge")
     override fun withoutAudio(file: File) = error("not a judge")

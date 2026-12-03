@@ -10076,11 +10076,54 @@
    }
   },
   "brokenglass": {
-   "description": "Hace añicos la imagen como un cristal golpeado cerca del centro: las grietas salen del punto de impacto y cada fragmento se desplaza y gira un poco. Fragmentos define en cuántas piezas se rompe y cuánto se mueven.",
+   "description": "Rompe la imagen como un cristal golpeado en el punto de impacto: las grietas salen desde él, luego los fragmentos se sueltan y salen despedidos, girando en 3D y cayendo. Anima Progreso de 0 a 100 % para pasar del cristal entero a los fragmentos volando. Los proyectos guardados mantienen el aspecto Clásico.",
    "name": "Cristal roto",
    "params": {
+    "crackBright": {
+     "label": "Brillo de grietas"
+    },
+    "crackWidth": {
+     "label": "Grosor de grietas"
+    },
+    "cracks": {
+     "label": "Líneas de grietas"
+    },
     "debris": {
      "label": "Fragmentos"
+    },
+    "edges": {
+     "label": "Resalte de bordes"
+    },
+    "force": {
+     "label": "Fuerza"
+    },
+    "gravity": {
+     "label": "Gravedad"
+    },
+    "impact": {
+     "label": "Punto de impacto"
+    },
+    "pieces": {
+     "label": "Fragmentos"
+    },
+    "progress": {
+     "label": "Progreso"
+    },
+    "seed": {
+     "label": "Semilla"
+    },
+    "spin": {
+     "label": "Giro"
+    },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Añicos"
+     ]
+    },
+    "tilt": {
+     "label": "Inclinación 3D"
     }
    }
   },

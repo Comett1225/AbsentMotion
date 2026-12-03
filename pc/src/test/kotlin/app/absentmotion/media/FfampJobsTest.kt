@@ -269,6 +269,20 @@ class FfampJobsTest {
         assertFalse(File(dir, "x264-small.mp4").exists())
     }
 
+    @Test fun aPreviewCopyHasAKeyFrameEveryQuarterSecondNoReorderingAndNoSecondPass() {
+        val out = File(dir, "proxy-keys.mp4").also { it.delete() }
+        FfampEngine.compress(source, app.absentmotion.tools.VideoJob(320, 180, 0, 150_000, 0, false, 0, proxy = true), false, 0, out, 0, 0, {}) { true }
+        val video = checkNotNull(stream(judged(out), "video"))
+        assertEquals(0, video.optInt("has_b_frames", 0))
+        val fps = video.getString("avg_frame_rate").split('/').let { it[0].toDouble() / it[1].toDouble() }
+        val flags = run(app.absentmotion.Judge.ffprobe, "-v", "error", "-select_streams", "v:0", "-show_entries", "packet=flags", "-of", "csv=p=0", out.path).lines().map { it.trim() }.filter { it.isNotEmpty() }
+        var run = 0
+        var longest = 0
+        for (f in flags) { run = if (f.startsWith("K")) 0 else run + 1; longest = maxOf(longest, run) }
+        assertTrue("$longest frames without a key frame at $fps fps", longest < Math.round(fps / 4).coerceAtLeast(1))
+        assertFalse("x264 - core" in String(out.readBytes(), Charsets.ISO_8859_1))
+    }
+
     @Test fun compressExtractAndTrimRunWithoutFfmpeg() = runBlocking {
         val uri = Uri.fromFile(source).toString()
         val job = app.absentmotion.tools.VideoJob(640, 360, 30, 900_000, 96, false, 0)
@@ -419,11 +433,14 @@ class FfampJobsTest {
         withoutFfmpeg {
             val devices = FfampNative.devices()
             assertTrue(devices.isEmpty() || devices.lines().filter { it.isNotBlank() }.all { it.split('\t').size == 3 })
-            val feed = MediaEngine.current.camera(app.absentmotion.ui.camera.CameraInput(fake.video[0], fake.audio[0]), record, { jpeg ->
-                org.jetbrains.skia.Image.makeFromEncoded(jpeg).use { sizes += it.width to it.height }
+            val feed = MediaEngine.current.camera(app.absentmotion.ui.camera.CameraInput(fake.video[0], fake.audio[0]), record, { pixels, width, height ->
+                if (pixels.size == width * height * 4) sizes += width to height
                 shown.incrementAndGet()
             }) { _, _ -> }
-            Thread.sleep(2000)
+            Thread.sleep(1000)
+            val photo = checkNotNull(feed.photo())
+            org.jetbrains.skia.Image.makeFromEncoded(photo).use { assertEquals(1280 to 720, it.width to it.height) }
+            Thread.sleep(1000)
             assertTrue(feed.finish())
             assertTrue(feed.stopping)
         }
@@ -435,7 +452,7 @@ class FfampJobsTest {
         assertEquals(2.0, seconds(record), 0.6)
         val preview = withoutFfmpeg {
             val seen = java.util.concurrent.atomic.AtomicInteger()
-            val feed = MediaEngine.current.camera(app.absentmotion.ui.camera.CameraInput(fake.video[0], null), null, { seen.incrementAndGet() }) { _, _ -> }
+            val feed = MediaEngine.current.camera(app.absentmotion.ui.camera.CameraInput(fake.video[0], null), null, { _, _, _ -> seen.incrementAndGet() }) { _, _ -> }
             Thread.sleep(700)
             feed.stop()
             seen.get()

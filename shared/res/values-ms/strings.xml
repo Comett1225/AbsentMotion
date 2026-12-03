@@ -1165,6 +1165,19 @@
     <string name="draw_pressure_off">Mati</string>
     <string name="draw_pressure_stylus">Stilus</string>
     <string name="draw_pressure_speed">Kelajuan</string>
+    <string name="draw_brush_type">Jenis Berus</string>
+    <string name="draw_brush_classic">Klasik</string>
+    <string name="draw_brush_digital_pen">Pen Digital</string>
+    <string name="draw_brush_hard">Keras</string>
+    <string name="draw_brush_soft">Lembut</string>
+    <string name="draw_brush_airbrush">Airbrush</string>
+    <string name="draw_brush_dip_pen">Pen Celup</string>
+    <string name="draw_brush_felt_tip">Pen Felt</string>
+    <string name="draw_brush_pencil">Pensel</string>
+    <string name="draw_brush_chalk">Kapur</string>
+    <string name="draw_brush_smart">Tepi Pintar</string>
+    <string name="draw_flow">Aliran</string>
+    <string name="draw_grain">Butiran</string>
     <string name="draw_erase">Padam</string>
     <string name="draw_erase_pixels">Piksel</string>
     <string name="draw_erase_strokes">Seluruh lakaran</string>
@@ -1246,7 +1259,7 @@
     <string name="font_import_reasons_body">Fail berikut tidak diimport:\n\n%1$s</string>
     <string name="font_import_reason_line">%1$s: %2$s</string>
     <string name="font_reason_not_font">bukan fail fon</string>
-    <string name="font_reason_unsupported">format fon ini tidak disokong. Gunakan TTF, OTF, TTC atau WOFF.</string>
+    <string name="font_reason_unsupported">format fon ini tidak disokong. Gunakan TTF, OTF, TTC, WOFF atau WOFF2.</string>
     <string name="font_reason_too_large">fail lebih besar daripada 32 MB</string>
     <string name="font_reason_duplicate">fon ini sudah diimport</string>
     <string name="font_reason_corrupted">fail fon ini rosak</string>
@@ -1260,6 +1273,11 @@
     <string name="font_title_category">Fon %1$s</string>
     <string name="font_title_filtered">Fon Ditapis</string>
     <string name="font_menu">Menu</string>
+    <string name="font_weight">Ketebalan</string>
+    <string name="font_axis_width">Lebar</string>
+    <string name="font_axis_slant">Kecondongan</string>
+    <string name="font_axis_italic">Italik</string>
+    <string name="font_axis_optical_size">Saiz Optik</string>
     <string name="font_search">Cari</string>
     <string name="font_imported">Diimport</string>
     <string name="font_source_all">Semua</string>
@@ -1300,6 +1318,9 @@
     <string name="layer_tool_edit_text">Edit Teks</string>
     <string name="layer_tool_edit_points">Edit Titik</string>
     <string name="layer_tool_edit_drawing">Edit Lukisan</string>
+    <string name="layer_tool_draw_on_layer">Lukis pada Lapisan</string>
+    <string name="mask_brush">Berus Topeng</string>
+    <string name="mask_cut_to_layer">Potong Pilihan ke Lapisan Baharu</string>
     <string name="layer_tool_edit_group">Edit Kumpulan</string>
     <string name="layer_tool_frame">Bingkai</string>
     <string name="layer_tool_ungroup">Nyahkumpul</string>
@@ -1319,6 +1340,7 @@
     <string name="mediainfo_sample_rate">Kadar Sampel</string>
     <string name="mediatab_search_hint">Cari foto dan video</string>
     <string name="mediatab_all">Semua</string>
+    <string name="mediatab_add_picked">Tambah (%1$d)</string>
     <string name="mediatab_capture_failed">Tidak dapat menambah tangkapan ke projek.</string>
     <string name="play_undo">Buat asal</string>
     <string name="play_redo">Buat semula</string>
@@ -2268,6 +2290,7 @@
     <string name="settings_background_preview">Pra-render pratonton semasa rehat</string>
     <string name="settings_lighter_preview">Pratonton lebih ringan untuk komputer ini</string>
     <string name="settings_proxy_size">Saiz proksi</string>
+    <string name="settings_proxy_limit">Had storan proksi</string>
     <string name="settings_delete_proxies">Padam proksi</string>
     <string name="settings_delete_proxies_title">Padam proksi?</string>
     <string name="menu_create_proxy">Cipta proksi</string>

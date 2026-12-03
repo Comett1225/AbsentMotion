@@ -57,6 +57,56 @@
    ]
   ]
  },
+ "tanryuaurora.xml": {
+  "note": "source fix: a vec4 built from 5 values (GLSL drops the extra one, SkSL refuses it); its red value is 0",
+  "patch": [
+   [
+    "float o = vec4(0.,0.,0., uv * 0.25 + vec2(0.0, progressa * 0.025)).r;",
+    "float o = 0.0;"
+   ]
+  ],
+  "category": "procedural",
+  "effect": {
+   "description": "Draws glowing aurora curtains (northern lights) over the layer. Evolution moves the light; scale, brightness, rotation, offset and blend mode shape it."
+  }
+ },
+ "tanryubadsignal.xml": {
+  "category": "distort",
+  "effect": {
+   "description": "Breaks the layer up like a TV with a bad signal: noise, blinking, scanlines and rolling distortion, in colour or greyscale, with auto progress."
+  },
+  "note": "source fix: vec3 made from a vec4 (GLSL keeps the first three values, SkSL refuses it), now .rgb",
+  "patch": [
+   [
+    "vec3 video = vec3(texture2DCv(inputImg.texture,look));",
+    "vec3 video = texture2DCv(inputImg.texture,look).rgb;"
+   ]
+  ]
+ },
+ "tanryudith.xml": {
+  "category": "color",
+  "effect": {
+   "description": "Turns the layer into a coloured dither pattern from a dither texture, with type, scale, amount and angle, plus exposure, gamma, contrast and other colour settings."
+  }
+ },
+ "tanryudrowned.xml": {
+  "category": "distort",
+  "effect": {
+   "description": "Puts the layer under rippling water with a reflection. Flow speed, orientation, scale and stretch set the waves; auto or manual progress moves them."
+  }
+ },
+ "tanryuelectricrough.xml": {
+  "category": "procedural",
+  "effect": {
+   "description": "Draws rough electric light over the layer, with strength, thickness, scale and glow and fade colours; Evolution and Phase animate it."
+  }
+ },
+ "tanryufencingwire.xml": {
+  "category": "procedural",
+  "effect": {
+   "description": "Lays a chain-link wire fence over the layer, with scale, stretch, strength, rotation and blend mode."
+  }
+ },
  "tanryuflame.xml": {
   "note": "source fix: a vec4 built from 5 values (GLSL drops the extra one, SkSL refuses it)",
   "patch": [
@@ -65,6 +115,15 @@
     "vec4(0.,0.,0.,(uv*0.6+vec2(.5,.1)).x).xyz"
    ]
   ]
+ },
+ "tanryugalaxy.xml": {
+  "category": "procedural",
+  "effect": {
+   "description": "Draws a spiral galaxy with inner, outer and background colours. Evolution turns it; scale, brightness and rotation shape it."
+  }
+ },
+ "tanryuglinty.xml": {
+  "drop": "runs Ultra Motion's Glint (Luma Threshold) as a pass, whose default high threshold of 0 leaves no glint, so nothing shows"
  },
  "tanryuhardglitch.xml": {
   "meta": {
@@ -101,14 +160,120 @@
    ]
   ]
  },
+ "tanryulutreader.xml": {
+  "meta": {
+   "change": "enableLut_on",
+   "changeValue": "true"
+  },
+  "category": "color",
+  "effect": {
+   "description": "Uses the layer as a colour lookup table (LUT) for the picture under it. RAW Mode fills the layer with a plain LUT picture to grade with other effects; Enabled then recolours what is below with it."
+  }
+ },
+ "tanryumatrixcode.xml": {
+  "note": "pictures code.png and code2.png stored with 256 colours (full size) so the effect fits in 500 KB",
+  "pictures": {
+   "code.png": {
+    "colors": 256
+   },
+   "code2.png": {
+    "colors": 256
+   }
+  },
+  "category": "procedural",
+  "effect": {
+   "description": "Fills the layer with falling green code characters like the Matrix films. Choose the character type, scale, brightness, rotation and colours; Evolution moves the code."
+  }
+ },
+ "tanryumetaltexture.xml": {
+  "note": "pictures t1.png and iChannel1.png stored with 256 colours (full size) so the effect fits in 500 KB",
+  "pictures": {
+   "t1.png": {
+    "colors": 256
+   },
+   "iChannel1.png": {
+    "colors": 256
+   }
+  },
+  "category": "procedural",
+  "effect": {
+   "description": "Fills the layer with a brushed or patterned metal texture, with texture choice, scale, stretch, brightness, rotation and an optional gradient map in two colours."
+  }
+ },
+ "tanryuoldfastadjusting.xml": {
+  "note": "source fix when run as a pass: a function value named like the Temperature setting, renamed",
+  "patch": [
+   [
+    "vec3 colorTemperatureToRGB(const in float temperature){",
+    "vec3 colorTemperatureToRGB(const in float kelvin){"
+   ],
+   [
+    "mat3 m = (temperature <= 6500.0)",
+    "mat3 m = (kelvin <= 6500.0)"
+   ],
+   [
+    "(vec3(clamp(temperature, 1000.0, 40000.0))",
+    "(vec3(clamp(kelvin, 1000.0, 40000.0))"
+   ],
+   [
+    "smoothstep(1000.0, 0.0, temperature));",
+    "smoothstep(1000.0, 0.0, kelvin));"
+   ]
+  ]
+ },
+ "tanryuparticlev2.xml": {
+  "category": "procedural",
+  "effect": {
+   "description": "Draws glowing star particles drifting over the layer, with amount, length, spacing, amplitude, colours and auto progress."
+  }
+ },
  "tanryuplexusparticle.xml": {
   "meta": {
    "change": "scale",
    "changeValue": "1"
   }
  },
+ "tanryurainyfalls.xml": {
+  "category": "distort",
+  "effect": {
+   "description": "Rain drops run down the screen and bend the layer behind them like wet glass, with drop size, distortion and auto progress."
+  }
+ },
  "tanryurgbmoblur.xml": {
   "drop": "uses the layer's own motion (acVelocity), which AbsentMotion does not give effects"
+ },
+ "tanryurockfield.xml": {
+  "note": "its six pictures stored at 3/4 size with 256 colours so the effect fits in 500 KB",
+  "pictures": {
+   "iChannel12.png": {
+    "scale": 0.75,
+    "colors": 256
+   },
+   "iChannelX1.png": {
+    "scale": 0.75,
+    "colors": 256
+   },
+   "t33.png": {
+    "scale": 0.75,
+    "colors": 256
+   },
+   "t44.png": {
+    "scale": 0.75,
+    "colors": 256
+   },
+   "t66.png": {
+    "scale": 0.75,
+    "colors": 256
+   },
+   "t77.png": {
+    "scale": 0.75,
+    "colors": 256
+   }
+  },
+  "category": "3d",
+  "effect": {
+   "description": "Flies a camera over a 3D rocky ground made from rock and wood textures, with camera position and angle, shading direction and colour, shadow, intensity and progress."
+  }
  },
  "tanryusconstellation.xml": {
   "note": "source fix: array writes indexed by a counter, which SkSL refuses, indexed by the loop counters",
@@ -218,6 +383,12 @@
     "for(int zi= 0; zi < 9; zi++){ if (zi <= yi) continue;"
    ]
   ]
+ },
+ "tanryuwarpdist.xml": {
+  "category": "distort",
+  "effect": {
+   "description": "Warps the layer with flowing waves along X and Y, with strength, amplitude, frequency, offset and stretch."
+  }
  },
  "vhs-retro.xml": {
   "category": "distort"

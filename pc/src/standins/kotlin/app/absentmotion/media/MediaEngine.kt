@@ -62,7 +62,7 @@ interface MediaEngine {
     fun frameSink(out: File, spec: FrameSinkSpec): MediaSink
     fun speech(input: File, out: File, rate: Int, tempo: Float, pitch: Float, timeoutMs: Long): Boolean
     fun cameraDevices(): CameraDevices
-    fun camera(input: CameraInput, record: File?, onFrame: (ByteArray) -> Unit, onEnd: (Int, String) -> Unit): CameraFeed
+    fun camera(input: CameraInput, record: File?, onFrame: (ByteArray, Int, Int) -> Unit, onEnd: (Int, String) -> Unit): CameraFeed
     fun downloadOptions(plan: Plan, mode: SaveMode, dir: File): List<String>
     fun downloaded(plan: Plan, mode: SaveMode, dir: File): File?
     fun withoutAudio(file: File): File

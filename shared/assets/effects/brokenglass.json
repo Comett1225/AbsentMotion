@@ -3,7 +3,7 @@
  "name": "Broken Glass",
  "category": "distort",
  "since": "5.4.0",
- "description": "Shatters the picture like a pane of glass hit near the middle: cracks run out from the impact point and each shard is shifted and turned a little. Debris sets how many pieces it breaks into and how far they move.",
+ "description": "Shatters the picture like a pane of glass hit at the impact point: cracks run out from it, then the shards break loose and fly apart, turning in 3D and falling. Animate Progress from 0 to 100% to go from whole glass to flying pieces. Saved projects keep the Classic look.",
  "params": [
   {
    "id": "debris",
@@ -12,8 +12,208 @@
    "default": 15,
    "min": 1,
    "max": 30,
-   "step": 1
+   "step": 1,
+   "when": {
+    "style": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "progress",
+   "label": "Progress",
+   "type": "float",
+   "default": 0.2,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true,
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "impact",
+   "label": "Impact Point",
+   "type": "point",
+   "default": [
+    0.5,
+    0.5
+   ],
+   "min": -1,
+   "max": 2,
+   "step": 0.01,
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "pieces",
+   "label": "Pieces",
+   "type": "float",
+   "default": 14,
+   "min": 4,
+   "max": 40,
+   "step": 1,
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "force",
+   "label": "Force",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 4,
+   "step": 0.01,
+   "percent": true,
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "spin",
+   "label": "Spin",
+   "type": "float",
+   "default": 180,
+   "min": 0,
+   "max": 1440,
+   "step": 1,
+   "unit": "°",
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "tilt",
+   "label": "3D Tilt",
+   "type": "float",
+   "default": 0.6,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true,
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "gravity",
+   "label": "Gravity",
+   "type": "float",
+   "default": 0.5,
+   "min": -2,
+   "max": 2,
+   "step": 0.01,
+   "percent": true,
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "style",
+   "label": "Style",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    "Classic",
+    "Shatter"
+   ],
+   "legacyDefault": 0
+  },
+  {
+   "id": "cracks",
+   "label": "Crack Lines",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true,
+   "section": "advanced",
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "crackWidth",
+   "label": "Crack Width",
+   "type": "float",
+   "default": 1.5,
+   "min": 0,
+   "max": 5,
+   "step": 0.1,
+   "section": "advanced",
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "crackBright",
+   "label": "Crack Brightness",
+   "type": "float",
+   "default": 0.85,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true,
+   "section": "advanced",
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "edges",
+   "label": "Edge Highlight",
+   "type": "float",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true,
+   "section": "advanced",
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "seed",
+   "label": "Seed",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 1000,
+   "step": 1,
+   "section": "advanced",
+   "when": {
+    "style": [
+     1
+    ]
+   }
   }
  ],
- "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float debris;\nfloat2 hash22(float2 p) {\n    float3 q = fract(float3(p.xyx) * float3(0.1031, 0.1030, 0.0973));\n    q += dot(q, q.yzx + 33.33);\n    return fract((q.xx + q.yz) * q.zy);\n}\nhalf4 main(float2 coord) {\n    if (coord.x < 0.0 || coord.y < 0.0 || coord.x > size.x || coord.y > size.y) return image.eval(coord);\n    float s = max(min(size.x, size.y), 1.0);\n    float k = clamp(debris, 1.0, 30.0);\n    float n = floor(4.0 + k * 0.75);\n    float scale = n / 6.2831853;\n    float2 c = float2(0.47, 0.44) * size;\n    float2 d = coord - c;\n    float r = length(d);\n    float r0 = 0.03 * s;\n    float2 w = float2(log(r + r0) * scale, (atan(d.y, d.x) / 6.2831853 + 0.5) * n);\n    float2 cell = floor(w);\n    float2 f = w - cell;\n    float best = 8.0;\n    float2 nearest = float2(0.0);\n    float2 piece = float2(0.0);\n    float2 seat = float2(0.0);\n    for (int j = -1; j <= 1; j++) {\n        for (int i = -1; i <= 1; i++) {\n            float2 g = float2(float(i), float(j));\n            float2 id = float2(cell.x + g.x, mod(cell.y + g.y, n));\n            float2 o = 0.15 + 0.7 * hash22(id + 3.17);\n            float2 v = g + o - f;\n            float dd = dot(v, v);\n            if (dd < best) { best = dd; nearest = v; piece = id; seat = cell + g + o; }\n        }\n    }\n    float edge = 8.0;\n    for (int j = -2; j <= 2; j++) {\n        for (int i = -2; i <= 2; i++) {\n            float2 g = float2(float(i), float(j));\n            float2 id = float2(cell.x + g.x, mod(cell.y + g.y, n));\n            float2 v = g + 0.15 + 0.7 * hash22(id + 3.17) - f;\n            float2 diff = v - nearest;\n            if (dot(diff, diff) > 0.00001) edge = min(edge, dot(0.5 * (nearest + v), normalize(diff)));\n        }\n    }\n    float rs = max(exp(seat.x / scale) - r0, 0.0);\n    float ang = (seat.y / n - 0.5) * 6.2831853;\n    float2 way = float2(cos(ang), sin(ang));\n    float2 centre = c + rs * way;\n    float2 h = hash22(piece + 17.31);\n    float2 h2 = hash22(piece + 41.73);\n    float amp = s * (0.004 + 0.0012 * k);\n    float2 shift = way * amp * (0.4 + 0.8 * h.x) + float2(-way.y, way.x) * amp * (h.y - 0.5);\n    float turn = (h2.x - 0.5) * 2.0 * radians(0.8 + 0.15 * k);\n    float2 q = coord - centre - shift;\n    float cs = cos(turn), sn = sin(turn);\n    float2 from = centre + float2(cs * q.x + sn * q.y, -sn * q.x + cs * q.y);\n    half4 col = image.eval(clamp(from, float2(0.5), size - 0.5));\n    float3 rgb = float3(col.rgb) * (1.0 + (h2.y - 0.5) * 0.16);\n    float px = edge * (r + r0) / scale;\n    float lw = max(1.2, s / 600.0);\n    float core = 1.0 - smoothstep(lw * 0.35, lw, px);\n    float rim = (1.0 - smoothstep(lw, lw * 3.0, px)) * (1.0 - core);\n    rgb = mix(rgb * (1.0 - 0.3 * rim), float3(0.93) * float(col.a), 0.8 * core);\n    return half4(half3(min(rgb, float3(col.a))), col.a);\n}\n"
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float debris;\nuniform float style;\nuniform float progress;\nuniform float2 impact;\nuniform float pieces;\nuniform float force;\nuniform float spin;\nuniform float tilt;\nuniform float gravity;\nuniform float cracks;\nuniform float crackWidth;\nuniform float crackBright;\nuniform float edges;\nuniform float seed;\nfloat2 hash22(float2 p) {\n    float3 q = fract(float3(p.xyx) * float3(0.1031, 0.1030, 0.0973));\n    q += dot(q, q.yzx + 33.33);\n    return fract((q.xx + q.yz) * q.zy);\n}\nhalf4 classic(float2 coord) {\n    if (coord.x < 0.0 || coord.y < 0.0 || coord.x > size.x || coord.y > size.y) return image.eval(coord);\n    float s = max(min(size.x, size.y), 1.0);\n    float k = clamp(debris, 1.0, 30.0);\n    float n = floor(4.0 + k * 0.75);\n    float scale = n / 6.2831853;\n    float2 c = float2(0.47, 0.44) * size;\n    float2 d = coord - c;\n    float r = length(d);\n    float r0 = 0.03 * s;\n    float2 w = float2(log(r + r0) * scale, (atan(d.y, d.x) / 6.2831853 + 0.5) * n);\n    float2 cell = floor(w);\n    float2 f = w - cell;\n    float best = 8.0;\n    float2 nearest = float2(0.0);\n    float2 piece = float2(0.0);\n    float2 seat = float2(0.0);\n    for (int j = -1; j <= 1; j++) {\n        for (int i = -1; i <= 1; i++) {\n            float2 g = float2(float(i), float(j));\n            float2 id = float2(cell.x + g.x, mod(cell.y + g.y, n));\n            float2 o = 0.15 + 0.7 * hash22(id + 3.17);\n            float2 v = g + o - f;\n            float dd = dot(v, v);\n            if (dd < best) { best = dd; nearest = v; piece = id; seat = cell + g + o; }\n        }\n    }\n    float edge = 8.0;\n    for (int j = -2; j <= 2; j++) {\n        for (int i = -2; i <= 2; i++) {\n            float2 g = float2(float(i), float(j));\n            float2 id = float2(cell.x + g.x, mod(cell.y + g.y, n));\n            float2 v = g + 0.15 + 0.7 * hash22(id + 3.17) - f;\n            float2 diff = v - nearest;\n            if (dot(diff, diff) > 0.00001) edge = min(edge, dot(0.5 * (nearest + v), normalize(diff)));\n        }\n    }\n    float rs = max(exp(seat.x / scale) - r0, 0.0);\n    float ang = (seat.y / n - 0.5) * 6.2831853;\n    float2 way = float2(cos(ang), sin(ang));\n    float2 centre = c + rs * way;\n    float2 h = hash22(piece + 17.31);\n    float2 h2 = hash22(piece + 41.73);\n    float amp = s * (0.004 + 0.0012 * k);\n    float2 shift = way * amp * (0.4 + 0.8 * h.x) + float2(-way.y, way.x) * amp * (h.y - 0.5);\n    float turn = (h2.x - 0.5) * 2.0 * radians(0.8 + 0.15 * k);\n    float2 q = coord - centre - shift;\n    float cs = cos(turn), sn = sin(turn);\n    float2 from = centre + float2(cs * q.x + sn * q.y, -sn * q.x + cs * q.y);\n    half4 col = image.eval(clamp(from, float2(0.5), size - 0.5));\n    float3 rgb = float3(col.rgb) * (1.0 + (h2.y - 0.5) * 0.16);\n    float px = edge * (r + r0) / scale;\n    float lw = max(1.2, s / 600.0);\n    float core = 1.0 - smoothstep(lw * 0.35, lw, px);\n    float rim = (1.0 - smoothstep(lw, lw * 3.0, px)) * (1.0 - core);\n    rgb = mix(rgb * (1.0 - 0.3 * rim), float3(0.93) * float(col.a), 0.8 * core);\n    return half4(half3(min(rgb, float3(col.a))), col.a);\n}\nfloat cross2(float2 a, float2 b) { return a.x * b.y - a.y * b.x; }\nfloat lineAt(float k, float n, float sector, float2 so) {\n    return (k + 0.5 + 0.6 * (hash22(float2(mod(k, n), 7.0) + so).x - 0.5)) * sector;\n}\nfloat ringAt(float j, float k, float n, float r0, float lg, float jit, float2 so) {\n    if (j < 0.0) return 0.0;\n    return r0 * exp(j * lg) * (1.0 + jit * (hash22(float2(mod(k, n), j) + so + 3.3).y - 0.5));\n}\nfloat ringOf(float r, float r0, float lg) {\n    return r < r0 * 0.8 ? -1.0 : floor(log(r / r0) / lg);\n}\nfloat edgeAt(float2 normal, float2 origin, float2 q, float2 ax, float icp, float zs) {\n    float a = dot(normal, ax);\n    float b = cross2(ax, normal) * icp;\n    return dot(normal, q - origin) * zs / max(sqrt(a * a + b * b), 0.0001);\n}\nhalf4 main(float2 coord) {\n    if (style < 0.5) return classic(coord);\n    float P = clamp(progress, 0.0, 1.0);\n    if (P <= 0.0) return image.eval(coord);\n    float s = max(min(size.x, size.y), 1.0);\n    float n = clamp(floor(pieces + 0.5), 4.0, 40.0);\n    float sector = 6.2831853 / n;\n    float g = 1.0 + 9.0 / n;\n    float lg = log(g);\n    float jit = 0.9 * (g - 1.0) / (g + 1.0);\n    float r0 = 0.035 * s;\n    float2 I = impact * size;\n    float far = length(max(abs(I), abs(size - I))) + 1.0;\n    float last = ceil(log(far * 1.3 / r0) / lg);\n    float front = far * 1.15 * pow(clamp(P / 0.2, 0.0, 1.0), 0.7);\n    float tau = clamp((P - 0.25) / 0.75, 0.0, 1.0);\n    float2 so = float2(floor(seed + 0.5) * 7.31, floor(seed + 0.5) * 3.17);\n    float2 fall = float2(0.0, gravity * s * tau * tau);\n    float lw = max(1.0, s / 700.0) * max(crackWidth, 0.0);\n    float push = max(force, 0.0) * s * tau;\n    float tilted = clamp(tilt, 0.0, 1.0) * tau;\n    float turn = radians(clamp(spin, 0.0, 3600.0)) * tau;\n    float crackOn = clamp(cracks, 0.0, 1.0) * (1.0 - smoothstep(0.0, 0.12, tau));\n    float rim = clamp(edges, 0.0, 1.0) * smoothstep(0.0, 0.06, tau);\n    float3 L = normalize(float3(-0.45, -0.6, 0.66));\n    float3 H = normalize(L + float3(0.0, 0.0, 1.0));\n    float2 d = coord - fall - I;\n    float rho = length(d);\n    float kc = floor(atan(d.y, d.x) / sector);\n    float grow = 1.0 + 0.6 * tilted;\n    float jlo = max(ringOf(max(rho - push * 1.9 - 2.0, 0.0) / grow, r0, lg) - 1.0, -1.0);\n    float jhi = min(ringOf(rho * grow + 2.0, r0, lg) + 1.0, last);\n    half4 c1 = half4(0.0);\n    half4 c2 = half4(0.0);\n    float z1 = -1.0;\n    float z2 = -1.0;\n    for (int si = 0; si < 3; si++) {\n        float k = kc - 1.0 + float(si);\n        float km = mod(k, n);\n        float a0 = lineAt(k, n, sector, so);\n        float a1 = lineAt(k + 1.0, n, sector, so);\n        float2 u0 = float2(cos(a0), sin(a0));\n        float2 u1 = float2(cos(a1), sin(a1));\n        float2 n0 = float2(-u0.y, u0.x);\n        float2 n1 = float2(u1.y, -u1.x);\n        float rd = ringAt(jhi + 1.0, k, n, r0, lg, jit, so);\n        float rc = ringAt(jhi + 1.0, k + 1.0, n, r0, lg, jit, so);\n        for (int ji = 0; ji < 10; ji++) {\n            float j = jhi - float(ji);\n            if (j < jlo) break;\n            float ra = ringAt(j, k, n, r0, lg, jit, so);\n            float rb = ringAt(j, k + 1.0, n, r0, lg, jit, so);\n            float2 A = I + u0 * ra;\n            float2 B = I + u1 * rb;\n            float2 C = I + u1 * rc;\n            float2 D = I + u0 * rd;\n            rd = ra;\n            rc = rb;\n            float2 key = float2(km, j);\n            float2 hs = hash22(key + so + 91.7);\n            bool split = j >= 0.0 && hs.x < 0.6;\n            bool ac = hs.y < 0.5;\n            float2 e = B - A;\n            float2 inner = j >= 0.0 ? normalize(float2(e.y, -e.x)) : float2(0.0);\n            float2 f = C - D;\n            float2 outer = normalize(float2(-f.y, f.x));\n            float2 dg = ac ? C - A : D - B;\n            float2 dn = normalize(float2(-dg.y, dg.x)) * sign(cross2(dg, ac ? B - A : A - B));\n            float2 dorg = ac ? A : B;\n            for (int h = 0; h < 2; h++) {\n                if (h == 1 && !split) break;\n                float2 cen = !split ? (j < 0.0 ? (I + C + D) / 3.0 : (A + B + C + D) * 0.25)\n                    : ac ? (h == 0 ? (A + B + C) : (A + C + D)) / 3.0 : (h == 0 ? (A + B + D) : (B + C + D)) / 3.0;\n                float ext = max(max(length(A - cen), length(B - cen)), max(length(C - cen), length(D - cen)));\n                float2 rel = cen - I;\n                float rcen = length(rel);\n                float2 way = rcen > 0.001 ? rel / rcen : u0;\n                float2 hk = key + float2(float(h) * 37.0, 0.0) + so;\n                float2 m1 = hash22(hk + 11.7);\n                float2 m2 = hash22(hk + 29.3);\n                float2 m3 = hash22(hk + 53.1);\n                float speed = (0.55 + 0.9 * m1.x) * (1.25 - 0.5 * clamp(rcen / s, 0.0, 1.0));\n                float2 dir = normalize(way + float2(-way.y, way.x) * (m1.y - 0.5) * 0.6 * sector);\n                float zs = 1.0 + 0.6 * tilted * m3.x;\n                float2 v = coord - cen - dir * push * speed - fall;\n                if (length(v) > ext * zs + 2.0) continue;\n                float theta = (m2.x - 0.5) * 2.0 * turn;\n                float phi = (m2.y - 0.5) * 5.0 * tilted;\n                float2 ax = normalize(m3 - 0.5 + 0.0001);\n                float ct = cos(theta);\n                float st = sin(theta);\n                float2 w = float2(ct * v.x + st * v.y, -st * v.x + ct * v.y);\n                float cp = cos(phi);\n                float icp = 1.0 / max(abs(cp), 0.03);\n                float2 across = float2(-ax.y, ax.x);\n                float2 q = cen + (ax * dot(w, ax) + across * (dot(w, across) * icp * sign(cp + 0.0001))) / zs;\n                float de = min(edgeAt(n0, I, q, ax, icp, zs), edgeAt(n1, I, q, ax, icp, zs));\n                if (j >= 0.0) de = min(de, edgeAt(inner, A, q, ax, icp, zs));\n                de = min(de, edgeAt(outer, D, q, ax, icp, zs));\n                if (split) de = min(de, edgeAt(h == 0 ? dn : -dn, dorg, q, ax, icp, zs));\n                float cover = clamp(de + 0.5, 0.0, 1.0);\n                if (j < 0.0) cover *= 1.0 - smoothstep(0.0, 0.3, tau);\n                if (cover <= 0.0) continue;\n                half4 col = image.eval(q);\n                float a = float(col.a);\n                float hit = clamp((front - rcen) / (0.12 * s), 0.0, 1.0);\n                float3 rgb = float3(col.rgb) * (1.0 + (hash22(hk + 71.9).x - 0.5) * 0.12 * hit);\n                float sp = sin(phi);\n                float3 nrm = float3(ax.y * sp, -ax.x * sp, cp) * sign(cp + 0.0001);\n                rgb *= 1.0 + 0.45 * (dot(nrm, L) - L.z);\n                float glint = max(pow(max(dot(nrm, H), 0.0), 48.0) - pow(H.z, 48.0), 0.0);\n                rgb = mix(rgb, float3(a), clamp(rim * (1.0 - smoothstep(0.0, 1.2 + 1.5 * lw, de)) * 0.55 + rim * glint, 0.0, 1.0));\n                float line = crackOn * (1.0 - smoothstep(front - 0.05 * s, front, length(q - I)));\n                float core = 1.0 - smoothstep(lw * 0.5 - 0.5, lw * 0.5 + 0.5, de);\n                float dark = (1.0 - smoothstep(lw * 0.5, lw * 1.5 + 2.0, de)) * (1.0 - core);\n                rgb *= 1.0 - 0.3 * dark * line;\n                rgb = mix(rgb, float3(clamp(crackBright, 0.0, 1.0) * a), core * line);\n                half4 shard = half4(half3(clamp(rgb, 0.0, a)), half(a)) * half(cover);\n                float z = zs + 0.001 * m2.x;\n                if (z > z1) { c2 = c1; z2 = z1; c1 = shard; z1 = z; }\n                else if (z > z2) { c2 = shard; z2 = z; }\n            }\n        }\n    }\n    half4 o = c1 + c2 * half(1.0 - smoothstep(0.0, 0.02, tau) * float(c1.a));\n    return o.a > 1.0 ? o / o.a : o;\n}\n"
 }

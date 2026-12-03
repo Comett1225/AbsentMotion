@@ -9,7 +9,7 @@ import app.absentmotion.media.VideoSources
 import app.absentmotion.media.smoothFrame
 import app.absentmotion.media.ptsAt
 import app.absentmotion.model.Scene
-import app.absentmotion.model.VideoTiming
+import app.absentmotion.model.videoTiming
 import app.absentmotion.model.videoTimeUs
 import app.absentmotion.model.exportFrameMs
 import app.absentmotion.model.moshPlan
@@ -34,7 +34,7 @@ internal class DeskInterpolation(private val context: Context, private val smoot
             val file = Uri.parse(fill.uri).toFile()?.takeIf { it.isFile } ?: continue
             val times = stamps.getOrPut(fill.uri) { VideoSources.timestamps(context, fill.uri) }
             if (times.size < 2) continue
-            val timing = VideoTiming(layer)
+            val timing = layer.videoTiming
             val mapped = position.ms
             val shown = track.timeAt(timeMs.toDouble(), true)?.ms?.toInt()
             val frame = layer.smoothFrame(mapped, childScene, times, fps, position.rate, smoothing) {

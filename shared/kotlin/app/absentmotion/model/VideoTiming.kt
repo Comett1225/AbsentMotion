@@ -108,7 +108,19 @@ class VideoTiming(layer: Layer) {
     }
 }
 
-fun Layer.mediaTimeMs(timeMs: Double): Double = VideoTiming(this).mediaMs(timeMs - startTime)
+private class NodeKey(val node: XmlNode) {
+    override fun equals(other: Any?) = other is NodeKey && other.node === node
+    override fun hashCode() = System.identityHashCode(node)
+}
+
+private val timings = object : LinkedHashMap<NodeKey, VideoTiming>(64, 0.75f, true) {
+    override fun removeEldestEntry(eldest: MutableMap.MutableEntry<NodeKey, VideoTiming>) = size > 64
+}
+
+val Layer.videoTiming: VideoTiming
+    get() = NodeKey(node).let { key -> synchronized(timings) { timings[key] } ?: VideoTiming(this).also { made -> synchronized(timings) { timings[key] = made } } }
+
+fun Layer.mediaTimeMs(timeMs: Double): Double = videoTiming.mediaMs(timeMs - startTime)
 
 fun Layer.steppedMs(timeMs: Double): Double {
     val effect = effects.firstOrNull { it["id"] == "absent.timequant" && it["hidden"] != "true" } ?: return timeMs
@@ -120,7 +132,7 @@ fun Layer.steppedMs(timeMs: Double): Double {
     return startTime + kotlin.math.floor((timeMs - startTime) * fps / 1000 + 1e-4) * 1000 / fps
 }
 
-fun Layer.videoTimeUs(timeMs: Int, scene: Scene, timing: VideoTiming = VideoTiming(this)): Long {
+fun Layer.videoTimeUs(timeMs: Int, scene: Scene, timing: VideoTiming = videoTiming): Long {
     val fill = mediaFill ?: return 0
     return (bounded(fill, timing.mediaMs(steppedMs(scene.frameTime(scene.frameAt(timeMs)).toDouble()) - startTime)) * 1000).toLong() - 500
 }
@@ -159,7 +171,7 @@ fun Layer.exportFrame(timeMs: Double, scene: Scene, stamps: LongArray, fps: Int,
 }
 
 internal fun Layer.needs(around: Around, timeMs: Double, scene: Scene, fps: Int, playbackRate: Double = 1.0): Boolean =
-    around.gap > 0 && VideoTiming(this).speed(localMs(timeMs, scene)) * playbackRate * 1e6 / around.gap < fps * 0.99
+    around.gap > 0 && videoTiming.speed(localMs(timeMs, scene)) * playbackRate * 1e6 / around.gap < fps * 0.99
 
 data class FramePair(val a: Long, val b: Long, val t: Float)
 
@@ -176,7 +188,7 @@ internal fun Layer.pairAround(timeMs: Double, scene: Scene, stamps: LongArray): 
     val loop = node["loop"] == "true"
     val first = (loopStart ?: fill.inTime) * 1000.0 - 500
     val last = fill.outTime * 1000.0 - 500
-    val mapped = VideoTiming(this).mediaMs(localMs(steppedMs(timeMs), scene))
+    val mapped = videoTiming.mediaMs(localMs(steppedMs(timeMs), scene))
     val us = if (!loop && mapped >= fill.outTime) last else bounded(fill, mapped) * 1000
     val i = stamps.atOrBefore(us)
     val gap = if (i + 1 < stamps.size) stamps[i + 1] - stamps[i] else if (i > 0) stamps[i] - stamps[i - 1] else 0

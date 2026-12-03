@@ -1179,6 +1179,19 @@
     <string name="draw_pressure_off">বন্ধ</string>
     <string name="draw_pressure_stylus">স্টাইলাস</string>
     <string name="draw_pressure_speed">গতি</string>
+    <string name="draw_brush_type">ব্রাশের ধরন</string>
+    <string name="draw_brush_classic">ক্লাসিক</string>
+    <string name="draw_brush_digital_pen">ডিজিটাল পেন</string>
+    <string name="draw_brush_hard">হার্ড</string>
+    <string name="draw_brush_soft">সফট</string>
+    <string name="draw_brush_airbrush">এয়ারব্রাশ</string>
+    <string name="draw_brush_dip_pen">ডিপ পেন</string>
+    <string name="draw_brush_felt_tip">ফেল্ট টিপ</string>
+    <string name="draw_brush_pencil">পেনসিল</string>
+    <string name="draw_brush_chalk">চক</string>
+    <string name="draw_brush_smart">স্মার্ট এজ</string>
+    <string name="draw_flow">ফ্লো</string>
+    <string name="draw_grain">গ্রেইন</string>
     <string name="draw_erase">মোছা</string>
     <string name="draw_erase_pixels">পিক্সেল</string>
     <string name="draw_erase_strokes">পুরো স্ট্রোক</string>
@@ -1264,7 +1277,7 @@
     <string name="font_import_reasons_body">এই ফাইলগুলো ইমপোর্ট করা যায়নি:\n\n%1$s</string>
     <string name="font_import_reason_line">%1$s: %2$s</string>
     <string name="font_reason_not_font">ফন্ট ফাইল নয়</string>
-    <string name="font_reason_unsupported">এই ফন্ট ফরম্যাট সমর্থিত নয়। TTF, OTF, TTC বা WOFF ব্যবহার করুন।</string>
+    <string name="font_reason_unsupported">এই ফন্ট ফরম্যাট সমর্থিত নয়। TTF, OTF, TTC, WOFF বা WOFF2 ব্যবহার করুন।</string>
     <string name="font_reason_too_large">ফাইলটি 32 MB-এর চেয়ে বড়</string>
     <string name="font_reason_duplicate">এই ফন্টটি ইতিমধ্যে ইমপোর্ট করা হয়েছে</string>
     <string name="font_reason_corrupted">ফন্ট ফাইলটি ক্ষতিগ্রস্ত</string>
@@ -1278,6 +1291,11 @@
     <string name="font_title_category">%1$s ফন্ট</string>
     <string name="font_title_filtered">ফিল্টার করা ফন্ট</string>
     <string name="font_menu">মেনু</string>
+    <string name="font_weight">ওয়েট</string>
+    <string name="font_axis_width">প্রস্থ</string>
+    <string name="font_axis_slant">হেলানো</string>
+    <string name="font_axis_italic">ইটালিক</string>
+    <string name="font_axis_optical_size">অপটিক্যাল সাইজ</string>
     <string name="font_search">সার্চ</string>
     <string name="font_imported">ইমপোর্ট করা</string>
     <string name="font_source_all">সব</string>
@@ -1318,6 +1336,9 @@
     <string name="layer_tool_edit_text">টেক্সট এডিট</string>
     <string name="layer_tool_edit_points">পয়েন্ট এডিট</string>
     <string name="layer_tool_edit_drawing">ড্রইং এডিট</string>
+    <string name="layer_tool_draw_on_layer">লেয়ারে ড্র</string>
+    <string name="mask_brush">মাস্ক ব্রাশ</string>
+    <string name="mask_cut_to_layer">সিলেকশন কেটে নতুন লেয়ারে নিন</string>
     <string name="layer_tool_edit_group">গ্রুপ এডিট করুন</string>
     <string name="layer_tool_frame">ফ্রেম</string>
     <string name="layer_tool_ungroup">আনগ্রুপ করুন</string>
@@ -1337,6 +1358,7 @@
     <string name="mediainfo_sample_rate">স্যাম্পল রেট</string>
     <string name="mediatab_search_hint">ছবি ও ভিডিও খুঁজুন</string>
     <string name="mediatab_all">সব</string>
+    <string name="mediatab_add_picked">যোগ করুন (%1$d)</string>
     <string name="mediatab_capture_failed">ক্যাপচারটি প্রজেক্টে যোগ করা যায়নি।</string>
     <string name="play_undo">আনডু</string>
     <string name="play_redo">রিডু</string>
@@ -2298,6 +2320,7 @@
     <string name="settings_background_preview">থেমে থাকলে প্রিভিউ প্রি-রেন্ডার করুন</string>
     <string name="settings_lighter_preview">এই কম্পিউটারের জন্য হালকা প্রিভিউ</string>
     <string name="settings_proxy_size">প্রক্সির সাইজ</string>
+    <string name="settings_proxy_limit">প্রক্সি স্টোরেজ সীমা</string>
     <string name="settings_delete_proxies">প্রক্সি মুছুন</string>
     <string name="settings_delete_proxies_title">প্রক্সি মুছবেন?</string>
     <string name="menu_create_proxy">প্রক্সি বানান</string>

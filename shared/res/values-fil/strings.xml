@@ -1179,6 +1179,19 @@
     <string name="draw_pressure_off">Off</string>
     <string name="draw_pressure_stylus">Stylus</string>
     <string name="draw_pressure_speed">Bilis</string>
+    <string name="draw_brush_type">Uri ng Brush</string>
+    <string name="draw_brush_classic">Classic</string>
+    <string name="draw_brush_digital_pen">Digital Pen</string>
+    <string name="draw_brush_hard">Matigas</string>
+    <string name="draw_brush_soft">Malambot</string>
+    <string name="draw_brush_airbrush">Airbrush</string>
+    <string name="draw_brush_dip_pen">Dip Pen</string>
+    <string name="draw_brush_felt_tip">Felt Tip</string>
+    <string name="draw_brush_pencil">Lapis</string>
+    <string name="draw_brush_chalk">Chalk</string>
+    <string name="draw_brush_smart">Smart Edge</string>
+    <string name="draw_flow">Flow</string>
+    <string name="draw_grain">Grain</string>
     <string name="draw_erase">Burahin</string>
     <string name="draw_erase_pixels">Mga pixel</string>
     <string name="draw_erase_strokes">Buong stroke</string>
@@ -1264,7 +1277,7 @@
     <string name="font_import_reasons_body">Hindi na-import ang mga file na ito:\n\n%1$s</string>
     <string name="font_import_reason_line">%1$s: %2$s</string>
     <string name="font_reason_not_font">hindi font file</string>
-    <string name="font_reason_unsupported">hindi sinusuportahan ang format ng font na ito. Gumamit ng TTF, OTF, TTC o WOFF.</string>
+    <string name="font_reason_unsupported">hindi sinusuportahan ang format ng font na ito. Gumamit ng TTF, OTF, TTC, WOFF o WOFF2.</string>
     <string name="font_reason_too_large">mas malaki sa 32 MB ang file</string>
     <string name="font_reason_duplicate">na-import na ang font na ito</string>
     <string name="font_reason_corrupted">may sira ang font file</string>
@@ -1278,6 +1291,11 @@
     <string name="font_title_category">Mga font na %1$s</string>
     <string name="font_title_filtered">Mga na-filter na font</string>
     <string name="font_menu">Menu</string>
+    <string name="font_weight">Bigat</string>
+    <string name="font_axis_width">Lapad</string>
+    <string name="font_axis_slant">Hilig</string>
+    <string name="font_axis_italic">Italiko</string>
+    <string name="font_axis_optical_size">Optical Size</string>
     <string name="font_search">Maghanap</string>
     <string name="font_imported">Na-import</string>
     <string name="font_source_all">Lahat</string>
@@ -1318,6 +1336,9 @@
     <string name="layer_tool_edit_text">I-edit ang teksto</string>
     <string name="layer_tool_edit_points">I-edit ang mga punto</string>
     <string name="layer_tool_edit_drawing">I-edit ang drawing</string>
+    <string name="layer_tool_draw_on_layer">Mag-draw sa Layer</string>
+    <string name="mask_brush">Mask Brush</string>
+    <string name="mask_cut_to_layer">I-cut ang Selection sa Bagong Layer</string>
     <string name="layer_tool_edit_group">I-edit ang grupo</string>
     <string name="layer_tool_frame">Frame</string>
     <string name="layer_tool_ungroup">I-ungroup</string>
@@ -1337,6 +1358,7 @@
     <string name="mediainfo_sample_rate">Sample rate</string>
     <string name="mediatab_search_hint">Maghanap ng mga larawan at bidyo</string>
     <string name="mediatab_all">Lahat</string>
+    <string name="mediatab_add_picked">Idagdag (%1$d)</string>
     <string name="mediatab_capture_failed">Hindi maidagdag ang capture sa proyekto.</string>
     <string name="play_undo">I-undo</string>
     <string name="play_redo">I-redo</string>
@@ -2298,6 +2320,7 @@
     <string name="settings_background_preview">I-pre-render ang preview habang nakatigil</string>
     <string name="settings_lighter_preview">Mas magaan na preview para sa computer na ito</string>
     <string name="settings_proxy_size">Laki ng proxy</string>
+    <string name="settings_proxy_limit">Limitasyon sa storage ng proxy</string>
     <string name="settings_delete_proxies">Burahin ang mga proxy</string>
     <string name="settings_delete_proxies_title">Burahin ang mga proxy?</string>
     <string name="menu_create_proxy">Gumawa ng proxy</string>

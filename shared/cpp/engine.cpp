@@ -253,6 +253,7 @@ private:
                                const MediaKey* key = nullptr);
     skgpu::graphite::BackendTexture importTexture(AHardwareBuffer*, int colorStandard, bool* rawYuv);
     void forgetImported(const MediaKey& key);
+    void releaseImported(const MediaKey& key, AHardwareBuffer* buffer);
     sk_sp<SkImage> copyFrame(AHardwareBuffer*, bool opaque, int colorStandard, int colorRange, const FrameCrop& crop,
                              const MediaKey* key = nullptr, int maxSide = 0);
     sk_sp<SkImage> picture(const std::string& uri, int64_t layerId) const;
@@ -347,6 +348,8 @@ private:
         uint64_t used = 0;
     };
     std::map<MediaKey, std::vector<ImportedTexture>> fImported;
+    VkCommandPool fReleasePool = VK_NULL_HANDLE;
+    VkCommandBuffer fReleaseCommands = VK_NULL_HANDLE;
     sk_sp<GrDirectContext> fGanesh;
 
     std::vector<std::unique_ptr<Target>> fTargets;
@@ -645,6 +648,7 @@ EngineImpl::~EngineImpl() {
     }
     if (fDevice) {
         vkDeviceWaitIdle(fDevice);
+        if (fReleasePool) vkDestroyCommandPool(fDevice, fReleasePool, nullptr);
         vkDestroyDevice(fDevice, nullptr);
     }
     if (fInstance) vkDestroyInstance(fInstance, nullptr);
@@ -866,6 +870,38 @@ void EngineImpl::forgetImported(const MediaKey& key) {
     }
 }
 
+void EngineImpl::releaseImported(const MediaKey& key, AHardwareBuffer* buffer) {
+    uint64_t id = 0;
+    auto found = fImported.find(key);
+    if (found == fImported.end() || BufferId(buffer, &id) != 0) return;
+    for (auto& t : found->second) {
+        if (t.id != id || skgpu::graphite::BackendTextures::GetVkQueueFamilyIndex(t.view) != fQueueFamily) continue;
+        if (!fReleaseCommands) {
+            const VkCommandPoolCreateInfo pool = {VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO, nullptr,
+                                                  VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT, fQueueFamily};
+            if (!fReleasePool && vkCreateCommandPool(fDevice, &pool, nullptr, &fReleasePool) != VK_SUCCESS) return;
+            const VkCommandBufferAllocateInfo commands = {VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO, nullptr, fReleasePool,
+                                                          VK_COMMAND_BUFFER_LEVEL_PRIMARY, 1};
+            if (vkAllocateCommandBuffers(fDevice, &commands, &fReleaseCommands) != VK_SUCCESS) { fReleaseCommands = VK_NULL_HANDLE; return; }
+        }
+        const VkImageLayout layout = skgpu::graphite::BackendTextures::GetVkImageLayout(t.view);
+        const VkImageMemoryBarrier barrier = {VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER, nullptr, 0, 0, layout, layout, fQueueFamily,
+                                              VK_QUEUE_FAMILY_FOREIGN_EXT, skgpu::graphite::BackendTextures::GetVkImage(t.view),
+                                              {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1}};
+        const VkCommandBufferBeginInfo begin = {VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO, nullptr, VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT, nullptr};
+        VkSubmitInfo submit = {VK_STRUCTURE_TYPE_SUBMIT_INFO};
+        submit.commandBufferCount = 1;
+        submit.pCommandBuffers = &fReleaseCommands;
+        if (vkBeginCommandBuffer(fReleaseCommands, &begin) != VK_SUCCESS) return;
+        vkCmdPipelineBarrier(fReleaseCommands, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, 0, 0, nullptr, 0, nullptr, 1, &barrier);
+        if (vkEndCommandBuffer(fReleaseCommands) != VK_SUCCESS || vkQueueSubmit(fQueue, 1, &submit, VK_NULL_HANDLE) != VK_SUCCESS ||
+            vkQueueWaitIdle(fQueue) != VK_SUCCESS) return;
+        t.layout = layout;
+        t.queueFamily = VK_QUEUE_FAMILY_FOREIGN_EXT;
+        skgpu::graphite::BackendTextures::SetMutableState(&t.view, skgpu::MutableTextureStates::MakeVulkan(layout, VK_QUEUE_FAMILY_FOREIGN_EXT));
+    }
+}
+
 sk_sp<SkImage> EngineImpl::importFrame(AHardwareBuffer* buffer, bool opaque, int colorStandard, int colorRange, bool* rawYuv,
                                        const MediaKey* key) {
     if (!fLoggedFrame) {
@@ -913,6 +949,9 @@ sk_sp<SkImage> EngineImpl::importFrame(AHardwareBuffer* buffer, bool opaque, int
         hit->used = tick;
         if (rawYuv) *rawYuv = hit->rawYuv;
         if (hit->image && hit->alpha == alpha) {
+            gFrameDebug.hits++;
+            gFrameDebug.layout = hit->layout;
+            gFrameDebug.queue = (int)hit->queueFamily;
             skgpu::graphite::BackendTextures::SetMutableState(&hit->view, skgpu::MutableTextureStates::MakeVulkan(hit->layout, hit->queueFamily));
             return hit->image;
         }
@@ -1001,6 +1040,8 @@ sk_sp<SkImage> EngineImpl::copyFrame(AHardwareBuffer* buffer, bool opaque, int c
             LOGE("frame copy submit failed");
             image = nullptr;
             this->failGpu(nullptr);
+        } else if (key) {
+            this->releaseImported(*key, buffer);
         }
     } else {
         fGanesh->flushAndSubmit(surface.get(), GrSyncCpu::kYes);

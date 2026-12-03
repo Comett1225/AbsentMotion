@@ -320,6 +320,9 @@ for suggesting online font search.
 Thanks to [dexkaua](https://github.com/dexkaua/AbsentMotionteste/tree/codex/font-library-desktop) for the desktop font library
 work that informed the font import fixes.
 
+Thanks to platinumcm ([discord.gg/devizon](https://discord.gg/devizon)) for the preview cache and editing speed-ups they measured
+and shared, and for the ideas behind the sharp paused frame, the Smart Edge mask brush and the proxy storage limit.
+
 ## Licence
 
 AbsentMotion 5.0 and later is released under the [GNU General Public License v3.0](LICENSE) (GPL-3.0). Version 4.x and

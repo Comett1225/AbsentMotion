@@ -11,7 +11,12 @@ class SkCanvas;
 namespace am {
 
 void ParseStrokes(const XmlNode& drawing, Layer* layer);
+void ParsePaint(const XmlNode& node, Layer* layer);
 void DrawDrawing(SkCanvas* canvas, const Layer& layer, float opacity, float t);
+void DrawPaint(SkCanvas* canvas, const Layer& layer);
+bool BrushMasked(const Layer& layer);
+bool BrushMaskHides(const Layer& layer, SkPoint local);
+void DrawBrushMask(SkCanvas* canvas, const Layer& layer);
 SkPath DrawingBounds(const Layer& layer);
 SkPath DrawingStrokes(const Layer& layer);
 SkPath DrawingProgressPath(const Layer& layer, const SkPath& path, float t);

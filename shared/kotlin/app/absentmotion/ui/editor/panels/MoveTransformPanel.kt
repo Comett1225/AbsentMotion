@@ -366,6 +366,22 @@ internal fun sidesOf(q: FloatArray): Sides {
 
 private class BoxAt(val sides: Sides, val sx: Float, val sy: Float)
 
+private const val NO_SIDE = 1e-3f
+
+internal fun boxless(kind: String, sides: Sides?) = kind == "nullobj" || sides != null && sides.x < NO_SIDE && sides.y < NO_SIDE
+
+internal fun percentText(scale: Float) = formatFixed(scale * 100f, 1) + "%"
+
+internal fun typedScale(scale: FloatArray, x: Boolean, value: Float, linked: Boolean): FloatArray {
+    val i = if (x) 0 else 1
+    val other = when {
+        !linked -> scale[1 - i]
+        scale[i] != 0f -> scale[1 - i] * value / scale[i]
+        else -> value
+    }
+    return if (x) floatArrayOf(value, other) else floatArrayOf(other, value)
+}
+
 @Composable
 private fun layerBox(state: EditorState, layer: Layer): Pair<BoxAt?, Pair<Float, Float>?> {
     var measured by remember { mutableStateOf<BoxAt?>(null) }
@@ -384,11 +400,16 @@ private fun layerBox(state: EditorState, layer: Layer): Pair<BoxAt?, Pair<Float,
 @Composable
 internal fun TransformSummary(state: EditorState, layer: Layer, modifier: Modifier) {
     val at = layer.location
-    val box = if (layer.kind == "camera") null else layerBox(state, layer).second
+    val (measured, box) = if (layer.kind == "camera") null to null else layerBox(state, layer)
+    val size = when {
+        layer.kind == "camera" -> null
+        boxless(layer.kind, measured?.sides) -> "X ${percentText(layer.scale[0])}   Y ${percentText(layer.scale[1])}"
+        else -> box?.let { "W ${formatFixed(it.first, 1)}   H ${formatFixed(it.second, 1)}" }
+    }
     val rows = listOfNotNull(
         R.string.a11y_tab_move to "X ${formatFixed(at[0], 2)}   Y ${formatFixed(at[1], 2)}   Z ${formatFixed(at[2], 2)}",
         R.string.a11y_tab_rotate to formatFixed(layer.rotation, 1) + "º",
-        box?.let { R.string.panel_size to "W ${formatFixed(it.first, 1)}   H ${formatFixed(it.second, 1)}" },
+        size?.let { R.string.panel_size to it },
         R.string.a11y_tab_skew to "X ${formatFixed(layer.skew[0], 1)}º   Y ${formatFixed(layer.skew[1], 1)}º",
         if (layer.kind == "camera") null else R.string.a11y_tab_pivot to "X ${formatFixed(layer.pivot[0], 2)}   Y ${formatFixed(layer.pivot[1], 2)}",
     )
@@ -405,7 +426,8 @@ private fun SizeTab(state: EditorState, layer: Layer) {
     val linked = layer.scaleLinked
     var active by remember { mutableIntStateOf(0) }
     val (measured, box) = layerBox(state, layer)
-    val upright = measured?.sides?.upright == true
+    val percent = boxless(layer.kind, measured?.sides)
+    val upright = !percent && measured?.sides?.upright == true
     val (boxW, boxH) = box ?: (0f to 0f)
 
     fun stretch(factor: Float, isWidth: Boolean, key: Any? = null) = state.editSelected(key) { l ->
@@ -422,10 +444,15 @@ private fun SizeTab(state: EditorState, layer: Layer) {
         val s = l.scale
         l.withTransform("scale", if (first || linked) fromZero ?: (drag[0] * factor) else s[0], if (!first || linked) fromZero ?: (drag[1] * factor) else s[1])
     }
-    val widthLabel = stringResource(R.string.transform_width)
-    val heightLabel = stringResource(R.string.transform_height)
+    val widthLabel = stringResource(R.string.transform_width).takeUnless { percent } ?: "X"
+    val heightLabel = stringResource(R.string.transform_height).takeUnless { percent } ?: "Y"
     fun openKeypad(isWidth: Boolean) {
         active = if (isWidth) 0 else 1
+        if (percent) {
+            val field = KeypadField(if (isWidth) widthLabel else heightLabel, layer.scale[if (isWidth) 0 else 1] * 100f, "%")
+            state.keypad = KeypadRequest(listOf(field), 0) { v -> state.editSelected { l -> typedScale(l.scale, isWidth, v[0] / 100f, linked).let { l.withTransform("scale", it[0], it[1]) } } }
+            return
+        }
         val old = if (isWidth) boxW else boxH
         if (box == null || !(old > 0f)) return
         val field = KeypadField(if (isWidth) widthLabel else heightLabel, old)
@@ -436,7 +463,7 @@ private fun SizeTab(state: EditorState, layer: Layer) {
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.align(Alignment.TopCenter).padding(top = 42.px)) {
             Row {
-                NumberBox(formatFixed(boxW, 1), colour(0), Modifier.width(177.px).height(70.px), onSelect = { active = 0 }, once = true) { openKeypad(true) }
+                NumberBox(if (percent) percentText(layer.scale[0]) else formatFixed(boxW, 1), colour(0), Modifier.width(177.px).height(70.px), onSelect = { active = 0 }, once = true) { openKeypad(true) }
                 Spacer(Modifier.width(14.px))
                 Box(
                     Modifier.size(70.px).clip(PanelShape).background(Am.Inactive).clickable { state.editSelected { it.withScaleLinked(!it.scaleLinked) } },
@@ -446,7 +473,7 @@ private fun SizeTab(state: EditorState, layer: Layer) {
                     HoldName(stringResource(R.string.a11y_keep_proportions))
                 }
                 Spacer(Modifier.width(14.px))
-                NumberBox(formatFixed(boxH, 1), colour(1), Modifier.width(177.px).height(70.px), onSelect = { active = 1 }, once = true) { openKeypad(false) }
+                NumberBox(if (percent) percentText(layer.scale[1]) else formatFixed(boxH, 1), colour(1), Modifier.width(177.px).height(70.px), onSelect = { active = 1 }, once = true) { openKeypad(false) }
             }
             Row(Modifier.height(23.px)) {
                 Caption(widthLabel, Modifier.width(177.px).fillMaxHeight())

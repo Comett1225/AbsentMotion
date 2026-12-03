@@ -36,12 +36,6 @@ fun cameraFovScaled(fov: Float, factor: Float): Float =
 
 fun Layer.withCameraFrameScaled(factor: Float): Layer = withCameraFov(cameraFovScaled(cameraFov, factor))
 
-fun Layer.cameraGesture(dx: Float, dy: Float, zoom: Float): Layer {
-    val at = location
-    val moved = if (dx != 0f || dy != 0f) withTransform("location", at[0] + dx, at[1] + dy, at[2]) else this
-    return if (zoom != 1f) moved.withCameraFrameScaled(zoom) else moved
-}
-
 val Scene.defaultCameraId: Long? get() = layers.firstOrNull { it.kind == "camera" && !it.hidden }?.id
 
 enum class CameraMove(val id: String, @StringRes val label: Int) {
@@ -58,6 +52,15 @@ private data class Pose(val x: Float, val y: Float, val z: Float, val turn: Floa
 private const val EDGE = 1e-4f
 
 private fun smooth(u: Float): Float = u * u * (3 - 2 * u)
+
+private fun Pose.facing(): FloatArray {
+    val r = Math.toRadians(turn.toDouble())
+    val tx = Math.toRadians(tiltX.toDouble())
+    val ty = Math.toRadians(tiltY.toDouble())
+    val fx = -cos(tx) * sin(ty)
+    val fy = sin(tx)
+    return floatArrayOf((fx * cos(r) - fy * sin(r)).toFloat(), (fx * sin(r) + fy * cos(r)).toFloat(), (cos(tx) * cos(ty)).toFloat())
+}
 
 fun Scene.cameraMoveSpan(id: Long, fromMs: Int, ms: Int): Pair<Int, Int>? {
     val camera = layer(id)?.takeIf { it.kind == "camera" } ?: return null
@@ -89,14 +92,16 @@ internal fun Layer.withCameraMove(move: CameraMove, fromMs: Int, toMs: Int, clea
         CameraMove.Pan -> listOf(0f to start, 1f to start.copy(x = start.x + 0.5f * frameWidth))
         CameraMove.Orbit -> {
             val r = 0.12f * frameWidth
+            val ahead = start.facing()
+            val look = floatArrayOf(start.x + distance * ahead[0], start.y + distance * ahead[1], start.z + distance * ahead[2])
             List(17) { i ->
                 val u = i / 16f
                 val a = 2 * PI.toFloat() * smooth(u)
                 val swing = 0.35f * sin(a)
-                u to if (i % 16 == 0) start else if (depthOrder) start.copy(
-                    x = start.x + distance * sin(swing), z = start.z + distance * (1 - cos(swing)),
-                    tiltY = start.tiltY + Math.toDegrees(swing.toDouble()).toFloat(),
-                ) else start.copy(x = start.x + r * sin(a), y = start.y - r + r * cos(a))
+                u to if (i % 16 == 0) start else if (depthOrder) start.copy(tiltY = start.tiltY + Math.toDegrees(swing.toDouble()).toFloat()).let { turned ->
+                    val facing = turned.facing()
+                    turned.copy(x = look[0] - distance * facing[0], y = look[1] - distance * facing[1], z = look[2] - distance * facing[2])
+                } else start.copy(x = start.x + r * sin(a), y = start.y - r + r * cos(a))
             }
         }
         CameraMove.DollyZoom -> {

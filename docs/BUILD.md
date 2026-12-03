@@ -162,7 +162,14 @@ Outputs: `android/build/outputs/apk/<flavour>/<type>/app-<flavour>-<type>.apk`, 
   1 x 1 pbuffer, window surfaces for the preview and the encoder, `eglPresentationTimeANDROID` for export timestamps, and
   `SkSurfaces::WrapAndroidHardwareBuffer` for encoder buffers). Video frames on OpenGL go through `gl_yuv.cpp` when the driver has
   `GL_EXT_YUV_target`: it samples the raw Y, Cb and Cr and converts them with the stream's own matrix and range, as the Vulkan path does, because some
-  drivers (Adreno 610) read full-range BT.709 as limited range; without the extension the driver converts the frame. `EngineThread.startEngine` tries the preferred back end first and the other second, and
+  drivers (Adreno 610) read full-range BT.709 as limited range; without the extension the driver converts the frame. Before it draws it unbinds the
+  sampler object on texture unit 0 and clears the instancing divisor of attribute 0, which Skia leaves behind (a mipmapped sampler from a
+  zoomed-out picture makes the external texture incomplete, and the frame comes out solid green), and when the driver refuses the frame's
+  EGLImage it returns nothing so Skia's own import draws the frame. On Vulkan the cached imported frames are handed back to the decoder
+  (`VK_QUEUE_FAMILY_FOREIGN_EXT`, layout kept) after each copy, so the next use of the same buffer keeps its layout instead of starting again from
+  `UNDEFINED`. Debug builds run both checks on the device with `--ez framecheck true` (log tag `AMFrames`: poisoned GL state, colours against the
+  BT.709 values written into a YUV buffer, and the layout and queue of reused Vulkan frames); `--ei yuvpoison <bits>` keeps the poisoned state on
+  for the whole run (1 mipmapped sampler, 2 mirrored wrap, 4 border wrap, 8 attribute divisor, 16 refused EGLImage). `EngineThread.startEngine` tries the preferred back end first and the other second, and
   the setting restarts the engine through the same path as GPU-loss recovery. Optical flow, Smooth, motion blur and Datamosh take a `GpuContext`
   (`interpolation.h`) and run on either back end. On OpenGL `Tier.openGl` locks AI Smooth, AI Enhance, AI background removal 2.0 and Optical flow
   High ("Needs a phone with Vulkan graphics"), and the AI models run on the CPU. Debug builds take `--ez gl true` on the launch intent to force OpenGL
@@ -300,7 +307,7 @@ when only the native library changed. `linux/distro_check.sh` (needs Docker) ins
 and checks that it renders, exports and starts there.
 
 **Start-up class archive.** The Java runtime that Compose links in has no class-data-sharing archive,
-so `createRuntimeImage` makes one in the runtime image itself, which `createDistributable`, `packageMsi` and `packageDeb`
+so `createRuntimeImage` makes one in the runtime image itself, which `createDistributable` and `packageDeb`
 all copy: it copies the build JDK's `java` launcher into the image for a moment, runs it with the app's GC options and
 `-Xshare:dump`, which writes `classes_nocoops.jsa` (the name the JVM looks for with ZGC) next to the runtime's
 `libjvm`/`jvm.dll`, then removes the launcher again; the log line `start-up archive: ...` shows its size. On top of that
@@ -339,7 +346,7 @@ restart. It saves the open project, closes, replaces itself and opens again. Not
 | System | Installed by | What the update installs | How it is applied |
 |---|---|---|---|
 | Windows | the setup (`-windows-x64-setup.exe`) | `AbsentMotion-<v>-windows-x64.ampack` | a copy of the installed `AbsentMotionSetup.exe` runs with `--update`: it unpacks and checks the new version next to the app, waits for the app to close, swaps the folders and opens the app again (`windows/README.md`) |
-| Windows, installed from an MSI (5.4.3 and older) | per-user MSI | from 5.3: `AbsentMotion-<v>-windows-x64-setup.exe`; 5.0.3 to 5.2.3: `AbsentMotion-<v>-windows-x64.msi` | from 5.3 the downloaded setup runs with `--update` and moves the install off Windows Installer; 5.0.3 to 5.2.3 run a hidden PowerShell script with `msiexec /i ... INSTALLDIR=<current folder> /passive /norestart`, which is why a release still carries the MSI |
+| Windows, installed from an MSI (5.4.3 and older) | per-user MSI | from 5.3: `AbsentMotion-<v>-windows-x64-setup.exe`; 5.0.3 to 5.2.3: none, releases no longer carry an MSI | from 5.3 the downloaded setup runs with `--update` and moves the install off Windows Installer; 5.0.3 to 5.2.3 download the setup and open it, and the setup takes over the MSI install |
 | macOS | DMG, app in a user-writable folder | `AbsentMotion-<v>-macos-<arch>-update.zip` (the signed `.app`, made with `ditto -c -k --keepParent`) | the app is unpacked next to the installed one, checked with `codesign --verify`, then a shell script swaps the folders and runs `open` |
 | Linux, user install (`install.sh`) | `.tar.gz` | `AbsentMotion-<v>-linux-<arch>.tar.gz` | the folder `~/.local/opt/absentmotion` is swapped and `install.sh` refreshes the menu entry |
 | Linux AppImage | `.AppImage` | `AbsentMotion-<v>-linux-<arch>.AppImage` | the file is replaced in place |
@@ -363,7 +370,7 @@ java tools/UpdateSign.java manifest <version> <min-updater> <private-key-file> <
 java tools/UpdateSign.java verify <out-dir>/update-manifest.json <out-dir>/update-manifest.json.sig <public-key-file>
 ```
 
-Run `manifest` last, after every desktop file of the release is final (the Windows setup, `.ampack` and MSI, both macOS update zips and both DMGs, the `.deb`s,
+Run `manifest` last, after every desktop file of the release is final (the Windows setup and `.ampack`, both macOS update zips and both DMGs, the `.deb`s,
 AppImages and tarballs; a file that is missing from the list cannot be downloaded by the app), and upload both output files with the release. Key rotation: ship an app with both public keys in `UPDATE_KEYS`,
 sign with the new key once most users have it.
 

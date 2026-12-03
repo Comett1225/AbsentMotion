@@ -10076,11 +10076,54 @@
    }
   },
   "brokenglass": {
-   "description": "Lässt das Bild wie eine Glasscheibe zerspringen, die nahe der Mitte getroffen wurde: Risse laufen vom Aufprallpunkt aus, und jede Scherbe wird etwas verschoben und gedreht. Splitter legt fest, in wie viele Stücke es zerbricht und wie weit sie sich bewegen.",
+   "description": "Lässt das Bild wie eine Glasscheibe zerspringen, die am Aufprallpunkt getroffen wird: Von dort laufen Risse aus, dann lösen sich die Scherben und fliegen auseinander, drehen sich dabei in 3D und fallen. Animiere Fortschritt von 0 auf 100 %, um von ganzem Glas zu fliegenden Teilen zu kommen. Gespeicherte Projekte behalten den klassischen Look.",
    "name": "Zerbrochenes Glas",
    "params": {
+    "crackBright": {
+     "label": "Risshelligkeit"
+    },
+    "crackWidth": {
+     "label": "Rissbreite"
+    },
+    "cracks": {
+     "label": "Risslinien"
+    },
     "debris": {
      "label": "Splitter"
+    },
+    "edges": {
+     "label": "Kantenglanz"
+    },
+    "force": {
+     "label": "Kraft"
+    },
+    "gravity": {
+     "label": "Schwerkraft"
+    },
+    "impact": {
+     "label": "Aufprallpunkt"
+    },
+    "pieces": {
+     "label": "Teile"
+    },
+    "progress": {
+     "label": "Fortschritt"
+    },
+    "seed": {
+     "label": "Zufallswert"
+    },
+    "spin": {
+     "label": "Drehung"
+    },
+    "style": {
+     "label": "Stil",
+     "options": [
+      "Klassisch",
+      "Zersplittern"
+     ]
+    },
+    "tilt": {
+     "label": "3D-Neigung"
     }
    }
   },

@@ -251,7 +251,7 @@ internal fun LayerMenu(state: EditorState, onDismiss: () -> Unit) {
             }
             if (!MultiSelect.active) {
                 val proxied = rememberProxied(video.uri)
-                MenuRow(stringResource(if (proxied) R.string.menu_remove_proxy else R.string.menu_create_proxy)) {
+                MenuRow(stringResource(if (proxied) R.string.menu_remove_proxy else R.string.menu_create_proxy), enabled = proxied || rememberProxyMakeable(video.uri)) {
                     toggleProxy(context, video.uri, proxied)
                     onDismiss()
                 }
@@ -401,6 +401,12 @@ internal fun rememberProxied(uri: String): Boolean {
     val revision by VideoProxies.revision.collectAsState()
     val ready by produceState(false, uri, revision) { value = withContext(Dispatchers.IO) { VideoProxies.has(context, uri) } }
     return ready || uri in making
+}
+
+@Composable
+internal fun rememberProxyMakeable(uri: String): Boolean {
+    val context = LocalContext.current
+    return produceState(true, uri) { value = withContext(Dispatchers.IO) { VideoProxies.makeable(context, uri) } }.value
 }
 
 internal fun toggleProxy(context: android.content.Context, uri: String, proxied: Boolean) =

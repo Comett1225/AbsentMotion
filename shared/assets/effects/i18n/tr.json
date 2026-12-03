@@ -10076,11 +10076,54 @@
    }
   },
   "brokenglass": {
-   "description": "Görüntüyü ortasına yakın yerden vurulmuş bir cam gibi parçalar: çatlaklar çarpma noktasından yayılır ve her parça biraz kayıp döner. Parçalar kaç parçaya ayrılacağını ve ne kadar uzağa gideceklerini belirler.",
+   "description": "Görüntüyü çarpma noktasından vurulmuş bir cam gibi kırar: çatlaklar oradan yayılır, sonra parçalar kopup savrulur, 3D dönerek düşer. Tam camdan uçuşan parçalara geçmek için İlerleme'yi 0'dan %100'e animasyonlayın. Kayıtlı projeler Klasik görünümü korur.",
    "name": "Kırık Cam",
    "params": {
+    "crackBright": {
+     "label": "Çatlak parlaklığı"
+    },
+    "crackWidth": {
+     "label": "Çatlak genişliği"
+    },
+    "cracks": {
+     "label": "Çatlak çizgileri"
+    },
     "debris": {
      "label": "Parçalar"
+    },
+    "edges": {
+     "label": "Kenar vurgusu"
+    },
+    "force": {
+     "label": "Kuvvet"
+    },
+    "gravity": {
+     "label": "Yerçekimi"
+    },
+    "impact": {
+     "label": "Çarpma noktası"
+    },
+    "pieces": {
+     "label": "Parçalar"
+    },
+    "progress": {
+     "label": "İlerleme"
+    },
+    "seed": {
+     "label": "Tohum"
+    },
+    "spin": {
+     "label": "Dönüş"
+    },
+    "style": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Parçalanma"
+     ]
+    },
+    "tilt": {
+     "label": "3D eğim"
     }
    }
   },

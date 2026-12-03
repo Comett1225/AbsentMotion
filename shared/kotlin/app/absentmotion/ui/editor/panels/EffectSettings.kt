@@ -169,6 +169,7 @@ private fun EffectRow(state: EditorState, layer: Layer, instance: XmlNode, defin
             Text(param.label, Modifier.weight(1f), color = Am.OnDark, fontSize = 14.sp)
             PanelSwitch(raw == "true") { if (enabled) set(param, it.toString(), false) }
         }
+        "wheel" -> EffectWheel(state, param, raw, enabled, active == param, keyed, { select(param) }) { text, gesture -> set(param, text, gesture) }
         "color" -> key(layer.id, state.effectIndex, param.id) { EffectColor(state, layer.id, state.effectIndex, param, raw, enabled, active == param, keyed, { select(param) }) { text, gesture -> set(param, text, gesture) } }
         "choice" -> if (definition.key == "textblips" && param.id == "voice") BlipVoice(state, param, raw, instance["src"] != null, enabled) { set(param, it, false) }
             else EffectChoice(param, raw, enabled, definition.key) { set(param, it, false) }
@@ -231,6 +232,7 @@ private fun sectionTitle(key: String): String = when (key) {
     "back" -> stringResource(R.string.effect_section_back)
     "colorblend" -> stringResource(R.string.effect_section_colorblend)
     "randomization" -> stringResource(R.string.effect_section_randomization)
+    "advanced" -> stringResource(R.string.shape_param_advanced)
     else -> key
 }
 
@@ -336,6 +338,56 @@ internal fun EffectNumbers(state: EditorState, param: EffectParam, raw: String, 
                     Text(if (i == 0) "X:" else "Y:", Modifier.padding(end = 5.dp), color = Am.Caption, fontSize = deskSp(10f))
                     ValueBox(formatFixed(value * factor, decimals), i == component, active && i == component, Modifier.width(55.dp).fillMaxHeight(), 5.5f, enabled, { type(i) }) { type(i) }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun EffectWheel(state: EditorState, param: EffectParam, raw: String, enabled: Boolean, active: Boolean, keyed: Boolean,
+                         select: () -> Unit, set: (String, Boolean) -> Unit) {
+    fun parts(text: String) = text.split(',').map { it.trim().finiteFloat() ?: 0f }.let { v -> List(3) { v.getOrElse(it) { 0f } } }
+    val values = parts(raw)
+    val defaults = parts(param.default)
+    val latest by rememberUpdatedState(values)
+    fun store(hue: Float, amount: Float, bias: Float, gesture: Boolean) =
+        set(formatFloats(floatArrayOf(((hue % 360f) + 360f) % 360f, amount.coerceIn(0f, 1f), bias.coerceIn(-1f, 1f))), gesture)
+    fun keypad(index: Int) {
+        select()
+        state.keypad = KeypadRequest(listOf(KeypadField(param.label, values[0], "\u00BA", 0f, 360f), KeypadField(param.label, values[1] * 100f, "%", 0f, 100f),
+            KeypadField(param.label, values[2] * 100f, "%", -100f, 100f)), index) { next -> store(next[0], next[1] / 100f, next[2] / 100f, false) }
+    }
+    val disc = if (deskLayout) 88.dp else 96.dp
+    val half = with(LocalDensity.current) { disc.toPx() } / 2f
+    Row(Modifier.fillMaxWidth().height(disc + 8.dp).padding(3.dp).alpha(if (enabled) 1f else 0.35f), verticalAlignment = Alignment.CenterVertically) {
+        PropertyLabel(param.label, active, enabled, Modifier.width(75.dp).height(45.dp).keyframeMark(keyed), select)
+        Box(Modifier.padding(horizontal = 6.dp).size(disc)) {
+            Canvas(Modifier.fillMaxSize().semantics { contentDescription = param.label }) {
+                val centre = Offset(size.width / 2f, size.height / 2f)
+                val radius = size.minDimension / 2f
+                val hues = List(13) { Color(app.absentmotion.platform.Color.HSVToColor(floatArrayOf(it * 30f % 360f, 1f, 1f))) }
+                drawCircle(androidx.compose.ui.graphics.Brush.sweepGradient(hues, centre), radius, centre)
+                drawCircle(androidx.compose.ui.graphics.Brush.radialGradient(listOf(Color.White, Color.White.copy(alpha = 0f)), centre, radius), radius, centre)
+                drawCircle(Color(0x66000000), radius, centre, style = androidx.compose.ui.graphics.drawscope.Stroke(1.dp.toPx()))
+                val angle = Math.toRadians(values[0].toDouble())
+                val dot = centre + Offset(cos(angle).toFloat(), sin(angle).toFloat()) * (values[1].coerceIn(0f, 1f) * radius)
+                drawCircle(Color.Black, 7.dp.toPx(), dot)
+                drawCircle(if (active) Am.Accent else Color.White, 5.5.dp.toPx(), dot)
+            }
+            if (enabled) DragArea(Modifier.fillMaxSize(), state::endGesture) { p ->
+                select()
+                val dx = p.x - half
+                val dy = p.y - half
+                store(Math.toDegrees(atan2(dy, dx).toDouble()).toFloat(), hypot(dx, dy) / half, latest[2], true)
+            }
+        }
+        Column(Modifier.weight(1f).fillMaxHeight(), Arrangement.SpaceEvenly) {
+            EffectSlider(values[2], -1f to 1f, defaults[2], enabled, select, { store(latest[0], latest[1], it, true) }, state::endGesture,
+                Modifier.fillMaxWidth().height(36.dp))
+            Row(Modifier.fillMaxWidth().height(30.dp), Arrangement.spacedBy(3.dp)) {
+                ValueBox(formatFixed(values[0], 0) + "\u00BA", false, active, Modifier.weight(1f).fillMaxHeight(), 5.5f, enabled, select) { keypad(0) }
+                ValueBox(formatFixed(values[1] * 100f, 0) + "%", false, active, Modifier.weight(1f).fillMaxHeight(), 5.5f, enabled, select) { keypad(1) }
+                ValueBox(formatFixed(values[2] * 100f, 0) + "%", false, active, Modifier.weight(1f).fillMaxHeight(), 5.5f, enabled, select) { keypad(2) }
             }
         }
     }

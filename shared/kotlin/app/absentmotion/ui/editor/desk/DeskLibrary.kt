@@ -21,6 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -150,7 +151,7 @@ internal fun DeskGrid(modifier: Modifier, top: Any? = null, content: LazyGridSco
 }
 
 @Composable
-internal fun DeskTile(state: EditorState, label: String, picture: @Composable () -> Unit, reveal: (() -> Unit)? = null, direct: Boolean = true, detail: String? = null, remove: DeskRemove? = null, target: String? = null, add: () -> Unit) {
+internal fun DeskTile(state: EditorState, label: String, picture: @Composable () -> Unit, reveal: (() -> Unit)? = null, direct: Boolean = true, detail: String? = null, remove: DeskRemove? = null, target: String? = null, enabled: Boolean = true, add: () -> Unit) {
     val source = remember { MutableInteractionSource() }
     val hovered by source.collectIsHoveredAsState()
     if (remove != null && app.absentmotion.platform.PlatformFeatures.desktop) {
@@ -162,8 +163,8 @@ internal fun DeskTile(state: EditorState, label: String, picture: @Composable ()
     }
     val body: @Composable () -> Unit = {
         Column(
-            Modifier.fillMaxWidth().tutorialTarget(target).tutorialGuard().clip(RoundedCornerShape(8.dp)).background(if (hovered) Am.Button else Am.Field).hoverable(source).pointerHoverIcon(PointerIcon.Hand)
-                .then(if (direct) Modifier.deskDrag(state, label, add, picture) else Modifier).clickable(onClick = add).padding(6.dp),
+            Modifier.fillMaxWidth().tutorialTarget(target).tutorialGuard().alpha(if (enabled) 1f else 0.4f).clip(RoundedCornerShape(8.dp)).background(if (hovered && enabled) Am.Button else Am.Field).hoverable(source)
+                .then(if (enabled) Modifier.pointerHoverIcon(PointerIcon.Hand) else Modifier).then(if (direct && enabled) Modifier.deskDrag(state, label, add, picture) else Modifier).clickable(enabled = enabled, onClick = add).padding(6.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(4.dp)), Alignment.Center) { picture() }
@@ -173,7 +174,7 @@ internal fun DeskTile(state: EditorState, label: String, picture: @Composable ()
             }
         }
     }
-    DeskTip(if (detail != null) "$label · $detail" else label) { if (direct) DeskContext(add, reveal, remove) { body() } else body() }
+    DeskTip(if (detail != null) "$label · $detail" else label) { if (direct && enabled) DeskContext(add, reveal, remove) { body() } else body() }
 }
 
 @Composable
@@ -193,8 +194,8 @@ internal fun DeskToolRow(icon: ImageVector, title: String, description: String, 
 }
 
 @Composable
-internal fun DeskIconTile(state: EditorState, label: String, icon: ImageVector, direct: Boolean = true, target: String? = null, add: () -> Unit) {
-    DeskTile(state, label, { Icon(icon, null, Modifier.size(36.dp), tint = Am.OnDark) }, direct = direct, target = target, add = add)
+internal fun DeskIconTile(state: EditorState, label: String, icon: ImageVector, direct: Boolean = true, target: String? = null, enabled: Boolean = true, add: () -> Unit) {
+    DeskTile(state, label, { Icon(icon, null, Modifier.size(36.dp), tint = Am.OnDark) }, direct = direct, target = target, enabled = enabled, add = add)
 }
 
 @Composable
@@ -266,7 +267,7 @@ internal fun DeskObjects(state: EditorState) {
         }
         DeskElementPicker(state)
     } else DeskGrid(Modifier.fillMaxSize()) {
-        item { DeskIconTile(state, stringResource(R.string.camera), PanelIcons.Camera) { state.addCamera() } }
+        item { DeskIconTile(state, stringResource(R.string.camera), PanelIcons.Camera, enabled = !state.inGroup) { state.addCamera() } }
         item { DeskIconTile(state, stringResource(R.string.light_layer), PanelIcons.Brightness) { state.addLight() } }
         item { DeskIconTile(state, stringResource(R.string.structure_null), ChromeIcons.NullObject) { state.addNull() } }
         item { DeskIconTile(state, stringResource(R.string.structure_empty_group), SelectionIcons.Group) { state.addEmptyGroup() } }

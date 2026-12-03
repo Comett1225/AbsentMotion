@@ -364,6 +364,7 @@ private fun CameraBody(ui: CameraUi, aspect: Float, mic: Boolean, askMic: () -> 
                         if (discard) {
                             if (uri != Uri.EMPTY) runCatching { context.contentResolver.delete(uri, null, null) }
                             ui.busy = false
+                            if (!ui.closed) onClose()
                         }
                         else if (uri != Uri.EMPTY && event.error in KeptVideo) { ui.busy = true; if (!ui.closed) onCaptured(uri, true) }
                         else {

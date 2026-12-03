@@ -15,7 +15,7 @@ namespace am {
 namespace {
 
 constexpr float kWidth = 560.f;
-constexpr float kHeight = 340.f;
+constexpr float kHeight = 360.f;
 constexpr float kPad = 40.f;
 constexpr UINT_PTR kTimer = 1;
 constexpr wchar_t kClass[] = L"AbsentMotionSetupWindow";
@@ -46,6 +46,13 @@ std::wstring Family(IDWriteFactory* f) {
     return name;
 }
 
+void DarkMenus() {
+    HMODULE ux = LoadLibraryExW(L"uxtheme.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
+    if (!ux) return;
+    using Mode = int(WINAPI*)(int);
+    if (Mode set = reinterpret_cast<Mode>(reinterpret_cast<void*>(GetProcAddress(ux, MAKEINTRESOURCEA(135))))) set(2);
+}
+
 class Window {
 public:
     explicit Window(Shared& s) : s_(s) {}
@@ -64,12 +71,17 @@ public:
         Drop(detailFont_);
         Drop(buttonFont_);
         Drop(percentFont_);
+        Drop(fieldFont_);
+        Drop(pathFont_);
+        Drop(smallFont_);
+        Drop(endFont_);
         Drop(write_);
         Drop(factory_);
     }
 
     int Run(HINSTANCE instance) {
         if (!Resources()) return 1;
+        DarkMenus();
         WNDCLASSEXW wc{sizeof wc};
         wc.style = CS_HREDRAW | CS_VREDRAW;
         wc.lpfnWndProc = Proc;
@@ -81,7 +93,7 @@ public:
         RegisterClassExW(&wc);
         taskbarCreated_ = RegisterWindowMessageW(L"TaskbarButtonCreated");
         CreateWindowExW(WS_EX_APPWINDOW, kClass, s_.title.c_str(), WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_THICKFRAME, CW_USEDEFAULT,
-                        CW_USEDEFAULT, 560, 340, nullptr, nullptr, instance, this);
+                        CW_USEDEFAULT, (int)kWidth, (int)kHeight, nullptr, nullptr, instance, this);
         if (!hwnd_) return 1;
         BOOL dark = TRUE;
         DwmSetWindowAttribute(hwnd_, 20, &dark, sizeof dark);
@@ -157,12 +169,12 @@ private:
             hover_ = Hit(Dip(GET_X_LPARAM(l)), Dip(GET_Y_LPARAM(l)));
             TRACKMOUSEEVENT t{sizeof t, TME_LEAVE, hwnd_, 0};
             TrackMouseEvent(&t);
-            SetCursor(LoadCursorW(nullptr, hover_ > 1 ? IDC_HAND : IDC_ARROW));
+            SetCursor(LoadCursorW(nullptr, hover_ > 1 && hover_ < 6 ? IDC_HAND : IDC_ARROW));
             return 0;
         }
         case WM_SETCURSOR:
             if (LOWORD(l) == HTCLIENT) {
-                SetCursor(LoadCursorW(nullptr, hover_ > 1 ? IDC_HAND : IDC_ARROW));
+                SetCursor(LoadCursorW(nullptr, hover_ > 1 && hover_ < 6 ? IDC_HAND : IDC_ARROW));
                 return TRUE;
             }
             break;
@@ -183,6 +195,7 @@ private:
         case WM_KEYDOWN:
             if (w == VK_RETURN && !screen_.primary.empty()) Press(2);
             if (w == VK_ESCAPE) Press(1);
+            if ((w == VK_SPACE || w == VK_F4) && screen_.kind != Kind::Plain) Press(4);
             return 0;
         case WM_CLOSE:
             Press(1);
@@ -212,24 +225,65 @@ private:
 
     int Hit(float x, float y) const {
         if (screen_.closable && Inside(close_, x, y)) return 1;
-        if (!screen_.primary.empty() && Inside(primary_, x, y)) return 2;
+        if (!screen_.primary.empty() && Inside(primary_, x, y)) return screen_.primaryOff ? 6 : 2;
         if (!screen_.secondary.empty() && Inside(secondary_, x, y)) return 3;
+        if (screen_.kind != Kind::Plain && Inside(field_, x, y)) return 4;
+        if (screen_.kind == Kind::Folder && Inside(browse_, x, y)) return 5;
         return 0;
     }
 
     void Press(int id) {
         if (id == 1 && screen_.closable) s_.RequestClose();
-        if (id == 2 && !screen_.primary.empty()) s_.Choose(1);
+        if (id == 2 && !screen_.primary.empty() && !screen_.primaryOff) s_.Choose(1);
         if (id == 3 && !screen_.secondary.empty()) s_.Choose(2);
+        if (id == 4 && screen_.kind == Kind::Language) LanguageMenu();
+        if ((id == 4 || id == 5) && screen_.kind == Kind::Folder) s_.Choose(4);
     }
 
-    bool Resources() {
-        if (FAILED(D2D1CreateFactory(D2D1_FACTORY_TYPE_SINGLE_THREADED, &factory_))) return false;
-        if (FAILED(DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED, __uuidof(IDWriteFactory), reinterpret_cast<IUnknown**>(&write_)))) return false;
-        std::wstring family = Family(write_);
-        auto font = [&](IDWriteTextFormat** out, float size, DWRITE_FONT_WEIGHT weight, DWRITE_TEXT_ALIGNMENT align) {
-            write_->CreateTextFormat(family.c_str(), nullptr, weight, DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL, size, L"en-us", out);
-            if (*out) (*out)->SetTextAlignment(align);
+    void LanguageMenu() {
+        HMENU menu = CreatePopupMenu();
+        if (!menu) return;
+        for (int i = 0; i < kLanguageCount; ++i) AppendMenuW(menu, MF_STRING | (i == lang_ ? MF_CHECKED : 0), (UINT_PTR)i + 1, kLanguages[i].name);
+        POINT p{(LONG)std::lround((rtl_ ? field_.right : field_.left) * (float)dpi_ / 96.f), (LONG)std::lround(field_.bottom * (float)dpi_ / 96.f)};
+        ClientToScreen(hwnd_, &p);
+        const UINT flags = TPM_RETURNCMD | TPM_NONOTIFY | TPM_TOPALIGN | (rtl_ ? TPM_RIGHTALIGN | TPM_LAYOUTRTL : TPM_LEFTALIGN);
+        const int pick = (int)TrackPopupMenuEx(menu, flags, p.x, p.y, hwnd_, nullptr);
+        DestroyMenu(menu);
+        if (pick > 0) s_.Choose(100 + pick - 1);
+    }
+
+    D2D1_RECT_F M(float l, float t, float r, float b) const { return rtl_ ? D2D1::RectF(kWidth - r, t, kWidth - l, b) : D2D1::RectF(l, t, r, b); }
+
+    float Measure(const std::wstring& t) {
+        IDWriteTextLayout* l = nullptr;
+        float w = 0;
+        if (!t.empty() && buttonFont_ && SUCCEEDED(write_->CreateTextLayout(t.c_str(), (UINT32)t.size(), buttonFont_, 1000.f, 40.f, &l))) {
+            DWRITE_TEXT_METRICS m{};
+            if (SUCCEEDED(l->GetMetrics(&m))) w = m.widthIncludingTrailingWhitespace;
+            l->Release();
+        }
+        return std::ceil(w);
+    }
+
+    void Layout() {
+        const float top = kHeight - 70.f, bottom = kHeight - 32.f;
+        const float pw = std::max(132.f, Measure(screen_.primary) + 36.f), sw = std::max(112.f, Measure(screen_.secondary) + 36.f);
+        const float pl = kWidth - kPad - pw, bw = std::max(100.f, Measure(screen_.browse) + 32.f);
+        close_ = M(kWidth - 46.f, 10.f, kWidth - 12.f, 44.f);
+        primary_ = M(pl, top, kWidth - kPad, bottom);
+        secondary_ = M(pl - 12.f - sw, top, pl - 12.f, bottom);
+        field_ = screen_.kind == Kind::Language ? M(kPad, 190.f, kPad + 280.f, 226.f) : M(kPad, 188.f, kWidth - kPad - bw - 12.f, 224.f);
+        browse_ = M(kWidth - kPad - bw, 188.f, kWidth - kPad, 224.f);
+    }
+
+    void Fonts() {
+        for (IDWriteTextFormat** f : {&titleFont_, &versionFont_, &headlineFont_, &detailFont_, &buttonFont_, &percentFont_, &fieldFont_, &pathFont_, &smallFont_, &endFont_}) Drop(*f);
+        const std::wstring family = Family(write_);
+        auto font = [&](IDWriteTextFormat** out, float size, DWRITE_FONT_WEIGHT weight, DWRITE_TEXT_ALIGNMENT align, bool ltr = false) {
+            write_->CreateTextFormat(family.c_str(), nullptr, weight, DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL, size, Lang().tag, out);
+            if (!*out) return;
+            (*out)->SetTextAlignment(align);
+            (*out)->SetReadingDirection(rtl_ && !ltr ? DWRITE_READING_DIRECTION_RIGHT_TO_LEFT : DWRITE_READING_DIRECTION_LEFT_TO_RIGHT);
         };
         font(&titleFont_, 26.f, DWRITE_FONT_WEIGHT_SEMI_BOLD, DWRITE_TEXT_ALIGNMENT_LEADING);
         font(&versionFont_, 13.5f, DWRITE_FONT_WEIGHT_NORMAL, DWRITE_TEXT_ALIGNMENT_LEADING);
@@ -237,7 +291,28 @@ private:
         font(&detailFont_, 14.f, DWRITE_FONT_WEIGHT_NORMAL, DWRITE_TEXT_ALIGNMENT_LEADING);
         font(&buttonFont_, 14.f, DWRITE_FONT_WEIGHT_SEMI_BOLD, DWRITE_TEXT_ALIGNMENT_CENTER);
         font(&percentFont_, 20.f, DWRITE_FONT_WEIGHT_SEMI_BOLD, DWRITE_TEXT_ALIGNMENT_TRAILING);
-        if (buttonFont_) buttonFont_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+        font(&fieldFont_, 14.f, DWRITE_FONT_WEIGHT_NORMAL, DWRITE_TEXT_ALIGNMENT_LEADING);
+        font(&pathFont_, 13.f, DWRITE_FONT_WEIGHT_NORMAL, DWRITE_TEXT_ALIGNMENT_LEADING, true);
+        font(&smallFont_, 13.f, DWRITE_FONT_WEIGHT_NORMAL, DWRITE_TEXT_ALIGNMENT_LEADING);
+        font(&endFont_, 14.f, DWRITE_FONT_WEIGHT_NORMAL, DWRITE_TEXT_ALIGNMENT_TRAILING);
+        for (IDWriteTextFormat* f : {buttonFont_, fieldFont_, pathFont_})
+            if (f) f->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+        const DWRITE_TRIMMING trim{DWRITE_TRIMMING_GRANULARITY_CHARACTER, 0, 0};
+        for (IDWriteTextFormat* f : {headlineFont_, fieldFont_, pathFont_, endFont_}) {
+            IDWriteInlineObject* dots = nullptr;
+            if (!f || FAILED(write_->CreateEllipsisTrimmingSign(f, &dots))) continue;
+            f->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
+            f->SetTrimming(&trim, dots);
+            dots->Release();
+        }
+    }
+
+    bool Resources() {
+        if (FAILED(D2D1CreateFactory(D2D1_FACTORY_TYPE_SINGLE_THREADED, &factory_))) return false;
+        if (FAILED(DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED, __uuidof(IDWriteFactory), reinterpret_cast<IUnknown**>(&write_)))) return false;
+        lang_ = g_lang;
+        rtl_ = Lang().rtl;
+        Fonts();
         D2D1_STROKE_STYLE_PROPERTIES sp = D2D1::StrokeStyleProperties(D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND, D2D1_LINE_JOIN_ROUND);
         factory_->CreateStrokeStyle(sp, nullptr, 0, &round_);
         if (SUCCEEDED(factory_->CreatePathGeometry(&arcs_))) {
@@ -255,9 +330,7 @@ private:
                 sink->Release();
             }
         }
-        close_ = D2D1::RectF(kWidth - 46.f, 10.f, kWidth - 12.f, 44.f);
-        primary_ = D2D1::RectF(kWidth - kPad - 132.f, kHeight - 70.f, kWidth - kPad, kHeight - 32.f);
-        secondary_ = D2D1::RectF(primary_.left - 124.f, primary_.top, primary_.left - 12.f, primary_.bottom);
+        Layout();
         return titleFont_ && headlineFont_ && detailFont_;
     }
 
@@ -298,6 +371,17 @@ private:
         double dt = std::min(0.1, std::chrono::duration<double>(now - last_).count());
         last_ = now;
         screen_ = s_.Current();
+        if (lang_ != g_lang.load()) {
+            lang_ = g_lang;
+            rtl_ = Lang().rtl;
+            Fonts();
+            laid_.clear();
+        }
+        const std::wstring laid = screen_.primary + L'\n' + screen_.secondary + L'\n' + screen_.browse + L'\n' + std::to_wstring((int)screen_.kind);
+        if (laid != laid_) {
+            laid_ = laid;
+            Layout();
+        }
         bool working = screen_.look == Look::Working;
         if (working) {
             spin_ = std::fmod(spin_ + dt * 210.0, 360.0);
@@ -346,13 +430,44 @@ private:
         target_->SetTransform(D2D1::Matrix3x2F::Identity());
     }
 
-    void Button(const D2D1_RECT_F& r, const std::wstring& label, bool primary, int id) {
-        bool hot = hover_ == id;
+    void Button(const D2D1_RECT_F& r, const std::wstring& label, bool primary, int id, bool off = false) {
+        bool hot = hover_ == id && !off;
         bool down = pressed_ == id && hot;
         uint32_t fill = primary ? (down ? 0xE64A2A : (hot ? 0xFF6D4C : 0xFF5A36)) : (down ? 0x23262D : (hot ? 0x343842 : 0x2A2D35));
-        brush_->SetColor(Color(fill));
+        brush_->SetColor(Color(fill, off ? 0.4f : 1.f));
         target_->FillRoundedRectangle(D2D1::RoundedRect(r, 8.f, 8.f), brush_);
-        Text(label, buttonFont_, r, primary ? 0xFFFFFF : 0xE6E8EC);
+        Text(label, buttonFont_, r, primary ? 0xFFFFFF : 0xE6E8EC, off ? 0.45f : 1.f);
+    }
+
+    void Field(const std::wstring& text, IDWriteTextFormat* f, bool chevron) {
+        brush_->SetColor(Color(0x1A1D23));
+        target_->FillRoundedRectangle(D2D1::RoundedRect(field_, 6.f, 6.f), brush_);
+        brush_->SetColor(Color(hover_ == 4 ? 0x4A4F5B : 0x30343D));
+        D2D1_RECT_F edge = D2D1::RectF(field_.left + 0.5f, field_.top + 0.5f, field_.right - 0.5f, field_.bottom - 0.5f);
+        target_->DrawRoundedRectangle(D2D1::RoundedRect(edge, 6.f, 6.f), brush_, 1.f);
+        D2D1_RECT_F t = D2D1::RectF(field_.left + 12.f, field_.top, field_.right - 12.f, field_.bottom);
+        if (chevron) (rtl_ ? t.left : t.right) += rtl_ ? 22.f : -22.f;
+        Text(text, f, t, 0xE6E8EC);
+        if (!chevron) return;
+        const float cx = rtl_ ? field_.left + 18.f : field_.right - 18.f, cy = (field_.top + field_.bottom) / 2.f;
+        brush_->SetColor(Color(0xA3A9B4));
+        target_->DrawLine(D2D1::Point2F(cx - 5.f, cy - 2.5f), D2D1::Point2F(cx, cy + 2.5f), brush_, 1.5f, round_);
+        target_->DrawLine(D2D1::Point2F(cx, cy + 2.5f), D2D1::Point2F(cx + 5.f, cy - 2.5f), brush_, 1.5f, round_);
+    }
+
+    void Meter() {
+        const float w = kWidth - 2.f * kPad, used = (float)std::clamp(screen_.used, 0.0, 1.0) * w;
+        const float need = std::min(w - used, std::max(6.f, (float)std::clamp(screen_.need, 0.0, 1.0) * w));
+        brush_->SetColor(Color(0x262931));
+        target_->FillRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(kPad, 262.f, kWidth - kPad, 268.f), 3.f, 3.f), brush_);
+        if (used > 1.f) {
+            brush_->SetColor(Color(0x4A4F5B));
+            target_->FillRoundedRectangle(D2D1::RoundedRect(M(kPad, 262.f, kPad + used, 268.f), 3.f, 3.f), brush_);
+        }
+        if (need > 0.f) {
+            brush_->SetColor(Color(0xFF5A36));
+            target_->FillRectangle(M(kPad + used, 262.f, kPad + used + need, 268.f), brush_);
+        }
     }
 
     void Paint() {
@@ -360,7 +475,10 @@ private:
         target_->BeginDraw();
         target_->SetTransform(D2D1::Matrix3x2F::Identity());
         target_->Clear(Color(0x121419));
-        if (glow_) target_->FillRectangle(D2D1::RectF(0, 0, kWidth, kHeight), glow_);
+        if (glow_) {
+            glow_->SetCenter(D2D1::Point2F(rtl_ ? kWidth - 90.f : 90.f, 50.f));
+            target_->FillRectangle(D2D1::RectF(0, 0, kWidth, kHeight), glow_);
+        }
         if (screen_.closable) {
             if (hover_ == 1) {
                 brush_->SetColor(Color(0xFFFFFF, 0.08f));
@@ -371,24 +489,35 @@ private:
             target_->DrawLine(D2D1::Point2F(cx - d, cy - d), D2D1::Point2F(cx + d, cy + d), brush_, 1.4f, round_);
             target_->DrawLine(D2D1::Point2F(cx + d, cy - d), D2D1::Point2F(cx - d, cy + d), brush_, 1.4f, round_);
         }
-        Logo(kPad, 40.f, 60.f);
-        Text(L"AbsentMotion", titleFont_, D2D1::RectF(kPad + 78.f, 40.f, kWidth - 60.f, 76.f), 0xF4F4F5);
-        Text(s_.version, versionFont_, D2D1::RectF(kPad + 79.f, 76.f, kWidth - 60.f, 100.f), 0x8B919C);
+        Logo(rtl_ ? kWidth - kPad - 60.f : kPad, 40.f, 60.f);
+        Text(L"AbsentMotion", titleFont_, M(kPad + 78.f, 40.f, kWidth - 60.f, 76.f), 0xF4F4F5);
+        Text(s_.version, versionFont_, M(kPad + 79.f, 76.f, kWidth - 60.f, 100.f), 0x8B919C);
         uint32_t headColor = screen_.look == Look::Failed ? 0xFF7B7B : 0xFFFFFF;
         bool bar = screen_.progress || screen_.look == Look::Done;
         float right = screen_.progress ? kWidth - kPad - 70.f : kWidth - kPad;
-        Text(screen_.headline, headlineFont_, D2D1::RectF(kPad, 150.f, right, 182.f), headColor);
+        Text(screen_.headline, headlineFont_, M(kPad, 150.f, right, 182.f), headColor);
         std::wstring detail = screen_.detail;
-        if (detail.empty() && screen_.progress && s_.Total() > 0) {
-            wchar_t b[96];
-            swprintf_s(b, L"%.0f MB of %.0f MB", (double)s_.Done() / 1048576.0, (double)s_.Total() / 1048576.0);
-            detail = b;
+        if (detail.empty() && screen_.progress && s_.Total() > 0) detail = Say(Id::Progress, {{L"done", SizeText(s_.Done())}, {L"total", SizeText(s_.Total())}});
+        if (screen_.kind == Kind::Plain) Text(detail, detailFont_, M(kPad, 184.f, kWidth - kPad, 236.f), 0xA3A9B4);
+        if (screen_.kind == Kind::Language) {
+            Field(screen_.field, fieldFont_, true);
+            Text(screen_.hint, smallFont_, M(kPad, 236.f, kWidth - kPad, 256.f), 0x8B919C);
         }
-        Text(detail, detailFont_, D2D1::RectF(kPad, 184.f, kWidth - kPad, bar ? 236.f : 264.f), 0xA3A9B4);
+        if (screen_.kind == Kind::Folder) {
+            Field(screen_.field, pathFont_, false);
+            Button(browse_, screen_.browse, false, 5);
+            if (!screen_.error.empty()) {
+                Text(screen_.error, smallFont_, M(kPad, 234.f, kWidth - kPad, 286.f), 0xFF7B7B);
+            } else {
+                Text(screen_.left, detailFont_, M(kPad, 234.f, kWidth / 2.f + 20.f, 254.f), 0xA3A9B4);
+                Text(screen_.right, endFont_, M(kWidth / 2.f - 20.f, 234.f, kWidth - kPad, 254.f), 0xA3A9B4);
+                if (screen_.used >= 0) Meter();
+            }
+        }
         if (screen_.progress) {
             wchar_t pct[16];
             swprintf_s(pct, L"%d%%", (int)std::lround(std::clamp(shown_, 0.0, 1.0) * 100.0));
-            Text(pct, percentFont_, D2D1::RectF(kWidth - kPad - 90.f, 150.f, kWidth - kPad, 182.f), 0xFFFFFF, 0.92f);
+            Text(pct, percentFont_, M(kWidth - kPad - 90.f, 150.f, kWidth - kPad, 182.f), 0xFFFFFF, 0.92f);
         }
         if (bar) {
             D2D1_RECT_F track = D2D1::RectF(kPad, 242.f, kWidth - kPad, 250.f);
@@ -396,10 +525,13 @@ private:
             target_->FillRoundedRectangle(D2D1::RoundedRect(track, 4.f, 4.f), brush_);
             float w = (float)std::clamp(shown_, 0.0, 1.0) * (track.right - track.left);
             if (w > 1.f) {
-                D2D1_RECT_F fill = D2D1::RectF(track.left, track.top, track.left + std::max(w, 8.f), track.bottom);
+                D2D1_RECT_F fill = M(kPad, 242.f, kPad + std::max(w, 8.f), 250.f);
+                fill_->SetStartPoint(D2D1::Point2F(rtl_ ? kWidth - kPad : kPad, 0));
+                fill_->SetEndPoint(D2D1::Point2F(rtl_ ? kPad : kWidth - kPad, 0));
                 target_->FillRoundedRectangle(D2D1::RoundedRect(fill, 4.f, 4.f), fill_);
                 if (screen_.look == Look::Working) {
                     float x = track.left + (float)(sheen_ - 0.25) * (track.right - track.left);
+                    if (rtl_) x = kWidth - x;
                     sheenBrush_->SetStartPoint(D2D1::Point2F(x - 45.f, 0));
                     sheenBrush_->SetEndPoint(D2D1::Point2F(x + 45.f, 0));
                     target_->PushAxisAlignedClip(fill, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
@@ -408,8 +540,7 @@ private:
                 }
             }
         }
-        bool buttons = !screen_.primary.empty();
-        if (buttons) Button(primary_, screen_.primary, true, 2);
+        if (!screen_.primary.empty()) Button(primary_, screen_.primary, true, 2, screen_.primaryOff);
         if (!screen_.secondary.empty()) Button(secondary_, screen_.secondary, false, 3);
         if (target_->EndDraw() == D2DERR_RECREATE_TARGET) {
             Drop(glow_);
@@ -439,11 +570,18 @@ private:
     IDWriteTextFormat* detailFont_ = nullptr;
     IDWriteTextFormat* buttonFont_ = nullptr;
     IDWriteTextFormat* percentFont_ = nullptr;
+    IDWriteTextFormat* fieldFont_ = nullptr;
+    IDWriteTextFormat* pathFont_ = nullptr;
+    IDWriteTextFormat* smallFont_ = nullptr;
+    IDWriteTextFormat* endFont_ = nullptr;
     ITaskbarList3* taskbar_ = nullptr;
     std::chrono::steady_clock::time_point last_{};
     double spin_ = 0, sheen_ = 0, shown_ = 0;
     int hover_ = 0, pressed_ = 0, barState_ = -1, barValue_ = -1;
-    D2D1_RECT_F close_{}, primary_{}, secondary_{};
+    D2D1_RECT_F close_{}, primary_{}, secondary_{}, field_{}, browse_{};
+    std::wstring laid_;
+    int lang_ = -1;
+    bool rtl_ = false;
     Screen screen_;
 };
 

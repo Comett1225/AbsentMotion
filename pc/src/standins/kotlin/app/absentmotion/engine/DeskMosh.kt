@@ -6,7 +6,7 @@ import app.absentmotion.media.VideoSources
 import app.absentmotion.media.ptsAt
 import app.absentmotion.model.Layer
 import app.absentmotion.model.Scene
-import app.absentmotion.model.VideoTiming
+import app.absentmotion.model.videoTiming
 import app.absentmotion.model.moshPlan
 import app.absentmotion.model.videoTimeUs
 import app.absentmotion.media.MediaEngine
@@ -25,7 +25,7 @@ internal class DeskMosh(private val context: Context) : Closeable {
         val file = Uri.parse(uri).toFile()?.takeIf { it.isFile } ?: return false
         val times = stamps.getOrPut(uri) { VideoSources.timestamps(context, uri) }
         if (times.isEmpty()) return fail()
-        val timing = VideoTiming(layer)
+        val timing = layer.videoTiming
         val requests = plan.frames.map { layer.videoTimeUs(it, scene, timing).coerceAtLeast(0) }
         val pts = requests.map { times.ptsAt(it) }.toLongArray()
         val from = engine.moshStart(uri, layer.id, pts, plan.params)

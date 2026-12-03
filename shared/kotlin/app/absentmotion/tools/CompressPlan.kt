@@ -19,7 +19,7 @@ data class CustomChoice(
     val fps: Int = 0, val sound: Boolean = true, val soundKbps: Int = 128, val webp: Boolean = false,
 )
 
-data class VideoJob(val width: Int, val height: Int, val fps: Int, val bitrate: Int, val audioKbps: Int, val copyAudio: Boolean, val limitBytes: Long) {
+data class VideoJob(val width: Int, val height: Int, val fps: Int, val bitrate: Int, val audioKbps: Int, val copyAudio: Boolean, val limitBytes: Long, val proxy: Boolean = false) {
     val fits: Boolean get() = bitrate >= MIN_VIDEO_BITRATE
 }
 

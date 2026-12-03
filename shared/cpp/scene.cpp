@@ -589,6 +589,7 @@ bool ParseLayer(const XmlNode& node, int fps, Layer* out) {
         l.outlineEdited = !l.outlineShape.empty() && (!d || StrAttr(*n, "outlineMark") != OutlineMark(d));
     }
     if (l.kind == "drawing") ParseStrokes(*n, &l);
+    ParsePaint(*n, &l);
     if (const XmlNode* stroke = n->child("path-stroke")) {
         l.stroke.present = true;
         l.stroke.direction = StrAttr(*stroke, "direction");

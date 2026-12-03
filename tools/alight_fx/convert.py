@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import argparse
 import base64
+import io
 import json
 import math
 import re
@@ -27,6 +28,9 @@ uint3 uint4 image coord screen layer fromLayer toLayer time duration orient main
 ENGINE_NAMES = {"image", "size", "time", "layer", "fromLayer", "toLayer", "screen", "duration", "cycles", "orient", "paletteSize",
                 "paletteSpread", "swatches", "glyphCount", "glyphColumns", "glyphCell", "visible", "pixel", "sourceInset", "beat",
                 "beatTime", "beatIndex", "coord", "cropped"}
+BUILTINS = set("""radians degrees sin cos tan asin acos atan pow exp log exp2 log2 sqrt inversesqrt abs sign floor ceil fract mod min max
+clamp mix step smoothstep length distance dot cross normalize faceforward reflect refract matrixCompMult lessThan lessThanEqual
+greaterThan greaterThanEqual equal notEqual any all not dFdx dFdy fwidth""".split())
 TYPES = set("void bool int float vec2 vec3 vec4 bvec2 bvec3 bvec4 ivec2 ivec3 ivec4 mat2 mat3 mat4 float2 float3 float4 half half2 half3 half4 "
             "float2x2 float3x3 float4x4 int2 int3 int4 bool2 bool3 bool4".split())
 QUALIFIERS = {"highp", "mediump", "lowp", "precise", "invariant", "flat", "smooth", "noperspective"}
@@ -590,7 +594,7 @@ def clean(f):
     return int(f) if float(f).is_integer() and abs(f) < 1e15 else round(f, 6)
 
 
-def convert_params(root, strings):
+def convert_params(root, strings, fixed=frozenset()):
     params, uniforms, repl, textures, setup = [], [], {}, set(), []
     param_root = root.find("params")
     nodes = []
@@ -610,7 +614,7 @@ def convert_params(root, strings):
     used_ids = set()
 
     def pid(raw):
-        new = raw + "_" if raw in SKSL_RESERVED or raw in ENGINE_NAMES or raw.startswith("ac") and raw[2:3].isupper() else raw
+        new = raw + "_" if raw in SKSL_RESERVED or raw in ENGINE_NAMES or raw in BUILTINS or raw.startswith("ac") and raw[2:3].isupper() else raw
         if new != raw:
             repl[raw] = [new]
         used_ids.add(new)
@@ -623,7 +627,7 @@ def convert_params(root, strings):
         if tag == "section":
             section = text_of(node.get("text") or node.get("label"), strings) or None
             continue
-        if tag in ("tip",) or ident is None:
+        if tag in ("tip",) or ident is None or ident in fixed:
             continue
         label = text_of(label_ref, strings, fallback=readable(ident)) or readable(ident)
         label = label[:60]
@@ -637,7 +641,13 @@ def convert_params(root, strings):
             repl[ident] = [repr(num(node.get("value")))]
             continue
         p = None
-        if tag in ("slider", "spinner", "float"):
+        if tag == "slider" and node.get("bias") == "true":
+            name = pid(ident)
+            d = [num(x) for x in (node.get("default") or "0,0,0").split(",")][:3]
+            d += [0.0] * (3 - len(d))
+            p = {"id": name, "label": label, "type": "wheel", "default": [clean(d[0] % 360), clean(min(max(d[1], 0.0), 1.0)), clean(min(max(d[2], -1.0), 1.0))]}
+            uniforms.append(f"uniform float3 {name};")
+        elif tag in ("slider", "spinner", "float"):
             kind = node.get("type")
             name = pid(ident)
             lo, hi = num(node.get("min"), -1e6), num(node.get("max"), 1e6)
@@ -675,8 +685,8 @@ def convert_params(root, strings):
             p = {"id": name, "label": label, "type": "switch", "default": (node.get("default") or "false").strip().lower() == "true"}
             uniforms.append(f"uniform float {name};")
             repl[ident] = ["(", name, ">", "0.5", ")"]
-        elif tag == "selector":
-            choices = [c for c in node if c.tag == "choice"]
+        elif tag in ("selector", "menu"):
+            choices = [c for c in node if c.tag in ("choice", "menu")]
             if not choices:
                 continue
             values = [int(num(c.get("value"), k)) for k, c in enumerate(choices)]
@@ -752,7 +762,7 @@ AUTO = {
 def drop_sampler_params(toks, textures):
     out, i = [], 0
     while i < len(toks):
-        if toks[i] in ("sampler2D", "samplerExternalOES") and i + 1 < len(toks) and is_ident(toks[i + 1]) and out and out[-1] in ("(", ","):
+        if toks[i] in SAMPLERS and i + 1 < len(toks) and is_ident(toks[i + 1]) and out and out[-1] in ("(", ","):
             textures.add(toks[i + 1])
             i += 2
             if out[-1] == ",":
@@ -782,6 +792,7 @@ def drop_sampler_params(toks, textures):
 
 
 READS = ("texture2DCv", "texture2D", "texture", "texture2DLod", "textureLod")
+SAMPLERS = ("sampler2D", "samplerExternalOES", "AC_ImageInfo")
 
 
 def texture_ref(arg, names):
@@ -815,7 +826,7 @@ def specialize(toks, textures):
     samplers = {}
     for name, (start, close, end) in defs.items():
         params = split_top(toks[start + 3:close], ",")
-        idx = [k for k, p in enumerate(params) if any(t in ("sampler2D", "samplerExternalOES") for t in p)]
+        idx = [k for k, p in enumerate(params) if any(t in SAMPLERS for t in p)]
         if idx:
             samplers[name] = (idx, [p[-1] for p in params])
     if not samplers:
@@ -933,8 +944,7 @@ def translate(src, params_repl, textures, setup, param_bounds, others=None, keep
             i += 1
         own = {n for n in function_defs(out) if n != "main"}
         toks = ["_acv_" + t if t in own and (k == 0 or out[k - 1] != ".") else t for k, t in enumerate(out)]
-    if others:
-        toks = specialize(toks, set(textures) | set(others))
+    toks = specialize(toks, set(textures) | set(others or ()))
     toks = drop_sampler_params(toks, textures)
     out, i = [], 0
     reads = False
@@ -980,7 +990,7 @@ def translate(src, params_repl, textures, setup, param_bounds, others=None, keep
         out.append(t)
         i += 1
     toks = out
-    if any(t in ("sampler2D", "samplerExternalOES") for t in toks):
+    if any(t in SAMPLERS for t in toks):
         raise Unsupported("uses a sampler in an unsupported way")
     declared = declared_names(toks)
     renames = {n: [n + "_"] for n in declared if n in SKSL_RESERVED and n != "main"}
@@ -990,7 +1000,7 @@ def translate(src, params_repl, textures, setup, param_bounds, others=None, keep
         if prev == ".":
             out.append(t)
             continue
-        if t in params_repl and t not in declared:
+        if t in params_repl and t not in declared and not (t in BUILTINS and toks[k + 1:k + 2] == ["("]):
             out += params_repl[t]
         elif t in renames:
             out += renames[t]
@@ -1004,6 +1014,10 @@ def translate(src, params_repl, textures, setup, param_bounds, others=None, keep
             out.append("_ac_vert" if vertex else "_ac_main")
         elif t == "iTime" and "iTime" not in declared:
             out.append("acTime")
+        elif t == "acShowGuides" and t not in declared:
+            out.append("false")
+        elif t == "acProjectSize" and t not in declared:
+            out.append("acScreenSize")
         else:
             out.append(t)
     toks = out
@@ -1143,7 +1157,9 @@ def pick_change(params):
 
 
 GAUSSIAN = "com.alightcreative.effects.gaussianblur"
+GAUSSIAN_DEFAULT = 0.15
 NEW_VERSION = 63
+WHEEL_VERSION = 67
 SOLID = {"black.png": ["0.0", ",", "0.0", ",", "0.0", ",", "1.0"], "white.png": ["1.0", ",", "1.0", ",", "1.0", ",", "1.0"]}
 GROUP_SCRIPT = re.compile(r"functionanimate\(env,el,p\)\{letgroups=\[\];(?:groups\.push\(\d+\);|if\(p\.(\w+)>([\d.]+)\)\{groups\.push\(\d+\);\})"
                           r"el\.shaderGroups=groups;returnel;\}")
@@ -1226,7 +1242,7 @@ def constant_params(root, known):
         d = (n.get("default") or "").strip()
         if tag == "switch":
             repl[ident] = ["true" if d.lower() == "true" else "false"]
-        elif tag == "selector":
+        elif tag in ("selector", "menu"):
             repl[ident] = [str(int(num(d, 0)))]
         elif tag in ("point", "xyz"):
             v = [num(x) for x in (d or "0,0,0").split(",")][:2 if tag == "point" else 3]
@@ -1264,9 +1280,22 @@ def stage_textures(stage, pictures, texture_dir):
             if file and file.is_file():
                 if src not in pictures["images"]:
                     from PIL import Image
+                    raw = file.read_bytes()
+                    shrink = pictures["shrink"].get(src, {})
                     with Image.open(file) as im:
+                        im.load()
+                        fits = max(im.size) <= 1024 and not shrink
+                        im.thumbnail((1024, 1024), Image.LANCZOS)
+                        if shrink.get("scale"):
+                            im = im.resize((max(1, round(im.width * shrink["scale"])), max(1, round(im.height * shrink["scale"]))), Image.LANCZOS)
+                        if shrink.get("colors"):
+                            im = im.quantize(colors=shrink["colors"], dither=Image.Dither.FLOYDSTEINBERG,
+                                             method=Image.Quantize.FASTOCTREE if im.mode == "RGBA" else Image.Quantize.MEDIANCUT)
                         size = im.size
-                    pictures["images"][src] = (f"i{len(pictures['images'])}", base64.b64encode(file.read_bytes()).decode(), size)
+                        packed = io.BytesIO()
+                        im.save(packed, "PNG", optimize=True)
+                    raw = min(raw, packed.getvalue(), key=len) if fits and raw[:8] == b"\x89PNG\r\n\x1a\n" else packed.getvalue()
+                    pictures["images"][src] = (f"i{len(pictures['images'])}", base64.b64encode(raw).decode(), size)
                 child, _, (w, h) = pictures["images"][src]
                 others[ident] = ("image", child, ["float2", "(", repr(float(w)), ",", repr(float(h)), ")"])
             elif src in SOLID:
@@ -1278,8 +1307,16 @@ def stage_textures(stage, pictures, texture_dir):
     return content, others
 
 
-def convert_file(path, taken, patches=(), library=None, helpers=None, texture_dir=None, all_patches=None):
-    root = ET.fromstring(path.read_bytes())
+def read_xml(path):
+    data = path.read_bytes()
+    try:
+        return ET.fromstring(data)
+    except ET.ParseError:
+        return ET.fromstring(re.sub(rb"&(?!(?:[A-Za-z]\w*|#\d+|#x[0-9A-Fa-f]+);)", b"&amp;", data))
+
+
+def convert_file(path, taken, patches=(), library=None, helpers=None, texture_dir=None, all_patches=None, fixed=frozenset(), shrink=None):
+    root = read_xml(path)
     if root.tag != "effect":
         raise Unsupported("not an effect file")
     real_id = decode_id(root.get("id") or path.stem)
@@ -1304,21 +1341,20 @@ def convert_file(path, taken, patches=(), library=None, helpers=None, texture_di
     all_patches = all_patches or {}
     new = bool(scope_problems(root))
     try:
-        params, uniforms, repl, textures, setup = convert_params(root, strings)
+        params, uniforms, repl, textures, setup = convert_params(root, strings, fixed)
         bounds = {p["id"]: p["max"] for p in params if "max" in p and p["type"] in ("float", "angle")}
         for raw, mapped in repl.items():
             if len(mapped) == 1 and mapped[0] in bounds:
                 bounds[raw] = bounds[mapped[0]]
-        known = {n.get("id") for n in param_nodes(root)}
+        known = {n.get("id") for n in param_nodes(root)} - set(fixed)
+        repl.update(constant_params(root, known))
         stages = stages_of(root, library, (None, 1), [0])
-        pictures = {"stages": stages, "images": {}}
+        pictures = {"stages": stages, "images": {}, "shrink": shrink or {}}
         translated = []
         for stage in stages:
             if stage.blur:
-                if "strength" not in known:
-                    raise Unsupported("a blur pass without a Strength setting")
-                fixed = repl.get("strength", ["strength"])[0]
-                stage.blur = float(fixed) if is_number(fixed) else fixed
+                value = repl.get("strength", ["strength"])[0] if "strength" in known else repr(GAUSSIAN_DEFAULT)
+                stage.blur = float(value) if is_number(value) else value
                 translated.append(None)
                 continue
             own_root = stage.root is root
@@ -1326,15 +1362,19 @@ def convert_file(path, taken, patches=(), library=None, helpers=None, texture_di
             stage_repl = dict(repl) if own_root else {**repl, **constant_params(stage.root, known)}
             frag = [s for s in stage.root.iter("shader") if s.get("type") != "vertex"][0]
             source = frag.text or ""
-            for before, after in (patches if own_root else all_patches.get(stage.root.get("id"), ())):
-                if before not in source:
-                    raise Unsupported(f"source patch does not apply: {before[:40]!r}")
-                source = source.replace(before, after)
             vert_shader = [s for s in stage.root.iter("shader") if s.get("type") == "vertex"]
+            vert_source = vert_shader[0].text or "" if vert_shader else ""
+            for before, after in (patches if own_root else all_patches.get(stage.root.get("id"), ())):
+                if before in source:
+                    source = source.replace(before, after)
+                elif before in vert_source:
+                    vert_source = vert_source.replace(before, after)
+                else:
+                    raise Unsupported(f"source patch does not apply: {before[:40]!r}")
             vert, keep = None, frozenset()
             if vert_shader:
-                keep = frozenset(re.findall(r"\b(?:varying|out)\s+\w+\s+(\w+)\s*;", strip_comments(vert_shader[0].text or "")))
-                vert = translate(vert_shader[0].text or "", stage_repl, set(content), setup, bounds, others, keep, stage.index, vertex=True)
+                keep = frozenset(re.findall(r"\b(?:varying|out)\s+\w+\s+(\w+)\s*;", strip_comments(vert_source)))
+                vert = translate(vert_source, stage_repl, set(content), setup, bounds, others, keep, stage.index, vertex=True)
             if len(stages) > 1 or others or vert:
                 t = translate(source, stage_repl, set(content), setup, bounds, others, keep, stage.index)
             else:
@@ -1407,6 +1447,8 @@ def convert_file(path, taken, patches=(), library=None, helpers=None, texture_di
               "licence": LICENCE, "version": 1}
     if new:
         effect["minVersion"] = NEW_VERSION
+    if any(p["type"] == "wheel" for p in params):
+        effect["minVersion"] = WHEEL_VERSION
     effect["params"] = params
     effect["sksl"] = sksl
     if extra:
@@ -1439,8 +1481,10 @@ def main():
                                  f"features get minVersion {NEW_VERSION} and keep clear of the older effects' ids. Output is deterministic.")
     ap.add_argument("source", type=Path, help="folder of Alight effect .xml files")
     ap.add_argument("out", type=Path, help="folder for <key>.json, meta.json and convert.json")
-    ap.add_argument("--overrides", type=Path, help="JSON with per-file fixes: {file: {patch: [[before, after], ...], meta: {...}, category: key, drop: reason}}")
+    ap.add_argument("--overrides", type=Path, help="JSON with per-file fixes: {file: {patch: [[before, after], ...], meta: {...}, category: key, effect: {field: value}, defaults: {setting id: default}, pictures: {picture: {scale: factor, colors: palette size}}, fixed: [setting ids held at their default], drop: reason, skip: reason}}")
     ap.add_argument("--textures", type=Path, help="folder the effects' textures/... pictures are relative to")
+    ap.add_argument("--author", default=AUTHOR, help=f"author (creator name) of every effect (default {AUTHOR})")
+    ap.add_argument("--licence", default=LICENCE, help=f"licence of every effect (default {LICENCE})")
     opts = ap.parse_args()
     overrides = json.loads(opts.overrides.read_text()) if opts.overrides else {}
     opts.out.mkdir(parents=True, exist_ok=True)
@@ -1450,7 +1494,7 @@ def main():
     roots, library, helpers = {}, {}, {}
     for path in paths:
         try:
-            roots[path] = ET.fromstring(path.read_bytes())
+            roots[path] = read_xml(path)
         except ET.ParseError:
             continue
         if roots[path].get("id"):
@@ -1462,8 +1506,13 @@ def main():
     all_patches = {root.get("id"): overrides.get(path.name, {}).get("patch", []) for path, root in roots.items()}
     taken, found, metas = set(), {}, {}
     for path in sorted(paths, key=lambda p: (p not in roots or bool(scope_problems(roots[p])), p.name)):
+        if overrides.get(path.name, {}).get("skip"):
+            found[path] = {"file": path.name, "source_id": decode_id(roots[path].get("id") or path.stem) if path in roots else path.stem,
+                           "status": "excluded", "reason": overrides[path.name]["skip"]}
+            continue
         try:
-            info, effect, meta = convert_file(path, taken, overrides.get(path.name, {}).get("patch", []), library, helpers, opts.textures, all_patches)
+            info, effect, meta = convert_file(path, taken, overrides.get(path.name, {}).get("patch", []), library, helpers, opts.textures, all_patches,
+                                              frozenset(overrides.get(path.name, {}).get("fixed", [])), overrides.get(path.name, {}).get("pictures"))
         except ET.ParseError as e:
             info, effect, meta = {"file": path.name, "status": "dropped", "reason": f"XML error: {e}"}, None, None
         o = overrides.get(path.name, {})
@@ -1474,6 +1523,10 @@ def main():
             if o.get("category") in CATEGORIES:
                 effect["category"] = info["category"] = o["category"]
             meta.update(o.get("meta", {}))
+            effect.update({"author": opts.author, "licence": opts.licence, **o.get("effect", {})})
+            for param in effect["params"]:
+                if param["id"] in o.get("defaults", {}):
+                    param["default"] = o["defaults"][param["id"]]
             (opts.out / f"{effect['id']}.json").write_text(json.dumps(effect, indent=1, ensure_ascii=False) + "\n")
             metas[effect["id"]] = meta
         found[path] = info

@@ -1165,6 +1165,19 @@
     <string name="draw_pressure_off">ปิด</string>
     <string name="draw_pressure_stylus">ปากกา</string>
     <string name="draw_pressure_speed">ความเร็ว</string>
+    <string name="draw_brush_type">ชนิดแปรง</string>
+    <string name="draw_brush_classic">คลาสสิก</string>
+    <string name="draw_brush_digital_pen">ปากกาดิจิทัล</string>
+    <string name="draw_brush_hard">แข็ง</string>
+    <string name="draw_brush_soft">นุ่ม</string>
+    <string name="draw_brush_airbrush">แอร์บรัช</string>
+    <string name="draw_brush_dip_pen">ปากกาจุ่มหมึก</string>
+    <string name="draw_brush_felt_tip">ปากกาเมจิก</string>
+    <string name="draw_brush_pencil">ดินสอ</string>
+    <string name="draw_brush_chalk">ชอล์ก</string>
+    <string name="draw_brush_smart">ขอบอัจฉริยะ</string>
+    <string name="draw_flow">ปริมาณสี</string>
+    <string name="draw_grain">เกรน</string>
     <string name="draw_erase">ลบ</string>
     <string name="draw_erase_pixels">พิกเซล</string>
     <string name="draw_erase_strokes">ทั้งเส้น</string>
@@ -1246,7 +1259,7 @@
     <string name="font_import_reasons_body">ไฟล์เหล่านี้ไม่ได้ถูกนำเข้า:\n\n%1$s</string>
     <string name="font_import_reason_line">%1$s: %2$s</string>
     <string name="font_reason_not_font">ไม่ใช่ไฟล์ฟอนต์</string>
-    <string name="font_reason_unsupported">ไม่รองรับรูปแบบฟอนต์นี้ ใช้ TTF, OTF, TTC หรือ WOFF</string>
+    <string name="font_reason_unsupported">ไม่รองรับรูปแบบฟอนต์นี้ ใช้ TTF, OTF, TTC, WOFF หรือ WOFF2</string>
     <string name="font_reason_too_large">ไฟล์มีขนาดใหญ่กว่า 32 MB</string>
     <string name="font_reason_duplicate">นำเข้าฟอนต์นี้แล้ว</string>
     <string name="font_reason_corrupted">ไฟล์ฟอนต์เสียหาย</string>
@@ -1260,6 +1273,11 @@
     <string name="font_title_category">ฟอนต์%1$s</string>
     <string name="font_title_filtered">ฟอนต์ที่กรองแล้ว</string>
     <string name="font_menu">เมนู</string>
+    <string name="font_weight">น้ำหนัก</string>
+    <string name="font_axis_width">ความกว้าง</string>
+    <string name="font_axis_slant">ความเอียง</string>
+    <string name="font_axis_italic">ตัวเอียง</string>
+    <string name="font_axis_optical_size">ขนาดออปติคอล</string>
     <string name="font_search">ค้นหา</string>
     <string name="font_imported">นำเข้าแล้ว</string>
     <string name="font_source_all">ทั้งหมด</string>
@@ -1300,6 +1318,9 @@
     <string name="layer_tool_edit_text">แก้ไขข้อความ</string>
     <string name="layer_tool_edit_points">แก้ไขจุด</string>
     <string name="layer_tool_edit_drawing">แก้ไขภาพวาด</string>
+    <string name="layer_tool_draw_on_layer">วาดบนเลเยอร์</string>
+    <string name="mask_brush">แปรงมาสก์</string>
+    <string name="mask_cut_to_layer">ตัดส่วนที่เลือกไปเลเยอร์ใหม่</string>
     <string name="layer_tool_edit_group">แก้ไขกลุ่ม</string>
     <string name="layer_tool_frame">เฟรม</string>
     <string name="layer_tool_ungroup">ยกเลิกการจัดกลุ่ม</string>
@@ -1319,6 +1340,7 @@
     <string name="mediainfo_sample_rate">อัตราสุ่มตัวอย่าง</string>
     <string name="mediatab_search_hint">ค้นหารูปภาพและวิดีโอ</string>
     <string name="mediatab_all">ทั้งหมด</string>
+    <string name="mediatab_add_picked">เพิ่ม (%1$d)</string>
     <string name="mediatab_capture_failed">ไม่สามารถเพิ่มสิ่งที่บันทึกไว้ในโปรเจกต์ได้</string>
     <string name="play_undo">เลิกทำ</string>
     <string name="play_redo">ทำซ้ำ</string>
@@ -2268,6 +2290,7 @@
     <string name="settings_background_preview">เรนเดอร์ตัวอย่างล่วงหน้าขณะไม่ได้ใช้งาน</string>
     <string name="settings_lighter_preview">พรีวิวแบบเบากว่าสำหรับคอมพิวเตอร์เครื่องนี้</string>
     <string name="settings_proxy_size">ขนาดพร็อกซี</string>
+    <string name="settings_proxy_limit">ขีดจำกัดพื้นที่เก็บพร็อกซี</string>
     <string name="settings_delete_proxies">ลบพร็อกซี</string>
     <string name="settings_delete_proxies_title">ลบพร็อกซีไหม</string>
     <string name="menu_create_proxy">สร้างพร็อกซี</string>

@@ -85,8 +85,10 @@ def main():
     lines = ["# Modder effects pack: conversion report", "",
              f"Source files: {len(rows)}. Converted and working: {counts['ok']} ({needs} of them need AbsentMotion versionCode {newest} or later). "
              f"Dropped: {counts['dropped']}. Out of scope: {counts['out of scope']}. Hidden helpers that run inside another effect: {counts['helper']}. "
-             f"Excluded (Alight Motion's own effects): {counts['excluded']}.", "",
-             "## Out of scope by reason", "", "| Reason | Files |", "| --- | --- |"]
+             f"Excluded: {counts['excluded']}.", "",
+             "## Excluded by reason", "", "| Reason | Files |", "| --- | --- |"]
+    lines += [f"| {k} | {v} |" for k, v in Counter(r["reason"] for r in rows if r["status"] == "excluded").most_common()]
+    lines += ["", "## Out of scope by reason", "", "| Reason | Files |", "| --- | --- |"]
     lines += [f"| {k} | {v} |" for k, v in scope.most_common()]
     lines += ["", "## Every file", "", "| File | Effect | Key | Category | Status | Notes |", "| --- | --- | --- | --- | --- | --- |"]
     for r in rows:

@@ -1165,6 +1165,19 @@
     <string name="draw_pressure_off">オフ</string>
     <string name="draw_pressure_stylus">スタイラス</string>
     <string name="draw_pressure_speed">速度</string>
+    <string name="draw_brush_type">ブラシの種類</string>
+    <string name="draw_brush_classic">クラシック</string>
+    <string name="draw_brush_digital_pen">デジタルペン</string>
+    <string name="draw_brush_hard">硬め</string>
+    <string name="draw_brush_soft">柔らかめ</string>
+    <string name="draw_brush_airbrush">エアブラシ</string>
+    <string name="draw_brush_dip_pen">つけペン</string>
+    <string name="draw_brush_felt_tip">フェルトペン</string>
+    <string name="draw_brush_pencil">鉛筆</string>
+    <string name="draw_brush_chalk">チョーク</string>
+    <string name="draw_brush_smart">スマートエッジ</string>
+    <string name="draw_flow">流量</string>
+    <string name="draw_grain">粒状感</string>
     <string name="draw_erase">消去</string>
     <string name="draw_erase_pixels">ピクセル</string>
     <string name="draw_erase_strokes">ストローク全体</string>
@@ -1246,7 +1259,7 @@
     <string name="font_import_reasons_body">次のファイルはインポートされませんでした：\n\n%1$s</string>
     <string name="font_import_reason_line">%1$s：%2$s</string>
     <string name="font_reason_not_font">フォントファイルではありません</string>
-    <string name="font_reason_unsupported">このフォント形式は未対応です。TTF、OTF、TTC、WOFFのいずれかを使用してください。</string>
+    <string name="font_reason_unsupported">このフォント形式は未対応です。TTF、OTF、TTC、WOFF、WOFF2のいずれかを使用してください。</string>
     <string name="font_reason_too_large">ファイルが32 MBを超えています</string>
     <string name="font_reason_duplicate">このフォントはすでにインポートされています</string>
     <string name="font_reason_corrupted">フォントファイルが破損しています</string>
@@ -1260,6 +1273,11 @@
     <string name="font_title_category">%1$sフォント</string>
     <string name="font_title_filtered">絞り込みフォント</string>
     <string name="font_menu">メニュー</string>
+    <string name="font_weight">太さ</string>
+    <string name="font_axis_width">幅</string>
+    <string name="font_axis_slant">傾き</string>
+    <string name="font_axis_italic">イタリック</string>
+    <string name="font_axis_optical_size">オプティカルサイズ</string>
     <string name="font_search">検索</string>
     <string name="font_imported">インポート済み</string>
     <string name="font_source_all">すべて</string>
@@ -1300,6 +1318,9 @@
     <string name="layer_tool_edit_text">テキストを編集</string>
     <string name="layer_tool_edit_points">ポイントを編集</string>
     <string name="layer_tool_edit_drawing">描画を編集</string>
+    <string name="layer_tool_draw_on_layer">レイヤーに描画</string>
+    <string name="mask_brush">マスクブラシ</string>
+    <string name="mask_cut_to_layer">選択範囲を新規レイヤーに切り取り</string>
     <string name="layer_tool_edit_group">グループを編集</string>
     <string name="layer_tool_frame">フレーム</string>
     <string name="layer_tool_ungroup">グループ解除</string>
@@ -1319,6 +1340,7 @@
     <string name="mediainfo_sample_rate">サンプルレート</string>
     <string name="mediatab_search_hint">写真と動画を検索</string>
     <string name="mediatab_all">すべて</string>
+    <string name="mediatab_add_picked">追加 (%1$d)</string>
     <string name="mediatab_capture_failed">キャプチャをプロジェクトに追加できませんでした。</string>
     <string name="play_undo">元に戻す</string>
     <string name="play_redo">やり直す</string>
@@ -2268,6 +2290,7 @@
     <string name="settings_background_preview">操作していない間にプレビューを事前レンダリング</string>
     <string name="settings_lighter_preview">このコンピューター用の軽量プレビュー</string>
     <string name="settings_proxy_size">プロキシのサイズ</string>
+    <string name="settings_proxy_limit">プロキシの保存容量の上限</string>
     <string name="settings_delete_proxies">プロキシを削除</string>
     <string name="settings_delete_proxies_title">プロキシを削除しますか？</string>
     <string name="menu_create_proxy">プロキシを作成</string>

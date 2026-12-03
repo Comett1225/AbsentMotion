@@ -1235,6 +1235,19 @@
     <string name="draw_pressure_off">إيقاف</string>
     <string name="draw_pressure_stylus">القلم</string>
     <string name="draw_pressure_speed">السرعة</string>
+    <string name="draw_brush_type">نوع الفرشاة</string>
+    <string name="draw_brush_classic">كلاسيكي</string>
+    <string name="draw_brush_digital_pen">قلم رقمي</string>
+    <string name="draw_brush_hard">صلب</string>
+    <string name="draw_brush_soft">ناعم</string>
+    <string name="draw_brush_airbrush">بخاخ</string>
+    <string name="draw_brush_dip_pen">قلم حبر</string>
+    <string name="draw_brush_felt_tip">قلم لباد</string>
+    <string name="draw_brush_pencil">قلم رصاص</string>
+    <string name="draw_brush_chalk">طبشور</string>
+    <string name="draw_brush_smart">حافة ذكية</string>
+    <string name="draw_flow">التدفق</string>
+    <string name="draw_grain">الحبيبات</string>
     <string name="draw_erase">المسح</string>
     <string name="draw_erase_pixels">البكسلات</string>
     <string name="draw_erase_strokes">الخطوط كاملة</string>
@@ -1336,7 +1349,7 @@
     <string name="font_import_reasons_body">لم يتم استيراد هذه الملفات:\n\n%1$s</string>
     <string name="font_import_reason_line">%1$s: %2$s</string>
     <string name="font_reason_not_font">ليس ملف خط</string>
-    <string name="font_reason_unsupported">تنسيق الخط هذا غير مدعوم. استخدم TTF أو OTF أو TTC أو WOFF.</string>
+    <string name="font_reason_unsupported">تنسيق الخط هذا غير مدعوم. استخدم TTF أو OTF أو TTC أو WOFF أو WOFF2.</string>
     <string name="font_reason_too_large">حجم الملف أكبر من 32 MB</string>
     <string name="font_reason_duplicate">تم استيراد هذا الخط بالفعل</string>
     <string name="font_reason_corrupted">ملف الخط تالف</string>
@@ -1350,6 +1363,11 @@
     <string name="font_title_category">خطوط %1$s</string>
     <string name="font_title_filtered">الخطوط المصفّاة</string>
     <string name="font_menu">القائمة</string>
+    <string name="font_weight">السمك</string>
+    <string name="font_axis_width">العرض</string>
+    <string name="font_axis_slant">الميل</string>
+    <string name="font_axis_italic">مائل</string>
+    <string name="font_axis_optical_size">الحجم البصري</string>
     <string name="font_search">بحث</string>
     <string name="font_imported">مستورد</string>
     <string name="font_source_all">الكل</string>
@@ -1390,6 +1408,9 @@
     <string name="layer_tool_edit_text">تحرير النص</string>
     <string name="layer_tool_edit_points">تحرير النقاط</string>
     <string name="layer_tool_edit_drawing">تحرير الرسم</string>
+    <string name="layer_tool_draw_on_layer">الرسم على الطبقة</string>
+    <string name="mask_brush">فرشاة القناع</string>
+    <string name="mask_cut_to_layer">قص التحديد إلى طبقة جديدة</string>
     <string name="layer_tool_edit_group">تعديل المجموعة</string>
     <string name="layer_tool_frame">الإطار</string>
     <string name="layer_tool_ungroup">فك التجميع</string>
@@ -1409,6 +1430,7 @@
     <string name="mediainfo_sample_rate">معدل العينات</string>
     <string name="mediatab_search_hint">ابحث عن صور وفيديوهات</string>
     <string name="mediatab_all">الكل</string>
+    <string name="mediatab_add_picked">إضافة (%1$d)</string>
     <string name="mediatab_capture_failed">تعذّرت إضافة الالتقاط إلى المشروع.</string>
     <string name="play_undo">تراجع</string>
     <string name="play_redo">إعادة</string>
@@ -2418,6 +2440,7 @@
     <string name="settings_background_preview">تصيير المعاينة مسبقًا أثناء الخمول</string>
     <string name="settings_lighter_preview">معاينة أخف لهذا الكمبيوتر</string>
     <string name="settings_proxy_size">حجم البديل</string>
+    <string name="settings_proxy_limit">حد تخزين البديل</string>
     <string name="settings_delete_proxies">حذف البدائل</string>
     <string name="settings_delete_proxies_title">حذف البدائل؟</string>
     <string name="menu_create_proxy">إنشاء بديل</string>

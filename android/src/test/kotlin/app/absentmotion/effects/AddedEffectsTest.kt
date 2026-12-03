@@ -6,6 +6,8 @@ import app.absentmotion.library.Importer
 import app.absentmotion.library.MediaAccess
 import app.absentmotion.library.ProjectStore
 import app.absentmotion.model.Scene
+import app.absentmotion.model.valueAt
+import app.absentmotion.model.withKeyframes
 import kotlinx.coroutines.runBlocking
 import org.json.JSONArray
 import org.json.JSONObject
@@ -296,5 +298,25 @@ class AddedEffectsTest {
         assertEquals(mapOf(original.definition.id to original.definition.runtimeXml()), runtime)
         assertFalse(File(temp.root, "effects-added/unknown.other.json").exists())
         assertFalse(temp.root.listFiles().orEmpty().any { it.name.startsWith("effects-added-") })
+    }
+
+    @Test fun aColourWheelSettingIsThreeNumbersThatKeyframeLikeAPoint() {
+        val wheel = JSONObject().put("id", "tone").put("label", "Tone").put("type", "wheel").put("default", JSONArray().put(400).put(1.5).put(-2))
+        val added = read(effect().put("params", JSONArray().put(wheel)))
+        val param = added.definition.params.single()
+        assertEquals("wheel", param.kind)
+        assertEquals("vec3", param.type)
+        assertEquals("40.000000,1.000000,-1.000000", param.default)
+        val node = added.definition.instance().children.single()
+        assertEquals("vec3", node["type"])
+        assertEquals(param.default, node["value"])
+        val keyed = node.withKeyframes(listOf(app.absentmotion.model.Keyframe(0f, "0,0,0"), app.absentmotion.model.Keyframe(1f, "200,1,-1")))
+        assertEquals("100.000000,0.500000,-0.500000", keyed.valueAt(0.5f))
+        assertTrue(added.definition.runtimeXml().contains("value=\"40.000000,1.000000,-1.000000\""))
+    }
+
+    @Test fun aColourWheelWithoutThreeNumbersIsRefused() {
+        val wheel = JSONObject().put("id", "tone").put("label", "Tone").put("type", "wheel").put("default", JSONArray().put(10).put(0.5))
+        assertTrue(runCatching { read(effect().put("params", JSONArray().put(wheel))) }.isFailure)
     }
 }

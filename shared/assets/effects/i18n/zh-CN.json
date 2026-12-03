@@ -10076,11 +10076,54 @@
    }
   },
   "brokenglass": {
-   "description": "像中间附近被撞击的玻璃一样击碎画面：裂纹从撞击点向外延伸，每块碎片都会略微移位并旋转。碎片数决定破成多少块以及移动多远。",
+   "description": "像在冲击点被击中的玻璃一样击碎画面：裂纹从该点向外蔓延，随后碎片脱落飞散，在3D中旋转并下落。将进度从0到100%做动画，即可从完整玻璃变为飞散的碎片。已保存的项目保持经典样式。",
    "name": "碎玻璃",
    "params": {
+    "crackBright": {
+     "label": "裂纹亮度"
+    },
+    "crackWidth": {
+     "label": "裂纹宽度"
+    },
+    "cracks": {
+     "label": "裂纹线条"
+    },
     "debris": {
      "label": "碎片数"
+    },
+    "edges": {
+     "label": "边缘高光"
+    },
+    "force": {
+     "label": "力度"
+    },
+    "gravity": {
+     "label": "重力"
+    },
+    "impact": {
+     "label": "冲击点"
+    },
+    "pieces": {
+     "label": "碎片数量"
+    },
+    "progress": {
+     "label": "进度"
+    },
+    "seed": {
+     "label": "随机种子"
+    },
+    "spin": {
+     "label": "旋转"
+    },
+    "style": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "碎裂"
+     ]
+    },
+    "tilt": {
+     "label": "3D倾斜"
     }
    }
   },

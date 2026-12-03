@@ -10076,11 +10076,54 @@
    }
   },
   "brokenglass": {
-   "description": "Memecahkan gambar seperti kaca yang terpukul dekat bagian tengah: retakan menyebar dari titik benturan dan tiap pecahan bergeser serta berputar sedikit. Serpihan mengatur jumlah pecahan dan seberapa jauh bergeraknya.",
+   "description": "Memecah gambar seperti kaca yang terkena benturan di titik benturan: retakan menjalar dari titik itu, lalu pecahan terlepas dan beterbangan, berputar dalam 3D dan jatuh. Animasikan Progres dari 0 sampai 100% untuk berpindah dari kaca utuh ke pecahan yang beterbangan. Proyek yang tersimpan tetap memakai tampilan Klasik.",
    "name": "Kaca Pecah",
    "params": {
+    "crackBright": {
+     "label": "Kecerahan Retak"
+    },
+    "crackWidth": {
+     "label": "Lebar Retak"
+    },
+    "cracks": {
+     "label": "Garis Retak"
+    },
     "debris": {
      "label": "Serpihan"
+    },
+    "edges": {
+     "label": "Sorotan Tepi"
+    },
+    "force": {
+     "label": "Gaya"
+    },
+    "gravity": {
+     "label": "Gravitasi"
+    },
+    "impact": {
+     "label": "Titik benturan"
+    },
+    "pieces": {
+     "label": "Pecahan"
+    },
+    "progress": {
+     "label": "Progres"
+    },
+    "seed": {
+     "label": "Seed"
+    },
+    "spin": {
+     "label": "Putaran"
+    },
+    "style": {
+     "label": "Gaya",
+     "options": [
+      "Klasik",
+      "Hancur"
+     ]
+    },
+    "tilt": {
+     "label": "Kemiringan 3D"
     }
    }
   },

@@ -1,6 +1,7 @@
 package app.absentmotion.pc
 
 import app.absentmotion.effects.readAddedEffects
+import app.absentmotion.model.withKeyframes
 import app.absentmotion.pc.engine.DesktopNative
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -22,16 +23,17 @@ class AddedEffectStagesTest {
 
     private fun pixel(rgba: ByteArray, x: Int, y: Int) = IntArray(4) { rgba[(y * 400 + x) * 4 + it].toInt() and 255 }
 
-    private fun render(effect: String, under: String = "", fill: String = "#ff000000", size: Int = 200): ByteArray {
+    private fun render(effect: String, under: String = "", fill: String = "#ff000000", size: Int = 200, ms: Double = 0.0,
+                       edit: (app.absentmotion.model.XmlNode) -> app.absentmotion.model.XmlNode = { it }): ByteArray {
         val work = Files.createTempDirectory("stages").toFile()
         val handle = DesktopNative.create()
         try {
             val definition = readAddedEffects("stages.json", effect.byteInputStream(), work).single().definition
             assertEquals("ok", DesktopNative.loadEffect(handle, definition.runtimeXml()).substringBefore('\n'))
             val layer = """<shape id="2" startTime="0" endTime="999" fillType="color" s=".rect"><transform><location value="200,200,0" /></transform>""" +
-                """<fillColor value="$fill" /><property name="size" type="vec2" value="$size,$size" />${definition.instance().toXml().substringAfter("?>")}</shape>"""
+                """<fillColor value="$fill" /><property name="size" type="vec2" value="$size,$size" />${edit(definition.instance()).toXml().substringAfter("?>")}</shape>"""
             assertEquals(null, DesktopNative.setScene(handle, """<scene width="400" height="400" totalTime="999" fps="30" bgcolor="#00000000">$under$layer</scene>"""))
-            return DesktopNative.still(handle, 0.0, 400, 400, true)!!
+            return DesktopNative.still(handle, ms, 400, 400, true)!!
         } finally {
             DesktopNative.destroy(handle)
             work.deleteRecursively()
@@ -108,6 +110,44 @@ void main() { vec4 v = vec4(1., 0., 0., 0.) * turn; vec4 c = texture2DCv(inputIm
             assertEquals(log, 0, run.waitFor())
             val rgba = centre(out.resolve("setup.json").readText(), fill = "#ffffffff")
             assertEquals(listOf(0, 255, 0, 255), rgba.toList())
+        } finally {
+            work.deleteRecursively()
+        }
+    }
+
+    @Test fun aColourWheelFromTheConverterReachesTheShaderAsThreeNumbersAndFollowsItsKeyframes() {
+        val python = runCatching { ProcessBuilder("python3", "--version").start().waitFor() == 0 }.getOrDefault(false)
+        assumeTrue("python3 is needed to run tools/alight_fx/convert.py", python)
+        val work = Files.createTempDirectory("wheel").toFile()
+        try {
+            val source = work.resolve("source").also { it.mkdirs() }
+            source.resolve("wheel.xml").writeText("""<?xml version="1.0" encoding="UTF-8"?>
+<effect id="com.example.wheel" name="Wheel" category="color">
+<params>
+<texture id="inputImg" srcType="content" />
+<slider id="tone" label="Tone" bias="true" default="180,0.5,-0.5" />
+</params>
+<shader type="fragment"><![CDATA[
+void main() { vec4 c = texture2DCv(inputImg.texture, acScreenNorm); gl_FragColor = vec4(tone.x / 360.0, tone.y, (tone.z + 1.0) * 0.5, 1.0) * c.a; }
+]]></shader>
+</effect>
+""")
+            val out = work.resolve("out")
+            val run = ProcessBuilder("python3", File("../tools/alight_fx/convert.py").absolutePath, source.path, out.path).redirectErrorStream(true).start()
+            val log = run.inputStream.bufferedReader().readText()
+            assertEquals(log, 0, run.waitFor())
+            val converted = JSONObject(out.resolve("wheel.json").readText())
+            assertEquals(67, converted.getInt("minVersion"))
+            assertEquals("wheel", converted.getJSONArray("params").getJSONObject(0).getString("type"))
+            val effect = converted.toString()
+            val plain = centre(effect, fill = "#ffffffff")
+            near(128, plain[0]); near(128, plain[1]); near(64, plain[2])
+            val keyed = pixel(render(effect, fill = "#ffffffff", ms = 499.5) { node ->
+                node.copy(children = node.children.map { p ->
+                    if (p["name"] != "tone") p else p.withKeyframes(listOf(app.absentmotion.model.Keyframe(0f, "0,0,-1"), app.absentmotion.model.Keyframe(1f, "360,1,1")))
+                })
+            }, 200, 200)
+            near(128, keyed[0]); near(128, keyed[1]); near(128, keyed[2])
         } finally {
             work.deleteRecursively()
         }
