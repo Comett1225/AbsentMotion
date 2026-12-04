@@ -1435,6 +1435,8 @@
     <string name="a11y_trim_end">Przytnij koniec</string>
     <string name="a11y_extend_start">Wydłuż początek do głowicy odtwarzania</string>
     <string name="a11y_extend_end">Wydłuż koniec do głowicy odtwarzania</string>
+    <string name="a11y_shrink_end_to_playhead">Skróć koniec do głowicy odtwarzania</string>
+    <string name="a11y_stretch_end_to_playhead">Rozciągnij koniec do głowicy odtwarzania</string>
     <string name="a11y_move_to_playhead">Przenieś klip do głowicy odtwarzania</string>
     <string name="a11y_add_keyframe">Dodaj klatkę kluczową</string>
     <string name="a11y_remove_keyframe">Usuń klatkę kluczową</string>

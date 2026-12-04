@@ -59,6 +59,7 @@ import app.absentmotion.editor.reverseRemap
 import app.absentmotion.editor.turnOffRemap
 import app.absentmotion.editor.turnOnRemap
 import app.absentmotion.editor.setVideoSpeed
+import app.absentmotion.editor.stretchEndToPlayhead
 import app.absentmotion.model.CurvePoint
 import app.absentmotion.model.FASTEST_SPEED
 import app.absentmotion.model.Layer
@@ -193,6 +194,7 @@ private fun NormalSpeed(state: EditorState, layer: Layer, ai: AiTools, modifier:
                 state.askNumber(speedLabel, speed, "x", SLOWEST_SPEED, FASTEST_SPEED) { v -> if (v != speed) state.selected?.let { state.setVideoSpeed(steppedSpeed(v), it); state.endGesture() } }
             }
         }
+        StretchRow(state, layer, Modifier.padding(horizontal = 15.dp).fillMaxWidth().height(34.dp))
         if (timed) Row(Modifier.fillMaxWidth().height(34.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 15.dp), Arrangement.spacedBy(6.dp)) {
             RampChip(stringResource(R.string.smooth_clip), video, layer.aiMarks.any { it.kind == AiKind.Smooth }) { state.playing = false; ai.apply(AiAction.Smooth) }
             RampChip(stringResource(R.string.speed_reverse), video, layer.reverseMark != null) { state.playing = false; ai.apply(AiAction.Reverse) }
@@ -281,5 +283,40 @@ private fun RetimeGlyph(index: Int, modifier: Modifier) {
         val tip = if (extend) ax - 3 else ax + 2
         drawLine(Am.OnDark, p(tip, 12f), p(tip + if (extend) 2 else -2, 10f), k)
         drawLine(Am.OnDark, p(tip, 12f), p(tip + if (extend) 2 else -2, 14f), k)
+    }
+}
+
+@Composable
+private fun StretchRow(state: EditorState, layer: Layer, modifier: Modifier) {
+    val inside = state.sampleMs > layer.startTime && state.sampleMs < layer.endTime
+    val past = state.sampleMs > layer.endTime
+    val shrink = stringResource(R.string.a11y_shrink_end_to_playhead)
+    val stretch = stringResource(R.string.a11y_stretch_end_to_playhead)
+    Row(modifier, Arrangement.spacedBy(1.5.dp)) {
+        StretchButton(shrink, inside, true, Modifier.weight(1f).fillMaxHeight()) { state.stretchEndToPlayhead() }
+        StretchButton(stretch, past, false, Modifier.weight(1f).fillMaxHeight()) { state.stretchEndToPlayhead() }
+    }
+}
+
+@Composable
+private fun StretchButton(name: String, enabled: Boolean, inward: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    Box(modifier.alpha(if (enabled) 1f else 0.35f).clip(RoundedCornerShape(4.dp)).background(Am.Button)
+        .clickable(enabled = enabled, role = Role.Button, onClick = onClick).semantics { contentDescription = name }, Alignment.Center) {
+        Canvas(Modifier.size(23.dp)) {
+            val k = size.width / 24
+            fun p(x: Float, y: Float) = Offset(x * k, y * k)
+            fun line(a: Offset, b: Offset) = drawLine(Am.OnDark, a, b, k, StrokeCap.Round)
+            line(p(12f, 1f), p(12f, 23f))
+            if (inward) {
+                line(p(21f, 12f), p(15f, 12f))
+                line(p(15f, 12f), p(17f, 10f))
+                line(p(15f, 12f), p(17f, 14f))
+            } else {
+                line(p(3f, 12f), p(9f, 12f))
+                line(p(9f, 12f), p(7f, 10f))
+                line(p(9f, 12f), p(7f, 14f))
+            }
+        }
+        HoldName(name)
     }
 }

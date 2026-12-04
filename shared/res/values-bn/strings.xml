@@ -1399,6 +1399,8 @@
     <string name="a11y_trim_end">শেষ ট্রিম করুন</string>
     <string name="a11y_extend_start">শুরুটা প্লেহেড পর্যন্ত বাড়ান</string>
     <string name="a11y_extend_end">শেষটা প্লেহেড পর্যন্ত বাড়ান</string>
+    <string name="a11y_shrink_end_to_playhead">শেষটা প্লেহেড পর্যন্ত ছোট করুন</string>
+    <string name="a11y_stretch_end_to_playhead">শেষটা প্লেহেড পর্যন্ত টেনে বাড়ান</string>
     <string name="a11y_move_to_playhead">ক্লিপটি প্লেহেডে সরান</string>
     <string name="a11y_add_keyframe">কীফ্রেম যোগ করুন</string>
     <string name="a11y_remove_keyframe">কীফ্রেম সরান</string>

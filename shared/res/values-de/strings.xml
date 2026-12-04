@@ -1399,6 +1399,8 @@
     <string name="a11y_trim_end">Ende trimmen</string>
     <string name="a11y_extend_start">Anfang bis zum Abspielkopf verlängern</string>
     <string name="a11y_extend_end">Ende bis zum Abspielkopf verlängern</string>
+    <string name="a11y_shrink_end_to_playhead">Ende bis zum Abspielkopf verkürzen</string>
+    <string name="a11y_stretch_end_to_playhead">Ende bis zum Abspielkopf dehnen</string>
     <string name="a11y_move_to_playhead">Clip zum Abspielkopf verschieben</string>
     <string name="a11y_add_keyframe">Keyframe hinzufügen</string>
     <string name="a11y_remove_keyframe">Keyframe entfernen</string>

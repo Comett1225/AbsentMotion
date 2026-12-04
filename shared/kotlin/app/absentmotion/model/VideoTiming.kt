@@ -302,6 +302,18 @@ fun Layer.retimedVideo(start: Int, end: Int): Layer {
     return copy(node = n)
 }
 
+fun Layer.timeStretchedTo(end: Int): Layer {
+    if (end <= startTime || end == endTime) return this
+    if (remapped) return copy(node = node.with("endTime", "$end"))
+    val k = (end - startTime).toDouble() / (endTime - startTime)
+    var n = retimedVideo(startTime, end).node
+    if (nested != null) {
+        n["inTime"]?.toIntOrNull()?.let { n = n.with("inTime", "${(it * k).roundToInt()}") }
+        n["retimeLength"]?.toIntOrNull()?.let { n = n.with("retimeLength", "${(it * k).roundToInt()}") }
+    }
+    return copy(node = n)
+}
+
 fun Layer.withVideoSpeedMap(map: XmlNode): Layer {
     val old = VideoTiming(this)
     var changed = copy(node = node.withChild("speedMap", map).with("speed", null))

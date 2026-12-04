@@ -1399,6 +1399,8 @@
     <string name="a11y_trim_end">अंत से ट्रिम करें</string>
     <string name="a11y_extend_start">शुरुआत को प्लेहेड तक बढ़ाएँ</string>
     <string name="a11y_extend_end">अंत को प्लेहेड तक बढ़ाएँ</string>
+    <string name="a11y_shrink_end_to_playhead">अंत को प्लेहेड तक सिकोड़ें</string>
+    <string name="a11y_stretch_end_to_playhead">अंत को प्लेहेड तक खींचें</string>
     <string name="a11y_move_to_playhead">क्लिप को प्लेहेड पर ले जाएँ</string>
     <string name="a11y_add_keyframe">कीफ़्रेम जोड़ें</string>
     <string name="a11y_remove_keyframe">कीफ़्रेम हटाएँ</string>

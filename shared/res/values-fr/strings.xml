@@ -1417,6 +1417,8 @@
     <string name="a11y_trim_end">Rogner la fin</string>
     <string name="a11y_extend_start">Prolonger le début jusqu’à la tête de lecture</string>
     <string name="a11y_extend_end">Prolonger la fin jusqu’à la tête de lecture</string>
+    <string name="a11y_shrink_end_to_playhead">Réduire la fin jusqu’à la tête de lecture</string>
+    <string name="a11y_stretch_end_to_playhead">Étirer la fin jusqu’à la tête de lecture</string>
     <string name="a11y_move_to_playhead">Déplacer le clip à la tête de lecture</string>
     <string name="a11y_add_keyframe">Ajouter une image clé</string>
     <string name="a11y_remove_keyframe">Supprimer l’image clé</string>

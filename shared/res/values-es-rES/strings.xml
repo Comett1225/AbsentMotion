@@ -1417,6 +1417,8 @@
     <string name="a11y_trim_end">Recortar el final</string>
     <string name="a11y_extend_start">Ampliar el inicio hasta el cabezal de reproducción</string>
     <string name="a11y_extend_end">Ampliar el final hasta el cabezal de reproducción</string>
+    <string name="a11y_shrink_end_to_playhead">Reducir el final hasta el cabezal de reproducción</string>
+    <string name="a11y_stretch_end_to_playhead">Estirar el final hasta el cabezal de reproducción</string>
     <string name="a11y_move_to_playhead">Mover el clip al cabezal de reproducción</string>
     <string name="a11y_add_keyframe">Añadir fotograma clave</string>
     <string name="a11y_remove_keyframe">Quitar fotograma clave</string>

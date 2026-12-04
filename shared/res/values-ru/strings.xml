@@ -1435,6 +1435,8 @@
     <string name="a11y_trim_end">Обрезать конец</string>
     <string name="a11y_extend_start">Продлить начало до курсора воспроизведения</string>
     <string name="a11y_extend_end">Продлить конец до курсора воспроизведения</string>
+    <string name="a11y_shrink_end_to_playhead">Сжать конец до курсора воспроизведения</string>
+    <string name="a11y_stretch_end_to_playhead">Растянуть конец до курсора воспроизведения</string>
     <string name="a11y_move_to_playhead">Переместить клип к курсору воспроизведения</string>
     <string name="a11y_add_keyframe">Добавить ключевой кадр</string>
     <string name="a11y_remove_keyframe">Удалить ключевой кадр</string>
