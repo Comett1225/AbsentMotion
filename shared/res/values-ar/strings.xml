@@ -1495,6 +1495,8 @@
     <string name="a11y_trim_end">قص النهاية</string>
     <string name="a11y_extend_start">تمديد البداية إلى رأس التشغيل</string>
     <string name="a11y_extend_end">تمديد النهاية إلى رأس التشغيل</string>
+    <string name="a11y_shrink_end_to_playhead">تقليص النهاية إلى رأس التشغيل</string>
+    <string name="a11y_stretch_end_to_playhead">مد النهاية إلى رأس التشغيل</string>
     <string name="a11y_move_to_playhead">نقل المقطع إلى رأس التشغيل</string>
     <string name="a11y_add_keyframe">إضافة إطار مفتاحي</string>
     <string name="a11y_remove_keyframe">إزالة إطار مفتاحي</string>

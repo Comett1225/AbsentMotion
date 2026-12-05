@@ -1423,6 +1423,8 @@
     <string name="a11y_trim_end">برش انتها</string>
     <string name="a11y_extend_start">گسترش ابتدا تا پلی‌هد</string>
     <string name="a11y_extend_end">گسترش انتها تا پلی‌هد</string>
+    <string name="a11y_shrink_end_to_playhead">کوچک‌کردن انتها تا پلی‌هد</string>
+    <string name="a11y_stretch_end_to_playhead">کش دادن انتها تا پلی‌هد</string>
     <string name="a11y_move_to_playhead">انتقال کلیپ به پلی‌هد</string>
     <string name="a11y_add_keyframe">افزودن کی‌فریم</string>
     <string name="a11y_remove_keyframe">حذف کی‌فریم</string>

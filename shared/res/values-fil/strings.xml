@@ -1423,6 +1423,8 @@
     <string name="a11y_trim_end">Trim sa dulo</string>
     <string name="a11y_extend_start">I-extend ang simula hanggang playhead</string>
     <string name="a11y_extend_end">I-extend ang dulo hanggang playhead</string>
+    <string name="a11y_shrink_end_to_playhead">Paikliin ang dulo hanggang playhead</string>
+    <string name="a11y_stretch_end_to_playhead">I-unat ang dulo hanggang playhead</string>
     <string name="a11y_move_to_playhead">Ilipat ang clip sa playhead</string>
     <string name="a11y_add_keyframe">Magdagdag ng keyframe</string>
     <string name="a11y_remove_keyframe">Alisin ang keyframe</string>
