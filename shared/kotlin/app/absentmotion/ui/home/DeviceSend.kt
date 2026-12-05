@@ -431,7 +431,7 @@ internal object DeviceSend {
         val file = File(folder, "send-${UUID.randomUUID()}.absproj")
         try {
             file.outputStream().use { out ->
-                writeProjectPackage(scene, scene.toXml(), out, MediaAccess.forApp(app), { uri -> runCatching { app.contentResolver.openInputStream(Uri.parse(uri)) }.getOrNull() }, null, effects) {}
+                writeProjectPackage(scene, out, MediaAccess.forApp(app), { uri -> runCatching { app.contentResolver.openInputStream(Uri.parse(uri)) }.getOrNull() }, null, effects) {}
             }
             currentCoroutineContext().ensureActive()
         } catch (e: Throwable) {

@@ -102,11 +102,11 @@ internal object DeskEncoders {
 
     val available: Set<String> by lazy { MediaEngine.current.encoders() }
 
-    fun hardware(name: String): Boolean = !name.startsWith("lib") && !name.endsWith("_mf") && name !in setOf("aac", "opus", "flac")
+    fun hardware(name: String): Boolean = !name.startsWith("lib") && !name.endsWith("_mf") && !name.endsWith("_ffamp") && name !in setOf("aac", "opus", "flac")
 
     fun video(codec: Codec): List<String> = when (codec) {
-        Codec.H264 -> listOf("h264_videotoolbox", "h264_nvenc", "h264_qsv", "h264_amf", "h264_vaapi", "libx264", "h264_mf")
-        Codec.Hevc -> listOf("hevc_videotoolbox", "hevc_nvenc", "hevc_qsv", "hevc_amf", "hevc_vaapi", "libx265", "hevc_mf")
+        Codec.H264 -> listOf("h264_videotoolbox", "h264_nvenc", "h264_qsv", "h264_amf", "h264_vaapi", "h264_mf", "h264_ffamp")
+        Codec.Hevc -> listOf("hevc_videotoolbox", "hevc_nvenc", "hevc_qsv", "hevc_amf", "hevc_vaapi", "hevc_mf")
         Codec.Av1 -> listOf("av1_nvenc", "av1_qsv", "av1_amf", "av1_vaapi", "libsvtav1", "libaom-av1")
         Codec.Vp9 -> listOf("vp9_qsv", "libvpx-vp9")
         Codec.Apv -> listOf("liboapv")
@@ -202,7 +202,7 @@ internal suspend fun writePcm(mix: AudioMix, totalUs: Long, rate: Int, file: Fil
 }
 
 internal suspend fun exportVideo(
-    engine: EngineThread, scene: Scene, xml: String, s: ExportSettings, out: FileDescriptor, audio: AudioMix?,
+    engine: EngineThread, scene: Scene, s: ExportSettings, out: FileDescriptor, audio: AudioMix?,
     hotAtStart: Boolean = false, pauseMs: () -> Long = { 0L }, note: (UiText) -> Unit = {}, looks: (FrameLooks) -> Unit = {}, sample: IntArray? = null, checkStorage: () -> Unit = {}, progress: (Float) -> Unit,
 ) {
     val (width, height) = exportSize(scene, s.shortSide, even = true)
@@ -259,7 +259,7 @@ internal suspend fun exportVideo(
             val ok = try {
                 try {
                     repeat(buffers) { free.add(ByteArray(width * height * 4)) }
-                    engine.exportSession(xml, s.smoothing, s.fps) {
+                    engine.exportSession(scene, s.smoothing, s.fps) {
                         suspend fun buffer() = runInterruptible(Dispatchers.IO) { waitFor { free.poll(50, java.util.concurrent.TimeUnit.MILLISECONDS) } }
                         suspend fun send(pixels: ByteArray) { runInterruptible(Dispatchers.IO) { waitFor { pixels.takeIf { queue.offer(it, 50, java.util.concurrent.TimeUnit.MILLISECONDS) } } } }
                         try {

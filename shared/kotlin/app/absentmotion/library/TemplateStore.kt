@@ -50,7 +50,7 @@ class TemplateStore(private val root: File, private val open: (String) -> InputS
             val stored = localize(scene, File(root, "$id/media"))
             write(id, stored)
             val longSide = maxOf(stored.width, stored.height, 1)
-            engine.stillPng(stored.toXml(), timeMs, (256 * stored.width / longSide).coerceAtLeast(1), (256 * stored.height / longSide).coerceAtLeast(1), File(root, "$id/thumb.png"))
+            engine.stillPng(stored, timeMs, (256 * stored.width / longSide).coerceAtLeast(1), (256 * stored.height / longSide).coerceAtLeast(1), File(root, "$id/thumb.png"))
         } catch (t: Throwable) {
             delete(id)
             throw t
@@ -123,7 +123,7 @@ class TemplateStore(private val root: File, private val open: (String) -> InputS
             .map { File(dir, it) }.first { !it.exists() }
     }
 
-    private fun write(id: String, scene: Scene) = writeAtomically(File(root, "$id/scene.xml"), scene.toXml())
+    private fun write(id: String, scene: Scene) = writeAtomically(File(root, "$id/scene.xml"), write = scene::writeXml)
 }
 
 internal fun canReplaceProject(template: Scene?, projects: ProjectStore): Boolean =

@@ -12,6 +12,10 @@ plugins {
 val appVersion = Properties().apply { rootProject.file("version.properties").inputStream().use { load(it) } }
 val appAbi = providers.gradleProperty("amAbi").getOrElse("arm64-v8a")
 require(appAbi in setOf("arm64-v8a", "x86_64")) { "amAbi must be arm64-v8a or x86_64, not $appAbi" }
+val toolVerificationOff = providers.gradleProperty("toolVerificationOff").orNull == "true"
+if (toolVerificationOff && gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) || it.contains("bundle", ignoreCase = true) || it == "build" || it == "assemble" }) {
+    throw GradleException("toolVerificationOff is for debug builds only: release builds always check tool signatures")
+}
 
 android {
     namespace = "app.absentmotion"
@@ -34,6 +38,7 @@ android {
         versionCode = appVersion.getProperty("versionCode").toInt()
         versionName = appVersion.getProperty("versionName")
         buildConfigField("boolean", "COMPATIBLE", "false")
+        buildConfigField("boolean", "TOOL_VERIFY_OFF", "false")
         externalNativeBuild {
             cmake { arguments += listOf("-DANDROID_STL=c++_static") }
         }
@@ -61,7 +66,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            buildConfigField("boolean", "TOOL_VERIFY_OFF", toolVerificationOff.toString())
+        }
         release {
+            buildConfigField("boolean", "TOOL_VERIFY_OFF", "false")
             signingConfig = signingConfigs.findByName("release")
             vcsInfo.include = false
             isMinifyEnabled = true
@@ -207,7 +216,7 @@ tasks.withType<Test>().configureEach {
     inputs.dir("../testdata").withPropertyName("testData").withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.dir("src/compat/slow-assets").withPropertyName("slowAssets").withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.files("build.gradle.kts", "../version.properties", "src/main/res/xml/locales_config.xml", "src/foss/assets").withPropertyName("filesTheTestsRead").withPathSensitivity(PathSensitivity.RELATIVE)
-    inputs.files(fileTree("build/hostfx") { include("libamfx.*") }, fileTree("build/hostpivot") { include("libampivot.*") }, fileTree("../build/tracker-host") { include("libtracker_host.so") })
+    inputs.files(fileTree("build/hostfx") { include("libamfx.*") }, fileTree("build/hostjs") { include("libamtool.*") }, fileTree("build/hostpivot") { include("libampivot.*") }, fileTree("../build/tracker-host") { include("libtracker_host.so") })
         .withPropertyName("hostLibraries").withPathSensitivity(PathSensitivity.RELATIVE)
 }
 

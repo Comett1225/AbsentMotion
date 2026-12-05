@@ -21,7 +21,10 @@ class Uri private constructor(private val text: String) : Comparable<Uri> {
     }
     fun toFile(): File? = when {
         text.startsWith("/") -> File(text)
-        scheme == "file" -> runCatching { File(parsed!!) }.getOrNull() ?: path?.let(::File)
+        scheme.equals("file", ignoreCase = true) -> parsed?.let { uri ->
+            if (uri.authority != null) networkPath(uri, File.separatorChar == '\\')?.let(::File)
+            else runCatching { File(uri) }.getOrNull() ?: path?.let(::File)
+        }
         else -> null
     }
     fun buildUpon() = Builder(text)
@@ -51,6 +54,13 @@ class Uri private constructor(private val text: String) : Comparable<Uri> {
         fun fromFile(file: File): Uri {
             val uri = file.absoluteFile.toURI().toString()
             return Uri(if (uri.startsWith("file://")) uri else uri.replaceFirst("file:/", "file:///"))
+        }
+        internal fun networkPath(uri: URI, windows: Boolean): String? {
+            val host = uri.host ?: return null
+            val path = uri.path ?: return null
+            if (!windows || uri.userInfo != null || uri.port != -1 || path.length < 2 ||
+                uri.query != null || uri.fragment != null) return null
+            return "//$host$path"
         }
         fun encode(s: String): String = java.net.URLEncoder.encode(s, "UTF-8").replace("+", "%20")
         fun decode(s: String): String = URLDecoder.decode(s, "UTF-8")

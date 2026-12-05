@@ -10,6 +10,9 @@ import app.absentmotion.model.XmlNode
 import app.absentmotion.model.mapMediaUris
 import app.absentmotion.model.mediaUris
 import app.absentmotion.model.withCopiedLayerIds
+import app.absentmotion.model.writeUtf8
+import java.io.OutputStream
+import java.io.Writer
 import java.io.File
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
@@ -74,9 +77,8 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
         val size = file.length()
         val info = listed[id]?.takeIf { it.modified == modified && it.sizeBytes == size } ?: run {
             onParsed()
-            val text = runCatching { file.readText() }.getOrNull()
-            val scene = text?.let(::projectScene)
-            if (scene == null) ProjectInfo(id, damagedTitle(text), 0, 0, 0, 0, size, modified, null, isElement = false, damaged = true)
+            val scene = file.projectScene()
+            if (scene == null) ProjectInfo(id, damagedTitle(runCatching { file.bufferedReader().use { it.readPrefix() } }.getOrNull()), 0, 0, 0, 0, size, modified, null, isElement = false, damaged = true)
             else ProjectInfo(
                 id = id, title = scene.title, width = scene.width, height = scene.height,
                 fps = scene.fps, durationMs = scene.totalTime, sizeBytes = size, modified = modified,
@@ -107,7 +109,7 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
 
     fun load(id: String): Scene? = read(id)?.let { withLinkedElements(it, id) }?.withSlowestSpeeds()
 
-    private fun read(id: String): Scene? = text(id)?.let(::projectScene)
+    private fun read(id: String): Scene? = sceneFile(id).projectScene()
 
     private fun withLinkedElements(scene: Scene, id: String): Scene {
         val media = ArrayList<MediaDeclaration>()
@@ -143,7 +145,15 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
         return list().filter { it.id != id && text(it.id)?.contains(link) == true }.map { it.title }
     }
 
-    fun save(id: String, scene: Scene) = save(id, scene.toXml())
+    @Synchronized
+    fun save(id: String, scene: Scene) = writeAtomically(sceneFile(id), write = scene::writeXml)
+
+    @Synchronized
+    internal fun snapshot(id: String) = versions.snapshotFile(id, sceneFile(id))
+
+    fun revision(id: String): java.nio.file.attribute.BasicFileAttributes? = runCatching {
+        java.nio.file.Files.readAttributes(sceneFile(id).toPath(), java.nio.file.attribute.BasicFileAttributes::class.java)
+    }.getOrNull()
 
     @Synchronized
     fun save(id: String, xml: String) = writeAtomically(sceneFile(id), xml)
@@ -301,7 +311,7 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
 
     private fun otherFileForm(uri: String) = if (uri.startsWith("file:/") && !uri.startsWith("file://")) "file://" + uri.removePrefix("file:") else uri
 
-    private fun sceneFile(id: String) = dir.child("$id.xml")
+    internal fun sceneFile(id: String) = dir.child("$id.xml")
 
     private companion object {
         val reservedIds = HashSet<String>()
@@ -309,7 +319,23 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
     }
 }
 
-internal fun projectScene(text: String): Scene? = runCatching { Scene.parse(text) }.getOrNull()?.takeIf { scene ->
+private fun java.io.Reader.readPrefix(): String {
+    val prefix = CharArray(65536)
+    var used = 0
+    while (used < prefix.size) {
+        val read = read(prefix, used, prefix.size - used)
+        if (read < 0) break
+        used += read
+    }
+    return prefix.concatToString(0, used)
+}
+
+private fun File.projectScene(): Scene? =
+    runCatching { bufferedReader().use { Scene.parse(it) } }.getOrNull()?.takeIf(::validProjectScene)
+
+internal fun projectScene(text: String): Scene? = runCatching { Scene.parse(text) }.getOrNull()?.takeIf(::validProjectScene)
+
+private fun validProjectScene(scene: Scene): Boolean = run {
     scene.node.name == "scene" && (scene.node["width"]?.toIntOrNull() ?: 0) > 0 && (scene.node["height"]?.toIntOrNull() ?: 0) > 0
 }
 
@@ -334,16 +360,24 @@ internal fun File.child(name: String): File {
 
 private val atomicWrites = Any()
 
-internal fun writeAtomically(target: File, text: String, sync: Boolean = true) = synchronized(atomicWrites) {
+internal fun writeAtomically(target: File, text: String, sync: Boolean = true) =
+    writeAtomically(target, sync) { writer ->
+        for (offset in text.indices step 8192) writer.write(text, offset, minOf(8192, text.length - offset))
+    }
+
+internal fun writeAtomically(target: File, sync: Boolean = true, write: (Writer) -> Unit) =
+    writeFileAtomically(target, sync) { it.writeUtf8(write) }
+
+internal fun writeFileAtomically(target: File, sync: Boolean = true, write: (OutputStream) -> Unit) = synchronized(atomicWrites) {
     target.parentFile?.mkdirs()
     val temp = File(target.parentFile, target.name + ".tmp")
     try {
         java.io.FileOutputStream(temp).use { out ->
-            out.write(text.toByteArray())
+            write(out)
             if (sync) out.fd.sync()
         }
         replaceAtomically(temp, target)
-    } catch (e: java.io.IOException) {
+    } catch (e: Throwable) {
         temp.delete()
         throw e
     }

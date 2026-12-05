@@ -8,7 +8,7 @@ import android.text.StaticLayout
 import android.text.TextPaint
 import app.absentmotion.model.*
 
-private class PreparedScene(val xml: String, val scene: Scene?, val texts: List<XmlNode>, val out: String)
+private class PreparedScene(val source: XmlNode, val texts: List<XmlNode>, val out: XmlNode)
 
 private data class TextInput(val node: XmlNode, val letterSpacing: Float, val lineSpacing: Float, val weight: Int?, val variation: String?, val face: Typeface,
                              val file: String?, val index: Int, val emoji: String?, val flags: String?, val locales: LocaleList)
@@ -19,17 +19,16 @@ private val preparedTexts = object : LinkedHashMap<TextInput, XmlNode>(64, 0.75f
     override fun removeEldestEntry(eldest: MutableMap.MutableEntry<TextInput, XmlNode>) = size > 128
 }
 
-fun FontLibrary.prepareText(xml: String, timeMs: Int = 0, parsed: Scene? = null): String {
-    val last = lastPrepared?.takeIf { it.xml === xml }
-    val scene = if (last != null) last.scene else if ("<text" !in xml) null else (parsed ?: Scene.parse(xml)).takeIf { hasText(it.node) }
-    if (scene == null) {
-        lastPrepared = PreparedScene(xml, null, emptyList(), xml)
-        return xml
-    }
+fun FontLibrary.prepareText(xml: String, timeMs: Int = 0): String =
+    if ("<text" in xml) prepareText(Scene.parse(xml), timeMs).toXml() else xml
+
+internal fun FontLibrary.prepareText(scene: Scene, timeMs: Int): XmlNode {
+    if (!hasText(scene.node)) return scene.node
+    val last = lastPrepared?.takeIf { it.source === scene.node }
     val texts = ArrayList<XmlNode>()
     val node = prepareText(scene.node, scene.fps, timeMs, texts)
     if (last != null && last.texts.size == texts.size && texts.indices.all { last.texts[it] === texts[it] }) return last.out
-    return node.toXml().also { lastPrepared = PreparedScene(xml, scene, texts, it) }
+    return node.also { lastPrepared = PreparedScene(scene.node, texts, it) }
 }
 
 private const val UNWRAPPED = 1 shl 24

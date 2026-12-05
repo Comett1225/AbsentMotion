@@ -697,3 +697,14 @@ internal suspend fun clipboardMedia(context: Context): app.absentmotion.ui.edito
 fun mediaInbox(context: Context): java.io.File = java.io.File(context.cacheDir, "pasted")
 
 fun addToLibrary(uris: List<android.net.Uri>) = Unit
+
+internal suspend fun copyPictureToClipboard(context: Context, picture: java.io.File): Boolean = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+    val folder = java.io.File(context.getExternalFilesDir(null) ?: return@withContext false, "clipboard").apply { mkdirs() }
+    folder.listFiles()?.forEach { it.delete() }
+    val kept = java.io.File(folder, "picture-${System.currentTimeMillis()}.${picture.extension.ifEmpty { "png" }}")
+    picture.copyTo(kept, overwrite = true)
+    val uri = androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.files", kept)
+    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+        runCatching { context.getSystemService(android.content.ClipboardManager::class.java)!!.setPrimaryClip(android.content.ClipData.newUri(context.contentResolver, "AbsentMotion", uri)); true }.getOrDefault(false)
+    }
+}

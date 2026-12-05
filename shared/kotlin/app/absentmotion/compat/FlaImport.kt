@@ -135,7 +135,7 @@ fun flaSound(data: ByteArray): Pair<ByteArray, String>? {
 
 private const val MaxPixels = 40_000_000L
 
-private fun png(width: Int, height: Int, rgba: ByteArray): ByteArray {
+internal fun png(width: Int, height: Int, rgba: ByteArray): ByteArray {
     val out = ByteArrayOutputStream()
     fun chunk(type: String, body: ByteArray) {
         val head = type.toByteArray(Charsets.US_ASCII)

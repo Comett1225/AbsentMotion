@@ -15,10 +15,6 @@ AbsentMotion comes in two versions so that more phones can use it.
 
 Android 7 and older cannot run AbsentMotion. To find your Android version, open Settings, About phone, Android version.
 
-::: site
-Not sure whether your phone works? Type its name in the [phone checker](@phone-checker).
-:::
-
 ## What the phone needs
 
 - **An ARM chip.** Usually 64-bit (also called arm64): nearly every phone and tablet launched in the last several years has one. Cheap phones sold as Android Go edition often run a 32-bit system: they need the **Compatible 32-bit** file, on Android 8 or newer.

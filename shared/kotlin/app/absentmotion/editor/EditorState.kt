@@ -250,6 +250,7 @@ class EditorState(
     var presetsOpen by mutableStateOf(false)
 
     var toolOpen by mutableStateOf(0)
+    var userTool by mutableStateOf<String?>(null)
 
     internal var enhanceCompare by mutableStateOf<app.absentmotion.ui.editor.effects.CompareImages?>(null)
     private var browserOpen by mutableStateOf(false)
@@ -381,12 +382,12 @@ class EditorState(
             if (!lookOnly) engine.setScene(value?.invoke(scene) ?: scene)
         }
 
-    private fun show(next: Scene, xml: Lazy<String>) {
+    private fun show(next: Scene) {
         if (lookOnly) return
         val path = groupPath
         val shown = if (path.isEmpty()) next else next.focused(path) ?: next
         val change = previewChange
-        if (change == null) engine.setScene(shown, if (shown.node === next.node) xml else lazy { shown.toXml() }) else engine.setScene(change(shown))
+        engine.setScene(change?.invoke(shown) ?: shown)
     }
 
     var volumeOpen by mutableStateOf(false)
@@ -408,30 +409,44 @@ class EditorState(
     }
 
     fun edit(key: Any? = null, pivot: Long? = null, change: (Scene) -> Scene) {
+        val step = key ?: batchKey
         Glide.interrupt()
         val previous = liveRecording
-        if (previous != null && (key != previous.key || pivot != previous.pivotId)) endGesture()
+        if (previous != null && (step != previous.key || pivot != previous.pivotId)) endGesture()
         val before = scene
         val direct = change(before)
         val changed = direct.withMattesFollowing(before).withOutlinesFollowing(before).withFacePathsFollowing().withStabPathsFollowing()
         if (direct.node !== before.node) lockRefusal(before, direct, groupPath.indices.any { root.focused(groupPath.take(it))?.layer(groupPath[it])?.locked == true })?.let { return hint(it) }
         if (playing) {
-            val recording = liveRecording ?: LiveRecording(before, key, settings.overwriteRecording, pivot, ::normalizedPoint)
-            val fresh = if (key == null) emptySet() else before.layers.associateBy { it.id }.let { was -> direct.layers.filter { was[it.id]?.node?.let { old -> old !== it.node && old != it.node } == true }.map { it.id }.toSet() }
+            val recording = liveRecording ?: LiveRecording(before, step, settings.overwriteRecording, pivot, ::normalizedPoint)
+            val fresh = if (step == null) emptySet() else before.layers.associateBy { it.id }.let { was -> direct.layers.filter { was[it.id]?.node?.let { old -> old !== it.node && old != it.node } == true }.map { it.id }.toSet() }
             if (recording.capture(before, changed, frame, fresh)) {
                 liveRecording = recording
                 record(recording.render(changed, false))
-                if (key == null) endGesture()
+                if (step == null) endGesture()
                 return
             }
         }
         if (changed == before) return
         if (liveRecording != null) {
             endGesture()
-            edit(key, pivot, change)
+            edit(step, pivot, change)
             return
         }
-        history.edit(key, root.withFocused(groupPath, changed))
+        history.edit(step, root.withFocused(groupPath, changed))
+    }
+
+    private var batchKey: Any? = null
+
+    suspend fun oneStep(block: suspend () -> Unit) {
+        val key = Any()
+        batchKey = key
+        try {
+            block()
+        } finally {
+            if (batchKey === key) batchKey = null
+            endGesture()
+        }
     }
 
     var typing: (() -> Unit)? = null
@@ -447,9 +462,8 @@ class EditorState(
         if (pending || ended) {
             dropDraft()
             val now = root
-            val xml = lazy { now.toXml() }
-            if (pending) show(now, xml)
-            if (ended) saver.commit(xml) else saver.draft(xml)
+            if (pending) show(now)
+            if (ended) saver.commit(now) else saver.draft(now)
         }
         saver.flush()
     }
@@ -458,9 +472,8 @@ class EditorState(
     private val sendDraft = Choreographer.FrameCallback {
         drafted?.let { next ->
             drafted = null
-            val xml = lazy { next.toXml() }
-            show(next, xml)
-            saver.draft(xml)
+            show(next)
+            saver.draft(next)
         }
     }
 
@@ -576,9 +589,8 @@ class EditorState(
             return
         }
         dropDraft()
-        val xml = lazy { next.toXml() }
-        show(next, xml)
-        saver.commit(xml)
+        show(next)
+        saver.commit(next)
     }
 
     private fun frameAfterLeaving(oldRoot: Scene, oldPath: List<Long>, previous: Scene, now: Scene, frame: Int): Int {

@@ -14,6 +14,7 @@ private class NestedClock(private val layer: Layer, private val hostFps: Int) {
     private val scene = layer.nested!!
     private val method = scene.node["retime"] ?: "off"
     private val picks = layer.node.child("frame") != null
+    val linear: Boolean get() = method == "off" && !picks
     private val speed = (layer.node.child("speedMap")?.valueAt(0f)?.toDoubleOrNull() ?: layer.node["speed"]?.toDoubleOrNull() ?: 1.0).let { if (it > 0 && it.isFinite()) it else 1.0 }
     private fun middle(length: Int, fps: Int) = floor((2 * floor(length.toDouble() * fps / 1000 + 1e-9) + 1) * 500 / fps)
     private val origin = layer.startTime - layer.nestedCut
@@ -96,6 +97,17 @@ internal class LayerTrack(val layer: Layer, val scene: Scene, val parents: List<
     private val ends = DoubleArray(levels.size) { if (levels[it].hidden) Double.NEGATIVE_INFINITY else levels[it].endTime + 1.0 }
     val startMs: Int get() = parents.firstOrNull()?.first?.startTime ?: layer.startTime
     val endMs: Int get() = (parents.firstOrNull()?.first?.endTime ?: layer.endTime) + 1
+
+    fun linearAudioWindow(): Pair<Double, Double>? {
+        if (!clocks.all { it.linear }) return null
+        var from = starts.last()
+        var until = ends.last()
+        for (i in clocks.indices.reversed()) {
+            from = maxOf(starts[i], clocks[i].hostTime(from.coerceAtLeast(0.0)))
+            until = minOf(ends[i], clocks[i].hostTime(until))
+        }
+        return from to until
+    }
 
     fun timeAt(rootMs: Double, activeOnly: Boolean, quantize: Boolean = true): SceneTime? {
         var time = SceneTime(rootMs)

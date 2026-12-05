@@ -206,6 +206,10 @@ public:
         if (!keepHeld) fEffects.forgetHeld();
         return ParseScene(xml, &fScene, error);
     }
+    bool setScene(std::istream& source, std::string* error, bool keepHeld) override {
+        if (!keepHeld) fEffects.forgetHeld();
+        return ParseScene(source, &fScene, error);
+    }
     std::string loadEffect(const std::string& xml) override { return fEffects.load(xml); }
     void forgetHeld() override { fEffects.forgetHeld(); }
     int maxPictureSize() const override { return fGraphite ? fGraphite->maxTextureSize() : fGanesh->maxTextureSize(); }
@@ -1857,6 +1861,9 @@ void EngineImpl::collectTimings(Target* target) {
 }
 
 std::string EngineImpl::timing(Target* target) {
+    if (fGpuFailed || !target || std::none_of(fTargets.begin(), fTargets.end(),
+            [&](const auto& existing) { return existing.get() == target; }) ||
+            (fDisplayTiming && !target->swapchain)) return "{}";
     this->collectTimings(target);
     VkRefreshCycleDurationGOOGLE refresh = {0};
     if (fDisplayTiming) fGetRefreshCycleDuration(fDevice, target->swapchain, &refresh);

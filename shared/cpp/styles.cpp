@@ -158,7 +158,14 @@ sk_sp<SkBlender> ShaderBlender(const std::string& id) {
     return blender;
 }
 
-void SetBlend(SkPaint* paint, const std::string& id, float again = -1) {
+static const std::string& CanonicalBlend(const std::string& id) {
+    static const std::map<std::string, std::string> aliases = {{"difference", "diff"}, {"add", "linear-dodge"}, {"luminosity", "luminance"}};
+    auto hit = aliases.find(id);
+    return hit == aliases.end() ? id : hit->second;
+}
+
+void SetBlend(SkPaint* paint, const std::string& name, float again = -1) {
+    const std::string& id = CanonicalBlend(name);
     if (id.empty() || id == "normal") return;
     if (id == "screen") paint->setBlendMode(SkBlendMode::kScreen);
     else if (id == "mask") paint->setBlendMode(SkBlendMode::kDstIn);

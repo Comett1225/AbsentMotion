@@ -636,8 +636,8 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
                     }
                     if (chosen != ExportKind.Package) exported = scene.withMissing(missing.toSet())
                 }
-                val stageKey = if (chosen in StagedKinds && !DESK) {
-                    val media = withContext(Dispatchers.IO) { StagedExports.mediaVersions(exported) { app.absentmotion.media.fileVersion(context.contentResolver, android.net.Uri.parse(it)) } }
+                val stageKey = if (chosen in StagedKinds && !DESK) withContext(Dispatchers.IO) {
+                    val media = StagedExports.mediaVersions(exported) { app.absentmotion.media.fileVersion(context.contentResolver, android.net.Uri.parse(it)) }
                     StagedExports.key(exported, s, chosen, frame, listOf(java.io.File(context.filesDir, "effects-added").lastModified(), java.io.File(context.filesDir, "fonts/google").lastModified(), java.io.File(context.filesDir, "fonts/imported").lastModified(), context.getSharedPreferences("settings", 0).getBoolean(app.absentmotion.fonts.FontLibrary.ANDROID_EMOJI, false)).hashCode().toLong(), media)
                 } else null
                 val (stageExt, stageMime) = when (chosen) {
@@ -1834,7 +1834,7 @@ private fun DeskStill(scene: Scene, time: Int, engine: EngineThread, modifier: M
         val file = java.io.File(context.cacheDir, "export-preview-${System.nanoTime()}.png")
         try {
             val made = try {
-                engine.stillPng(withContext(Dispatchers.IO) { scene.toXml() }, time, (900 * scene.width / long).coerceAtLeast(1), (900 * scene.height / long).coerceAtLeast(1), file)
+                engine.stillPng(scene, time, (900 * scene.width / long).coerceAtLeast(1), (900 * scene.height / long).coerceAtLeast(1), file)
             } catch (e: CancellationException) { throw e } catch (e: Exception) { false }
             value = if (made) withContext(Dispatchers.IO) { BitmapFactory.decodeFile(file.path)?.asImageBitmap() } else null
         } finally { file.delete() }
@@ -2056,13 +2056,12 @@ private fun PickerStill(scene: Scene, timeMs: Int, engine: EngineThread, modifie
     val wanted by rememberUpdatedState(timeMs)
     val shown by rememberUpdatedState(onShown)
     LaunchedEffect(scene) {
-        val xml = withContext(Dispatchers.IO) { scene.toXml() }
         val long = maxOf(scene.width, scene.height, 1)
         fun sized(edge: Int) = (edge * scene.width / long).coerceAtLeast(1) to (edge * scene.height / long).coerceAtLeast(1)
         val (quickW, quickH) = sized(PickerQuickEdge)
         val (sharpW, sharpH) = sized(PickerSharpEdge)
         try {
-            engine.exportSession(xml) {
+            engine.exportSession(scene) {
                 var drawn = -1
                 while (true) {
                     val at = wanted

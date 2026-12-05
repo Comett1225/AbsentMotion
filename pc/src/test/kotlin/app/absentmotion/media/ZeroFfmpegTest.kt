@@ -140,7 +140,7 @@ class ZeroFfmpegTest {
             assertTrue(box, at >= 4)
             return bytes.copyOfRange(at + 4, at - 4 + ByteBuffer.wrap(bytes, at - 4, 4).int)
         }
-        for ((codec, names) in listOf(Codec.H264 to listOf("h264_videotoolbox", "libx264"), Codec.Hevc to listOf("hevc_videotoolbox", "libx265"))) {
+        for ((codec, names) in listOf(Codec.H264 to listOf("h264_videotoolbox", "h264_ffamp"), Codec.Hevc to listOf("hevc_videotoolbox"))) {
             val s = ExportSettings(height, 30, codec)
             val made = names.filter { it in MediaEngine.current.encoders() }.map { name ->
                 assertTrue(name, MediaEngine.current.encoderWorks(name, s, width, height))
@@ -152,7 +152,7 @@ class ZeroFfmpegTest {
                 } finally { sink.close() }
                 config(result, if (codec == Codec.H264) "avcC" else "hvcC")
             }
-            if (DeskOs.mac) assertEquals(names.toString(), 2, made.size)
+            if (DeskOs.mac) assertEquals(names.toString(), names.size, made.size)
             if (made.size == 2) assertTrue(names.toString(), !made[0].contentEquals(made[1]))
         }
     }

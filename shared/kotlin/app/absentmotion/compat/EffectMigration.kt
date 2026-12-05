@@ -65,6 +65,8 @@ class EffectMigration(private val rules: Map<String, Rule>, private val catalog:
         val changed: Boolean get() = converted.isNotEmpty()
     }
 
+    private val BlendAliases = mapOf("difference" to "diff", "add" to "linear-dodge", "luminosity" to "luminance")
+
     fun migrate(scene: Scene): Result {
         val converted = linkedMapOf<String, Int>()
         val dropped = sortedSetOf<String>()
@@ -86,8 +88,9 @@ class EffectMigration(private val rules: Map<String, Rule>, private val catalog:
                 }) else convertedEffect
             }
             if (rule == null && node.name == "effect" && node["id"] == "absent.cube") oldAlightCube(node)?.let { renamed = true; return it }
-            val inner = if (node.name in Scene.LAYER_TAGS) layerDims(node, dims, media) else dims
-            return if (node.children.isEmpty()) node else node.copy(children = node.children.map { visit(it, inner, node["clippingMask"] == "true") })
+            val here = if (node.name in Scene.LAYER_TAGS) BlendAliases[node["blending"]]?.let { renamed = true; node.with("blending", it) } ?: node else node
+            val inner = if (here.name in Scene.LAYER_TAGS) layerDims(here, dims, media) else dims
+            return if (here.children.isEmpty()) here else here.copy(children = here.children.map { visit(it, inner, here["clippingMask"] == "true") })
         }
         val w = scene.node["width"]?.finiteFloat()?.takeIf { it > 0f } ?: 1080f
         val h = scene.node["height"]?.finiteFloat()?.takeIf { it > 0f } ?: 1080f

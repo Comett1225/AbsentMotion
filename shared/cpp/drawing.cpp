@@ -6,6 +6,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <map>
 #include <mutex>
 #include <strings.h>
 #include <vector>
@@ -13,6 +14,7 @@
 #include "include/core/SkBlurTypes.h"
 #include "include/core/SkCanvas.h"
 #include "include/core/SkColorFilter.h"
+#include "include/core/SkData.h"
 #include "include/core/SkImage.h"
 #include "include/core/SkMaskFilter.h"
 #include "include/core/SkPaint.h"
@@ -23,6 +25,7 @@
 #include "include/core/SkSurface.h"
 #include "include/effects/SkGradient.h"
 #include "include/effects/SkRuntimeEffect.h"
+#include "src/core/SkBase64.h"
 
 namespace am {
 namespace {
@@ -105,7 +108,36 @@ const Anim* StrokeRecolor(const Layer& layer) {
 
 namespace {
 
+sk_sp<SkImage> BrushImage(const char* key, const char* png) {
+    static std::mutex lock;
+    static std::map<std::string, sk_sp<SkImage>> made;
+    const std::lock_guard<std::mutex> hold(lock);
+    if (auto it = made.find(key); it != made.end()) return it->second;
+    size_t size = 0;
+    sk_sp<SkImage> image;
+    if (SkBase64::Decode(png, std::strlen(png), nullptr, &size) == SkBase64::kNoError && size > 0) {
+        sk_sp<SkData> data = SkData::MakeUninitialized(size);
+        if (SkBase64::Decode(png, std::strlen(png), data->writable_data(), &size) == SkBase64::kNoError) {
+            image = SkImages::DeferredFromEncodedData(SkData::MakeSubset(data.get(), 0, size));
+            if (image && (image->width() > 1024 || image->height() > 1024)) image = nullptr;
+            if (image) image = image->makeRasterImage();
+            if (image) image = image->withDefaultMipmaps();
+        }
+    }
+    if (made.size() > 64) made.clear();
+    made[key] = image;
+    return image;
+}
+
 void ParseStrokeList(const XmlNode& holder, bool alight, std::vector<FreehandStroke>* out) {
+    std::map<std::string, sk_sp<SkImage>> images;
+    for (const auto& n : holder.children) {
+        if (n->name != "brushImage") continue;
+        const char* key = n->attr("key");
+        const char* png = n->attr("png");
+        if (key && png && *key) images[key] = BrushImage(key, png);
+    }
+    const auto image = [&](const char* key) { auto it = key ? images.find(key) : images.end(); return it == images.end() ? nullptr : it->second; };
     for (const auto& n : holder.children) {
         if (n->name != "stroke") continue;
         FreehandStroke s;
@@ -133,6 +165,9 @@ void ParseStrokeList(const XmlNode& holder, bool alight, std::vector<FreehandStr
             s.fade = number("fade", 0, 0, 1);
             s.grain = number("grain", 0, 0, 1);
             s.grainSize = number("grainSize", 1, 0.05f, 1000);
+            s.tip = image(n->attr("tip"));
+            s.texture = image(n->attr("texture"));
+            if (s.tip && s.spacing <= 0) s.spacing = 0.1f;
         }
         if (const char* type = n->attr("type")) {
             if (!strcasecmp(type, "brush")) s.tool = kBrush;
@@ -381,7 +416,21 @@ sk_sp<SkImage> DabSprite(float hardness) {
     return made[k];
 }
 
-sk_sp<SkShader> Grain(float amount, float size) {
+sk_sp<SkShader> Grain(float amount, float size, const sk_sp<SkImage>& texture) {
+    if (texture) {
+        static const sk_sp<SkRuntimeEffect> paper = SkRuntimeEffect::MakeForShader(SkString(R"(
+uniform shader paper;
+uniform float amount;
+half4 main(float2 xy) {
+    return half4(mix(1.0, paper.eval(xy).a, amount));
+})")).effect;
+        if (!paper) return nullptr;
+        SkRuntimeEffectBuilder builder(paper);
+        builder.uniform("amount") = std::clamp(amount, 0.0f, 1.0f);
+        const SkMatrix scale = SkMatrix::Scale(std::max(size, 0.05f), std::max(size, 0.05f));
+        builder.child("paper") = texture->makeShader(SkTileMode::kRepeat, SkTileMode::kRepeat, SkSamplingOptions(SkFilterMode::kLinear, SkMipmapMode::kLinear), &scale);
+        return builder.makeShader();
+    }
     static const sk_sp<SkRuntimeEffect> effect = SkRuntimeEffect::MakeForShader(SkString(R"(
 uniform float size;
 uniform float amount;
@@ -409,16 +458,16 @@ half4 main(float2 xy) {
 }
 
 void Dabs(SkCanvas* canvas, const FreehandStroke& s, const std::vector<SkPoint>& pts, const std::vector<float>& radius, const std::vector<float>& alpha) {
-    const sk_sp<SkImage> sprite = DabSprite(s.hardness);
+    const sk_sp<SkImage> sprite = s.tip ? s.tip : DabSprite(s.hardness);
     if (!sprite || pts.empty() || radius.size() != pts.size()) return;
     std::vector<SkRSXform> xforms;
     std::vector<SkRect> cells;
     std::vector<SkColor> colors;
-    const float half = kDabSide / 2.0f;
+    const float w = sprite->width(), h = sprite->height(), half = std::max(w, h) / 2.0f;
     const auto dab = [&](SkPoint p, float r, float a) {
         const float scale = std::max(r, 0.05f) / half;
-        xforms.push_back(SkRSXform::Make(scale, 0, p.fX - half * scale, p.fY - half * scale));
-        cells.push_back(SkRect::MakeIWH(kDabSide, kDabSide));
+        xforms.push_back(SkRSXform::Make(scale, 0, p.fX - w / 2 * scale, p.fY - h / 2 * scale));
+        cells.push_back(SkRect::MakeWH(w, h));
         colors.push_back(SkColorSetA(SK_ColorWHITE, (U8CPU)std::lround(std::clamp(a, 0.0f, 1.0f) * 255)));
     };
     const auto alphaAt = [&](size_t i) { return i < alpha.size() ? alpha[i] : 1.0f; };
@@ -446,7 +495,7 @@ void Dabs(SkCanvas* canvas, const FreehandStroke& s, const std::vector<SkPoint>&
 void PaintStroke(SkCanvas* canvas, const FreehandStroke& s, const SkPath& geometry, bool filled, const float c[4], float opacity,
                  const std::vector<SkPoint>& pts, const std::vector<float>& radius, const std::vector<float>& alpha) {
     const bool brushed = s.brushed && (s.tool == kPen || s.tool == kBrush);
-    const bool dabbed = brushed && s.spacing > 0 && !pts.empty();
+    const bool dabbed = brushed && (s.spacing > 0 || s.tip) && !pts.empty();
     const bool grained = brushed && s.grain > 0;
     SkPaint paint;
     paint.setAntiAlias(true);
@@ -476,7 +525,7 @@ void PaintStroke(SkCanvas* canvas, const FreehandStroke& s, const SkPath& geomet
         paint.setAlphaf(1);
         canvas->drawPath(geometry, paint);
     }
-    if (sk_sp<SkShader> grain = grained ? Grain(s.grain, s.grainSize) : nullptr) {
+    if (sk_sp<SkShader> grain = grained ? Grain(s.grain, s.grainSize, s.texture) : nullptr) {
         SkPaint keep;
         keep.setShader(std::move(grain));
         keep.setBlendMode(SkBlendMode::kDstIn);

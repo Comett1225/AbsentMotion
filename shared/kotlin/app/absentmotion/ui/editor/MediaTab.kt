@@ -9,11 +9,13 @@ import app.absentmotion.audio.audioDeclaration
 import app.absentmotion.editor.EditorPanel
 import app.absentmotion.editor.addAudio
 import app.absentmotion.editor.videoLayer
+import app.absentmotion.editor.imageLayer
 import app.absentmotion.media.GifError
 import app.absentmotion.media.GifProblem
 import app.absentmotion.media.gifVideo
 import app.absentmotion.media.isGif
 import app.absentmotion.model.Layer
+import app.absentmotion.model.withKeyframes
 import app.absentmotion.platform.readAtMost
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -95,6 +97,74 @@ private suspend fun troubledPick(context: android.content.Context, uri: Uri) {
 
 private suspend fun looksLikeGif(context: Context, uri: Uri): Boolean = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
     runCatching { context.contentResolver.openInputStream(uri)?.use { isGif(it.readAtMost(6)) } }.getOrNull() == true
+}
+
+internal fun app.absentmotion.model.Layer.publicKind(): String = when {
+    kind == "embedScene" -> "group"
+    kind == "nullobj" -> "null"
+    mediaFill?.video == true -> "video"
+    mediaFill != null -> "image"
+    else -> kind
+}
+
+internal fun EditorState.toolProject(context: Context): app.absentmotion.tools.custom.ToolProject = object : app.absentmotion.tools.custom.ToolProject {
+    override suspend fun frame(ms: Int?, out: java.io.File): Boolean {
+        val s = scene
+        val w = s.node["exportWidth"]?.toIntOrNull()?.takeIf { it > 0 } ?: s.width
+        val h = s.node["exportHeight"]?.toIntOrNull()?.takeIf { it > 0 } ?: s.height
+        val fit = minOf(1f, 4096f / maxOf(w, h, 1))
+        return engine.stillPng(s, (ms ?: timeMs).coerceIn(0, maxOf(s.totalTime - 1, 0)), maxOf(1, (w * fit).toInt()), maxOf(1, (h * fit).toInt()), out)
+    }
+
+    override fun info(): Map<String, Any?> = scene.let { s ->
+        mapOf("id" to projectId, "name" to project.title, "width" to s.width, "height" to s.height, "fps" to s.fps, "durationMs" to s.totalTime, "timeMs" to timeMs)
+    }
+
+    override fun layers(): List<Map<String, Any?>> {
+        val s = scene
+        val now = timeMs
+        var measured = 0
+        return s.layers.take(500).map { layer ->
+            val at = layer.at(now, s.fps)
+            val bounds = if (layer.activeAt(now) && measured++ < 64) runCatching { kotlinx.coroutines.runBlocking { engine.layerBounds(layer.id, now) } }.getOrNull() else null
+            mapOf(
+                "id" to layer.id.toString(), "kind" to layer.publicKind(), "name" to layer.label, "text" to if (layer.kind == "text") layer.node.child("content")?.text else null,
+                "startMs" to layer.startTime, "endMs" to layer.endTime, "x" to at.location[0], "y" to at.location[1], "rotation" to at.rotation,
+                "scaleX" to at.scale[0], "scaleY" to at.scale.getOrElse(1) { at.scale[0] }, "opacity" to at.opacity, "locked" to layer.locked,
+                "bounds" to bounds?.toList(),
+            )
+        }
+    }
+
+    override suspend fun commit(adds: List<Pair<java.io.File, Long>>, keys: List<app.absentmotion.tools.custom.KeyChange>) = oneStep {
+        val made = adds.mapNotNull { (file, atMs) ->
+            val uri = Uri.fromFile(file)
+            val image = file.extension.lowercase() in setOf("png", "jpg", "jpeg", "webp")
+            val media = (if (image) app.absentmotion.media.imageDeclaration(context, uri) else app.absentmotion.media.videoDeclaration(context, uri)) ?: return@mapNotNull null
+            val kept = keepCopy(context, media, always = true).takeIf { store.inMediaFolder(it.uri) } ?: return@mapNotNull null
+            val frame = scene.frameAt(atMs.coerceIn(0, Int.MAX_VALUE.toLong()).toInt())
+            (if (image) scene.imageLayer(kept, frame, settings.defaultLayerDuration) else scene.videoLayer(kept, frame))?.let { it to kept }
+        }
+        if (made.isNotEmpty()) edit { s -> made.fold(s) { acc, (layer, media) -> acc.add(layer, listOf(media)) } }
+        if (keys.isNotEmpty()) edit { s -> keys.fold(s) { acc, change -> acc.withToolKeys(change) } }
+    }
+}
+
+private fun app.absentmotion.model.Scene.withToolKeys(change: app.absentmotion.tools.custom.KeyChange): app.absentmotion.model.Scene {
+    val layer = layer(change.layerId)?.takeIf { !it.locked } ?: return this
+    val length = (layer.endTime - layer.startTime).coerceAtLeast(1).toFloat()
+    val ref = app.absentmotion.model.PropRef(app.absentmotion.model.PropRef.Kind.Transform, change.property)
+    val z = layer.location.getOrElse(2) { 0f }
+    val keys = change.keys.map { (ms, v) ->
+        val value = when (change.property) {
+            "location" -> floatArrayOf(v[0], v[1], z)
+            "rotation" -> floatArrayOf(-v[0])
+            "opacity" -> floatArrayOf(v[0].coerceIn(0f, 1f))
+            else -> v
+        }
+        app.absentmotion.model.Keyframe(((ms.coerceIn(layer.startTime, layer.endTime) - layer.startTime) / length), app.absentmotion.model.formatFloats(value))
+    }.distinctBy { it.t }
+    return update(change.layerId) { it.withElement(ref, (it.element(ref) ?: app.absentmotion.model.XmlNode(change.property)).withKeyframes(keys)) }
 }
 
 internal suspend fun EditorState.addToolResult(context: Context, uri: Uri) {

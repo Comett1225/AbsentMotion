@@ -452,7 +452,7 @@ object FfampEngine : MediaEngine {
         if (problem != null) throw fallback()
     }
 
-    internal fun software(name: String) = name.startsWith("lib")
+    internal fun software(name: String) = name.startsWith("lib") || name.endsWith("_ffamp")
 
     override fun encoders(): Set<String> = listed
 
@@ -507,7 +507,7 @@ object FfampEngine : MediaEngine {
 
     override fun compress(input: File, job: VideoJob, audio: Boolean, durationUs: Long, out: File, startUs: Long, endUs: Long, progress: (Float) -> Unit, alive: () -> Boolean) {
         val sound = if (!audio || job.audioKbps <= 0) 0 else if (job.copyAudio) 1 else 2
-        compress(out, software(DeskEncoders.video(Codec.H264).firstOrNull().orEmpty()), "libx264" in listed && !job.proxy, { overBitrate(out, job.bitrate) }, alive) { target, software ->
+        compress(out, software(DeskEncoders.video(Codec.H264).firstOrNull().orEmpty()), "h264_ffamp" in listed && !job.proxy, { overBitrate(out, job.bitrate) }, alive) { target, software ->
             FfampNative.compress(input.path, target.path, startUs, if (endUs > startUs) endUs else 0, job.width, job.height, job.fps, job.bitrate, sound, job.audioKbps * 1000, software, job.proxy) {
                 progress(it.toFloat().coerceIn(0f, 1f))
                 alive()
@@ -515,11 +515,11 @@ object FfampEngine : MediaEngine {
         }
     }
 
-    internal fun compress(out: File, software: Boolean, x264: Boolean, over: () -> Boolean, alive: () -> Boolean, pass: (File, Boolean) -> String?) {
+    internal fun compress(out: File, software: Boolean, retry: Boolean, over: () -> Boolean, alive: () -> Boolean, pass: (File, Boolean) -> String?) {
         val problem = pass(out, software)
         told(problem, { ExportError(txt(R.string.library_text_value, problem.orEmpty().ifBlank { "ffamp" })) }, alive)
-        if (software || !x264 || !over()) return
-        val again = File(out.absoluteFile.parentFile, "x264-" + out.name)
+        if (software || !retry || !over()) return
+        val again = File(out.absoluteFile.parentFile, "software-" + out.name)
         try {
             val failed = pass(again, true)
             if (!alive()) throw CancellationException()

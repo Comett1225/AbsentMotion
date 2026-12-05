@@ -76,7 +76,7 @@ class DeskVideoEstimateTest {
             val file = dir.resolve("full-$name.${s.container.ext}")
             val mix = if (sound) OfflineMix.of(Desk.context, scene, 2, s.audio.effectiveRate) else null
             val exportStarted = System.nanoTime()
-            RandomAccessFile(file, "rw").use { exportVideo(engine, scene, scene.toXml(), s, it.fd, mix) {} }
+            RandomAccessFile(file, "rw").use { exportVideo(engine, scene, s, it.fd, mix) {} }
             val exportMs = (System.nanoTime() - exportStarted) / 1_000_000
             val real = file.length()
             file.delete()
@@ -96,7 +96,8 @@ class DeskVideoEstimateTest {
             for (codec in listOf(Codec.H264, Codec.Hevc)) check("${codec.name}-freeze", freeze, ExportSettings(1080, 30, codec), sound = true)
             ExportDebug.refuseHardware = true
             try {
-                for (codec in listOf(Codec.H264, Codec.Hevc)) check("${codec.name}-software", moving, ExportSettings(720, 30, codec), sound = false)
+                check("H264-software", moving, ExportSettings(720, 30, Codec.H264), sound = false)
+                lines += "SKIP Hevc-software: HEVC is encoded only by the system encoder"
             } finally {
                 ExportDebug.refuseHardware = false
             }

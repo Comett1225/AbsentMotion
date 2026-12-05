@@ -84,7 +84,7 @@ class DeskBitrateTest {
             val out = dir.resolve("$name.${s.container.ext}")
             ExportDebug.refuseHardware = software
             try {
-                RandomAccessFile(out, "rw").use { exportVideo(engine, scene, scene.toXml(), s, it.fd, null) {} }
+                RandomAccessFile(out, "rw").use { exportVideo(engine, scene, s, it.fd, null) {} }
             } finally {
                 ExportDebug.refuseHardware = false
             }

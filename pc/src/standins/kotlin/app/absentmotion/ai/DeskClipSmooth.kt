@@ -41,7 +41,7 @@ internal suspend fun desktopClipSmooth(context: Context, layer: Layer, media: Me
         val sink = MediaEngine.current.frameSink(file, FrameSinkSpec(plan.width, plan.height, "rgba", "${plan.fps}", null, input, start, span, span))
         try {
             val output = sink.output.buffered(1 shl 20)
-            engine.exportSession(scene.toXml(), smoothing.copy(blurScale = plan.blurScale), plan.fps) {
+            engine.exportSession(scene, smoothing.copy(blurScale = plan.blurScale), plan.fps) {
                 for (index in 0 until frames) {
                     currentCoroutineContext().ensureActive()
                     val pixels = checkNotNull(still(frameTimeMs(scene, plan.fps, index), plan.width, plan.height)) { AppText.get(R.string.ai_unable_to_process) }

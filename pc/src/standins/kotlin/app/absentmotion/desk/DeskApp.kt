@@ -1,6 +1,7 @@
 package app.absentmotion.desk
 
 import app.absentmotion.ui.home.DeviceSend
+import app.absentmotion.ui.home.ToolHost
 import app.absentmotion.ui.home.DeviceSendHost
 import android.content.Desk
 import android.net.Uri
@@ -181,13 +182,13 @@ class DeskAppState {
     fun openSettings(page: SettingsPage = SettingsPage.Editor, help: String = "index.html") { settingsPage = page; helpPage = help; settingsOpen = true }
 
     suspend fun startup() {
-        RecoveryHandler.install(recovery) { editor?.let { it.projectId to it.project.toXml() } }
+        RecoveryHandler.install(recovery) { editor?.let { it.projectId to it.project } }
         runCatching { CrashLogs.install(context) }
         CrashLogs.project = { editor?.project }
         CrashLogs.display = runCatching { java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment().screenDevices.joinToString(" + ") { "${it.displayMode.width}x${it.displayMode.height}" } }.getOrDefault("")
         CrashLogs.onScreen("home")
         ElementNav.open = { id ->
-            editor?.let { it.playing = false; it.commitTyping(); it.endGesture(); it.saver.snapshot(it.project.toXml()) }
+            editor?.let { it.playing = false; it.commitTyping(); it.endGesture(); it.saver.snapshot(it.project) }
             MultiSelect.clear()
             background.launch { openNow(id) }
         }
@@ -226,7 +227,7 @@ class DeskAppState {
                     store.load(id)?.let { scene ->
                         MediaKeeper(store, { uri -> context.contentResolver.openInputStream(Uri.parse(uri)) }).collect(id, MediaRelink.relink(context, scene)).also {
                             if (it.copied > 0) {
-                                store.text(id)?.let { old -> store.versions.snapshot(id, old) }
+                                store.snapshot(id)
                                 store.save(id, it.scene)
                             }
                         }
@@ -249,9 +250,9 @@ class DeskAppState {
 
     private fun toast(id: Int) = Toast.makeText(context, context.getString(id), Toast.LENGTH_LONG).show()
 
-    suspend fun saveThumbnail(scene: Scene, timeMs: Int, id: String, xml: String? = null): Boolean {
+    suspend fun saveThumbnail(scene: Scene, timeMs: Int, id: String): Boolean {
         val longSide = maxOf(scene.width, scene.height, 1)
-        return engine.stillPng(xml ?: withContext(Dispatchers.Default) { scene.toXml() }, timeMs, (256 * scene.width / longSide).coerceAtLeast(1), (256 * scene.height / longSide).coerceAtLeast(1), store.thumbnailFile(id))
+        return engine.stillPng(scene, timeMs, (256 * scene.width / longSide).coerceAtLeast(1), (256 * scene.height / longSide).coerceAtLeast(1), store.thumbnailFile(id))
     }
 
     suspend fun load(id: String): Scene? {
@@ -259,7 +260,7 @@ class DeskAppState {
         var tip = false
         val scene = try {
             withContext(DiskThread.dispatcher) {
-                store.text(id)?.let { runCatching { store.versions.snapshot(id, it) } }
+                runCatching { store.snapshot(id) }
                 store.load(id)
             }?.let { scene ->
                 withContext(Dispatchers.IO) {
@@ -315,10 +316,9 @@ class DeskAppState {
         closeAnyway = false
         CrashLogs.closed(scene)
         try {
-            val xml = withContext(Dispatchers.Default) { scene.toXml() }
-            state.saver.snapshot(xml)
+            state.saver.snapshot(scene)
             engine.audio?.release()
-            saveThumbnail(scene, state.timeMs, state.projectId, xml)
+            saveThumbnail(scene, state.timeMs, state.projectId)
         } finally {
             withContext(NonCancellable) { runCatching { engine.forgetMedia() } }
             MultiSelect.clear()
@@ -627,6 +627,7 @@ private fun DeskContent(app: DeskAppState, scale: Float) {
                 }
             }
             DeviceSendHost()
+            ToolHost()
             app.openFailed?.let { id -> OpenFailedDialog({ app.openFailed = null; app.historyFor = Triple(id, "", false) }, null) { app.openFailed = null } }
             app.importFailed?.let { reason -> DeskMessage(stringResource(R.string.home_import_failed, reason)) { app.importFailed = null } }
             if (open?.historyOpen == true) VersionHistory(app.store, open.projectId, open.project.title, app.engine, onRestore = { v -> scope.launch { app.restoreVersion(open.projectId, v) } }, editor = true) { open.historyOpen = false }

@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/Comett1225/AbsentMotion/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/Comett1225/AbsentMotion?label=latest%20version&style=for-the-badge&color=f07850"></a>
   <a href="https://github.com/Comett1225/AbsentMotion/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Comett1225/AbsentMotion/total?label=downloads&style=for-the-badge&color=2b2b33"></a>
-  <a href="LICENSE"><img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-2b2b33?style=for-the-badge"></a>
+  <a href="LICENSE"><img alt="Licence: Apache-2.0" src="https://img.shields.io/badge/licence-Apache--2.0-2b2b33?style=for-the-badge"></a>
   <a href="#requirements"><img alt="Android 8 and newer" src="https://img.shields.io/badge/Android-8%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a>
 </p>
 <p align="center">
@@ -167,9 +167,6 @@ without Optical flow High, AI Smooth, AI Enhance and AI background removal 2.0.
 There are two builds: `foss`, which contains no Google libraries at all, and `compat`, the Compatible build of `foss`
 (with a 32-bit file). The `play` build ended with 4.4; Play installs move to `foss` when they update.
 
-Not sure about your phone? The [phone checker](https://absentmotion.com/phone-checker.html) tells you
-which build to download.
-
 The desktop version runs on Macs with Apple silicon (`-macos-arm64.dmg`) or an Intel chip (`-macos-x64.dmg`) from macOS 11, on 64-bit Windows 10 and 11 with an Intel or AMD chip (`-windows-x64-setup.exe`), and on Linux (`.deb`, AppImage and `.tar.gz`, `arm64` and `x86_64`) with glibc 2.35 or newer: Ubuntu 22.04, Debian 12 and later.
 
 ## Install on a Mac
@@ -193,6 +190,11 @@ Download `AbsentMotion-*-windows-x64-setup.exe` and open it. If your browser say
 keep it. It installs for your user only, without administrator rights, and adds AbsentMotion to the Start menu and the
 desktop. The installer is not signed, so Windows may say it protected your PC: click **More info**, then **Run anyway**. The first start after installing can take a little longer while Windows checks
 the new files. Remove it in **Settings** > **Apps**; your projects stay. Updates are offered inside the app: **Settings** > **Updates** > **Download update** > **Install and restart** saves your project, installs the new version for your user and opens it again.
+
+## Install on iPhone and iPad
+
+Download `AbsentMotion-*-ios.ipa` on an iPhone or iPad with iOS or iPadOS 17 or newer. It is the same app. The file is not
+from the App Store, so install it with a sideloading app such as AltStore, SideStore, Sideloadly or Feather.
 
 ## Install on Linux
 
@@ -257,9 +259,9 @@ On another chip or an older system, build it from source ([`docs/BUILD.md`](docs
 
 [Go here for the full roadmap.](https://absentmotion.com/roadmap.html)
 
-### 6.0
+### After 5.5
 
-- An IPA file for sideloading on iPhones and iPads.
+- No huge updates: bug fixes, small features and quality-of-life patches.
 
 ## Updates to AbsentMotion
 
@@ -325,7 +327,10 @@ and shared, and for the ideas behind the sharp paused frame, the Smart Edge mask
 
 ## Licence
 
-AbsentMotion 5.0 and later is released under the [GNU General Public License v3.0](LICENSE) (GPL-3.0). Version 4.x and
-earlier stay under the Apache License 2.0. See [`NOTICE`](NOTICE) and
-[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for the third-party software it uses (Skia, whisper.cpp, RNNoise,
-AndroidX Compose and others) and their licences.
+AbsentMotion 5.5 and later is released under the [Apache License 2.0](LICENSE). You may use, change and share it, also in
+closed-source apps, as long as you keep [`NOTICE`](NOTICE) and show its credit, "Based on AbsentMotion by the AbsentMotion
+authors, https://github.com/Comett1225/AbsentMotion", where your app lists licences or credits. Versions 5.0 to 5.4.6 were
+released under the GNU General Public License v3.0 (GPL-3.0) and stay under it; 4.x and earlier were released under the
+Apache License 2.0. Some media decoders in FFamp are based on FFmpeg and stay under the LGPL (listed in FFamp's
+`LGPL_FILES.md`). See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for the third-party software it uses (Skia,
+whisper.cpp, RNNoise, AndroidX Compose and others) and their licences.

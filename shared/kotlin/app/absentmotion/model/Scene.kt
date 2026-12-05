@@ -190,12 +190,18 @@ value class Scene(val node: XmlNode) {
 
     private fun identitySet(nodes: List<XmlNode>): Set<XmlNode> = java.util.Collections.newSetFromMap(java.util.IdentityHashMap<XmlNode, Boolean>(nodes.size * 2)).apply { addAll(nodes) }
 
-    fun toXml(): String = node.with("modifiedTime", "${System.currentTimeMillis()}").toXml()
+    fun toXml(): String = savedNode().toXml()
+
+    fun writeXml(out: java.io.Writer) = savedNode().writeXml(out)
+
+    internal fun savedNode(): XmlNode = node.with("modifiedTime", "${System.currentTimeMillis()}")
 
     companion object {
         val LAYER_TAGS = setOf("shape", "text", "drawing", "embedScene", "camera", "audio", "nullobj", "model", "light")
 
-        fun parse(xml: String) = Scene(XmlNode.parse(xml).withoutAnyValueLinks().uniqueIds())
+        fun parse(xml: String) = parse(xml.reader())
+
+        fun parse(source: java.io.Reader) = Scene(XmlNode.parse(source).withoutAnyValueLinks().uniqueIds())
 
         fun parseForEngine(xml: String): Pair<Scene, String> = XmlNode.parse(xml).withoutAnyValueLinks().let { raw ->
             raw.uniqueIds().let { node -> Scene(node) to if (node === raw) xml else node.toXml() }

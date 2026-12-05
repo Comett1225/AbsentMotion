@@ -4,6 +4,9 @@ import app.absentmotion.R
 import app.absentmotion.i18n.AppText
 import app.absentmotion.platform.xmlParser
 import org.xmlpull.v1.XmlPullParser
+import java.io.OutputStream
+import java.io.Reader
+import java.io.Writer
 
 data class XmlNode(
     val name: String,
@@ -31,9 +34,14 @@ data class XmlNode(
 
     fun nodeCount(): Int = 1 + children.sumOf { it.nodeCount() }
 
-    fun toXml(): String = StringBuilder("<?xml version='1.0' encoding='UTF-8' ?>\n").also { write(it, 0) }.toString()
+    fun toXml(): String = buildString { writeXml(this) }
 
-    private fun write(out: StringBuilder, depth: Int) {
+    fun writeXml(out: Appendable) {
+        out.append("<?xml version='1.0' encoding='UTF-8' ?>\n")
+        write(out, 0)
+    }
+
+    private fun write(out: Appendable, depth: Int) {
         repeat(depth) { out.append("  ") }
         out.append('<').append(name)
         for ((key, value) in attrs) {
@@ -57,9 +65,11 @@ data class XmlNode(
     }
 
     companion object {
-        fun parse(xml: String, maxNodes: Int = Int.MAX_VALUE): XmlNode {
+        fun parse(xml: String, maxNodes: Int = Int.MAX_VALUE): XmlNode = parse(xml.reader(), maxNodes)
+
+        fun parse(source: Reader, maxNodes: Int = Int.MAX_VALUE): XmlNode {
             val parser = xmlParser()
-            parser.setInput(xml.reader())
+            parser.setInput(source)
             while (parser.eventType != XmlPullParser.START_TAG) {
                 if (parser.eventType == XmlPullParser.END_DOCUMENT) throw IllegalArgumentException(AppText.get(R.string.xml_err_empty))
                 parser.next()
@@ -92,7 +102,7 @@ data class XmlNode(
             return XmlNode(name, attrs, children, if (children.isEmpty()) text.toString() else "")
         }
 
-        private fun escape(out: StringBuilder, s: String) {
+        private fun escape(out: Appendable, s: String) {
             var from = 0
             for (i in s.indices) {
                 val c = s[i]
@@ -106,10 +116,41 @@ data class XmlNode(
                     '\t' -> "&#9;"
                     else -> if (c >= ' ' && c != '\uFFFE' && c != '\uFFFF') continue else ""
                 }
-                out.append(s, from, i).append(entity)
+                appendRange(out, s, from, i)
+                out.append(entity)
                 from = i + 1
             }
-            out.append(s, from, s.length)
+            appendRange(out, s, from, s.length)
+        }
+
+        private fun appendRange(out: Appendable, s: String, start: Int, end: Int) {
+            if (out is Writer) {
+                var offset = start
+                while (offset < end) {
+                    val length = minOf(end - offset, 8192)
+                    out.write(s, offset, length)
+                    offset += length
+                }
+            } else {
+                out.append(s, start, end)
+            }
         }
     }
 }
+
+internal fun OutputStream.writeUtf8(write: (Writer) -> Unit) {
+    val destination = object : OutputStream() {
+        override fun write(value: Int) = this@writeUtf8.write(value)
+        override fun write(bytes: ByteArray, offset: Int, length: Int) = this@writeUtf8.write(bytes, offset, length)
+    }
+    destination.bufferedWriter(Charsets.UTF_8).use(write)
+}
+
+internal class XmlByteCount : OutputStream() {
+    var bytes = 0L
+        private set
+    override fun write(value: Int) { bytes++ }
+    override fun write(bytes: ByteArray, offset: Int, length: Int) { this.bytes += length }
+}
+
+internal fun XmlNode.xmlBytes(): Long = XmlByteCount().also { count -> count.writeUtf8(::writeXml) }.bytes

@@ -73,14 +73,18 @@ private object DrawingDefaults {
     var preset by mutableStateOf(BrushPreset.Classic)
     var look by mutableStateOf<BrushLook?>(null)
     var smartMask by mutableStateOf(false)
+    var custom by mutableStateOf<app.absentmotion.brushes.CustomBrush?>(null)
 }
 
-class FreehandMode(layerId: Long, created: Boolean, val target: StrokeTarget = StrokeTarget.Drawing) : DrawingMode(layerId, created) {
+class FreehandMode(layerId: Long, created: Boolean, val target: StrokeTarget = StrokeTarget.Drawing, val returnTo: StrokeTarget? = null) : DrawingMode(layerId, created) {
     var tool by mutableStateOf(DrawingDefaults.tool)
         private set
     var color by mutableIntStateOf(DrawingDefaults.color)
         private set
     var settingsOpen by mutableStateOf(false)
+    var eyedropper by mutableStateOf(false)
+    var layersOpen by mutableStateOf(false)
+    var brushesOpen by mutableStateOf(false)
 
     val settings: BrushSettings get() = if (tool == DrawTool.Eraser) DrawingDefaults.eraser else DrawingDefaults.brush
     val width: Float get() = settings.width
@@ -107,11 +111,25 @@ class FreehandMode(layerId: Long, created: Boolean, val target: StrokeTarget = S
 
     val smartStroke: Boolean get() = smart && (tool == DrawTool.Brush || tool == DrawTool.Eraser && !wholeStrokes)
 
+    val custom: app.absentmotion.brushes.CustomBrush? get() = DrawingDefaults.custom
+
+    val brushImages: Map<String, String>
+        get() = strokeLook?.takeIf { it.tip != null || it.texture != null }?.let { custom?.images }.orEmpty()
+
     fun choose(preset: BrushPreset) {
         DrawingDefaults.smartMask = false
+        DrawingDefaults.custom = null
         DrawingDefaults.preset = preset
         DrawingDefaults.look = preset.look
         DrawingDefaults.brush.hardness = preset.hardness
+    }
+
+    fun choose(brush: app.absentmotion.brushes.CustomBrush) {
+        DrawingDefaults.smartMask = false
+        DrawingDefaults.custom = brush
+        DrawingDefaults.look = brush.look
+        DrawingDefaults.brush.hardness = brush.hardness
+        pick(DrawTool.Brush)
     }
 
     val savedTool: DrawTool get() = if (tool == DrawTool.Pen && pressure != Pressure.Off) DrawTool.Brush else tool
@@ -194,6 +212,37 @@ fun EditorState.paintOnLayer() {
 fun EditorState.maskBrush() {
     val layer = selected?.takeIf { it.maskable } ?: return
     enter(layer, FreehandMode(layer.id, created = false, target = StrokeTarget.Mask), created = false)
+}
+
+internal val Layer.ownTarget: StrokeTarget? get() = when {
+    kind == "drawing" -> StrokeTarget.Drawing
+    paintable -> StrokeTarget.Paint
+    else -> null
+}
+
+fun EditorState.toggleMaskBrush() {
+    val mode = drawing as? FreehandMode ?: return
+    val layer = scene.layer(mode.layerId) ?: return
+    if (mode.target != StrokeTarget.Mask) {
+        if (layer.maskable) drawing = FreehandMode(mode.layerId, mode.created, StrokeTarget.Mask, mode.target).also { it.added = mode.added }
+        return
+    }
+    val back = mode.returnTo ?: layer.ownTarget ?: return leaveDrawing()
+    drawing = FreehandMode(mode.layerId, mode.created, back).also { it.added = mode.added }
+}
+
+fun EditorState.drawOnLayer(id: Long) {
+    val mode = drawing as? FreehandMode ?: return
+    if (id == mode.layerId) return
+    val layer = scene.layer(id) ?: return
+    val target = if (mode.target == StrokeTarget.Mask && layer.maskable) StrokeTarget.Mask else layer.ownTarget ?: StrokeTarget.Mask.takeIf { layer.maskable } ?: return
+    leaveDrawing()
+    selectedId = id
+    when (target) {
+        StrokeTarget.Drawing -> editDrawing()
+        StrokeTarget.Paint -> paintOnLayer()
+        StrokeTarget.Mask -> maskBrush()
+    }
 }
 
 fun EditorState.switchBrushMask(id: Long) = edit { it.update(id) { layer -> layer.withBrushMask(on = !layer.brushMaskOn) } }

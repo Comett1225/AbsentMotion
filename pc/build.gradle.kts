@@ -46,14 +46,20 @@ val generateStrings = tasks.register("generateStrings") {
 }
 tasks.matching { it.name == "compileKotlin" }.configureEach { dependsOn(generateStrings) }
 
+val toolVerificationOff = findProperty("toolVerificationOff")?.toString() == "true"
+if (toolVerificationOff && gradle.startParameter.taskNames.any { name -> listOf("createDistributable", "package", "installMac", "Ampack", "setupStub", "createRelease").any { name.contains(it, ignoreCase = true) } }) {
+    throw GradleException("toolVerificationOff is for ./gradlew run only: packaged builds always check tool signatures")
+}
+
 val generateBuildConfig = tasks.register("generateBuildConfig") {
     val out = layout.buildDirectory.file("generated/strings/app/absentmotion/BuildConfig.kt")
     val version = rootDir.resolve("../version.properties").takeIf { it.isFile }?.readLines()?.associate { it.substringBefore('=').trim() to it.substringAfter('=', "").trim() }.orEmpty()
     inputs.property("version", version.toString())
     inputs.property("versionName", findProperty("amVersionName")?.toString() ?: version["versionName"].orEmpty())
+    inputs.property("toolVerificationOff", toolVerificationOff)
     outputs.file(out)
     doLast {
-        out.get().asFile.apply { parentFile.mkdirs(); writeText("package app.absentmotion\n\nobject BuildConfig {\n    const val APPLICATION_ID = \"app.absentmotion\"\n    const val FLAVOR = \"desktop\"\n    const val DEBUG = false\n    const val COMPATIBLE = false\n    const val VERSION_NAME = \"${findProperty("amVersionName") ?: version["versionName"]}\"\n    const val VERSION_CODE = ${version["versionCode"] ?: "500"}\n}\n") }
+        out.get().asFile.apply { parentFile.mkdirs(); writeText("package app.absentmotion\n\nobject BuildConfig {\n    const val APPLICATION_ID = \"app.absentmotion\"\n    const val FLAVOR = \"desktop\"\n    const val DEBUG = false\n    const val COMPATIBLE = false\n    const val TOOL_VERIFY_OFF = $toolVerificationOff\n    const val VERSION_NAME = \"${findProperty("amVersionName") ?: version["versionName"]}\"\n    const val VERSION_CODE = ${version["versionCode"] ?: "500"}\n}\n") }
     }
 }
 tasks.matching { it.name == "compileKotlin" }.configureEach { dependsOn(generateBuildConfig) }

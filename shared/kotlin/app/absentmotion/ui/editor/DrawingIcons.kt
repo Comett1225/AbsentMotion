@@ -70,6 +70,16 @@ internal object DrawingIcons {
         fill("M7.2 11A3.8 3.8 0 1 0 14.8 11A3.8 3.8 0 1 0 7.2 11Z", 0.45f)
     }
 
+    val Layers = vec("Layers", 24f, 24f, 24f, 24f) {
+        stroke("M12 3.5L21 8L12 12.5L3 8Z", 1.6f)
+        stroke("M3 12L12 16.5L21 12M3 16L12 20.5L21 16", 1.6f)
+    }
+
+    val CutOut = vec("CutOut", 24f, 24f, 24f, 24f) {
+        stroke("M3 9V5A2 2 0 0 1 5 3H9M15 3H19A2 2 0 0 1 21 5V9M21 15V19A2 2 0 0 1 19 21H15M9 21H5A2 2 0 0 1 3 19V15", 1.6f, 0.55f)
+        stroke("M8 14L11.5 10.5L14 13L17 8M13.5 8H17V11.5", 1.7f)
+    }
+
     val Tune = vec("Tune", 24f, 24f, 24f, 24f) {
         stroke("M4 7H10M14 7H20M4 17H6M10 17H20M12 4.5V9.5M8 14.5V19.5", 1.7f)
     }

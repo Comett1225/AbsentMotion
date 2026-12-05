@@ -84,10 +84,10 @@ class DeskExportFixesTest {
     }
 
     @Test fun everyLibraryEncoderIsSoftwareAndPlatformEncodersAreNot() {
-        for (name in listOf("libx264", "libx265", "libsvtav1", "libaom-av1", "libvpx-vp9", "liboapv")) assertTrue(name, FfampEngine.software(name))
-        for (name in listOf("h264_videotoolbox", "hevc_videotoolbox", "h264_mf", "hevc_mf", "h264_nvenc", "av1_qsv", "vp9_qsv")) assertFalse(name, FfampEngine.software(name))
+        for (name in listOf("h264_ffamp", "libsvtav1", "libaom-av1", "libvpx-vp9", "liboapv")) assertTrue(name, FfampEngine.software(name))
+        for (name in listOf("h264_videotoolbox", "hevc_videotoolbox", "h264_mf", "hevc_mf", "h264_vaapi", "hevc_vaapi", "h264_nvenc", "av1_qsv", "vp9_qsv")) assertFalse(name, FfampEngine.software(name))
         val listed = FfampEngine.encoders()
-        for ((name, codec) in listOf("libsvtav1" to Codec.Av1, "libvpx-vp9" to Codec.Vp9, "liboapv" to Codec.Apv, "libx264" to Codec.H264)) {
+        for ((name, codec) in listOf("libsvtav1" to Codec.Av1, "libvpx-vp9" to Codec.Vp9, "liboapv" to Codec.Apv, "h264_ffamp" to Codec.H264)) {
             if (name in listed) assertTrue(name, FfampEngine.encoderWorks(name, ExportSettings(144, 30, codec), 256, 144))
         }
         if ("libaom-av1" !in listed) assertFalse(FfampEngine.encoderWorks("libaom-av1", ExportSettings(144, 30, Codec.Av1), 256, 144))

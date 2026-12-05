@@ -237,7 +237,7 @@ class MainActivity : ComponentActivity() {
         recovery = Recovery(File(filesDir, "recovery"))
         CrashLogs.install(this)
         CrashLogs.project = { editor?.project }
-        crashSaver = RecoveryHandler.install(recovery) { editor?.let { it.projectId to it.project.toXml() } }
+        crashSaver = RecoveryHandler.install(recovery) { editor?.let { it.projectId to it.project } }
         val reopen = savedInstanceState?.getString(OPEN_PROJECT)
         lifecycleScope.launch {
             val (offer, crash) = withContext(DiskThread.dispatcher) { runCatching { recovery.pending(store) }.getOrNull() to runCatching { CrashLogs.collect(applicationContext) }.getOrNull() }
@@ -270,7 +270,7 @@ class MainActivity : ComponentActivity() {
             runCatching { app.absentmotion.ai.AiModel.dropReplaced(applicationContext) }
         }
         val openElement: (String) -> Unit = { id ->
-            editor?.let { it.playing = false; it.commitTyping(); it.endGesture(); it.saver.snapshot(it.project.toXml()) }
+            editor?.let { it.playing = false; it.commitTyping(); it.endGesture(); it.saver.snapshot(it.project) }
             MultiSelect.clear()
             open(id)
         }
@@ -413,6 +413,7 @@ class MainActivity : ComponentActivity() {
                 }
                 app.absentmotion.ui.home.MobileDataDialog()
                 app.absentmotion.ui.home.DeviceSendHost()
+                app.absentmotion.ui.home.ToolHost()
                 LaunchedEffect(editor) { if (editor != null) deskSheet = null }
                 deskSheet?.let { sheet -> DeskSheetHost(sheet) { deskSheet = null } }
                 engineProblem?.takeIf { problemShown }?.let { UnsupportedPhone(it) { problemShown = false } }
@@ -663,9 +664,9 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private suspend fun saveThumbnail(scene: Scene, timeMs: Int, id: String, xml: String? = null, file: java.io.File = store.thumbnailFile(id)): Boolean {
+    private suspend fun saveThumbnail(scene: Scene, timeMs: Int, id: String, file: java.io.File = store.thumbnailFile(id)): Boolean {
         val longSide = maxOf(scene.width, scene.height, 1)
-        return engine.stillPng(xml ?: withContext(Dispatchers.Default) { scene.toXml() }, timeMs, (256 * scene.width / longSide).coerceAtLeast(1), (256 * scene.height / longSide).coerceAtLeast(1), file)
+        return engine.stillPng(scene, timeMs, (256 * scene.width / longSide).coerceAtLeast(1), (256 * scene.height / longSide).coerceAtLeast(1), file)
     }
 
     private fun projectFromTemplate(scene: Scene) {
@@ -717,7 +718,7 @@ class MainActivity : ComponentActivity() {
         val scene = try {
             val loaded = CrashLogs.during("opening a project") {
                 withContext(DiskThread.dispatcher) {
-                    store.text(id)?.let { runCatching { store.versions.snapshot(id, it) } }
+                    runCatching { store.snapshot(id) }
                     store.load(id)
                 }
             }
@@ -780,7 +781,7 @@ class MainActivity : ComponentActivity() {
                     store.load(id)?.let { scene ->
                         MediaKeeper(store, { uri -> contentResolver.openInputStream(Uri.parse(uri)) }).collect(id, MediaRelink.relink(this@MainActivity, scene)).also {
                             if (it.copied > 0) {
-                                store.text(id)?.let { old -> store.versions.snapshot(id, old) }
+                                store.snapshot(id)
                                 store.save(id, it.scene)
                             }
                         }
@@ -871,8 +872,7 @@ class MainActivity : ComponentActivity() {
             }
             closeAnyway = false
             CrashLogs.closed(scene)
-            val xml = withContext(Dispatchers.Default) { scene.toXml() }
-            closing.saver.snapshot(xml)
+            closing.saver.snapshot(scene)
             engine.audio?.release()
             MultiSelect.clear()
             if (editor === closing) { editor = null; engine.still = null }
@@ -881,9 +881,11 @@ class MainActivity : ComponentActivity() {
             val id = closing.projectId
             val thumbnail = store.thumbnailFile(id)
             val temp = java.io.File(thumbnail.parentFile, thumbnail.name + ".tmp")
-            val saved = withContext(Dispatchers.IO) { store.text(id) }
-            val drawn = saveThumbnail(scene, closing.timeMs, id, xml, temp)
-            if (withContext(Dispatchers.IO) { (drawn && saved != null && store.text(id) == saved && temp.renameTo(thumbnail)).also { temp.delete() } }) projectsChanged++
+            val saved = withContext(Dispatchers.IO) { store.revision(id) }
+            val drawn = saveThumbnail(scene, closing.timeMs, id, temp)
+            if (withContext(Dispatchers.IO) { (drawn && saved != null && store.revision(id)?.let {
+                it.fileKey() == saved.fileKey() && it.lastModifiedTime() == saved.lastModifiedTime() && it.size() == saved.size()
+            } == true && temp.renameTo(thumbnail)).also { temp.delete() } }) projectsChanged++
         }
     }
 

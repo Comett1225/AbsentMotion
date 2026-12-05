@@ -8,7 +8,7 @@ case "$ARCH" in
         CPU="$ARCH"; [ "$ARCH" = x64 ] && CPU=x86_64
         OUT="$ROOT/pc/build/native-$ARCH"; BUILD="$ROOT/pc/build/native-mac-$ARCH"
         DEPS="${FFAMP_DEPS:?set FFAMP_DEPS to the folder third_party/FFamp/third_party/build_mac.sh made for $CPU}"
-        for lib in libxvidcore.a libx264.a libx265.a; do
+        for lib in libdav1d.a libSvtAv1Enc.a libvpx.a libopus.a; do
             [ -f "$DEPS/lib/$lib" ] || { echo "$DEPS has no $lib: run third_party/FFamp/third_party/build_mac.sh $CPU again" >&2; exit 1; }
         done
         set -- -DCMAKE_OSX_ARCHITECTURES=$CPU -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 -DAM_ARCH=$ARCH "-DFFAMP_DEPS=$DEPS" -DABSENT_H264_ASM=OFF ;;

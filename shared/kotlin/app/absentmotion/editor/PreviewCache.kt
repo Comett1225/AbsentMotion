@@ -535,7 +535,7 @@ object PreviewCache {
 
     private suspend fun renderFrames(engine: EngineThread, scene: Scene, range: IntRange, expected: Int, total: Int, width: Int, height: Int, cell: Float, accurateBlur: Boolean, built: FrameStore,
                                      ready: (Long) -> Unit): Outcome =
-        engine.exportSession(scene.toXml(), Smoothing(), scene.fps) {
+        engine.exportSession(scene, Smoothing(), scene.fps) {
             ready(engine.mediaRevision.value)
             stillNs = 0L
             encodeNs = 0L

@@ -69,7 +69,7 @@ internal class OfflineMix(
         val dt = 1000.0 / rate
         val t0 = first * dt
         for (clip in clips) {
-            if (clip.loop && clip.outMs.isInfinite() && t0 + frames * dt > clip.startMs && t0 <= clip.endMs) {
+            if (clip.loop && clip.outMs.isInfinite() && clip.overlapsAudio(t0, t0 + frames * dt)) {
                 clip.resolveDuration(source(clip).durationUs)
             }
             val dst = rack.target(clip, block, frames)
@@ -93,10 +93,15 @@ internal class OfflineMix(
                 rendered = true
             }
             if (rendered) heard[clip.id] = t0 + frames * dt
-            rack.finish(clip, block, frames, rendered)
+            rack.finish(clip, block, frames, rendered, t0)
         }
         rack.sweep()
-        for (clip in clips) if (t0 > minOf(clip.endMs.toDouble(), heard[clip.id] ?: Double.MAX_VALUE) + 300) sources.remove(clip.id)?.close()
+        for (clip in clips) {
+            if (t0 <= minOf(clip.audioEnd, heard[clip.id] ?: Double.MAX_VALUE) + 300) continue
+            sources.remove(clip.id)?.close()
+            voices.remove(clip.id)
+            heard.remove(clip.id)
+        }
     }
 
     private fun source(clip: AudioClip) = sources.getOrPut(clip.id) {

@@ -3,13 +3,16 @@ package app.absentmotion.library
 import app.absentmotion.model.Scene
 import java.io.File
 
-data class RecoveryOffer(val id: String, val title: String, val xml: String)
+data class RecoveryOffer(val id: String, val title: String, internal val scene: Scene)
 
 class Recovery(private val dir: File) {
     fun file(id: String) = dir.child("$id.xml")
 
     @Synchronized
     fun write(id: String, xml: String) = writeAtomically(file(id), xml, sync = false)
+
+    @Synchronized
+    fun write(id: String, scene: Scene) = writeAtomically(file(id), sync = false, write = scene::writeXml)
 
     @Synchronized
     fun clear(id: String) {
@@ -23,32 +26,33 @@ class Recovery(private val dir: File) {
                 clear(id)
                 continue
             }
-            val xml = try { found.readText() } catch (e: Exception) { continue } catch (e: OutOfMemoryError) { continue }
             val scene = try {
-                Scene.parse(xml)
+                found.bufferedReader().use { Scene.parse(it) }
+            } catch (e: java.io.IOException) {
+                continue
             } catch (e: OutOfMemoryError) {
                 continue
             } catch (e: Exception) {
-                if (runCatching { store.versions.keepDamaged(id, xml) }.isSuccess) clear(id)
+                if (runCatching { store.versions.keepDamaged(id, found) }.isSuccess) clear(id)
                 continue
             }
-            if (store.text(id)?.let { sameScene(it, xml) } == true) {
+            if (runCatching { sameSceneFiles(store.sceneFile(id), found) }.getOrDefault(false)) {
                 clear(id)
                 continue
             }
-            return RecoveryOffer(id, scene.title, xml)
+            return RecoveryOffer(id, scene.title, scene)
         }
         return null
     }
 
     fun restore(store: ProjectStore, offer: RecoveryOffer) {
-        store.text(offer.id)?.let { store.versions.snapshot(offer.id, it) }
-        store.save(offer.id, offer.xml)
+        store.snapshot(offer.id)
+        store.save(offer.id, offer.scene)
         clear(offer.id)
     }
 
     fun discard(store: ProjectStore, offer: RecoveryOffer) {
-        store.versions.snapshot(offer.id, offer.xml)
+        store.versions.snapshot(offer.id, offer.scene)
         clear(offer.id)
     }
 }
@@ -91,7 +95,7 @@ internal fun sweepStaleTemps(files: File, cache: File, now: Long = System.curren
 }
 
 class RecoveryHandler private constructor(private val recovery: Recovery, private val previous: Thread.UncaughtExceptionHandler?) : Thread.UncaughtExceptionHandler {
-    @Volatile var current: () -> Pair<String, String>? = { null }
+    @Volatile var current: () -> Pair<String, Scene>? = { null }
 
     override fun uncaughtException(thread: Thread, error: Throwable) {
         try {
@@ -102,7 +106,7 @@ class RecoveryHandler private constructor(private val recovery: Recovery, privat
     }
 
     companion object {
-        fun install(recovery: Recovery, current: () -> Pair<String, String>?): RecoveryHandler {
+        fun install(recovery: Recovery, current: () -> Pair<String, Scene>?): RecoveryHandler {
             val existing = Thread.getDefaultUncaughtExceptionHandler()
             val handler = existing as? RecoveryHandler ?: RecoveryHandler(recovery, existing).also { Thread.setDefaultUncaughtExceptionHandler(it) }
             handler.current = current

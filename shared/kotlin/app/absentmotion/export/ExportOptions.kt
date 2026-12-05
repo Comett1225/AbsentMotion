@@ -1,5 +1,7 @@
 package app.absentmotion.export
 
+import app.absentmotion.model.xmlBytes
+
 import androidx.annotation.StringRes
 import app.absentmotion.Feature
 import app.absentmotion.R
@@ -264,9 +266,9 @@ fun estimateBytes(kind: ExportKind, scene: Scene, s: ExportSettings, hasAudio: B
         }.toLong()
         ExportKind.Frame -> (scene.width.toLong() * scene.height * ImageKind.Png.bytesPerPixel).toLong()
         ExportKind.FrameAs -> (scene.width.toLong() * scene.height * s.image.bytesPerPixel).toLong()
-        ExportKind.Xml -> scene.toXml().length.toLong()
+        ExportKind.Xml -> scene.savedNode().xmlBytes()
         ExportKind.Audio -> (audioBytesPerSecond(s) * seconds).toLong() + 4096
-        ExportKind.Package -> scene.toXml().length + scene.packageBytes()
+        ExportKind.Package -> scene.savedNode().xmlBytes() + scene.packageBytes()
     }
 }
 

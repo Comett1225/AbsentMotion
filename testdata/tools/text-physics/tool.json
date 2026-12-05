@@ -1,0 +1,23 @@
+{
+  "id": "text-physics",
+  "name": "Text Physics",
+  "version": 1,
+  "versionName": "1.0",
+  "creator": "AbsentMotion",
+  "description": "Drops text with gravity onto a floor where it bounces and settles. Makes position and rotation keyframes you can edit.",
+  "logo": "logo.svg",
+  "api": 2,
+  "minVersion": 68,
+  "permissions": {"project": true},
+  "buttons": [{"id": "drop", "label": "Physics", "place": "layer", "kinds": ["text"]}],
+  "settings": [
+    {"id": "which", "type": "choice", "label": "Drop", "options": ["The selected text", "All text at the playhead"], "default": 0},
+    {"id": "gravity", "type": "number", "label": "Gravity", "min": 1, "max": 10, "step": 0.5, "default": 4},
+    {"id": "bounce", "type": "number", "label": "Bounce (%)", "min": 0, "max": 90, "step": 5, "default": 55},
+    {"id": "floor", "type": "number", "label": "Floor (% of the height)", "min": 50, "max": 100, "step": 1, "default": 95},
+    {"id": "walls", "type": "switch", "label": "Bounce off the sides", "default": true},
+    {"id": "spin", "type": "number", "label": "Spin (degrees a second)", "min": 0, "max": 360, "step": 10, "default": 60},
+    {"id": "stagger", "type": "number", "label": "Delay between texts (s)", "min": 0, "max": 0.5, "step": 0.02, "default": 0.08},
+    {"id": "seconds", "type": "number", "label": "Length (s)", "min": 1, "max": 10, "step": 0.5, "default": 3}
+  ]
+}

@@ -516,3 +516,18 @@ internal suspend fun clipboardMedia(context: Context): app.absentmotion.ui.edito
 fun mediaInbox(context: Context): java.io.File = java.io.File(context.filesDir, "pasted")
 
 fun addToLibrary(uris: List<android.net.Uri>) = app.absentmotion.desk.DeskLibrary.remember(uris.mapNotNull { it.toFile() })
+
+internal suspend fun copyPictureToClipboard(context: Context, picture: java.io.File): Boolean = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+    val image = runCatching { javax.imageio.ImageIO.read(picture) }.getOrNull() ?: return@withContext false
+    val files = listOf(picture)
+    val transfer = object : java.awt.datatransfer.Transferable {
+        override fun getTransferDataFlavors() = arrayOf(java.awt.datatransfer.DataFlavor.imageFlavor, java.awt.datatransfer.DataFlavor.javaFileListFlavor)
+        override fun isDataFlavorSupported(flavor: java.awt.datatransfer.DataFlavor) = flavor in getTransferDataFlavors()
+        override fun getTransferData(flavor: java.awt.datatransfer.DataFlavor): Any = when (flavor) {
+            java.awt.datatransfer.DataFlavor.imageFlavor -> image
+            java.awt.datatransfer.DataFlavor.javaFileListFlavor -> files
+            else -> throw java.awt.datatransfer.UnsupportedFlavorException(flavor)
+        }
+    }
+    runCatching { java.awt.Toolkit.getDefaultToolkit().systemClipboard.setContents(transfer, null) }.isSuccess
+}
