@@ -2,7 +2,7 @@
   <img src="docs/logo.png" alt="AbsentMotion" width="128" height="128">
 </p>
 
-# AbsentMotion
+# IZMOTION 
 
 <p align="center">
   <a href="https://github.com/Comett1225/AbsentMotion/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/Comett1225/AbsentMotion?label=latest%20version&style=for-the-badge&color=f07850"></a>
@@ -257,13 +257,13 @@ On another chip or an older system, build it from source ([`docs/BUILD.md`](docs
 
 ## Roadmap
 
-[Go here for the full roadmap.](https://absentmotion.com/roadmap.html)
+[Go here for the full roadmap.](https://youtube.com/@izanedits_yt?si=JdXYIjK_qSNMpIpD)
 
 ### After 5.5
 
 - No huge updates: bug fixes, small features and quality-of-life patches.
 
-## Updates to AbsentMotion
+## Updates to Izmotion
 
 There will be weekly updates at minimum, whether it's bug patches, improvement to the engine or new features.
 
