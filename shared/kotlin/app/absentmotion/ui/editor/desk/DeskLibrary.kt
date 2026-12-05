@@ -131,6 +131,11 @@ internal fun DeskLibrary(state: EditorState, library: AddLibrary, tab: Int, modi
                         val tool = app.absentmotion.ui.home.toolInfo(id)
                         androidx.compose.runtime.key(id) { DeskToolRow(tool.icon, stringResource(tool.title), stringResource(tool.about)) { state.openTool(id, importLink) } }
                     }
+                    app.absentmotion.ui.home.rememberUserTools().filter { "editor" in it.manifest.where && it.usable }.forEach { tool ->
+                        androidx.compose.runtime.key(app.absentmotion.ui.home.UserToolPrefix + tool.key) {
+                            DeskToolRow(app.absentmotion.ui.home.HomeIcons.ToolsTab, tool.manifest.name, tool.manifest.description) { state.userTool = tool.key }
+                        }
+                    }
                 }
                 else -> Column(Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     DeskToolRow(ChromeIcons.Freehand, stringResource(R.string.add_quick_freehand_brush), stringResource(R.string.desk_draw_freehand_hint)) { state.startFreehand() }

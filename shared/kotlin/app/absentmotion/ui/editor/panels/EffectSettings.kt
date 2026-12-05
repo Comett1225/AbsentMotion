@@ -1,6 +1,7 @@
 package app.absentmotion.ui.editor.panels
 
 import app.absentmotion.ui.editor.deskSp
+import app.absentmotion.globalState
 import app.absentmotion.ui.adaptive.deskLayout
 import app.absentmotion.ui.editor.deskVerticalScroll
 import android.content.Context
@@ -191,7 +192,7 @@ private val MovesTheLayer = setOf("autoshake", "echo", "facetrack", "movealongpa
 private val EffectParam.tall: Boolean get() = kind == "float" || kind == "angle" || kind == "point"
 
 internal object EffectSections {
-    private val open = androidx.compose.runtime.mutableStateMapOf<String, Boolean>()
+    private val open = globalState { androidx.compose.runtime.mutableStateMapOf<String, Boolean>() }
 
     fun isOpen(effect: String, section: String?): Boolean = section == null || open["$effect/$section"] == true
 

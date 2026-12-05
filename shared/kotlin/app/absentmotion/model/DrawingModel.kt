@@ -20,6 +20,7 @@ data class StrokePoint(val x: Float, val y: Float, val pressure: Float)
 data class BrushLook(
     val brush: String, val minSize: Float = 0f, val curve: Float = 1f, val spacing: Float = 0f,
     val flow: Float = 1f, val fade: Float = 0f, val grain: Float = 0f, val grainSize: Float = 1f,
+    val tip: String? = null, val texture: String? = null,
 ) {
     fun size(pressure: Float) = minSize + (1f - minSize) * pressure.coerceIn(0f, 1f).pow(curve)
 
@@ -57,6 +58,8 @@ data class Stroke(val points: List<StrokePoint>, val color: Int, val tool: DrawT
                 if (l.flow < 1f) put("flow", l.flow.text())
                 if (l.fade > 0f) put("fade", l.fade.text())
                 if (l.grain > 0f) { put("grain", l.grain.text()); put("grainSize", l.grainSize.text()) }
+                l.tip?.let { put("tip", it) }
+                l.texture?.let { put("texture", it) }
             }
         },
     )
@@ -97,7 +100,7 @@ data class Stroke(val points: List<StrokePoint>, val color: Int, val tool: DrawT
             node["hardness"]?.finiteFloat()?.coerceIn(0f, 1f) ?: 1f,
             node["brush"]?.let { brush ->
                 fun number(name: String, fallback: Float) = node[name]?.finiteFloat() ?: fallback
-                BrushLook(brush, number("minSize", 0f), number("curve", 1f), number("spacing", 0f), number("flow", 1f), number("fade", 0f), number("grain", 0f), number("grainSize", 1f))
+                BrushLook(brush, number("minSize", 0f), number("curve", 1f), number("spacing", 0f), number("flow", 1f), number("fade", 0f), number("grain", 0f), number("grainSize", 1f), node["tip"], node["texture"])
             },
             node["fill"] == "true" && DrawTool.of(node["type"]) == DrawTool.Eraser,
         )
@@ -164,7 +167,20 @@ fun Layer.withStroke(stroke: Stroke, target: StrokeTarget = StrokeTarget.Drawing
 
 fun Layer.withoutStrokes(drop: Set<Int>, target: StrokeTarget = StrokeTarget.Drawing): Layer {
     var i = -1
-    return withHolder(target) { h -> h.copy(children = h.children.filter { it.name != "stroke" || ++i !in drop }) }
+    return withHolder(target) { h ->
+        val kept = h.children.filter { it.name != "stroke" || ++i !in drop }
+        val used = kept.filter { it.name == "stroke" }.flatMap { listOfNotNull(it["tip"], it["texture"]) }.toSet()
+        h.copy(children = kept.filter { it.name != "brushImage" || it["key"] in used })
+    }
+}
+
+fun Layer.withBrushImages(images: Map<String, String>, target: StrokeTarget = StrokeTarget.Drawing): Layer {
+    if (images.isEmpty()) return this
+    return withHolder(target) { h ->
+        val have = h.children.filter { it.name == "brushImage" }.mapNotNull { it["key"] }.toSet()
+        val added = images.filterKeys { it !in have }.map { (key, png) -> XmlNode("brushImage", linkedMapOf("key" to key, "png" to png)) }
+        if (added.isEmpty()) h else h.copy(children = h.children + added)
+    }
 }
 
 val Layer.paintable: Boolean get() = kind == "text" || kind == "shape"

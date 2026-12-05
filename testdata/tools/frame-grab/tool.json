@@ -1,0 +1,22 @@
+{
+  "id": "frame-grab",
+  "name": "Frame Grab",
+  "version": 1,
+  "versionName": "1.0",
+  "creator": "AbsentMotion",
+  "description": "Takes the frame at the playhead at full project quality and copies it to the clipboard, saves it as a PNG, or both.",
+  "logo": "logo.svg",
+  "api": 2,
+  "minVersion": 68,
+  "permissions": {"project": true, "clipboard": true, "save": true},
+  "where": ["editor"],
+  "inputs": [
+    {"id": "action", "type": "choice", "label": "Then", "options": ["Copy to clipboard", "Save as PNG", "Copy and save"], "default": 0}
+  ],
+  "settings": [
+    {"id": "action", "type": "choice", "label": "The Grab frame button", "options": ["Copies to the clipboard", "Saves a PNG", "Copies and saves"], "default": 0}
+  ],
+  "buttons": [
+    {"id": "grab", "label": "Grab frame", "place": "layer"}
+  ]
+}

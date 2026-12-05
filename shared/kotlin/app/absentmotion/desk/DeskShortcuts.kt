@@ -1,6 +1,7 @@
 package app.absentmotion.desk
 
 import androidx.compose.runtime.getValue
+import app.absentmotion.globalState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.key.Key
@@ -117,7 +118,7 @@ object DeskShortcuts {
     private const val PREF = "shortcuts"
     private val prefs get() = ShortcutPlatform.prefs
 
-    var custom by mutableStateOf(decode(prefs?.getString(PREF, null)))
+    var custom by globalState { mutableStateOf(decode(prefs?.getString(PREF, null))) }
         private set
 
     var viewer: ((KeyEvent) -> Boolean)? = null

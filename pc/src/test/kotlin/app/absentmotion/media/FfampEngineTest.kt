@@ -69,7 +69,7 @@ class FfampEngineTest {
 
     @Test fun readsWithFfamp() {
         assertSame(FfampEngine, MediaEngine.current)
-        assertTrue(when { DeskOs.mac -> "h264_videotoolbox"; DeskOs.windows -> "h264_mf"; else -> "libx264" } in FfampNative.encoders())
+        assertTrue(when { DeskOs.mac -> "h264_videotoolbox"; DeskOs.windows -> "h264_mf"; else -> "h264_ffamp" } in FfampNative.encoders())
         NativeVideoSource(source).use { assertTrue(it.info.width == 1280) }
     }
 

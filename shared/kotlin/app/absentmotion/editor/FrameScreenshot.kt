@@ -54,7 +54,7 @@ suspend fun EditorState.screenshotFrame(context: Context, scope: CoroutineScope)
     val raw = scene.rawFrame(layer, media) ?: return false
     val png = File(context.cacheDir, "screenshot-${System.nanoTime()}.png")
     try {
-        if (!engine.stillPng(raw.scene.toXml(), timeMs, raw.width, raw.height, png)) return false
+        if (!engine.stillPng(raw.scene, timeMs, raw.width, raw.height, png)) return false
         val name = "Screenshot " + SimpleDateFormat("yyyy-MM-dd HH-mm-ss", Locale.ROOT).format(Date()) + ".png"
         val gallery = MediaStoreExport(context)
         val saved = withContext(Dispatchers.IO) { gallery.save(null, name, "image/png") { out -> png.inputStream().use { it.copyTo(out) } } }

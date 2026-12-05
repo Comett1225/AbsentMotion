@@ -193,7 +193,9 @@ enum class CommunityKind(
 ) {
     Bundle("bundle", "bundles", 20L shl 20),
     Preset("preset", "presets", 1L shl 20),
-    Effect("effect", "effects", AddedEffectMaxBytes.toLong())
+    Effect("effect", "effects", AddedEffectMaxBytes.toLong()),
+    Brush("brush", "brushes", app.absentmotion.brushes.BrushFileMaxBytes.toLong()),
+    Tool("tool", "tools", 2L shl 20)
 }
 
 internal const val OfficialPackMaxBytes = 8L shl 20
@@ -249,6 +251,7 @@ data class CommunityIndex(
     val items: List<CommunityItem>,
     val tooNew: Boolean = false,
     val unavailableEffects: List<CommunityItem> = emptyList(),
+    val revokedTools: Set<String> = emptySet(),
 )
 
 class CommunityDamagedException(message: String) : IOException(message)
@@ -305,6 +308,8 @@ fun parseCommunityIndex(text: String, versionCode: Int): CommunityIndex {
             CommunityKind.Bundle.id -> CommunityKind.Bundle
             CommunityKind.Preset.id -> CommunityKind.Preset
             CommunityKind.Effect.id -> CommunityKind.Effect
+            CommunityKind.Brush.id -> CommunityKind.Brush
+            CommunityKind.Tool.id -> CommunityKind.Tool
             else -> continue
         }
         val minVersion = obj.optInt("minVersion", 0)
@@ -313,7 +318,7 @@ fun parseCommunityIndex(text: String, versionCode: Int): CommunityIndex {
         if (!NAME_REGEX.matches(name)) continue
         val folder = "${kind.folder}/$name/"
         val file = obj.optString("file", "")
-        if (!safeCommunityPath(file, folder) || (kind == CommunityKind.Effect && !isAddedEffectFile(file))) continue
+        if (!safeCommunityPath(file, folder) || (kind == CommunityKind.Effect && !isAddedEffectFile(file)) || (kind == CommunityKind.Brush && !file.endsWith(".ambrush")) || (kind == CommunityKind.Tool && !file.endsWith(".amtool"))) continue
         val rawThumb = if (kind != CommunityKind.Bundle || obj.isNull("thumbnail")) "" else obj.optString("thumbnail", "")
         if (rawThumb.isNotEmpty() && !safeCommunityPath(rawThumb, folder)) continue
         val bytes = obj.optLong("bytes", -1L)
@@ -362,7 +367,8 @@ fun parseCommunityIndex(text: String, versionCode: Int): CommunityIndex {
                 file = file,
                 bytes = bytes,
                 sha256 = sha256,
-                thumbnail = rawThumb.ifEmpty { null } ?: (obj.opt("thumbnail") as? String)?.takeIf { kind == CommunityKind.Effect && it.endsWith(".webp") && safeCommunityPath(it, folder) },
+                thumbnail = rawThumb.ifEmpty { null } ?: (obj.opt("thumbnail") as? String)?.takeIf { kind == CommunityKind.Effect && it.endsWith(".webp") && safeCommunityPath(it, folder) }
+                    ?: (obj.opt("logo") as? String)?.takeIf { kind == CommunityKind.Tool && it.endsWith(".svg") && safeCommunityPath(it, folder) },
                 width = width,
                 height = height,
                 lengthMs = lengthMs,
@@ -376,7 +382,8 @@ fun parseCommunityIndex(text: String, versionCode: Int): CommunityIndex {
             )
         )
     }
-    return CommunityIndex(items, unavailableEffects = unavailableEffects)
+    val revoked = root.optJSONArray("revokedTools")?.let { list -> (0 until minOf(list.length(), 10_000)).mapNotNull { (list.opt(it) as? String)?.takeIf(::isSha256) }.toSet() }.orEmpty()
+    return CommunityIndex(items, unavailableEffects = unavailableEffects, revokedTools = revoked)
 }
 
 internal class CommunityClient(
@@ -483,6 +490,8 @@ internal class CommunityClient(
         if (!NAME_REGEX.matches(item.name) ||
             !safeCommunityPath(item.file, folder) ||
             (item.kind == CommunityKind.Effect && !isAddedEffectFile(item.file)) ||
+            (item.kind == CommunityKind.Brush && !item.file.endsWith(".ambrush")) ||
+            (item.kind == CommunityKind.Tool && !item.file.endsWith(".amtool")) ||
             item.bytes <= 0L ||
             item.bytes > communityLimit(item.kind, item.file, item.official) ||
             !isSha256(item.sha256)
@@ -492,7 +501,7 @@ internal class CommunityClient(
         val source = if (preview) CommunityFeed.source else communityDownloadSource(item)
         val dir = File(cacheDir, if (source == CommunityReleaseSource) "community/release-files" else "community/files")
         cacheWrite { if (!dir.isDirectory && !dir.mkdirs()) throw IOException() }
-        val target = if (item.kind == CommunityKind.Effect) File(dir, "effect-${item.sha256}.${item.file.substringAfterLast('.')}")
+        val target = if (item.kind == CommunityKind.Effect || item.kind == CommunityKind.Brush || item.kind == CommunityKind.Tool) File(dir, "${item.kind.id}-${item.sha256}.${item.file.substringAfterLast('.')}")
             else File(dir, "${item.name}.${if (item.file.endsWith(".absproj")) "absproj" else "xml"}")
         return synchronized(downloads.getOrPut(target.absolutePath) { Any() }) { fetch(item, target, source) }
     }
@@ -605,7 +614,6 @@ fun addCommunityPreset(file: File, store: PresetStore, access: MediaAccess): Str
 }
 
 internal suspend fun renderPresetPicture(engine: EngineThread, scene: Scene): ByteArray? {
-    val xml = scene.toXml()
     val layers = scene.layers.takeIf { it.isNotEmpty() } ?: return null
     val start = layers.minOf { it.startTime }.coerceAtLeast(0)
     val span = (layers.maxOf { it.endTime } - start).coerceAtLeast(0)
@@ -614,7 +622,7 @@ internal suspend fun renderPresetPicture(engine: EngineThread, scene: Scene): By
     fun size(edge: Int) = (edge * scene.width / long).coerceAtLeast(1) to (edge * scene.height / long).coerceAtLeast(1)
     val (probeWidth, probeHeight) = size(PRESET_PROBE_SIDE)
     val (width, height) = size(PRESET_PICTURE_SIDE)
-    val pixels = engine.exportSession(xml) {
+    val pixels = engine.exportSession(scene) {
         val sums = times.map { still(it, probeWidth, probeHeight)?.let(::opacitySum) ?: -1L }
         val best = sums.indices.maxBy { sums[it] }
         if (sums[best] > 0) still(times[best], width, height) else null

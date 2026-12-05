@@ -214,7 +214,7 @@ private fun DeskWorkspaceBody(state: EditorState, onExit: () -> Unit, library: A
                 }
             }
         }
-        if (state.toolOpen != 0) DeskDialog(null, onDismiss = { state.toolOpen = 0 }) { app.absentmotion.ui.editor.EditorTools(state, app.absentmotion.ui.editor.LocalEditorScope.current) }
+        if (state.toolOpen != 0 || state.userTool != null) DeskDialog(null, onDismiss = { state.toolOpen = 0; state.userTool = null }) { app.absentmotion.ui.editor.EditorTools(state, app.absentmotion.ui.editor.LocalEditorScope.current) }
         if (state.presetsOpen) DeskDialog(null, onDismiss = { state.presetsOpen = false }) { PresetScreen(state) }
         if (state.drawing != null && state.drawing !is PointMode) PhoneScreen(Dp.Infinity, onDismiss = { state.stepBack(); focus.clearFocus() }) { DrawingEditor(state) }
         DeskTemplateEmbed(state)

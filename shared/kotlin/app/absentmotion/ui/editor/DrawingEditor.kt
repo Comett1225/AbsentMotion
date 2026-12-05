@@ -61,6 +61,14 @@ import app.absentmotion.model.withBrushMask
 import app.absentmotion.editor.cutBrushMask
 import app.absentmotion.editor.switchBrushMask
 import app.absentmotion.model.withStroke
+import app.absentmotion.model.withBrushImages
+import app.absentmotion.editor.toggleMaskBrush
+import app.absentmotion.editor.drawOnLayer
+import app.absentmotion.model.maskable
+import app.absentmotion.ui.theme.presence
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.graphics.graphicsLayer
 import app.absentmotion.ui.theme.Am
 import app.absentmotion.ui.theme.enterFade
 import kotlinx.coroutines.async
@@ -106,10 +114,15 @@ private val Bar get() = Am.Button
 @Composable
 internal fun DrawingEditor(state: EditorState) {
     val mode = state.drawing ?: return
-    BackHandler { state.leaveDrawing() }
+    val slide = remember { androidx.compose.animation.core.Animatable(0f) }
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(Unit) { slide.animateTo(1f, app.absentmotion.ui.theme.Motion.enter()) }
+    val close: () -> Unit = { scope.launch { slide.animateTo(0f, app.absentmotion.ui.theme.Motion.exit()); state.leaveDrawing() } }
+    BackHandler { close() }
     DrawingSession(state, mode)
+    Box(Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize().background(Am.TopBar).systemBarsPadding()) {
-        DrawingBar(state, mode, Modifier.fillMaxWidth().height(42.dp).enterFade())
+        DrawingBar(state, mode, Modifier.fillMaxWidth().height(42.dp).enterFade(), close)
         Box(Modifier.fillMaxWidth().weight(1f)) {
             Preview(state, Modifier.fillMaxSize())
             when (mode) {
@@ -119,9 +132,12 @@ internal fun DrawingEditor(state: EditorState) {
                 is FaceMode -> FaceOverlay(state, mode, Modifier.fillMaxSize())
             }
             if (mode is FreehandMode && deskLayout) ZoomGroup(state, Modifier.align(Alignment.BottomEnd).padding(12.dp))
+            if (mode is FreehandMode && mode.eyedropper) Text(stringResource(R.string.draw_eyedropper_hint), Modifier.align(Alignment.TopCenter).padding(top = 10.dp)
+                .clip(RoundedCornerShape(14.dp)).background(Am.Panel.copy(alpha = 0.92f)).padding(horizontal = 14.dp, vertical = 6.dp), color = Am.OnDark, fontSize = 13.sp, maxLines = 1)
         }
         if (mode !is FreehandMode || mode.target != StrokeTarget.Drawing) DrawingTimeBar(state, mode, Modifier.fillMaxWidth().height(40.dp))
-        BoxWithConstraints(Modifier.fillMaxWidth().height(200.dp).enterFade().background(Am.Panel).pointerInput(Unit) {}) {
+        BoxWithConstraints(Modifier.fillMaxWidth().height(if (mode is FreehandMode) FreehandPanelHeight else 200.dp)
+            .graphicsLayer { translationY = (1f - slide.value) * size.height }.background(Am.Panel).pointerInput(Unit) {}) {
             when (mode) {
                 is FreehandMode -> FreehandPanel(state, mode, wide = maxWidth >= 700.dp)
                 is PointMode -> PointPanel(state, mode)
@@ -130,7 +146,13 @@ internal fun DrawingEditor(state: EditorState) {
             }
         }
     }
+    if (mode is FreehandMode) app.absentmotion.ui.theme.Presence(mode.brushesOpen) {
+        Box(Modifier.fillMaxSize().presence(fade = false, slide = 1f)) { BrushBrowser(state.engine, mode) { mode.brushesOpen = false } }
+    }
+    }
 }
+
+internal val FreehandPanelHeight = 252.dp
 
 @Composable
 internal fun DrawingSession(state: EditorState, mode: DrawingMode) {
@@ -177,11 +199,11 @@ internal fun PointTopBar(state: EditorState, mode: PointMode, modifier: Modifier
 }
 
 @Composable
-private fun DrawingBar(state: EditorState, mode: DrawingMode, modifier: Modifier) {
+private fun DrawingBar(state: EditorState, mode: DrawingMode, modifier: Modifier, onBack: () -> Unit) {
     val cell = Modifier.width(40.dp).fillMaxHeight()
     val catalog by state.engine.effects.collectAsState()
     Row(modifier.background(Bar), verticalAlignment = Alignment.CenterVertically) {
-        BarButton(ChromeIcons.Back, stringResource(R.string.draw_back), cell) { state.leaveDrawing() }
+        BarButton(ChromeIcons.Back, stringResource(R.string.draw_back), cell) { onBack() }
         Text(
             if (mode is FaceMode) catalog.find(app.absentmotion.editor.FACE_EFFECT)?.name.orEmpty() else stringResource(
                 when {
@@ -315,7 +337,7 @@ private fun FreehandOverlay(state: EditorState, mode: FreehandMode, modifier: Mo
                     if (DrawingKeys.space || down.type == PointerType.Mouse && !currentEvent.buttons.isPrimaryPressed) return@awaitEachGesture
                     val keys = currentEvent.keyboardModifiers
                     down.consume()
-                    if (deskLayout && keys.isAltPressed) {
+                    if (deskLayout && keys.isAltPressed || mode.eyedropper) {
                         fun sample(at: Offset) {
                             if (size.width <= 0 || size.height <= 0) return
                             readPreviewPixel(state.previewSurface, at.x / size.width, at.y / size.height) { c -> if (c != null) mode.recolour((c and 0xFFFFFF) or (mode.color and 0xFF000000.toInt())) }
@@ -326,6 +348,7 @@ private fun FreehandOverlay(state: EditorState, mode: FreehandMode, modifier: Mo
                             drag(down.id) { picking = it.position; sample(it.position); it.consume() }
                         } finally {
                             picking = null
+                            mode.eyedropper = false
                         }
                         return@awaitEachGesture
                     }
@@ -344,6 +367,7 @@ private fun FreehandOverlay(state: EditorState, mode: FreehandMode, modifier: Mo
                     val masking = mode.target == StrokeTarget.Mask
                     val shown = if (masking) (MaskTint and 0xFFFFFF) or ((app.absentmotion.platform.Color.alpha(mode.color) * 0.6f).roundToInt() shl 24) else mode.color
                     fun begin(tool: DrawTool) = LiveStroke(tool, mode.color, width, mode.settings.hardness, mode.settings.smoothing, toScreen, if (masking) 1f else layer.opacity, existing, look.takeIf { tool == DrawTool.Brush }, shown).also { strokes += it }
+                    val images = mode.brushImages
                     fun finish(live: LiveStroke, keep: Boolean) {
                         val final = live.shape(true)
                         if (keep && final.isNotEmpty()) {
@@ -353,7 +377,8 @@ private fun FreehandOverlay(state: EditorState, mode: FreehandMode, modifier: Mo
                             } else {
                                 state.edit { sc ->
                                     sc.update(mode.layerId) {
-                                        it.withStroke(Stroke(final, live.color, live.tool, live.width, live.hardness, live.look), mode.target).let { l -> if (masking) l.withBrushMask(on = true) else l }
+                                        it.withStroke(Stroke(final, live.color, live.tool, live.width, live.hardness, live.look), mode.target).withBrushImages(images, mode.target)
+                                            .let { l -> if (masking) l.withBrushMask(on = true) else l }
                                     }
                                 }
                             }
@@ -564,10 +589,65 @@ private fun MaskControls(state: EditorState, mode: FreehandMode, modifier: Modif
 }
 
 @Composable
+private fun TopButton(icon: ImageVector, label: String, on: Boolean = false, enabled: Boolean = true, onClick: () -> Unit) {
+    val content = @Composable {
+        Box(Modifier.width(44.dp).fillMaxHeight().alpha(if (enabled) 1f else DimAlpha).then(if (enabled) Modifier.clickable(onClick = onClick) else Modifier), Alignment.Center) {
+            if (on) Box(Modifier.size(34.dp).clip(RoundedCornerShape(8.dp)).background(Am.Accent.copy(alpha = 0.18f)))
+            Icon(icon, label, Modifier.size(22.dp), tint = app.absentmotion.ui.theme.animatedColor(if (on) Am.Accent else Am.OnDark))
+            HoldName(label)
+        }
+    }
+    if (deskLayout) Hint(label) { content() } else content()
+}
+
+@Composable
+private fun DrawingTopRow(state: EditorState, mode: FreehandMode, modifier: Modifier) {
+    val layer = state.scene.layer(mode.layerId)
+    val masking = mode.target == StrokeTarget.Mask
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        TopButton(ChromeIcons.Undo, stringResource(R.string.draw_undo), enabled = state.canUndo) { state.undo() }
+        TopButton(ChromeIcons.Redo, stringResource(R.string.draw_redo), enabled = state.canRedo) { state.redo() }
+        Box(Modifier.padding(horizontal = 4.dp).width(1.dp).height(22.dp).background(Am.PreviewBg))
+        TopButton(PanelIcons.Eyedropper, stringResource(R.string.a11y_eyedropper), on = mode.eyedropper, enabled = !masking) { mode.eyedropper = !mode.eyedropper }
+        Box {
+            TopButton(DrawingIcons.Layers, stringResource(R.string.desk_layers), on = mode.layersOpen) { mode.layersOpen = !mode.layersOpen }
+            app.absentmotion.ui.theme.Presence(mode.layersOpen) { LayersPopup(state, mode) { mode.layersOpen = false } }
+        }
+        TopButton(SelectionIcons.Mask, stringResource(R.string.mask_brush), on = masking, enabled = layer?.maskable == true) { state.toggleMaskBrush() }
+        TopButton(DrawingIcons.CutOut, stringResource(R.string.mask_cut_to_layer), enabled = layer?.hasBrushMask == true) { state.cutBrushMask(mode.layerId) }
+    }
+}
+
+@Composable
+private fun LayersPopup(state: EditorState, mode: FreehandMode, onDismiss: () -> Unit) {
+    val layers = state.scene.layers
+    MenuPopup(DropOrRise, onDismiss, origin = androidx.compose.ui.graphics.TransformOrigin(0f, 1f)) {
+        Column(Modifier.heightIn(max = 320.dp).verticalScroll(rememberScrollState())) {
+            for (index in layers.indices.reversed()) {
+                val layer = layers[index]
+                val current = layer.id == mode.layerId
+                val usable = layer.maskable
+                Row(Modifier.fillMaxWidth().height(40.dp).then(if (usable && !current) Modifier.clickable { onDismiss(); state.drawOnLayer(layer.id) } else Modifier), verticalAlignment = Alignment.CenterVertically) {
+                    Text(layer.label, Modifier.weight(1f).padding(start = 14.dp).alpha(if (usable) 1f else DimAlpha), color = if (current) Am.Accent else Am.OnDark,
+                        fontSize = if (deskLayout) 14.sp else 15.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                    BarButton(app.absentmotion.ui.home.HomeIcons.ChevronUp, stringResource(R.string.timeline_bring_forward), Modifier.size(40.dp), enabled = index < layers.lastIndex, iconSize = androidx.compose.ui.unit.DpSize(20.dp, 20.dp)) {
+                        state.edit { it.reorder(layer.id, index + 1) }
+                    }
+                    BarButton(app.absentmotion.ui.home.HomeIcons.ChevronDown, stringResource(R.string.timeline_send_backward), Modifier.size(40.dp), enabled = index > 0, iconSize = androidx.compose.ui.unit.DpSize(20.dp, 20.dp)) {
+                        state.edit { it.reorder(layer.id, index - 1) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun FreehandPanel(state: EditorState, mode: FreehandMode, wide: Boolean) {
     val masking = mode.target == StrokeTarget.Mask
     Row(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1f).fillMaxHeight()) {
+            DrawingTopRow(state, mode, Modifier.fillMaxWidth().height(44.dp).padding(start = 2.dp))
             Row(Modifier.fillMaxWidth().height(40.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(DrawingIcons.SizeDot, null, Modifier.padding(start = 8.dp).size(22.dp), tint = Am.OnDark)
                 val index = BrushWidths.indexOfLast { it <= mode.width }.coerceAtLeast(0)
@@ -619,7 +699,7 @@ private fun Pressure.labelRes() = when (this) {
     Pressure.Speed -> R.string.draw_pressure_speed
 }
 
-private fun BrushPreset.labelRes() = when (this) {
+internal fun BrushPreset.labelRes() = when (this) {
     BrushPreset.Classic -> R.string.draw_brush_classic
     BrushPreset.DigitalPen -> R.string.draw_brush_digital_pen
     BrushPreset.Hard -> R.string.draw_brush_hard
@@ -638,12 +718,14 @@ private fun BrushLookRows(mode: FreehandMode) {
     Row(Modifier.fillMaxWidth().height(34.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(stringResource(R.string.draw_brush_type), Modifier.width(72.dp).padding(end = 4.dp), color = Am.Caption, maxLines = 1, autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(8.sp, 12.sp, 0.5.sp))
         Box(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(6.dp)).background(Am.PanelInset).clickable { open = true }.padding(horizontal = 10.dp), Alignment.CenterStart) {
-            Text(stringResource(if (mode.smart) R.string.draw_brush_smart else mode.preset.labelRes()), color = Am.Accent, fontSize = 12.sp, maxLines = 1)
+            Text(mode.custom?.name?.takeUnless { mode.smart } ?: stringResource(if (mode.smart) R.string.draw_brush_smart else mode.preset.labelRes()), Modifier.padding(end = 18.dp), color = Am.Accent, fontSize = 12.sp, maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
             Icon(ChromeIcons.ChevronDown, null, Modifier.align(Alignment.CenterEnd).size(16.dp), tint = Am.OnDark)
             app.absentmotion.ui.theme.Presence(open) {
                 MenuPopup(DropOrRise, { open = false }) {
                     for (preset in BrushPreset.entries) MenuRow(stringResource(preset.labelRes())) { mode.choose(preset); open = false }
                     if (mode.target == StrokeTarget.Mask) MenuRow(stringResource(R.string.draw_brush_smart)) { mode.smart = true; open = false }
+                    MenuRow(stringResource(R.string.draw_more_brushes), divider = true) { open = false; mode.brushesOpen = true }
                 }
             }
         }

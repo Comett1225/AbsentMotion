@@ -274,7 +274,7 @@ fun LayerTools(state: EditorState, modifier: Modifier = Modifier, side: Boolean 
                 else if (storage.ready { shoot() }) shoot()
             } else null,
             if (still?.paintable == true) Tile(DrawOnLayer) { state.paintOnLayer() } else null,
-        )
+        ) + rememberToolButtons(state, still).map { button -> Tile(Tool(0, button.icon, 19.4f, button.label), enabled = !button.busy, onClick = button.press) }
         if (side) (rows.flatten() + more).let { tiles -> sideColumns(tiles.size, LocalSideHeight.current).let { TileRows(tiles.chunked(it), it) } }
         else if (more.isEmpty()) TileRows(rows, null)
         else key(state.selectedId) {
@@ -380,7 +380,7 @@ private val ToolShape = RoundedCornerShape(4.dp)
 private val Square = androidx.compose.foundation.shape.CornerSize(0.dp)
 private val ToolLabel get() = Am.OnDarkDim
 
-private class Tool(@StringRes val label: Int, val icon: ImageVector, val iconY: Float)
+private class Tool(@StringRes val label: Int, val icon: ImageVector, val iconY: Float, val text: String? = null)
 
 private class Tile(val tool: Tool, val enabled: Boolean = true, val active: Boolean = false, val onLongClick: (() -> Unit)? = null, val menu: (@Composable () -> Unit)? = null, val onClick: () -> Unit)
 
@@ -451,7 +451,7 @@ private fun ToolButton(tool: Tool, modifier: Modifier, enabled: Boolean = true, 
         menu?.invoke()
         PanelIcon(tool.icon, if (active) Am.Accent else Am.OnDark, Modifier.align(Alignment.TopCenter).offset(y = (tool.iconY - 12f).dp))
         Text(
-            stringResource(tool.label), Modifier.align(Alignment.TopCenter).offset(y = 32.dp).fillMaxWidth().height(if (deskLayout) 30.dp else 24.dp).padding(horizontal = 4.dp)
+            tool.text ?: stringResource(tool.label), Modifier.align(Alignment.TopCenter).offset(y = 32.dp).fillMaxWidth().height(if (deskLayout) 30.dp else 24.dp).padding(horizontal = 4.dp)
                 .wrapContentHeight(Alignment.CenterVertically),
             color = ToolLabel, fontSize = if (deskLayout) 12.sp else androidx.compose.ui.unit.TextUnit.Unspecified,
             lineHeight = if (deskLayout) 14.sp else 11.5.sp, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center,

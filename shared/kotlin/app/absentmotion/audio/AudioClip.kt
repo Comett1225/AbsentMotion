@@ -31,6 +31,12 @@ val Layer.soundUri: String? get() = if (kind == "audio") node["src"] else mediaF
 internal class AudioClip(layer: Layer, val uri: String, private val track: LayerTrack? = null, durationMs: Double = Double.POSITIVE_INFINITY, val id: Long = layer.id) {
     val startMs = track?.startMs ?: layer.startTime
     val endMs = track?.endMs ?: (layer.endTime + 1)
+    private val nestedWindow = track?.linearAudioWindow()
+    private val audioStart = nestedWindow?.first ?: startMs.toDouble()
+    val audioEnd = nestedWindow?.second ?: endMs.toDouble()
+
+    fun overlapsAudio(from: Double, until: Double): Boolean = until > audioStart && from < audioEnd && audioStart < audioEnd
+
     val inMs = layer.loopStart?.toDouble() ?: layer.node["inTime"]?.finiteDouble() ?: 0.0
     private val declaredOutMs = layer.node["outTime"]?.finiteDouble()
     @Volatile private var sourceEndMs = durationMs
@@ -40,12 +46,17 @@ internal class AudioClip(layer: Layer, val uri: String, private val track: Layer
     val loop = layer.node["loop"] == "true"
     val keepPitch = layer.keepPitch
     val fx = layer.audioEffects.spec()
+    private val effects = layer.audioEffects
+    private val fxKeyed = effects.any { it.animated }
     private val timing = VideoTiming(layer)
     private val gainLayer = layer
     private val length = (layer.endTime - layer.startTime).coerceAtLeast(1).toFloat()
 
     fun gainAt(projectMs: Double): Float =
         gainLayer.copy(t = (((track?.timeAt(projectMs, false, false)?.ms ?: projectMs) - gainLayer.startTime) / length).toFloat()).gain.coerceIn(0f, MAX_GAIN)
+
+    fun fxAt(projectMs: Double): FxSpec? =
+        if (!fxKeyed) fx else effects.specAt((((track?.timeAt(projectMs, false, false)?.ms ?: projectMs) - gainLayer.startTime) / length).toFloat())
 
     fun mediaAt(projectMs: Double): Double = timing.mediaMs((track?.timeAt(projectMs, false, false)?.ms ?: projectMs) - gainLayer.startTime)
 
@@ -86,8 +97,8 @@ internal class AudioClip(layer: Layer, val uri: String, private val track: Layer
 
     private fun nestedSpan(t0: Double, n: Int, dt: Double, after: Int): Span? {
         val source = track ?: return null
-        var from = maxOf(after, (ceil((startMs - t0) / dt) - 1).toInt())
-        val until = minOf(n.toDouble(), ceil((endMs - t0) / dt) + 1).toInt()
+        var from = maxOf(after, (ceil((audioStart - t0) / dt) - 1).toInt())
+        val until = minOf(n.toDouble(), ceil((audioEnd - t0) / dt) + 1).toInt()
         while (from < until && source.timeAt(t0 + from * dt, true, false) == null) from++
         if (from >= until) return null
         val at = t0 + from * dt

@@ -23,7 +23,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.captionBar
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.layout.Arrangement
@@ -121,11 +125,13 @@ internal fun FullColorPicker(settings: app.absentmotion.library.AppSettings, req
     }
 
     Box(modifier.fillMaxSize().background(ScreenBg).pointerInput(Unit) {}) {
-        PhoneFit(Modifier.fillMaxSize().systemBarsPadding()) { Column(Modifier.fillMaxSize()) {
-            Row(Modifier.fillMaxWidth().height(127.px)) {
-                TopTab(PanelIcons.ColorWheel, stringResource(R.string.a11y_color_wheel), tab == 0, Modifier.weight(469f)) { tab = 0 }
-                TopTab(PanelIcons.RgbSliders, stringResource(R.string.a11y_color_sliders), tab == 1, Modifier.weight(470f)) { tab = 1 }
-                Box(Modifier.weight(141f).fillMaxHeight().background(CloseBg).clickable(onClick = close), Alignment.Center) {
+        PhoneFit(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.captionBar))) { Column(Modifier.fillMaxSize()) {
+            val compactBar = deskLayout || app.absentmotion.ui.adaptive.LocalAdaptiveSpace.current?.wide == true
+            Row(Modifier.fillMaxWidth().height(if (compactBar) 56.dp else 127.px)) {
+                TopTab(PanelIcons.ColorWheel, stringResource(R.string.a11y_color_wheel), tab == 0, if (compactBar) Modifier.width(72.dp) else Modifier.weight(469f)) { tab = 0 }
+                TopTab(PanelIcons.RgbSliders, stringResource(R.string.a11y_color_sliders), tab == 1, if (compactBar) Modifier.width(72.dp) else Modifier.weight(470f)) { tab = 1 }
+                if (compactBar) Spacer(Modifier.weight(1f))
+                Box((if (compactBar) Modifier.width(96.dp) else Modifier.weight(141f)).fillMaxHeight().background(CloseBg).clickable(onClick = close), Alignment.Center) {
                     PanelIcon(PanelIcons.Check, Am.OnDark, size = 27.dp, description = stringResource(R.string.done))
                     HoldName(stringResource(R.string.done))
                 }

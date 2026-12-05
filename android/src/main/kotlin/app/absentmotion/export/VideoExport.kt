@@ -65,14 +65,14 @@ internal const val PrimingKey = "absentmotion-priming-frames"
 private const val OpusLookaheadFrames = 312
 
 internal suspend fun exportVideo(
-    engine: EngineThread, scene: Scene, xml: String, s: ExportSettings, out: FileDescriptor, audio: AudioMix?,
+    engine: EngineThread, scene: Scene, s: ExportSettings, out: FileDescriptor, audio: AudioMix?,
     hotAtStart: Boolean = false, pauseMs: () -> Long = { 0L }, note: (UiText) -> Unit = {}, looks: (FrameLooks) -> Unit = {}, sample: IntArray? = null, checkStorage: () -> Unit = ::ensureStorage, progress: (Float) -> Unit,
 ) {
     val (width, height) = exportSize(scene, s.shortSide, even = true)
     val frames = frameCount(scene, s.fps)
     EncoderTrouble.last = null
     holdingVideo(engine::holdVideo, engine::releaseVideo) {
-        encode(engine, scene, xml, s, out, audio, width, height, frames, hotAtStart, pauseMs, note, looks, sample, checkStorage, progress)
+        encode(engine, scene, s, out, audio, width, height, frames, hotAtStart, pauseMs, note, looks, sample, checkStorage, progress)
     }
 }
 
@@ -190,7 +190,7 @@ internal fun turnsForEncoder(s: ExportSettings, width: Int, height: Int): Boolea
     turnsToLandscape(width, height, s.container, hardwareEncodes(s.codec.mime, width, height), hardwareEncodes(s.codec.mime, height, width), true)
 
 private suspend fun encode(
-    engine: EngineThread, scene: Scene, xml: String, s: ExportSettings, out: FileDescriptor, audio: AudioMix?, width: Int, height: Int, frames: Int,
+    engine: EngineThread, scene: Scene, s: ExportSettings, out: FileDescriptor, audio: AudioMix?, width: Int, height: Int, frames: Int,
     hotAtStart: Boolean, pauseMs: () -> Long, note: (UiText) -> Unit, looks: (FrameLooks) -> Unit, sample: IntArray?, checkStorage: () -> Unit, progress: (Float) -> Unit,
 ) {
     val turn = turnsForEncoder(s, width, height)
@@ -236,7 +236,7 @@ private suspend fun encode(
             worker("audio-out") { drain(coder, mux, stop, 0, delay.takeIf { aac }, totalUs, rate = sound.effectiveRate, zeroStart = !aac) }
             worker("audio-in") { feedAudio(coder, audio, totalUs, stop, delay, sound.effectiveRate, sound.channels) }
         }
-        engine.exportSession(xml, s.smoothing, s.fps) {
+        engine.exportSession(scene, s.smoothing, s.fps) {
             var firstLook: FloatArray? = null
             suspend fun look(k: Int) {
                 val rgba = runCatching { still(frameTimeMs(scene, s.fps, k), LookSide, LookSide) }.getOrNull() ?: return

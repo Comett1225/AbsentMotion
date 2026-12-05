@@ -215,6 +215,7 @@ internal fun ToolsTab(modifier: Modifier, store: ProjectStore, settings: AppSett
     var compressFrom by remember { mutableStateOf<Uri?>(null) }
     var asking by remember { mutableStateOf(false) }
     var adding by remember { mutableStateOf(false) }
+    var userOpen by remember { mutableStateOf<app.absentmotion.tools.custom.InstalledTool?>(null) }
     val order = settings.toolOrder.filterNot { it in settings.toolsHidden }
     val more = settings.toolOrder.filter { it in settings.toolsHidden }
     LaunchedEffect(revision) {
@@ -279,6 +280,8 @@ internal fun ToolsTab(modifier: Modifier, store: ProjectStore, settings: AppSett
             Spacer(Modifier.height(if (order.isEmpty()) 0.dp else 12.dp))
             AddMoreTools { adding = true }
         }
+        Spacer(Modifier.height(16.dp))
+        AddedToolsSection { userOpen = it }
         Spacer(Modifier.height(28.dp))
         ToolsFooter()
         if (asking) AlertDialog(
@@ -304,6 +307,7 @@ internal fun ToolsTab(modifier: Modifier, store: ProjectStore, settings: AppSett
     }
     if (customizing) CustomizeToolsSheet(settings) { onCustomizing(false) }
     if (adding) AddToolsSheet(settings) { adding = false }
+    userOpen?.let { tool -> ToolPage(tool) { userOpen = null } }
 }
 
 @Composable
@@ -426,6 +430,7 @@ internal fun ToolSheet(
     side: (@Composable ColumnScope.() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit,
 ) {
     Dialog(onBack, sheetDialogProperties()) {
+        app.absentmotion.platform.InstantSheet()
         val body: @Composable (Boolean) -> Unit = { twoColumns ->
             DialogStatusBarIcons(darkIcons = Am.Card.luminance() > 0.5f)
             Column(Modifier.fillMaxSize().background(Am.SheetBg).navigationBarsPadding()) {

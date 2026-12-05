@@ -1,6 +1,7 @@
 package app.absentmotion.desk
 
 import androidx.compose.runtime.mutableIntStateOf
+import app.absentmotion.globalState
 import java.io.File
 import java.net.InetAddress
 import java.net.ServerSocket
@@ -9,8 +10,8 @@ import java.util.concurrent.ConcurrentLinkedQueue
 
 object DeskOpen {
     val projectExtensions = setOf("absproj", "amproj", "xml", "fla", "xfl")
-    val arrived = mutableIntStateOf(0)
-    val raised = mutableIntStateOf(0)
+    val arrived = globalState { mutableIntStateOf(0) }
+    val raised = globalState { mutableIntStateOf(0) }
     private val queue = ConcurrentLinkedQueue<File>()
 
     fun offer(files: List<File>) {

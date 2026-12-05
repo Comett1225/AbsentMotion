@@ -1,6 +1,7 @@
 package app.absentmotion.audio
 
 import app.absentmotion.platform.Context
+import app.absentmotion.globalState
 import androidx.compose.runtime.mutableStateMapOf
 import app.absentmotion.platform.Log
 import java.io.DataInputStream
@@ -25,7 +26,7 @@ class AudioPeaks(val data: ByteArray) {
 }
 
 object Waveforms {
-    private val ready = mutableStateMapOf<String, AudioPeaks>()
+    private val ready = globalState { mutableStateMapOf<String, AudioPeaks>() }
     private val asked = HashMap<String, Long>()
     private val worker = Executors.newSingleThreadExecutor { r -> Thread(r, "am-waveform").apply { isDaemon = true; priority = Thread.MIN_PRIORITY } }
 

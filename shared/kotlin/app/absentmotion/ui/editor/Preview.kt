@@ -82,6 +82,7 @@ import app.absentmotion.editor.EditorPanel
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.cameraDragged
 import app.absentmotion.editor.clearSelection
+import app.absentmotion.editor.switchLayer
 import app.absentmotion.editor.viewedCamera
 import app.absentmotion.editor.MultiSelect
 import app.absentmotion.editor.place
@@ -202,6 +203,8 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
     var plane by remember { mutableStateOf<FloatArray?>(null, SameFloats) }
     var world by remember { mutableStateOf<FloatArray?>(null, SameFloats) }
     var quadFor by remember { mutableStateOf<Any?>(null) }
+    val hasCamera = state.scene.layers.any { it.kind == "camera" }
+    LaunchedEffect(hasCamera) { if (hasCamera) state.cameraMode = true }
     val cropping = state.livePanel == EditorPanel.Crop
     val shownChange = state.previewChange
     LaunchedEffect(state.selectedId, scene, mediaRevision, state.cameraMode, cropping, shownChange) {
@@ -561,8 +564,7 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
                             } else if (MultiSelect.active) {
                                 MultiSelect.toggle(hit)
                             } else {
-                                state.selectedId = hit.takeIf { it != 0L }
-                                state.panel = EditorPanel.Tools
+                                state.switchLayer(hit)
                             }
                         }
                     }

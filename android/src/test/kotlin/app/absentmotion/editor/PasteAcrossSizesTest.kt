@@ -87,4 +87,16 @@ class PasteAcrossSizesTest {
             assertEquals(before.nested!!.node, after.nested!!.node)
         }
     }
+
+    @Test fun layersPastedFromFarOffTheCanvasLandInTheMiddle() {
+        val source = project(1080, 1080, still(1, 3000f, -1800f), still(2, 3400f, -1600f))
+        val target = Scene.create("t", 1080, 1080, 30, 0)
+        val pasted = source.pasteInto(target).layers
+        val mx = (pasted.minOf { it.location[0] } + pasted.maxOf { it.location[0] }) / 2f
+        val my = (pasted.minOf { it.location[1] } + pasted.maxOf { it.location[1] }) / 2f
+        assertEquals(540f, mx, 1e-3f)
+        assertEquals(540f, my, 1e-3f)
+        assertEquals(400f, pasted[1].location[0] - pasted[0].location[0], 1e-3f)
+        assertTrue(pasted.all { it.keyCount() == 0 })
+    }
 }

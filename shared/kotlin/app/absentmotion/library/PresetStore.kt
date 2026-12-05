@@ -177,7 +177,7 @@ class PresetStore(private val dir: File) {
 
     private fun mediaDir(id: String) = File(dir.parentFile, "media").child("preset-$id")
 
-    private fun write(id: String, scene: Scene) = writeAtomically(file(id), scene.toXml())
+    private fun write(id: String, scene: Scene) = writeAtomically(file(id), write = scene::writeXml)
 
     private fun file(id: String) = File(dir, "$id.xml")
 }

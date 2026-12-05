@@ -1,3 +1,5 @@
+#include <filesystem>
+#include <fstream>
 #include <jni.h>
 #include <algorithm>
 #include <atomic>
@@ -173,6 +175,7 @@ static std::string str(JNIEnv* env, jstring s) {
     if (!s) return {};
     const jsize length = env->GetStringLength(s);
     const jchar* chars = env->GetStringChars(s, nullptr);
+    if (!chars) return {};
     std::string result;
     result.reserve((size_t)length);
     for (jsize i = 0; i < length; i++) {
@@ -287,6 +290,17 @@ JNIEXPORT jstring JNICALL JNI(setScene)(JNIEnv* e, jobject, jlong h, jstring xml
     am::Scene next;
     std::string error;
     if (!am::ParseScene(str(e, xml), &next, &error)) return e->NewStringUTF(error.c_str());
+    if (!keepHeld) ptr(h)->runtime.forgetHeld();
+    ptr(h)->scene = std::move(next);
+    return nullptr;
+}
+JNIEXPORT jstring JNICALL JNI(setSceneFile)(JNIEnv* e, jobject, jlong h, jstring path, jboolean keepHeld) {
+    const auto filename = str(e, path);
+    if (e->ExceptionCheck()) return nullptr;
+    std::ifstream source(std::filesystem::path(std::u8string(filename.begin(), filename.end())), std::ios::binary);
+    am::Scene next;
+    std::string error;
+    if (!am::ParseScene(source, &next, &error)) return e->NewStringUTF(error.c_str());
     if (!keepHeld) ptr(h)->runtime.forgetHeld();
     ptr(h)->scene = std::move(next);
     return nullptr;

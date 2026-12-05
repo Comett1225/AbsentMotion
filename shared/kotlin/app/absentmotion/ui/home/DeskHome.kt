@@ -205,7 +205,7 @@ internal fun DeskHome(
         }
     }
 
-    Box(Modifier.fillMaxSize().background(Am.HomeBg)) {
+    Box(Modifier.fillMaxSize().background(Am.HomeBg).toolBackdrop()) {
         if (app.absentmotion.platform.PlatformFeatures.desktop) HomePicture(settings)
         Column(Modifier.fillMaxSize()) {
             DeskHeader(section, { section = it; if (it == DeskSection.Templates) selected = null; if (it != DeskSection.Tools) customizingTools = false }, search, { search = it }, templates = section == DeskSection.Templates, newProject, import, onSettings, settings, onImportLink)
@@ -217,7 +217,7 @@ internal fun DeskHome(
                         DeskSection.Community -> CommunityTab(Modifier.fillMaxSize(), engine) { onImportFiles(listOf(Uri.fromFile(it))) }
                         else -> Column(Modifier.fillMaxSize()) {
                             if (app.absentmotion.platform.PlatformFeatures.desktop || settings.xmlUpload) HomeImportRow(
-                                assets, importToSection, Modifier.padding(start = GridPad, end = GridPad, top = 8.dp).then(WideCard),
+                                assets, importToSection, Modifier.padding(start = GridPad, end = GridPad, top = 8.dp).then(WideCard), onImportLink,
                             )
                             ProjectsPane(
                                 Modifier.weight(1f), shown, loaded, assets, query, settings, version, selected, { selected = it },

@@ -144,7 +144,7 @@ class EffectPackTest {
             d.since == null || d.since in releases || d.since.split('.').map { it.toInt() }.zip(last).firstOrNull { it.first != it.second }?.let { it.first > it.second } == true
         })
         fun line(v: String) = v.split('.').take(2).map { it.toInt() }
-        val newestLine = (releases + catalog.definitions.mapNotNull { it.since }).map(::line).maxWith(compareBy({ it[0] }, { it[1] }))
+        val newestLine = (catalog.definitions.mapNotNull { it.since } + catalog.definitions.flatMap { it.shortcuts }.mapNotNull { it.since }).map(::line).maxWith(compareBy({ it[0] }, { it[1] }))
         assertTrue(catalog.newest.isNotEmpty() && catalog.newest.all { line(it) == newestLine })
         val fresh = catalog.listed("new").map { it.shortcut ?: it.key }.toSet()
         val tiles = catalog.definitions + catalog.definitions.flatMap { it.shortcutTiles() }

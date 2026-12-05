@@ -230,7 +230,8 @@ private enum class CommunityCategory(val labelRes: Int, val kind: CommunityKind?
     New(R.string.community_filter_new, null),
     Projects(R.string.community_filter_projects, CommunityKind.Bundle),
     Presets(R.string.community_filter_presets, CommunityKind.Preset),
-    Effects(R.string.community_filter_effects, CommunityKind.Effect)
+    Effects(R.string.community_filter_effects, CommunityKind.Effect),
+    Tools(R.string.community_filter_tools, CommunityKind.Tool)
 }
 
 private class ActiveDownload(
@@ -300,6 +301,7 @@ fun CommunityTab(modifier: Modifier, engine: (() -> EngineThread)? = null, onImp
     var failed by remember { mutableStateOf(false) }
     var attempt by remember { mutableIntStateOf(0) }
     var selected by remember { mutableStateOf<CommunityItem?>(null) }
+    var toolReview by remember { mutableStateOf<app.absentmotion.tools.custom.Review?>(null) }
     val thumbs = remember { mutableStateMapOf<String, ImageBitmap?>() }
     val files = remember { mutableStateMapOf<String, String>() }
     val keeper = remember { ThumbKeeper(thumbs, files) }
@@ -334,6 +336,14 @@ fun CommunityTab(modifier: Modifier, engine: (() -> EngineThread)? = null, onImp
             sessionIndex = fetched
             index = fetched
             failed = false
+            if (fetched.revokedTools.isNotEmpty()) {
+                val revoked = withContext(Dispatchers.IO) { runCatching { app.absentmotion.tools.custom.ToolStore(context).revoke(fetched.revokedTools) }.getOrDefault(emptyList()) }
+                if (revoked.isNotEmpty()) {
+                    revoked.forEach { app.absentmotion.tools.custom.ToolEffects.forget(context, it.key) }
+                    app.absentmotion.tools.custom.ToolsChanged.bump()
+                    Toast.makeText(context, context.getString(R.string.ctool_revoked_now, revoked.joinToString { it.manifest.name }), Toast.LENGTH_LONG).show()
+                }
+            }
         } else {
             failed = true
         }
@@ -396,7 +406,7 @@ fun CommunityTab(modifier: Modifier, engine: (() -> EngineThread)? = null, onImp
 
         else -> {
             val itemsByKind = remember(current.items) { current.items.groupBy { it.kind } }
-            fun itemsOf(category: CommunityCategory) = category.kind?.let { itemsByKind[it].orEmpty() } ?: current.items
+            fun itemsOf(category: CommunityCategory) = category.kind?.let { itemsByKind[it].orEmpty() } ?: current.items.filter { it.kind != CommunityKind.Brush }
             Column(modifier.fillMaxSize()) {
                 header(itemsOf(CommunityCategory.entries[pager.currentPage]), CommunityCategory.entries[pager.currentPage].kind != null)
                 HorizontalPager(
@@ -445,6 +455,19 @@ fun CommunityTab(modifier: Modifier, engine: (() -> EngineThread)? = null, onImp
             onEffect = effectImport?.let { importer ->
                 { file -> scope.launch { importer.pickCommunity(file, item) } }
             },
+            onTool = { file ->
+                scope.launch {
+                    try {
+                        toolReview = withContext(Dispatchers.IO) { app.absentmotion.tools.custom.ToolStore(context).review(file.readBytes(), "community:" + item.name) }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: app.absentmotion.tools.custom.ToolProblem) {
+                        Toast.makeText(context, e.text.resolve(context), Toast.LENGTH_LONG).show()
+                    } catch (_: Exception) {
+                        Toast.makeText(context, context.getString(R.string.community_download_failed), Toast.LENGTH_LONG).show()
+                    }
+                }
+            },
             onPresetBundle = effectImport?.let { importer ->
                 { file ->
                     scope.launch {
@@ -462,6 +485,16 @@ fun CommunityTab(modifier: Modifier, engine: (() -> EngineThread)? = null, onImp
         )
     }
     effectImport?.let { AddedEffectDialogs(it) }
+    toolReview?.let { review -> ToolReviewDialog(review) { toolReview = null } }
+}
+
+@Composable
+internal fun ToolCommunityLogo(item: CommunityItem, modifier: Modifier, tint: androidx.compose.ui.graphics.Color = Am.Navy) {
+    val context = LocalContext.current
+    val logo by androidx.compose.runtime.produceState<androidx.compose.ui.graphics.vector.ImageVector?>(null, item.thumbnail) {
+        value = withContext(Dispatchers.IO) { runCatching { CommunityClient(context.cacheDir).thumbnail(item)?.decodeToString()?.let(app.absentmotion.tools.custom.ToolLogo::parse) }.getOrNull() }
+    }
+    Icon(logo ?: HomeIcons.ToolsTab, null, modifier, tint = tint)
 }
 
 @Composable
@@ -669,6 +702,7 @@ private fun CommunityItemsPage(
                                     CommunityKind.Effect -> own ?: file?.readBytes() ?: engine?.let {
                                         client.renderedEffectPictures(item, it(), context).let { rendered -> rendered[first?.id] ?: rendered.values.firstOrNull() }
                                     }
+                                    CommunityKind.Brush, CommunityKind.Tool -> null
                                 }
                                 Result.success(decodeCommunityThumb(bytes) to file?.path)
                             } catch (e: CancellationException) {
@@ -746,7 +780,8 @@ private fun CommunityGridCard(
                 }),
             Alignment.Center
         ) {
-            androidx.compose.animation.Crossfade(thumb, animationSpec = androidx.compose.animation.core.tween(180), label = "thumb") { shown ->
+            if (item.kind == CommunityKind.Tool) ToolCommunityLogo(item, Modifier.fillMaxSize(0.5f))
+            else androidx.compose.animation.Crossfade(thumb, animationSpec = androidx.compose.animation.core.tween(180), label = "thumb") { shown ->
                 if (file != null) {
                     EffectPicture(communityFiles, file, ContentScale.Fit)
                 } else if (shown != null) {
@@ -790,6 +825,7 @@ internal fun CommunityItemSheet(
     onImport: (File) -> Unit,
     onEffect: ((File) -> Unit)?,
     onPresetBundle: ((File) -> Unit)?,
+    onTool: ((File) -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val view = LocalView.current
@@ -842,6 +878,8 @@ internal fun CommunityItemSheet(
                         if (file.extension == "absproj" && onPresetBundle != null) onPresetBundle(file)
                         else Toast.makeText(context, context.getString(R.string.community_added_preset), Toast.LENGTH_SHORT).show()
                     }
+                    CommunityKind.Brush -> {}
+                    CommunityKind.Tool -> onTool?.invoke(file)
                 }
             } catch (e: CancellationException) {
                 if (activeDownload?.job === me) {
@@ -969,7 +1007,9 @@ internal fun CommunityItemSheet(
                 .then(if (picture != null && item.kind != CommunityKind.Bundle) Modifier.checkerboard(8.dp) else Modifier.background(Am.Scrim)),
             Alignment.Center
         ) {
-            if (picture != null) {
+            if (item.kind == CommunityKind.Tool) {
+                ToolCommunityLogo(item, Modifier.size(72.dp), Am.OnScrim)
+            } else if (picture != null) {
                 Image(picture, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
             } else {
                 Icon(

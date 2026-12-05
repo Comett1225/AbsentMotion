@@ -75,12 +75,14 @@ class DeskSweepTest {
         assertTrue(app.absentmotion.ai.DeskAiNative.captionCpu())
     }
 
-    @Test fun microsoftsSoftwareEncodersComeAfterTheBundledOnes() {
+    @Test fun systemEncodersComeBeforeTheBundledOne() {
         assertFalse(DeskEncoders.hardware("h264_mf"))
         assertFalse(DeskEncoders.hardware("hevc_mf"))
-        assertFalse(DeskEncoders.hardware("libx264"))
+        assertFalse(DeskEncoders.hardware("h264_ffamp"))
         assertTrue(DeskEncoders.hardware("h264_nvenc"))
         assertTrue(DeskEncoders.hardware("h264_videotoolbox"))
-        if (DeskOs.windows) assertEquals(listOf("libx264", "h264_mf"), DeskEncoders.video(Codec.H264))
+        assertTrue(DeskEncoders.hardware("h264_vaapi"))
+        assertEquals("h264_ffamp", DeskEncoders.video(Codec.H264).last())
+        if (DeskOs.windows && "h264_mf" in DeskEncoders.available) assertEquals(listOf("h264_mf", "h264_ffamp"), DeskEncoders.video(Codec.H264))
     }
 }

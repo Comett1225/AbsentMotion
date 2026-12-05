@@ -35,6 +35,16 @@ class CrashLogsTest {
         assertTrue(hidden, hidden.contains("/lib/arm64/libengine.so (render+12)"))
     }
 
+    @Test fun heavyProjectsAndWeakDevicesGetALikelyCause() {
+        assertNull(likelyCause(40, 12288, 6000, false))
+        val heavy = likelyCause(2012, 6144, 1500, false)!!
+        assertTrue(heavy, heavy.contains("2012 layers") && heavy.contains("because of your device") && heavy.contains("6.0 GB RAM"))
+        assertTrue(likelyCause(2012, 16384, 9000, false)!!.contains("2012 layers"))
+        assertTrue(likelyCause(40, 12288, 500, true)!!.contains("almost out of memory"))
+        assertTrue(likelyCause(40, 3072, 1500, false)!!.contains("little memory"))
+        assertEquals(3, layerCount(Scene.parse("""<scene width="100" height="100" totalTime="1000" fps="30"><shape id="1"/><embedScene id="2"><scene width="100" height="100" totalTime="1000" fps="30"><shape id="3"/></scene></embedScene></scene>""")))
+    }
+
     @Test fun exceptionsGetAPlainReason() {
         assertEquals(CrashReason.MemoryExport, crashReason(OutOfMemoryError("Failed to allocate"), "exporting gif"))
         assertEquals(CrashReason.Memory, crashReason(OutOfMemoryError(), "editing a project"))

@@ -1,6 +1,7 @@
 package app.absentmotion.ui.home
 
 import android.app.Activity
+import app.absentmotion.globalState
 import android.app.PendingIntent
 import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
@@ -190,13 +191,13 @@ internal fun CoroutineScope.launchAfter(before: Job?, block: suspend CoroutineSc
     }
 
 internal object Updater {
-    var step by mutableStateOf<UpdateStep>(UpdateStep.Idle)
+    var step by globalState { mutableStateOf<UpdateStep>(UpdateStep.Idle) }
         private set
-    var hidden by mutableStateOf(false)
+    var hidden by globalState { mutableStateOf(false) }
         private set
-    var fromNotification by mutableStateOf(false)
+    var fromNotification by globalState { mutableStateOf(false) }
         private set
-    var confirm by mutableStateOf<Intent?>(null)
+    var confirm by globalState { mutableStateOf<Intent?>(null) }
         private set
     private val scope = MainScope()
     private var job: Job? = null

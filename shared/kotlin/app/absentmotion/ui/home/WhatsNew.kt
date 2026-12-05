@@ -255,7 +255,10 @@ private fun WhatsNewPinned(notes: WhatsNew, pinned: State<Pin?>, onHeight: (Int)
     val pin = pinned.value ?: return
     val group = notes.sections.getOrNull(pin.section)?.groups?.getOrNull(pin.group) ?: return
     Box(Modifier.offset { IntOffset(0, pin.top) }.padding(horizontal = 20.dp).fillMaxWidth().clipToBounds()) {
-        WhatsNewLabel(group, Modifier.offset { IntOffset(0, pin.y - pin.top) }.onSizeChanged { onHeight(it.height) }.background(Am.HomeBg).padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 8.dp))
+        Column(Modifier.offset { IntOffset(0, pin.y - pin.top) }) {
+            WhatsNewLabel(group, Modifier.onSizeChanged { onHeight(it.height) }.background(Am.HomeBg).padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 8.dp))
+            Box(Modifier.fillMaxWidth().height(18.dp).background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Am.HomeBg, Am.HomeBg.copy(alpha = 0f)))))
+        }
     }
 }
 

@@ -177,11 +177,9 @@
     return { tier: tier, reason: reason, ai: tier === "unsupported" ? "" : ai };
   }
 
-  var TIER_NAMES = { latest: "Latest", compatible: "Compatible", unsupported: "Not supported" };
-
   var api = {
     norm: norm, squash: squash, androidMajor: androidMajor, modelFromUserAgent: modelFromUserAgent, detect: detect,
-    buildIndex: buildIndex, search: search, findByModelCode: findByModelCode, deviceNames: deviceNames, recommend: recommend, verdict: verdict, TIER_NAMES: TIER_NAMES
+    buildIndex: buildIndex, search: search, findByModelCode: findByModelCode, deviceNames: deviceNames, recommend: recommend, verdict: verdict
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.AmSite = api;
@@ -237,18 +235,18 @@
       case "old":
         heading = "This phone is too old for AbsentMotion";
         kids.push(el("p", { text: "Your phone runs Android " + env.android + ". AbsentMotion needs Android 8 or newer (Android 13 or newer for the Latest version)." }));
-        kids.push(el("p", {}, ["If you have another phone, ", el("a", { href: "phone-checker", text: "type its model in the phone checker" }), " or pick a download from the list below."]));
+        kids.push(el("p", { text: "If you have another phone, open this page on it or pick a download from the list below." }));
         break;
       case "unknown":
         heading = "Which Android version do you have?";
         kids.push(el("p", { text: (name ? "We think this is a " + name + ", but " : "") + "your browser does not tell us the Android version. Open Settings, About phone, Android version." }));
         actions.push(el("a", { "class": "btn", href: link("dl-foss"), text: "Android 13 or newer: Latest" }));
         if (link("dl-compatible")) actions.push(el("a", { "class": "btn alt", href: link("dl-compatible"), text: "Android 8 to 12: Compatible" }));
-        kids.push(el("p", { "class": "small" }, ["Not sure it will run? ", el("a", { href: "phone-checker", text: "Use the phone checker" }), "."]));
         break;
       case "ios":
-        heading = "AbsentMotion is an Android app";
-        kids.push(el("p", { text: "It cannot be installed on an iPhone or iPad. Open this page on an Android phone to download it." }));
+        heading = "AbsentMotion for iPhone and iPad";
+        kids.push(el("p", { text: "The same app, for iOS and iPadOS 17 or newer. The file is not from the App Store, so install it with a sideloading app such as AltStore, SideStore, Sideloadly or Feather." }));
+        actions.push(el("a", { "class": "btn big", href: link("dl-ios") }, ["Download for iPhone and iPad", el("span", { "class": "sub", text: ".ipa, " + version })]));
         break;
       case "chromebook":
         heading = "AbsentMotion for your Chromebook";
@@ -286,7 +284,7 @@
         }
       default:
         heading = "Open this page on your Android phone";
-        kids.push(el("p", { text: "AbsentMotion is an Android app, and this looks like a computer. On your phone, this page will pick the right file for it. You can also see every download below or check a phone model." }));
+        kids.push(el("p", { text: "AbsentMotion is an Android app, and this looks like a computer. On your phone, this page will pick the right file for it. You can also see every download below." }));
         var copy = el("button", { "class": "btn", type: "button", text: "Copy this page's link" });
         copy.addEventListener("click", function () {
           var done = function () { copy.textContent = "Link copied"; };
@@ -294,7 +292,6 @@
           else copy.textContent = "Copy it from the address bar";
         });
         actions.push(copy);
-        actions.push(el("a", { "class": "btn alt", href: "phone-checker", text: "Phone checker" }));
     }
     box.textContent = "";
     box.appendChild(el("h2", { text: heading }));
@@ -324,54 +321,6 @@
       clearTimeout(fallback);
       fillRecommendation(box, { platform: "android", android: null, model: null }, [], { kind: "unknown" });
     });
-  }
-
-  function resultCard(result) {
-    var d = result.device;
-    var v = verdict(d);
-    var card = el("article", { "class": "card" }, [
-      el("h3", {}, [deviceNames([d]) + " ", el("span", { "class": "tier " + v.tier, text: TIER_NAMES[v.tier] })]),
-      el("p", { text: v.reason })
-    ]);
-    if (v.ai) card.appendChild(el("p", { text: v.ai }));
-    if (d.notes) card.appendChild(el("p", { "class": "small", text: d.notes }));
-    if (d.confidence === "low") card.appendChild(el("p", { "class": "small muted", text: "Less certain: we have little information about this model, so treat this as a guess and check Settings, About phone, Android version." }));
-    else if (d.confidence === "medium") card.appendChild(el("p", { "class": "small muted", text: "Less certain: this answer comes from the maker's usual update pattern, so it may be off by one version." }));
-    return card;
-  }
-
-  function initChecker() {
-    var input = document.getElementById("q");
-    var box = document.getElementById("results");
-    if (!input || !box) return;
-    var index = null;
-    var timer = 0;
-    var hint = function (text) { box.textContent = ""; box.appendChild(el("p", { "class": "muted", text: text })); };
-    var generic = function () {
-      box.appendChild(el("div", { "class": "card" }, [
-        el("h3", { text: "We do not know this model yet" }),
-        el("p", { text: "Open Settings, About phone, Android version on your phone. Android 13 or newer: use the Latest version. Android 8 to 12: use the Compatible version. Android 8 or older cannot run AbsentMotion." }),
-        el("p", { text: "Budget phones sold as Android Go edition often have a 32-bit system. Those need the 32-bit Compatible version, whatever their Android version." })
-      ]));
-    };
-    var run = function () {
-      var query = input.value.trim();
-      if (!index) return;
-      if (norm(query).length < 2) { hint("Type at least two characters of your phone's name or model code."); return; }
-      var results = search(index, query, 6);
-      box.textContent = "";
-      if (!results.length) { generic(); return; }
-      results.forEach(function (r) { box.appendChild(resultCard(r)); });
-      if (results[0].score < 90) box.appendChild(el("p", { "class": "small muted", text: "Not the phone you meant? Add more of its name, or its model code from Settings, About phone." }));
-    };
-    hint("Loading the phone list" + String.fromCharCode(8230));
-    loadDevices().then(function (devices) {
-      index = buildIndex(devices);
-      hint(devices.length ? "Type your phone's name or model code above." : "The phone list could not be loaded. Use the list of brands below.");
-      if (input.value) run();
-    });
-    input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 120); });
-    document.getElementById("checker-form").addEventListener("submit", function (event) { event.preventDefault(); run(); });
   }
 
   function initEffects() {
@@ -431,7 +380,6 @@
   document.documentElement.classList.add("js");
   var page = document.body && document.body.getAttribute("data-page");
   if (page === "download") initDownload();
-  else if (page === "checker") initChecker();
   else if (page === "effects") initEffects();
   if (document.querySelector(".os-pick")) initKeys();
 })(typeof window !== "undefined" ? window : globalThis);

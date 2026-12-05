@@ -61,7 +61,7 @@ internal suspend fun measureVideoDraw(engine: EngineThread, scene: Scene, settin
     val frames = frameCount(scene, settings.fps)
     val buffer = HardwareBuffer.create(width, height, HardwareBuffer.RGBA_8888, 1, HardwareBuffer.USAGE_GPU_COLOR_OUTPUT or HardwareBuffer.USAGE_GPU_SAMPLED_IMAGE)
     try {
-        return engine.exportSession(scene.toXml(), settings.smoothing, settings.fps) {
+        return engine.exportSession(scene, settings.smoothing, settings.fps) {
             try {
                 val times = drawSamples(frames, settings.interpolation).map { index ->
                     val started = System.nanoTime()
@@ -81,7 +81,7 @@ internal suspend fun measureVideoDraw(engine: EngineThread, scene: Scene, settin
 internal suspend fun measureSequence(engine: EngineThread, scene: Scene, settings: ExportSettings): SequenceSample {
     val (width, height) = exportSize(scene, settings.shortSide, even = false)
     val frames = frameCount(scene, settings.fps)
-    return engine.exportSession(scene.toXml(), settings.smoothing, settings.fps) {
+    return engine.exportSession(scene, settings.smoothing, settings.fps) {
         suspend fun encoded(index: Int): Long {
             val pixels = still(frameTimeMs(scene, settings.fps, index), width, height) ?: error("Cannot sample the drawing time")
             return withContext(Dispatchers.Default) { ByteCounter().also { app.absentmotion.platform.encodeRgba(pixels, width, height, settings, null, it) }.bytes }
@@ -99,7 +99,7 @@ internal suspend fun measureSequence(engine: EngineThread, scene: Scene, setting
 internal suspend fun measureGif(engine: EngineThread, scene: Scene, settings: ExportSettings): GifSample {
     val (width, height) = exportSize(scene, settings.shortSide, false)
     val frames = frameCount(scene, settings.fps)
-    return engine.exportSession(scene.toXml(), settings.smoothing, settings.fps) {
+    return engine.exportSession(scene, settings.smoothing, settings.fps) {
         val renderMs = ArrayList<Double>()
         val samples = sizeSamples(frames).map { index ->
             val started = System.nanoTime()

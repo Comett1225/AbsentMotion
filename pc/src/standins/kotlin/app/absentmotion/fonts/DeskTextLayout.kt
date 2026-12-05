@@ -2,11 +2,11 @@ package app.absentmotion.fonts
 
 import app.absentmotion.model.*
 
-fun FontLibrary.prepareText(xml: String, timeMs: Int = 0, parsed: Scene? = null): String {
-    val scene = parsed ?: Scene.parse(xml)
-    if (!hasText(scene.node)) return xml
-    return prepareText(scene.node, scene.fps, timeMs).toXml()
-}
+fun FontLibrary.prepareText(xml: String, timeMs: Int = 0): String =
+    if ("<text" in xml) prepareText(Scene.parse(xml), timeMs).toXml() else xml
+
+internal fun FontLibrary.prepareText(scene: Scene, timeMs: Int): XmlNode =
+    if (hasText(scene.node)) prepareText(scene.node, scene.fps, timeMs) else scene.node
 
 private fun hasText(scene: XmlNode): Boolean = scene.children.any { it.name == "text" || it.child("scene")?.let(::hasText) == true }
 

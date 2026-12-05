@@ -93,6 +93,7 @@ textanim|sh tools/textanim.sh|the text animation host tests
 particles|sh tools/particles.sh|the particle host tests
 warp|sh tools/warp.sh|the path and puppet warp host tests
 easing|python3 tools/easing_check.py|the easing curves against their reference samples
+tool-wasm|sh tools/tool_wasm.sh|the custom tools WebAssembly interpreter host tests
 host-engine|if [ -f third_party/skia/out/mac-v2-2-arm64/libskia.a ]; then sh tools/render_bench/build.sh >/dev/null && build/render_bench/current/engine_test && python3 tools/pieces3d_check.py && python3 tools/crossing_check.py && python3 tools/puppet_check.py && python3 tools/crop_check.py && python3 tools/rays_check.py; else echo 'skipped: the host Skia build (third_party/skia/out/mac-v2-2-arm64) is missing'; fi|the engine, 3D pieces, crossing layers, Puppet Pin, Crop and Rays checks against the host engine"
 
 printf '== Static checks and host tests (in the background)\n'
@@ -109,6 +110,7 @@ audio=$!
 sh tools/tracker_check.sh --lib >"$status/tracker.log" 2>&1 &
 tracker=$!
 sh tools/pivot.sh --lib >"$status/pivot.log" 2>&1 || { tail -n 15 "$status/pivot.log" >&2; fail "the host engine library for the pivot tests"; }
+sh tools/tool_js.sh --lib >"$status/tool-js.log" 2>&1 || { tail -n 15 "$status/tool-js.log" >&2; fail "the custom tools library for the tool tests"; }
 wait "$audio" || { tail -n 15 "$status/audio-dsp.log" >&2; fail "the audio DSP host tests"; }
 wait "$tracker" || { tail -n 15 "$status/tracker.log" >&2; fail "the motion tracker host tests"; }
 

@@ -24,6 +24,13 @@ class NativeEngine(internal val backend: Backend) : AutoCloseable {
         nativeSetScene(handle, xml.toByteArray(), keepHeld)?.let { throw IllegalArgumentException(it) }
     }
 
+    internal fun setScene(node: app.absentmotion.model.XmlNode, cache: java.io.File?, keepHeld: Boolean = false) {
+        node.smallSceneBytes()?.let { bytes -> nativeSetScene(handle, bytes, keepHeld)?.let { throw IllegalArgumentException(it) }; return }
+        node.withSceneFile(cache) { file ->
+            nativeSetSceneFile(handle, file.absolutePath.toByteArray(), keepHeld)?.let { throw IllegalArgumentException(it) }
+        }
+    }
+
     fun loadEffect(xml: String): String = nativeLoadEffect(handle, xml.toByteArray())
 
     fun forgetHeld() = nativeForgetHeld(handle)
@@ -151,6 +158,7 @@ class NativeEngine(internal val backend: Backend) : AutoCloseable {
         @JvmStatic private external fun nativeDetach(engine: Long, target: Long)
         @JvmStatic private external fun nativeTiming(engine: Long, target: Long): String
         @JvmStatic private external fun nativeSetScene(engine: Long, xml: ByteArray, keepHeld: Boolean): String?
+        @JvmStatic private external fun nativeSetSceneFile(engine: Long, path: ByteArray, keepHeld: Boolean): String?
         @JvmStatic private external fun nativeLoadEffect(engine: Long, xml: ByteArray): String
         @JvmStatic private external fun nativeForgetHeld(engine: Long)
         @JvmStatic private external fun nativeMaxPictureSize(engine: Long): Int

@@ -184,6 +184,26 @@
       "note": "the mask is drawn by the shared engine; the cut part is a copy of the layer with the mask inverted"
     },
     {
+      "id": "tool.draw_top_row",
+      "name": "Drawing panel top row (Undo, Redo, Eyedropper, Layers with move up and down, Mask Brush, Cut Selection to New Layer), taller panel that slides up and down",
+      "where": "DrawingEditor.kt (DrawingTopRow, LayersPopup, DrawingEditor), DrawingIcons.kt, DrawingMode.kt (toggleMaskBrush, drawOnLayer)",
+      "android": "untested",
+      "macos": "works",
+      "windows": "untested",
+      "linux": "untested",
+      "note": "shared Compose UI; the eyedropper reads the preview with PixelCopy on phones and from the engine on computers, like Alt-click"
+    },
+    {
+      "id": "tool.custom_brushes",
+      "name": "Brush library: built-in, installed and Community brushes with previews, importing .ambrush, Photoshop .abr, Procreate .brush/.brushset, Krita .kpp/.bundle, GIMP .gbr/.gih/.vbr, MyPaint .myb and pictures",
+      "where": "BrushBrowser.kt, brushes/CustomBrush.kt, brushes/BrushImport.kt, brushes/BrushLibrary.kt, library/Community.kt, model/DrawingModel.kt (brushImage), shared/cpp/drawing.cpp (tip and texture)",
+      "android": "untested",
+      "macos": "works",
+      "windows": "untested",
+      "linux": "untested",
+      "note": "previews and stamped tips are drawn by the shared engine; installed brushes live in the app's files folder; a stroke keeps its tip picture in the layer so projects travel"
+    },
+    {
       "id": "tool.mask_smart_edge",
       "name": "Mask Brush Smart Edge brush type (the mask follows edges in the picture, for hiding and Restore)",
       "where": "editor/SmartBrush.kt, DrawingEditor.kt (FreehandOverlay, BrushLookRows, BrushSettings), DrawingMode.kt, model/DrawingModel.kt (Stroke.area), shared/cpp/drawing.cpp",
@@ -998,7 +1018,7 @@
       "macos": "works",
       "windows": "works",
       "linux": "works",
-      "note": "encoded by FFamp: H.264 and HEVC by VideoToolbox on the Mac and Media Foundation on Windows, x264 and x265 on Linux and on the Mac when VideoToolbox refuses (above 4096 px), SVT-AV1, libvpx and libopus for AV1, VP9 and Opus; no FFmpeg in any desktop build since 5.5. FFamp's export check writes every combination the export screen offers on the Mac, Windows and Linux and FFmpeg judges them as an outside tool (tests/export_check.py)"
+      "note": "encoded by FFamp: H.264 and HEVC by VideoToolbox on the Mac and Media Foundation on Windows, VA-API on Linux when the graphics driver offers it, FFamp's own H.264 encoder where no system encoder takes the size or the system has none (HEVC only through a system encoder), SVT-AV1, libvpx and libopus for AV1, VP9 and Opus; no FFmpeg in any desktop build since 5.5. FFamp's export check writes every combination the export screen offers on the Mac, Windows and Linux and FFmpeg judges them as an outside tool (tests/export_check.py)"
     },
     {
       "id": "export.mov.pcm",
@@ -1914,6 +1934,11 @@
     "app/absentmotion/ui/home/HomeFileDrop.kt": {
       "desktop": "pc/src/standins/kotlin/app/absentmotion/ui/home/HomeFileDrop.kt",
       "reason": "files dropped on Home: Android drag and drop (DeX, tablets) here, window drops on the desktop"
+    },
+    "app/absentmotion/library/StallWatch.kt": {
+      "desktop": null,
+      "feature": "home.crash_logs",
+      "reason": "Android keeps no ANR trace on some phones, so a watchdog saves where the screen was stuck for the next ANR entry; computers have no ANR reports"
     }
   }
 }

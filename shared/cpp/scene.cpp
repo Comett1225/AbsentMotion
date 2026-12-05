@@ -659,45 +659,67 @@ static void MarkAlight(std::vector<Layer>* layers) {
     }
 }
 
-bool ParseScene(const std::string& xml, Scene* scene, std::string* error) {
-    CNumbers();
-    auto root = ParseXml(xml, error);
-    if (!root) return false;
-    if (root->name != "scene") {
-        if (error) *error = "root element is <" + root->name + ">, expected <scene>";
+static void ReadSceneChild(const XmlNode& node, Scene& scene) {
+    if (node.name == "media") {
+        scene.mediaOrientation[StrAttr(node, "uri")] = IntAttr(node, "orientation", 0);
+    } else if (node.name == "bookmark") {
+        scene.beats.push_back(IntAttr(node, "t", 0) / 1000.0);
+    } else {
+        Layer layer;
+        if (ParseLayer(node, scene.fps, &layer)) scene.layers.push_back(std::move(layer));
+    }
+}
+
+static bool SetSceneRoot(const XmlNode& root, Scene& scene, std::string* error) {
+    if (root.name != "scene") {
+        if (error) *error = "root element is <" + root.name + ">, expected <scene>";
         return false;
     }
-    Scene next;
-    next.width = IntAttr(*root, "width", 0);
-    next.height = IntAttr(*root, "height", 0);
-    next.fps = FpsAttr(*root);
-    next.totalTime = IntAttr(*root, "totalTime", 0);
-    next.depthOrder = StrAttr(*root, "depthOrder") == "true";
-    next.pieceOrder = StrAttr(*root, "depthSort") == "piece";
-    const char* bg = root->attr("bgcolor");
-    next.bgColor = bg && *bg == '#' ? (uint32_t)strtoul(bg + 1, nullptr, 16) : 0;
-    if (next.width <= 0 || next.height <= 0) {
-        if (error) *error = "scene has no size";
-        return false;
-    }
-    for (const auto& n : root->children) {
-        if (n->name == "media") {
-            next.mediaOrientation[StrAttr(*n, "uri")] = IntAttr(*n, "orientation", 0);
-            continue;
-        }
-        if (n->name == "bookmark") {
-            next.beats.push_back(IntAttr(*n, "t", 0) / 1000.0);
-            continue;
-        }
-        Layer l;
-        if (ParseLayer(*n, next.fps, &l)) next.layers.push_back(std::move(l));
-    }
-    if (StrAttr(*root, "alightImport") == "true") MarkAlight(&next.layers);
+    scene.width = IntAttr(root, "width", 0);
+    scene.height = IntAttr(root, "height", 0);
+    scene.fps = FpsAttr(root);
+    scene.totalTime = IntAttr(root, "totalTime", 0);
+    scene.depthOrder = StrAttr(root, "depthOrder") == "true";
+    scene.pieceOrder = StrAttr(root, "depthSort") == "piece";
+    const char* bg = root.attr("bgcolor");
+    scene.bgColor = bg && *bg == '#' ? (uint32_t)strtoul(bg + 1, nullptr, 16) : 0;
+    if (scene.width > 0 && scene.height > 0) return true;
+    if (error) *error = "scene has no size";
+    return false;
+}
+
+static bool FinishScene(const XmlNode& root, Scene&& next, Scene* scene) {
+    if (StrAttr(root, "alightImport") == "true") MarkAlight(&next.layers);
     BindLinks(next.layers);
     std::sort(next.beats.begin(), next.beats.end());
     next.beats.erase(std::unique(next.beats.begin(), next.beats.end()), next.beats.end());
     *scene = std::move(next);
     return true;
+}
+
+bool ParseScene(const std::string& xml, Scene* scene, std::string* error) {
+    CNumbers();
+    const auto root = ParseXml(xml, error);
+    Scene next;
+    if (!root || !SetSceneRoot(*root, next, error)) return false;
+    for (const auto& child : root->children) ReadSceneChild(*child, next);
+    return FinishScene(*root, std::move(next), scene);
+}
+
+bool ParseScene(std::istream& source, Scene* scene, std::string* error) {
+    CNumbers();
+    Scene next;
+    bool headerRead = false;
+    bool valid = false;
+    const auto root = ParseXml(source, error, [&](const XmlNode& header, const XmlNode& child) {
+        if (!headerRead) {
+            headerRead = true;
+            valid = SetSceneRoot(header, next, error);
+        }
+        if (valid) ReadSceneChild(child, next);
+    });
+    if (!root || !(headerRead ? valid : SetSceneRoot(*root, next, error))) return false;
+    return FinishScene(*root, std::move(next), scene);
 }
 
 const Layer* ActiveCamera(const std::vector<Layer>& layers, double timeMs) {

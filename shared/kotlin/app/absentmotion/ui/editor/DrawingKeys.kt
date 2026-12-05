@@ -1,6 +1,7 @@
 package app.absentmotion.ui.editor
 
 import androidx.compose.runtime.getValue
+import app.absentmotion.globalState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.key.Key
@@ -22,7 +23,7 @@ import app.absentmotion.model.Handle
 import app.absentmotion.ui.home.DeskModals
 
 object DrawingKeys {
-    var space by mutableStateOf(false)
+    var space by globalState { mutableStateOf(false) }
 
     private val digits = listOf(Key.One, Key.Two, Key.Three, Key.Four, Key.Five, Key.Six, Key.Seven, Key.Eight, Key.Nine, Key.Zero)
 

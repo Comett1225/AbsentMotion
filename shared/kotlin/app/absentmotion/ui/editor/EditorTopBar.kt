@@ -133,12 +133,13 @@ fun EditorTopBar(state: EditorState, onExit: () -> Unit, modifier: Modifier = Mo
             }
             key(layer?.id) {
                 val id = layer?.id
-                NameField(state, layer?.shownName() ?: state.scene.title, Modifier.weight(1f).fillMaxHeight().enterFade(), clearable = layer?.label?.isNotBlank() == true) { name ->
+                NameField(state, layer?.shownName() ?: state.scene.title, Modifier.weight(1f).fillMaxHeight().enterFade(), clearable = layer?.label?.isNotBlank() == true, end = place == BarPlace.Project) { name ->
                     if (id == null) state.rename(name) else state.renameLayer(id, name)
                 }
             }
         }
         if (layer == null) {
+            ToolBadges()
             BarButton(ChromeIcons.Gear, stringResource(R.string.topbar_project_settings), cell.enterFade().tutorialTarget("gear")) { act { settingsOpen = true } }
             val exportPress = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
             if (place == BarPlace.Project) Box(Modifier.width(52.dp).fillMaxHeight().enterFade().tutorialTarget("export").tutorialGuard().clickable(exportPress, null) { act { state.playing = false; state.exportOpen = true } }, contentAlignment = Alignment.Center) {
@@ -193,7 +194,7 @@ internal fun typedName(typed: String, shown: String, clearable: Boolean = false)
     if (clearable && typed.isBlank() && shown.isNotBlank()) "" else typed.trim().takeIf { typed != shown && it.isNotEmpty() && it != shown }
 
 @Composable
-private fun NameField(state: EditorState, value: String, modifier: Modifier, clearable: Boolean = false, onCommit: (String) -> Unit) {
+private fun NameField(state: EditorState, value: String, modifier: Modifier, clearable: Boolean = false, end: Boolean = false, onCommit: (String) -> Unit) {
     var text by remember(value, clearable) { mutableStateOf(value) }
     var shown by remember(value, clearable) { mutableStateOf(value) }
     var focused by remember { mutableStateOf(false) }
@@ -207,6 +208,7 @@ private fun NameField(state: EditorState, value: String, modifier: Modifier, cle
     DisposableEffect(Unit) { onDispose { commitNow() } }
     Box(
         modifier.drawBehind {
+            if (end && !focused) return@drawBehind
             val inset = 4.dp.toPx()
             drawRect(Underline, Offset(inset, 33.dp.toPx()), Size(size.width - 2 * inset, 1.4.dp.toPx()))
         },
@@ -218,7 +220,7 @@ private fun NameField(state: EditorState, value: String, modifier: Modifier, cle
                     if (focused && !it.isFocused) commit()
                     focused = it.isFocused
                 },
-            textStyle = TextStyle(color = Am.OnDark, fontSize = 15.sp, textDirection = androidx.compose.ui.text.style.TextDirection.Content).withUiFont(),
+            textStyle = TextStyle(color = Am.OnDark, fontSize = 15.sp, textDirection = androidx.compose.ui.text.style.TextDirection.Content, textAlign = if (end) androidx.compose.ui.text.style.TextAlign.End else androidx.compose.ui.text.style.TextAlign.Unspecified).withUiFont(),
             singleLine = true,
             cursorBrush = SolidColor(Am.Accent),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),

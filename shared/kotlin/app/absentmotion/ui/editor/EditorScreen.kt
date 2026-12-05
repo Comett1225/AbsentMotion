@@ -96,6 +96,7 @@ fun EditorScreen(state: EditorState, onExit: () -> Unit) {
             }
         }) {
             EditorBody(state, onExit)
+            if (!state.lookOnly) ToolTicks(state)
             state.enhanceCompare?.let { images ->
                 app.absentmotion.ui.home.ToolSheet(stringResource(R.string.ai_compare), { state.enhanceCompare = null }, bottom = {
                     app.absentmotion.ui.home.BigButton(stringResource(R.string.action_close), Modifier.fillMaxWidth().padding(16.dp)) { state.enhanceCompare = null }
@@ -178,7 +179,7 @@ private fun EditorBody(state: EditorState, onExit: () -> Unit) {
         if (wide) WideEditorBody(state, onExit, addLibrary) else PhoneEditorBody(state, onExit, addLibrary)
         SlideOver(state.effectBrowserOpen) { PhoneScreen(fillWidth = if (!deskLayout && app.absentmotion.ui.adaptive.adaptiveWindowIsWide()) 0.dp else if (wide && LocalConfiguration.current.screenWidthDp >= 900) Dp.Infinity else 720.dp) { app.absentmotion.ui.editor.effects.EffectBrowser(state) } }
         SlideOver(state.presetsOpen) { PhoneScreen { PresetScreen(state) } }
-        SlideOver(state.toolOpen != 0) { PhoneScreen(fillWidth = 720.dp) { EditorTools(state, LocalEditorScope.current) } }
+        SlideOver(state.toolOpen != 0 || state.userTool != null) { PhoneScreen(fillWidth = 720.dp) { EditorTools(state, LocalEditorScope.current) } }
     }
 }
 
@@ -195,9 +196,16 @@ internal fun EditorTools(state: EditorState, scope: kotlinx.coroutines.Coroutine
         state.addOpen = false
         scope.launch { state.addToolResult(context, uri) }
     }
+    val userKey = state.userTool
+    val userTools = app.absentmotion.ui.home.rememberUserTools()
     androidx.compose.runtime.CompositionLocalProvider(app.absentmotion.ui.home.LocalAddToProject provides add) {
         Box(Modifier.fillMaxSize().background(Am.HomeBg)) {
-            when (shown) {
+            if (userKey != null) app.absentmotion.ui.home.UserToolOpener(userTools.firstOrNull { it.key == userKey }, remember(state) { state.toolProject(context) }, onAdd = { files ->
+                state.userTool = null
+                state.addOpen = false
+                scope.launch { state.oneStep { files.forEach { state.addToolResult(context, android.net.Uri.fromFile(it)) } } }
+            }) { state.userTool = null }
+            else when (shown) {
                 1 -> app.absentmotion.ui.home.CompressScreen(compressFrom) { close() }
                 2 -> app.absentmotion.ui.home.DownloaderScreen(state.store, state.settings, {}, { uri -> compressFrom = uri; state.toolOpen = 1 }) { close() }
                 3 -> app.absentmotion.ui.home.TrimScreen { close() }

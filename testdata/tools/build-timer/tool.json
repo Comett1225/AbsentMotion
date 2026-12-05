@@ -1,0 +1,18 @@
+{
+  "id": "build-timer",
+  "name": "Build Timer",
+  "version": 1,
+  "versionName": "1.0",
+  "creator": "AbsentMotion",
+  "description": "Shows at the top of the editor how long you have worked on the project. It pauses when you stop editing.",
+  "logo": "logo.svg",
+  "api": 2,
+  "minVersion": 68,
+  "permissions": {"storage": true},
+  "badge": true,
+  "ticks": true,
+  "settings": [
+    {"id": "pause", "type": "number", "label": "Pause after no edits for (s)", "min": 15, "max": 600, "step": 15, "default": 60},
+    {"id": "seconds", "type": "switch", "label": "Show seconds", "default": false}
+  ]
+}

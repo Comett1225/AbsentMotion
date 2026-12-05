@@ -1,6 +1,7 @@
 package app.absentmotion.library
 
 import kotlinx.coroutines.asCoroutineDispatcher
+import app.absentmotion.model.Scene
 import java.util.concurrent.Executors
 import java.util.concurrent.Future
 import java.util.concurrent.ScheduledExecutorService
@@ -12,22 +13,20 @@ object DiskThread {
     val dispatcher = executor.asCoroutineDispatcher()
 }
 
-class SaveQueue(
+class SaveQueue<T : Any>(
     private val executor: ScheduledExecutorService,
     private val delayMs: Long,
-    private val write: (String) -> Unit,
+    private val write: (T) -> Unit,
     private val failed: (Exception) -> Unit = {},
 ) {
-    private var pending: Lazy<String>? = null
+    private var pending: T? = null
     private var scheduled: ScheduledFuture<*>? = null
     private var generation = 0L
 
     @Volatile var failing = false
         private set
 
-    fun submit(text: String) = submit(lazyOf(text))
-
-    @Synchronized fun submit(text: Lazy<String>) {
+    @Synchronized fun submit(text: T) {
         pending = text
         if (scheduled == null) scheduled = executor.schedule(::run, delayMs, TimeUnit.MILLISECONDS)
     }
@@ -43,7 +42,7 @@ class SaveQueue(
     private fun run() {
         val task = synchronized(this) { scheduled = null; pending?.let { it to generation }.also { pending = null } } ?: return
         try {
-            write(task.first.value)
+            write(task.first)
             failing = false
         } catch (e: Throwable) {
             synchronized(this) { if (pending == null && generation == task.second) pending = task.first }
@@ -62,44 +61,44 @@ class ProjectSaver(
     failed: (Exception) -> Unit,
     private val executor: ScheduledExecutorService = DiskThread.executor,
 ) {
-    private val project = SaveQueue(executor, SAVE_DELAY_MS, { xml ->
+    private val project = SaveQueue<Scene>(executor, SAVE_DELAY_MS, { scene ->
         try {
-            store.save(id, xml)
+            store.save(id, scene)
         } catch (e: Exception) {
-            runCatching { recovery.write(id, xml) }
+            runCatching { recovery.write(id, scene) }
             throw e
         }
         recovery.clear(id)
-        runCatching { store.versions.snapshot(id, xml, SNAPSHOT_GAP_MS) }
+        runCatching { store.versions.snapshot(id, scene, SNAPSHOT_GAP_MS) }
     }, failed)
 
-    private val drafts = SaveQueue(executor, DRAFT_DELAY_MS, { xml -> recovery.write(id, xml) })
+    private val drafts = SaveQueue<Scene>(executor, DRAFT_DELAY_MS, { scene -> recovery.write(id, scene) })
 
     init {
         executor.submit {
             runCatching {
-                val unanswered = recovery.file(id).takeIf { it.isFile }?.readText() ?: return@runCatching
-                if (store.text(id)?.let { sameScene(it, unanswered) } != true) store.versions.snapshot(id, unanswered)
+                val unanswered = recovery.file(id)
+                if (unanswered.isFile && !sameSceneFiles(store.sceneFile(id), unanswered)) store.versions.snapshotFile(id, unanswered)
             }
         }
     }
 
     val failing: Boolean get() = project.failing
 
-    fun commit(xml: String) = commit(lazyOf(xml))
+    fun commit(xml: String) = commit(Scene.parse(xml))
 
-    fun commit(xml: Lazy<String>) {
+    fun commit(scene: Scene) {
         drafts.cancel()
-        project.submit(xml)
+        project.submit(scene)
     }
 
-    fun draft(xml: String) = drafts.submit(xml)
+    fun draft(xml: String) = draft(Scene.parse(xml))
 
-    fun draft(xml: Lazy<String>) = drafts.submit(xml)
+    fun draft(scene: Scene) = drafts.submit(scene)
 
     fun flush(): Future<*> = project.flush().also { drafts.flush() }
 
-    fun snapshot(xml: String): Future<*> = executor.submit { runCatching { store.versions.snapshot(id, xml) } }
+    fun snapshot(scene: Scene): Future<*> = executor.submit { runCatching { store.versions.snapshot(id, scene) } }
 
     companion object {
         const val SAVE_DELAY_MS = 400L

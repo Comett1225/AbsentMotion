@@ -45,7 +45,7 @@ constexpr int64_t kAhead = 3;
 constexpr auto kIdle = std::chrono::milliseconds(250);
 constexpr size_t kLanes = 8;
 constexpr auto kForgotten = std::chrono::seconds(10);
-constexpr int64_t kConvertedPixels = 2304 * 1296;
+constexpr int64_t kConvertedPixels = 2560 * 1600;
 std::atomic<bool> FewerFrames{false};
 
 int64_t Ahead() { return FewerFrames ? 1 : kAhead; }

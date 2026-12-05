@@ -1,6 +1,7 @@
 package app.absentmotion.ui.home
 
 import androidx.compose.foundation.background
+import app.absentmotion.globalState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -52,12 +53,12 @@ internal sealed interface DeskStep {
 }
 
 internal object Updater {
-    var step by mutableStateOf<DeskStep>(DeskStep.Idle)
+    var step by globalState { mutableStateOf<DeskStep>(DeskStep.Idle) }
         private set
-    var hidden by mutableStateOf(false)
-    var preparing by mutableStateOf(false)
+    var hidden by globalState { mutableStateOf(false) }
+    var preparing by globalState { mutableStateOf(false) }
         private set
-    var report by mutableStateOf<String?>(null)
+    var report by globalState { mutableStateOf<String?>(null) }
     private val scope = MainScope()
     private var job: Job? = null
     private var http: TrustedHttp? = null

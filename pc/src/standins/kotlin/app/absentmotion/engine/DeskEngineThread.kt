@@ -110,8 +110,6 @@ class EngineThread(private val background: Int, private val context: Context? = 
         private set
 
     private var engine: NativeEngine? = null
-    private var shownXml: String? = null
-    private var pendingXml: Lazy<String>? = null
     private var pendingScene: Scene? = null
     private var shownScene: Scene? = null
     private var fontsDirty = false
@@ -266,12 +264,10 @@ class EngineThread(private val background: Int, private val context: Context? = 
 
     fun detach() {}
 
-    fun setScene(next: Scene, xml: String) = setScene(next, lazyOf(xml))
-
     private var fontNames: List<String>? = null
 
-    fun setScene(next: Scene, xml: Lazy<String> = lazy { next.toXml() }) {
-        synchronized(this) { pendingXml = xml; pendingScene = next }
+    fun setScene(next: Scene) {
+        synchronized(this) { pendingScene = next }
         fonts?.let { library ->
             val names = next.fontNames()
             if (names != fontNames) {
@@ -461,15 +457,13 @@ class EngineThread(private val background: Int, private val context: Context? = 
 
     private fun applyPending(timeMs: Int) {
         if (closed || capturing) return
-        val (xml, again, parsed) = synchronized(this) { Triple(pendingXml.also { pendingXml = null }, fontsDirty.also { fontsDirty = false }, pendingScene) }
-        val next = xml?.value ?: shownXml.takeIf { again || timedText && preparedAt != timeMs } ?: return
-        val scene = if (xml != null) parsed else shownScene
+        val (pending, again) = synchronized(this) { pendingScene.also { pendingScene = null } to fontsDirty.also { fontsDirty = false } }
+        val next = pending ?: shownScene.takeIf { again || timedText && preparedAt != timeMs } ?: return
         try {
-            engine().setScene(fonts?.prepareText(next, timeMs, scene) ?: next, keepHeld = xml == null && !again)
-            if (next !== shownXml) timedText = animatesTextSpacing(next)
+            installScene(next, timeMs, keepHeld = pending == null && !again)
+            if (next.node !== shownScene?.node) timedText = animatesTextSpacing(next.node)
             preparedAt = timeMs
-            shownXml = next
-            shownScene = scene
+            shownScene = next
         } catch (e: IllegalArgumentException) {
             android.util.Log.e("AMEngine", "scene rejected", e)
         }
@@ -633,25 +627,27 @@ class EngineThread(private val background: Int, private val context: Context? = 
 
     internal suspend fun previewForTest(width: Int, height: Int): ByteArray? = withContext(dispatcher) { applyPending(0); engine().still(0.0, width, height) }
 
-    private suspend fun <T> withDocument(xml: String, timeMs: Int, block: suspend (Scene, String) -> T): T = captureLock.withLock {
+    private fun installScene(document: Scene, timeMs: Int, keepHeld: Boolean = false) =
+        engine().setScene(fonts?.prepareText(document, timeMs) ?: document.node, context?.cacheDir, keepHeld)
+
+    private suspend fun <T> withDocument(document: Scene, timeMs: Int, block: suspend () -> T): T = captureLock.withLock {
         awaitMedia()
         effectJob?.join()
-        val (document, sent) = withContext(Dispatchers.Default) { Scene.parseForEngine(xml) }
         fonts?.let { library -> document.fontNames().forEach { library.resolve(it) } }
-        var shown: String? = null
+        var shown: Scene? = null
         try {
             loadMedia(document, announce = false)
             withContext(dispatcher) {
                 check(!closed) { "engine closed" }
                 applyPending(timeMs)
-                shown = shownXml
+                shown = shownScene
                 capturing = true
-                engine().setScene(fonts?.prepareText(sent, timeMs) ?: sent)
+                installScene(document, timeMs)
             }
-            block(document, sent)
+            block()
         } finally {
             withContext(NonCancellable + dispatcher) {
-                try { shown?.let { val at = view?.timeMs ?: 0; engine().setScene(fonts?.prepareText(it, at) ?: it); preparedAt = at } }
+                try { shown?.let { val at = view?.timeMs ?: 0; installScene(it, at); preparedAt = at } }
                 finally { capturing = false }
             }
             withContext(NonCancellable) { if (!closed && (mediaScene != null || engine != null)) loadMedia(mediaScene ?: NoMedia, announce = false) }
@@ -659,14 +655,17 @@ class EngineThread(private val background: Int, private val context: Context? = 
         }
     }
 
-    suspend fun stillPng(xml: String, timeMs: Int, width: Int, height: Int, file: File): Boolean = runCatching {
-        withDocument(xml, timeMs) { document, _ ->
+    suspend fun stillPng(xml: String, timeMs: Int, width: Int, height: Int, file: File): Boolean =
+        stillPng(withContext(Dispatchers.Default) { Scene.parse(xml) }, timeMs, width, height, file)
+
+    suspend fun stillPng(document: Scene, timeMs: Int, width: Int, height: Int, file: File): Boolean = runCatching {
+        withDocument(document, timeMs) {
             val pixels = withContext(dispatcher) { syncVideo(document, timeMs, strict = true); engine().still(timeMs.toDouble(), width, height) }
             pixels != null && writePng(pixels, width, height, file)
         }
     }.getOrElse { if (it is kotlinx.coroutines.CancellationException) throw it; false }
 
-    inner class ExportSession internal constructor(private val document: Scene, private val interpolation: DeskInterpolation?, private val xml: String) {
+    inner class ExportSession internal constructor(private val document: Scene, private val interpolation: DeskInterpolation?) {
         suspend fun still(timeMs: Int, width: Int, height: Int): ByteArray? = withContext(dispatcher) {
             applyFonts(timeMs); syncVideo(document, timeMs, strict = true); interpolation?.apply(document, timeMs, engine()); engine().still(timeMs.toDouble(), width, height)
         }
@@ -710,7 +709,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
                 this.processor = true
                 engine(processor = true)
             }
-            engine().setScene(fonts?.prepareText(xml, 0) ?: xml)
+            installScene(document, 0)
             textTime = 0
             loadMedia(document, announce = false)
             context?.let { loadProxies(it, document) }
@@ -733,19 +732,21 @@ class EngineThread(private val background: Int, private val context: Context? = 
         suspend fun renderInto(buffer: HardwareBuffer, timeMs: Int): Boolean = still(timeMs, buffer.width, buffer.height) != null
         suspend fun releaseBuffers() {}
         private var textTime = 0
-        private val timedXml: String? by lazy { document.toXml().takeIf(::animatesTextSpacing) }
+        private val timedText by lazy { animatesTextSpacing(document.node) }
         private fun applyFonts(timeMs: Int) {
             if (timeMs == textTime) return
             textTime = timeMs
-            val xml = timedXml ?: return
-            engine().setScene(fonts?.prepareText(xml, timeMs, document) ?: xml, keepHeld = true)
+            if (timedText) installScene(document, timeMs, keepHeld = true)
         }
     }
 
     suspend fun <T> exportSession(xml: String, smoothing: Smoothing = Smoothing(), fps: Int = 0, block: suspend ExportSession.() -> T): T =
-        withDocument(xml, 0) { document, sent ->
+        exportSession(withContext(Dispatchers.Default) { Scene.parse(xml) }, smoothing, fps, block)
+
+    suspend fun <T> exportSession(document: Scene, smoothing: Smoothing = Smoothing(), fps: Int = 0, block: suspend ExportSession.() -> T): T =
+        withDocument(document, 0) {
             val interpolation = if (smoothing.active) DeskInterpolation.open(checkNotNull(context), smoothing, fps) else null
-            val session = ExportSession(document, interpolation, sent)
+            val session = ExportSession(document, interpolation)
             try { session.block() } finally {
                 interpolation?.close()
                 if (session.processor) {
