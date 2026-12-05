@@ -6,6 +6,26 @@ All notable changes to AbsentMotion are listed here, newest first. The format fo
 Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stands for the feature set as it stood on
 2026-10-12.
 
+## [5.5.1] - 2026-12-05
+
+### Changed
+- iPad: the editor is laid out like Alight Motion on iPad, with the left rail in the theme's bar colour, the project name next to Settings and Export, a 320 dp side panel, and two projects per row on the Home screen in landscape.
+- iPhone and iPad: the app's own bars and buttons as on Android; only on/off switches use the iOS look. Check for updates says when a new version is out and opens absentmotion.com.
+- Themes: a theme file can have phone, tablet and computer sections that change only the colours they list; Light Green has a darker side panel on tablets.
+- Tools, Community and custom tool pages open without the window animation.
+- Add > Templates fills left to right, top to bottom.
+- Timeline: dragging one of several chosen layers up or down moves all of them as one block.
+- Alight presets: DeepGlow Enhanced (deepglow2), Transform Offset (transform2), Drop Shadow+ (dropshadow), Smooth Bevel+ (smoothbevelnew) and 3D Extrude PointLight (extrudepoint) are converted to Deep Glow, Transform, Drop Shadow, Smooth Bevel and Extrude instead of staying faded.
+- Preview: the flat-scene check stops at the first 3D layer, effect drawing finds the layer below directly, a scene keeps its video and sound tracks between frames, and Windows and Linux convert 1440p video frames on each clip's own reading thread.
+
+### Fixed
+- Exports on computers could stay at one percentage forever when the video encoder stopped taking frames; a frame write that takes over 60 s now stops that try, and a stalled hardware encoder is replaced by the software encoder.
+- A start-up crash when the update check ran ("Reading a state that was created after the snapshot was taken").
+- Projects with thousands of layers froze or stopped responding: a scene keeps its layer list and id lookup.
+- Tiles on a group whose layers are linked to a scaling Null turned everything outside one corner black.
+- Group & Mask and Group & Exclude could put the blend on a Null, camera, light or sound; such blends are removed when a project opens.
+- Crash reports: a watchdog saves where the screen was stuck when the app stops responding, and the report names a likely cause when the project is very heavy or the device is low on memory.
+
 ## [5.5.0] - 2026-12-05
 
 ### Added

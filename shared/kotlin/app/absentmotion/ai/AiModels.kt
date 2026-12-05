@@ -1,6 +1,7 @@
 package app.absentmotion.ai
 
 import android.content.Context
+import app.absentmotion.globalState
 import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -134,7 +135,7 @@ internal enum class AiModel(val folder: String, @StringRes val title: Int, val l
     }
 
     companion object {
-        var revision by mutableIntStateOf(0)
+        var revision by globalState { mutableIntStateOf(0) }
 
         private fun stamps(context: Context) = context.getSharedPreferences("ai_models", Context.MODE_PRIVATE)
 

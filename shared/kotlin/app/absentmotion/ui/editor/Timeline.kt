@@ -1676,7 +1676,9 @@ private class TimelineView(val state: EditorState, density: Density, private val
         if (layers.isEmpty()) return
         val index = layers.lastIndex - rowAt(y).coerceIn(0, layers.lastIndex)
         val id = dragId
-        if (layers[index].id != id) state.edit("reorder") { it.reorder(id, index) }
+        val group = if (MultiSelect.active && id in MultiSelect.ids) MultiSelect.ids.toSet() else emptySet()
+        if (group.size > 1) { if (state.scene.reorderBlock(group, id, index).layers.map { it.id } != layers.map { it.id }) state.edit("reorder") { it.reorderBlock(group, id, index) } }
+        else if (layers[index].id != id) state.edit("reorder") { it.reorder(id, index) }
     }
 
     fun rowOf(id: Long): Int? = layers.indexOfFirst { it.id == id }.takeIf { it >= 0 }?.let { layers.lastIndex - it }
@@ -1769,13 +1771,15 @@ private class TimelineView(val state: EditorState, density: Density, private val
         val to = RowDrag.slot(liftTop, rowH, rulerH, scroll, layers.size)
         if (to == from) return
         val now = SystemClock.uptimeMillis()
-        for ((i, layer) in layers.withIndex()) {
-            val shift = RowDrag.shift(layers.lastIndex - i, from, to)
+        val before = layers.withIndex().associate { it.value.id to it.index }
+        val group = moveGroupIds
+        state.edit(MOVE_EDIT) { if (group.isEmpty()) it.reorder(id, layers.lastIndex - to) else it.reorderBlock(group + id, id, layers.lastIndex - to) }
+        for ((i, layer) in state.scene.layers.withIndex()) {
+            val shift = (before[layer.id] ?: continue) - i
             if (shift == 0) continue
             val left = slides[layer.id]?.let { it.from * (1 - progress(now - it.at, SLIDE_MS)) } ?: 0f
             slides[layer.id] = Slide(left - shift, now)
         }
-        state.edit(MOVE_EDIT) { it.reorder(id, layers.lastIndex - to) }
         onTick()
     }
 

@@ -230,12 +230,14 @@ class MainActivity : ComponentActivity() {
         getSystemService(android.hardware.input.InputManager::class.java)?.registerInputDeviceListener(devices, null)
         followScreenSize(resources.configuration)
         store = ProjectStore(this)
+        app.absentmotion.ui.theme.Themes.device = app.absentmotion.ui.theme.Themes.deviceFor(false, resources.configuration.smallestScreenWidthDp)
         settings = AppSettings(this)
         if (BuildConfig.DEBUG) app.absentmotion.platform.DeskDetect.forced = intent.getBooleanExtra("desklayout", false)
         app.absentmotion.platform.DeskDetect.refresh(this)
         templates = TemplateStore(this)
         recovery = Recovery(File(filesDir, "recovery"))
         CrashLogs.install(this)
+        app.absentmotion.library.StallWatch.start(this)
         CrashLogs.project = { editor?.project }
         crashSaver = RecoveryHandler.install(recovery) { editor?.let { it.projectId to it.project } }
         val reopen = savedInstanceState?.getString(OPEN_PROJECT)

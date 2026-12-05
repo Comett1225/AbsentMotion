@@ -3360,4 +3360,6 @@
     <string name="timing_in">دخول</string>
     <string name="timing_out">خروج</string>
     <string name="timing_change">تغيير</string>
+    <string name="update_ios_body">قم بتنزيل ملف ‎.ipa‎ الجديد من absentmotion.com وثبّته بالطريقة نفسها التي ثبّتّ بها هذا الملف. مشاريعك باقية.</string>
+    <string name="update_open_website">فتح الموقع</string>
 </resources>

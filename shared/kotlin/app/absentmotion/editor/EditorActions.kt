@@ -1,6 +1,7 @@
 package app.absentmotion.editor
 
 import app.absentmotion.model.finiteFloat
+import app.absentmotion.globalState
 import app.absentmotion.library.keptUris
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -296,7 +297,7 @@ fun EditorState.flip(horizontal: Boolean) = editSelected { it.flipped(horizontal
 internal fun Layer.flipped(horizontal: Boolean): Layer = copy(node = node.mapTransform("scale") { v -> v[if (horizontal) 0 else 1] *= -1f })
 
 object EffectClipboard {
-    var effects by mutableStateOf<List<XmlNode>>(emptyList())
+    var effects by globalState { mutableStateOf<List<XmlNode>>(emptyList()) }
         private set
 
     fun copy(all: List<XmlNode>, ticked: Set<Int>) {

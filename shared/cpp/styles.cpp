@@ -1405,9 +1405,7 @@ void DrawContent(SkCanvas* canvas, const std::vector<Layer>& siblings, const Lay
         canvas->restore();
     };
     const Layer* under = nullptr;
-    for (size_t i = 1; effects && i < siblings.size(); i++) {
-        if (&siblings[i] == &l) under = &siblings[i - 1];
-    }
+    if (effects && &l > siblings.data() && &l < siblings.data() + siblings.size()) under = &l - 1;
     std::function<void(SkCanvas*)> below;
     if (under) below = [&](SkCanvas* canvas) {
         Override plain;
@@ -2214,6 +2212,7 @@ static bool ContentRect(const Layer& l, double timeMs, const SkMatrix& matrix, S
     const float t = l.localTime(timeMs);
     const SkPath shape = ShapePath(l, t);
     if (shape.isEmpty()) return false;
+    const SkRect frame = matrix.mapRect(shape.getBounds());
     SkRect crop;
     const bool cut = cropped && CropFrame(l, t, &crop, before);
     const float grow = drawn ? DrawnOutset(l, t) : 0;
@@ -2229,6 +2228,10 @@ static bool ContentRect(const Layer& l, double timeMs, const SkMatrix& matrix, S
         if (innerTime < 0 || !c.activeAt(innerTime) || c.kind == "nullobj" || c.kind == "camera" || c.kind == "light") continue;
         const bool tiled = drawn && gEffects && gEffects->wraps && gEffects->wraps(c);
         if (!ContentRect(c, innerTime, SkMatrix::Concat(origin, SiblingMatrix(l.inner(), c, innerTime)), &child, drawn, cropped && !tiled)) continue;
+        if (tiled && !frame.contains(child) && !c.projected && DrawnOutset(c, c.localTime(innerTime)) == 0 && Effective(l.inner(), c, innerTime, 0).tilt == SkM44()) {
+            const auto last = std::find_if(c.effects.rbegin(), c.effects.rend(), [](const LayerEffect& e) { return !e.hidden; });
+            if (last != c.effects.rend() && last->id == "absent.tiles") child = frame;
+        }
         if (c.blending == "mask") {
             if (any && !content.intersect(child)) any = false;
             continue;

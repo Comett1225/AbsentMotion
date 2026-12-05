@@ -61,6 +61,7 @@ object ExportAudio {
 internal const val PrimingKey = "absentmotion-priming-frames"
 
 private const val FrameBuffers = 4
+private const val WriterGraceMs = 5_000L
 
 internal fun frameBufferCount(width: Int, height: Int): Int = ((192L shl 20) / (width.toLong() * height * 4)).toInt().coerceIn(2, FrameBuffers)
 
@@ -203,7 +204,7 @@ internal suspend fun writePcm(mix: AudioMix, totalUs: Long, rate: Int, file: Fil
 
 internal suspend fun exportVideo(
     engine: EngineThread, scene: Scene, s: ExportSettings, out: FileDescriptor, audio: AudioMix?,
-    hotAtStart: Boolean = false, pauseMs: () -> Long = { 0L }, note: (UiText) -> Unit = {}, looks: (FrameLooks) -> Unit = {}, sample: IntArray? = null, checkStorage: () -> Unit = {}, progress: (Float) -> Unit,
+    hotAtStart: Boolean = false, pauseMs: () -> Long = { 0L }, note: (UiText) -> Unit = {}, looks: (FrameLooks) -> Unit = {}, sample: IntArray? = null, checkStorage: () -> Unit = {}, writeStallMs: Long = StallMs, progress: (Float) -> Unit,
 ) {
     val (width, height) = exportSize(scene, s.shortSide, even = true)
     val frames = frameCount(scene, s.fps)
@@ -233,22 +234,34 @@ internal suspend fun exportVideo(
             val end = ByteArray(0)
             val failure = AtomicReference<Throwable>()
             val written = AtomicInteger()
+            val writing = java.util.concurrent.atomic.AtomicLong(0L)
+            fun stuck(): Boolean {
+                val since = writing.get()
+                if (since == 0L || System.nanoTime() - since < writeStallMs * 1_000_000L) return false
+                Log.w("AMExport", "$encoder took over ${writeStallMs / 1000} s to accept frame ${written.get()}")
+                failure.compareAndSet(null, ExportStalled(abandoned = true))
+                return true
+            }
             fun <T : Any> waitFor(step: () -> T?): T? {
-                while (failure.get() == null) step()?.let { return it }
+                while (failure.get() == null && !stuck()) step()?.let { return it }
                 return null
             }
             val writer = thread(name = "am-export-write") {
-                DesktopNative.lowerThread()
                 try {
+                    DesktopNative.lowerThread()
                     val stdin = running.output
                     while (true) {
                         val pixels = queue.take()
                         if (pixels === end) break
+                        writing.set(System.nanoTime())
                         stdin.write(pixels)
+                        writing.set(0L)
                         free.offer(pixels)
                         written.incrementAndGet()
                     }
+                    writing.set(System.nanoTime())
                     stdin.flush()
+                    writing.set(0L)
                 } catch (t: Throwable) {
                     failure.compareAndSet(null, t)
                     queue.clear()
@@ -291,10 +304,10 @@ internal suspend fun exportVideo(
                             lastFrameInto(null)
                         }
                     }
-                    runInterruptible(Dispatchers.IO) { while (failure.get() == null && !queue.offer(end, 50, java.util.concurrent.TimeUnit.MILLISECONDS)) Unit }
-                    runInterruptible(Dispatchers.IO) { writer.join() }
+                    runInterruptible(Dispatchers.IO) { waitFor { Unit.takeIf { queue.offer(end, 50, java.util.concurrent.TimeUnit.MILLISECONDS) } } }
+                    runInterruptible(Dispatchers.IO) { waitFor { writer.join(50); Unit.takeIf { !writer.isAlive } } }
                 } finally {
-                    if (writer.isAlive) { running.close(); queue.clear(); queue.offer(end); writer.join() }
+                    if (writer.isAlive) { running.close(); queue.clear(); queue.offer(end); writer.join(WriterGraceMs) }
                 }
                 beating(progress, 0.98f) { runInterruptible(Dispatchers.IO) { running.finish() } }
             } catch (t: Throwable) {
@@ -304,6 +317,15 @@ internal suspend fun exportVideo(
             val problem = failure.get()?.let { ExportError(txt(R.string.library_text_value, running.problem()), it) }
                 ?: if (!ok) ExportError(txt(R.string.library_text_value, running.problem())) else null
             if (problem != null) storageFailure(problem) { tempExportSpace(result) }?.let { throw it }
+            if (problem != null && failure.get() is ExportStalled && names.any { !DeskEncoders.hardware(it) } && DeskEncoders.hardware(encoder) && !writer.isAlive && result.delete()) {
+                Log.w("AMExport", "$encoder stopped taking frames, exporting again with the software encoder", problem)
+                running.close()
+                EncoderTrouble.blameLast()
+                names.retainAll { !DeskEncoders.hardware(it) }
+                note(txt(R.string.export_note_retry))
+                trouble = problem
+                continue
+            }
             if (problem != null && result.length() == 0L && names.isNotEmpty()) {
                 Log.w("AMExport", "$encoder failed at start, trying the next encoder", problem)
                 running.close()

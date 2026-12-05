@@ -49,15 +49,13 @@ import androidx.compose.ui.semantics.semantics
 import app.absentmotion.ui.theme.Am
 import app.absentmotion.ui.HoldName
 
-private val PanelBg = Color(0xFF333750)
-private val ZoomBg = Color(0xFF191B27)
 private val DisabledTint = Color(0xFF818390)
 
 @Composable
 internal fun PreviewModePanel(state: EditorState, modifier: Modifier = Modifier) {
     val selected = state.selectedId != null || MultiSelect.ids.isNotEmpty()
     val cameraToggle = state.cameraMode || state.scene.layers.any { it.kind == "camera" }
-    BoxWithConstraints(modifier.width(55.dp).fillMaxHeight().background(PanelBg).pointerInput(Unit) {}) {
+    BoxWithConstraints(modifier.width(55.dp).fillMaxHeight().background(Am.TopBar).pointerInput(Unit) {}) {
     val tight = maxHeight < 127.dp + 36.dp * 8
     Column(Modifier.fillMaxSize().then(if (tight) Modifier.verticalScroll(rememberScrollState()) else Modifier)) {
         val cell = if (tight) Modifier.height(36.dp) else Modifier.weight(1f)
@@ -96,7 +94,7 @@ private fun ModeCell(modifier: Modifier, enabled: Boolean, onClick: () -> Unit, 
 
 @Composable
 private fun ZoomBlock(state: EditorState) {
-    Column(Modifier.fillMaxWidth().height(127.dp).padding(5.dp).clip(RoundedCornerShape(3.dp)).background(ZoomBg)) {
+    Column(Modifier.fillMaxWidth().height(127.dp).padding(5.dp).clip(RoundedCornerShape(3.dp)).background(Am.PanelInset)) {
         val zoomIn = stringResource(R.string.a11y_zoom_in)
         val zoomOut = stringResource(R.string.a11y_zoom_out)
         Box(Modifier.weight(1f).fillMaxWidth().semantics { contentDescription = zoomIn }.clickable { state.zoomStep(true) }, Alignment.Center) {

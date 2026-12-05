@@ -279,16 +279,16 @@ private fun TemplatePage(state: EditorState, modifier: Modifier) {
     val saved by produceState(emptyList<SavedTemplate>()) { value = withContext(Dispatchers.IO) { TemplateStore(context).list() } }
     var all by remember { mutableStateOf(false) }
     fun open(t: SavedTemplate) { all = false; state.addOpen = false; EmbedRequest.templateId = t.id }
-    LazyHorizontalGrid(AtLeastTwo(96.dp), modifier.clipToBounds()) {
+    LazyVerticalGrid(GridCells.Adaptive(80.dp), modifier.clipToBounds()) {
         item(key = "all") {
             val press = remember { MutableInteractionSource() }
-            Column(Modifier.size(80.dp, 96.dp).tutorialGuard().pressScale(press, TilePress).clickable(press, LocalIndication.current) { all = true },
+            Column(Modifier.fillMaxWidth().height(96.dp).tutorialGuard().pressScale(press, TilePress).clickable(press, LocalIndication.current) { all = true },
                 horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                 MediaGridIcon(Modifier.size(24.dp))
                 Text(stringResource(R.string.view_all), color = Am.OnDark, fontSize = 16.sp, maxLines = 1)
             }
         }
-        items(saved, key = { it.id }) { t -> TemplateCell(t, Modifier.size(80.dp, 96.dp)) { open(t) } }
+        items(saved, key = { it.id }) { t -> TemplateCell(t, Modifier.fillMaxWidth().height(96.dp)) { open(t) } }
     }
     if (all) Dialog({ all = false }, DialogProperties(usePlatformDefaultWidth = false)) {
         Column(Modifier.fillMaxSize().background(Am.Panel).systemBarsPadding().padding(8.dp)) {

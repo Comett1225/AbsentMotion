@@ -1,6 +1,7 @@
 package android.widget
 
 import android.content.Context
+import app.absentmotion.globalState
 import androidx.compose.runtime.mutableStateOf
 
 class Toast private constructor(val text: CharSequence, val duration: Int) {
@@ -20,7 +21,7 @@ class Toast private constructor(val text: CharSequence, val duration: Int) {
     companion object {
         const val LENGTH_SHORT = 0
         const val LENGTH_LONG = 1
-        val current = mutableStateOf<Toast?>(null)
+        val current = globalState { mutableStateOf<Toast?>(null) }
         private val waiting = ArrayDeque<Toast>()
         private var shown = 0
         fun done(toast: Toast) { synchronized(waiting) { if (current.value === toast) current.value = waiting.removeFirstOrNull() } }

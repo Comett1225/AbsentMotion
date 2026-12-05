@@ -938,6 +938,11 @@ MOVED = {"liftgammagain": "colorwheels", "splittone": "splittone", "exposure": "
 
 
 def add_moved(files, effects, site):
+    if site and "download.html" not in files and "index.html" in files:
+        page = files["index.html"].decode()
+        files["download.html"] = ('<!doctype html>\n%s<head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=./"><link rel="canonical" href="%s">'
+                                  '<meta name="robots" content="noindex"><title>Download | AbsentMotion</title></head><body><p><a href="./">Download AbsentMotion</a></p></body></html>\n'
+                                  % (re.search(r"<html[^>]*>", page).group(0), SITE_URL)).encode()
     pages = {e["id"]: e["page"] + ".html" for e in effects}
     for old, key in MOVED.items():
         new = pages[key]

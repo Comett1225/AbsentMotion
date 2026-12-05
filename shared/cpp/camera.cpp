@@ -444,7 +444,8 @@ bool SeeLayers(const std::vector<Layer>& layers, int width, int height, bool top
         bool flat = true;
         for (const Layer& l : layers) {
             const Placement p = EffectivePlacement(layers, l, timeMs);
-            flat = flat && p.z == 0 && !Solid(l, p) && !(pieces && Spatial(l, p, timeMs));
+            flat = p.z == 0 && !Solid(l, p) && !(pieces && Spatial(l, p, timeMs));
+            if (!flat) break;
         }
         if (flat) return false;
     }

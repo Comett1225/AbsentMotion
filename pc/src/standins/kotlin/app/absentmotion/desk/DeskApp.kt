@@ -145,6 +145,7 @@ private val PaletteFiles = setOf("gpl", "ase", "act", "pal")
 class DeskAppState {
     val context = Desk.context
     val store = ProjectStore(context)
+    init { app.absentmotion.ui.theme.Themes.device = "computer" }
     val settings = AppSettings(context)
     val templates = TemplateStore(context)
     val recovery = Recovery(File(context.filesDir, "recovery"))

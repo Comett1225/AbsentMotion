@@ -430,6 +430,7 @@ internal fun ToolSheet(
     side: (@Composable ColumnScope.() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit,
 ) {
     Dialog(onBack, sheetDialogProperties()) {
+        app.absentmotion.platform.InstantSheet()
         val body: @Composable (Boolean) -> Unit = { twoColumns ->
             DialogStatusBarIcons(darkIcons = Am.Card.luminance() > 0.5f)
             Column(Modifier.fillMaxSize().background(Am.SheetBg).navigationBarsPadding()) {

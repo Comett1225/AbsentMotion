@@ -96,6 +96,18 @@ class GroupAndSnapTest {
         assertEquals("normal", project.grouped(setOf(3), "mask", 9, "G").group().nested!!.layers.single().blend)
     }
 
+    @Test fun aNullOnTopNeverTakesTheGroupBlendAndAStrayOneIsDroppedOnLoad() {
+        val s = scene(layer(1, 0, 999), layer(2, 0, 999), XmlNode("nullobj", linkedMapOf("id" to "3", "startTime" to "0", "endTime" to "999")))
+        for (mode in listOf("mask", "exclude")) {
+            val nested = s.grouped(setOf(1, 2, 3), mode, 9, "G").group().nested!!
+            assertEquals(listOf("normal", mode, "normal"), nested.layers.map { it.blend })
+            assertNull(nested.layers.last().node["blending"])
+        }
+        val stray = Scene.parse(s.update(3) { it.copy(node = it.node.with("blending", "exclude")) }.toXml())
+        assertNull(stray.layer(3)!!.node["blending"])
+        assertEquals("normal", stray.layer(1)!!.blend)
+    }
+
     @Test fun parentLinksAcrossTheGroupEdgeGoAndEveryLayerStaysPut() {
         val s = scene(
             layer(1, 0, 999, 1000f, 0f),

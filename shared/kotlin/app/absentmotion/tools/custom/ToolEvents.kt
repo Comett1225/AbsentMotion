@@ -1,6 +1,7 @@
 package app.absentmotion.tools.custom
 
 import android.content.Context
+import app.absentmotion.globalState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -18,10 +19,10 @@ import java.io.File
 data class Backdrop(val tool: String, val colours: List<String>, val angle: Double)
 
 object ToolEffects {
-    var backdrop by mutableStateOf<Backdrop?>(null)
+    var backdrop by globalState { mutableStateOf<Backdrop?>(null) }
         private set
     private var loaded = false
-    val badges = mutableStateMapOf<String, String>()
+    val badges = globalState { mutableStateMapOf<String, String>() }
     private val toasts = java.util.concurrent.ConcurrentHashMap<String, String>()
     fun toast(key: String, text: String) { if (text.isBlank()) toasts.remove(key) else toasts[key] = text }
     fun takeToast(key: String): String? = toasts.remove(key)
@@ -149,7 +150,7 @@ suspend fun runToolEvent(context: Context, tool: InstalledTool, function: String
 }
 
 object ToolsChanged {
-    var revision by mutableStateOf(0)
+    var revision by globalState { mutableStateOf(0) }
         private set
 
     fun bump() { revision++ }

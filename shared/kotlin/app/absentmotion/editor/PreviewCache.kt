@@ -1,6 +1,7 @@
 package app.absentmotion.editor
 
 import android.app.ActivityManager
+import app.absentmotion.globalState
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -307,16 +308,16 @@ object PreviewCache {
     enum class PreRender { None, Rendering, Ready, Outdated }
     private enum class Outcome { Done, Full, Stopped, Failed, NoMemory }
 
-    var phase by mutableStateOf(Phase.Empty)
+    var phase by globalState { mutableStateOf(Phase.Empty) }
         private set
-    var progress by mutableFloatStateOf(0f)
+    var progress by globalState { mutableFloatStateOf(0f) }
         private set
-    var key by mutableStateOf<CacheKey?>(null)
+    var key by globalState { mutableStateOf<CacheKey?>(null) }
         private set
-    var player by mutableStateOf<FramePlayer?>(null)
+    var player by globalState { mutableStateOf<FramePlayer?>(null) }
         private set
-    private var rendered by mutableStateOf<CacheKey?>(null)
-    var paused by mutableStateOf(false)
+    private var rendered by globalState { mutableStateOf<CacheKey?>(null) }
+    var paused by globalState { mutableStateOf(false) }
         private set
     private var resumable = false
     private var storeSize = 0 to 0
@@ -326,7 +327,7 @@ object PreviewCache {
     @Volatile private var building: FrameStore? = null
     private var job: Job? = null
     private var generation = 0
-    var revision by mutableLongStateOf(0L)
+    var revision by globalState { mutableLongStateOf(0L) }
         private set
     private var revisedNs = 0L
     private fun revise(force: Boolean = false) {
@@ -336,8 +337,8 @@ object PreviewCache {
     fun runs(): List<IntRange> = if (!paused && (automatic || phase == Phase.Ready)) store?.runs().orEmpty() else emptyList()
     fun runsFor(state: EditorState): List<IntRange> =
         if (key?.let { cacheBarShows(it, keyOf(state), automatic && phase != Phase.Rendering) } == true) runs() else emptyList()
-    var fit by mutableFloatStateOf(0f)
-    var checkerCell by mutableFloatStateOf(25f)
+    var fit by globalState { mutableFloatStateOf(0f) }
+    var checkerCell by globalState { mutableFloatStateOf(25f) }
     var automatic = false
         private set
     private var preparedCell = 0f

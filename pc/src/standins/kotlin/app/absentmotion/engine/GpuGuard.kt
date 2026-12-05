@@ -1,6 +1,7 @@
 package app.absentmotion.engine
 
 import androidx.compose.runtime.getValue
+import app.absentmotion.globalState
 import androidx.compose.runtime.setValue
 import app.absentmotion.R
 import app.absentmotion.pc.engine.DesktopNative
@@ -16,7 +17,7 @@ object GpuGuard {
         private set
     @Volatile var processorOnly = false
         private set
-    var noGpu by androidx.compose.runtime.mutableStateOf(System.getenv("AM_SOFTWARE_RENDER") != null)
+    var noGpu by globalState { androidx.compose.runtime.mutableStateOf(System.getenv("AM_SOFTWARE_RENDER") != null) }
         private set
 
     @Synchronized fun useProcessor(on: Boolean) {

@@ -1,6 +1,7 @@
 package app.absentmotion.editor
 
 import app.absentmotion.R
+import app.absentmotion.globalState
 import app.absentmotion.i18n.AppText
 import app.absentmotion.platform.Color
 import app.absentmotion.platform.Matrix
@@ -67,13 +68,13 @@ private object DrawingDefaults {
     var color = 0xFFE53935.toInt()
     val brush = BrushSettings(10f)
     val eraser = BrushSettings(10f)
-    var penPressure by mutableStateOf(Pressure.Off)
-    var brushPressure by mutableStateOf(Pressure.Stylus)
-    var wholeStrokes by mutableStateOf(false)
-    var preset by mutableStateOf(BrushPreset.Classic)
-    var look by mutableStateOf<BrushLook?>(null)
-    var smartMask by mutableStateOf(false)
-    var custom by mutableStateOf<app.absentmotion.brushes.CustomBrush?>(null)
+    var penPressure by globalState { mutableStateOf(Pressure.Off) }
+    var brushPressure by globalState { mutableStateOf(Pressure.Stylus) }
+    var wholeStrokes by globalState { mutableStateOf(false) }
+    var preset by globalState { mutableStateOf(BrushPreset.Classic) }
+    var look by globalState { mutableStateOf<BrushLook?>(null) }
+    var smartMask by globalState { mutableStateOf(false) }
+    var custom by globalState { mutableStateOf<app.absentmotion.brushes.CustomBrush?>(null) }
 }
 
 class FreehandMode(layerId: Long, created: Boolean, val target: StrokeTarget = StrokeTarget.Drawing, val returnTo: StrokeTarget? = null) : DrawingMode(layerId, created) {

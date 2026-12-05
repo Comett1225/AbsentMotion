@@ -462,6 +462,12 @@ fun DialogStatusBarIcons(darkIcons: Boolean) {
 
 fun sheetDialogProperties() = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
 
+@androidx.compose.runtime.Composable
+fun InstantSheet() {
+    val view = androidx.compose.ui.platform.LocalView.current
+    androidx.compose.runtime.SideEffect { (view.parent as? androidx.compose.ui.window.DialogWindowProvider)?.window?.setWindowAnimations(0) }
+}
+
 internal fun imageQuality(kind: app.absentmotion.export.ImageKind, quality: Int, sdk: Int): Int = when {
     !kind.lossy -> 100
     kind == app.absentmotion.export.ImageKind.Webp && sdk == 29 -> quality.coerceAtMost(99)

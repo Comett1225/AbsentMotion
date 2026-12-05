@@ -1,6 +1,7 @@
 package app.absentmotion.ui.export
 
 import app.absentmotion.ui.tutorial.tutorialGuard
+import app.absentmotion.globalState
 import app.absentmotion.ui.tutorial.tutorialTarget
 
 import androidx.compose.foundation.layout.exclude
@@ -2158,8 +2159,8 @@ private const val PickerSettleMs = 180L
 internal class PresetShare(val preset: app.absentmotion.library.SavedPreset, val choice: app.absentmotion.library.PresetPlaceholder, val onChoice: (app.absentmotion.library.PresetPlaceholder) -> Unit)
 
 internal object PresetSharing {
-    var preset by mutableStateOf<app.absentmotion.library.SavedPreset?>(null)
-    var revision by androidx.compose.runtime.mutableIntStateOf(0)
+    var preset by globalState { mutableStateOf<app.absentmotion.library.SavedPreset?>(null) }
+    var revision by globalState { androidx.compose.runtime.mutableIntStateOf(0) }
 }
 
 @Composable

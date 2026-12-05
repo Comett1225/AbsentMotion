@@ -3145,4 +3145,6 @@
     <string name="timing_in">อิน</string>
     <string name="timing_out">เอาต์</string>
     <string name="timing_change">เปลี่ยน</string>
+    <string name="update_ios_body">ดาวน์โหลด .ipa ใหม่จาก absentmotion.com แล้วติดตั้งด้วยวิธีเดียวกับที่คุณติดตั้งตัวนี้ โปรเจกต์ของคุณจะยังอยู่</string>
+    <string name="update_open_website">เปิดเว็บไซต์</string>
 </resources>

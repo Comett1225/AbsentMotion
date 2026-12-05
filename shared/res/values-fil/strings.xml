@@ -3188,4 +3188,6 @@
     <string name="timing_in">In</string>
     <string name="timing_out">Out</string>
     <string name="timing_change">Pagbabago</string>
+    <string name="update_ios_body">I-download ang bagong .ipa mula sa absentmotion.com at i-install ito sa parehong paraan ng pag-install mo sa isang ito. Mananatili ang iyong mga proyekto.</string>
+    <string name="update_open_website">Buksan ang website</string>
 </resources>

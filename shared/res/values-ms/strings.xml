@@ -3145,4 +3145,6 @@
     <string name="timing_in">Masuk</string>
     <string name="timing_out">Keluar</string>
     <string name="timing_change">Perubahan</string>
+    <string name="update_ios_body">Muat turun .ipa baharu dari absentmotion.com dan pasangnya dengan cara yang sama seperti anda memasang yang ini. Projek anda kekal.</string>
+    <string name="update_open_website">Buka laman web</string>
 </resources>

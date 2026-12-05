@@ -122,7 +122,10 @@ internal class LayerTrack(val layer: Layer, val scene: Scene, val parents: List<
     }
 }
 
-internal fun Scene.layerTracks(): List<LayerTrack> = buildList {
+@Suppress("UNCHECKED_CAST")
+internal fun Scene.layerTracks(): List<LayerTrack> = node.trackCache as? List<LayerTrack> ?: buildLayerTracks().also { node.trackCache = it }
+
+private fun Scene.buildLayerTracks(): List<LayerTrack> = buildList {
     fun walk(scene: Scene, parents: List<Pair<Layer, Int>>) {
         for (layer in scene.layers) {
             if (layer.hidden) continue
@@ -130,7 +133,7 @@ internal fun Scene.layerTracks(): List<LayerTrack> = buildList {
             if (nested == null) add(LayerTrack(layer, scene, parents)) else walk(nested, parents + (layer to scene.fps))
         }
     }
-    walk(this@layerTracks, emptyList())
+    walk(this@buildLayerTracks, emptyList())
 }
 
 internal fun Scene.fontNames(): List<String> {

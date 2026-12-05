@@ -3145,4 +3145,6 @@
     <string name="timing_in">In</string>
     <string name="timing_out">Out</string>
     <string name="timing_change">Selisih</string>
+    <string name="update_ios_body">Unduh .ipa baru dari absentmotion.com dan pasang dengan cara yang sama seperti saat kamu memasang yang ini. Proyekmu tetap ada.</string>
+    <string name="update_open_website">Buka situs web</string>
 </resources>

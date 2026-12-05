@@ -374,6 +374,9 @@ fun DialogStatusBarIcons(darkIcons: Boolean) {}
 
 fun sheetDialogProperties() = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
 
+@androidx.compose.runtime.Composable
+fun InstantSheet() {}
+
 internal fun InputStream.readAtMost(limit: Int): ByteArray {
     val out = ByteArrayOutputStream(minOf(limit, 8192))
     val buffer = ByteArray(8192)

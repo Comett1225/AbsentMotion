@@ -240,7 +240,7 @@ object FfmpegJudge : MediaEngine {
         val color = runCatching { app.absentmotion.desk.DeskProbe.of(input).video }.getOrNull()
         val kept = job.fps <= 0
         val settings = ExportSettings(min(job.width, job.height), if (kept) color?.fps?.roundToInt()?.coerceIn(1, 240) ?: 30 else job.fps)
-        val encoder = DeskEncoders.video(Codec.H264).firstOrNull { DeskEncoders.works(it, settings, job.width, job.height) } ?: throw ExportError(txt(R.string.library_text_value, "no video encoder"))
+        val encoder = DeskEncoders.video(Codec.H264).filterNot { it.endsWith("_ffamp") }.firstOrNull { DeskEncoders.works(it, settings, job.width, job.height) } ?: "libx264"
         val args = FfmpegArgs.videoArgs(encoder, settings, job.width, job.height, job.bitrate).toMutableList()
         for ((flag, value) in listOf("-colorspace" to color?.space, "-color_primaries" to color?.primaries, "-color_trc" to color?.transfer, "-color_range" to color?.range)) {
             if (!value.isNullOrBlank() && value != "unknown" && value != "gbr" && !value.startsWith("reserved") && flag in args) args[args.indexOf(flag) + 1] = value
@@ -319,7 +319,7 @@ object FfmpegJudge : MediaEngine {
 
     override fun gifVideo(plan: GifPlan, alive: () -> Boolean): GifPlan {
         val encoder = if ("libx264" in DeskEncoders.available) listOf("-c:v", "libx264")
-            else DeskEncoders.video(Codec.H264).firstOrNull { DeskEncoders.works(it, ExportSettings(minOf(plan.width, plan.height), 30), plan.width, plan.height) }?.let { listOf("-c:v", it, "-b:v", "20M") } ?: listOf("-c:v", "libx264")
+            else DeskEncoders.video(Codec.H264).filterNot { it.endsWith("_ffamp") }.firstOrNull { DeskEncoders.works(it, ExportSettings(minOf(plan.width, plan.height), 30), plan.width, plan.height) }?.let { listOf("-c:v", it, "-b:v", "20M") } ?: listOf("-c:v", "libx264")
         fun encode(file: File, mask: Boolean) {
             if (!alive()) throw CancellationException()
             val filter = "scale=${plan.width}:${plan.height}:flags=neighbor,format=rgba," +

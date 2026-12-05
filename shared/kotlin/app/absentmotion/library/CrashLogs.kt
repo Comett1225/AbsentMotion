@@ -311,6 +311,10 @@ object CrashLogs {
         runCatching { project() }.getOrNull()?.let { scene ->
             val known = summarized
             lines += if (known != null && known.first === scene.node) known.second else projectSummary(scene).also { summarized = scene.node to it }
+            if (app != null) runCatching {
+                val info = ActivityManager.MemoryInfo().also { activities?.getMemoryInfo(it) }
+                likelyCause(layerCount(scene), info.totalMem shr 20, info.availMem shr 20, info.lowMemory)?.let { lines += it }
+            }
         }
         val actions = crumbs.toList()
         if (actions.isNotEmpty()) {
@@ -392,6 +396,7 @@ object CrashLogs {
         val app = context.applicationContext
         val prefs = app.getSharedPreferences("crashlogs", Context.MODE_PRIVATE)
         val dir = File(app.filesDir, "crashlogs")
+        stallFile = File(dir, "stall.txt")
         if (Build.VERSION.SDK_INT >= 30) recordExits(app, prefs, dir)
         val shown = prefs.getLong("shown", 0L)
         return crashEntries(dir).firstOrNull { it.time > shown }
@@ -426,12 +431,22 @@ object CrashLogs {
         else -> "Exit $reason"
     }
 
+    private var stallFile: File? = null
+
+    private fun stallBefore(exitTime: Long): String? = runCatching {
+        val file = stallFile?.takeIf { it.isFile } ?: return null
+        val text = file.readText()
+        val time = text.substringBefore('\n').trim().toLongOrNull() ?: return null
+        text.substringAfter('\n').takeIf { time in exitTime - 60_000..exitTime + 5_000 }?.take(MaxDetail)
+    }.getOrNull()
+
     @RequiresApi(30)
     private fun details(info: ApplicationExitInfo, before: String?): String = buildString {
         append("Exit: ").append(kindOf(info.reason)).append(", importance ").append(info.importance).append('\n')
         info.description?.takeIf { it.isNotBlank() }?.let { append("Description: ").append(it).append('\n') }
         if (info.pss > 0 || info.rss > 0) append("Memory: pss ").append(info.pss / 1024).append(" MB, rss ").append(info.rss / 1024).append(" MB\n")
         if (!before.isNullOrBlank()) append('\n').append(before).append('\n')
+        if (info.reason == ApplicationExitInfo.REASON_ANR) stallBefore(info.timestamp)?.let { append('\n').append(it) }
         val trace = runCatching { info.traceInputStream?.use { it.readAtMost(4 * MaxDetail) } }.getOrNull()
         if (trace != null && trace.isNotEmpty()) {
             append('\n')

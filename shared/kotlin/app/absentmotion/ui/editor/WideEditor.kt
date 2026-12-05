@@ -64,7 +64,7 @@ val PhoneHeight = 832.dp
 
 val PanelHeight = 200.dp
 
-private val SideWidth = PhoneWidth
+private val SideWidth = 320.dp
 
 @Composable
 internal fun WideEditorBody(state: EditorState, onExit: () -> Unit, addLibrary: AddLibrary) {
@@ -124,7 +124,7 @@ private fun RailEditorBody(state: EditorState, onExit: () -> Unit, addLibrary: A
     SideEffect { if (state.previewPanelOpen) state.previewPanelOpen = false }
     Box(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxSize().padding(end = if (dock == null) SideWidth + SideRailWidth else SideRailWidth)) {
-            Column(Modifier.width(LeftRailWidth).fillMaxHeight().background(Am.Button).tutorialGuard(any = true)) {
+            Column(Modifier.width(LeftRailWidth).fillMaxHeight().background(Am.TopBar).tutorialGuard(any = true)) {
                 BarButton(ChromeIcons.Exit, stringResource(R.string.topbar_exit_to_project_list), Modifier.fillMaxWidth().height(42.dp)) { onExit() }
                 PreviewModePanel(state, Modifier.weight(1f))
                 BarButton(ChromeIcons.Undo, stringResource(R.string.play_undo), Modifier.fillMaxWidth().height(46.dp).tutorialTarget("undo"), enabled = state.canUndo) { state.undo() }

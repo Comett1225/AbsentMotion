@@ -3274,4 +3274,6 @@
     <string name="timing_in">Вход</string>
     <string name="timing_out">Выход</string>
     <string name="timing_change">Изменение</string>
+    <string name="update_ios_body">Скачайте новый .ipa с absentmotion.com и установите его так же, как вы устанавливали этот. Ваши проекты сохранятся.</string>
+    <string name="update_open_website">Открыть сайт</string>
 </resources>

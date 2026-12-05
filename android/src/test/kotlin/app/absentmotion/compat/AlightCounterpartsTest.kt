@@ -44,6 +44,32 @@ class AlightCounterpartsTest {
         assertEquals(54f, convert("com.alightcreative.effects.halftonedots", f("amount", 20f)).number("cell"), 1e-3f)
     }
 
+    @Test fun presetPackEffectsBecomeOurOwnInsteadOfStayingFaded() {
+        val glow = convert("com.alightcreative.effects.deepglow2", f("strength", 0.15f) + f("oalpha", 0.75f) + f("lowThreshold", 0.1f) + f("hue", 360f) +
+            """<property name="satvib" type="vec2" value="0.000000,1.000000" />""")
+        assertEquals("absent.deepglow", glow["id"])
+        assertEquals(30f, glow.number("blur"), 1e-2f)
+        assertEquals(1f, glow.number("intensity"), 1e-3f)
+        assertEquals(0f, glow.number("vibrance"), 1e-3f)
+        val moved = convert("com.alightcreative.effects.transform2", f("posz", 2f) + f("posx", 120f) + f("posy", -40f) + f("angle", 30f))
+        assertEquals("absent.rastertransform", moved["id"])
+        assertEquals(0.5f, moved.number("scale"), 1e-4f)
+        assertEquals(30f, moved.number("angle"), 1e-4f)
+        assertEquals(listOf(120f, -40f), moved.value("offset").split(',').map { it.trim().toFloat() })
+        val shadow = convert("com.alightcreative.effects.dropshadow", f("strength", 0.3f) + f("alpha", 0.75f) +
+            """<property name="position" type="vec2" value="10.000000,20.000000" /><property name="colorshadow" type="color" value="#ba000000" />""")
+        assertEquals("absent.dropshadow", shadow["id"])
+        assertEquals(12f, shadow.number("blur"), 1e-3f)
+        assertEquals(10f, shadow.number("x"), 1e-3f)
+        assertEquals(20f, shadow.number("y"), 1e-3f)
+        val bevel = convert("com.alightcreative.internal.smoothbevelnew", f("radius", 10f) +
+            """<property name="intensity" type="vec2" value="0.500000,1.000000" /><property name="elevation" type="vec2" value="0.000000,2.200000" />""")
+        assertEquals("absent.smoothbevel", bevel["id"])
+        assertEquals(0.5f, bevel.number("intensity_d"), 1e-4f)
+        assertEquals(2.2f, bevel.number("elevation_s"), 1e-4f)
+        assertEquals("absent.rasterextrude", convert("com.alightcreative.effects.extrudepoint", f("depth", 0.5f) + f("scale", 1f))["id"])
+    }
+
     @Test fun halftoneKeepsItsOldLookUnlessTheStyleIsChosen() {
         val style = catalog.find("absent.halftone")!!.params.single { it.id == "style" }
         assertEquals(0f, style.default.toFloat(), 0f)

@@ -3188,4 +3188,6 @@
     <string name="timing_in">ان</string>
     <string name="timing_out">آؤٹ</string>
     <string name="timing_change">تبدیلی</string>
+    <string name="update_ios_body">‏absentmotion.com سے نئی .ipa ڈاؤن لوڈ کریں اور اسے اسی طرح انسٹال کریں جیسے آپ نے یہ والی انسٹال کی تھی۔ آپ کے پروجیکٹ برقرار رہتے ہیں۔</string>
+    <string name="update_open_website">ویب سائٹ کھولیں</string>
 </resources>

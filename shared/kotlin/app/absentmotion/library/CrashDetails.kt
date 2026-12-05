@@ -75,6 +75,25 @@ internal fun projectSummary(scene: Scene): String {
     }
 }
 
+internal fun layerCount(scene: Scene): Int = scene.layers.sumOf { 1 + (it.nested?.let(::layerCount) ?: 0) }
+
+internal fun likelyCause(layers: Int, totalMb: Long, freeMb: Long, lowMemory: Boolean): String? {
+    fun gb(mb: Long) = String.format(Locale.ROOT, "%.1f GB", mb / 1024.0)
+    val heavy = layers >= HEAVY_LAYERS
+    val starved = lowMemory || freeMb in 0 until 800
+    val weak = totalMb in 1 until 4 * 1024
+    val device = "this device (${gb(totalMb)} RAM, ${gb(freeMb)} free)"
+    return when {
+        heavy && (starved || weak || totalMb in 1 until 8 * 1024) -> "Likely cause: this project is very heavy ($layers layers) for $device. It might be because of your device: big projects can freeze or close on phones with less memory. Splitting the project into smaller ones or groups, and closing other apps, can help."
+        heavy -> "Likely cause: this project is very heavy ($layers layers). It might be because of your device not keeping up with that many layers. Splitting the project into smaller ones or groups can help."
+        starved -> "Likely cause: $device was almost out of memory. It might be because of your device. Closing other apps can help."
+        weak -> "Likely cause: $device has little memory. It might be because of your device."
+        else -> null
+    }
+}
+
+private const val HEAVY_LAYERS = 1000
+
 internal fun projectBrief(scene: Scene): String = runCatching { projectSummary(scene).substringBefore('\n').removePrefix("Project: ").substringBefore(" (") }.getOrDefault("")
 
 internal fun gpuText(info: String): String = runCatching {

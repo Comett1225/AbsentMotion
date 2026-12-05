@@ -26,11 +26,14 @@ else
     echo "no wasm toolchain found, using the committed test modules"
 fi
 warn="-std=c11 -Wall -Wextra -Werror -Wno-unused-parameter"
+san="-fsanitize=address,undefined -fno-sanitize-recover=all"
+printf 'int main(void){return 0;}' | clang -x c - $san -o "$out/sancheck" 2>/dev/null || { san="-fsanitize=undefined -fsanitize-trap=undefined"; echo "no AddressSanitizer runtime here, testing with undefined-behaviour traps only"; }
+qjs="$out/quickjs-$(printf %s "$san" | cksum | cut -d' ' -f1).o"
 clang $warn -Ithird_party/quickjs -c shared/cpp/tool_wasm.c -o "$out/tool_wasm.o"
-if [ ! -f "$out/quickjs.o" ] || [ third_party/quickjs/quickjs-amalgam.c -nt "$out/quickjs.o" ]; then
-    clang -O1 -g -fsanitize=address,undefined -DQUICKJS_NG_BUILD -D_GNU_SOURCE -funsigned-char -w \
-        -c third_party/quickjs/quickjs-amalgam.c -o "$out/quickjs.o"
+if [ ! -f "$qjs" ] || [ third_party/quickjs/quickjs-amalgam.c -nt "$qjs" ]; then
+    clang -O1 -g $san -DQUICKJS_NG_BUILD -D_GNU_SOURCE -funsigned-char -w \
+        -c third_party/quickjs/quickjs-amalgam.c -o "$qjs"
 fi
-clang $warn -O1 -g -ffp-contract=off -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer \
-    -Ithird_party/quickjs -Ishared/cpp tools/tool_wasm_test.c "$out/quickjs.o" -lm -o "$out/tool_wasm_test"
+clang $warn -O1 -g -ffp-contract=off $san -fno-omit-frame-pointer \
+    -Ithird_party/quickjs -Ishared/cpp tools/tool_wasm_test.c "$qjs" -lm -o "$out/tool_wasm_test"
 ASAN_OPTIONS=detect_stack_use_after_return=1 UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1 "$out/tool_wasm_test" "$mods" "${ROUNDS:-20000}"

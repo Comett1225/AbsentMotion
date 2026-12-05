@@ -1934,6 +1934,11 @@
     "app/absentmotion/ui/home/HomeFileDrop.kt": {
       "desktop": "pc/src/standins/kotlin/app/absentmotion/ui/home/HomeFileDrop.kt",
       "reason": "files dropped on Home: Android drag and drop (DeX, tablets) here, window drops on the desktop"
+    },
+    "app/absentmotion/library/StallWatch.kt": {
+      "desktop": null,
+      "feature": "home.crash_logs",
+      "reason": "Android keeps no ANR trace on some phones, so a watchdog saves where the screen was stuck for the next ANR entry; computers have no ANR reports"
     }
   }
 }

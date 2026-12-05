@@ -191,7 +191,8 @@ class UiContracts(unittest.TestCase):
             for line in source(path).splitlines():
                 if 'performHapticFeedback(' in line:
                     self.assertTrue('state.settings.vibration' in line or 'if (vibrate)' in line, path)
-        self.assertIn('state.edit(MOVE_EDIT) { it.reorder(id, layers.lastIndex - to) }\n        onTick()', source('ui/editor/Timeline.kt'))
+        self.assertIn('slides[layer.id] = Slide(left - shift, now)\n        }\n        onTick()', source('ui/editor/Timeline.kt'))
+        self.assertIn('state.edit(MOVE_EDIT) { if (group.isEmpty()) it.reorder(id, layers.lastIndex - to) else it.reorderBlock(group + id, id, layers.lastIndex - to) }', source('ui/editor/Timeline.kt'))
         self.assertIn('if (speed == 1f && !snapped) haptic(HapticFeedbackType.SegmentTick)', source('ui/editor/panels/SpeedCurvePanel.kt'))
         self.assertIn('if (guides.any { it !in state.snapGuides }) tick(HapticFeedbackType.SegmentTick)', source('ui/editor/panels/MoveTransformPanel.kt'))
 
@@ -308,7 +309,7 @@ class UiContracts(unittest.TestCase):
         self.assertNotIn('state.selectedId && abs(moved.x)', text)
         self.assertIn('state.edit(MOVE_EDIT) { TimelineMath.movedClips(it, original, group, target.frame) }', text)
         self.assertIn('acc.update(layer.id) { acc.movedClip(layer, movedStart(acc, layer, acc.firstShownFrame(layer.startTime) + shift)) }', text)
-        self.assertIn('state.edit(MOVE_EDIT) { it.reorder(id, layers.lastIndex - to) }', text)
+        self.assertIn('state.edit(MOVE_EDIT) { if (group.isEmpty()) it.reorder(id, layers.lastIndex - to) else it.reorderBlock(group + id, id, layers.lastIndex - to) }', text)
         self.assertIn('if (!commit || state.scene == moveBase) state.cancelGesture(MOVE_EDIT)', text)
         self.assertIn('TimelineMath.moveTarget(wanted,', text)
         self.assertIn('if (state.settings.vibration) haptic.performHapticFeedback(HapticFeedbackType.LongPress)', text)

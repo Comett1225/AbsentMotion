@@ -16,6 +16,18 @@ data class XmlNode(
 ) {
     operator fun get(attr: String): String? = attrs[attr]
 
+    @Volatile private var layerCache: List<Layer>? = null
+    @Volatile private var idCache: Map<Long, XmlNode>? = null
+    @Volatile internal var trackCache: Any? = null
+
+    internal fun layerList(): List<Layer> =
+        layerCache ?: children.filter { it.name in Scene.LAYER_TAGS }.map { Layer(it) }.also { layerCache = it }
+
+    internal fun layerNode(id: Long): XmlNode? = (idCache ?: HashMap<Long, XmlNode>().also { map ->
+        for (c in children) if (c.name in Scene.LAYER_TAGS) map.putIfAbsent(c["id"]?.toLongOrNull() ?: 0L, c)
+        idCache = map
+    })[id]
+
     fun child(name: String): XmlNode? = children.firstOrNull { it.name == name }
 
     fun with(attr: String, value: String?): XmlNode =

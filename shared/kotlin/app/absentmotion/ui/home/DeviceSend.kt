@@ -1,6 +1,7 @@
 package app.absentmotion.ui.home
 
 import androidx.compose.foundation.Canvas
+import app.absentmotion.globalState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -149,32 +150,32 @@ internal object DeviceSend {
     var serverAddress: java.net.InetAddress? = null
     var serverHosts: (() -> List<String>)? = null
 
-    var view by mutableStateOf<SendView?>(null)
+    var view by globalState { mutableStateOf<SendView?>(null) }
         private set
-    var inline by mutableStateOf(false)
+    var inline by globalState { mutableStateOf(false) }
         private set
-    var help by mutableStateOf(false)
-    var project by mutableStateOf<ProjectInfo?>(null)
+    var help by globalState { mutableStateOf(false) }
+    var project by globalState { mutableStateOf<ProjectInfo?>(null) }
         private set
-    var code by mutableStateOf<LinkCode?>(null)
+    var code by globalState { mutableStateOf<LinkCode?>(null) }
         private set
-    var peer by mutableStateOf("")
+    var peer by globalState { mutableStateOf("") }
         private set
-    var sending by mutableStateOf(false)
+    var sending by globalState { mutableStateOf(false) }
         private set
-    var title by mutableStateOf("")
+    var title by globalState { mutableStateOf("") }
         private set
-    var size by mutableLongStateOf(0L)
+    var size by globalState { mutableLongStateOf(0L) }
         private set
-    var pictures by mutableIntStateOf(0)
+    var pictures by globalState { mutableIntStateOf(0) }
         private set
-    var moved by mutableLongStateOf(0L)
+    var moved by globalState { mutableLongStateOf(0L) }
         private set
-    var line by mutableStateOf<String?>(null)
+    var line by globalState { mutableStateOf<String?>(null) }
         private set
-    var result by mutableStateOf<String?>(null)
+    var result by globalState { mutableStateOf<String?>(null) }
         private set
-    var problem by mutableStateOf<SendProblem?>(null)
+    var problem by globalState { mutableStateOf<SendProblem?>(null) }
         private set
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)

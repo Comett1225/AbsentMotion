@@ -1,6 +1,7 @@
 package app.absentmotion.ui.theme
 
 import androidx.compose.animation.animateColorAsState
+import app.absentmotion.globalState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.MutableTransitionState
@@ -243,7 +244,7 @@ private fun ContentDrawScope.recordInto(layer: GraphicsLayer) {
 }
 
 internal object HoverTargets {
-    var count by mutableIntStateOf(0)
+    var count by globalState { mutableIntStateOf(0) }
 }
 
 class PressIndication(private val tint: Color, private val hover: Boolean = false, private val soft: Boolean = false) : IndicationNodeFactory {

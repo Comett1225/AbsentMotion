@@ -1,6 +1,7 @@
 package app.absentmotion.desk
 
 import app.absentmotion.R
+import app.absentmotion.globalState
 import android.net.Uri
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -86,7 +87,7 @@ object DeskScale {
     const val MIN = 80
     const val MAX = 150
     private val prefs get() = android.content.SharedPreferences.named("desk")
-    var percent by mutableIntStateOf(prefs.getInt("uiScale", 100).coerceIn(MIN, MAX))
+    var percent by globalState { mutableIntStateOf(prefs.getInt("uiScale", 100).coerceIn(MIN, MAX)) }
         private set
 
     fun set(value: Int) {

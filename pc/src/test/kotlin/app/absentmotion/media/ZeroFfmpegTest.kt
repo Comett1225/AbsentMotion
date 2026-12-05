@@ -116,7 +116,7 @@ class ZeroFfmpegTest {
             val name = "${s.codec.name}.${s.container.ext}"
             val pcm = fresh("$name.pcm").also { it.writeBytes(bytes(tone(s.audio.effectiveRate, 1.0))) }
             val result = fresh(name)
-            val encoder = DeskEncoders.video(s.codec).first { MediaEngine.current.encoderWorks(it, s, width, height) }
+            val encoder = DeskEncoders.video(s.codec).firstOrNull { MediaEngine.current.encoderWorks(it, s, width, height) } ?: if (s.codec == Codec.Hevc) continue else error("$name: no encoder")
             val sink = MediaEngine.current.videoExport(encoder, s, width, height, pcm, result, File(dir, "$name.log"))
             try {
                 for (n in 0 until 30) sink.output.write(picture(n))

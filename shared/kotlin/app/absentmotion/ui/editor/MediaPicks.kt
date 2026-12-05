@@ -1,6 +1,7 @@
 package app.absentmotion.ui.editor
 
 import android.content.Intent
+import app.absentmotion.globalState
 import android.widget.Toast
 import androidx.compose.runtime.mutableStateListOf
 import app.absentmotion.R
@@ -53,16 +54,16 @@ internal object MediaPicks {
 
     fun forgetTarget() { target = null }
 
-    private val pictures = mutableStateListOf<Pair<Uri, Long>>()
-    private val sounds = mutableStateListOf<Pair<Uri, Long>>()
-    private val shared = mutableStateListOf<SharedPicks>()
+    private val pictures = globalState { mutableStateListOf<Pair<Uri, Long>>() }
+    private val sounds = globalState { mutableStateListOf<Pair<Uri, Long>>() }
+    private val shared = globalState { mutableStateListOf<SharedPicks>() }
 
     private class SharedPicks(val project: String, val media: List<Pair<Uri, String>>)
 
     private class Drop(val project: String, val incoming: Incoming, val frame: Int?, val layer: Boolean, val at: Long = System.currentTimeMillis())
 
-    private val pastes = mutableStateListOf<Pair<String, Long>>()
-    private val drops = mutableStateListOf<Drop>()
+    private val pastes = globalState { mutableStateListOf<Pair<String, Long>>() }
+    private val drops = globalState { mutableStateListOf<Drop>() }
 
     val waiting: Int get() = pictures.size + sounds.size + shared.size + pastes.size + drops.size
 
