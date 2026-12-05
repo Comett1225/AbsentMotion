@@ -103,8 +103,8 @@ internal class FxRack(private val rate: Int, private val make: FxMaker = NativeF
         return scratch
     }
 
-    fun finish(clip: AudioClip, out: FloatArray, frames: Int, rendered: Boolean) {
-        val spec = clip.fx
+    fun finish(clip: AudioClip, out: FloatArray, frames: Int, rendered: Boolean, t0: Double = Double.NaN) {
+        val spec = if (t0.isNaN()) clip.fx else clip.fxAt(t0)
         var slot = slots[clip.id]
         if (slot != null && (spec == null || slot.fx?.fits(spec) == false)) {
             slot.fx?.close()

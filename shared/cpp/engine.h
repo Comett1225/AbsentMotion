@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <iosfwd>
 #include <vector>
 
 struct ANativeWindow;
@@ -76,6 +77,7 @@ public:
     virtual std::string timing(Target* target) = 0;
 
     virtual bool setScene(const std::string& xml, std::string* error, bool keepHeld = false) = 0;
+    virtual bool setScene(std::istream& source, std::string* error, bool keepHeld = false) = 0;
 
     virtual std::string loadEffect(const std::string& xml) = 0;
 

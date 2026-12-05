@@ -156,10 +156,14 @@ import app.absentmotion.editor.setLock
 import app.absentmotion.editor.selectAll
 import app.absentmotion.editor.deselectLayer
 import app.absentmotion.editor.clearSelection
+import app.absentmotion.editor.switchLayer
 import app.absentmotion.media.VideoProxies
 import app.absentmotion.media.videoUris
 import app.absentmotion.model.LabelColour
 import app.absentmotion.model.Layer
+import app.absentmotion.model.videoTiming
+import androidx.compose.foundation.background
+import androidx.compose.ui.Alignment
 import app.absentmotion.ai.trimmedClip
 import app.absentmotion.ai.withClip
 import app.absentmotion.model.KeyScope
@@ -389,6 +393,7 @@ fun Timeline(state: EditorState, modifier: Modifier = Modifier) {
     ) {
         HeaderPictures(view) { drawLifted(view, measurer, styles, eye, eyeOff, locks, outline, mediaPictures, appear.value) }
         RowSemantics(view)
+        TimingStrip(view)
         LockMenu(view)
         if (!state.lookOnly) LaunchedEffect(view) {
             val reveal = Animatable(lockReveal)
@@ -399,6 +404,44 @@ fun Timeline(state: EditorState, modifier: Modifier = Modifier) {
         if (deskLayout) {
             DesktopTimelineMenu(view)
             DesktopTimelineRename(view)
+        }
+    }
+}
+
+@Composable
+private fun TimingStrip(view: TimelineView) {
+    val id = view.timingId ?: return
+    val base = view.timingBase ?: return
+    val layer = view.state.scene.layer(id) ?: return
+    val fps = view.fps
+    fun code(ms: Double, sign: Boolean = false): String {
+        val frames = TimelineMath.nearestFrame(abs(ms).toFloat(), fps)
+        return (if (!sign) "" else if (ms < 0 && frames > 0) "-" else "+") + TimelineMath.timecode(frames, fps)
+    }
+    val span = (layer.endTime + 1 - layer.startTime).toDouble()
+    val media = layer.mediaFill != null
+    val inMs = if (media) layer.videoTiming.mediaMs(0.0) else 0.0
+    val outMs = if (media) layer.videoTiming.mediaMs(span) else span
+    val cells = listOf(
+        stringResource(R.string.timing_start) to code(layer.startTime.toDouble()), stringResource(R.string.timing_end) to code(layer.endTime + 1.0),
+        stringResource(R.string.mediainfo_duration) to code(span), stringResource(R.string.timing_in) to code(inMs),
+        stringResource(R.string.timing_out) to code(outMs), stringResource(R.string.timing_change) to code(span - (base.endTime + 1 - base.startTime), sign = true),
+    )
+    val label = TextStyle(color = Am.OnDarkDim, fontSize = 12.sp)
+    val value = TextStyle(color = Am.OnDark, fontSize = 12.sp, fontFeatureSettings = "tnum")
+    androidx.compose.foundation.layout.Row(
+        Modifier.zIndex(3f).fillMaxWidth().height(RulerHeight).background(Am.TimelineBg).padding(horizontal = 12.dp),
+        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceEvenly,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        for (column in 0 until 3) androidx.compose.foundation.layout.Column {
+            for (line in 0 until 2) {
+                val (name, text) = cells[line * 3 + column]
+                androidx.compose.foundation.layout.Row {
+                    Text(name, style = label, maxLines = 1)
+                    Text(text, style = value, maxLines = 1, modifier = Modifier.padding(start = 8.dp))
+                }
+            }
         }
     }
 }
@@ -792,6 +835,10 @@ private class TimelineView(val state: EditorState, density: Density, private val
 
     var liftId by mutableStateOf<Long?>(null)
         private set
+    var timingId by mutableStateOf<Long?>(null)
+        private set
+    var timingBase: Layer? = null
+        private set
     private var liftTop by mutableFloatStateOf(0f)
     private var frameMs by mutableLongStateOf(0L)
     private var liftJob: Job? = null
@@ -974,10 +1021,8 @@ private class TimelineView(val state: EditorState, density: Density, private val
             MultiSelect.active = MultiSelect.ids.isNotEmpty()
             state.deselectLayer()
         } else if (range || !(MultiSelect.active && id in MultiSelect.ids)) {
-            val same = state.selectedId == id
             MultiSelect.clear()
-            state.selectedId = id
-            if (!same) state.panel = EditorPanel.Tools
+            state.switchLayer(id)
         }
     }
 
@@ -1254,8 +1299,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
     private fun select(id: Long, toggle: Boolean = false) {
         if (state.scene.layer(id)?.locked == true) return state.hint(R.string.layer_locked_hint)
         if (MultiSelect.active) MultiSelect.toggle(id) else if (toggle && state.selectedId == id) state.clearSelection() else {
-            state.selectedId = id
-            state.panel = EditorPanel.Tools
+            state.switchLayer(id)
         }
     }
 
@@ -1367,6 +1411,8 @@ private class TimelineView(val state: EditorState, density: Density, private val
                     return Drag.Spent
                 }
                 edgeMs = (if (hit.start) layer?.startTime else layer?.endTime?.plus(1))?.toFloat() ?: 0f
+                timingBase = layer
+                timingId = layer?.id
                 snapTargets = TimelineMath.snapTargets(state.scene, trimGroup.map { it.id }.toSet() + hit.id, state.playheadFrame)
                 if (hit.start) Drag.TrimStart else Drag.TrimEnd
             }
@@ -1404,6 +1450,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
 
     fun endDrag(drag: Drag?, velocity: Velocity, lifted: Boolean = true) {
         val snappedScrub = drag == Drag.Scrub && snapAt != null
+        timingId = null
         lockHint = null
         autoStop()
         limits = emptyMap()
@@ -1629,7 +1676,9 @@ private class TimelineView(val state: EditorState, density: Density, private val
         if (layers.isEmpty()) return
         val index = layers.lastIndex - rowAt(y).coerceIn(0, layers.lastIndex)
         val id = dragId
-        if (layers[index].id != id) state.edit("reorder") { it.reorder(id, index) }
+        val group = if (MultiSelect.active && id in MultiSelect.ids) MultiSelect.ids.toSet() else emptySet()
+        if (group.size > 1) { if (state.scene.reorderBlock(group, id, index).layers.map { it.id } != layers.map { it.id }) state.edit("reorder") { it.reorderBlock(group, id, index) } }
+        else if (layers[index].id != id) state.edit("reorder") { it.reorder(id, index) }
     }
 
     fun rowOf(id: Long): Int? = layers.indexOfFirst { it.id == id }.takeIf { it >= 0 }?.let { layers.lastIndex - it }
@@ -1656,6 +1705,10 @@ private class TimelineView(val state: EditorState, density: Density, private val
         if (!moveBegin(id)) return false
         liftMoves = moves && (listOfNotNull(moveLayer) + moveGroup).none { it.timingLocked }
         if (moves && !liftMoves) lockHint = R.string.layer_timing_locked_hint
+        if (liftMoves) {
+            timingBase = moveLayer
+            timingId = id
+        }
         liftStartX = at.x
         liftJob?.cancel()
         liftAt = SystemClock.uptimeMillis()
@@ -1718,13 +1771,15 @@ private class TimelineView(val state: EditorState, density: Density, private val
         val to = RowDrag.slot(liftTop, rowH, rulerH, scroll, layers.size)
         if (to == from) return
         val now = SystemClock.uptimeMillis()
-        for ((i, layer) in layers.withIndex()) {
-            val shift = RowDrag.shift(layers.lastIndex - i, from, to)
+        val before = layers.withIndex().associate { it.value.id to it.index }
+        val group = moveGroupIds
+        state.edit(MOVE_EDIT) { if (group.isEmpty()) it.reorder(id, layers.lastIndex - to) else it.reorderBlock(group + id, id, layers.lastIndex - to) }
+        for ((i, layer) in state.scene.layers.withIndex()) {
+            val shift = (before[layer.id] ?: continue) - i
             if (shift == 0) continue
             val left = slides[layer.id]?.let { it.from * (1 - progress(now - it.at, SLIDE_MS)) } ?: 0f
             slides[layer.id] = Slide(left - shift, now)
         }
-        state.edit(MOVE_EDIT) { it.reorder(id, layers.lastIndex - to) }
         onTick()
     }
 
@@ -1759,6 +1814,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
         } finally {
             if (liftJob === me) {
                 liftId = null
+                timingId = null
                 dropping = false
                 slides.clear()
             }

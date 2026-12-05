@@ -1,0 +1,7 @@
+iPad editor laid out like Alight Motion; plain iPhone and iPad buttons.
+Drag several chosen layers up or down together.
+Alight presets: DeepGlow Enhanced, Transform Offset, Drop Shadow+ and Smooth Bevel+ work.
+Themes can have phone, tablet and computer sections.
+Tools and Community pages open at once.
+Fixes for a start-up crash, very big projects, Tiles on groups and Group & Mask.
+Crash reports say when a project is very heavy or the device is low on memory.

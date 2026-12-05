@@ -83,6 +83,25 @@ RTL_CSS = (
     "[dir=rtl] .keys{direction:ltr;unicode-bidi:isolate}\n"
 )
 OTHER_EDITORS = ("alight", "capcut", "kinemaster", "premiere pro", "davinci", "filmora", "inshot")
+LINE = 'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"'
+DEVICE_ICONS = {
+    "android": '<rect x="6" y="2.5" width="12" height="19" rx="2.6" %s/><circle cx="12" cy="5.6" r="1" fill="currentColor"/>' % LINE,
+    "android-go": '<rect x="5.5" y="2.5" width="13" height="19" rx="2.6" %s/><circle cx="12" cy="5.6" r="1" fill="currentColor"/>'
+                  '<text x="12" y="16" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7.4" font-weight="800" fill="currentColor">go</text>' % LINE,
+    "chromebook": '<rect x="3.5" y="3" width="17" height="13.2" rx="1.6" %s/><path d="M2 19.6H22" %s/><circle cx="12" cy="9.6" r="4.7" fill="none" stroke="currentColor" stroke-width="1.2"/>'
+                  '<circle cx="12" cy="9.6" r="1.9" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 7.7L16.3 7.7M10.4 10.6L8.2 6.8M13.6 10.6L11.5 14.3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>' % (LINE, LINE),
+    "mac": '<path fill="currentColor" d="M12 8.1C10.6 6.8 8.6 6.5 6.9 7.3 4.5 8.5 3.5 11.5 4.3 14.6 5.1 17.8 7.3 20.8 9.4 20.8 10.4 20.8 11 20.2 12 20.2S13.6 20.8 14.6 20.8C16.7 20.8 18.9 17.8 19.7 14.6 20.5 11.5 19.5 8.5 17.1 7.3 15.4 6.5 13.4 6.8 12 8.1Z"/>'
+           '<path fill="currentColor" d="M12.3 7C12.2 4.9 13.6 3.4 15.8 3.2 15.9 5.3 14.4 6.8 12.3 7Z"/>',
+    "windows": '<path fill="currentColor" d="M3 3h8.4v8.4H3zM12.6 3H21v8.4h-8.4zM3 12.6h8.4V21H3zM12.6 12.6H21V21h-8.4z"/>',
+    "linux": '<path fill="currentColor" fill-rule="evenodd" d="M12 2.4C9.6 2.4 8.1 4.3 8.1 6.9 8.1 8.3 7.6 9.3 6.8 10.5 5.4 12.5 4.7 14.5 4.9 16.7 5.1 18.9 6.6 20.4 8.6 20.4H15.4C17.4 20.4 18.9 18.9 19.1 16.7 19.3 14.5 18.6 12.5 17.2 10.5 16.4 9.3 15.9 8.3 15.9 6.9 15.9 4.3 14.4 2.4 12 2.4Z'
+             'M12 10.9C9.9 10.9 8.5 13 8.5 15.4S9.9 19.4 12 19.4 15.5 17.8 15.5 15.4 14.1 10.9 12 10.9ZM10.6 5.4A.95 .95 0 1 0 10.6 7.3 .95 .95 0 1 0 10.6 5.4ZM13.4 5.4A.95 .95 0 1 0 13.4 7.3 .95 .95 0 1 0 13.4 5.4ZM10.7 8.3H13.3L12 9.8Z"/>'
+             '<path fill="currentColor" d="M6.2 21.6C6.2 20.6 7.6 20 9.6 20.2 10.6 20.3 10.8 21.6 9.8 21.9 8.4 22.3 6.2 22.4 6.2 21.6ZM17.8 21.6C17.8 20.6 16.4 20 14.4 20.2 13.4 20.3 13.2 21.6 14.2 21.9 15.6 22.3 17.8 22.4 17.8 21.6Z"/>',
+    "ios": '<rect x="2.5" y="3" width="12.5" height="18" rx="2" %s/><rect x="16.5" y="8" width="5.5" height="13" rx="1.4" %s/><circle cx="8.75" cy="18.3" r=".8" fill="currentColor"/>' % (LINE, LINE),
+}
+DOWNLOAD_ICONS = {
+    "dl-foss": "android", "dl-compatible": "android", "dl-compatible32": "android-go", "dl-x86": "chromebook", "dl-foss-x86": "chromebook", "dl-compatible-x86": "chromebook",
+    "dl-mac-arm64": "mac", "dl-mac-x64": "mac", "dl-windows": "windows", "dl-linux-x86_64-appimage": "linux", "dl-linux-arm64-appimage": "linux", "dl-ios": "ios",
+}
 
 
 def version():
@@ -299,7 +318,7 @@ class Site:
                 key, _, frag = url[1:].partition("#")
                 target = self.href(key, depth)
                 if target is None:
-                    if key in ("download", "phone-checker") and self.target == "app":
+                    if key == "download" and self.target == "app":
                         return label
                     self.fail(where, "unknown link @" + key)
                     return label
@@ -535,11 +554,11 @@ class Site:
             top = (
                 '<header class="top"><a class="brand" href="%sindex.html"><img src="%sassets/logo.png" width="32" height="32" alt="">AbsentMotion</a>'
                 '<nav class="main" aria-label="Main"><a href="%sindex.html"%s>Download</a><a href="%sguide.html"%s>Guide</a>'
-                '<a href="%seffects/index.html"%s>Effects</a><a href="%sphone-checker.html"%s>Phone checker</a>'
+                '<a href="%seffects/index.html"%s>Effects</a>'
                 '<a href="%sroadmap.html"%s>Roadmap</a><a href="%s" rel="noopener">Source</a></nav></header>'
             ) % (
                 base, base, base, ' aria-current="page"' if current == "download" else "", base, ' aria-current="page"' if current == "guide" else "",
-                base, ' aria-current="page"' if current == "effects" else "", base, ' aria-current="page"' if current == "phone-checker" else "",
+                base, ' aria-current="page"' if current == "effects" else "",
                 base, ' aria-current="page"' if current == "roadmap" else "", REPO)
         else:
             top = '<header class="top appbar"><nav class="main" aria-label="%s"><a href="%sindex.html">%s</a><a href="%seffects/index.html">%s</a></nav></header>' % (
@@ -548,7 +567,7 @@ class Site:
         if sidebar and site:
             side = '<input type="checkbox" id="menu" class="menu-box" aria-label="Show the page list"><label for="menu" class="menu-btn">Pages</label><nav class="side" aria-label="Pages">%s</nav>' % self.sidebar(current, depth)
         foot = (
-            '<footer><p>AbsentMotion is free and open source under the GNU General Public License v3.0. <a href="%s" rel="noopener">Source code</a> &middot; '
+            '<footer><p>AbsentMotion is free and open source under the Apache License 2.0. <a href="%s" rel="noopener">Source code</a> &middot; '
             '<a href="%s" rel="noopener">Privacy</a> &middot; <a href="%s" rel="noopener">Report a problem</a> &middot; '
             '<a href="%s" rel="noopener">Bug report form</a> &middot; <a href="%s" rel="noopener">Feature request form</a></p></footer>'
             % (REPO, SHORT["privacy-file"], SHORT["issues"], SHORT["report-form"], SHORT["feature-form"])) if site else ""
@@ -583,7 +602,7 @@ class Site:
              "applicationCategory": "MultimediaApplication", "applicationSubCategory": "Video editor",
              "operatingSystem": "Android 8 or newer, macOS 11 or newer, Windows 10 and 11, Linux",
              "softwareVersion": self.version, "downloadUrl": REPO + "/releases/latest", "image": SITE_URL + "assets/og.png",
-             "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isAccessibleForFree": True,
+             "license": "https://www.apache.org/licenses/LICENSE-2.0", "isAccessibleForFree": True,
              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}
         return "".join('<script type="application/ld+json">%s</script>' % json.dumps(d, ensure_ascii=False).replace("</", "<\\/") for d in (site, data))
 
@@ -633,10 +652,6 @@ class Site:
         elif page.kind == "effects":
             parts.append(body)
             parts.append(self.effects_index(depth))
-        elif page.kind == "checker":
-            parts.append(self.checker_box())
-            parts.append(body)
-            parts.append(self.brand_list())
         else:
             parts.append(body)
         parts.append(self.pager(page.slug, depth))
@@ -663,7 +678,7 @@ class Site:
         base = "%s/releases/download/v%s/AbsentMotion-%s-" % (REPO, v, v)
         return {"foss": base + "foss.apk", "compatible": base + "compatible.apk", "compatible32": base + "compatible-32bit.apk",
                 "foss_x86": base + "foss-x86_64.apk", "compatible_x86": base + "compatible-x86_64.apk", "sums": "%s/releases/download/v%s/SHA256SUMS.txt" % (REPO, v),
-                "mac_arm64": base + "macos-arm64.dmg", "mac_x64": base + "macos-x64.dmg", "windows": base + "windows-x64-setup.exe",
+                "mac_arm64": base + "macos-arm64.dmg", "mac_x64": base + "macos-x64.dmg", "windows": base + "windows-x64-setup.exe", "ios": base + "ios.ipa",
                 **{"linux_%s_%s" % (chip, kind): "%s/releases/download/v%s/AbsentMotion-%s-linux-%s.%s" % (REPO, cv, cv, chip, ext)
                    for chip, cv in (("x86_64", v), ("arm64", LINUX_ARM64_VERSION or v)) for kind, ext in (("deb", "deb"), ("appimage", "AppImage"), ("tar", "tar.gz"))}}
 
@@ -680,14 +695,17 @@ class Site:
     def download_all(self, depth):
         links = self.download_links()
         v = self.version
-        return (
-            '<section id="all"><h2>All downloads <span class="ver">version %s</span></h2><ul class="dl">'
+        items = (
             '<li><a id="dl-foss" class="btn" href="%s">Latest</a><div><strong>Android 13 or newer. Recommended.</strong> Every feature. '
             'Background removal uses its own offline model; this file contains no Google libraries. <code>AbsentMotion-%s-foss.apk</code></div></li>'
-            '%s</ul>'
+            '%s<li><a id="dl-ios" class="btn alt" href="%s">iPhone and iPad</a><div><strong>iOS and iPadOS 17 or newer.</strong> The same app, to sideload. <code>AbsentMotion-%s-ios.ipa</code></div></li>'
+        ) % (links["foss"], v, self.compatible_item() + self.computer_items(), links["ios"], v)
+        items = re.sub(r'<li>(?=<(?:a|span) id="([\w-]+)")', lambda m: '<li><svg class="os" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">%s</svg>' % DEVICE_ICONS[DOWNLOAD_ICONS[m.group(1)]], items)
+        return (
+            '<section id="all"><h2>All downloads <span class="ver">version %s</span></h2><ul class="dl">%s</ul>'
             '<p class="small"><a id="dl-sums" href="%s">SHA256SUMS.txt</a> has the checksum of every file. <a href="%s" rel="noopener">All releases and older versions</a> &middot; '
             '<a href="%s" rel="noopener">Source code</a></p></section>'
-        ) % (v, links["foss"], v, self.compatible_item() + self.computer_items(), links["sums"], SHORT["releases"], REPO)
+        ) % (v, items, links["sums"], SHORT["releases"], REPO)
 
     def computer_items(self):
         if tuple(int(part) for part in self.version.split(".")[:3]) < (5, 0, 0):
@@ -723,34 +741,6 @@ class Site:
                        'The Latest version built for x86_64. <code>AbsentMotion-%s-foss-x86_64.apk</code></div></li>'
                        '<li><a id="dl-compatible-x86" class="btn alt" href="%s">Compatible, Intel or AMD</a><div><strong>Chromebooks with Intel or AMD chips</strong> on Android 9 to 12. '
                        'The Compatible version built for x86_64. <code>AbsentMotion-%s-compatible-x86_64.apk</code></div></li>') % (links["foss_x86"], v, links["compatible_x86"], v)
-
-    def checker_box(self):
-        return (
-            '<section class="checker"><form id="checker-form" role="search" autocomplete="off"><label for="q">Type your phone model</label>'
-            '<input id="q" type="search" inputmode="search" placeholder="for example Galaxy S21 Ultra, Pixel 7a, Redmi Note 12 or SM-G998B" autocapitalize="off" spellcheck="false"></form>'
-            '<div id="results" class="results" aria-live="polite"><p class="muted">The check needs JavaScript. Without it, find your phone in the list of brands below, or open Settings, About phone, Android version: '
-            '13 or newer means Latest, 8 to 12 means Compatible.</p></div></section>'
-        )
-
-    def brand_list(self):
-        out = ['<section id="brands"><h2>Phones by brand</h2>']
-        extra = SITE / "data/brand_ranges.md"
-        if extra.is_file():
-            out.append(self.markdown(re.sub(r"(?m)^## ", "### ", extra.read_text()), "site/data/brand_ranges.md", 0))
-        names = {"latest": "Latest", "compatible": "Compatible", "unsupported": "Not supported"}
-        out.append("<h3>Every phone in the list</h3><p>Open a brand to see each model with the Android version it came with and the newest one it can run.</p>")
-        brands = {}
-        for d in self.devices:
-            brands.setdefault(d["brand"], []).append(d)
-        for brand in sorted(brands):
-            rows = sorted(brands[brand], key=lambda d: (-int(d.get("year") or 0), d["name"]))
-            out.append('<details class="brand"><summary>%s <span>%d phones</span></summary><div class="table-wrap"><table><thead><tr><th>Phone</th><th>Year</th><th>Android</th><th>Version</th></tr></thead><tbody>' % (escape(brand), len(rows)))
-            for d in rows:
-                out.append('<tr><td data-label="Phone">%s</td><td data-label="Year">%s</td><td data-label="Android">%s to %s</td><td data-label="Version"><span class="tier %s">%s</span></td></tr>' % (
-                    escape(d["name"]), d.get("year", ""), d.get("launchAndroid", ""), d.get("maxAndroid", ""), d["tier"], names[d["tier"]]))
-            out.append("</tbody></table></div></details>")
-        out.append("</section>")
-        return "".join(out)
 
     def effects_index(self, depth):
         site = self.target == "site"
@@ -948,6 +938,11 @@ MOVED = {"liftgammagain": "colorwheels", "splittone": "splittone", "exposure": "
 
 
 def add_moved(files, effects, site):
+    if site and "download.html" not in files and "index.html" in files:
+        page = files["index.html"].decode()
+        files["download.html"] = ('<!doctype html>\n%s<head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=./"><link rel="canonical" href="%s">'
+                                  '<meta name="robots" content="noindex"><title>Download | AbsentMotion</title></head><body><p><a href="./">Download AbsentMotion</a></p></body></html>\n'
+                                  % (re.search(r"<html[^>]*>", page).group(0), SITE_URL)).encode()
     pages = {e["id"]: e["page"] + ".html" for e in effects}
     for old, key in MOVED.items():
         new = pages[key]

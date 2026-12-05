@@ -28,7 +28,7 @@ value class Scene(val node: XmlNode) {
     val retimeIn: Int get() = node["retimeIn"]?.toIntOrNull() ?: 0
     val retimeOut: Int get() = node["retimeOut"]?.toIntOrNull() ?: 0
 
-    val layers: List<Layer> get() = node.children.filter { it.name in LAYER_TAGS }.map { Layer(it) }
+    val layers: List<Layer> get() = node.layerList()
 
     val media: List<MediaDeclaration> get() = node.children.filter { it.name == "media" }.map(::MediaDeclaration)
 
@@ -61,7 +61,7 @@ value class Scene(val node: XmlNode) {
         return Scene(node.copy(children = node.children.toMutableList().also { it.add(index, media.node) }))
     }
 
-    fun layer(id: Long): Layer? = node.children.firstOrNull { it.name in LAYER_TAGS && (it["id"]?.toLongOrNull() ?: 0L) == id }?.let { Layer(it) }
+    fun layer(id: Long): Layer? = node.layerNode(id)?.let { Layer(it) }
 
     fun layerAt(id: Long, timeMs: Int): Layer? = layer(id)?.at(timeMs, fps)
 
@@ -136,6 +136,17 @@ value class Scene(val node: XmlNode) {
         if (moved.layer(id)?.node?.get("pathLayer") == null) moved else moved.update(id) { it.copy(node = it.node.with("pathLayer", null)) }
     }
 
+    fun reorderBlock(chosen: Set<Long>, anchor: Long, index: Int): Scene {
+        val list = layers
+        val block = list.filter { it.id in chosen }
+        val at = block.indexOfFirst { it.id == anchor }
+        if (block.size < 2 || at < 0) return reorder(anchor, index)
+        val rest = list.filterNot { it.id in chosen }
+        val start = (index - at).coerceIn(0, rest.size)
+        val moved = withLayers(rest.subList(0, start) + block + rest.subList(start, rest.size))
+        return block.fold(moved) { scene, layer -> if (layer.node["pathLayer"] == null) scene else scene.update(layer.id) { it.copy(node = it.node.with("pathLayer", null)) } }
+    }
+
     fun move(id: Long, index: Int): Scene {
         val moving = layer(id) ?: return this
         val others = layers.filterNot { it.id == id }.toMutableList()
@@ -190,14 +201,20 @@ value class Scene(val node: XmlNode) {
 
     private fun identitySet(nodes: List<XmlNode>): Set<XmlNode> = java.util.Collections.newSetFromMap(java.util.IdentityHashMap<XmlNode, Boolean>(nodes.size * 2)).apply { addAll(nodes) }
 
-    fun toXml(): String = node.with("modifiedTime", "${System.currentTimeMillis()}").toXml()
+    fun toXml(): String = savedNode().toXml()
+
+    fun writeXml(out: java.io.Writer) = savedNode().writeXml(out)
+
+    internal fun savedNode(): XmlNode = node.with("modifiedTime", "${System.currentTimeMillis()}")
 
     companion object {
         val LAYER_TAGS = setOf("shape", "text", "drawing", "embedScene", "camera", "audio", "nullobj", "model", "light")
 
-        fun parse(xml: String) = Scene(XmlNode.parse(xml).withoutAnyValueLinks().uniqueIds())
+        fun parse(xml: String) = parse(xml.reader())
 
-        fun parseForEngine(xml: String): Pair<Scene, String> = XmlNode.parse(xml).withoutAnyValueLinks().let { raw ->
+        fun parse(source: java.io.Reader) = Scene(XmlNode.parse(source).withoutAnyValueLinks().withoutStrayBlends().uniqueIds())
+
+        fun parseForEngine(xml: String): Pair<Scene, String> = XmlNode.parse(xml).withoutAnyValueLinks().withoutStrayBlends().let { raw ->
             raw.uniqueIds().let { node -> Scene(node) to if (node === raw) xml else node.toXml() }
         }
 
@@ -441,3 +458,16 @@ fun formatFloats(values: FloatArray): String = values.joinToString(",") { String
 fun parseColor(text: String?): Int? = text?.removePrefix("#")?.takeIf { it.length == 8 }?.toLongOrNull(16)?.toInt()
 
 fun formatColor(argb: Int): String = String.format(Locale.US, "#%08x", argb)
+
+private val Unblended = setOf("audio", "camera", "nullobj", "light")
+
+internal fun XmlNode.withoutStrayBlends(): XmlNode {
+    var changed = false
+    val kids = children.map { child ->
+        val plain = if (child.name in Unblended && child["blending"] != null) child.with("blending", null) else child
+        val deep = if (plain.name == "embedScene" || plain.name == "scene") plain.withoutStrayBlends() else plain
+        if (deep !== child) changed = true
+        deep
+    }
+    return if (changed) copy(children = kids) else this
+}

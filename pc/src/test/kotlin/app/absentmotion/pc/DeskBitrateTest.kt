@@ -5,6 +5,7 @@ import app.absentmotion.Judge
 import app.absentmotion.engine.EngineThread
 import app.absentmotion.export.Codec
 import app.absentmotion.export.Container
+import app.absentmotion.export.DeskEncoders
 import app.absentmotion.export.ExportDebug
 import app.absentmotion.export.ExportSettings
 import app.absentmotion.export.exportSize
@@ -84,7 +85,7 @@ class DeskBitrateTest {
             val out = dir.resolve("$name.${s.container.ext}")
             ExportDebug.refuseHardware = software
             try {
-                RandomAccessFile(out, "rw").use { exportVideo(engine, scene, scene.toXml(), s, it.fd, null) {} }
+                RandomAccessFile(out, "rw").use { exportVideo(engine, scene, s, it.fd, null) {} }
             } finally {
                 ExportDebug.refuseHardware = false
             }
@@ -99,8 +100,10 @@ class DeskBitrateTest {
         try {
             for (rate in listOf(1_000_000, 2_000_000, 4_000_000)) check("H264-exact-${rate / 1000}k", ExportSettings(720, 30, Codec.H264, bitrate = rate))
             for (quality in listOf(0f, 0.5f, 0.8f)) check("H264-quality-$quality", ExportSettings(720, 30, Codec.H264, quality = quality))
-            check("Hevc-exact-2000k", ExportSettings(720, 30, Codec.Hevc, bitrate = 2_000_000))
-            check("Hevc-quality-0.5", ExportSettings(720, 30, Codec.Hevc, quality = 0.5f))
+            if (DeskEncoders.video(Codec.Hevc).any { DeskEncoders.works(it, ExportSettings(720, 30, Codec.Hevc), 1280, 720) }) {
+                check("Hevc-exact-2000k", ExportSettings(720, 30, Codec.Hevc, bitrate = 2_000_000))
+                check("Hevc-quality-0.5", ExportSettings(720, 30, Codec.Hevc, quality = 0.5f))
+            }
             check("H264-software-exact-2000k", ExportSettings(720, 30, Codec.H264, bitrate = 2_000_000), software = true)
             check("H264-software-quality-0.5", ExportSettings(720, 30, Codec.H264, quality = 0.5f), software = true)
             check("Vp9-quality-0.5", ExportSettings(720, 30, Codec.Vp9, quality = 0.5f, container = Container.WebM))

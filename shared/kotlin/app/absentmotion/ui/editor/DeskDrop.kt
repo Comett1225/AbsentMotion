@@ -1,6 +1,7 @@
 package app.absentmotion.ui.editor
 
 import androidx.compose.runtime.getValue
+import app.absentmotion.globalState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
@@ -18,14 +19,14 @@ import androidx.compose.ui.input.key.key
 class DropItem(val label: String, val add: () -> Unit)
 
 object DeskDrop {
-    var item by mutableStateOf<DropItem?>(null)
-    var at by mutableStateOf(Offset.Unspecified)
-    var outside by mutableStateOf(false)
+    var item by globalState { mutableStateOf<DropItem?>(null) }
+    var at by globalState { mutableStateOf(Offset.Unspecified) }
+    var outside by globalState { mutableStateOf(false) }
     var library = Rect.Zero
     var removeHovered: (() -> Unit)? = null
     var browserKey: ((androidx.compose.ui.input.key.KeyEvent) -> Boolean)? = null
     var panelKey: ((Boolean) -> Unit)? = null
-    val keyNames = androidx.compose.runtime.mutableStateMapOf<String, String>()
+    val keyNames = globalState { androidx.compose.runtime.mutableStateMapOf<String, String>() }
     var panelChord: (androidx.compose.ui.input.key.KeyEvent) -> Boolean? = { event ->
         val key = event.key
         if ((event.isCtrlPressed || event.isMetaPressed) && !event.isAltPressed && (key == Key.One || key == Key.Two)) key == Key.One else null

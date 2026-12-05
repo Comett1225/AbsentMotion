@@ -59,8 +59,6 @@ jobs:
           echo 'org.gradle.java.home=/usr/lib/jvm/java-21-openjdk-amd64' >> gradle.properties
       - name: Build Skia
         run: tools/build_skia.sh
-      - name: Build FFamp's Xvid library
-        run: third_party/FFamp/third_party/build_android.sh build/ffamp-android
       - name: Build the foss APK
         run: ./gradlew :app:assembleFossRelease --no-daemon
       - name: Check unsigned APK packaging
@@ -111,8 +109,6 @@ jobs:
         run: |
           tools/build_skia.sh compat
           tools/build_skia.sh compat32
-      - name: Build FFamp's Xvid library
-        run: third_party/FFamp/third_party/build_android.sh build/ffamp-android
       - name: Build the compat APKs
         run: ./gradlew :app:assembleCompatRelease :app:assembleCompat32Release --no-daemon
       - name: Check unsigned APK packaging

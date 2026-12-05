@@ -1,6 +1,7 @@
 package app.absentmotion.export
 
 import android.content.Context
+import app.absentmotion.globalState
 import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -19,12 +20,12 @@ class ExportFinish(val ok: Boolean?, val files: List<Uri>, val where: String, va
 
 object DeskExports {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
-    var fraction by mutableFloatStateOf(0f)
-    var running by mutableStateOf(false)
+    var fraction by globalState { mutableFloatStateOf(0f) }
+    var running by globalState { mutableStateOf(false) }
         internal set
-    var title by mutableStateOf(R.string.export_running)
+    var title by globalState { mutableStateOf(R.string.export_running) }
         internal set
-    var finish by mutableStateOf<ExportFinish?>(null)
+    var finish by globalState { mutableStateOf<ExportFinish?>(null) }
         internal set
     private var own: EngineThread? = null
     private var saved: ExportResult? = null

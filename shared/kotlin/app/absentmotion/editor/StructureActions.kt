@@ -1,6 +1,7 @@
 package app.absentmotion.editor
 
 import app.absentmotion.i18n.UiText
+import app.absentmotion.globalState
 
 import app.absentmotion.R
 import app.absentmotion.i18n.AppText
@@ -59,8 +60,8 @@ import app.absentmotion.model.finiteFloat
 import app.absentmotion.model.valueAt
 
 object MultiSelect {
-    var active by mutableStateOf(false)
-    private var chosen by mutableStateOf(setOf<Long>())
+    var active by globalState { mutableStateOf(false) }
+    private var chosen by globalState { mutableStateOf(setOf<Long>()) }
     var revision = 0L
         private set
     var ids: Set<Long>
@@ -190,7 +191,8 @@ internal fun Scene.grouped(ids: Set<Long>, blend: String?, id: Long, label: Stri
     val chosen = list.filter { it.id in ids && it.kind != "camera" }.map { it.id }.toSet()
     if (chosen.isEmpty()) return this
     fun baseOf(i: Int) = list[(i - 1 downTo 0).first { !list.isMask(it) }].id
-    val masked = if (blend != null && chosen.size > 1) list.last { it.id in chosen }.id else null
+    val visual = list.filter { it.id in chosen && it.canAnimate }
+    val masked = if (blend != null && visual.size > 1) visual.last().id else null
     val inside = chosen + list.indices.filter { i -> list.isMask(i) && list[i].kind != "camera" && baseOf(i) in chosen && baseOf(i) != masked }.map { list[it].id }
     val stranded = list.indices.filter { i -> list[i].id in inside && list.isMask(i) && baseOf(i) !in inside }
         .map { list[it].id }.toSet()
@@ -200,10 +202,9 @@ internal fun Scene.grouped(ids: Set<Long>, blend: String?, id: Long, label: Stri
     val start = members.minOf { it.startTime }
     val end = members.maxOf { it.endTime }
     val top = members.last().id
-    val blended = members.last { it.id in chosen }.id
     val nested = members.map { layer ->
         val shifted = layer.movedTo(layer.startTime - start).let { if (it.id in stranded) it.copy(node = it.node.with("clippingMask", null)) else it }
-        (if (layer.id == blended && blend != null && chosen.size > 1) shifted.withBlend(blend) else shifted).node
+        (if (blend != null && layer.id == masked) shifted.withBlend(blend) else shifted).node
     }
     val attrs = linkedMapOf("id" to "$id", "label" to label, "startTime" to "$start", "endTime" to "$end")
     if (top in stranded) attrs["clippingMask"] = "true"
@@ -594,7 +595,8 @@ internal fun Scene.withPastedStyle(ids: List<Long>, timeMs: Int, from: Layer, me
         val target = scene.layer(id) ?: continue
         val own = MotionSlot.entries.mapNotNull { slot -> target.motion(slot)?.let { slot to it } }
         val keepFade = StylePart.Motions !in parts && own.any { it.second.transition }
-        val refade = StylePart.Blending in parts && StylePart.Motions !in parts && own.isNotEmpty() && !keepFade
+        val pasteBlend = StylePart.Blending in parts && target.canAnimate && from.canAnimate
+        val refade = pasteBlend && StylePart.Motions !in parts && own.isNotEmpty() && !keepFade
         val moved = StylePart.Transform in parts && target.kind != "audio" && from.kind != "audio" && (target.kind == from.kind || target.canAnimate && from.canAnimate)
         scene = scene.update(id, timeMs) { l ->
             var node = l.node
@@ -611,7 +613,7 @@ internal fun Scene.withPastedStyle(ids: List<Long>, timeMs: Int, from: Layer, me
                 val pasted = bare.node.child("transform") ?: XmlNode("transform")
                 node = node.withChild("transform", pasted.copy(children = pasted.children.filterNot { it.name == "opacity" } + listOfNotNull(mine?.child("opacity"))))
             }
-            if (StylePart.Blending in parts) {
+            if (pasteBlend) {
                 take(emptyList(), listOf("blending"))
                 val opacity = bare.node.child("transform")?.child("opacity")
                 if (!keepFade) node = node.withChild("transform", (node.child("transform") ?: XmlNode("transform")).withChild("opacity", opacity))

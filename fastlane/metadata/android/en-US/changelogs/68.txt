@@ -1,0 +1,6 @@
+AbsentMotion on iPhone and iPad (sideload .ipa).
+Custom tools from the Community, signed by AbsentMotion.
+Drawing top row: Undo, Redo, Eyedropper, Layers, Mask Brush.
+Brush library with Photoshop, Procreate, Krita, GIMP and MyPaint import.
+Own H.264 encoder; graphics card export first; Apache 2.0 licence.
+Fixes for big SVG projects, nested exports and drawing gaps.

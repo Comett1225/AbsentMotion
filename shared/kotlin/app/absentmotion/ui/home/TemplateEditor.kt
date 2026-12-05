@@ -1,6 +1,7 @@
 package app.absentmotion.ui.home
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import app.absentmotion.globalState
 import app.absentmotion.ui.theme.pressShape
 import app.absentmotion.model.finiteDouble
 import app.absentmotion.i18n.Ltr
@@ -105,7 +106,7 @@ private const val ReplaceHint = 1
 private const val ScaleHint = 2
 
 object EmbedRequest {
-    var templateId by mutableStateOf<String?>(null)
+    var templateId by globalState { mutableStateOf<String?>(null) }
 }
 
 private fun layersOf(scene: XmlNode, offset: Int = 0): Sequence<Pair<XmlNode, Int>> = scene.children.asSequence().filter { it.name in Scene.LAYER_TAGS }

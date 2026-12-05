@@ -115,7 +115,7 @@ absent::EncodeSpec SpecOf(const std::string& codec, int width, int height, int f
 
 bool SoftwareBackend(const char* name) {
     const std::string backend = name ? name : "";
-    return backend == "x264" || backend == "x265" || backend == "svt-av1" || backend == "libvpx" || backend == "openapv";
+    return backend == "ffamp-h264" || backend == "svt-av1" || backend == "libvpx" || backend == "openapv";
 }
 
 bool ListedSoftware(uint32_t codec) {
@@ -381,11 +381,7 @@ JNIEXPORT jstring JNICALL JNI(openProblem)(JNIEnv* e, jobject, jstring path) {
 }
 
 JNIEXPORT jboolean JNICALL JNI(divxDecoder)(JNIEnv*, jobject) {
-#ifdef ABSENT_XVID
     return JNI_TRUE;
-#else
-    return JNI_FALSE;
-#endif
 }
 
 JNIEXPORT jstring JNICALL JNI(encoders)(JNIEnv* e, jobject) {

@@ -9,7 +9,9 @@ import app.absentmotion.platform.Context
 import org.json.JSONObject
 import java.io.File
 
-class Theme(val name: String?, val palette: Palette)
+class Theme(val name: String?, val palette: Palette, val devices: Map<String, Map<String, Color>> = emptyMap()) {
+    fun paletteFor(device: String): Palette = devices[device]?.let { Palette.from(it, palette) } ?: palette
+}
 
 class ThemeError(val text: UiText) : IllegalArgumentException(text.toString())
 
@@ -24,14 +26,20 @@ object ThemeFile {
 
     fun parse(text: String): Theme {
         val json = try { JSONObject(text.removePrefix("\uFEFF")) } catch (e: Exception) { throw ThemeError(txt(R.string.settings_theme_not_theme_file)) } catch (e: StackOverflowError) { throw ThemeError(txt(R.string.settings_theme_not_theme_file)) }
+        val colours = colours(json)
+        val devices = Themes.DEVICES.mapNotNull { device -> (json.opt(device) as? JSONObject)?.let { device to colours(it) } }.toMap().filterValues { it.isNotEmpty() }
+        if (colours.isEmpty() && devices.isEmpty()) throw ThemeError(txt(R.string.theme_error_no_colours))
+        val name = (json.opt("name") as? String)?.trim()?.take(MAX_NAME)?.ifEmpty { null }
+        return Theme(name, Palette.from(colours), devices)
+    }
+
+    private fun colours(json: JSONObject): Map<String, Color> {
         val colours = HashMap<String, Color>()
         for (key in Palette.Names) {
             if (!json.has(key)) continue
             colours[key] = (json.get(key) as? String)?.let(::parseColour) ?: throw ThemeError(txt(R.string.theme_error_bad_colour, key))
         }
-        if (colours.isEmpty()) throw ThemeError(txt(R.string.theme_error_no_colours))
-        val name = (json.opt("name") as? String)?.trim()?.take(MAX_NAME)?.ifEmpty { null }
-        return Theme(name, Palette.from(colours))
+        return colours
     }
 
     private const val MAX_NAME = 40
@@ -42,6 +50,12 @@ object Themes {
     const val SYSTEM = "system"
     val DEFAULT = Palette.BuiltIn.first().first
     const val MAX_BYTES = 64 * 1024
+    val DEVICES = listOf("phone", "tablet", "computer")
+
+    @Volatile var device: String = "phone"
+
+    fun deviceFor(desktop: Boolean, smallestWidthDp: Int): String =
+        if (desktop) "computer" else if (app.absentmotion.ui.editor.isTablet(smallestWidthDp)) "tablet" else "phone"
 
     private fun customFile(context: Context) = File(context.filesDir, "themes/custom.json")
 
@@ -54,8 +68,8 @@ object Themes {
     fun palette(context: Context, id: String, systemDark: Boolean = false): Palette = palette(context, resolve(id, systemDark))
 
     private fun palette(context: Context, id: String): Palette =
-        if (id == CUSTOM) custom(context)?.palette ?: Palette.AbsentMotion
-        else Palette.BuiltIn.firstOrNull { it.first == id }?.second ?: Palette.AbsentMotion
+        if (id == CUSTOM) custom(context)?.paletteFor(device) ?: Palette.AbsentMotion
+        else Palette.BuiltIn.firstOrNull { it.first == id }?.let { (name, base) -> Palette.BuiltInDevices[name]?.get(device)?.let { Palette.from(it, base) } ?: base } ?: Palette.AbsentMotion
 
     fun import(context: Context, text: String): Theme {
         val theme = ThemeFile.parse(text)

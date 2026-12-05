@@ -330,7 +330,7 @@ internal fun mixStreams(
             if (!span.inMedia) { source.restart(); continue }
             if (source.mix(dst, span.from, span.to, span.pos, span.step, span.g0, span.g1, quality, span.clipMs0, dt, span.lengthMs, waitUntil, if (clip.keepPitch) 1000.0 / rate else 0.0)) rendered = true
         }
-        rack.finish(clip, out, frames, rendered)
+        rack.finish(clip, out, frames, rendered, t0)
     }
     rack.sweep()
 }

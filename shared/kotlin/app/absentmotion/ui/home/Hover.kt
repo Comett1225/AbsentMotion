@@ -1,6 +1,7 @@
 package app.absentmotion.ui.home
 
 import androidx.compose.foundation.hoverable
+import app.absentmotion.globalState
 import app.absentmotion.ui.adaptive.deskLayout
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -35,7 +36,7 @@ internal fun Modifier.hoverFill(radius: Dp = 0.dp, color: Color = Am.PressHome):
 internal fun Modifier.deskPress(radius: Dp = 0.dp): Modifier = this.hoverFill(radius).handCursor()
 
 internal object DeskModals {
-    var open by mutableIntStateOf(0)
-    var fade by mutableFloatStateOf(0f)
+    var open by globalState { mutableIntStateOf(0) }
+    var fade by globalState { mutableFloatStateOf(0f) }
     const val ScrimAlpha = 0.45f
 }

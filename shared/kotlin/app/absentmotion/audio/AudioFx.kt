@@ -4,6 +4,8 @@ import androidx.annotation.StringRes
 import app.absentmotion.R
 import app.absentmotion.model.Layer
 import app.absentmotion.model.XmlNode
+import app.absentmotion.model.isKeyframed
+import app.absentmotion.model.valueAt
 import java.math.BigDecimal
 import java.math.MathContext
 import kotlin.math.abs
@@ -181,6 +183,21 @@ private fun AudioFx.voiceUnits(): List<FxUnit> {
 }
 
 fun List<AudioFx>.fits(kind: FxKind): Boolean = sumOf { it.kind?.units ?: 0 } + kind.units <= MAX_AUDIO_FX
+
+fun AudioFx.keyed(param: FxParam): XmlNode? = node.child(param.key)?.takeIf { it.isKeyframed }
+
+fun AudioFx.at(param: FxParam, t: Float): Float =
+    keyed(param)?.valueAt(t)?.toFloatOrNull()?.takeIf { it.isFinite() }?.coerceIn(param.min, param.max) ?: this[param]
+
+val AudioFx.animated: Boolean get() = kind?.params?.any { keyed(it) != null } == true
+
+fun AudioFx.frozenAt(t: Float): AudioFx = kind?.params?.fold(this) { fx, p -> if (fx.keyed(p) == null) fx else fx.with(p, fx.at(p, t)) } ?: this
+
+internal fun List<AudioFx>.specAt(t: Float): FxSpec? = map { it.frozenAt(t) }.spec()
+
+fun audioFxRef(index: Int, param: FxParam) = app.absentmotion.model.PropRef(app.absentmotion.model.PropRef.Kind.Child, "$AUDIO_FX_TAG/$FX_TAG[$index]/${param.key}")
+
+fun audioFxNumber(value: Float): String = number(value)
 
 internal fun List<AudioFx>.spec(): FxSpec? {
     val units = mapNotNull { fx -> fx.kind?.let(fx::units) }.flatten().take(MAX_AUDIO_FX)

@@ -96,24 +96,12 @@ figcaption{font-size:.9rem;color:var(--mid);margin-top:.4rem}
 @media (min-width:640px){.rec{min-height:16rem}}
 .ver{font-size:.9rem;color:var(--mid);font-weight:400}
 .dl{list-style:none;padding:0}
-.dl li{display:grid;grid-template-columns:12.5rem 1fr;grid-gap:1.1rem;gap:1.1rem;align-items:center;margin:0;padding:.9rem 0;border-bottom:1px solid var(--line)}
+.dl li{display:grid;grid-template-columns:1.75rem 12.5rem 1fr;grid-gap:1.1rem;gap:1.1rem;align-items:center;margin:0;padding:.9rem 0;border-bottom:1px solid var(--line)}
 .dl li:last-child{border-bottom:0}
+.dl .os{display:block;width:1.75rem;height:1.75rem;color:var(--ink)}
 .dl .btn{width:100%;min-height:3.2rem;padding:.55rem .9rem;font-size:.95rem}
-@media (max-width:640px){.dl li{grid-template-columns:1fr;gap:.6rem}}
+@media (max-width:640px){.dl li{grid-template-columns:1.75rem 1fr;gap:.6rem .8rem}.dl li>div{grid-column:2}}
 .dl code{display:inline-block;margin-top:.35rem;font-size:.85em;overflow-wrap:break-word;overflow-wrap:anywhere}
-.checker label{display:block;font-weight:700;margin-bottom:.4rem}
-.checker input{width:100%;padding:.8rem 1rem;font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:.7rem}
-.results{min-height:9rem;margin-top:1rem}
-.card{margin:.8rem 0;padding:1rem 1.1rem;background:var(--panel);border:1px solid var(--line);border-radius:.9rem;box-shadow:var(--shadow)}
-.card h3{margin:0 0 .3rem;font-size:1.15rem}
-.card p{margin:.4rem 0}
-.tier{display:inline-block;padding:.05rem .6rem;border-radius:1rem;border:1px solid currentColor;font-size:.85rem;font-weight:700;white-space:nowrap}
-.tier.latest{color:var(--ok)}
-.tier.compatible{color:var(--warn)}
-.tier.unsupported{color:var(--bad)}
-details.brand{margin:.4rem 0;padding:.3rem 1rem;background:var(--panel);border:1px solid var(--line);border-radius:.7rem}
-details.brand summary{cursor:pointer;font-weight:700;padding:.4rem 0}
-details.brand summary span{color:var(--mid);font-weight:400;font-size:.9rem}
 .fx-tools{position:-webkit-sticky;position:sticky;top:3.4rem;z-index:3;padding:.6rem 0;background:var(--bg)}
 .fx-tools input{width:100%;padding:.7rem 1rem;font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:.7rem}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 0}

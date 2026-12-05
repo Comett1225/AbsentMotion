@@ -127,7 +127,7 @@ data class EffectCatalog(
                 runCatching { EffectDefinition.parse(JSONObject(text("$key.json"))) }.getOrNull()
             }
             val releases = runCatching { JSONArray(text("releases.json")).let { a -> List(a.length()) { a.getString(it) } } }.getOrDefault(emptyList())
-            val catalog = EffectCatalog(definitions, open = open, newest = newestLine(releases + definitions.mapNotNull { it.since }))
+            val catalog = EffectCatalog(definitions, open = open, newest = (definitions.mapNotNull { it.since } + definitions.flatMap { it.shortcuts }.mapNotNull { it.since }).let { since -> newestLine(releases + since, since) })
             if (language == "en") catalog else runCatching { catalog.translated(JSONObject(text("i18n/$language.json"))) }.getOrDefault(catalog)
         }.getOrElse { EffectCatalog(message = "The effects could not be loaded") }
     }
@@ -178,8 +178,8 @@ internal fun searchRank(query: String, name: String): Int {
     }
 }
 
-internal fun newestLine(versions: List<String>): Set<String> {
+internal fun newestLine(versions: List<String>, within: List<String> = versions): Set<String> {
     fun line(version: String) = version.split('.').let { (it.getOrNull(0)?.toIntOrNull() ?: -1) to (it.getOrNull(1)?.toIntOrNull() ?: 0) }
-    val top = versions.map(::line).maxWithOrNull(compareBy({ it.first }, { it.second })) ?: return emptySet()
+    val top = within.map(::line).maxWithOrNull(compareBy({ it.first }, { it.second })) ?: return emptySet()
     return versions.filterTo(HashSet()) { line(it) == top }
 }

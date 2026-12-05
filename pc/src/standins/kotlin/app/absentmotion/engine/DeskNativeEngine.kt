@@ -18,6 +18,13 @@ class NativeEngine(backend: Backend = Backend.GANESH, processor: Boolean = false
         require(error == null) { error ?: "Invalid scene" }
     }
 
+    internal fun setScene(node: app.absentmotion.model.XmlNode, cache: java.io.File?, keepHeld: Boolean = false) {
+        node.smallSceneBytes()?.let { bytes -> DesktopNative.setScene(handle, String(bytes, Charsets.UTF_8), keepHeld)?.let { throw IllegalArgumentException(it) }; return }
+        node.withSceneFile(cache) { file ->
+            DesktopNative.setSceneFile(handle, file.absolutePath, keepHeld)?.let { throw IllegalArgumentException(it) }
+        }
+    }
+
     fun loadEffect(xml: String): String = DesktopNative.loadEffect(handle, xml)
 
     fun setPicture(uri: String, bitmap: Bitmap?, layerId: Long = 0): Boolean {

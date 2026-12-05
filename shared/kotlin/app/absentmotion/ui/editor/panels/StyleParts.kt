@@ -74,11 +74,16 @@ internal fun EditorState.askNumber(label: String, value: Float, unit: String = "
     keypad = KeypadRequest(listOf(KeypadField(label, value, unit, min, max)), 0, confirm) { onDone(it[0]) }
 }
 
+object NativeSwitch {
+    var draw: (@Composable (on: Boolean, enabled: Boolean, tint: Color, modifier: Modifier, onChange: (Boolean) -> Unit) -> Boolean)? = null
+}
+
 @Composable
 internal fun ThinSwitch(
     on: Boolean, modifier: Modifier = Modifier, enabled: Boolean = true,
     offTrack: Color = Am.Well, onTrack: Color = Am.AccentDeep, onThumb: Color = Am.AccentLit, onChange: (Boolean) -> Unit,
 ) {
+    if (NativeSwitch.draw?.invoke(on, enabled, onThumb, modifier, onChange) == true) return
     val thumbX by animateDpAsState(if (on) 19.5.dp else 3.5.dp, Motion.fast(), label = "switch thumb")
     val press = remember { MutableInteractionSource() }
     Box(modifier.size(47.dp, 27.dp).toggleable(value = on, interactionSource = press, indication = null, enabled = enabled, role = Role.Switch, onValueChange = onChange)) {

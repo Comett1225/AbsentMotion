@@ -9,6 +9,7 @@
 #include <vulkan/vulkan.h>
 
 #include <algorithm>
+#include <fstream>
 #include <string>
 #include <vector>
 
@@ -100,6 +101,15 @@ JNIEXPORT jstring JNICALL JNI_FN(nativeSetScene)(JNIEnv* env, jclass, jlong engi
     env->GetByteArrayRegion(xml, 0, (jsize)text.size(), reinterpret_cast<jbyte*>(text.data()));
     std::string error;
     return engineOf(engine)->setScene(text, &error, keepHeld) ? nullptr : env->NewStringUTF(error.c_str());
+}
+
+JNIEXPORT jstring JNICALL JNI_FN(nativeSetSceneFile)(JNIEnv* env, jclass, jlong engine, jbyteArray path, jboolean keepHeld) {
+    std::string filename((size_t)env->GetArrayLength(path), '\0');
+    env->GetByteArrayRegion(path, 0, (jsize)filename.size(), reinterpret_cast<jbyte*>(filename.data()));
+    if (env->ExceptionCheck()) return nullptr;
+    std::ifstream source(filename, std::ios::binary);
+    std::string error;
+    return engineOf(engine)->setScene(source, &error, keepHeld) ? nullptr : env->NewStringUTF(error.c_str());
 }
 
 JNIEXPORT jstring JNICALL JNI_FN(nativeLoadEffect)(JNIEnv* env, jclass, jlong engine, jbyteArray xml) {
@@ -281,7 +291,9 @@ JNIEXPORT jintArray JNICALL JNI_FN(nativeFrameDebug)(JNIEnv* env, jclass, jint p
 }
 
 JNIEXPORT jfloatArray JNICALL JNI_FN(nativeEase)(JNIEnv* env, jclass, jstring easing, jfloatArray us) {
+    if (!easing) return nullptr;
     const char* text = env->GetStringUTFChars(easing, nullptr);
+    if (!text) return nullptr;
     const am::Easing e = am::ParseEasing(text);
     env->ReleaseStringUTFChars(easing, text);
     const jsize n = env->GetArrayLength(us);

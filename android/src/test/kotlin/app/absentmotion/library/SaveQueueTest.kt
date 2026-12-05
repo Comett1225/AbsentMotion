@@ -25,7 +25,7 @@ class SaveQueueTest {
     @Test fun manyQuickEditsBecomeOneWriteOfTheLatest() {
         val written = Collections.synchronizedList(ArrayList<String>())
         val wrote = CountDownLatch(1)
-        val queue = SaveQueue(executor, 50, { written += it; wrote.countDown() })
+        val queue = SaveQueue<String>(executor, 50, { written += it; wrote.countDown() })
         val release = CountDownLatch(1)
         executor.submit { release.await() }
         repeat(20) { queue.submit("v$it") }
@@ -38,7 +38,7 @@ class SaveQueueTest {
 
     @Test fun flushWritesAtOnceAndOnlyOnce() {
         val written = Collections.synchronizedList(ArrayList<String>())
-        val queue = SaveQueue(executor, 60_000, { written += it })
+        val queue = SaveQueue<String>(executor, 60_000, { written += it })
         queue.submit("a")
         queue.submit("b")
         queue.flush().get(5, TimeUnit.SECONDS)
@@ -51,7 +51,7 @@ class SaveQueueTest {
         var broken = true
         val written = ArrayList<String>()
         var reports = 0
-        val queue = SaveQueue(executor, 60_000, { if (broken) throw IOException("disk full") else written += it }, { reports++ })
+        val queue = SaveQueue<String>(executor, 60_000, { if (broken) throw IOException("disk full") else written += it }, { reports++ })
         queue.submit("a")
         queue.flush().get(5, TimeUnit.SECONDS)
         queue.flush().get(5, TimeUnit.SECONDS)
@@ -73,7 +73,7 @@ class SaveQueueTest {
         var broken = true
         val written = ArrayList<String>()
         var reports = 0
-        val queue = SaveQueue(executor, 60_000, { if (broken) throw OutOfMemoryError("no room") else written += it }, { reports++ })
+        val queue = SaveQueue<String>(executor, 60_000, { if (broken) throw OutOfMemoryError("no room") else written += it }, { reports++ })
         queue.submit("a")
         queue.flush().get(5, TimeUnit.SECONDS)
         assertEquals(1, reports)
@@ -89,7 +89,7 @@ class SaveQueueTest {
         val release = CountDownLatch(1)
         var broken = true
         val written = ArrayList<String>()
-        val queue = SaveQueue(executor, 0, {
+        val queue = SaveQueue<String>(executor, 0, {
             if (broken) {
                 entered.countDown()
                 check(release.await(5, TimeUnit.SECONDS))

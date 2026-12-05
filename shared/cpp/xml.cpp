@@ -1,6 +1,6 @@
 #include "xml.h"
 
-#include <cstring>
+#include <array>
 
 #include "expat.h"
 
@@ -37,6 +37,7 @@ struct Builder {
     std::unique_ptr<XmlNode> root;
     std::vector<XmlNode*> stack;
     XML_Parser parser = nullptr;
+    const XmlChild* onChild = nullptr;
 };
 
 void XMLCALL OnStart(void* user, const XML_Char* name, const XML_Char** attrs) {
@@ -55,29 +56,58 @@ void XMLCALL OnStart(void* user, const XML_Char* name, const XML_Char** attrs) {
 
 void XMLCALL OnText(void* user, const XML_Char* text, int length) {
     auto* b = static_cast<Builder*>(user);
-    if (!b->stack.empty()) b->stack.back()->text.append(text, length);
+    if (!b->stack.empty() && (!b->onChild || b->stack.size() > 1)) b->stack.back()->text.append(text, length);
 }
 
 void XMLCALL OnEnd(void* user, const XML_Char*) {
     auto* b = static_cast<Builder*>(user);
+    if (b->stack.size() == 2 && b->onChild) {
+        (*b->onChild)(*b->root, *b->stack.back());
+        b->root->children.pop_back();
+    }
     if (!b->stack.empty()) b->stack.pop_back();
 }
-}
 
-std::unique_ptr<XmlNode> ParseXml(const std::string& text, std::string* error) {
+template <typename Feed>
+std::unique_ptr<XmlNode> Parse(Feed feed, std::string* error, const XmlChild* onChild = nullptr) {
     Builder builder;
+    builder.onChild = onChild;
     XML_Parser parser = XML_ParserCreate(nullptr);
+    if (!parser) {
+        if (error) *error = "could not allocate XML parser";
+        return nullptr;
+    }
     builder.parser = parser;
     XML_SetUserData(parser, &builder);
     XML_SetElementHandler(parser, OnStart, OnEnd);
     XML_SetCharacterDataHandler(parser, OnText);
-    const bool ok = XML_Parse(parser, text.data(), (int)text.size(), XML_TRUE) != XML_STATUS_ERROR;
-    if (!ok && error) {
-        *error = std::string(XML_ErrorString(XML_GetErrorCode(parser))) + " at line " +
+    const bool ok = feed(parser);
+    if (!ok && error && error->empty()) {
+        const char* reason = XML_ErrorString(XML_GetErrorCode(parser));
+        *error = std::string(reason ? reason : "could not read XML") + " at line " +
                  std::to_string(XML_GetCurrentLineNumber(parser));
     }
     XML_ParserFree(parser);
     return ok ? std::move(builder.root) : nullptr;
+}
+}
+
+std::unique_ptr<XmlNode> ParseXml(const std::string& text, std::string* error) {
+    return Parse([&](XML_Parser parser) {
+        return XML_Parse(parser, text.data(), (int)text.size(), XML_TRUE) == XML_STATUS_OK;
+    }, error);
+}
+
+std::unique_ptr<XmlNode> ParseXml(std::istream& source, std::string* error, const XmlChild& onChild) {
+    return Parse([&](XML_Parser parser) {
+        std::array<char, 16384> chunk;
+        do {
+            source.read(chunk.data(), chunk.size());
+            if (source.bad() || (source.fail() && !source.eof())) return false;
+            if (XML_Parse(parser, chunk.data(), (int)source.gcount(), source.eof()) != XML_STATUS_OK) return false;
+        } while (!source.eof());
+        return true;
+    }, error, &onChild);
 }
 
 }

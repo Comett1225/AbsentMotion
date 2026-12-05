@@ -277,7 +277,7 @@ fun HomeScreen(
         scrimColor = Color.Black.copy(alpha = 0.94f),
         gesturesEnabled = drawer.isOpen,
     ) {
-        Box(Modifier.fillMaxSize().background(Am.HomeBg).swipeOpens(page != 3 && !creating && !settingsOpen, rtl) { scope.launch { drawer.open() } }) {
+        Box(Modifier.fillMaxSize().background(Am.HomeBg).toolBackdrop().swipeOpens(page != 3 && !creating && !settingsOpen, rtl) { scope.launch { drawer.open() } }) {
             Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.captionBar))) {
                 val picked = shown.filter { it.id in chosen }
                 if (chosen.isNotEmpty() && page == 0) SelectionBar(
@@ -554,8 +554,8 @@ private fun ProjectsPane(
                 Spacer(Modifier.height(13.dp))
                 ListHeader(if (tab == 0) stringResource(R.string.home_your_projects) else null, byName) { settings.sortBy = if (it) "name" else "date" }
             }
-            if (settings.xmlUpload) HomeImportRow(
-                tab == 1, onUpload, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp).then(if (wide) WideCard else Modifier),
+            if (settings.xmlUpload || (tab == 0 && onImportLink != null)) HomeImportRow(
+                tab == 1, onUpload.takeIf { settings.xmlUpload }, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp).then(if (wide) WideCard else Modifier), onImportLink,
             )
             if (shown.isNotEmpty()) {
                 if (wide) ProjectGrid(rows, gridState, card) else LazyColumn(
@@ -705,14 +705,6 @@ private fun Chips(tab: Int, onTab: (Int) -> Unit, crisp: Boolean, onImportLink: 
     ) {
         Chip(stringResource(R.string.home_tab_projects), tab == 0, crisp) { onTab(0) }
         Chip(stringResource(R.string.home_tab_assets), tab == 1, crisp) { onTab(1) }
-        if (tab == 0 && onImportLink != null) {
-            Spacer(Modifier.weight(1f))
-            val label = stringResource(R.string.project_link_import)
-            Box(Modifier.size(44.dp).clip(CircleShape).clickable(onClick = onImportLink), contentAlignment = Alignment.Center) {
-                Icon(HomeIcons.Link, label, Modifier.size(24.dp), tint = Am.Navy)
-                HoldName(label)
-            }
-        }
     }
 }
 

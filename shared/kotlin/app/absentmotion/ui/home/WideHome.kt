@@ -59,7 +59,7 @@ internal fun DialogPill(text: String, modifier: Modifier = Modifier, primary: Bo
 @Composable
 internal fun ProjectGrid(rows: List<ListRow>, state: androidx.compose.foundation.lazy.grid.LazyGridState, card: @Composable (ProjectInfo, Int, Modifier) -> Unit) {
     LazyVerticalGrid(
-        if (app.absentmotion.ui.editor.LocalTablet.current && !app.absentmotion.ui.adaptive.deskLayout) GridCells.Fixed(1) else GridCells.Adaptive(340.dp), Modifier.fillMaxSize(), state,
+        if (app.absentmotion.ui.editor.LocalTablet.current && !app.absentmotion.ui.adaptive.deskLayout) GridCells.Adaptive(520.dp) else GridCells.Adaptive(340.dp), Modifier.fillMaxSize(), state,
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 28.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {

@@ -6,6 +6,56 @@ All notable changes to AbsentMotion are listed here, newest first. The format fo
 Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stands for the feature set as it stood on
 2026-10-12.
 
+## [5.5.1] - 2026-12-05
+
+### Changed
+- iPad: the editor is laid out like Alight Motion on iPad, with the left rail in the theme's bar colour, the project name next to Settings and Export, a 320 dp side panel, and two projects per row on the Home screen in landscape.
+- iPhone and iPad: the app's own bars and buttons as on Android; only on/off switches use the iOS look. Check for updates says when a new version is out and opens absentmotion.com.
+- Themes: a theme file can have phone, tablet and computer sections that change only the colours they list; Light Green has a darker side panel on tablets.
+- Tools, Community and custom tool pages open without the window animation.
+- Add > Templates fills left to right, top to bottom.
+- Timeline: dragging one of several chosen layers up or down moves all of them as one block.
+- Alight presets: DeepGlow Enhanced (deepglow2), Transform Offset (transform2), Drop Shadow+ (dropshadow), Smooth Bevel+ (smoothbevelnew) and 3D Extrude PointLight (extrudepoint) are converted to Deep Glow, Transform, Drop Shadow, Smooth Bevel and Extrude instead of staying faded.
+- Preview: the flat-scene check stops at the first 3D layer, effect drawing finds the layer below directly, a scene keeps its video and sound tracks between frames, and Windows and Linux convert 1440p video frames on each clip's own reading thread.
+
+### Fixed
+- Exports on computers could stay at one percentage forever when the video encoder stopped taking frames; a frame write that takes over 60 s now stops that try, and a stalled hardware encoder is replaced by the software encoder.
+- A start-up crash when the update check ran ("Reading a state that was created after the snapshot was taken").
+- Projects with thousands of layers froze or stopped responding: a scene keeps its layer list and id lookup.
+- Tiles on a group whose layers are linked to a scaling Null turned everything outside one corner black.
+- Group & Mask and Group & Exclude could put the blend on a Null, camera, light or sound; such blends are removed when a project opens.
+- Crash reports: a watchdog saves where the screen was stuck when the app stops responding, and the report names a likely cause when the project is very heavy or the device is low on memory.
+
+## [5.5.0] - 2026-12-05
+
+### Added
+- iPhone and iPad: AbsentMotion for iOS 17 and later, the same app as on Android and computers, with iOS's own glass bars, Photos and Files, the camera, the Music library and export notifications; shipped as an .ipa file to sideload.
+- Custom tools: tools from Home > Community > Tools, each checked and signed by AbsentMotion (unsigned or changed tools are refused); tools can add buttons next to Crop and AI, forms, an editor label, a Home background gradient, vibrations, keyframes and AI upscaling; Home > Tools lists added tools to turn on or off, set up or remove; first tools Text Physics, Background Gradient, Build Timer and Frame Grab.
+- Drawing: a top row above the brush size with Undo, Redo, Eyedropper, Layers (move layers up and down, tap one to draw on it), Mask Brush and Cut Selection to New Layer.
+- Brush library: Brush type > More brushes… with built-in, installed and Community brushes and a sample stroke each; imports Photoshop .abr, Procreate .brush and .brushset, Krita .kpp and .bundle, GIMP .gbr, .gih and .vbr, MyPaint .myb and PNG, JPEG or WebP pictures as tips.
+- Editor: the open panel stays open when you switch to another layer that can use it (#51).
+- Preview: a project with a camera shows the view through the camera while editing; Camera view can still be turned off.
+- Audio effects can have keyframes.
+- Home: Import link or QR code is a button next to Import project on every device; iPhone and iPad read QR codes from photos and files.
+- Timeline: while a clip is trimmed or moved, the top of the timeline shows its Start, End and Duration, its In and Out points in the source, and the Change in length.
+
+### Changed
+- Licence: 5.5 and later are released under the Apache License 2.0, with a NOTICE whose credit ("Based on AbsentMotion by the AbsentMotion authors") must be kept and shown by anyone who builds on AbsentMotion. 5.0 to 5.4.6 stay under GPL-3.0. FFamp's own code is Apache-2.0 too; its FFmpeg-based decoders, LAME, mpg123 and libde265 stay under the LGPL.
+
+- Export: FFamp's own H.264 encoder replaces x264 where a device has no encoder of its own; the graphics card's encoder is used first everywhere; Linux exports H.264 on the graphics card (VA-API); H.265 / HEVC uses only the device's own encoder and the app says when there is none; FFamp's own MPEG-4 Part 2 (DivX, Xvid) and MPEG-1/2 decoders replace Xvid and libmpeg2.
+- The Edit Drawing panel opens taller and slides up and down.
+- Turbulent Displace and Warp Blur: Stretch works like Alight Motion, so a small Stretch gives fine streaks.
+- Imported Alight projects keep the Difference, Add and Luminosity blend modes.
+- Add > Tools fills left to right, top to bottom; pasted layers that would land off the preview move to its centre.
+- Colour picker on computers and tablets: compact tabs, and Done no longer sits under the window's buttons.
+
+### Fixed
+- Fast back-and-forth drawing strokes no longer break apart.
+- Projects with hundreds of SVG or imported XML layers no longer run out of memory or close on Export (#52, #54).
+- Exports with projects inside projects no longer stop with "no progress for 60 seconds" (#45).
+- Fonts import again from network folders on Windows (#39).
+- Engine crashes when reading some projects (#37).
+
 ## [5.4.6] - 2026-12-03
 
 Optimisations and features contributed by platinumcm. Join their Discord: [discord.gg/devizon](https://discord.gg/devizon)

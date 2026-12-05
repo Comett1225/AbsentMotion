@@ -1,6 +1,7 @@
 package app.absentmotion.desk
 
 import app.absentmotion.i18n.AppText
+import app.absentmotion.globalState
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -76,8 +77,8 @@ object DeskWindow {
 
     data class Chrome(val start: Float = 0f, val end: Float = 0f, val strip: Float = 0f, val drawn: List<WindowButton> = emptyList(), val drawnLeft: Boolean = false)
 
-    var chrome by mutableStateOf(Chrome())
-    var maximized by mutableStateOf(false)
+    var chrome by globalState { mutableStateOf(Chrome()) }
+    var maximized by globalState { mutableStateOf(false) }
         private set
     internal var hit: Boolean? = null
     internal var bar: WindowDecorations.CustomTitleBar? = null

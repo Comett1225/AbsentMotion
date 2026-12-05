@@ -321,7 +321,7 @@ internal object ClipSmooth {
             output = thread(name = "am-smooth-video") {
                 try { drain(encoder, mux, finished, 0) } catch (t: Throwable) { failure.compareAndSet(null, t); finished.set(true) }
             }
-            engine.exportSession(scene.toXml(), smoothing, plan.fps) {
+            engine.exportSession(scene, smoothing, plan.fps) {
                 val writer = if (Build.VERSION.SDK_INT >= 33) ImageWriter.Builder(input).setMaxImages(2).setHardwareBufferFormat(HardwareBuffer.RGBA_8888)
                     .setUsage(HardwareBuffer.USAGE_GPU_COLOR_OUTPUT or HardwareBuffer.USAGE_GPU_SAMPLED_IMAGE).build() else null
                 val feed = if (writer == null) EncoderFeed(input, plan.width, plan.height) else null

@@ -16,7 +16,9 @@ enum class Feature(@StringRes val label: Int, val inCompatible: Boolean) {
     BestCutout(R.string.feature_best_cutout, inCompatible = false),
 }
 
-internal fun <T> stateReadableFromOpenSnapshots(value: T) = Snapshot.global { Snapshot.withMutableSnapshot { mutableStateOf(value) } }
+internal fun <T> globalState(make: () -> T): T = Snapshot.global { Snapshot.withMutableSnapshot(make) }
+
+internal fun <T> stateReadableFromOpenSnapshots(value: T) = globalState { mutableStateOf(value) }
 
 object Tier {
     val compatible: Boolean = BuildConfig.COMPATIBLE

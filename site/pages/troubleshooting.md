@@ -77,7 +77,7 @@ The project uses a font that is not on this phone. Open the project and tap **Do
 
 ## Questions
 
-**Is it really free?** Yes. There is no subscription, no account, no watermark and no advertising. It is open source under the GNU General Public License v3.0.
+**Is it really free?** Yes. There is no subscription, no account, no watermark and no advertising. It is open source under the Apache License 2.0.
 
 **Does it need the internet?** No. Only optional things use it: downloading a Google Font, downloading the caption model once, and the optional update check. See [Privacy](@privacy).
 

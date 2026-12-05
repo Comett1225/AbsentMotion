@@ -82,7 +82,7 @@ class DeskExportTest {
         try {
             val styles = scene("styles.xml")
             val sound = AudioSettings(AudioCodec.Aac, 128, 48000, 2)
-            for ((codec, container) in listOf(Codec.H264 to Container.Mp4, Codec.Hevc to Container.Mov, Codec.Av1 to Container.Mkv, Codec.Vp9 to Container.WebM)) {
+            for ((codec, container) in listOf(Codec.H264 to Container.Mp4, Codec.Hevc to Container.Mov, Codec.Av1 to Container.Mkv, Codec.Vp9 to Container.WebM).filter { (c, _) -> c != Codec.Hevc || DeskEncoders.video(c).any { DeskEncoders.works(it, ExportSettings(540, 30, c), 540, 960) } }) {
                 val r = export(ExportKind.Video, styles, ExportSettings(if (codec == Codec.H264) 1080 else 540, 30, codec, container = container), "styles-${codec.name}")
                 val v = streams(r.file()).first { it.getString("codec_type") == "video" }
                 report.append("  ${v.getString("codec_name")} ${v.getInt("width")}x${v.getInt("height")} frames=${v.optString("nb_read_frames")} duration=${probe(r.file()).getJSONObject("format").getString("duration")}\n")

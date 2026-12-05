@@ -76,7 +76,7 @@ class DeskVideoEstimateTest {
             val file = dir.resolve("full-$name.${s.container.ext}")
             val mix = if (sound) OfflineMix.of(Desk.context, scene, 2, s.audio.effectiveRate) else null
             val exportStarted = System.nanoTime()
-            RandomAccessFile(file, "rw").use { exportVideo(engine, scene, scene.toXml(), s, it.fd, mix) {} }
+            RandomAccessFile(file, "rw").use { exportVideo(engine, scene, s, it.fd, mix) {} }
             val exportMs = (System.nanoTime() - exportStarted) / 1_000_000
             val real = file.length()
             file.delete()
@@ -89,14 +89,15 @@ class DeskVideoEstimateTest {
             val moving = scene(14999, moving = true)
             val freeze = scene(14999, moving = false)
             for (container in Container.entries) for (codec in videoCodecsFor(container)) {
-                if (DeskEncoders.video(codec).isEmpty()) { lines += "SKIP ${codec.name}-${container.name}: no ${codec.label} encoder on this computer"; continue }
+                if (DeskEncoders.video(codec).none { DeskEncoders.works(it, ExportSettings(1080, 30, codec), 1080, 1920) }) { lines += "SKIP ${codec.name}-${container.name}: no ${codec.label} encoder on this computer"; continue }
                 val s = ExportSettings(1080, 30, codec, container = container).let { it.copy(audio = it.audio.copy(codec = audioCodecsFor(container).last())) }
                 check("${codec.name}-${container.name}", moving, s, sound = true)
             }
-            for (codec in listOf(Codec.H264, Codec.Hevc)) check("${codec.name}-freeze", freeze, ExportSettings(1080, 30, codec), sound = true)
+            for (codec in listOf(Codec.H264, Codec.Hevc).filter { c -> c == Codec.H264 || DeskEncoders.video(c).any { DeskEncoders.works(it, ExportSettings(1080, 30, c), 1080, 1920) } }) check("${codec.name}-freeze", freeze, ExportSettings(1080, 30, codec), sound = true)
             ExportDebug.refuseHardware = true
             try {
-                for (codec in listOf(Codec.H264, Codec.Hevc)) check("${codec.name}-software", moving, ExportSettings(720, 30, codec), sound = false)
+                check("H264-software", moving, ExportSettings(720, 30, Codec.H264), sound = false)
+                lines += "SKIP Hevc-software: HEVC is encoded only by the system encoder"
             } finally {
                 ExportDebug.refuseHardware = false
             }

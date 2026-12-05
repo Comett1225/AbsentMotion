@@ -6,8 +6,9 @@ native build (`build.sh`, using `native/macos.cmake`) and the app icon.
 
 The macOS app reads, plays, exports and converts media with FFamp (`MediaEngine` in
 `pc/src/standins/kotlin/app/absentmotion/media`); the app has no FFmpeg. FFamp uses libopus, LAME, libvorbis, libogg, OpenAPV,
-libvpx, dav1d, SVT-AV1 and Xvid (and mpg123 when LAME is built with its decoder) when CMake finds them; Xvid plays DivX and
-Xvid video with B-frames. `build.sh arm64` and `build.sh x64` stop when the codec folder has no Xvid.
+libvpx, dav1d and SVT-AV1 (and mpg123 when LAME is built with its decoder) when CMake finds them; DivX and Xvid video play
+through FFamp's own MPEG-4 Part 2 decoder, and H.264 export falls back to FFamp's own encoder when VideoToolbox refuses.
+`build.sh arm64` and `build.sh x64` stop when the codec folder lacks dav1d, SVT-AV1, libvpx or libopus.
 
 Needs Skia built for macOS in `../third_party/skia/out/mac-v2-2-arm64` (Apple silicon) or `out/mac-x64` (Intel, same
 `args.gn` with `target_cpu = "x64"`). `cd ../pc && ./gradlew createDistributable` makes `AbsentMotion.app` for this Mac

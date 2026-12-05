@@ -60,7 +60,7 @@ internal suspend fun measureVideoBytes(engine: EngineThread, scene: Scene, s: Ex
     val sample = videoSizeSample(frames, f.fps, width.toLong() * height)
     val file = File(cacheDir, "size-sample-${System.nanoTime()}.${f.container.ext}")
     val video = try {
-        RandomAccessFile(file, "rw").use { exportVideo(engine, scene, scene.toXml(), f, it.fd, null, sample = sample) {} }
+        RandomAccessFile(file, "rw").use { exportVideo(engine, scene, f, it.fd, null, sample = sample) {} }
         if (sample == null) file.length() else {
             val start = sizeSampleStart(f.fps)
             videoBytesFromSample(file.length(), videoBytesFrom(file, ((start - 0.5) * 1_000_000 / f.fps).toLong()), sample.size - start, frames - start)

@@ -1,6 +1,7 @@
 package app.absentmotion.ui.tutorial
 
 import androidx.compose.runtime.getValue
+import app.absentmotion.globalState
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -25,13 +26,13 @@ object Tutorial {
     const val ASK = 1
     const val NEVER = 2
 
-    internal var tour by mutableStateOf<Tour?>(null)
-    internal var request by mutableStateOf<Boolean?>(null)
-    internal var offerDismissed by mutableStateOf(false)
+    internal var tour by globalState { mutableStateOf<Tour?>(null) }
+    internal var request by globalState { mutableStateOf<Boolean?>(null) }
+    internal var offerDismissed by globalState { mutableStateOf(false) }
     internal var listener: ((Boolean) -> Unit)? = null
-    internal val anchors = mutableStateMapOf<String, Rect>()
-    internal var shut by mutableStateOf<List<Area>?>(null)
-    internal var pointerHeld by mutableStateOf(false)
+    internal val anchors = globalState { mutableStateMapOf<String, Rect>() }
+    internal var shut by globalState { mutableStateOf<List<Area>?>(null) }
+    internal var pointerHeld by globalState { mutableStateOf(false) }
     internal val regions = mutableStateMapOf<String, () -> List<Rect>>()
     private val owners = HashMap<String, Any>()
     var fontScale: Float? = null

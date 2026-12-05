@@ -3,6 +3,7 @@
 #include <cmath>
 #include <cstdint>
 #include <string>
+#include <iosfwd>
 #include <vector>
 #include <functional>
 #include <map>
@@ -112,6 +113,7 @@ struct FreehandStroke {
     float width = 5, color[4] = {1, 1, 1, 1}, hardness = 1;
     bool brushed = false;
     float minSize = 0, curve = 1, spacing = 0, flow = 1, fade = 0, grain = 0, grainSize = 1;
+    sk_sp<SkImage> tip, texture;
     SkPath geometry;
     bool filled = false;
     std::vector<SkPoint> points;
@@ -318,6 +320,7 @@ struct Scene {
 
 bool PropertyNumbers(const Layer& layer, int effect, const std::string& name, double timeMs, float values[3]);
 bool ParseScene(const std::string& xml, Scene* scene, std::string* error);
+bool ParseScene(std::istream& source, Scene* scene, std::string* error);
 Anim ParseAnimNode(const XmlNode* node);
 void ParseStyle(const XmlNode& node, Layer* layer);
 Placement EffectivePlacement(const std::vector<Layer>& siblings, const Layer& layer, double timeMs);

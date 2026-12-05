@@ -1,6 +1,7 @@
 package app.absentmotion.editor
 
 import app.absentmotion.model.finiteFloat
+import app.absentmotion.globalState
 import app.absentmotion.library.keptUris
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -89,6 +90,20 @@ fun EditorState.deselectLayer() {
     volumeOpen = false
     easingOpen = false
     keypad = null
+    keyTarget = null
+}
+
+private val SHARED_PANELS = setOf(EditorPanel.MoveTransform, EditorPanel.Blending, EditorPanel.Effects, EditorPanel.BorderShadow)
+
+fun EditorState.switchLayer(id: Long) {
+    val before = selectedId?.let { scene.layer(it)?.kind }
+    if (selectedId == id) return
+    selectedId = id
+    val now = scene.layer(id)?.kind
+    val keep = now != null && panel != EditorPanel.Tools && panel != EditorPanel.EditText &&
+        (now == before || (panel in SHARED_PANELS && now != "audio" && before != "audio"))
+    if (!keep) panel = EditorPanel.Tools
+    effectIndex = -1
     keyTarget = null
 }
 
@@ -282,7 +297,7 @@ fun EditorState.flip(horizontal: Boolean) = editSelected { it.flipped(horizontal
 internal fun Layer.flipped(horizontal: Boolean): Layer = copy(node = node.mapTransform("scale") { v -> v[if (horizontal) 0 else 1] *= -1f })
 
 object EffectClipboard {
-    var effects by mutableStateOf<List<XmlNode>>(emptyList())
+    var effects by globalState { mutableStateOf<List<XmlNode>>(emptyList()) }
         private set
 
     fun copy(all: List<XmlNode>, ticked: Set<Int>) {
@@ -377,15 +392,18 @@ fun EditorState.pasteLayer() {
 
 internal fun Scene.pastedCopies(layers: List<Layer>, from: Pair<Int, Int>?, timeMs: Int): List<Layer> {
     val copies = copyLayers(layers, timeMs, move = ::movedClip)
-    val (w, h) = from ?: return copies
-    if (w <= 0 || h <= 0 || w == width && h == height) return copies
     val placed = copies.filter { it.node["parent"] == null && it.kind != "audio" }
     if (placed.isEmpty()) return copies
+    val (w, h) = from?.takeIf { it.first > 0 && it.second > 0 } ?: (width to height)
     fun middle(values: List<Float>, size: Int) = values.map { it.coerceIn(0f, size.toFloat()) }.let { (it.min() + it.max()) / 2f }
     val x = middle(placed.map { it.location[0] }, w)
     val y = middle(placed.map { it.location[1] }, h)
-    val dx = x * width / w - x
-    val dy = y * height / h - y
+    var dx = x * width / w - x
+    var dy = y * height / h - y
+    val cx = (placed.minOf { it.location[0] } + placed.maxOf { it.location[0] }) / 2f + dx
+    val cy = (placed.minOf { it.location[1] } + placed.maxOf { it.location[1] }) / 2f + dy
+    if (cx !in 0f..width.toFloat() || cy !in 0f..height.toFloat()) { dx += width / 2f - cx; dy += height / 2f - cy }
+    if (dx == 0f && dy == 0f) return copies
     val ids = placed.mapTo(HashSet()) { it.id }
     return copies.map { if (it.id in ids) it.copy(node = it.node.mapTransform("location") { v -> v[0] += dx; v[1] += dy }) else it }
 }

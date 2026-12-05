@@ -1,6 +1,7 @@
 package app.absentmotion.platform
 
 import android.content.Context
+import app.absentmotion.globalState
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Looper
@@ -26,7 +27,7 @@ object MobileData {
     @Volatile private var context: Context? = null
     @Volatile private var allowed = false
 
-    var question by mutableStateOf<Question?>(null)
+    var question by globalState { mutableStateOf<Question?>(null) }
         private set
 
     fun install(context: Context) {
