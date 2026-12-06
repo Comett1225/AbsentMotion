@@ -200,6 +200,10 @@ class EngineThread(private val background: Int, context: Context? = null, privat
 
     private val pendingScene = PendingScene<Scene>()
     private var mediaKey: List<Any?>? = null
+    private var walkNode: app.absentmotion.model.XmlNode? = null
+    private var walkBudget = -1
+    private var walkFonts: List<String> = emptyList()
+    private var walkKey: List<Any?> = emptyList()
     private val pendingView = AtomicReference<Pair<PreviewView, Long>?>(null)
     private val renderPosted = AtomicBoolean(false)
     private val retryRender = Runnable { requestRender() }
@@ -435,11 +439,18 @@ class EngineThread(private val background: Int, context: Context? = null, privat
 
     fun setScene(next: Scene) {
         pendingScene.set(next)
+        val budget = app.absentmotion.media.ModelDetail.budget.value
+        val fresh = next.node !== walkNode || budget != walkBudget
+        if (fresh) {
+            walkNode = next.node
+            walkBudget = budget
+            walkFonts = next.fontNames()
+            walkKey = listOf(next.node.imageUris(), next.node.modelUris(), next.media, budget)
+        }
         fonts?.let { library ->
-            val names = next.fontNames()
-            if (names != fontNames) {
-                fontNames = names
-                fontJob = mediaScope.launch { names.forEach { library.resolve(it) } }
+            if (walkFonts != fontNames) {
+                fontNames = walkFonts
+                fontJob = mediaScope.launch { walkFonts.forEach { library.resolve(it) } }
             }
         }
         if (media != null) {
@@ -447,7 +458,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
             mediaScene = next
             audio?.setScene(next)
             videos?.update(next, requestedView?.timeMs ?: 0, playing)
-            val key = listOf(next.node.imageUris(), next.node.modelUris(), next.media, app.absentmotion.media.ModelDetail.budget.value)
+            val key = walkKey
             if (previous == null || key != mediaKey) {
                 mediaKey = key
                 val serial = refreshes.get()
@@ -890,8 +901,9 @@ class EngineThread(private val background: Int, context: Context? = null, privat
     suspend fun shapeIcon(xml: String, size: Int, color: Int): Bitmap? {
         awaitMedia()
         fontJob?.join()
-        media?.prepare(Scene.parse(xml))
+        val parsed = withContext(Dispatchers.Default) { Scene.parse(xml) }
         return withContext(dispatcher) {
+            media?.prepare(parsed)
             applyPending()
             engine().shapeIcon(fonts?.prepareText(xml) ?: xml, size, color)?.let { pixels ->
                 Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888).apply { copyPixelsFromBuffer(ByteBuffer.wrap(pixels)) }

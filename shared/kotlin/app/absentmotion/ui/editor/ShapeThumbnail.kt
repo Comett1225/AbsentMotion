@@ -21,6 +21,8 @@ import app.absentmotion.model.XmlNode
 import app.absentmotion.model.imageUris
 import kotlinx.coroutines.flow.MutableStateFlow
 import app.absentmotion.ui.theme.Am
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Composable
 fun ShapeThumbnail(def: ShapeDef, engine: EngineThread, modifier: Modifier = Modifier) {
@@ -37,8 +39,21 @@ fun LayerThumbnail(layer: Layer, engine: EngineThread, modifier: Modifier = Modi
     if (layer.kind == "model") { androidx.compose.material3.Icon(PanelIcons.TabTilt, layer.label, modifier, tint = Am.OnDark.copy(alpha = 0.8f)); return }
     if (layer.kind == "camera") { androidx.compose.material3.Icon(PanelIcons.Camera, layer.label, modifier, tint = Am.OnDark.copy(alpha = 0.8f)); return }
     if (layer.kind == "light") { androidx.compose.material3.Icon(PanelIcons.Brightness, layer.label, modifier, tint = Am.OnDark.copy(alpha = 0.8f)); return }
+    ShapeIcon(iconShape(layer), layer.fillColor or 0xFF000000.toInt(), layer.label, engine, modifier)
+}
+
+private class ShapeMemo : LinkedHashMap<Long, Pair<XmlNode, XmlNode>>(32, 0.75f, true) {
+    override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Long, Pair<XmlNode, XmlNode>>) = size > 64
+}
+
+private val iconShapes = ShapeMemo()
+
+private fun iconShape(layer: Layer): XmlNode {
+    val cached = synchronized(iconShapes) { iconShapes[layer.id] }
+    if (cached != null && cached.first === layer.node) return cached.second
     val shape = XmlNode(layer.kind, layer.node.attrs.filterKeys { it in setOf("s", "outlineShape", "fillType", "fillImage", "fillVideo", "mediaFillMode", "mediaCrop", "id", "size", "font", "wrapWidth", "align") }, layer.node.children.filter { it.name != "transform" && it.name != "fillColor" })
-    ShapeIcon(shape, layer.fillColor or 0xFF000000.toInt(), layer.label, engine, modifier)
+    synchronized(iconShapes) { iconShapes[layer.id] = layer.node to shape }
+    return shape
 }
 
 @Composable
@@ -60,8 +75,10 @@ private fun rememberShapePicture(shape: XmlNode, color: Int, engine: EngineThrea
     val shown by produceState<Stamped<IconKey, ImageBitmap>?>(null, key) {
         if (seed != null) return@produceState
         if (value != null) kotlinx.coroutines.delay(120)
-        val scene = XmlNode("scene", mapOf("width" to "1", "height" to "1"), listOf(shape))
-        val bitmap = engine.shapeIcon(scene.toXml(), 96, color)?.asImageBitmap()
+        val bitmap = withContext(Dispatchers.Default) {
+            val scene = XmlNode("scene", mapOf("width" to "1", "height" to "1"), listOf(shape))
+            engine.shapeIcon(scene.toXml(), 96, color)
+        }?.asImageBitmap()
         val after = key.copy(sources = sourceIdentity(uris, engine.sources.value),
             text = if (text) engine.textIdentity(engine.fonts?.revision?.value ?: 0L) else "")
         if (bitmap != null && key.sources != null && after == key) icons[key] = bitmap
