@@ -21,6 +21,8 @@ import app.absentmotion.model.XmlNode
 import app.absentmotion.model.imageUris
 import kotlinx.coroutines.flow.MutableStateFlow
 import app.absentmotion.ui.theme.Am
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Composable
 fun ShapeThumbnail(def: ShapeDef, engine: EngineThread, modifier: Modifier = Modifier) {
@@ -60,8 +62,10 @@ private fun rememberShapePicture(shape: XmlNode, color: Int, engine: EngineThrea
     val shown by produceState<Stamped<IconKey, ImageBitmap>?>(null, key) {
         if (seed != null) return@produceState
         if (value != null) kotlinx.coroutines.delay(120)
-        val scene = XmlNode("scene", mapOf("width" to "1", "height" to "1"), listOf(shape))
-        val bitmap = engine.shapeIcon(scene.toXml(), 96, color)?.asImageBitmap()
+        val bitmap = withContext(Dispatchers.Default) {
+            val scene = XmlNode("scene", mapOf("width" to "1", "height" to "1"), listOf(shape))
+            engine.shapeIcon(scene.toXml(), 96, color)
+        }?.asImageBitmap()
         val after = key.copy(sources = sourceIdentity(uris, engine.sources.value),
             text = if (text) engine.textIdentity(engine.fonts?.revision?.value ?: 0L) else "")
         if (bitmap != null && key.sources != null && after == key) icons[key] = bitmap

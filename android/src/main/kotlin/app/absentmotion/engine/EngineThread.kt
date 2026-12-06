@@ -890,8 +890,9 @@ class EngineThread(private val background: Int, context: Context? = null, privat
     suspend fun shapeIcon(xml: String, size: Int, color: Int): Bitmap? {
         awaitMedia()
         fontJob?.join()
-        media?.prepare(Scene.parse(xml))
+        val parsed = withContext(Dispatchers.Default) { Scene.parse(xml) }
         return withContext(dispatcher) {
+            media?.prepare(parsed)
             applyPending()
             engine().shapeIcon(fonts?.prepareText(xml) ?: xml, size, color)?.let { pixels ->
                 Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888).apply { copyPixelsFromBuffer(ByteBuffer.wrap(pixels)) }
