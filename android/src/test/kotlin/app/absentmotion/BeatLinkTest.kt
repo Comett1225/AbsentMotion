@@ -125,7 +125,10 @@ class BeatLinkTest {
     @Test fun aLinkIsCachedOnTheAudioLayer() {
         val audio = Layer(XmlNode.parse("""<audio id="5" startTime="0" endTime="4000" src="file:///a.mp3"/>"""))
         val record = BeatLinkRecord(2, BeatProperty.Scale, BeatBand.All, 1f, true, listOf(1000, 2000), "1,1")
-        assertEquals(listOf(record), audio.withBeatLinkRecord(record).beatLinks)
+        val linked = audio.withBeatLinkRecord(record)
+        assertEquals(listOf(record), linked.beatLinks)
+        val saved = StringBuilder().also { linked.node.writeXml(it) }.toString()
+        assertEquals(listOf(record), Layer(XmlNode.parse(saved)).beatLinks)
     }
 
     @Test fun unlinkingRemovesOnlyGeneratedKeysAndBookmarks() {
