@@ -364,6 +364,11 @@ fun EditorState.copySelected() {
     app.absentmotion.platform.markLayerCopy()
 }
 
+internal fun EditorState.dropClipboard() {
+    copiedLayers = emptyList()
+    copiedMedia = emptyList()
+}
+
 internal fun Scene.layersToCopy(ids: Set<Long>): List<Layer> {
     val outsideParents = layers.filter { it.id in ids }.mapNotNull { it.node["parent"]?.toLongOrNull() }.filter { it !in ids }.toSet()
     val list = unparentChildrenOf(outsideParents).layers

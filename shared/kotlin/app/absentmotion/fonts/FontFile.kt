@@ -233,8 +233,11 @@ private fun cmapGlyph(cmap: ByteArray, at: Int, code: Int): Int = when (u16(cmap
 
 private val upperOnly = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
 
-fun uppercaseOnly(file: java.io.File, index: Int = 0): Boolean = upperOnly.getOrPut("${file.path}:${file.lastModified()}:$index") {
-    cmapOf(file, index)?.let { cmap -> ('A'..'Z').any { unicodeGlyph(cmap, it.code) != 0 } && ('a'..'z').none { unicodeGlyph(cmap, it.code) != 0 } } ?: false
+fun uppercaseOnly(file: java.io.File, index: Int = 0): Boolean {
+    if (upperOnly.size > 128) upperOnly.clear()
+    return upperOnly.getOrPut("${file.path}:${file.lastModified()}:$index") {
+        cmapOf(file, index)?.let { cmap -> ('A'..'Z').any { unicodeGlyph(cmap, it.code) != 0 } && ('a'..'z').none { unicodeGlyph(cmap, it.code) != 0 } } ?: false
+    }
 }
 
 private fun cmapOf(file: java.io.File, index: Int, collections: Boolean = true): ByteArray? = runCatching {

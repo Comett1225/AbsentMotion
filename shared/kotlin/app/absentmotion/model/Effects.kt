@@ -1,6 +1,6 @@
 package app.absentmotion.model
 
-val Layer.effects: List<XmlNode> get() = node.children.filter { it.name == "effect" }
+val Layer.effects: List<XmlNode> get() = node.effectCache ?: node.children.filter { it.name == "effect" }.also { node.effectCache = it }
 
 fun Layer.withEffect(index: Int, change: (XmlNode) -> XmlNode): Layer {
     var current = -1

@@ -182,13 +182,14 @@ private fun geoOf(size: IntSize, easing: Easing, overshoot: Boolean): Geo? {
 @Composable
 private fun Graph(state: EditorState, easing: Easing, overshoot: Boolean, modifier: Modifier) {
     val samples = remember(easing) { NativeEngine.ease(easing.toString(), FloatArray(SAMPLES) { it / (SAMPLES - 1f) }) }
-    val handles = easing.handles()
+    val handles = remember(easing) { easing.handles() }
     val progress = state.keyTarget?.ref?.let { state.keyLayer?.stretchProgress(it) }
     var size by remember { mutableStateOf(IntSize.Zero) }
     val geo = geoOf(size, easing, overshoot)
 
     val liveGeo by rememberUpdatedState(geo)
     val liveEasing by rememberUpdatedState(easing)
+    val liveHandles by rememberUpdatedState(handles)
     val liveOvershoot by rememberUpdatedState(overshoot)
 
     Box(modifier.background(GraphBg)) {
@@ -199,7 +200,7 @@ private fun Graph(state: EditorState, easing: Easing, overshoot: Boolean, modifi
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false)
                         val g = liveGeo ?: return@awaitEachGesture
-                        val hs = liveEasing.handles()
+                        val hs = liveHandles
                         val grabbed = hs.indices.minByOrNull { hypot(down.position.x - g.x(hs[it].x) * g.k, down.position.y - g.y(hs[it].y) * g.k) }
                             ?.takeIf { (Offset(g.x(hs[it].x) * g.k, g.y(hs[it].y) * g.k) - down.position).getDistance() <= 32.dp.toPx() }
                             ?: return@awaitEachGesture
@@ -209,7 +210,7 @@ private fun Graph(state: EditorState, easing: Easing, overshoot: Boolean, modifi
                         val handleOvershoot = liveOvershoot || hs[grabbed].allowOvershoot
                         drag(down.id) { change ->
                             val now = liveGeo ?: return@drag
-                            val live = liveEasing.handles()
+                            val live = liveHandles
                             if (grabbed >= live.size) return@drag
                             change.consume()
                             val delta = (change.position - down.position) * damping

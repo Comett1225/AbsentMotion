@@ -131,6 +131,7 @@ internal class OfflineMix(
         fun hasSoundTrack(context: Context, uri: String): Boolean {
             val openable = runCatching { openableUri(uri) }.getOrNull() ?: return false
             val parsed = android.net.Uri.parse(uri)
+            if (soundTracks.size > 128) soundTracks.clear()
             return soundTracks.getOrPut(uri + "\n" + app.absentmotion.media.fileVersion(context.contentResolver, parsed)) {
                 val file = android.net.Uri.parse(openable)
                 val extractor = android.media.MediaExtractor()

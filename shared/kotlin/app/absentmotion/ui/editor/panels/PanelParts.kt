@@ -104,8 +104,19 @@ internal val PanelShape = RoundedCornerShape(4.dp)
 
 internal fun Modifier.dimmed(): Modifier = alpha(0.35f)
 
-internal fun formatFixed(value: Float, decimals: Int): String =
-    String.format(Locale.US, "%.${decimals}f", value).let { if (it.trimStart('-').all { c -> c == '0' || c == '.' }) it.removePrefix("-") else it }
+private val fixedFormats = HashMap<Int, String>()
+
+private val fixedFormatter = ThreadLocal.withInitial<java.util.Formatter> { java.util.Formatter(StringBuilder(32), Locale.US) }
+
+internal fun formatFixed(value: Float, decimals: Int): String {
+    val format = synchronized(fixedFormats) { fixedFormats.getOrPut(decimals) { "%.${decimals}f" } }
+    val formatter = fixedFormatter.get()!!
+    val out = formatter.out() as StringBuilder
+    out.setLength(0)
+    formatter.format(format, value)
+    val text = out.toString()
+    return if (text.trimStart('-').all { c -> c == '0' || c == '.' }) text.removePrefix("-") else text
+}
 
 internal fun formatPlain(value: Float): String =
     if (!value.isFinite()) value.toString()

@@ -4,6 +4,7 @@ import app.absentmotion.model.withEdgeMotions
 import app.absentmotion.ui.adaptive.deskLayout
 import app.absentmotion.ui.tutorial.tutorialGuard
 import app.absentmotion.model.Scene
+import app.absentmotion.model.XmlNode
 import app.absentmotion.model.shownName
 import app.absentmotion.model.defaultCameraId
 import androidx.compose.ui.unit.DpSize
@@ -820,6 +821,20 @@ private class TimelineView(val state: EditorState, density: Density, private val
     var snapAt by mutableStateOf<Int?>(null)
         private set
     private var snapTargets = emptySet<Int>()
+    private var snapCacheNode: XmlNode? = null
+    private var snapCacheSkip: Set<Long> = emptySet()
+    private var snapCacheFrame = -1
+    private var snapCacheResult: Set<Int> = emptySet()
+
+    fun sceneSnapTargets(scene: Scene, skip: Set<Long>, playhead: Int): Set<Int> {
+        if (snapCacheNode === scene.node && snapCacheFrame == playhead && snapCacheSkip == skip) return snapCacheResult
+        val next = TimelineMath.snapTargets(scene, skip, playhead)
+        snapCacheNode = scene.node
+        snapCacheSkip = skip
+        snapCacheFrame = playhead
+        snapCacheResult = next
+        return next
+    }
 
     private class Slide(val from: Float, val at: Long)
 
@@ -1317,7 +1332,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
         keyFrame = hit.frame
         keyMs = TimelineMath.frameTimeMs(hit.frame, fps)
         keyId = hit.id
-        snapTargets = TimelineMath.snapTargets(state.scene, hit.id, state.playheadFrame) + keyLayer?.let(::otherKeyFrames).orEmpty()
+        snapTargets = sceneSnapTargets(state.scene, setOf(hit.id), state.playheadFrame) + keyLayer?.let(::otherKeyFrames).orEmpty()
     }
 
     private fun snapNear(ms: Float): Int? = if (deskLayout && snapDisabled) null else TimelineMath.snapFrame(ms, snapTargets, fps, SnapZone.px / timeScale().pxPerMs)
@@ -1413,7 +1428,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
                 edgeMs = (if (hit.start) layer?.startTime else layer?.endTime?.plus(1))?.toFloat() ?: 0f
                 timingBase = layer
                 timingId = layer?.id
-                snapTargets = TimelineMath.snapTargets(state.scene, trimGroup.map { it.id }.toSet() + hit.id, state.playheadFrame)
+                snapTargets = sceneSnapTargets(state.scene, trimGroup.map { it.id }.toSet() + hit.id, state.playheadFrame)
                 if (hit.start) Drag.TrimStart else Drag.TrimEnd
             }
             hit is Hit.Handle && !state.lookOnly -> {
@@ -1464,6 +1479,9 @@ private class TimelineView(val state: EditorState, density: Density, private val
             val key = if (drag == Drag.TrimStart) "trim-start" else "trim-end"
             if (deskLayout && !lifted) state.cancelGesture(key) else dropTrim(key)
         }
+        trimBase = null
+        trimGroup = emptyList()
+        timingBase = null
         if (drag?.edit == true) state.endGesture()
         motion = scope.launch {
             if (drag == Drag.Scroll) launch { fling(velocity.y, ::scrollBy) }
@@ -1638,7 +1656,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
         moveDx = 0f
         moveSlide = 0f
         moveArmed = false
-        snapTargets = TimelineMath.snapTargets(state.scene, moveGroupIds + id, state.playheadFrame)
+        snapTargets = sceneSnapTargets(state.scene, moveGroupIds + id, state.playheadFrame)
         return true
     }
 

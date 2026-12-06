@@ -121,6 +121,7 @@ class FontLibrary(context: Context) {
         if (wanted.source != "googlefonts") return null
         val key = familyKey(wanted.family)
         val here = if (Build.VERSION.SDK_INT >= 33) java.util.Locale.getDefault() else java.util.Locale.forLanguageTag(app.absentmotion.i18n.currentLanguage(context).tag)
+        if (systemFamilies.size > 64) systemFamilies.clear()
         return systemFamilies.getOrPut("$key/${here.toLanguageTag()}") {
             systemFiles[key].orEmpty().flatMap { file ->
                 collectionFaces[file]?.takeIf { file.extension.equals("ttc", ignoreCase = true) } ?: listOfNotNull(runCatching { Font.Builder(file).build() }.getOrNull())
@@ -170,7 +171,10 @@ class FontLibrary(context: Context) {
         private set
     fun renderFile(name: String): File? = (localFile(name).also { fileLookups++ } ?: bundledAsset(FontName.parse(name), exact = false)?.let { bundledFile(it) })?.let { file ->
         val key = "${file.path}:${file.length()}:${file.lastModified()}"
-        unicodeCopies[key]?.takeIf { it.isFile } ?: (unicodeCopy(file, File(context.cacheDir, "fonts/unicode/${hash(key)}.${file.extension}")) ?: file).also { unicodeCopies[key] = it }
+        unicodeCopies[key]?.takeIf { it.isFile } ?: (unicodeCopy(file, File(context.cacheDir, "fonts/unicode/${hash(key)}.${file.extension}")) ?: file).also {
+            if (unicodeCopies.size > 64) unicodeCopies.clear()
+            unicodeCopies[key] = it
+        }
     }
     fun androidEmoji(): Boolean = context.getSharedPreferences("settings", Context.MODE_PRIVATE).getBoolean(ANDROID_EMOJI, false)
     fun emojiFile(flags: Boolean = false): File? =
@@ -192,10 +196,16 @@ class FontLibrary(context: Context) {
         if (imported && file != null && loaded == null) unloaded += name else unloaded -= name
         val face = loaded ?: Typeface.create(systemFamily(name) ?: font.family, Typeface.NORMAL)
         return (if (imported || variable) face else if (android.os.Build.VERSION.SDK_INT >= 28) Typeface.create(face, font.weight, font.italic)
-            else Typeface.create(face, when { font.weight >= 600 && font.italic -> Typeface.BOLD_ITALIC; font.weight >= 600 -> Typeface.BOLD; font.italic -> Typeface.ITALIC; else -> Typeface.NORMAL })).also { faces[name] = stamp to it }
+            else Typeface.create(face, when { font.weight >= 600 && font.italic -> Typeface.BOLD_ITALIC; font.weight >= 600 -> Typeface.BOLD; font.italic -> Typeface.ITALIC; else -> Typeface.NORMAL })).also {
+            if (faces.size > 128) faces.clear()
+            faces[name] = stamp to it
+        }
     }
     private val faceInfo = ConcurrentHashMap<String, Pair<List<FontAxis>, FontFace?>>()
-    private fun info(file: File, index: Int) = faceInfo.getOrPut("${file.path}:${file.length()}:${file.lastModified()}:$index") { fontAxes(file, index) to fontFace(file, index) }
+    private fun info(file: File, index: Int): Pair<List<FontAxis>, FontFace?> {
+        if (faceInfo.size > 64) faceInfo.clear()
+        return faceInfo.getOrPut("${file.path}:${file.length()}:${file.lastModified()}:$index") { fontAxes(file, index) to fontFace(file, index) }
+    }
     fun choices(name: String): FontChoices {
         val font = FontName.parse(name)
         val axes = renderFile(name)?.let { info(it, fontIndex(name)).first }.orEmpty()
@@ -284,27 +294,40 @@ class FontLibrary(context: Context) {
         localFile(name)?.let { return@withContext it }
         val font = FontName.parse(name)
         if (!download || font.source != "googlefonts") return@withContext null
-        downloadLocks.getOrPut(name) { Mutex() }.withLock {
-            localFile(name)?.let { return@withLock it }
-            if (System.currentTimeMillis() - (failed[name] ?: 0L) < 60_000) return@withLock null
-            runCatching {
-                val css = styleCss(font) ?: renderFile(name)?.let { return@withLock it }
-                    ?: googleFonts().firstOrNull { GoogleFonts.key(it.family) == GoogleFonts.key(font.family) }?.nearest(font.weight, font.italic)?.takeIf { it != font }?.let(::styleCss)
-                    ?: error(AppText.get(R.string.font_err_unavailable))
-                val fontUrl = Regex("url\\((https://fonts\\.gstatic\\.com/[^)]+)\\)").find(css)?.groupValues?.get(1) ?: error(AppText.get(R.string.font_err_unavailable))
-                val temporary = File.createTempFile("download-", ".font", cache)
-                try {
-                    request(fontUrl) { input -> temporary.outputStream().use { copyLimited(input, it) } }
-                    checkFont(temporary)
-                    val destination = cachedFile(name)
-                    check(temporary.renameTo(destination))
-                    fontRevision.update { it + 1 }
-                    destination
-                } finally { temporary.delete() }
-            }.onSuccess { failed.remove(name) }.getOrElse { if (it is app.absentmotion.platform.MobileDataRefused) mobileRefused = true; failed[name] = System.currentTimeMillis(); null }
+        val now = System.currentTimeMillis()
+        if (failed.size > 64) failed.entries.removeIf { now - it.value >= 60_000 }
+        val lock = downloadLocks.getOrPut(name) { Mutex() }
+        try {
+            lock.withLock {
+                localFile(name)?.let { return@withLock it }
+                if (System.currentTimeMillis() - (failed[name] ?: 0L) < 60_000) return@withLock null
+                runCatching {
+                    val css = styleCss(font) ?: renderFile(name)?.let { return@withLock it }
+                        ?: googleFonts().firstOrNull { GoogleFonts.key(it.family) == GoogleFonts.key(font.family) }?.nearest(font.weight, font.italic)?.takeIf { it != font }?.let(::styleCss)
+                        ?: error(AppText.get(R.string.font_err_unavailable))
+                    val fontUrl = Regex("url\\((https://fonts\\.gstatic\\.com/[^)]+)\\)").find(css)?.groupValues?.get(1) ?: error(AppText.get(R.string.font_err_unavailable))
+                    val temporary = File.createTempFile("download-", ".font", cache)
+                    try {
+                        request(fontUrl) { input -> temporary.outputStream().use { copyLimited(input, it) } }
+                        checkFont(temporary)
+                        val destination = cachedFile(name)
+                        check(temporary.renameTo(destination))
+                        fontRevision.update { it + 1 }
+                        pruneGoogleCache(destination)
+                        destination
+                    } finally { temporary.delete() }
+                }.onSuccess { failed.remove(name) }.getOrElse { if (it is app.absentmotion.platform.MobileDataRefused) mobileRefused = true; failed[name] = System.currentTimeMillis(); null }
+            }
+        } finally {
+            downloadLocks.remove(name, lock)
         }
     }
     @Volatile private var mobileRefused = false
+    private fun pruneGoogleCache(current: File, keep: Int = 256) {
+        val files = cache.listFiles() ?: return
+        if (files.size <= keep + 16) return
+        files.sortedBy { it.lastModified() }.dropLast(keep).forEach { if (it != current) runCatching { it.delete() } }
+    }
     private fun styleCss(font: FontName): String? = runCatching {
         request("https://fonts.googleapis.com/css2?family=${Uri.encode(font.family)}:ital,wght@${if (font.italic) 1 else 0},${font.weight}") { it.reader().readText() }
     }.getOrElse { if (it is app.absentmotion.platform.MobileDataRefused) throw it else null }

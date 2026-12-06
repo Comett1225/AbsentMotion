@@ -204,7 +204,7 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
     var plane by remember { mutableStateOf<FloatArray?>(null, SameFloats) }
     var world by remember { mutableStateOf<FloatArray?>(null, SameFloats) }
     var quadFor by remember { mutableStateOf<Any?>(null) }
-    val hasCamera = state.scene.layers.any { it.kind == "camera" }
+    val hasCamera = remember(state.scene) { state.scene.layers.any { it.kind == "camera" } }
     LaunchedEffect(hasCamera) { if (hasCamera) state.cameraMode = true }
     val cropping = state.livePanel == EditorPanel.Crop
     val shownChange = state.previewChange

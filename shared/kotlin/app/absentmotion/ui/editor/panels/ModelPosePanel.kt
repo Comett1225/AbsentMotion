@@ -67,7 +67,12 @@ internal fun PosePanel(state: EditorState, layer: Layer, modifier: Modifier = Mo
     val bones = rememberModelFacts(layer)?.bones.orEmpty()
     var chosen by remember(layer.id) { mutableIntStateOf(chosenBone[layer.id] ?: 0) }
     var axis by remember(layer.id) { mutableIntStateOf(chosenAxis[layer.id] ?: 2) }
-    SideEffect { chosenBone[layer.id] = chosen; chosenAxis[layer.id] = axis }
+    SideEffect {
+        if (chosenBone.size > 256) chosenBone.clear()
+        if (chosenAxis.size > 256) chosenAxis.clear()
+        chosenBone[layer.id] = chosen
+        chosenAxis[layer.id] = axis
+    }
     val bone = bones.getOrNull(chosen)
     SideEffect { state.keyTarget = bone?.let { KeyTarget(PropRef.shape(boneProperty(it.node, axis)), "0") } }
     val revision by state.engine.mediaRevision.collectAsState()

@@ -49,6 +49,7 @@ import kotlinx.coroutines.withContext
 import app.absentmotion.editor.EditorPanel
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.MultiSelect
+import app.absentmotion.editor.dropClipboard
 import app.absentmotion.editor.stepBack
 import app.absentmotion.editor.ungroupQuestion
 import app.absentmotion.editor.ungroupSelected
@@ -85,7 +86,7 @@ fun EditorScreen(state: EditorState, onExit: () -> Unit) {
             app.absentmotion.media.VideoProxies.inUse(state, withContext(kotlinx.coroutines.Dispatchers.Default) { project.videoUris() })
         }
     }
-    DisposableEffect(state) { onDispose { app.absentmotion.media.VideoProxies.inUse(state, emptySet()) } }
+    DisposableEffect(state) { onDispose { app.absentmotion.media.VideoProxies.inUse(state, emptySet()); state.dropClipboard(); app.absentmotion.editor.MultiSelect.clear(); app.absentmotion.ui.editor.DeskDrop.clear() } }
     CompositionLocalProvider(LocalEditorScope provides scope, LocalDeskEditor provides deskLayout) {
         Box(Modifier.fillMaxSize().pointerInput(Unit) {
             awaitPointerEventScope {

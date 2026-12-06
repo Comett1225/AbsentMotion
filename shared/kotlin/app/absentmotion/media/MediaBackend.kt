@@ -49,6 +49,7 @@ internal object MediaBackend {
 
     fun ffamp(context: Context, uri: Uri, kind: String): FfampReaders? = pickFfamp(ffampReaders, { MediaReader.ffamp(context) }, { PlatformFeatures.ffamp }) { readers ->
         val key = fileVersion(context.contentResolver, uri)?.let { "$kind\n$uri\n$it" }
+        if (rescued.size > 256) rescued.clear()
         ffampRescues(rescued, key, { systemReads(context, uri, kind) }) {
             readers.reads(context, uri, kind).also { if (it) Log.i("AMMedia", "the system cannot read $uri, FFamp reads its $kind track") }
         }

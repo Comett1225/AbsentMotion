@@ -35,7 +35,18 @@ data class KeyScope(val ref: PropRef? = null, val effectIndex: Int = -1)
 data class Easing(val type: String, val p: List<Float> = emptyList(), val prefixes: List<String> = emptyList()) {
     override fun toString(): String = (prefixes + type + p.map { it.toString() }).joinToString(" ")
 
-    fun at(u: Float): Float = NativeEngine.ease(toString(), u)
+    fun at(u: Float): Float {
+        if (type == "cubicBezier" && p.size >= 4) {
+            var x = if (u.isFinite()) u.toDouble() else if (u > 0f) 1.0 else 0.0
+            val reversed = prefixes.count { it == "reverse" } % 2 == 1
+            if (reversed) x = 1 - x
+            var v = cubicBezier(p[0].toDouble(), p[1].toDouble(), p[2].toDouble(), p[3].toDouble(), x)
+            if (!v.isFinite()) v = x
+            if (reversed) v = 1 - v
+            return v.coerceIn(-Float.MAX_VALUE.toDouble(), Float.MAX_VALUE.toDouble()).toFloat()
+        }
+        return NativeEngine.ease(toString(), u)
+    }
 
     fun with(index: Int, value: Float) = copy(p = p.toMutableList().also { it[index] = value })
 
@@ -44,8 +55,21 @@ data class Easing(val type: String, val p: List<Float> = emptyList(), val prefix
     companion object {
         val Linear = Easing("linear")
 
+        private val parsed = java.util.concurrent.ConcurrentHashMap<String, Easing>()
+
         fun parse(text: String?): Easing {
-            val parts = text?.trim()?.split(Regex("\\s+")) ?: return Linear
+            if (text == null) return Linear
+            val trimmed = text.trim()
+            if (trimmed.isEmpty()) return Linear
+            parsed[trimmed]?.let { return it }
+            val easing = parseText(trimmed)
+            if (parsed.size > 512) parsed.clear()
+            parsed[trimmed] = easing
+            return easing
+        }
+
+        private fun parseText(text: String): Easing {
+            val parts = text.splitWhitespace()
             val prefixes = parts.takeWhile { it == "local" || it == "reverse" }
             val type = parts.getOrNull(prefixes.size) ?: return Linear
             val count = when (type) {
@@ -60,15 +84,27 @@ data class Easing(val type: String, val p: List<Float> = emptyList(), val prefix
             if (values.size < count) return Linear
             return Easing(type, values.take(count), prefixes)
         }
+
+        private fun String.splitWhitespace(): List<String> {
+            val out = ArrayList<String>(8)
+            var at = 0
+            while (at < length) {
+                while (at < length && this[at].isWhitespace()) at++
+                val start = at
+                while (at < length && !this[at].isWhitespace()) at++
+                if (at > start) out += substring(start, at)
+            }
+            return out
+        }
     }
 }
 
 private fun XmlNode.keyTime(): Float? = (this["t"]?.toFloatOrNull() ?: 0f).takeIf { it.isFinite() }
 
 val XmlNode.keyframes: List<Keyframe>
-    get() = children.filter { it.name == "kf" }.mapNotNull { n ->
+    get() = keyCache ?: children.filter { it.name == "kf" }.mapNotNull { n ->
         n.keyTime()?.let { Keyframe(it, n["v"] ?: "", n["e"], n["gen"], n.attrs - KnownKeyAttributes) }
-    }.sortedBy { it.t }
+    }.sortedBy { it.t }.also { keyCache = it }
 
 val XmlNode.isKeyframed: Boolean get() = children.any { it.name == "kf" && it.keyTime() != null }
 
@@ -92,7 +128,54 @@ fun XmlNode.valueAt(t: Float): String? {
     val a = keys[next - 1]
     val b = keys[next]
     val u = (t - a.t) / (b.t - a.t)
-    return blend(a.v, b.v, if (b.e.isNullOrEmpty()) u else NativeEngine.ease(b.e, u))
+    val easing = b.e
+    val factor = if (easing.isNullOrEmpty()) u else {
+        val parsed = Easing.parse(easing)
+        if (parsed.type == "cubicBezier") parsed.at(u) else NativeEngine.ease(easing, u)
+    }
+    return blend(a.v, b.v, factor)
+}
+
+private fun bezierAt(a: Double, b: Double, s: Double): Double {
+    val c1 = 3 * a
+    val c2 = 3 * (b - a) - c1
+    val c3 = 1 - c1 - c2
+    return ((c3 * s + c2) * s + c1) * s
+}
+
+private fun bezierSlope(a: Double, b: Double, s: Double): Double {
+    val c1 = 3 * a
+    val c2 = 3 * (b - a) - c1
+    val c3 = 1 - c1 - c2
+    return (3 * c3 * s + 2 * c2) * s + c1
+}
+
+private fun cubicBezier(x1: Double, y1: Double, x2: Double, y2: Double, u: Double): Double {
+    val cx1 = x1.coerceIn(0.0, 1.0)
+    val cx2 = x2.coerceIn(0.0, 1.0)
+    if (u <= 0) return u * (if (cx1 > 0) y1 / cx1 else if (y1 == 0.0 && cx2 > 0) y2 / cx2 else 0.0)
+    if (u >= 1) return 1 + (u - 1) * (if (cx2 < 1) (y2 - 1) / (cx2 - 1) else if (y2 == 1.0 && cx1 < 1) (y1 - 1) / (cx1 - 1) else 0.0)
+    var s = u
+    var found = false
+    for (i in 0 until 8) {
+        val miss = bezierAt(cx1, cx2, s) - u
+        if (abs(miss) < 1e-5) {
+            found = s >= 0 && s <= 1
+            break
+        }
+        val slope = bezierSlope(cx1, cx2, s)
+        if (abs(slope) < 1e-6) break
+        s -= miss / slope
+    }
+    if (!found) {
+        var lo = 0.0
+        var hi = 1.0
+        for (i in 0 until 60) {
+            s = (lo + hi) / 2
+            if (bezierAt(cx1, cx2, s) < u) lo = s else hi = s
+        }
+    }
+    return bezierAt(y1, y2, s)
 }
 
 private val XmlNode.linkedComponents: Set<Int>

@@ -147,7 +147,10 @@ class PaletteLibrary(private val file: File) {
         const val DEFAULT = "builtin.default"
         private val opened = HashMap<String, PaletteLibrary>()
 
-        fun at(root: File): PaletteLibrary = synchronized(opened) { opened.getOrPut(root.absolutePath) { PaletteLibrary(File(root, FILE)) } }
+        fun at(root: File): PaletteLibrary = synchronized(opened) {
+            if (opened.size > 32) opened.clear()
+            opened.getOrPut(root.absolutePath) { PaletteLibrary(File(root, FILE)) }
+        }
 
         fun parse(text: String): Pair<List<ColourPalette>, String?> {
             val json = JSONObject(text)

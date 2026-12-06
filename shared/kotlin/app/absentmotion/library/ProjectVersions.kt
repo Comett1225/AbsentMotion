@@ -48,6 +48,7 @@ class ProjectVersions(private val root: File, private val now: () -> Long = Syst
         var name = maxOf(time, (newest?.time ?: 0) + 1)
         while (File(dir(id), "$name.xml").exists()) name++
         write(File(dir(id), "$name.xml"))
+        if (written.size > 512) written.clear()
         written[id] = time
         prune(id)
         return true

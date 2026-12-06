@@ -34,13 +34,13 @@ internal fun LoadWaveforms(scene: Scene) {
     LaunchedEffect(uris) { uris.forEach { Waveforms.request(context, it) } }
 }
 
-private val timings = HashMap<Long, Pair<XmlNode, VideoTiming>>()
+private val timings = HashMap<Long, Pair<java.lang.ref.WeakReference<XmlNode>, VideoTiming>>()
 
 internal fun timingOf(layer: Layer): VideoTiming {
     val cached = timings[layer.id]
-    if (cached != null && cached.first === layer.node) return cached.second
+    if (cached != null && cached.first.get() === layer.node) return cached.second
     if (timings.size > 512) timings.clear()
-    return VideoTiming(layer).also { timings[layer.id] = layer.node to it }
+    return VideoTiming(layer).also { timings[layer.id] = java.lang.ref.WeakReference(layer.node) to it }
 }
 
 internal fun DrawScope.drawAudioBar(outline: Path, layer: Layer, left: Float, right: Float, top: Float, bottom: Float, pxPerMs: Float) {
