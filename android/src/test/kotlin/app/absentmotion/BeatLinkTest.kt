@@ -17,10 +17,10 @@ import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
 import app.absentmotion.model.keyframes
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.sin
 
 class BeatLinkTest {
@@ -98,9 +98,15 @@ class BeatLinkTest {
         assertEquals(1f, keys[0].v.substringBefore(',').toFloat(), 1e-3f)
     }
 
-    @Test fun alreadyAnimatedPropertiesAreLeftAlone() {
+    @Test fun anAnimatedPropertyGetsBeatKeysAdded() {
         val animated = Layer(XmlNode.parse("""<shape id="1" startTime="0" endTime="4000"><transform><scale><kf t="0" v="1,1"/><kf t="1" v="2,2"/></scale></transform></shape>"""))
-        assertNull(animated.withBeatKeys(listOf(Beat(1000, 1f)), BeatProperty.Scale, 0.2f))
+        val merged = animated.withBeatKeys(listOf(Beat(2000, 1f)), BeatProperty.Scale, 0.5f)!!
+        val keys = merged.element(PropRef(PropRef.Kind.Transform, "scale"))!!.keyframes
+        assertEquals(5, keys.size)
+        assertEquals(1f, keys.first().v.substringBefore(',').toFloat(), 1e-3f)
+        assertEquals(2f, keys.last().v.substringBefore(',').toFloat(), 1e-3f)
+        val peak = keys.first { abs(it.t - 0.5f) < 1e-4f }
+        assertEquals(2.25f, peak.v.substringBefore(',').toFloat(), 1e-3f)
     }
 
     @Test fun rotationUsesItsBaseValue() {

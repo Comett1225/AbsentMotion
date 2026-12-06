@@ -8,8 +8,10 @@ import app.absentmotion.model.RAMP_EASE
 import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
 import app.absentmotion.model.formatFloats
+import app.absentmotion.model.floats
 import app.absentmotion.model.isKeyframed
 import app.absentmotion.model.keyframes
+import app.absentmotion.model.valueAt
 import app.absentmotion.model.withKeyframes
 import kotlin.math.abs
 import kotlin.math.exp
@@ -285,12 +287,21 @@ internal fun Layer.withBeatKeys(beats: List<Beat>, property: BeatProperty, stren
     if (length <= 0 || beats.isEmpty()) return null
     val ref = propertyRef(property)
     val defaults = propertyDefaults(property)
-    val base = baseValues(propertyName(property), defaults) ?: return null
+    val element = element(ref)
+    val animated = element?.isKeyframed == true
+    val staticBase = if (animated) null else baseValues(propertyName(property), defaults) ?: return null
+    val existing = if (animated) element.keyframes.map { it.t } else emptyList()
     val keys = mutableListOf<Keyframe>()
     fun add(t: Float, values: FloatArray, ease: String?) {
         val clamped = t.coerceIn(0f, 1f)
+        if (animated && existing.any { abs(it - clamped) < 1e-5f }) return
         keys.removeAll { abs(it.t - clamped) < 1e-6f }
         keys.add(Keyframe(clamped, formatFloats(values), ease))
+    }
+    fun valueAt(u: Float): FloatArray {
+        if (!animated) return staticBase!!
+        val text = element.valueAt(u) ?: return defaults
+        return floats(text, defaults)
     }
     for (beat in beats) {
         val local = beat.atMs - startTime
@@ -298,6 +309,7 @@ internal fun Layer.withBeatKeys(beats: List<Beat>, property: BeatProperty, stren
         val before = (local - 16).toFloat() / length
         val at = local.toFloat() / length
         val after = (local + holdMs).toFloat() / length
+        val base = valueAt(at)
         val peak = when (property) {
             BeatProperty.Scale -> FloatArray(base.size) { base[it] * (1 + strength * beat.strength) }
             BeatProperty.Rotation -> floatArrayOf(base[0] + 24f * strength * beat.strength)
@@ -309,13 +321,13 @@ internal fun Layer.withBeatKeys(beats: List<Beat>, property: BeatProperty, stren
                 }
             }
         }
-        add(before, base, null)
+        add(before, valueAt(before), null)
         add(at, peak, RAMP_EASE)
-        add(after, base, RAMP_EASE)
+        add(after, valueAt(after), RAMP_EASE)
     }
     if (keys.isEmpty()) return null
-    val element = element(ref) ?: XmlNode(propertyName(property), mapOf("value" to formatFloats(defaults)))
-    val merged = element.withKeyframes((element.keyframes + keys).sortedBy { it.t })
+    val target = element ?: XmlNode(propertyName(property), mapOf("value" to formatFloats(defaults)))
+    val merged = target.withKeyframes((target.keyframes + keys).sortedBy { it.t })
     return withElement(ref, merged)
 }
 

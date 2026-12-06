@@ -38,7 +38,9 @@ internal suspend fun EditorState.applyBeatLink(
         for (record in existing.beatLinks) {
             if (record.targetId == targetId) next = next.unlinkBeatLink(audioId, record)
         }
-        val base = next.layer(targetId)?.beatBase(property) ?: return@edit next
+        val target = next.layer(targetId) ?: return@edit next
+        val keyedBefore = target.hasBeatKeys(property)
+        val base = if (keyedBefore) null else target.beatBase(property) ?: return@edit next
         next = next.withBeatLink(targetId, project, property, strength)
         if (next.layer(targetId)?.hasBeatKeys(property) != true) return@edit next
         val record = BeatLinkRecord(targetId, property, band, strength, markers, project.map { beat -> beat.atMs }, base)
