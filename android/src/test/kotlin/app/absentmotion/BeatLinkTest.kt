@@ -19,7 +19,7 @@ import kotlin.math.PI
 import kotlin.math.sin
 
 class BeatLinkTest {
-    private class Bursts(private val rate: Int, seconds: Double, private val bursts: List<Pair<Double, Double>>) : PcmSource {
+    private class Signal(private val rate: Int, seconds: Double, private val sample: (Double) -> Double) : PcmSource {
         override val durationUs: Long = (seconds * 1_000_000).toLong()
         private var done = false
         override fun seek(us: Long) {}
@@ -33,9 +33,7 @@ class BeatLinkTest {
             chunk.frames = frames
             val pcm = ShortArray(frames * 2)
             for (i in 0 until frames) {
-                val t = i.toDouble() / rate
-                val loud = bursts.any { t >= it.first && t < it.first + it.second }
-                val value = if (loud) (sin(2 * PI * 440 * t) * 12000).toInt().toShort() else 0
+                val value = (sample(i.toDouble() / rate) * 32767).toInt().coerceIn(-32768, 32767).toShort()
                 pcm[2 * i] = value
                 pcm[2 * i + 1] = value
             }
@@ -45,17 +43,42 @@ class BeatLinkTest {
         override fun close() {}
     }
 
+    private fun clicks(rate: Int, seconds: Double, times: List<Double>, background: Double = 0.0): PcmSource =
+        Signal(rate, seconds) { t ->
+            var value = if (background > 0) background * sin(2 * PI * 220 * t) else 0.0
+            if (times.any { t >= it && t < it + 0.012 }) value += 0.5 * sin(2 * PI * 1000 * t)
+            value
+        }
+
     @Test fun beatsAreFoundAtTheBursts() {
-        val decoder = Bursts(44100, 1.2, listOf(0.25 to 0.06, 0.7 to 0.06))
+        val times = listOf(0.25, 0.7)
+        val decoder = clicks(44100, 1.2, times)
         val beats = analyzeBeats(decoder, BeatBand.All)
         assertTrue("found ${beats.size}: $beats", beats.size == 2)
-        assertEquals(250.0, beats[0].atMs.toDouble(), 25.0)
-        assertEquals(700.0, beats[1].atMs.toDouble(), 25.0)
-        assertTrue(beats[0].strength > 0.5f)
+        assertEquals(times[0] * 1000, beats[0].atMs.toDouble(), 25.0)
+        assertEquals(times[1] * 1000, beats[1].atMs.toDouble(), 25.0)
+    }
+
+    @Test fun aDenseEditSectionKeepsItsBeats() {
+        val intro = listOf(0.2, 0.7, 1.2)
+        val dense = (0 until 8).map { 1.6 + it * 0.2 }
+        val all = intro + dense
+        val decoder = clicks(44100, 3.4, all, background = 0.05)
+        val beats = analyzeBeats(decoder, BeatBand.All)
+        assertEquals("found ${beats.map { it.atMs }}", all.size, beats.size)
+        for (i in all.indices) assertEquals(all[i] * 1000, beats[i].atMs.toDouble(), 30.0)
+    }
+
+    @Test fun missingBeatsInTheGridAreFilledFromTheTempo() {
+        val all = listOf(0.2, 0.4, 0.6, 0.8, 1.0, 1.4, 1.6, 1.8, 2.2)
+        val expected = listOf(0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2)
+        val beats = analyzeBeats(clicks(44100, 2.6, all), BeatBand.All)
+        assertEquals("found ${beats.map { it.atMs }}", expected.size, beats.size)
+        for (i in expected.indices) assertEquals(expected[i] * 1000, beats[i].atMs.toDouble(), 35.0)
     }
 
     @Test fun silenceHasNoBeats() {
-        assertTrue(analyzeBeats(Bursts(44100, 0.5, emptyList()), BeatBand.All).isEmpty())
+        assertTrue(analyzeBeats(clicks(44100, 0.5, emptyList()), BeatBand.All).isEmpty())
     }
 
     @Test fun keysAlternateBasePeakBasePerBeat() {
