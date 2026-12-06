@@ -10,7 +10,7 @@ Export the project from Alight Motion as XML and open it in AbsentMotion. After 
 
 - **192** Alight effects look the same and **6** are very close.
 - **56** are converted to a similar effect that does not look identical.
-- **7** are converted but have not been compared side by side yet.
+- **10** are converted but have not been compared side by side yet.
 - Not converted yet: **0**.
 - **Blending modes:** all of Alight's blending modes come across. Multiply, Subtract, Screen, Lighten and Darken get their opacity converted so they look the same.
 
@@ -279,5 +279,8 @@ Something imports wrong? [Send the project as an Import problem](https://github.
 | dropshadow | Drop Shadow | Converted, not compared yet |
 | extrudepoint | Raster Extrude | Converted, not compared yet |
 | internal.smoothbevelnew | Smooth Bevel | Converted, not compared yet |
+| lensblurobs | Gaussian Blur | Converted, not compared yet |
+| noisefade | Block Dissolve | Converted, not compared yet |
 | transform2 | Raster Transform | Converted, not compared yet |
+| vhsdistort | VHS | Converted, not compared yet |
 | vrcombined | 360º Viewer | Converted, not compared yet |
