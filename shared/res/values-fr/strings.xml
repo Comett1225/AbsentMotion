@@ -1454,6 +1454,8 @@
     <string name="beat_bass">Basses</string>
     <string name="beat_mid">Médiums</string>
     <string name="beat_high">Aigus</string>
+    <string name="beat_linked">Lié</string>
+    <string name="beat_unlink">Délier %1$s</string>
     <string name="a11y_move_to_playhead">Déplacer le clip à la tête de lecture</string>
     <string name="a11y_add_keyframe">Ajouter une image clé</string>
     <string name="a11y_remove_keyframe">Supprimer l’image clé</string>

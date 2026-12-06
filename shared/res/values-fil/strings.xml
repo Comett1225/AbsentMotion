@@ -1436,6 +1436,8 @@
     <string name="beat_bass">Bass</string>
     <string name="beat_mid">Mids</string>
     <string name="beat_high">Treble</string>
+    <string name="beat_linked">Naka-link</string>
+    <string name="beat_unlink">I-unlink ang %1$s</string>
     <string name="a11y_move_to_playhead">Ilipat ang clip sa playhead</string>
     <string name="a11y_add_keyframe">Magdagdag ng keyframe</string>
     <string name="a11y_remove_keyframe">Alisin ang keyframe</string>

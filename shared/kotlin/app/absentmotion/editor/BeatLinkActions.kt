@@ -31,10 +31,25 @@ internal suspend fun EditorState.applyBeatLink(
     val project = beats.map { beat ->
         Beat(audio.startTime + timing.localMs(beat.atMs.toDouble()).roundToInt(), beat.strength)
     }
+    var applied = 0
     edit {
-        var next = it.withBeatLink(targetId, project, property, strength)
+        var next = it
+        val existing = next.layer(audioId) ?: return@edit it
+        for (record in existing.beatLinks) {
+            if (record.targetId == targetId) next = next.unlinkBeatLink(audioId, record)
+        }
+        val base = next.layer(targetId)?.beatBase(property) ?: return@edit next
+        next = next.withBeatLink(targetId, project, property, strength)
+        if (next.layer(targetId)?.hasBeatKeys(property) != true) return@edit next
+        val record = BeatLinkRecord(targetId, property, band, strength, markers, project.map { beat -> beat.atMs }, base)
+        next = next.update(audioId) { layer -> layer.withBeatLinkRecord(record) }
         if (markers) next = next.withBookmarks(project.map { beat -> beat.atMs })
+        applied = beats.size
         next
     }
-    return beats.size
+    return applied
+}
+
+internal fun EditorState.unlinkBeatLink(audioId: Long, record: BeatLinkRecord) {
+    edit { it.unlinkBeatLink(audioId, record) }
 }

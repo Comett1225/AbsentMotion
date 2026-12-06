@@ -1418,6 +1418,8 @@
     <string name="beat_bass">低音</string>
     <string name="beat_mid">中音</string>
     <string name="beat_high">高音</string>
+    <string name="beat_linked">リンク済み</string>
+    <string name="beat_unlink">%1$s のリンクを解除</string>
     <string name="a11y_move_to_playhead">クリップを再生ヘッドへ移動</string>
     <string name="a11y_add_keyframe">キーフレームを追加</string>
     <string name="a11y_remove_keyframe">キーフレームを削除</string>

@@ -1472,6 +1472,8 @@
     <string name="beat_bass">Низькі</string>
     <string name="beat_mid">Середні</string>
     <string name="beat_high">Високі</string>
+    <string name="beat_linked">Прив\'язано</string>
+    <string name="beat_unlink">Відв\'язати %1$s</string>
     <string name="a11y_move_to_playhead">Перемістити кліп до курсора відтворення</string>
     <string name="a11y_add_keyframe">Додати ключовий кадр</string>
     <string name="a11y_remove_keyframe">Видалити ключовий кадр</string>

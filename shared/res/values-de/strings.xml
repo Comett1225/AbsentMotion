@@ -1436,6 +1436,8 @@
     <string name="beat_bass">Bass</string>
     <string name="beat_mid">Mitten</string>
     <string name="beat_high">Höhen</string>
+    <string name="beat_linked">Verknüpft</string>
+    <string name="beat_unlink">%1$s trennen</string>
     <string name="a11y_move_to_playhead">Clip zum Abspielkopf verschieben</string>
     <string name="a11y_add_keyframe">Keyframe hinzufügen</string>
     <string name="a11y_remove_keyframe">Keyframe entfernen</string>

@@ -1418,6 +1418,8 @@
     <string name="beat_bass">Trầm</string>
     <string name="beat_mid">Trung</string>
     <string name="beat_high">Cao</string>
+    <string name="beat_linked">Đã liên kết</string>
+    <string name="beat_unlink">Bỏ liên kết %1$s</string>
     <string name="a11y_move_to_playhead">Di chuyển clip đến đầu phát</string>
     <string name="a11y_add_keyframe">Thêm keyframe</string>
     <string name="a11y_remove_keyframe">Xóa keyframe</string>

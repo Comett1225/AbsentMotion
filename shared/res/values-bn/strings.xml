@@ -1436,6 +1436,8 @@
     <string name="beat_bass">বেস</string>
     <string name="beat_mid">মিড</string>
     <string name="beat_high">ট্রেবল</string>
+    <string name="beat_linked">লিঙ্ক করা</string>
+    <string name="beat_unlink">%1$s আনলিঙ্ক করুন</string>
     <string name="a11y_move_to_playhead">ক্লিপটি প্লেহেডে সরান</string>
     <string name="a11y_add_keyframe">কীফ্রেম যোগ করুন</string>
     <string name="a11y_remove_keyframe">কীফ্রেম সরান</string>

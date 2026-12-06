@@ -1436,6 +1436,8 @@
     <string name="beat_bass">Bas</string>
     <string name="beat_mid">Orta</string>
     <string name="beat_high">Tiz</string>
+    <string name="beat_linked">Bağlı</string>
+    <string name="beat_unlink">%1$s bağlantısını kaldır</string>
     <string name="a11y_move_to_playhead">Klibi oynatma başlığına taşı</string>
     <string name="a11y_add_keyframe">Anahtar kare ekle</string>
     <string name="a11y_remove_keyframe">Anahtar kareyi kaldır</string>

@@ -1458,6 +1458,8 @@
     <string name="beat_bass">Bass</string>
     <string name="beat_mid">Mids</string>
     <string name="beat_high">Treble</string>
+    <string name="beat_linked">Linked</string>
+    <string name="beat_unlink">Unlink %1$s</string>
     <string name="a11y_move_to_playhead">Move the clip to the playhead</string>
     <string name="a11y_add_keyframe">Add keyframe</string>
     <string name="a11y_remove_keyframe">Remove keyframe</string>

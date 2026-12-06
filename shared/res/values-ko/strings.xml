@@ -1418,6 +1418,8 @@
     <string name="beat_bass">저음</string>
     <string name="beat_mid">중음</string>
     <string name="beat_high">고음</string>
+    <string name="beat_linked">연결됨</string>
+    <string name="beat_unlink">%1$s 연결 해제</string>
     <string name="a11y_move_to_playhead">클립을 재생 헤드로 이동</string>
     <string name="a11y_add_keyframe">키프레임 추가</string>
     <string name="a11y_remove_keyframe">키프레임 삭제</string>

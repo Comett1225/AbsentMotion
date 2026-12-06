@@ -4,11 +4,16 @@ import app.absentmotion.audio.PcmChunk
 import app.absentmotion.audio.PcmSource
 import app.absentmotion.editor.Beat
 import app.absentmotion.editor.BeatBand
+import app.absentmotion.editor.BeatLinkRecord
 import app.absentmotion.editor.BeatProperty
 import app.absentmotion.editor.analyzeBeats
+import app.absentmotion.editor.beatLinks
+import app.absentmotion.editor.unlinkBeatLink
+import app.absentmotion.editor.withBeatLinkRecord
 import app.absentmotion.editor.withBeatKeys
 import app.absentmotion.model.Layer
 import app.absentmotion.model.PropRef
+import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
 import app.absentmotion.model.keyframes
 import org.junit.Assert.assertEquals
@@ -115,5 +120,34 @@ class BeatLinkTest {
         assertEquals(0f, parts[2].toFloat(), 1e-3f)
         assertEquals(100f, keys[0].v.split(',')[0].toFloat(), 1e-3f)
         assertEquals(50f, keys[0].v.split(',')[1].toFloat(), 1e-3f)
+    }
+
+    @Test fun aLinkIsCachedOnTheAudioLayer() {
+        val audio = Layer(XmlNode.parse("""<audio id="5" startTime="0" endTime="4000" src="file:///a.mp3"/>"""))
+        val record = BeatLinkRecord(2, BeatProperty.Scale, BeatBand.All, 1f, true, listOf(1000, 2000), "1,1")
+        assertEquals(listOf(record), audio.withBeatLinkRecord(record).beatLinks)
+    }
+
+    @Test fun unlinkingRemovesOnlyGeneratedKeysAndBookmarks() {
+        val scene = Scene(XmlNode.parse("""
+            <scene width="100" height="100" fps="30" totalTime="5999">
+              <bookmark t="2000"/>
+              <bookmark t="3000"/>
+              <audio id="5" startTime="0" endTime="4000" src="file:///a.mp3">
+                <beatLink target="2" property="Scale" band="All" strength="0.5" markers="true" beats="2000" base="1,1"/>
+              </audio>
+              <shape id="2" startTime="0" endTime="4000">
+                <transform><scale><kf t="0.050000" v="2,2"/><kf t="0.496000" v="1,1"/><kf t="0.500000" v="1.5,1.5" e="RAMP_EASE"/><kf t="0.522500" v="1,1" e="RAMP_EASE"/></scale></transform>
+              </shape>
+            </scene>
+        """))
+        val audio = scene.layer(5)!!
+        val record = audio.beatLinks.single()
+        val unlinked = scene.unlinkBeatLink(5, record)
+        assertTrue(unlinked.layer(5)!!.beatLinks.isEmpty())
+        val keys = unlinked.layer(2)!!.element(PropRef(PropRef.Kind.Transform, "scale"))!!.keyframes
+        assertEquals(1, keys.size)
+        assertEquals(0.05f, keys[0].t, 1e-4f)
+        assertEquals(listOf(3000), unlinked.bookmarks)
     }
 }

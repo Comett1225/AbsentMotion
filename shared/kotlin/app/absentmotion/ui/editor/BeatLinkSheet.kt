@@ -38,6 +38,8 @@ import app.absentmotion.editor.BeatProperty
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.analyzeBeats
 import app.absentmotion.editor.applyBeatLink
+import app.absentmotion.editor.beatLinks
+import app.absentmotion.editor.unlinkBeatLink
 import app.absentmotion.model.Layer
 import app.absentmotion.model.VideoTiming
 import app.absentmotion.model.shownName
@@ -56,19 +58,25 @@ internal fun BeatLinkSheet(state: EditorState, audio: Layer, onClose: () -> Unit
     val candidates = remember(state.scene) {
         state.scene.layers.filter { it.kind != "audio" && it.kind != "camera" && it.kind != "light" }
     }
-    var target by remember(audio.id) { mutableStateOf(candidates.lastOrNull()) }
-    var band by remember { mutableIntStateOf(0) }
-    var property by remember { mutableIntStateOf(0) }
-    var strength by remember { mutableIntStateOf(1) }
-    var markers by remember { mutableStateOf(true) }
-    var found by remember(audio.id) { mutableStateOf<Int?>(null) }
-    var busy by remember { mutableStateOf(false) }
     val bands = listOf(BeatBand.All, BeatBand.Bass, BeatBand.Mid, BeatBand.High)
     val properties = listOf(BeatProperty.Scale, BeatProperty.Rotation, BeatProperty.Position)
     val strengths = listOf(0.25f, 0.5f, 1f, 1.5f)
+    val firstLink = remember(audio.id) { audio.beatLinks.firstOrNull() }
+    var target by remember(audio.id) {
+        mutableStateOf(firstLink?.let { link -> candidates.firstOrNull { it.id == link.targetId } } ?: candidates.lastOrNull())
+    }
+    var band by remember(audio.id) { mutableIntStateOf(firstLink?.let { link -> bands.indexOf(link.band) }?.coerceAtLeast(0) ?: 0) }
+    var property by remember(audio.id) { mutableIntStateOf(firstLink?.let { link -> properties.indexOf(link.property) }?.coerceAtLeast(0) ?: 0) }
+    var strength by remember(audio.id) {
+        mutableIntStateOf(firstLink?.let { link -> strengths.indices.minByOrNull { kotlin.math.abs(strengths[it] - link.strength) } } ?: 1)
+    }
+    var markers by remember(audio.id) { mutableStateOf(firstLink?.markers ?: true) }
+    var found by remember(audio.id) { mutableStateOf<Int?>(null) }
+    var busy by remember { mutableStateOf(false) }
     val bandNames = listOf(R.string.font_source_all, R.string.beat_bass, R.string.beat_mid, R.string.beat_high)
     val propertyNames = listOf(R.string.panel_size, R.string.a11y_tab_rotate, R.string.history_position)
     val title = stringResource(R.string.beat_link)
+    val linkedLabel = stringResource(R.string.beat_linked)
     val targetLabel = stringResource(R.string.beat_target)
     val bandLabel = stringResource(R.string.beat_band)
     val propertyLabel = stringResource(R.string.beat_property)
@@ -95,6 +103,17 @@ internal fun BeatLinkSheet(state: EditorState, audio: Layer, onClose: () -> Unit
                 Column(Modifier.fillMaxWidth().clip(SheetShape).background(Am.Panel).clickable(interactionSource = null, indication = null) {}.padding(16.dp)) {
                     Text(title, color = Am.OnDark, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1)
                     Text(audio.shownName(), Modifier.padding(top = 4.dp), color = Am.OnDarkDim, fontSize = 13.sp, maxLines = 1)
+                    if (audio.beatLinks.isNotEmpty()) {
+                        Text(linkedLabel, Modifier.padding(top = 12.dp), color = Am.OnDarkDim, fontSize = 12.sp, maxLines = 1)
+                        Row(Modifier.fillMaxWidth().height(34.dp).horizontalScroll(rememberScrollState()).padding(top = 4.dp), Arrangement.spacedBy(6.dp)) {
+                            for (record in audio.beatLinks) {
+                                val name = candidates.firstOrNull { it.id == record.targetId }?.shownName() ?: "#${record.targetId}"
+                                RampChip(stringResource(R.string.beat_unlink, name), true, true) {
+                                    state.unlinkBeatLink(audio.id, record)
+                                }
+                            }
+                        }
+                    }
                     Text(targetLabel, Modifier.padding(top = 12.dp), color = Am.OnDarkDim, fontSize = 12.sp, maxLines = 1)
                     Row(Modifier.fillMaxWidth().height(34.dp).horizontalScroll(rememberScrollState()).padding(top = 4.dp), Arrangement.spacedBy(6.dp)) {
                         for (layer in candidates.takeLast(24)) {

@@ -1436,6 +1436,8 @@
     <string name="beat_bass">بیس</string>
     <string name="beat_mid">میانه</string>
     <string name="beat_high">زیر</string>
+    <string name="beat_linked">پیوندشده</string>
+    <string name="beat_unlink">قطع پیوند %1$s</string>
     <string name="a11y_move_to_playhead">انتقال کلیپ به پلی‌هد</string>
     <string name="a11y_add_keyframe">افزودن کی‌فریم</string>
     <string name="a11y_remove_keyframe">حذف کی‌فریم</string>

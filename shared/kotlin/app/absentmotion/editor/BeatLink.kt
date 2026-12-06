@@ -174,20 +174,118 @@ private fun Layer.baseValues(name: String, defaults: FloatArray): FloatArray? {
     return FloatArray(defaults.size) { index -> parts.getOrNull(index)?.trim()?.toFloatOrNull() ?: defaults[index] }
 }
 
+private fun propertyName(property: BeatProperty): String = when (property) {
+    BeatProperty.Scale -> "scale"
+    BeatProperty.Rotation -> "rotation"
+    BeatProperty.Position -> "location"
+}
+
+private fun propertyDefaults(property: BeatProperty): FloatArray = when (property) {
+    BeatProperty.Scale -> floatArrayOf(1f, 1f)
+    BeatProperty.Rotation -> floatArrayOf(0f)
+    BeatProperty.Position -> floatArrayOf(0f, 0f, 0f)
+}
+
+private fun propertyRef(property: BeatProperty): PropRef = PropRef(PropRef.Kind.Transform, propertyName(property))
+
+internal fun Layer.hasBeatKeys(property: BeatProperty): Boolean = element(propertyRef(property))?.isKeyframed == true
+
+internal fun Layer.beatBase(property: BeatProperty): String? {
+    val element = element(propertyRef(property))
+    if (element?.isKeyframed == true) return null
+    return element?.get("value") ?: formatFloats(propertyDefaults(property))
+}
+
+internal data class BeatLinkRecord(
+    val targetId: Long,
+    val property: BeatProperty,
+    val band: BeatBand,
+    val strength: Float,
+    val markers: Boolean,
+    val beats: List<Int>,
+    val base: String?,
+) {
+    fun node(): XmlNode {
+        val attrs = linkedMapOf(
+            "target" to "$targetId",
+            "property" to property.name,
+            "band" to band.name,
+            "strength" to strength.toString(),
+            "beats" to beats.joinToString(","),
+        )
+        if (markers) attrs["markers"] = "true"
+        if (base != null) attrs["base"] = base
+        return XmlNode("beatLink", attrs)
+    }
+}
+
+internal val Layer.beatLinks: List<BeatLinkRecord>
+    get() = node.children.filter { it.name == "beatLink" }.mapNotNull { child ->
+        val target = child["target"]?.toLongOrNull() ?: return@mapNotNull null
+        val property = BeatProperty.entries.firstOrNull { it.name == child["property"] } ?: return@mapNotNull null
+        val band = BeatBand.entries.firstOrNull { it.name == child["band"] } ?: BeatBand.All
+        BeatLinkRecord(
+            target, property, band,
+            child["strength"]?.toFloatOrNull() ?: 1f,
+            child["markers"] == "true",
+            child["beats"].orEmpty().split(',').mapNotNull { it.toIntOrNull() },
+            child["base"],
+        )
+    }
+
+internal fun Layer.withBeatLinkRecord(record: BeatLinkRecord): Layer =
+    copy(node = node.copy(children = node.children.filterNot { it.name == "beatLink" && it["target"] == "${record.targetId}" } + record.node()))
+
+internal fun Layer.withoutBeatLinkRecord(targetId: Long): Layer =
+    copy(node = node.copy(children = node.children.filterNot { it.name == "beatLink" && it["target"] == "$targetId" }))
+
+private fun Scene.withoutBookmarksAt(times: Set<Int>): Scene =
+    if (times.isEmpty()) this
+    else Scene(node.copy(children = node.children.filterNot { it.name == "bookmark" && it["t"]?.toIntOrNull()?.let { t -> t in times } == true }))
+
+private fun Layer.beatKeyTimes(beats: List<Int>, holdMs: Int = 90): Set<Long> {
+    val length = endTime - startTime
+    if (length <= 0) return emptySet()
+    val times = HashSet<Long>()
+    for (beat in beats) {
+        val local = beat - startTime
+        if (local <= 16 || local + holdMs >= length) continue
+        for (ms in intArrayOf(local - 16, local, local + holdMs)) {
+            times.add(Math.round(ms.toFloat() / length * 1_000_000f).toLong())
+        }
+    }
+    return times
+}
+
+internal fun Scene.unlinkBeatLink(audioId: Long, record: BeatLinkRecord): Scene {
+    var next = this
+    val target = layer(record.targetId)
+    if (target != null) {
+        val ref = propertyRef(record.property)
+        val element = target.element(ref)
+        if (element != null) {
+            val generated = target.beatKeyTimes(record.beats)
+            val remaining = element.keyframes.filterNot { generated.contains(Math.round(it.t * 1_000_000f).toLong()) }
+            val cleaned = if (remaining.isEmpty()) {
+                element.copy(children = element.children.filterNot { it.name == "kf" })
+            } else element.withKeyframes(remaining)
+            val restored = if (remaining.isEmpty() && record.base != null) cleaned.with("value", record.base) else cleaned
+            next = next.update(record.targetId) { layer -> layer.withElement(ref, restored) }
+        }
+    }
+    if (record.markers) {
+        val keep = layers.flatMap { it.beatLinks }.filter { it != record && it.markers }.flatMap { it.beats }.toHashSet()
+        next = next.withoutBookmarksAt(record.beats.filterNot { it in keep }.toHashSet())
+    }
+    return next.update(audioId) { layer -> layer.withoutBeatLinkRecord(record.targetId) }
+}
+
 internal fun Layer.withBeatKeys(beats: List<Beat>, property: BeatProperty, strength: Float, holdMs: Int = 90): Layer? {
     val length = endTime - startTime
     if (length <= 0 || beats.isEmpty()) return null
-    val name = when (property) {
-        BeatProperty.Scale -> "scale"
-        BeatProperty.Rotation -> "rotation"
-        BeatProperty.Position -> "location"
-    }
-    val defaults = when (property) {
-        BeatProperty.Scale -> floatArrayOf(1f, 1f)
-        BeatProperty.Rotation -> floatArrayOf(0f)
-        BeatProperty.Position -> floatArrayOf(0f, 0f, 0f)
-    }
-    val base = baseValues(name, defaults) ?: return null
+    val ref = propertyRef(property)
+    val defaults = propertyDefaults(property)
+    val base = baseValues(propertyName(property), defaults) ?: return null
     val keys = mutableListOf<Keyframe>()
     fun add(t: Float, values: FloatArray, ease: String?) {
         val clamped = t.coerceIn(0f, 1f)
@@ -216,8 +314,7 @@ internal fun Layer.withBeatKeys(beats: List<Beat>, property: BeatProperty, stren
         add(after, base, RAMP_EASE)
     }
     if (keys.isEmpty()) return null
-    val ref = PropRef(PropRef.Kind.Transform, name)
-    val element = element(ref) ?: XmlNode(name, mapOf("value" to formatFloats(defaults)))
+    val element = element(ref) ?: XmlNode(propertyName(property), mapOf("value" to formatFloats(defaults)))
     val merged = element.withKeyframes((element.keyframes + keys).sortedBy { it.t })
     return withElement(ref, merged)
 }

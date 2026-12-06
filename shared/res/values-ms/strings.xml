@@ -1418,6 +1418,8 @@
     <string name="beat_bass">Bass</string>
     <string name="beat_mid">Pertengahan</string>
     <string name="beat_high">Treble</string>
+    <string name="beat_linked">Dipautkan</string>
+    <string name="beat_unlink">Nyahpaut %1$s</string>
     <string name="a11y_move_to_playhead">Alihkan klip ke kepala main</string>
     <string name="a11y_add_keyframe">Tambah bingkai kunci</string>
     <string name="a11y_remove_keyframe">Buang bingkai kunci</string>

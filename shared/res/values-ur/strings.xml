@@ -1436,6 +1436,8 @@
     <string name="beat_bass">باس</string>
     <string name="beat_mid">درمیانہ</string>
     <string name="beat_high">تیز</string>
+    <string name="beat_linked">منسلک</string>
+    <string name="beat_unlink">‏%1$s کا لنک ہٹائیں</string>
     <string name="a11y_move_to_playhead">کلپ کو پلے ہیڈ پر منتقل کریں</string>
     <string name="a11y_add_keyframe">کی فریم شامل کریں</string>
     <string name="a11y_remove_keyframe">کی فریم ہٹائیں</string>

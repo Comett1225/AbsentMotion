@@ -1436,6 +1436,8 @@
     <string name="beat_bass">बास</string>
     <string name="beat_mid">मिड</string>
     <string name="beat_high">ट्रेबल</string>
+    <string name="beat_linked">लिंक किया</string>
+    <string name="beat_unlink">%1$s का लिंक हटाएँ</string>
     <string name="a11y_move_to_playhead">क्लिप को प्लेहेड पर ले जाएँ</string>
     <string name="a11y_add_keyframe">कीफ़्रेम जोड़ें</string>
     <string name="a11y_remove_keyframe">कीफ़्रेम हटाएँ</string>

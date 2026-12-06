@@ -1436,6 +1436,8 @@
     <string name="beat_bass">Laag</string>
     <string name="beat_mid">Midden</string>
     <string name="beat_high">Hoog</string>
+    <string name="beat_linked">Gekoppeld</string>
+    <string name="beat_unlink">Ontkoppel %1$s</string>
     <string name="a11y_move_to_playhead">Clip naar de afspeelkop verplaatsen</string>
     <string name="a11y_add_keyframe">Keyframe toevoegen</string>
     <string name="a11y_remove_keyframe">Keyframe verwijderen</string>

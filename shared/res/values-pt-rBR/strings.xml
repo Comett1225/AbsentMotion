@@ -1454,6 +1454,8 @@
     <string name="beat_bass">Graves</string>
     <string name="beat_mid">Médios</string>
     <string name="beat_high">Agudos</string>
+    <string name="beat_linked">Vinculado</string>
+    <string name="beat_unlink">Desvincular %1$s</string>
     <string name="a11y_move_to_playhead">Mover o clipe até o cursor de reprodução</string>
     <string name="a11y_add_keyframe">Adicionar quadro-chave</string>
     <string name="a11y_remove_keyframe">Remover quadro-chave</string>

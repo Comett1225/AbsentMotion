@@ -1472,6 +1472,8 @@
     <string name="beat_bass">Basy</string>
     <string name="beat_mid">Średnie</string>
     <string name="beat_high">Wysokie</string>
+    <string name="beat_linked">Powiązano</string>
+    <string name="beat_unlink">Odepnij %1$s</string>
     <string name="a11y_move_to_playhead">Przenieś klip do głowicy odtwarzania</string>
     <string name="a11y_add_keyframe">Dodaj klatkę kluczową</string>
     <string name="a11y_remove_keyframe">Usuń klatkę kluczową</string>

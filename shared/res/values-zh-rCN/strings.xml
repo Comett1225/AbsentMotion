@@ -1418,6 +1418,8 @@
     <string name="beat_bass">低音</string>
     <string name="beat_mid">中音</string>
     <string name="beat_high">高音</string>
+    <string name="beat_linked">已链接</string>
+    <string name="beat_unlink">取消链接 %1$s</string>
     <string name="a11y_move_to_playhead">将片段移至播放头</string>
     <string name="a11y_add_keyframe">添加关键帧</string>
     <string name="a11y_remove_keyframe">移除关键帧</string>

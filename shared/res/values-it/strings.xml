@@ -1454,6 +1454,8 @@
     <string name="beat_bass">Bassi</string>
     <string name="beat_mid">Medi</string>
     <string name="beat_high">Alti</string>
+    <string name="beat_linked">Collegato</string>
+    <string name="beat_unlink">Scollega %1$s</string>
     <string name="a11y_move_to_playhead">Sposta la clip sull\'indicatore di riproduzione</string>
     <string name="a11y_add_keyframe">Aggiungi keyframe</string>
     <string name="a11y_remove_keyframe">Rimuovi keyframe</string>
