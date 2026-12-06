@@ -1463,6 +1463,7 @@
     <string name="a11y_shrink_end_to_playhead">Сжать конец до курсора воспроизведения</string>
     <string name="a11y_stretch_end_to_playhead">Растянуть конец до курсора воспроизведения</string>
     <string name="beat_link">Привязка к биту</string>
+    <string name="beat_unlink_tile">Отвязать бит</string>
     <string name="beat_target">Целевой слой</string>
     <string name="beat_band">Частоты</string>
     <string name="beat_property">Анимировать</string>

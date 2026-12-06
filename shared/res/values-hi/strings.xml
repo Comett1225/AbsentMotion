@@ -1427,6 +1427,7 @@
     <string name="a11y_shrink_end_to_playhead">अंत को प्लेहेड तक सिकोड़ें</string>
     <string name="a11y_stretch_end_to_playhead">अंत को प्लेहेड तक खींचें</string>
     <string name="beat_link">बीट लिंक</string>
+    <string name="beat_unlink_tile">बीट अनलिंक</string>
     <string name="beat_target">लक्ष्य लेयर</string>
     <string name="beat_band">आवृत्तियाँ</string>
     <string name="beat_property">एनिमेट करें</string>

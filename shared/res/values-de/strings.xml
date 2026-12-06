@@ -1427,6 +1427,7 @@
     <string name="a11y_shrink_end_to_playhead">Ende bis zum Abspielkopf verkürzen</string>
     <string name="a11y_stretch_end_to_playhead">Ende bis zum Abspielkopf dehnen</string>
     <string name="beat_link">Beat-Kopplung</string>
+    <string name="beat_unlink_tile">Beat lösen</string>
     <string name="beat_target">Zielebene</string>
     <string name="beat_band">Frequenzen</string>
     <string name="beat_property">Animieren</string>

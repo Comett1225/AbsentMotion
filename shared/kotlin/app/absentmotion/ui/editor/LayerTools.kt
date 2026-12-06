@@ -148,7 +148,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.ui.res.stringResource
 import app.absentmotion.R
-import app.absentmotion.editor.markBeatsNote
 import app.absentmotion.ui.HoldName
 
 @Composable
@@ -159,7 +158,6 @@ fun LayerTools(state: EditorState, modifier: Modifier = Modifier, side: Boolean 
     var moving by remember(state.selectedId) { mutableStateOf(false) }
     var captions by remember(state.selectedId) { mutableStateOf(false) }
     var controls by remember(state.selectedId) { mutableStateOf(false) }
-    var marking by remember(state.selectedId) { mutableStateOf(false) }
     var beatLink by remember(state.selectedId) { mutableStateOf(false) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -217,13 +215,9 @@ fun LayerTools(state: EditorState, modifier: Modifier = Modifier, side: Boolean 
                     listOfNotNull(
                         presets,
                         Tile(Effects) { openEffectBrowser(state, "audio") },
-                        Tile(BeatLinkTool, active = links.isNotEmpty()) { beatLink = true },
-                        if (links.isEmpty()) Tile(MarkBeats, enabled = !marking) {
-                            marking = true
-                            scope.launch {
-                                try { android.widget.Toast.makeText(context, state.markBeatsNote(context), android.widget.Toast.LENGTH_SHORT).show() } finally { marking = false }
-                            }
-                        } else Tile(UnmarkBeats) { state.unlinkAllBeatLinks(audioId) },
+                        Tile(if (links.isEmpty()) BeatLinkTool else BeatUnlinkTool, active = links.isNotEmpty()) {
+                            if (links.isEmpty()) beatLink = true else state.unlinkAllBeatLinks(audioId)
+                        },
                         if (app.absentmotion.platform.PlatformFeatures.ai) Tile(AiTools) { openEffectBrowser(state, "ai") } else null,
                     ),
                 )
@@ -418,9 +412,8 @@ private val Effects = Tool(R.string.layer_tool_effects, PanelIcons.Effects, 19.6
 private val Crop = Tool(R.string.layer_tool_crop, PanelIcons.Crop, 18.1f)
 private val CaptionTools = Tool(R.string.auto_captions, ChromeIcons.Captions, 19.4f)
 private val AiTools = Tool(R.string.ai, PanelIcons.Bot, 19.4f)
-private val MarkBeats = Tool(R.string.menu_mark_beats, AudioIcons.Note, 19.4f)
-private val UnmarkBeats = Tool(R.string.menu_unmark_beats, AudioIcons.Note, 19.4f)
 private val BeatLinkTool = Tool(R.string.beat_link, AudioIcons.Beat, 19.4f)
+private val BeatUnlinkTool = Tool(R.string.beat_unlink_tile, AudioIcons.Beat, 19.4f)
 private const val ToolPageSnapMs = 120
 private val EditGroup = Tool(R.string.layer_tool_edit_group, SelectionIcons.EnterGroup, 18.1f)
 private val FramePick = Tool(R.string.layer_tool_frame, app.absentmotion.ui.home.HomeIcons.FrameRate, 18.1f)

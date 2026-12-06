@@ -1463,6 +1463,7 @@
     <string name="a11y_shrink_end_to_playhead">Skróć koniec do głowicy odtwarzania</string>
     <string name="a11y_stretch_end_to_playhead">Rozciągnij koniec do głowicy odtwarzania</string>
     <string name="beat_link">Powiązanie z rytmem</string>
+    <string name="beat_unlink_tile">Odepnij rytm</string>
     <string name="beat_target">Warstwa docelowa</string>
     <string name="beat_band">Częstotliwości</string>
     <string name="beat_property">Animuj</string>

@@ -1445,6 +1445,7 @@
     <string name="a11y_shrink_end_to_playhead">Encolher o fim até o cursor de reprodução</string>
     <string name="a11y_stretch_end_to_playhead">Esticar o fim até o cursor de reprodução</string>
     <string name="beat_link">Vínculo de ritmo</string>
+    <string name="beat_unlink_tile">Desvincular ritmo</string>
     <string name="beat_target">Camada de destino</string>
     <string name="beat_band">Frequências</string>
     <string name="beat_property">Animar</string>

@@ -1445,6 +1445,7 @@
     <string name="a11y_shrink_end_to_playhead">Reducir el final hasta el cabezal de reproducción</string>
     <string name="a11y_stretch_end_to_playhead">Estirar el final hasta el cabezal de reproducción</string>
     <string name="beat_link">Enlace de ritmo</string>
+    <string name="beat_unlink_tile">Desvincular ritmo</string>
     <string name="beat_target">Capa de destino</string>
     <string name="beat_band">Frecuencias</string>
     <string name="beat_property">Animar</string>

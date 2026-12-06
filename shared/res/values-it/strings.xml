@@ -1445,6 +1445,7 @@
     <string name="a11y_shrink_end_to_playhead">Contrai la fine fino all\'indicatore di riproduzione</string>
     <string name="a11y_stretch_end_to_playhead">Stendi la fine fino all\'indicatore di riproduzione</string>
     <string name="beat_link">Collegamento ritmico</string>
+    <string name="beat_unlink_tile">Scollega ritmo</string>
     <string name="beat_target">Livello di destinazione</string>
     <string name="beat_band">Frequenze</string>
     <string name="beat_property">Anima</string>

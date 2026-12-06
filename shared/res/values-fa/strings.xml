@@ -1427,6 +1427,7 @@
     <string name="a11y_shrink_end_to_playhead">کوچک‌کردن انتها تا پلی‌هد</string>
     <string name="a11y_stretch_end_to_playhead">کش دادن انتها تا پلی‌هد</string>
     <string name="beat_link">پیوند ریتم</string>
+    <string name="beat_unlink_tile">قطع پیوند ریتم</string>
     <string name="beat_target">لایه هدف</string>
     <string name="beat_band">فرکانس‌ها</string>
     <string name="beat_property">انیمیت</string>

@@ -1409,6 +1409,7 @@
     <string name="a11y_shrink_end_to_playhead">끝 부분을 재생 헤드까지 줄이기</string>
     <string name="a11y_stretch_end_to_playhead">끝 부분을 재생 헤드까지 잡아 늘리기</string>
     <string name="beat_link">비트 링크</string>
+    <string name="beat_unlink_tile">비트 연결 해제</string>
     <string name="beat_target">대상 레이어</string>
     <string name="beat_band">주파수</string>
     <string name="beat_property">애니메이트</string>

@@ -1409,6 +1409,7 @@
     <string name="a11y_shrink_end_to_playhead">Thu ngắn điểm kết thúc đến đầu phát</string>
     <string name="a11y_stretch_end_to_playhead">Kéo giãn điểm kết thúc đến đầu phát</string>
     <string name="beat_link">Liên kết nhịp</string>
+    <string name="beat_unlink_tile">Bỏ liên kết nhịp</string>
     <string name="beat_target">Lớp đích</string>
     <string name="beat_band">Tần số</string>
     <string name="beat_property">Tạo chuyển động</string>

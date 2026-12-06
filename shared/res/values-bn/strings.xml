@@ -1427,6 +1427,7 @@
     <string name="a11y_shrink_end_to_playhead">শেষটা প্লেহেড পর্যন্ত ছোট করুন</string>
     <string name="a11y_stretch_end_to_playhead">শেষটা প্লেহেড পর্যন্ত টেনে বাড়ান</string>
     <string name="beat_link">বিট লিংক</string>
+    <string name="beat_unlink_tile">বিট আনলিঙ্ক</string>
     <string name="beat_target">লক্ষ্য লেয়ার</string>
     <string name="beat_band">কম্পাঙ্ক</string>
     <string name="beat_property">অ্যানিমেট</string>
