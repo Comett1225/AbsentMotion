@@ -1277,6 +1277,7 @@
     <string name="menu_convert_to_outline">Перетворити на контур</string>
     <string name="menu_extract_audio">Витягти аудіо</string>
     <string name="menu_mark_beats">Позначити удари</string>
+    <string name="menu_unmark_beats">Зняти позначки</string>
     <string name="menu_remove_all_bookmarks">Видалити всі закладки</string>
     <string name="menu_no_new_beats">Нових ударів не знайдено</string>
     <string name="menu_beats_not_found">Не вдалося знайти удари</string>

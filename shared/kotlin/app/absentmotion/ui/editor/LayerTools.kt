@@ -16,6 +16,8 @@ import androidx.compose.foundation.pager.PagerDefaults
 import androidx.compose.foundation.pager.rememberPagerState
 import app.absentmotion.editor.KeyTarget
 import app.absentmotion.editor.toggleKeyframe
+import app.absentmotion.editor.beatLinks
+import app.absentmotion.editor.unlinkAllBeatLinks
 import app.absentmotion.audio.gain
 import app.absentmotion.model.PropRef
 import app.absentmotion.model.contours
@@ -197,10 +199,6 @@ fun LayerTools(state: EditorState, modifier: Modifier = Modifier, side: Boolean 
             val muted = !sound || silent
             SmallTool(if (muted) PanelIcons.AudioMuted else AudioIcons.Speaker, stringResource(R.string.volume_volume), Modifier.width(183.px).tutorialTarget("tool_volume"), ToolShape,
                 enabled = sound, iconSize = if (muted) 24.dp else 32.dp) { state.volumeOpen = true }
-            if (still?.kind == "audio") {
-                Spacer(Modifier.width(17.px))
-                SmallTool(AudioIcons.Beat, stringResource(R.string.beat_link), Modifier.width(122.px), ToolShape) { beatLink = true }
-            }
         }
         Spacer(Modifier.height(28.px))
         val kind = still?.kind
@@ -212,14 +210,24 @@ fun LayerTools(state: EditorState, modifier: Modifier = Modifier, side: Boolean 
         }) { state.panel = EditorPanel.MoveTransform }
         val blending = Tile(Blending) { state.panel = EditorPanel.Blending }
         val rows = when (kind) {
-            "audio" -> listOf(
-                listOfNotNull(presets, Tile(Effects) { openEffectBrowser(state, "audio") }, Tile(MarkBeats, enabled = !marking) {
-                    marking = true
-                    scope.launch {
-                        try { android.widget.Toast.makeText(context, state.markBeatsNote(context), android.widget.Toast.LENGTH_SHORT).show() } finally { marking = false }
-                    }
-                }, if (app.absentmotion.platform.PlatformFeatures.ai) Tile(AiTools) { openEffectBrowser(state, "ai") } else null),
-            )
+            "audio" -> {
+                val links = still.beatLinks
+                val audioId = still.id
+                listOf(
+                    listOfNotNull(
+                        presets,
+                        Tile(Effects) { openEffectBrowser(state, "audio") },
+                        Tile(BeatLinkTool, active = links.isNotEmpty()) { beatLink = true },
+                        if (links.isEmpty()) Tile(MarkBeats, enabled = !marking) {
+                            marking = true
+                            scope.launch {
+                                try { android.widget.Toast.makeText(context, state.markBeatsNote(context), android.widget.Toast.LENGTH_SHORT).show() } finally { marking = false }
+                            }
+                        } else Tile(UnmarkBeats) { state.unlinkAllBeatLinks(audioId) },
+                        if (app.absentmotion.platform.PlatformFeatures.ai) Tile(AiTools) { openEffectBrowser(state, "ai") } else null,
+                    ),
+                )
+            }
             "camera" -> listOf(
                 listOf(Tile(CameraOptions) { state.panel = EditorPanel.Camera }, transform, effects),
                 listOf(presets, Tile(CameraMoves) { state.playing = false; moving = true }),
@@ -411,6 +419,8 @@ private val Crop = Tool(R.string.layer_tool_crop, PanelIcons.Crop, 18.1f)
 private val CaptionTools = Tool(R.string.auto_captions, ChromeIcons.Captions, 19.4f)
 private val AiTools = Tool(R.string.ai, PanelIcons.Bot, 19.4f)
 private val MarkBeats = Tool(R.string.menu_mark_beats, AudioIcons.Note, 19.4f)
+private val UnmarkBeats = Tool(R.string.menu_unmark_beats, AudioIcons.Note, 19.4f)
+private val BeatLinkTool = Tool(R.string.beat_link, AudioIcons.Beat, 19.4f)
 private const val ToolPageSnapMs = 120
 private val EditGroup = Tool(R.string.layer_tool_edit_group, SelectionIcons.EnterGroup, 18.1f)
 private val FramePick = Tool(R.string.layer_tool_frame, app.absentmotion.ui.home.HomeIcons.FrameRate, 18.1f)

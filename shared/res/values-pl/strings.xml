@@ -1277,6 +1277,7 @@
     <string name="menu_convert_to_outline">Zamień na kontur</string>
     <string name="menu_extract_audio">Wyodrębnij dźwięk</string>
     <string name="menu_mark_beats">Oznacz uderzenia</string>
+    <string name="menu_unmark_beats">Usuń uderzenia</string>
     <string name="menu_remove_all_bookmarks">Usuń wszystkie zakładki</string>
     <string name="menu_no_new_beats">Nie znaleziono nowych uderzeń</string>
     <string name="menu_beats_not_found">Nie udało się znaleźć uderzeń</string>

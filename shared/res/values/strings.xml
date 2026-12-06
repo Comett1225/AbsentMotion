@@ -1271,6 +1271,7 @@
     <string name="menu_convert_to_outline">Convert to Outline</string>
     <string name="menu_extract_audio">Extract Audio</string>
     <string name="menu_mark_beats">Mark Beats</string>
+    <string name="menu_unmark_beats">Unmark beats</string>
     <string name="menu_remove_all_bookmarks">Remove All Bookmarks</string>
     <string name="menu_no_new_beats">No new beats found</string>
     <string name="menu_beats_not_found">Beats could not be found</string>

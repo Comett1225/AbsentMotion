@@ -1263,6 +1263,7 @@
     <string name="menu_convert_to_outline">Convertir en contour</string>
     <string name="menu_extract_audio">Extraire l’audio</string>
     <string name="menu_mark_beats">Marquer les temps</string>
+    <string name="menu_unmark_beats">Retirer les temps</string>
     <string name="menu_remove_all_bookmarks">Supprimer tous les repères</string>
     <string name="menu_no_new_beats">Aucun nouveau temps détecté</string>
     <string name="menu_beats_not_found">Impossible de détecter les temps</string>

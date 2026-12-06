@@ -1235,6 +1235,7 @@
     <string name="menu_convert_to_outline">Ubah ke outline</string>
     <string name="menu_extract_audio">Ekstrak audio</string>
     <string name="menu_mark_beats">Tandai ketukan</string>
+    <string name="menu_unmark_beats">Hapus tanda ketukan</string>
     <string name="menu_remove_all_bookmarks">Hapus semua markah</string>
     <string name="menu_no_new_beats">Tidak ada ketukan baru</string>
     <string name="menu_beats_not_found">Ketukan tidak ditemukan</string>

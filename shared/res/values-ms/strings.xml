@@ -1235,6 +1235,7 @@
     <string name="menu_convert_to_outline">Tukar kepada Garis Luar</string>
     <string name="menu_extract_audio">Ekstrak audio</string>
     <string name="menu_mark_beats">Tandakan Rentak</string>
+    <string name="menu_unmark_beats">Buang tanda rentak</string>
     <string name="menu_remove_all_bookmarks">Alih Keluar Semua Penanda Buku</string>
     <string name="menu_no_new_beats">Tiada rentak baharu ditemui</string>
     <string name="menu_beats_not_found">Rentak tidak ditemui</string>

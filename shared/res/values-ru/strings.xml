@@ -1277,6 +1277,7 @@
     <string name="menu_convert_to_outline">Преобразовать в контур</string>
     <string name="menu_extract_audio">Извлечь аудио</string>
     <string name="menu_mark_beats">Отметить биты</string>
+    <string name="menu_unmark_beats">Убрать отметки</string>
     <string name="menu_remove_all_bookmarks">Удалить все закладки</string>
     <string name="menu_no_new_beats">Новые биты не найдены</string>
     <string name="menu_beats_not_found">Не удалось найти биты</string>

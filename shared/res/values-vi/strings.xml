@@ -1235,6 +1235,7 @@
     <string name="menu_convert_to_outline">Chuyển thành đường viền</string>
     <string name="menu_extract_audio">Tách âm thanh</string>
     <string name="menu_mark_beats">Đánh dấu nhịp</string>
+    <string name="menu_unmark_beats">Bỏ đánh dấu nhịp</string>
     <string name="menu_remove_all_bookmarks">Xóa tất cả dấu trang</string>
     <string name="menu_no_new_beats">Không tìm thấy nhịp mới</string>
     <string name="menu_beats_not_found">Không thể tìm thấy nhịp</string>

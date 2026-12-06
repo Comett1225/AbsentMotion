@@ -1235,6 +1235,7 @@
     <string name="menu_convert_to_outline">アウトラインに変換</string>
     <string name="menu_extract_audio">音声を抽出</string>
     <string name="menu_mark_beats">ビートをマーク</string>
+    <string name="menu_unmark_beats">ビートマークを解除</string>
     <string name="menu_remove_all_bookmarks">すべてのブックマークを削除</string>
     <string name="menu_no_new_beats">新しいビートは見つかりませんでした</string>
     <string name="menu_beats_not_found">ビートを見つけられませんでした</string>

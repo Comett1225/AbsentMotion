@@ -1249,6 +1249,7 @@
     <string name="menu_convert_to_outline">Omzetten naar contour</string>
     <string name="menu_extract_audio">Audio extraheren</string>
     <string name="menu_mark_beats">Beats markeren</string>
+    <string name="menu_unmark_beats">Beats verwijderen</string>
     <string name="menu_remove_all_bookmarks">Alle bladwijzers verwijderen</string>
     <string name="menu_no_new_beats">Geen nieuwe beats gevonden</string>
     <string name="menu_beats_not_found">Kan geen beats vinden</string>

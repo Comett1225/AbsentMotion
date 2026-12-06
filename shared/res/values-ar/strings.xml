@@ -1305,6 +1305,7 @@
     <string name="menu_convert_to_outline">تحويل إلى حدود</string>
     <string name="menu_extract_audio">استخراج الصوت</string>
     <string name="menu_mark_beats">تحديد الإيقاعات</string>
+    <string name="menu_unmark_beats">إزالة الإيقاعات</string>
     <string name="menu_remove_all_bookmarks">إزالة كل الإشارات المرجعية</string>
     <string name="menu_no_new_beats">لم يتم العثور على إيقاعات جديدة</string>
     <string name="menu_beats_not_found">تعذّر العثور على الإيقاعات</string>

@@ -1263,6 +1263,7 @@
     <string name="menu_convert_to_outline">Converter em contorno</string>
     <string name="menu_extract_audio">Extrair áudio</string>
     <string name="menu_mark_beats">Marcar batidas</string>
+    <string name="menu_unmark_beats">Remover batidas</string>
     <string name="menu_remove_all_bookmarks">Remover todos os marcadores</string>
     <string name="menu_no_new_beats">Nenhuma nova batida encontrada</string>
     <string name="menu_beats_not_found">Não foi possível encontrar as batidas</string>

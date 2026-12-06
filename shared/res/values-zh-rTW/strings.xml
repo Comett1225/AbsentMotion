@@ -1235,6 +1235,7 @@
     <string name="menu_convert_to_outline">轉換為外框</string>
     <string name="menu_extract_audio">擷取音訊</string>
     <string name="menu_mark_beats">標記節拍</string>
+    <string name="menu_unmark_beats">取消節拍標記</string>
     <string name="menu_remove_all_bookmarks">移除所有書籤</string>
     <string name="menu_no_new_beats">找不到新的節拍</string>
     <string name="menu_beats_not_found">找不到節拍</string>

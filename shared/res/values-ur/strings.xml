@@ -1249,6 +1249,7 @@
     <string name="menu_convert_to_outline">آؤٹ لائن میں تبدیل کریں</string>
     <string name="menu_extract_audio">آڈیو نکالیں</string>
     <string name="menu_mark_beats">بیٹس مارک کریں</string>
+    <string name="menu_unmark_beats">بیٹس کے نشان ہٹائیں</string>
     <string name="menu_remove_all_bookmarks">تمام بک مارک ہٹائیں</string>
     <string name="menu_no_new_beats">کوئی نئے بیٹس نہیں ملے</string>
     <string name="menu_beats_not_found">بیٹس نہیں مل سکے</string>

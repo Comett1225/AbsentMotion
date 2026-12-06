@@ -53,3 +53,14 @@ internal suspend fun EditorState.applyBeatLink(
 internal fun EditorState.unlinkBeatLink(audioId: Long, record: BeatLinkRecord) {
     edit { it.unlinkBeatLink(audioId, record) }
 }
+
+internal fun EditorState.unlinkAllBeatLinks(audioId: Long): Int {
+    val records = scene.layer(audioId)?.beatLinks.orEmpty()
+    if (records.isEmpty()) return 0
+    edit {
+        var next = it
+        for (record in records) next = next.unlinkBeatLink(audioId, record)
+        next
+    }
+    return records.size
+}
