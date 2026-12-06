@@ -2106,6 +2106,17 @@
     <string name="shape_name_record">녹화</string>
     <string name="shape_name_gear">톱니바퀴</string>
     <string name="shape_name_shape">도형</string>
+    <string name="shape_name_star_4">별 4</string>
+    <string name="shape_name_star_6">별 6</string>
+    <string name="shape_name_star_8">별 8</string>
+    <string name="shape_name_star_12">별 12</string>
+    <string name="shape_name_polygon_triangle">다각형 삼각형</string>
+    <string name="shape_name_polygon_pentagon">오각형</string>
+    <string name="shape_name_polygon_octagon">팔각형</string>
+    <string name="shape_name_polygon_decagon">십각형</string>
+    <string name="shape_name_multifoil_3">다엽형 3</string>
+    <string name="shape_name_multifoil_6">다엽형 6</string>
+    <string name="shape_name_multifoil_12">다엽형 12</string>
     <string name="shape_name_ellipse">타원</string>
     <string name="shape_name_polyline">꺾은선</string>
     <string name="shape_name_path">패스</string>

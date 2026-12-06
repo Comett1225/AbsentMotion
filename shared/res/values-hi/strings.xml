@@ -2133,6 +2133,17 @@
     <string name="shape_name_record">रिकॉर्ड</string>
     <string name="shape_name_gear">गियर</string>
     <string name="shape_name_shape">शेप</string>
+    <string name="shape_name_star_4">स्टार 4</string>
+    <string name="shape_name_star_6">स्टार 6</string>
+    <string name="shape_name_star_8">स्टार 8</string>
+    <string name="shape_name_star_12">स्टार 12</string>
+    <string name="shape_name_polygon_triangle">पॉलीगॉन त्रिभुज</string>
+    <string name="shape_name_polygon_pentagon">पंचभुज</string>
+    <string name="shape_name_polygon_octagon">अष्टभुज</string>
+    <string name="shape_name_polygon_decagon">दशभुज</string>
+    <string name="shape_name_multifoil_3">मल्टीफॉइल 3</string>
+    <string name="shape_name_multifoil_6">मल्टीफॉइल 6</string>
+    <string name="shape_name_multifoil_12">मल्टीफॉइल 12</string>
     <string name="shape_name_ellipse">एलिप्स</string>
     <string name="shape_name_polyline">पॉलीलाइन</string>
     <string name="shape_name_path">पाथ</string>

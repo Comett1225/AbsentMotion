@@ -2106,6 +2106,17 @@
     <string name="shape_name_record">ปุ่มอัด</string>
     <string name="shape_name_gear">เฟือง</string>
     <string name="shape_name_shape">รูปร่าง</string>
+    <string name="shape_name_star_4">ดาว 4</string>
+    <string name="shape_name_star_6">ดาว 6</string>
+    <string name="shape_name_star_8">ดาว 8</string>
+    <string name="shape_name_star_12">ดาว 12</string>
+    <string name="shape_name_polygon_triangle">รูปหลายเหลี่ยม สามเหลี่ยม</string>
+    <string name="shape_name_polygon_pentagon">ห้าเหลี่ยม</string>
+    <string name="shape_name_polygon_octagon">แปดเหลี่ยม</string>
+    <string name="shape_name_polygon_decagon">สิบเหลี่ยม</string>
+    <string name="shape_name_multifoil_3">รูปหลายแฉก 3</string>
+    <string name="shape_name_multifoil_6">รูปหลายแฉก 6</string>
+    <string name="shape_name_multifoil_12">รูปหลายแฉก 12</string>
     <string name="shape_name_ellipse">วงรี</string>
     <string name="shape_name_polyline">เส้นหลายจุด</string>
     <string name="shape_name_path">เส้นพาธ</string>

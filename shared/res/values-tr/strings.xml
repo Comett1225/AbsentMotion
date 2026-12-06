@@ -2133,6 +2133,17 @@
     <string name="shape_name_record">Kayıt</string>
     <string name="shape_name_gear">Dişli</string>
     <string name="shape_name_shape">Şekil</string>
+    <string name="shape_name_star_4">Yıldız 4</string>
+    <string name="shape_name_star_6">Yıldız 6</string>
+    <string name="shape_name_star_8">Yıldız 8</string>
+    <string name="shape_name_star_12">Yıldız 12</string>
+    <string name="shape_name_polygon_triangle">Çokgen Üçgen</string>
+    <string name="shape_name_polygon_pentagon">Beşgen</string>
+    <string name="shape_name_polygon_octagon">Sekizgen</string>
+    <string name="shape_name_polygon_decagon">Ongen</string>
+    <string name="shape_name_multifoil_3">Çok yapraklı 3</string>
+    <string name="shape_name_multifoil_6">Çok yapraklı 6</string>
+    <string name="shape_name_multifoil_12">Çok yapraklı 12</string>
     <string name="shape_name_ellipse">Elips</string>
     <string name="shape_name_polyline">Çoklu çizgi</string>
     <string name="shape_name_path">Yol</string>

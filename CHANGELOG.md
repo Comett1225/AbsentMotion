@@ -10,6 +10,12 @@ Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stan
 
 ### Added
 - Beat Link: select an audio clip and link its beats (All, Bass, Mids or Treble) to another layer's Size, Rotation or Position, with optional bookmarks on the beats; the link is kept with the project, Unlink removes only its keyframes and bookmarks and brings the old value back, and Unmark beats removes every link of the clip. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#66).
+- Loop: a layer's keyframed property repeats its animation 2 to 8 times as Repeat or Ping-Pong, with an optional pause between cycles and an elastic settle; one Undo brings the original keys back. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#67).
+- Shapes: Star 4, 6, 8 and 12, Pentagon, Octagon, Decagon, a polygon triangle and Multifoil 3, 6 and 12 in the shape library. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#70).
+
+### Changed
+- Phones can turn to landscape without a keyboard and mouse. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#69).
+- The easing graph handles and the text insertion dot are smaller, so they cover less of small content. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#68).
 
 ## [5.5.3] - 2026-12-06
 

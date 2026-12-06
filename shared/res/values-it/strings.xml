@@ -2160,6 +2160,17 @@
     <string name="shape_name_record">Disco</string>
     <string name="shape_name_gear">Ingranaggio</string>
     <string name="shape_name_shape">Forma</string>
+    <string name="shape_name_star_4">Stella 4</string>
+    <string name="shape_name_star_6">Stella 6</string>
+    <string name="shape_name_star_8">Stella 8</string>
+    <string name="shape_name_star_12">Stella 12</string>
+    <string name="shape_name_polygon_triangle">Poligono Triangolo</string>
+    <string name="shape_name_polygon_pentagon">Pentagono</string>
+    <string name="shape_name_polygon_octagon">Ottagono</string>
+    <string name="shape_name_polygon_decagon">Decagono</string>
+    <string name="shape_name_multifoil_3">Multilobo 3</string>
+    <string name="shape_name_multifoil_6">Multilobo 6</string>
+    <string name="shape_name_multifoil_12">Multilobo 12</string>
     <string name="shape_name_ellipse">Ellisse</string>
     <string name="shape_name_polyline">Polilinea</string>
     <string name="shape_name_path">Tracciato</string>

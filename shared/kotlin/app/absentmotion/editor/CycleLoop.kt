@@ -30,6 +30,12 @@ internal fun Layer.keyframedRefs(): List<PropRef> {
     return refs
 }
 
+private fun flipped(e: String?): String? = when {
+    e.isNullOrBlank() -> null
+    e.startsWith("reverse ") -> e.removePrefix("reverse ").ifBlank { null }
+    else -> "reverse $e"
+}
+
 internal fun Layer.withCycleLoop(ref: PropRef, settings: CycleSettings): Layer? {
     val element = element(ref) ?: return null
     val keys = element.keyframes
@@ -49,17 +55,18 @@ internal fun Layer.withCycleLoop(ref: PropRef, settings: CycleSettings): Layer? 
     span *= factor
     pause *= factor
     val block = keys.map { it.copy(t = (it.t - first) * factor) }
-    val reversed = block.reversed().map { it.copy(t = span - it.t) }
+    val reversed = block.indices.reversed().map { i -> block[i].copy(t = span - block[i].t, e = if (i == block.lastIndex) null else flipped(block[i + 1].e)) }
     val epsilon = 1f / length
     val elastic = Easing("elastic", listOf(0.25f, 1f, 0.5f, settings.elasticStrength.coerceIn(0f, 1f))).toString()
-    val step = Easing("step", listOf(0.25f, 0f)).toString()
+    val step = Easing("step", listOf(1f, 0f)).toString()
     val out = ArrayList<Keyframe>(keys.size * blocks)
     var start = first
     var forward = true
     for (index in 0 until blocks) {
         if (start > 1f) break
         val cycle = if (settings.mode == CycleMode.PingPong && !forward) reversed else block
-        for ((keyIndex, key) in cycle.withIndex()) {
+        for ((keyIndex, original) in cycle.withIndex()) {
+            val key = if (index == 0) original else original.copy(gen = null)
             if (keyIndex == 0 && index > 0) {
                 if (settings.mode == CycleMode.PingPong) {
                     if (pause > 0f) out.add(key.copy(t = start, e = step))
@@ -70,10 +77,10 @@ internal fun Layer.withCycleLoop(ref: PropRef, settings: CycleSettings): Layer? 
                 continue
             }
             val t = start + key.t
-            if (t > 1f) break
-            out.add(key.copy(t = t))
+            if (t > 1f + 1e-5f) break
+            out.add(key.copy(t = t.coerceAtMost(1f)))
         }
-        if (settings.elastic) {
+        if (settings.elastic && index > 0) {
             val end = start + span
             val target = out.indexOfLast { abs(it.t - end) < 1e-5f }
             if (target >= 0) out[target] = out[target].copy(e = elastic)

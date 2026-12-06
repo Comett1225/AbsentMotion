@@ -2133,6 +2133,17 @@
     <string name="shape_name_record">Vinylplaat</string>
     <string name="shape_name_gear">Tandwiel</string>
     <string name="shape_name_shape">Vorm</string>
+    <string name="shape_name_star_4">Ster 4</string>
+    <string name="shape_name_star_6">Ster 6</string>
+    <string name="shape_name_star_8">Ster 8</string>
+    <string name="shape_name_star_12">Ster 12</string>
+    <string name="shape_name_polygon_triangle">Veelhoek Driehoek</string>
+    <string name="shape_name_polygon_pentagon">Vijfhoek</string>
+    <string name="shape_name_polygon_octagon">Achthoek</string>
+    <string name="shape_name_polygon_decagon">Tienhoek</string>
+    <string name="shape_name_multifoil_3">Veelpas 3</string>
+    <string name="shape_name_multifoil_6">Veelpas 6</string>
+    <string name="shape_name_multifoil_12">Veelpas 12</string>
     <string name="shape_name_ellipse">Ellips</string>
     <string name="shape_name_polyline">Polylijn</string>
     <string name="shape_name_path">Pad</string>

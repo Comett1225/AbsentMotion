@@ -16,12 +16,19 @@ class ShapeCatalogTest {
 
     private fun layerOf(entry: XmlNode) = Layer(XmlNode("shape", linkedMapOf("id" to "1") + entry.attrs, entry.children))
 
-    @Test fun nineteenParametricEntriesThenThirtySevenTemplates() {
-        assertEquals(56, entries.size)
-        val ids = entries.take(19).map { it["s"].orEmpty() }
+    @Test fun parametricEntriesOfNineteenKindsThenThirtySevenTemplates() {
+        assertEquals(67, entries.size)
+        val parametric = entries.takeWhile { !it["s"].isNullOrEmpty() }
+        assertEquals(30, parametric.size)
+        val ids = parametric.map { it["s"].orEmpty() }
         assertTrue("every parametric entry has an id", ids.all { it.startsWith(".") })
-        assertEquals("ids are unique", 19, ids.toSet().size)
-        val templates = entries.drop(19)
+        assertEquals("nineteen kinds of parametric shape", 19, ids.toSet().size)
+        for (entry in parametric) {
+            val schema = ShapeCatalog.paramsFor(layerOf(entry)).map { it.prop }.toSet()
+            val stored = entry.children.filter { it.name == "property" }.map { it["name"] }.toSet()
+            assertTrue("${entry["name"]}: $stored not in $schema", schema.containsAll(stored))
+        }
+        val templates = entries.drop(parametric.size)
         assertTrue("templates have no parametric id", templates.all { it["s"].isNullOrEmpty() })
         val outlines = templates.map { it["outlineShape"].orEmpty() }
         assertEquals("template ids are unique", 37, outlines.toSet().size)
@@ -33,7 +40,7 @@ class ShapeCatalogTest {
 
     @Test fun templateDefaultsInTheCatalogueMatchTheOptionSchema() {
         val problems = ArrayList<String>()
-        for (entry in entries.drop(19)) {
+        for (entry in entries.filter { it["s"].isNullOrEmpty() }) {
             val name = entry["name"]
             val params = ShapeCatalog.paramsFor(layerOf(entry))
             val props = entry.children.filter { it.name == "property" }.associateBy { it["name"] }

@@ -2106,6 +2106,17 @@
     <string name="shape_name_record">録画</string>
     <string name="shape_name_gear">歯車</string>
     <string name="shape_name_shape">図形</string>
+    <string name="shape_name_star_4">星 4</string>
+    <string name="shape_name_star_6">星 6</string>
+    <string name="shape_name_star_8">星 8</string>
+    <string name="shape_name_star_12">星 12</string>
+    <string name="shape_name_polygon_triangle">多角形 三角形</string>
+    <string name="shape_name_polygon_pentagon">五角形</string>
+    <string name="shape_name_polygon_octagon">八角形</string>
+    <string name="shape_name_polygon_decagon">十角形</string>
+    <string name="shape_name_multifoil_3">マルチフォイル 3</string>
+    <string name="shape_name_multifoil_6">マルチフォイル 6</string>
+    <string name="shape_name_multifoil_12">マルチフォイル 12</string>
     <string name="shape_name_ellipse">楕円</string>
     <string name="shape_name_polyline">ポリライン</string>
     <string name="shape_name_path">パス</string>

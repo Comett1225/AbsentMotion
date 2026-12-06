@@ -44,14 +44,14 @@ class CycleLoopTest {
         val keys = keysOf(looped)
         assertEquals(4, keys.size)
         assertEquals(0.375f, keys[2].t, 1e-5f)
-        assertTrue(keys[2].e.orEmpty().startsWith("step"))
+        assertEquals("step 1.0 0.0", keys[2].e)
         assertEquals(0.625f, keys[3].t, 1e-5f)
     }
 
     @Test fun elasticSetsTheCycleEnd() {
         val looped = layer().withCycleLoop(PropRef.Scale, CycleSettings(mode = CycleMode.Repeat, repeats = 2, elastic = true, elasticStrength = 0.5f))!!
         val keys = keysOf(looped)
-        assertTrue(keys[1].e.orEmpty().startsWith("elastic"))
+        assertEquals(null, keys[1].e)
         assertTrue(keys[3].e.orEmpty().startsWith("elastic"))
     }
 
@@ -60,5 +60,25 @@ class CycleLoopTest {
             """<shape id="1" startTime="0" endTime="4000"><transform><scale><kf t="0" v="1,1"/></scale></transform></shape>"""
         ))
         assertEquals(null, single.withCycleLoop(PropRef.Scale, CycleSettings()))
+    }
+
+    @Test fun pingPongPlaysEachEasedSegmentBackwards() {
+        val eased = Layer(XmlNode.parse(
+            """<shape id="1" startTime="0" endTime="4000"><transform><scale><kf t="0" v="1,1"/><kf t="0.1" v="2,2" e="cubicBezier 0.4 0 1 1"/><kf t="0.2" v="3,3" e="reverse cubicBezier 0 0 0.6 1"/></scale></transform></shape>"""
+        ))
+        val keys = keysOf(eased.withCycleLoop(PropRef.Scale, CycleSettings(mode = CycleMode.PingPong, repeats = 1))!!)
+        assertEquals(listOf(1f, 2f, 3f, 2f, 1f), keys.map { it.v.substringBefore(',').toFloat() })
+        assertEquals("cubicBezier 0 0 0.6 1", keys[3].e)
+        assertEquals("reverse cubicBezier 0.4 0 1 1", keys[4].e)
+    }
+
+    @Test fun copiesDropGeneratedTagsAndTheLastCycleIsKept() {
+        val tagged = Layer(XmlNode.parse(
+            """<shape id="1" startTime="0" endTime="3000"><transform><scale><kf t="0" v="1,1" gen="beatlink:5"/><kf t="0.333333" v="2,2" gen="beatlink:5"/></scale></transform></shape>"""
+        ))
+        val keys = keysOf(tagged.withCycleLoop(PropRef.Scale, CycleSettings(mode = CycleMode.Repeat, repeats = 3))!!)
+        assertEquals(2, keys.count { it.gen != null })
+        assertTrue(keys.last().t <= 1f)
+        assertEquals(2f, keys.last().v.substringBefore(',').toFloat(), 1e-3f)
     }
 }

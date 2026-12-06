@@ -2133,6 +2133,17 @@
     <string name="shape_name_record">Plaka</string>
     <string name="shape_name_gear">Gear</string>
     <string name="shape_name_shape">Hugis</string>
+    <string name="shape_name_star_4">Bituin 4</string>
+    <string name="shape_name_star_6">Bituin 6</string>
+    <string name="shape_name_star_8">Bituin 8</string>
+    <string name="shape_name_star_12">Bituin 12</string>
+    <string name="shape_name_polygon_triangle">Polygon Tatsulok</string>
+    <string name="shape_name_polygon_pentagon">Pentagon</string>
+    <string name="shape_name_polygon_octagon">Octagon</string>
+    <string name="shape_name_polygon_decagon">Decagon</string>
+    <string name="shape_name_multifoil_3">Multifoil 3</string>
+    <string name="shape_name_multifoil_6">Multifoil 6</string>
+    <string name="shape_name_multifoil_12">Multifoil 12</string>
     <string name="shape_name_ellipse">Elipse</string>
     <string name="shape_name_polyline">Polyline</string>
     <string name="shape_name_path">Path</string>

@@ -2133,6 +2133,17 @@
     <string name="shape_name_record">صفحه گرامافون</string>
     <string name="shape_name_gear">چرخ‌دنده</string>
     <string name="shape_name_shape">شکل</string>
+    <string name="shape_name_star_4">ستاره 4</string>
+    <string name="shape_name_star_6">ستاره 6</string>
+    <string name="shape_name_star_8">ستاره 8</string>
+    <string name="shape_name_star_12">ستاره 12</string>
+    <string name="shape_name_polygon_triangle">چندضلعی مثلث</string>
+    <string name="shape_name_polygon_pentagon">پنج ضلعی</string>
+    <string name="shape_name_polygon_octagon">هشت ضلعی</string>
+    <string name="shape_name_polygon_decagon">ده ضلعی</string>
+    <string name="shape_name_multifoil_3">چندپر 3</string>
+    <string name="shape_name_multifoil_6">چندپر 6</string>
+    <string name="shape_name_multifoil_12">چندپر 12</string>
     <string name="shape_name_ellipse">بیضی</string>
     <string name="shape_name_polyline">خط شکسته</string>
     <string name="shape_name_path">مسیر</string>

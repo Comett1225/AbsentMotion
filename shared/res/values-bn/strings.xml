@@ -2133,6 +2133,17 @@
     <string name="shape_name_record">রেকর্ড</string>
     <string name="shape_name_gear">গিয়ার</string>
     <string name="shape_name_shape">শেপ</string>
+    <string name="shape_name_star_4">তারা 4</string>
+    <string name="shape_name_star_6">তারা 6</string>
+    <string name="shape_name_star_8">তারা 8</string>
+    <string name="shape_name_star_12">তারা 12</string>
+    <string name="shape_name_polygon_triangle">বহুভুজ ত্রিভুজ</string>
+    <string name="shape_name_polygon_pentagon">পঞ্চভুজ</string>
+    <string name="shape_name_polygon_octagon">অষ্টভুজ</string>
+    <string name="shape_name_polygon_decagon">দশভুজ</string>
+    <string name="shape_name_multifoil_3">মাল্টিফয়েল 3</string>
+    <string name="shape_name_multifoil_6">মাল্টিফয়েল 6</string>
+    <string name="shape_name_multifoil_12">মাল্টিফয়েল 12</string>
     <string name="shape_name_ellipse">এলিপ্স</string>
     <string name="shape_name_polyline">পলিলাইন</string>
     <string name="shape_name_path">পাথ</string>

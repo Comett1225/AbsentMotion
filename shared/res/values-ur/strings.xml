@@ -2133,6 +2133,17 @@
     <string name="shape_name_record">ریکارڈ</string>
     <string name="shape_name_gear">گیئر</string>
     <string name="shape_name_shape">شکل</string>
+    <string name="shape_name_star_4">ستارہ 4</string>
+    <string name="shape_name_star_6">ستارہ 6</string>
+    <string name="shape_name_star_8">ستارہ 8</string>
+    <string name="shape_name_star_12">ستارہ 12</string>
+    <string name="shape_name_polygon_triangle">کثیر الاضلاع مثلث</string>
+    <string name="shape_name_polygon_pentagon">پانچ ضلعی</string>
+    <string name="shape_name_polygon_octagon">آٹھ ضلعی</string>
+    <string name="shape_name_polygon_decagon">دس ضلعی</string>
+    <string name="shape_name_multifoil_3">ملٹی فوئل 3</string>
+    <string name="shape_name_multifoil_6">ملٹی فوئل 6</string>
+    <string name="shape_name_multifoil_12">ملٹی فوئل 12</string>
     <string name="shape_name_ellipse">بیضوی</string>
     <string name="shape_name_polyline">پولی لائن</string>
     <string name="shape_name_path">پاتھ</string>

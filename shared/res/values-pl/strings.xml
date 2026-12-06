@@ -2187,6 +2187,17 @@
     <string name="shape_name_record">Płyta winylowa</string>
     <string name="shape_name_gear">Koło zębate</string>
     <string name="shape_name_shape">Kształt</string>
+    <string name="shape_name_star_4">Gwiazda 4</string>
+    <string name="shape_name_star_6">Gwiazda 6</string>
+    <string name="shape_name_star_8">Gwiazda 8</string>
+    <string name="shape_name_star_12">Gwiazda 12</string>
+    <string name="shape_name_polygon_triangle">Wielokąt Trójkąt</string>
+    <string name="shape_name_polygon_pentagon">Pięciokąt</string>
+    <string name="shape_name_polygon_octagon">Ośmiokąt</string>
+    <string name="shape_name_polygon_decagon">Dziesięciokąt</string>
+    <string name="shape_name_multifoil_3">Wieloliść 3</string>
+    <string name="shape_name_multifoil_6">Wieloliść 6</string>
+    <string name="shape_name_multifoil_12">Wieloliść 12</string>
     <string name="shape_name_ellipse">Elipsa</string>
     <string name="shape_name_polyline">Linia łamana</string>
     <string name="shape_name_path">Ścieżka</string>

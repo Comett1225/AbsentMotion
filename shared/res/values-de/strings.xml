@@ -2133,6 +2133,17 @@
     <string name="shape_name_record">Schallplatte</string>
     <string name="shape_name_gear">Zahnrad</string>
     <string name="shape_name_shape">Form</string>
+    <string name="shape_name_star_4">Stern 4</string>
+    <string name="shape_name_star_6">Stern 6</string>
+    <string name="shape_name_star_8">Stern 8</string>
+    <string name="shape_name_star_12">Stern 12</string>
+    <string name="shape_name_polygon_triangle">Vieleck Dreieck</string>
+    <string name="shape_name_polygon_pentagon">Fünfeck</string>
+    <string name="shape_name_polygon_octagon">Achteck</string>
+    <string name="shape_name_polygon_decagon">Zehneck</string>
+    <string name="shape_name_multifoil_3">Mehrblatt 3</string>
+    <string name="shape_name_multifoil_6">Mehrblatt 6</string>
+    <string name="shape_name_multifoil_12">Mehrblatt 12</string>
     <string name="shape_name_ellipse">Ellipse</string>
     <string name="shape_name_polyline">Linienzug</string>
     <string name="shape_name_path">Pfad</string>

@@ -2160,6 +2160,17 @@
     <string name="shape_name_record">Grabación</string>
     <string name="shape_name_gear">Engranaje</string>
     <string name="shape_name_shape">Forma</string>
+    <string name="shape_name_star_4">Estrella 4</string>
+    <string name="shape_name_star_6">Estrella 6</string>
+    <string name="shape_name_star_8">Estrella 8</string>
+    <string name="shape_name_star_12">Estrella 12</string>
+    <string name="shape_name_polygon_triangle">Polígono Triángulo</string>
+    <string name="shape_name_polygon_pentagon">Pentágono</string>
+    <string name="shape_name_polygon_octagon">Octógono</string>
+    <string name="shape_name_polygon_decagon">Decágono</string>
+    <string name="shape_name_multifoil_3">Multilóbulo 3</string>
+    <string name="shape_name_multifoil_6">Multilóbulo 6</string>
+    <string name="shape_name_multifoil_12">Multilóbulo 12</string>
     <string name="shape_name_ellipse">Elipse</string>
     <string name="shape_name_polyline">Polilínea</string>
     <string name="shape_name_path">Trazado</string>

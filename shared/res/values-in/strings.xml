@@ -2106,6 +2106,17 @@
     <string name="shape_name_record">Rekam</string>
     <string name="shape_name_gear">Gir</string>
     <string name="shape_name_shape">Bentuk</string>
+    <string name="shape_name_star_4">Bintang 4</string>
+    <string name="shape_name_star_6">Bintang 6</string>
+    <string name="shape_name_star_8">Bintang 8</string>
+    <string name="shape_name_star_12">Bintang 12</string>
+    <string name="shape_name_polygon_triangle">Poligon Segitiga</string>
+    <string name="shape_name_polygon_pentagon">Segi lima</string>
+    <string name="shape_name_polygon_octagon">Segi delapan</string>
+    <string name="shape_name_polygon_decagon">Segi sepuluh</string>
+    <string name="shape_name_multifoil_3">Multifoil 3</string>
+    <string name="shape_name_multifoil_6">Multifoil 6</string>
+    <string name="shape_name_multifoil_12">Multifoil 12</string>
     <string name="shape_name_ellipse">Elips</string>
     <string name="shape_name_polyline">Poligaris</string>
     <string name="shape_name_path">Jalur</string>

@@ -2106,6 +2106,17 @@
     <string name="shape_name_record">唱片</string>
     <string name="shape_name_gear">齒輪</string>
     <string name="shape_name_shape">形狀</string>
+    <string name="shape_name_star_4">星形 4</string>
+    <string name="shape_name_star_6">星形 6</string>
+    <string name="shape_name_star_8">星形 8</string>
+    <string name="shape_name_star_12">星形 12</string>
+    <string name="shape_name_polygon_triangle">多邊形 三角形</string>
+    <string name="shape_name_polygon_pentagon">五邊形</string>
+    <string name="shape_name_polygon_octagon">八邊形</string>
+    <string name="shape_name_polygon_decagon">十邊形</string>
+    <string name="shape_name_multifoil_3">多瓣形 3</string>
+    <string name="shape_name_multifoil_6">多瓣形 6</string>
+    <string name="shape_name_multifoil_12">多瓣形 12</string>
     <string name="shape_name_ellipse">橢圓形</string>
     <string name="shape_name_polyline">折線</string>
     <string name="shape_name_path">路徑</string>

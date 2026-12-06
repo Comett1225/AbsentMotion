@@ -2187,6 +2187,17 @@
     <string name="shape_name_record">Пластинка</string>
     <string name="shape_name_gear">Шестерёнка</string>
     <string name="shape_name_shape">Фигура</string>
+    <string name="shape_name_star_4">Звезда 4</string>
+    <string name="shape_name_star_6">Звезда 6</string>
+    <string name="shape_name_star_8">Звезда 8</string>
+    <string name="shape_name_star_12">Звезда 12</string>
+    <string name="shape_name_polygon_triangle">Многоугольник Треугольник</string>
+    <string name="shape_name_polygon_pentagon">Пятиугольник</string>
+    <string name="shape_name_polygon_octagon">Восьмиугольник</string>
+    <string name="shape_name_polygon_decagon">Десятиугольник</string>
+    <string name="shape_name_multifoil_3">Многофоль 3</string>
+    <string name="shape_name_multifoil_6">Многофоль 6</string>
+    <string name="shape_name_multifoil_12">Многофоль 12</string>
     <string name="shape_name_ellipse">Эллипс</string>
     <string name="shape_name_polyline">Ломаная</string>
     <string name="shape_name_path">Контур</string>

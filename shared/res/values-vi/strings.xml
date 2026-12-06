@@ -2106,6 +2106,17 @@
     <string name="shape_name_record">Đĩa than</string>
     <string name="shape_name_gear">Bánh răng</string>
     <string name="shape_name_shape">Hình dạng</string>
+    <string name="shape_name_star_4">Ngôi sao 4</string>
+    <string name="shape_name_star_6">Ngôi sao 6</string>
+    <string name="shape_name_star_8">Ngôi sao 8</string>
+    <string name="shape_name_star_12">Ngôi sao 12</string>
+    <string name="shape_name_polygon_triangle">Đa giác tam giác</string>
+    <string name="shape_name_polygon_pentagon">Ngũ giác</string>
+    <string name="shape_name_polygon_octagon">Bát giác</string>
+    <string name="shape_name_polygon_decagon">Thập giác</string>
+    <string name="shape_name_multifoil_3">Hình hoa 3</string>
+    <string name="shape_name_multifoil_6">Hình hoa 6</string>
+    <string name="shape_name_multifoil_12">Hình hoa 12</string>
     <string name="shape_name_ellipse">Hình elip</string>
     <string name="shape_name_polyline">Đường gấp khúc</string>
     <string name="shape_name_path">Đường dẫn</string>

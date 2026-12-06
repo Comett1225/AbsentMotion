@@ -2187,6 +2187,17 @@
     <string name="shape_name_record">Платівка</string>
     <string name="shape_name_gear">Шестірня</string>
     <string name="shape_name_shape">Фігура</string>
+    <string name="shape_name_star_4">Зірка 4</string>
+    <string name="shape_name_star_6">Зірка 6</string>
+    <string name="shape_name_star_8">Зірка 8</string>
+    <string name="shape_name_star_12">Зірка 12</string>
+    <string name="shape_name_polygon_triangle">Багатокутник Трикутник</string>
+    <string name="shape_name_polygon_pentagon">П\'ятикутник</string>
+    <string name="shape_name_polygon_octagon">Восьмикутник</string>
+    <string name="shape_name_polygon_decagon">Десятикутник</string>
+    <string name="shape_name_multifoil_3">Багатопелюстка 3</string>
+    <string name="shape_name_multifoil_6">Багатопелюстка 6</string>
+    <string name="shape_name_multifoil_12">Багатопелюстка 12</string>
     <string name="shape_name_ellipse">Еліпс</string>
     <string name="shape_name_polyline">Ламана</string>
     <string name="shape_name_path">Контур</string>

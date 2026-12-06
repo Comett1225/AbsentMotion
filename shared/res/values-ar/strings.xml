@@ -2241,6 +2241,17 @@
     <string name="shape_name_record">أسطوانة</string>
     <string name="shape_name_gear">ترس</string>
     <string name="shape_name_shape">شكل</string>
+    <string name="shape_name_star_4">نجمة 4</string>
+    <string name="shape_name_star_6">نجمة 6</string>
+    <string name="shape_name_star_8">نجمة 8</string>
+    <string name="shape_name_star_12">نجمة 12</string>
+    <string name="shape_name_polygon_triangle">مضلع مثلث</string>
+    <string name="shape_name_polygon_pentagon">خماسي</string>
+    <string name="shape_name_polygon_octagon">ثماني</string>
+    <string name="shape_name_polygon_decagon">عشاري</string>
+    <string name="shape_name_multifoil_3">متعدد الفصوص 3</string>
+    <string name="shape_name_multifoil_6">متعدد الفصوص 6</string>
+    <string name="shape_name_multifoil_12">متعدد الفصوص 12</string>
     <string name="shape_name_ellipse">بيضاوي</string>
     <string name="shape_name_polyline">خط متعدد</string>
     <string name="shape_name_path">مسار</string>
