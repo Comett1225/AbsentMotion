@@ -48,6 +48,21 @@ fun EditorState.retimeVideo(start: Boolean) {
     edit { it.update(layer.id) { current -> current.retimedVideo(newStart, newEnd) } }
 }
 
+fun EditorState.stretchEndToPlayhead() {
+    val layer = selected ?: return
+    if (layer.endTime <= layer.startTime) return
+    var end = scene.frameEnd(frame)
+    if (if (sampleMs < layer.endTime) end >= layer.endTime else end <= layer.endTime) return
+    if (!layer.remapped && layer.node.child("speedMap")?.isKeyframed != true) {
+        val timing = VideoTiming(layer)
+        val span = timing.mediaMs((layer.endTime - layer.startTime).toDouble()) - timing.mediaMs(0.0)
+        end = layer.startTime + (end - layer.startTime).coerceIn(ceil(span / FASTEST_SPEED).toInt(), (span / SLOWEST_SPEED).toInt())
+        if (end == layer.endTime) return
+    }
+    if (!scene.showsAnyFrame(layer.startTime, end)) return
+    edit { it.update(layer.id) { current -> current.timeStretchedTo(end) } }
+}
+
 fun EditorState.setVideoSpeed(value: Float, original: Layer) {
     if (selectedId != original.id || value.isNaN() || original.remapped) return
     val speed = value.coerceIn(SLOWEST_SPEED, FASTEST_SPEED)

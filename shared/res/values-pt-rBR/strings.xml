@@ -1441,6 +1441,8 @@
     <string name="a11y_trim_end">Aparar fim</string>
     <string name="a11y_extend_start">Estender o início até o cursor de reprodução</string>
     <string name="a11y_extend_end">Estender o fim até o cursor de reprodução</string>
+    <string name="a11y_shrink_end_to_playhead">Encolher o fim até o cursor de reprodução</string>
+    <string name="a11y_stretch_end_to_playhead">Esticar o fim até o cursor de reprodução</string>
     <string name="a11y_move_to_playhead">Mover o clipe até o cursor de reprodução</string>
     <string name="a11y_add_keyframe">Adicionar quadro-chave</string>
     <string name="a11y_remove_keyframe">Remover quadro-chave</string>
