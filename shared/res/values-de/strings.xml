@@ -1250,6 +1250,14 @@
     <string name="menu_extract_audio">Audio extrahieren</string>
     <string name="menu_mark_beats">Beats markieren</string>
     <string name="menu_unmark_beats">Beats entfernen</string>
+    <string name="loop">Schleife</string>
+    <string name="loop_property">Eigenschaft</string>
+    <string name="loop_mode">Modus</string>
+    <string name="loop_repeats">Wiederholungen</string>
+    <string name="loop_pause">Pause</string>
+    <string name="loop_elastic">Elastisch</string>
+    <string name="loop_repeat">Wiederholen</string>
+    <string name="loop_ping_pong">Ping-Pong</string>
     <string name="menu_remove_all_bookmarks">Alle Lesezeichen entfernen</string>
     <string name="menu_no_new_beats">Keine neuen Beats gefunden</string>
     <string name="menu_beats_not_found">Beats konnten nicht gefunden werden</string>

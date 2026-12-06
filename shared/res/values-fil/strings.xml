@@ -1250,6 +1250,14 @@
     <string name="menu_extract_audio">I-extract ang audio</string>
     <string name="menu_mark_beats">Markahan ang mga beat</string>
     <string name="menu_unmark_beats">Alisin ang mga beat</string>
+    <string name="loop">Loop</string>
+    <string name="loop_property">Property</string>
+    <string name="loop_mode">Mode</string>
+    <string name="loop_repeats">Ulit</string>
+    <string name="loop_pause">Pause</string>
+    <string name="loop_elastic">Elastic</string>
+    <string name="loop_repeat">Ulitin</string>
+    <string name="loop_ping_pong">Ping-Pong</string>
     <string name="menu_remove_all_bookmarks">Alisin ang lahat ng bookmark</string>
     <string name="menu_no_new_beats">Walang bagong beat na nakita</string>
     <string name="menu_beats_not_found">Hindi mahanap ang mga beat</string>

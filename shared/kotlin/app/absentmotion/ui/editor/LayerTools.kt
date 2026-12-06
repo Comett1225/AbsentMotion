@@ -15,6 +15,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.pager.PagerDefaults
 import androidx.compose.foundation.pager.rememberPagerState
 import app.absentmotion.editor.KeyTarget
+import app.absentmotion.editor.keyframedRefs
 import app.absentmotion.editor.toggleKeyframe
 import app.absentmotion.editor.beatLinks
 import app.absentmotion.editor.unlinkAllBeatLinks
@@ -164,6 +165,7 @@ fun LayerTools(state: EditorState, modifier: Modifier = Modifier, side: Boolean 
     val ai = remember(state, context, scope) { app.absentmotion.ai.AiTools(context.applicationContext, state, scope) }
     if (captions) CaptionsSheet(state, clipId = state.selectedId) { captions = false }
     if (beatLink) still?.takeIf { it.kind == "audio" }?.let { BeatLinkSheet(state, it) { beatLink = false } }
+    if (state.loopOpen) still?.let { LoopSheet(state, it) { state.loopOpen = false } }
     if (properties) {
         ElementProperties(state, { properties = false }, modifier)
         return
@@ -282,6 +284,7 @@ fun LayerTools(state: EditorState, modifier: Modifier = Modifier, side: Boolean 
                 else if (storage.ready { shoot() }) shoot()
             } else null,
             if (still?.paintable == true) Tile(DrawOnLayer) { state.paintOnLayer() } else null,
+            if (still != null && still.keyframedRefs().isNotEmpty()) Tile(LoopTool) { state.loopOpen = true } else null,
         ) + rememberToolButtons(state, still).map { button -> Tile(Tool(0, button.icon, 19.4f, button.label), enabled = !button.busy, onClick = button.press) }
         if (side) (rows.flatten() + more).let { tiles -> sideColumns(tiles.size, LocalSideHeight.current).let { TileRows(tiles.chunked(it), it) } }
         else if (more.isEmpty()) TileRows(rows, null)
@@ -414,6 +417,7 @@ private val CaptionTools = Tool(R.string.auto_captions, ChromeIcons.Captions, 19
 private val AiTools = Tool(R.string.ai, PanelIcons.Bot, 19.4f)
 private val BeatLinkTool = Tool(R.string.beat_link, AudioIcons.Beat, 19.4f)
 private val BeatUnlinkTool = Tool(R.string.beat_unlink_tile, AudioIcons.Beat, 19.4f)
+private val LoopTool = Tool(R.string.loop, PanelIcons.Animate, 19.4f)
 private const val ToolPageSnapMs = 120
 private val EditGroup = Tool(R.string.layer_tool_edit_group, SelectionIcons.EnterGroup, 18.1f)
 private val FramePick = Tool(R.string.layer_tool_frame, app.absentmotion.ui.home.HomeIcons.FrameRate, 18.1f)

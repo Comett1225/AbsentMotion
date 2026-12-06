@@ -1250,6 +1250,14 @@
     <string name="menu_extract_audio">استخراج صدا</string>
     <string name="menu_mark_beats">علامت‌گذاری بیت‌ها</string>
     <string name="menu_unmark_beats">حذف بیت‌ها</string>
+    <string name="loop">حلقه</string>
+    <string name="loop_property">ویژگی</string>
+    <string name="loop_mode">حالت</string>
+    <string name="loop_repeats">تکرارها</string>
+    <string name="loop_pause">مکث</string>
+    <string name="loop_elastic">کشسان</string>
+    <string name="loop_repeat">تکرار</string>
+    <string name="loop_ping_pong">پینگ‌پنگ</string>
     <string name="menu_remove_all_bookmarks">حذف همه نشانک‌ها</string>
     <string name="menu_no_new_beats">بیت جدیدی پیدا نشد</string>
     <string name="menu_beats_not_found">بیت‌ها پیدا نشدند</string>

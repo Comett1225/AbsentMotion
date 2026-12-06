@@ -1250,6 +1250,14 @@
     <string name="menu_extract_audio">অডিও এক্সট্রাক্ট করুন</string>
     <string name="menu_mark_beats">বিট মার্ক করুন</string>
     <string name="menu_unmark_beats">বিট মার্ক সরান</string>
+    <string name="loop">লুপ</string>
+    <string name="loop_property">প্রপার্টি</string>
+    <string name="loop_mode">মোড</string>
+    <string name="loop_repeats">পুনরাবৃত্তি</string>
+    <string name="loop_pause">বিরতি</string>
+    <string name="loop_elastic">স্থিতিস্থাপক</string>
+    <string name="loop_repeat">পুনরাবৃত্তি করুন</string>
+    <string name="loop_ping_pong">পিং-পং</string>
     <string name="menu_remove_all_bookmarks">সব বুকমার্ক সরান</string>
     <string name="menu_no_new_beats">নতুন কোনো বিট পাওয়া যায়নি</string>
     <string name="menu_beats_not_found">বিট খুঁজে পাওয়া যায়নি</string>

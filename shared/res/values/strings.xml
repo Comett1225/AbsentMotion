@@ -1272,6 +1272,14 @@
     <string name="menu_extract_audio">Extract Audio</string>
     <string name="menu_mark_beats">Mark Beats</string>
     <string name="menu_unmark_beats">Unmark beats</string>
+    <string name="loop">Loop</string>
+    <string name="loop_property">Property</string>
+    <string name="loop_mode">Mode</string>
+    <string name="loop_repeats">Repeats</string>
+    <string name="loop_pause">Pause</string>
+    <string name="loop_elastic">Elastic</string>
+    <string name="loop_repeat">Repeat</string>
+    <string name="loop_ping_pong">Ping-Pong</string>
     <string name="menu_remove_all_bookmarks">Remove All Bookmarks</string>
     <string name="menu_no_new_beats">No new beats found</string>
     <string name="menu_beats_not_found">Beats could not be found</string>

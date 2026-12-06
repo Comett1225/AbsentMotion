@@ -1236,6 +1236,14 @@
     <string name="menu_extract_audio">오디오 추출</string>
     <string name="menu_mark_beats">비트 표시</string>
     <string name="menu_unmark_beats">비트 표시 해제</string>
+    <string name="loop">루프</string>
+    <string name="loop_property">속성</string>
+    <string name="loop_mode">모드</string>
+    <string name="loop_repeats">반복</string>
+    <string name="loop_pause">일시정지</string>
+    <string name="loop_elastic">탄성</string>
+    <string name="loop_repeat">반복</string>
+    <string name="loop_ping_pong">핑퐁</string>
     <string name="menu_remove_all_bookmarks">모든 북마크 제거</string>
     <string name="menu_no_new_beats">새 비트를 찾을 수 없습니다</string>
     <string name="menu_beats_not_found">비트를 찾을 수 없습니다</string>

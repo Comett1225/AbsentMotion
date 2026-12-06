@@ -1306,6 +1306,14 @@
     <string name="menu_extract_audio">استخراج الصوت</string>
     <string name="menu_mark_beats">تحديد الإيقاعات</string>
     <string name="menu_unmark_beats">إزالة الإيقاعات</string>
+    <string name="loop">تكرار</string>
+    <string name="loop_property">الخاصية</string>
+    <string name="loop_mode">الوضع</string>
+    <string name="loop_repeats">التكرارات</string>
+    <string name="loop_pause">إيقاف</string>
+    <string name="loop_elastic">مرن</string>
+    <string name="loop_repeat">تكرار</string>
+    <string name="loop_ping_pong">بينغ بونغ</string>
     <string name="menu_remove_all_bookmarks">إزالة كل الإشارات المرجعية</string>
     <string name="menu_no_new_beats">لم يتم العثور على إيقاعات جديدة</string>
     <string name="menu_beats_not_found">تعذّر العثور على الإيقاعات</string>

@@ -1236,6 +1236,14 @@
     <string name="menu_extract_audio">Ekstrak audio</string>
     <string name="menu_mark_beats">Tandai ketukan</string>
     <string name="menu_unmark_beats">Hapus tanda ketukan</string>
+    <string name="loop">Loop</string>
+    <string name="loop_property">Properti</string>
+    <string name="loop_mode">Mode</string>
+    <string name="loop_repeats">Ulangan</string>
+    <string name="loop_pause">Jeda</string>
+    <string name="loop_elastic">Elastis</string>
+    <string name="loop_repeat">Ulangi</string>
+    <string name="loop_ping_pong">Ping-Pong</string>
     <string name="menu_remove_all_bookmarks">Hapus semua markah</string>
     <string name="menu_no_new_beats">Tidak ada ketukan baru</string>
     <string name="menu_beats_not_found">Ketukan tidak ditemukan</string>
