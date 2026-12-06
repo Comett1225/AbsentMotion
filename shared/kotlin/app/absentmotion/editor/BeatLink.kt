@@ -29,6 +29,7 @@ internal fun analyzeBeats(
     fromMs: Int = 0,
     toMs: Int = Int.MAX_VALUE,
     minGapMs: Int = 80,
+    active: () -> Boolean = { true },
 ): List<Beat> {
     val windowMs = 5
     val low = ArrayList<Float>()
@@ -42,7 +43,7 @@ internal fun analyzeBeats(
     fun grow(list: ArrayList<Float>, index: Int) {
         while (list.size <= index) list.add(0f)
     }
-    while (true) {
+    while (active()) {
         val chunk = decoder.next() ?: break
         sampleRate = chunk.rate.coerceAtLeast(1)
         val lowA = coefficient(150)
@@ -134,7 +135,7 @@ internal fun analyzeBeats(
         val strength = (combined[i] / peak.coerceAtLeast(1e-6f)).coerceIn(0f, 1f)
         beats.add(Beat(atMs, strength))
         lastMs = atMs
-        if (beats.size >= 512) break
+        if (beats.size >= 4096) break
     }
     if (beats.size < 6) return beats
     val intervals = beats.zipWithNext().map { (a, b) -> b.atMs - a.atMs }
@@ -165,7 +166,7 @@ internal fun analyzeBeats(
             filled.add(Beat(at, minOf(beats[index].strength, beats[index + 1].strength) * 0.8f))
         }
     }
-    return filled.sortedBy { it.atMs }.take(512)
+    return filled.sortedBy { it.atMs }.take(4096)
 }
 
 private fun Layer.baseValues(name: String, defaults: FloatArray): FloatArray? {
@@ -259,6 +260,8 @@ private fun Layer.beatKeyTimes(beats: List<Int>, holdMs: Int = 90): Set<Long> {
     return times
 }
 
+internal fun beatTag(audioId: Long): String = "beatlink:$audioId"
+
 internal fun Scene.unlinkBeatLink(audioId: Long, record: BeatLinkRecord): Scene {
     var next = this
     val target = layer(record.targetId)
@@ -267,7 +270,8 @@ internal fun Scene.unlinkBeatLink(audioId: Long, record: BeatLinkRecord): Scene 
         val element = target.element(ref)
         if (element != null) {
             val generated = target.beatKeyTimes(record.beats)
-            val remaining = element.keyframes.filterNot { generated.contains(Math.round(it.t * 1_000_000f).toLong()) }
+            val tag = beatTag(audioId)
+            val remaining = element.keyframes.filterNot { it.gen == tag || (it.gen == null && generated.contains(Math.round(it.t * 1_000_000f).toLong())) }
             val cleaned = if (remaining.isEmpty()) {
                 element.copy(children = element.children.filterNot { it.name == "kf" })
             } else element.withKeyframes(remaining)
@@ -282,7 +286,7 @@ internal fun Scene.unlinkBeatLink(audioId: Long, record: BeatLinkRecord): Scene 
     return next.update(audioId) { layer -> layer.withoutBeatLinkRecord(record.targetId) }
 }
 
-internal fun Layer.withBeatKeys(beats: List<Beat>, property: BeatProperty, strength: Float, holdMs: Int = 90): Layer? {
+internal fun Layer.withBeatKeys(beats: List<Beat>, property: BeatProperty, strength: Float, holdMs: Int = 90, tag: String? = null): Layer? {
     val length = endTime - startTime
     if (length <= 0 || beats.isEmpty()) return null
     val ref = propertyRef(property)
@@ -296,7 +300,7 @@ internal fun Layer.withBeatKeys(beats: List<Beat>, property: BeatProperty, stren
         val clamped = t.coerceIn(0f, 1f)
         if (animated && existing.any { abs(it - clamped) < 1e-5f }) return
         keys.removeAll { abs(it.t - clamped) < 1e-6f }
-        keys.add(Keyframe(clamped, formatFloats(values), ease))
+        keys.add(Keyframe(clamped, formatFloats(values), ease, tag))
     }
     fun valueAt(u: Float): FloatArray {
         if (!animated) return staticBase!!
@@ -314,7 +318,7 @@ internal fun Layer.withBeatKeys(beats: List<Beat>, property: BeatProperty, stren
             BeatProperty.Scale -> FloatArray(base.size) { base[it] * (1 + strength * beat.strength) }
             BeatProperty.Rotation -> floatArrayOf(base[0] + 24f * strength * beat.strength)
             BeatProperty.Position -> {
-                val random = java.util.Random(beat.atMs.toLong() * 31 + (beat.strength * 1000).toLong())
+                val random = kotlin.random.Random(beat.atMs.toLong() * 31 + (beat.strength * 1000).toLong())
                 FloatArray(3) { axis ->
                     val offset = if (axis < 2) (random.nextFloat() * 2 - 1) * 12f * strength * beat.strength else 0f
                     base[axis] + offset
@@ -331,5 +335,5 @@ internal fun Layer.withBeatKeys(beats: List<Beat>, property: BeatProperty, stren
     return withElement(ref, merged)
 }
 
-internal fun Scene.withBeatLink(targetId: Long, beats: List<Beat>, property: BeatProperty, strength: Float, holdMs: Int = 90): Scene =
-    update(targetId) { layer -> layer.withBeatKeys(beats, property, strength, holdMs) ?: layer }
+internal fun Scene.withBeatLink(targetId: Long, beats: List<Beat>, property: BeatProperty, strength: Float, holdMs: Int = 90, tag: String? = null): Scene =
+    update(targetId) { layer -> layer.withBeatKeys(beats, property, strength, holdMs, tag) ?: layer }

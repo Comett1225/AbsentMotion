@@ -4,6 +4,7 @@ import android.content.Context
 import app.absentmotion.audio.PcmDecoder
 import app.absentmotion.model.VideoTiming
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
@@ -25,7 +26,7 @@ internal suspend fun EditorState.applyBeatLink(
     val fromMedia = timing.mediaMs(0.0).toInt().coerceAtLeast(0)
     val toMedia = timing.mediaMs(length.toDouble()).toInt()
     val beats = withContext(Dispatchers.IO) {
-        runCatching { PcmDecoder(context, uri).use { analyzeBeats(it, band, fromMedia, toMedia) } }.getOrDefault(emptyList())
+        runCatching { PcmDecoder(context, uri).use { analyzeBeats(it, band, fromMedia, toMedia) { isActive } } }.getOrDefault(emptyList())
     }
     if (beats.isEmpty()) return 0
     val project = beats.map { beat ->
@@ -41,7 +42,7 @@ internal suspend fun EditorState.applyBeatLink(
         val target = next.layer(targetId) ?: return@edit next
         val keyedBefore = target.hasBeatKeys(property)
         val base = if (keyedBefore) null else target.beatBase(property) ?: return@edit next
-        next = next.withBeatLink(targetId, project, property, strength)
+        next = next.withBeatLink(targetId, project, property, strength, tag = beatTag(audioId))
         if (next.layer(targetId)?.hasBeatKeys(property) != true) return@edit next
         val record = BeatLinkRecord(targetId, property, band, strength, markers, project.map { beat -> beat.atMs }, base)
         next = next.update(audioId) { layer -> layer.withBeatLinkRecord(record) }

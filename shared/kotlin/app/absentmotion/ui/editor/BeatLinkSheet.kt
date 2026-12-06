@@ -49,6 +49,7 @@ import app.absentmotion.ui.editor.panels.RampChip
 import app.absentmotion.ui.theme.Am
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 
 @Composable
@@ -91,7 +92,7 @@ internal fun BeatLinkSheet(state: EditorState, audio: Layer, onClose: () -> Unit
         val from = timing.mediaMs(0.0).toInt().coerceAtLeast(0)
         val to = timing.mediaMs((audio.endTime - audio.startTime).toDouble()).toInt()
         found = withContext(Dispatchers.IO) {
-            runCatching { PcmDecoder(context, uri).use { analyzeBeats(it, bands[band], from, to) } }.getOrNull()?.size
+            runCatching { PcmDecoder(context, uri).use { analyzeBeats(it, bands[band], from, to) { isActive } } }.getOrNull()?.size
         }
     }
     Dialog(onClose, sheetDialogProperties()) {

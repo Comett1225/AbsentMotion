@@ -9,6 +9,8 @@ import app.absentmotion.editor.BeatProperty
 import app.absentmotion.editor.analyzeBeats
 import app.absentmotion.editor.beatLinks
 import app.absentmotion.editor.unlinkBeatLink
+import app.absentmotion.editor.beatTag
+import app.absentmotion.editor.withBeatLink
 import app.absentmotion.editor.withBeatLinkRecord
 import app.absentmotion.editor.withBeatKeys
 import app.absentmotion.model.Layer
@@ -158,5 +160,24 @@ class BeatLinkTest {
         assertEquals(1, keys.size)
         assertEquals(0.05f, keys[0].t, 1e-4f)
         assertEquals(listOf(3000), unlinked.bookmarks)
+    }
+
+    @Test fun unlinkingAfterTheClipMovedStillRemovesEveryGeneratedKeyAndRestoresTheValue() {
+        val beats = List(300) { Beat(200 + it * 397, 1f) }
+        val scene = Scene(XmlNode.parse("""
+            <scene width="100" height="100" fps="30" totalTime="200000">
+              <audio id="5" startTime="0" endTime="130000" src="file:///a.mp3"/>
+              <shape id="2" startTime="0" endTime="130000"><transform><scale value="1,1"/></transform></shape>
+            </scene>
+        """))
+        val linked = scene.withBeatLink(2, beats, BeatProperty.Scale, 0.5f, tag = beatTag(5))
+            .update(5) { it.withBeatLinkRecord(BeatLinkRecord(2, BeatProperty.Scale, BeatBand.All, 0.5f, false, beats.map { b -> b.atMs }, "1,1")) }
+        val saved = StringBuilder().also { linked.node.writeXml(it) }.toString()
+        val reopened = Scene(XmlNode.parse(saved))
+        val moved = reopened.update(2) { Layer(it.node.copy(attrs = it.node.attrs + ("startTime" to "5000") + ("endTime" to "135000"))) }
+        val unlinked = moved.unlinkBeatLink(5, moved.layer(5)!!.beatLinks.single())
+        val scale = unlinked.layer(2)!!.element(PropRef(PropRef.Kind.Transform, "scale"))!!
+        assertTrue(scale.keyframes.isEmpty())
+        assertEquals("1,1", scale["value"])
     }
 }
