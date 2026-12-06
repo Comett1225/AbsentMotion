@@ -597,8 +597,8 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
             for (i in 0..3) drawLine(Am.Accent, points[i], points[(i + 1) % 4], 1.dp.toPx())
             if (state.selected?.onTextPath == true) return@Canvas
             val handle = if (state.selected?.textAlign == "right") (points[0] + points[3]) / 2f else (points[1] + points[2]) / 2f
-            drawCircle(Am.AccentDeep, 10.dp.toPx(), handle)
-            drawCircle(Am.Accent, 9.dp.toPx(), handle)
+            drawCircle(Am.AccentDeep, 8.dp.toPx(), handle)
+            drawCircle(Am.Accent, 7.dp.toPx(), handle)
         }
     }
 }
