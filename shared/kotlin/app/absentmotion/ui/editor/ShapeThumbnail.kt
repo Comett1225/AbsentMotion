@@ -39,8 +39,21 @@ fun LayerThumbnail(layer: Layer, engine: EngineThread, modifier: Modifier = Modi
     if (layer.kind == "model") { androidx.compose.material3.Icon(PanelIcons.TabTilt, layer.label, modifier, tint = Am.OnDark.copy(alpha = 0.8f)); return }
     if (layer.kind == "camera") { androidx.compose.material3.Icon(PanelIcons.Camera, layer.label, modifier, tint = Am.OnDark.copy(alpha = 0.8f)); return }
     if (layer.kind == "light") { androidx.compose.material3.Icon(PanelIcons.Brightness, layer.label, modifier, tint = Am.OnDark.copy(alpha = 0.8f)); return }
+    ShapeIcon(iconShape(layer), layer.fillColor or 0xFF000000.toInt(), layer.label, engine, modifier)
+}
+
+private class ShapeMemo : LinkedHashMap<Long, Pair<XmlNode, XmlNode>>(32, 0.75f, true) {
+    override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Long, Pair<XmlNode, XmlNode>>) = size > 64
+}
+
+private val iconShapes = ShapeMemo()
+
+private fun iconShape(layer: Layer): XmlNode {
+    val cached = synchronized(iconShapes) { iconShapes[layer.id] }
+    if (cached != null && cached.first === layer.node) return cached.second
     val shape = XmlNode(layer.kind, layer.node.attrs.filterKeys { it in setOf("s", "outlineShape", "fillType", "fillImage", "fillVideo", "mediaFillMode", "mediaCrop", "id", "size", "font", "wrapWidth", "align") }, layer.node.children.filter { it.name != "transform" && it.name != "fillColor" })
-    ShapeIcon(shape, layer.fillColor or 0xFF000000.toInt(), layer.label, engine, modifier)
+    synchronized(iconShapes) { iconShapes[layer.id] = layer.node to shape }
+    return shape
 }
 
 @Composable

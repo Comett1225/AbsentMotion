@@ -19,6 +19,22 @@ data class XmlNode(
     @Volatile private var layerCache: List<Layer>? = null
     @Volatile private var idCache: Map<Long, XmlNode>? = null
     @Volatile internal var trackCache: Any? = null
+    @Volatile private var hashCache: Int = 0
+
+    override fun hashCode(): Int {
+        val cached = hashCache
+        if (cached != 0) return cached
+        var h = name.hashCode()
+        h = 31 * h + attrs.hashCode()
+        h = 31 * h + children.hashCode()
+        h = 31 * h + text.hashCode()
+        if (h == 0) h = 1
+        hashCache = h
+        return h
+    }
+
+    override fun equals(other: Any?): Boolean = this === other || other is XmlNode &&
+        name == other.name && attrs == other.attrs && children == other.children && text == other.text
 
     internal fun layerList(): List<Layer> =
         layerCache ?: children.filter { it.name in Scene.LAYER_TAGS }.map { Layer(it) }.also { layerCache = it }
