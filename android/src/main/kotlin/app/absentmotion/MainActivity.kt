@@ -926,7 +926,7 @@ class MainActivity : ComponentActivity() {
         val free = app.absentmotion.platform.Peripherals.landscapeFree(isInMultiWindowMode, tablet, app.absentmotion.platform.Peripherals.keyboard, app.absentmotion.platform.Peripherals.mouse)
         val wanted = if (free) ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED else ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         if (requestedOrientation != wanted) requestedOrientation = wanted
-        val unlocked = free && !isInMultiWindowMode && !tablet
+        val unlocked = app.absentmotion.platform.Peripherals.keyboard && app.absentmotion.platform.Peripherals.mouse && !isInMultiWindowMode && !tablet
         if (unlocked && !landscapeShown) Toast.makeText(this, getString(R.string.landscape_unlocked), Toast.LENGTH_SHORT).show()
         landscapeShown = unlocked
     }
