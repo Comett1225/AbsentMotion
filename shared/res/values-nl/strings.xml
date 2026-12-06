@@ -2853,6 +2853,7 @@
     <string name="settings_app_font">App-lettertype</string>
     <string name="settings_home_picture">Achtergrondafbeelding</string>
     <string name="settings_quick_customize">Snelle instellingen aanpassen</string>
+    <string name="quick_unsaved_title">Wijzigingen in snelle instellingen opslaan?</string>
     <string name="accent_default">Standaard</string>
     <string name="accent_blue">Blauw</string>
     <string name="accent_green">Groen</string>
@@ -3190,4 +3191,7 @@
     <string name="timing_change">Wijziging</string>
     <string name="update_ios_body">Download de nieuwe .ipa van absentmotion.com en installeer die op dezelfde manier als deze. Je projecten blijven bewaard.</string>
     <string name="update_open_website">Website openen</string>
+    <string name="crop_real_unavailable">Echt uitsnijden werkt alleen op afbeeldings- en videolagen.</string>
+    <string name="a11y_crop_page_effect">Uitsnij-effect</string>
+    <string name="a11y_crop_page_real">Afbeelding uitsnijden</string>
 </resources>

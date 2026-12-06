@@ -2817,6 +2817,7 @@
     <string name="settings_app_font">Fon apl</string>
     <string name="settings_home_picture">Gambar latar belakang</string>
     <string name="settings_quick_customize">Sesuaikan tetapan pantas</string>
+    <string name="quick_unsaved_title">Simpan perubahan tetapan pantas?</string>
     <string name="accent_default">Lalai</string>
     <string name="accent_blue">Biru</string>
     <string name="accent_green">Hijau</string>
@@ -3147,4 +3148,7 @@
     <string name="timing_change">Perubahan</string>
     <string name="update_ios_body">Muat turun .ipa baharu dari absentmotion.com dan pasangnya dengan cara yang sama seperti anda memasang yang ini. Projek anda kekal.</string>
     <string name="update_open_website">Buka laman web</string>
+    <string name="crop_real_unavailable">Pangkas sebenar hanya berfungsi pada lapisan imej dan video.</string>
+    <string name="a11y_crop_page_effect">Kesan pangkas</string>
+    <string name="a11y_crop_page_real">Pangkas imej</string>
 </resources>

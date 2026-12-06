@@ -2817,6 +2817,7 @@
     <string name="settings_app_font">ฟอนต์ของแอป</string>
     <string name="settings_home_picture">รูปพื้นหลัง</string>
     <string name="settings_quick_customize">ปรับแต่งการตั้งค่าด่วน</string>
+    <string name="quick_unsaved_title">บันทึกการเปลี่ยนแปลงการตั้งค่าด่วนหรือไม่?</string>
     <string name="accent_default">ค่าเริ่มต้น</string>
     <string name="accent_blue">น้ำเงิน</string>
     <string name="accent_green">เขียว</string>
@@ -3147,4 +3148,7 @@
     <string name="timing_change">เปลี่ยน</string>
     <string name="update_ios_body">ดาวน์โหลด .ipa ใหม่จาก absentmotion.com แล้วติดตั้งด้วยวิธีเดียวกับที่คุณติดตั้งตัวนี้ โปรเจกต์ของคุณจะยังอยู่</string>
     <string name="update_open_website">เปิดเว็บไซต์</string>
+    <string name="crop_real_unavailable">การครอบตัดจริงใช้ได้เฉพาะเลเยอร์รูปภาพและวิดีโอเท่านั้น</string>
+    <string name="a11y_crop_page_effect">เอฟเฟกต์ครอบตัด</string>
+    <string name="a11y_crop_page_real">ครอบตัดรูปภาพ</string>
 </resources>

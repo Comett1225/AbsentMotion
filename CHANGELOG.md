@@ -6,6 +6,22 @@ All notable changes to AbsentMotion are listed here, newest first. The format fo
 Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stands for the feature set as it stood on
 2026-10-12.
 
+## [5.5.2] - 2026-12-06
+
+### Added
+- Crop tool: a second page (swipe the bottom area) crops the picture itself instead of adding a crop effect; the layer becomes the cropped part, keeps its place, and Reset or Undo bring the whole picture back.
+
+### Changed
+- Customize quick settings saves only with Save and asks before leaving with unsaved changes; reorder handles move after a hold (a mouse still drags at once); Customize tools > In a project shows the editor's Tools box.
+- Alight import: Noise Fade (noisefade), VHS Distort (vhsdistort) and Lens Blur (lensblurobs) from preset packs import as the Toji Motion effect when installed, otherwise as the closest built-in effect; Contour Gradient keeps Fill 100.
+
+### Fixed
+- Phones: an export with a very heavy frame was stopped after 60 seconds while the frame was still being drawn.
+- Computers: the preview could freeze on one frame while playing a clip the computer cannot decode in real time (for example a 144 fps video in an 18 fps project).
+- Computers: a saved theme (Dark, a custom theme or any other) showed light when the app started.
+- iPhone and iPad: on/off switches were cut off, drawn on a black square, or placed off the screen in effect settings.
+- iPhone and iPad: Alight QR codes and links imported as templates that could not be opened; they import as projects and templates open in the template editor.
+
 ## [5.5.1] - 2026-12-05
 
 ### Changed

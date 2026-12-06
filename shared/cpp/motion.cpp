@@ -535,7 +535,8 @@ void FaceTrack(const Layer& l, const LayerEffect& e, float t, Placement* p) {
     if (!(size > 0) || !(now > 0) || width < 1 || height < 1 || frame.isEmpty()) return;
     const SkRect bounds = ShapePath(l, t).getBounds();
     if (bounds.isEmpty()) return;
-    const SkRect media = MediaRect(l, bounds, (int)width, (int)height);
+    const SkRect src = MediaSourceRect(l, (int)width, (int)height);
+    const SkRect media = MediaRect(l, bounds, src.isEmpty() ? width : src.width(), src.isEmpty() ? height : src.height());
     const SkPoint face = {media.left() + path->get(0, t, 0.5f) * media.width(), media.top() + path->get(1, t, 0.5f) * media.height()};
     const float k = std::clamp(Param(e, "zoom", t, 1) * size / now, 0.01f, 100.0f);
     p->scale = {p->scale.fX * k, p->scale.fY * k};

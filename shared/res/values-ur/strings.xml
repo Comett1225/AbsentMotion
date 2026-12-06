@@ -2853,6 +2853,7 @@
     <string name="settings_app_font">ایپ کا فونٹ</string>
     <string name="settings_home_picture">پس منظر کی تصویر</string>
     <string name="settings_quick_customize">فوری سیٹنگز حسبِ منشا بنائیں</string>
+    <string name="quick_unsaved_title">‏کیا فوری سیٹنگز میں تبدیلیاں محفوظ کریں؟</string>
     <string name="accent_default">ڈیفالٹ</string>
     <string name="accent_blue">نیلا</string>
     <string name="accent_green">سبز</string>
@@ -3190,4 +3191,7 @@
     <string name="timing_change">تبدیلی</string>
     <string name="update_ios_body">‏absentmotion.com سے نئی .ipa ڈاؤن لوڈ کریں اور اسے اسی طرح انسٹال کریں جیسے آپ نے یہ والی انسٹال کی تھی۔ آپ کے پروجیکٹ برقرار رہتے ہیں۔</string>
     <string name="update_open_website">ویب سائٹ کھولیں</string>
+    <string name="crop_real_unavailable">حقیقی کروپ صرف امیج اور ویڈیو لیئرز پر کام کرتا ہے۔</string>
+    <string name="a11y_crop_page_effect">کروپ ایفیکٹ</string>
+    <string name="a11y_crop_page_real">تصویر کروپ کریں</string>
 </resources>

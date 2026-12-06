@@ -252,8 +252,8 @@ class UiContracts(unittest.TestCase):
 
     def test_camera_view_refreshes_selection_quad(self):
         text = source('ui/editor/Preview.kt')
-        self.assertIn('LaunchedEffect(state.selectedId, scene, mediaRevision, state.cameraMode, cropping, shownChange) {', text)
-        self.assertIn('if (quadFor != Triple(state.selectedId, cropping, shownChange)) {', text)
+        self.assertIn('LaunchedEffect(state.selectedId, scene, mediaRevision, state.cameraMode, cropping, shownChange, realCropping) {', text)
+        self.assertIn('if (quadFor != listOf(state.selectedId, cropping, shownChange, realCropping)) {', text)
         self.assertIn('snapshotFlow { state.timeMs.takeUnless { state.playing } }.collectLatest', text)
 
     def test_curve_menu_and_both_paste_paths_share_compatibility_rules(self):

@@ -76,7 +76,10 @@ fun EditorState.stepBack(): Boolean {
         selectedId == null -> if (inGroup) exitGroup() else return false
         easingOpen -> easingOpen = false
         panel == EditorPanel.Effects && effectIndex >= 0 -> effectIndex = -1
-        panel != EditorPanel.Tools -> panel = EditorPanel.Tools
+        panel != EditorPanel.Tools -> {
+            if (panel == EditorPanel.Crop && cropPage == 1) discardUntouchedAddedCrop()
+            panel = EditorPanel.Tools
+        }
         else -> selectedId = null
     }
     return true
@@ -91,6 +94,10 @@ fun EditorState.deselectLayer() {
     easingOpen = false
     keypad = null
     keyTarget = null
+    cropAspect = null
+    cropPage = 0
+    realCropBox = app.absentmotion.model.CropBox()
+    cropAddedScene = null
 }
 
 private val SHARED_PANELS = setOf(EditorPanel.MoveTransform, EditorPanel.Blending, EditorPanel.Effects, EditorPanel.BorderShadow)
@@ -105,6 +112,10 @@ fun EditorState.switchLayer(id: Long) {
     if (!keep) panel = EditorPanel.Tools
     effectIndex = -1
     keyTarget = null
+    cropAspect = null
+    cropPage = 0
+    realCropBox = app.absentmotion.model.CropBox()
+    cropAddedScene = null
 }
 
 fun EditorState.clearSelection() {

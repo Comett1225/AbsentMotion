@@ -2925,6 +2925,7 @@
     <string name="settings_app_font">Czcionka aplikacji</string>
     <string name="settings_home_picture">Obraz tła</string>
     <string name="settings_quick_customize">Dostosuj szybkie ustawienia</string>
+    <string name="quick_unsaved_title">Zapisać zmiany w szybkich ustawieniach?</string>
     <string name="accent_default">Domyślny</string>
     <string name="accent_blue">Niebieski</string>
     <string name="accent_green">Zielony</string>
@@ -3276,4 +3277,7 @@
     <string name="timing_change">Zmiana</string>
     <string name="update_ios_body">Pobierz nowy plik .ipa ze strony absentmotion.com i zainstaluj go tak samo, jak zainstalowałeś tę wersję. Twoje projekty zostaną.</string>
     <string name="update_open_website">Otwórz stronę</string>
+    <string name="crop_real_unavailable">Prawdziwe kadrowanie działa tylko na warstwach obrazu i wideo.</string>
+    <string name="a11y_crop_page_effect">Efekt kadrowania</string>
+    <string name="a11y_crop_page_real">Kadruj obraz</string>
 </resources>

@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitLongPressOrCancellation
 import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -206,6 +207,10 @@ internal fun CustomizeToolsSheet(settings: AppSettings, onClose: () -> Unit) {
                 }
             }
         }
+        if (project) {
+            Spacer(Modifier.height(16.dp))
+            app.absentmotion.ui.editor.ProjectToolsPreview(projectTools(settings, importer = true), Modifier.fillMaxWidth())
+        }
         Spacer(Modifier.height(16.dp))
         Column(Modifier.fillMaxWidth().onPlaced { board.coords = it }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             shown.forEach { id ->
@@ -241,14 +246,16 @@ internal fun DragGrip(board: ToolBoard, id: String, page: Any, vibrate: Boolean,
             }
             awaitEachGesture {
                 val down = awaitFirstDown(requireUnconsumed = false)
-                val point = at(down.position) ?: return@awaitEachGesture
-                down.consume()
+                val held = if (down.type == androidx.compose.ui.input.pointer.PointerType.Mouse) down
+                    else awaitLongPressOrCancellation(down.id) ?: return@awaitEachGesture
+                val point = at(held.position) ?: return@awaitEachGesture
+                held.consume()
                 board.grab = point - (board.slides[id]?.at ?: Offset.Zero)
                 board.dragAt = point
                 board.dragging = id
                 if (buzz) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                 try {
-                    drag(down.id) { change ->
+                    drag(held.id) { change ->
                         change.consume()
                         at(change.position)?.let { board.dragAt = it; move() }
                     }
@@ -265,20 +272,30 @@ internal fun DragGrip(board: ToolBoard, id: String, page: Any, vibrate: Boolean,
 
 @Composable
 internal fun CustomizeQuickSheet(settings: AppSettings, onClose: () -> Unit) {
-    ToolSheet(stringResource(R.string.settings_quick_customize), onClose, bottom = {
+    var draft by remember { mutableStateOf(settings.quickSettings) }
+    var asking by remember { mutableStateOf(false) }
+    fun save() { settings.quickSettings = draft; onClose() }
+    ToolSheet(stringResource(R.string.settings_quick_customize), { if (draft != settings.quickSettings) asking = true else onClose() }, bottom = {
         Row(Modifier.fillMaxWidth().background(Am.Card).padding(16.dp), Arrangement.spacedBy(12.dp)) {
-            BigButton(stringResource(R.string.audiofx_reset), Modifier.weight(1f), primary = false, enabled = settings.quickSettings != QuickDefault) { settings.quickSettings = QuickDefault }
-            BigButton(stringResource(R.string.done), Modifier.weight(1f), onClick = onClose)
+            BigButton(stringResource(R.string.audiofx_reset), Modifier.weight(1f), primary = false, enabled = draft != QuickDefault) { draft = QuickDefault }
+            BigButton(stringResource(R.string.tools_save), Modifier.weight(1f), onClick = ::save)
         }
-    }) { QuickEditor(settings) }
+    }) { QuickEditor(settings, draft) { draft = it } }
+    if (asking) androidx.compose.material3.AlertDialog(
+        onDismissRequest = { asking = false },
+        title = { Text(stringResource(R.string.quick_unsaved_title), color = Am.Navy) },
+        dismissButton = { DialogPill(stringResource(R.string.discard), primary = false) { asking = false; onClose() } },
+        confirmButton = { DialogPill(stringResource(R.string.tools_save)) { asking = false; save() } },
+        containerColor = Am.Card,
+    )
 }
 
 private val QuickSlot = 44.dp
 
 @Composable
-internal fun QuickEditor(settings: AppSettings) {
-    val shown = settings.quickSettings - "app"
-    val off = QuickAll.filterNot { it in settings.quickSettings }
+internal fun QuickEditor(settings: AppSettings, chosen: List<String> = settings.quickSettings, onChosen: (List<String>) -> Unit = { settings.quickSettings = it }) {
+    val shown = chosen - "app"
+    val off = QuickAll.filterNot { it in chosen }
     val board = remember { ToolBoard(shown) }
     board.order = shown
     val scope = rememberCoroutineScope()
@@ -298,12 +315,12 @@ internal fun QuickEditor(settings: AppSettings) {
                         last = id
                         key(id) {
                             Row(Modifier.animateToolPlace(board, id, scope), verticalAlignment = Alignment.CenterVertically) {
-                                QuickToggle(false) { settings.quickSettings = settings.quickSettings - id }
+                                QuickToggle(false) { onChosen(chosen - id) }
                                 Box(Modifier.width(width)) { Inert(quickLabel(id)) { QuickItem(id, settings, {}, {}) } }
                                 DragGrip(board, id, Unit, settings.vibration, scope) {
                                     val to = board.target() ?: return@DragGrip
                                     val next = movedToolOrder(board.order, board.order.indexOf(board.dragging), to)
-                                    if (next != board.order) { board.order = next; settings.quickSettings = next }
+                                    if (next != board.order) { board.order = next; onChosen(next) }
                                 }
                             }
                         }
@@ -316,7 +333,7 @@ internal fun QuickEditor(settings: AppSettings) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     off.forEach { id ->
                         key(id) {
-                            QuickLine(width, true, { settings.quickSettings = settings.quickSettings + id }) {
+                            QuickLine(width, true, { onChosen(chosen + id) }) {
                                 Box(Modifier.fillMaxWidth().clip(frame).background(Am.Card).padding(vertical = 6.dp)) { Inert(quickLabel(id)) { QuickItem(id, settings, {}, {}) } }
                             }
                         }

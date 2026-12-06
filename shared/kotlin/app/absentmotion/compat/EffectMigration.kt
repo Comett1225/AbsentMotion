@@ -59,7 +59,14 @@ class EffectMigration(private val rules: Map<String, Rule>, private val catalog:
 
     class Turn(val quat: String, val spin: String, val to: List<String>, val inverse: Boolean = false, val sphere: Boolean = false)
 
-    class Rule(val to: String, val params: Map<String, List<Conversion?>>, val set: Map<String, String>, val onlyWith: String? = null, val turn: Turn? = null)
+    class Rule(
+        val to: String,
+        val params: Map<String, List<Conversion?>>,
+        val set: Map<String, String>,
+        val onlyWith: String? = null,
+        val turn: Turn? = null,
+        val prefer: List<Rule> = emptyList(),
+    )
 
     data class Result(val scene: Scene, val converted: Map<String, Int>, val dropped: Set<String>) {
         val changed: Boolean get() = converted.isNotEmpty()
@@ -77,8 +84,18 @@ class EffectMigration(private val rules: Map<String, Rule>, private val catalog:
             m["uri"]?.let { it to if (m["orientation"] in setOf("90", "270")) floatArrayOf(h, w) else floatArrayOf(w, h) }
         }.toMap()
         fun visit(node: XmlNode, dims: FloatArray, clipped: Boolean = false): XmlNode {
-            val rule = if (node.name == "effect") rules[node["id"]]?.takeIf { r -> r.onlyWith == null || node.children.any { c -> c.name == "property" && c["name"] == r.onlyWith } } else null
-            val own = rule?.let { catalog.definitions.firstOrNull { d -> d.key == it.to } }
+            val baseRule = if (node.name == "effect") rules[node["id"]] else null
+            val chosen = baseRule?.let { r ->
+                (r.prefer + r).firstNotNullOfOrNull { candidate ->
+                    if (candidate.onlyWith != null && node.children.none { c -> c.name == "property" && c["name"] == candidate.onlyWith }) {
+                        null
+                    } else {
+                        catalog.definitions.firstOrNull { d -> d.key == candidate.to }?.let { own -> candidate to own }
+                    }
+                }
+            }
+            val rule = chosen?.first
+            val own = chosen?.second
             val older = own != null && node["id"] == own.id
             if (rule != null && own != null && (!older || node.children.any { c -> c.name == "property" && own.params.none { it.id == c["name"] } && (rule.params.isEmpty() || c["name"] in rule.params) })) {
                 if (older) renamed = true else converted.merge("${node["id"]!!.substringAfterLast('.')} → ${own.name}", 1, Int::plus)
@@ -284,7 +301,16 @@ class EffectMigration(private val rules: Map<String, Rule>, private val catalog:
             made[p.id] ?: fixed.firstOrNull { it["name"] == p.id }
                 ?: if (!keep && p.missingDefault != p.default) XmlNode("property", mapOf("name" to p.id, "type" to p.type, "value" to p.default)) else null
         }
-        return effect.copy(attrs = effect.attrs + ("id" to own.id), children = ordered + others)
+        val attrs = buildMap {
+            putAll(effect.attrs)
+            put("id", own.id)
+            if (own.isAdded) {
+                put("name", own.name)
+                put("version", own.addedVersion.toString())
+                own.addedPack?.let { put("pack", it) }
+            }
+        }
+        return effect.copy(attrs = attrs, children = ordered + others)
     }
 
     private fun property(source: XmlNode, name: String, type: String, change: (String) -> String): XmlNode {
@@ -364,24 +390,28 @@ class EffectMigration(private val rules: Map<String, Rule>, private val catalog:
 
         fun parse(json: String, catalog: EffectCatalog): EffectMigration {
             val root = JSONObject(json)
-            val rules = root.keys().asSequence().associateWith { id ->
-                val rule = root.getJSONObject(id)
-                val params = rule.optJSONObject("params") ?: JSONObject()
-                val set = rule.optJSONObject("set") ?: JSONObject()
-                Rule(
-                    rule.getString("to"),
-                    params.keys().asSequence().associateWith { name ->
-                        when (val p = params.get(name)) {
-                            is JSONArray -> List(p.length()) { i -> p.optJSONObject(i)?.let(::conversion) }
-                            else -> listOf(conversion(p as JSONObject))
-                        }
-                    },
-                    set.keys().asSequence().associateWith { set.get(it).let { v -> if (v is Number) formatFloats(floatArrayOf(v.toFloat())) else v.toString() } },
-                    rule.optString("onlyWith").takeIf { it.isNotEmpty() },
-                    rule.optJSONObject("orientation")?.let { o -> Turn(o.getString("quat"), o.optString("euler"), o.getJSONArray("to").let { a -> List(a.length()) { a.getString(it) } }, o.optBoolean("inverse"), o.optBoolean("sphere")) },
-                )
-            }
+            val rules = root.keys().asSequence().associateWith { id -> parseRule(root.getJSONObject(id)) }
             return EffectMigration(rules, catalog)
+        }
+
+        private fun parseRule(rule: JSONObject): Rule {
+            val params = rule.optJSONObject("params") ?: JSONObject()
+            val set = rule.optJSONObject("set") ?: JSONObject()
+            val prefer = rule.optJSONArray("prefer")?.let { a -> List(a.length()) { i -> parseRule(a.getJSONObject(i)) } }
+                ?: rule.optJSONObject("prefer")?.let { listOf(parseRule(it)) } ?: emptyList()
+            return Rule(
+                rule.getString("to"),
+                params.keys().asSequence().associateWith { name ->
+                    when (val p = params.get(name)) {
+                        is JSONArray -> List(p.length()) { i -> p.optJSONObject(i)?.let(::conversion) }
+                        else -> listOf(conversion(p as JSONObject))
+                    }
+                },
+                set.keys().asSequence().associateWith { set.get(it).let { v -> if (v is Number) formatFloats(floatArrayOf(v.toFloat())) else v.toString() } },
+                rule.optString("onlyWith").takeIf { it.isNotEmpty() },
+                rule.optJSONObject("orientation")?.let { o -> Turn(o.getString("quat"), o.optString("euler"), o.getJSONArray("to").let { a -> List(a.length()) { a.getString(it) } }, o.optBoolean("inverse"), o.optBoolean("sphere")) },
+                prefer,
+            )
         }
 
         private fun conversion(json: JSONObject) = Conversion(

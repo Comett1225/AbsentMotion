@@ -40,7 +40,7 @@ class ToolDragTest {
                 val anchor = onNodeWithText(Strings.get(R.string.tools_customize_page))
                 val origin = anchor.fetchSemanticsNode().boundsInRoot.topLeft
                 anchor.performTouchInput { down(start - origin) }
-                mainClock.advanceTimeBy(100)
+                mainClock.advanceTimeBy(700)
                 for (step in 1..16) {
                     anchor.performTouchInput { moveTo(start + (end - start) * (step / 16f) - origin) }
                     mainClock.advanceTimeBy(32)

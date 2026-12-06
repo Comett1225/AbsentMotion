@@ -2997,6 +2997,7 @@
     <string name="settings_app_font">خط التطبيق</string>
     <string name="settings_home_picture">صورة الخلفية</string>
     <string name="settings_quick_customize">تخصيص الإعدادات السريعة</string>
+    <string name="quick_unsaved_title">‏هل تريد حفظ التغييرات في الإعدادات السريعة؟</string>
     <string name="accent_default">الافتراضي</string>
     <string name="accent_blue">أزرق</string>
     <string name="accent_green">أخضر</string>
@@ -3362,4 +3363,7 @@
     <string name="timing_change">تغيير</string>
     <string name="update_ios_body">قم بتنزيل ملف ‎.ipa‎ الجديد من absentmotion.com وثبّته بالطريقة نفسها التي ثبّتّ بها هذا الملف. مشاريعك باقية.</string>
     <string name="update_open_website">فتح الموقع</string>
+    <string name="crop_real_unavailable">يعمل الاقتصاص الفعلي فقط على طبقات الصور والفيديو.</string>
+    <string name="a11y_crop_page_effect">تأثير الاقتصاص</string>
+    <string name="a11y_crop_page_real">اقتصاص الصورة</string>
 </resources>

@@ -17,6 +17,7 @@ import app.absentmotion.i18n.txt
 import app.absentmotion.library.AppSettings
 import app.absentmotion.library.ProjectSaver
 import app.absentmotion.library.ProjectStore
+import app.absentmotion.model.CropBox
 import app.absentmotion.model.KeyScope
 import app.absentmotion.model.Layer
 import app.absentmotion.model.PropRef
@@ -371,6 +372,9 @@ class EditorState(
     var turner by mutableStateOf<((drag: Offset, twist: Float) -> Unit)?>(null)
 
     var cropAspect by mutableStateOf<Float?>(null)
+    var cropPage by mutableIntStateOf(0)
+    var realCropBox by mutableStateOf(CropBox())
+    internal var cropAddedScene: Scene? = null
 
     private var shownChange by mutableStateOf<((Scene) -> Scene)?>(null)
 

@@ -565,6 +565,15 @@ bool ParseLayer(const XmlNode& node, int fps, Layer* out) {
     }
     l.video = l.fillType == "media" && StrAttr(*n, "fillImage").empty() && !l.mediaUri.empty();
     l.mediaFillMode = StrAttr(*n, "mediaFillMode");
+    if (const auto crop = ParseValue(n->attr("mediaCrop")); crop.size() == 4) {
+        const float left = std::clamp(crop[0], 0.0f, 0.999f);
+        const float top = std::clamp(crop[1], 0.0f, 0.999f);
+        const float right = std::clamp(crop[2], left + 0.001f, 1.0f);
+        const float bottom = std::clamp(crop[3], top + 0.001f, 1.0f);
+        if (std::isfinite(left) && std::isfinite(top) && std::isfinite(right) && std::isfinite(bottom)) {
+            l.mediaCrop = {left, top, right, bottom};
+        }
+    }
     l.startTime = IntAttr(*n, "startTime", 0);
     l.endTime = std::max(l.startTime, IntAttr(*n, "endTime", 0));
     l.hidden = StrAttr(*n, "hidden") == "true";
@@ -805,11 +814,20 @@ SkMatrix LayerMatrix(const Layer& l, float t) {
     return m;
 }
 
-SkRect MediaRect(const Layer& layer, const SkRect& bounds, int width, int height) {
+SkRect MediaSourceRect(const Layer& layer, int width, int height) {
+    const float l = std::clamp(layer.mediaCrop.left, 0.0f, 1.0f);
+    const float t = std::clamp(layer.mediaCrop.top, 0.0f, 1.0f);
+    const float r = std::clamp(layer.mediaCrop.right, l, 1.0f);
+    const float b = std::clamp(layer.mediaCrop.bottom, t, 1.0f);
+    return SkRect::MakeLTRB(l * width, t * height, r * width, b * height);
+}
+
+SkRect MediaRect(const Layer& layer, const SkRect& bounds, float width, float height) {
     if (layer.mediaFillMode == "stretch") return bounds;
-    const float sx = bounds.width() / width, sy = bounds.height() / height;
+    const float w0 = std::max(width, 1e-3f), h0 = std::max(height, 1e-3f);
+    const float sx = bounds.width() / w0, sy = bounds.height() / h0;
     const float scale = layer.mediaFillMode == "fit" ? std::min(sx, sy) : std::max(sx, sy);
-    const float w = width * scale, h = height * scale;
+    const float w = w0 * scale, h = h0 * scale;
     return SkRect::MakeXYWH(bounds.centerX() - w / 2, bounds.centerY() - h / 2, w, h);
 }
 
@@ -838,7 +856,9 @@ void DrawMedia(SkCanvas* canvas, const Layer& layer, const SkPath& path, float o
     if (!image) return;
     const SkRect bounds = path.getBounds();
     if (bounds.isEmpty()) return;
-    const SkRect dst = MediaRect(layer, bounds, image->width(), image->height());
+    const SkRect src = MediaSourceRect(layer, image->width(), image->height());
+    if (src.isEmpty()) return;
+    const SkRect dst = MediaRect(layer, bounds, src.width(), src.height());
     const bool hard = layer.alight && path.isRect(nullptr);
     SkPaint paint;
     paint.setAntiAlias(!hard);
@@ -846,7 +866,7 @@ void DrawMedia(SkCanvas* canvas, const Layer& layer, const SkPath& path, float o
     SkMatrix steady;
     const bool steadied = Steadied(layer, t, dst, &steady);
     if (canvas->getTotalMatrix().hasPerspective()) {
-        SkMatrix local = SkMatrix::RectToRect(SkRect::MakeIWH(image->width(), image->height()), dst);
+        SkMatrix local = SkMatrix::RectToRect(src, dst);
         if (steadied) local.postConcat(steady);
         const SkPath frame = SkPath::Rect(dst).makeTransform(steadied ? steady : SkMatrix::I());
         SkPath shape = path;
@@ -858,9 +878,9 @@ void DrawMedia(SkCanvas* canvas, const Layer& layer, const SkPath& path, float o
     canvas->save();
     canvas->clipPath(path, !hard);
     if (steadied) canvas->concat(steady);
-    const float density = canvas->getTotalMatrix().getMinScale() * dst.width() / std::max(image->width(), 1);
+    const float density = canvas->getTotalMatrix().getMinScale() * dst.width() / std::max(src.width(), 1.0f);
     const bool minified = !layer.alight && density > 0 && density < 0.25f && (image->hasMipmaps() || !image->isTextureBacked());
-    canvas->drawImageRect(image, dst, minified ? SkSamplingOptions(SkFilterMode::kLinear, SkMipmapMode::kLinear) : SkSamplingOptions(SkFilterMode::kLinear), &paint);
+    canvas->drawImageRect(image, src, dst, minified ? SkSamplingOptions(SkFilterMode::kLinear, SkMipmapMode::kLinear) : SkSamplingOptions(SkFilterMode::kLinear), &paint, SkCanvas::kStrict_SrcRectConstraint);
     canvas->restore();
 }
 

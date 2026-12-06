@@ -397,7 +397,7 @@ private fun bake(times: List<Double>, probe: (Double) -> DoubleArray): List<Doub
     return xs.distinct().sorted()
 }
 
-private fun Scene.planFor(layer: Layer, kids: List<Layer>, edit: PivotEdit, seenMs: Int): Plan? {
+private fun Scene.planFor(layer: Layer, kids: List<Layer>, dx: Float, dy: Float, seenMs: Int): Plan? {
     val chain = chain(layer)
     val span = listOf(layer) + kids
     val lo = span.minOf { it.startTime }.toDouble()
@@ -407,25 +407,34 @@ private fun Scene.planFor(layer: Layer, kids: List<Layer>, edit: PivotEdit, seen
     val anchors = bake(times.map { it.coerceIn(lo, hi) }) { ms ->
         pull(layer, ms, BAKE_REACH, 0f).watched(kids.isNotEmpty(), path) + pull(layer, ms, 0f, BAKE_REACH).watched(kids.isNotEmpty(), path)
     }
-    val steady = if (anchors.isEmpty()) pull(layer, seenMs.toDouble(), edit.dx, edit.dy) else null
+    val steady = if (anchors.isEmpty()) pull(layer, seenMs.toDouble(), dx, dy) else null
     val memo = HashMap<Double, Pull>()
-    val raw = { ms: Double -> steady ?: memo.getOrPut(ms) { pull(layer, ms, edit.dx, edit.dy) } }
+    val raw = { ms: Double -> steady ?: memo.getOrPut(ms) { pull(layer, ms, dx, dy) } }
     if ((if (steady != null) listOf(steady) else anchors.map(raw)).any { p -> p.all.any { !it.isFinite() } }) return null
     return Plan(anchors) { ms -> raw(ms).let { Pull(it.own.finite(), it.child.finite(), it.world.finite()) } }
 }
 
 private fun DoubleArray.finite() = DoubleArray(size) { if (this[it].isFinite()) this[it] else 0.0 }
 
+private fun Scene.shiftOrigin(id: Long, dx: Float, dy: Float, seenMs: Int, hat: Hat?, change: (Layer) -> Layer): Scene {
+    val layer = layer(id) ?: return this
+    val changed = change(layer)
+    if (dx == 0f && dy == 0f) return update(id) { Layer(changed.node) }
+    val kids = layers.filter { it.id != id && it.node["parent"]?.toLongOrNull() == id }
+    val plan = planFor(layer, kids, dx, dy, seenMs) ?: return this
+    var next = update(id) { Layer(changed.withLocationShift(this, plan, hat, Pull::own, true).node) }
+    for (c in kids) next = next.update(c.id) { Layer(it.withLocationShift(this, plan, hat?.into(layer, it), Pull::child, false).node) }
+    return next
+}
+
+internal fun Scene.withOriginShifted(id: Long, dx: Float, dy: Float, seenMs: Int, change: (Layer) -> Layer): Scene =
+    shiftOrigin(id, dx, dy, seenMs, null, change)
+
 internal fun Scene.withPivotMoved(id: Long, timeMs: Int, x: Float, y: Float, seenMs: Int = timeMs): Scene {
     val layer = layer(id) ?: return this
     if (!x.isFinite() || !y.isFinite()) return this
     val edit = layer.at(timeMs, fps).withPivotKey(x.coerceIn(-PIVOT_LIMIT, PIVOT_LIMIT), y.coerceIn(-PIVOT_LIMIT, PIVOT_LIMIT)) ?: return this
-    if (edit.dx == 0f && edit.dy == 0f) return update(id) { Layer(edit.layer.node) }
-    val kids = layers.filter { it.id != id && it.node["parent"]?.toLongOrNull() == id }
-    val plan = planFor(layer, kids, edit, seenMs) ?: return this
-    var next = update(id) { Layer(edit.layer.withLocationShift(this, plan, edit.hat, Pull::own, true).node) }
-    for (c in kids) next = next.update(c.id) { Layer(it.withLocationShift(this, plan, edit.hat?.into(layer, it), Pull::child, false).node) }
-    return next
+    return shiftOrigin(id, edit.dx, edit.dy, seenMs, edit.hat) { Layer(edit.layer.node) }
 }
 
 fun EditorState.setPivot(x: Float, y: Float, key: Any? = null) {

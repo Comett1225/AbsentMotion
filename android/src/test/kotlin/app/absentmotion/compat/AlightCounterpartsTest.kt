@@ -1,6 +1,8 @@
 package app.absentmotion.compat
 
 import app.absentmotion.effects.EffectCatalog
+import app.absentmotion.effects.EffectDefinition
+import app.absentmotion.effects.EffectParam
 import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
 import org.junit.Assert.assertEquals
@@ -15,7 +17,7 @@ class AlightCounterpartsTest {
 
     private fun effects(node: XmlNode): List<XmlNode> = (if (node.name == "effect") listOf(node) else emptyList()) + node.children.flatMap(::effects)
 
-    private fun convert(id: String, props: String, half: String = "540.000000,540.000000"): XmlNode {
+    private fun convertWith(migration: EffectMigration, id: String, props: String, half: String = "540.000000,540.000000"): XmlNode {
         val xml = """<scene width="1080" height="1350" fps="30" totalTime="2000">
             <shape id="1" startTime="0" endTime="1999" fillType="color" s=".rect">
               <effect id="$id" locallyApplied="false">$props</effect>
@@ -23,6 +25,8 @@ class AlightCounterpartsTest {
             </shape></scene>"""
         return effects(migration.migrate(Scene.parse(xml)).scene.node).single()
     }
+
+    private fun convert(id: String, props: String, half: String = "540.000000,540.000000"): XmlNode = convertWith(migration, id, props, half)
 
     private fun f(name: String, value: Float) = """<property name="$name" type="float" value="$value" />"""
 
@@ -136,5 +140,100 @@ class AlightCounterpartsTest {
             assertEquals("#FF3366CC", e.value("light"))
             assertTrue(!e.has("height"))
         }
+    }
+
+    @Test fun tilesCropInAlightShrinksThePictureInsideEachTile() {
+        for ((input, expected) in listOf(0f to 0.005f, 0.25f to 0.25f, 0.5f to 0.5f, 1f to 1f)) {
+            val e = convert("com.alightcreative.effects.tile", f("scale", input))
+            assertEquals("absent.tiles", e["id"])
+            assertEquals(2f, e.number("sizing"), 1e-6f)
+            assertEquals(expected, e.number("zoom"), 1e-6f)
+        }
+    }
+
+    @Test fun contourGradientDefaultsToFullFill() {
+        val plain = convert("com.alightcreative.contourgrad", "")
+        assertEquals("absent.contourgradient", plain["id"])
+        assertEquals(1f, plain.number("fill"), 1e-6f)
+        assertEquals(0.25f, convert("com.alightcreative.contourgrad", f("fill", 0.25f)).number("fill"), 1e-6f)
+    }
+
+    @Test fun presetPackNoiseFadeVhsDistortAndLensBlurImportToBuiltInsWhenNotInstalled() {
+        val fade = convert("com.alightcreative.effects.noisefade", f("PROGRESS", 0.35f) + f("scale", 1.5f) +
+            """<property name="stretch" type="vec2" value="2.000000,0.500000" /><property name="position" type="vec2" value="12.000000,-8.000000" />""")
+        assertEquals("absent.blockdissolve", fade["id"])
+        assertEquals(0.35f, fade.number("strength"), 1e-4f)
+        assertEquals(30f, fade.number("blockSize"), 1e-3f)
+        assertEquals(0.1f, fade.number("fade"), 1e-4f)
+        assertEquals("2.000000,0.500000", fade.value("stretch"))
+        assertEquals("12.000000,-8.000000", fade.value("offset"))
+
+        val vhs = convert("com.alightcreative.effects.vhsdistort", f("progressa", 4f) + f("AMOUNT", 25f) + f("alpha", 1f))
+        assertEquals("absent.vhs", vhs["id"])
+        assertEquals(4f, vhs.number("seed"), 1e-4f)
+        assertEquals(10f, vhs.number("chroma"), 1e-3f)
+
+        val blur = convert("com.alightcreative.effects.lensblurobs", f("progressa", 0.5f) + f("ITERATIONS", 100f) + f("RADIUS", 1f))
+        assertEquals("absent.gaussianblur", blur["id"])
+        assertEquals(0.2f, blur.number("strength"), 1e-4f)
+    }
+
+    @Test fun presetPackNoiseFadeVhsDistortAndLensBlurPreferTojiMotionWhenInstalled() {
+        fun packEffect(key: String, name: String, version: Long, params: List<EffectParam>) = EffectDefinition(
+            id = "user.$key", key = key, name = name, category = "other", description = "", params = params,
+            sksl = "uniform shader image; half4 main(float2 coord) { return image.eval(coord); }",
+            addedVersion = version, addedPack = "toji-motion",
+        )
+        val installed = listOf(
+            packEffect("toji-motion.fade-noise", "Fade Noise", 2L, listOf(
+                EffectParam("PROGRESS", "Steps", "float", "0.500000", 0f, 1f),
+                EffectParam("scale", "Scale", "float", "1.000000", 0.1f, 50f),
+                EffectParam("angle", "Rotate", "angle", "0.000000", -3600f, 3600f),
+                EffectParam("position", "Offset", "point", "0.000000,0.000000"),
+                EffectParam("stretch", "Stretch", "point", "1.000000,1.000000", 0.01f, 10f),
+                EffectParam("alpha", "Alpha", "float", "1.000000", 0f, 1f),
+                EffectParam("hardness", "Hard/Brightness", "float", "1.000000", 1f, 3f),
+                EffectParam("blendMode_ix", "Blend Mode", "choice", "1.000000", 0f, 3f, 1f, options = listOf("NORMAL", "LAYER", "MULTIPLY", "SCREEN")),
+            )),
+            packEffect("toji-motion.glitch-vhs", "Glitch VHS", 2L, listOf(
+                EffectParam("progressa", "Evolution", "float", "1.000000", 0f, 100f),
+                EffectParam("AMOUNT", "Strength", "float", "10.000000", 5f, 50f),
+                EffectParam("alpha", "Alpha", "float", "1.000000", 0f, 1f),
+            )),
+            packEffect("toji-motion.bcc-lensblur", "BCC Lensblur", 1L, listOf(
+                EffectParam("ITERATIONS", "Iterations", "float", "100.000000", 10f, 200f),
+                EffectParam("progressa", "Strength", "float", "0.000000", 0f, 5f),
+                EffectParam("RADIUS", "Radius", "float", "1.000000", 1f, 30f),
+                EffectParam("bright", "Brightness", "float", "1.000000", 1f, 3f),
+                EffectParam("alpha", "Alpha", "float", "1.000000", 0f, 1f),
+                EffectParam("blendMode", "Blend Mode", "choice", "0.000000", 0f, 2f, 1f, options = listOf("NORMAL", "MULTIPLY", "SCREEN")),
+            )),
+        )
+        val withPack = EffectMigration.parse(File(pack, "foreign.json").readText(), catalog.copy(definitions = catalog.definitions + installed))
+
+        val fade = convertWith(withPack, "com.alightcreative.effects.noisefade", f("PROGRESS", 0.35f) + f("scale", 2.5f) +
+            """<property name="blendMode" type="int" value="2" />""")
+        assertEquals("user.toji-motion.fade-noise", fade["id"])
+        assertEquals("toji-motion", fade["pack"])
+        assertEquals("2", fade["version"])
+        assertEquals(0.35f, fade.number("PROGRESS"), 1e-4f)
+        assertEquals(2.5f, fade.number("scale"), 1e-4f)
+        assertEquals(3f, fade.number("blendMode_ix"), 0f)
+
+        val vhs = convertWith(withPack, "com.alightcreative.effects.vhsdistort", f("progressa", 4f) + f("AMOUNT", 25f) + f("alpha", 0.8f))
+        assertEquals("user.toji-motion.glitch-vhs", vhs["id"])
+        assertEquals("toji-motion", vhs["pack"])
+        assertEquals(4f, vhs.number("progressa"), 1e-4f)
+        assertEquals(25f, vhs.number("AMOUNT"), 1e-4f)
+        assertEquals(0.8f, vhs.number("alpha"), 1e-4f)
+
+        val blur = convertWith(withPack, "com.alightcreative.effects.lensblurobs", f("progressa", 0.5f) + f("ITERATIONS", 150f) + f("RADIUS", 3f) +
+            """<property name="blendMode" type="int" value="1" />""")
+        assertEquals("user.toji-motion.bcc-lensblur", blur["id"])
+        assertEquals("toji-motion", blur["pack"])
+        assertEquals(0.5f, blur.number("progressa"), 1e-4f)
+        assertEquals(150f, blur.number("ITERATIONS"), 1e-4f)
+        assertEquals(3f, blur.number("RADIUS"), 1e-4f)
+        assertEquals(1f, blur.number("blendMode"), 0f)
     }
 }

@@ -67,6 +67,10 @@ JNIEXPORT jstring JNICALL JNI_FN(nativeVulkanDevice)(JNIEnv* env, jclass) {
     return line.empty() ? nullptr : env->NewStringUTF(line.c_str());
 }
 
+JNIEXPORT jlong JNICALL JNI_FN(nativeWorked)(JNIEnv*, jclass) {
+    return (jlong)am::LayerWork();
+}
+
 JNIEXPORT void JNICALL JNI_FN(nativeDestroy)(JNIEnv*, jclass, jlong engine) {
     delete engineOf(engine);
 }

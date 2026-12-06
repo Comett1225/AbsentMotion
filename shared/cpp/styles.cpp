@@ -1,3 +1,4 @@
+#include <atomic>
 #include "platform_log.h"
 
 #include <algorithm>
@@ -47,6 +48,12 @@ namespace am {
 static bool ContentRect(const Layer& l, double timeMs, const SkMatrix& matrix, SkRect* out, bool drawn, bool cropped, size_t before);
 
 thread_local const std::function<void()>* gBreak = nullptr;
+static std::atomic<int64_t> gWork{0};
+
+static void Pulse() {
+    gWork.fetch_add(1, std::memory_order_relaxed);
+    if (gBreak) (*gBreak)();
+}
 
 namespace {
 
@@ -1718,7 +1725,7 @@ void DrawShuttered(SkCanvas* canvas, const std::vector<Layer>& siblings, const L
             canvas->restore();
             DrawOne(canvas, siblings, l, when, pictures, own);
             canvas->restore();
-            if (gBreak) (*gBreak)();
+            Pulse();
             i += same;
         }
         canvas->restore();
@@ -1740,7 +1747,7 @@ void DrawShuttered(SkCanvas* canvas, const std::vector<Layer>& siblings, const L
             canvas->saveLayer(nullptr, &add);
             DrawOne(canvas, siblings, l, when, pictures, sample);
             canvas->restore();
-            if (gBreak) (*gBreak)();
+            Pulse();
             i += same;
         }
         canvas->restore();
@@ -1775,7 +1782,7 @@ void DrawShuttered(SkCanvas* canvas, const std::vector<Layer>& siblings, const L
         canvas->saveLayer(bounded ? &spread : nullptr, &add);
         PlayInDevice(canvas, r.picture.get());
         canvas->restore();
-        if (gBreak) (*gBreak)();
+        Pulse();
     }
     canvas->restore();
 }
@@ -1850,7 +1857,10 @@ void DrawOne(SkCanvas* canvas, const std::vector<Layer>& siblings, const Layer& 
         const bool inward = shrink < 1;
         float gain = 1;
         if (const sk_sp<SkImage> shown = trails && l.fillType == "media" ? pictures(l.mediaUri, l.id) : nullptr) {
-            gain = SkMatrix::Concat(canvas->getTotalMatrix(), placed).getMaxScale() * std::max(bounds.width() / shown->width(), bounds.height() / shown->height());
+            const SkRect src = MediaSourceRect(l, shown->width(), shown->height());
+            const float w = src.isEmpty() ? (float)shown->width() : src.width();
+            const float h = src.isEmpty() ? (float)shown->height() : src.height();
+            gain = SkMatrix::Concat(canvas->getTotalMatrix(), placed).getMaxScale() * std::max(bounds.width() / w, bounds.height() / h);
         }
         if (inward) DrawOne(canvas, siblings, l, timeMs, pictures, plain);
         const int n = (int)matrices.size();
@@ -1876,7 +1886,7 @@ void DrawOne(SkCanvas* canvas, const std::vector<Layer>& siblings, const Layer& 
                 DrawOne(canvas, siblings, l, at, pictures, plain);
             }
             canvas->restore();
-            if (gBreak) (*gBreak)();
+            Pulse();
         }
         if (!inward) DrawOne(canvas, siblings, l, timeMs, pictures, plain);
         if (grouped) canvas->restore();
@@ -1911,7 +1921,7 @@ void DrawOne(SkCanvas* canvas, const std::vector<Layer>& siblings, const Layer& 
             canvas->translate(early.fX, early.fY);
             DrawOne(canvas, siblings, l, at, pictures, faded);
             canvas->restore();
-            if (gBreak) (*gBreak)();
+            Pulse();
         };
         if (!echo.atop) for (int i = echo.count; i >= 1; i--) past(i);
         DrawOne(canvas, siblings, l, timeMs, pictures, plain);
@@ -1996,6 +2006,8 @@ void DrawOne(SkCanvas* canvas, const std::vector<Layer>& siblings, const Layer& 
 }
 
 void SetLayerBreak(const std::function<void()>* each) { gBreak = each; }
+
+int64_t LayerWork() { return gWork.load(std::memory_order_relaxed); }
 
 bool ParticleEffect(const std::string& id) { return id == kParticles; }
 
@@ -2143,11 +2155,12 @@ static bool Contains(const std::vector<Layer>& siblings, const Layer& l, double 
 
 static bool CutoutContains(const Layer& l, float t, const SkPath& path, const SkImage& mask, SkPoint local, float scale) {
     SkPixmap pixels;
-    const SkRect dst = MediaRect(l, path.getBounds(), mask.width(), mask.height());
-    if (dst.isEmpty() || !mask.peekPixels(&pixels)) return path.contains(local.fX, local.fY);
+    const SkRect src = MediaSourceRect(l, mask.width(), mask.height());
+    const SkRect dst = MediaRect(l, path.getBounds(), src.width(), src.height());
+    if (dst.isEmpty() || src.isEmpty() || !mask.peekPixels(&pixels)) return path.contains(local.fX, local.fY);
     auto seen = [&](SkPoint q) {
-        const int x = (int)std::floor((q.fX - dst.left()) / dst.width() * pixels.width());
-        const int y = (int)std::floor((q.fY - dst.top()) / dst.height() * pixels.height());
+        const int x = (int)std::floor(src.left() + (q.fX - dst.left()) / dst.width() * src.width());
+        const int y = (int)std::floor(src.top() + (q.fY - dst.top()) / dst.height() * src.height());
         return x >= 0 && y >= 0 && x < pixels.width() && y < pixels.height() && path.contains(q.fX, q.fY) && pixels.getAlphaf(x, y) >= 0.5f;
     };
     if (seen(local)) return true;
@@ -2484,7 +2497,7 @@ void DrawList(SkCanvas* canvas, const std::vector<Layer>& listed, int width, int
         const Layer& base = layers[i];
         if (end == i + 1) {
             DrawOne(canvas, layers, base, timeMs, pictures, Override());
-            if (top && gBreak && EffectsApply(layers, base)) (*gBreak)();
+            if (top && EffectsApply(layers, base)) Pulse();
             return;
         }
         if (!base.activeAt(timeMs)) return;
@@ -2548,7 +2561,7 @@ void DrawList(SkCanvas* canvas, const std::vector<Layer>& listed, int width, int
             if (idle) continue;
             if (end == i + 1 && Mixable(layers, l, timeMs)) {
                 Collect(canvas, layers, l, timeMs, pictures, &pass);
-                if (gBreak && EffectsApply(layers, l)) (*gBreak)();
+                if (EffectsApply(layers, l)) Pulse();
             } else {
                 depth::Flat flat;
                 SeenFlat(l, timeMs, &flat);

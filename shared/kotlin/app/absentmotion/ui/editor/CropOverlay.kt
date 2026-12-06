@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import app.absentmotion.R
 import app.absentmotion.editor.EditorPanel
 import app.absentmotion.editor.EditorState
+import app.absentmotion.editor.activeCropBox
 import app.absentmotion.model.CropBox
 import app.absentmotion.model.Layer
 import app.absentmotion.model.cropBox
@@ -90,7 +91,7 @@ private class CropViewMemory(var before: CanvasView? = null, var fitted: Any? = 
 @Composable
 internal fun CropAutoView(state: EditorState, quad: FloatArray?, size: IntSize, reserve: Float, touching: Boolean) {
     val active = state.livePanel == EditorPanel.Crop && state.drawing == null
-    val box = if (active) state.selected?.takeIf { it.cropIndex >= 0 }?.cropBox() else null
+    val box = if (active) state.activeCropBox(state.selected) else null
     val memory = remember { CropViewMemory() }
     val corners = if (box != null && quad != null) cropCorners(List(4) { Offset(quad[2 * it], quad[2 * it + 1]) }, box) else null
     LaunchedEffect(active, corners, size, reserve, touching) {
@@ -128,9 +129,8 @@ internal fun CropAutoView(state: EditorState, quad: FloatArray?, size: IntSize, 
 internal fun CropOverlay(state: EditorState, quad: FloatArray?, scale: Float, origin: Offset) {
     if (state.panel != EditorPanel.Crop || quad == null) return
     val layer = state.selected ?: return
-    if (layer.cropIndex < 0) return
+    val box = state.activeCropBox(layer) ?: return
     val q = List(4) { Offset(quad[2 * it], quad[2 * it + 1]) * scale + origin }
-    val box = layer.cropBox()
     val description = stringResource(R.string.a11y_crop_area)
     Canvas(Modifier.fillMaxSize().clipToBounds().semantics { contentDescription = description }) {
         val c = cropCorners(q, box)

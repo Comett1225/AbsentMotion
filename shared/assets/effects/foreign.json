@@ -6778,7 +6778,7 @@
    "blur": 42.5,
    "color1": "#fffae965",
    "color2": "#fff16b52",
-   "fill": 0
+   "fill": 1
   }
  },
  "com.alightcreative.effects.streaks": {
@@ -13833,6 +13833,295 @@
     "rotY",
     "rotZ"
    ]
+  }
+ },
+ "com.alightcreative.effects.noisefade": {
+  "to": "blockdissolve",
+  "params": {
+   "PROGRESS": {
+    "to": "strength",
+    "min": 0,
+    "max": 1,
+    "absent": "0.5"
+   },
+   "progress": {
+    "to": "strength",
+    "min": 0,
+    "max": 1
+   },
+   "scale": {
+    "to": "blockSize",
+    "scale": 20,
+    "min": 1,
+    "max": 500,
+    "absent": "1"
+   },
+   "stretch": {
+    "to": "stretch",
+    "min": 0.01,
+    "max": 10
+   },
+   "position": {
+    "to": "offset",
+    "min": -5000,
+    "max": 5000
+   },
+   "angle": {
+    "neutral": "0"
+   },
+   "alpha": {
+    "neutral": "1"
+   },
+   "hardness": {
+    "neutral": "1"
+   },
+   "blendMode": {
+    "neutral": "3"
+   },
+   "iter": {
+    "neutral": "1"
+   }
+  },
+  "set": {
+   "fade": 0.1
+  },
+  "prefer": {
+   "to": "toji-motion.fade-noise",
+   "params": {
+    "PROGRESS": {
+     "to": "PROGRESS",
+     "min": 0,
+     "max": 1
+    },
+    "scale": {
+     "to": "scale",
+     "min": 0.1,
+     "max": 50
+    },
+    "angle": {
+     "to": "angle"
+    },
+    "position": {
+     "to": "position"
+    },
+    "stretch": {
+     "to": "stretch",
+     "min": 0.01,
+     "max": 10
+    },
+    "alpha": {
+     "to": "alpha",
+     "min": 0,
+     "max": 1
+    },
+    "hardness": {
+     "to": "hardness",
+     "min": 1,
+     "max": 3
+    },
+    "blendMode": {
+     "to": "blendMode_ix",
+     "values": {
+      "0": 0,
+      "3": 1,
+      "1": 2,
+      "2": 3
+     }
+    },
+    "iter": {
+     "neutral": "1"
+    }
+   }
+  }
+ },
+ "com.alightcreative.effects.vhsdistort": {
+  "to": "vhs",
+  "params": {
+   "progressa": {
+    "to": "seed",
+    "min": 0,
+    "max": 1000
+   },
+   "progress": {
+    "to": "seed",
+    "min": 0,
+    "max": 1000
+   },
+   "evolution": {
+    "to": "seed",
+    "min": 0,
+    "max": 1000
+   },
+   "seed": {
+    "to": "seed",
+    "min": 0,
+    "max": 1000
+   },
+   "AMOUNT": {
+    "to": "chroma",
+    "scale": 0.4,
+    "min": 0,
+    "max": 40
+   },
+   "strength": {
+    "to": "wobble",
+    "scale": 3,
+    "min": 0,
+    "max": 20
+   },
+   "intensity": {
+    "to": "wobble",
+    "scale": 3,
+    "min": 0,
+    "max": 20
+   },
+   "amount": {
+    "to": "wobble",
+    "scale": 3,
+    "min": 0,
+    "max": 20
+   },
+   "chroma": {
+    "to": "chroma",
+    "min": 0,
+    "max": 40
+   },
+   "noise": {
+    "to": "noise",
+    "min": 0,
+    "max": 1
+   },
+   "scanlines": {
+    "to": "scanlines",
+    "min": 0,
+    "max": 1
+   },
+   "tracking": {
+    "to": "tracking",
+    "min": 0,
+    "max": 1
+   },
+   "wobble": {
+    "to": "wobble",
+    "min": 0,
+    "max": 20
+   },
+   "alpha": {
+    "neutral": "1"
+   }
+  },
+  "prefer": {
+   "to": "toji-motion.glitch-vhs",
+   "params": {
+    "progressa": {
+     "to": "progressa",
+     "min": 0,
+     "max": 100
+    },
+    "progress": {
+     "to": "progressa",
+     "min": 0,
+     "max": 100
+    },
+    "evolution": {
+     "to": "progressa",
+     "min": 0,
+     "max": 100
+    },
+    "AMOUNT": {
+     "to": "AMOUNT",
+     "min": 5,
+     "max": 50
+    },
+    "amount": {
+     "to": "AMOUNT",
+     "scale": 20,
+     "min": 5,
+     "max": 50
+    },
+    "strength": {
+     "to": "AMOUNT",
+     "scale": 20,
+     "min": 5,
+     "max": 50
+    },
+    "alpha": {
+     "to": "alpha",
+     "min": 0,
+     "max": 1
+    }
+   }
+  }
+ },
+ "com.alightcreative.effects.lensblurobs": {
+  "to": "gaussianblur",
+  "params": {
+   "progressa": {
+    "to": "strength",
+    "scale": 0.4,
+    "min": 0,
+    "max": 1,
+    "absent": "0"
+   },
+   "strength": {
+    "to": "strength",
+    "scale": 0.4,
+    "min": 0,
+    "max": 1
+   },
+   "ITERATIONS": {
+    "neutral": "100"
+   },
+   "RADIUS": {
+    "neutral": "1"
+   },
+   "bright": {
+    "neutral": "1"
+   },
+   "alpha": {
+    "neutral": "1"
+   },
+   "blendMode": {
+    "neutral": "0"
+   }
+  },
+  "prefer": {
+   "to": "toji-motion.bcc-lensblur",
+   "params": {
+    "ITERATIONS": {
+     "to": "ITERATIONS",
+     "min": 10,
+     "max": 200
+    },
+    "progressa": {
+     "to": "progressa",
+     "min": 0,
+     "max": 5
+    },
+    "RADIUS": {
+     "to": "RADIUS",
+     "min": 1,
+     "max": 30
+    },
+    "bright": {
+     "to": "bright",
+     "min": 1,
+     "max": 3
+    },
+    "alpha": {
+     "to": "alpha",
+     "min": 0,
+     "max": 1
+    },
+    "blendMode": {
+     "to": "blendMode",
+     "values": {
+      "0": 0,
+      "1": 1,
+      "2": 2
+     }
+    }
+   }
   }
  }
 }

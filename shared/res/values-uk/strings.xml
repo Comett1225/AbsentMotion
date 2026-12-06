@@ -2925,6 +2925,7 @@
     <string name="settings_app_font">Шрифт застосунку</string>
     <string name="settings_home_picture">Фонове зображення</string>
     <string name="settings_quick_customize">Змінити швидкі налаштування</string>
+    <string name="quick_unsaved_title">Зберегти зміни в швидких налаштуваннях?</string>
     <string name="accent_default">Типовий</string>
     <string name="accent_blue">Синій</string>
     <string name="accent_green">Зелений</string>
@@ -3276,4 +3277,7 @@
     <string name="timing_change">Зміна</string>
     <string name="update_ios_body">Завантажте новий .ipa з absentmotion.com і встановіть його так само, як ви встановлювали цей. Ваші проєкти залишаться.</string>
     <string name="update_open_website">Відкрити сайт</string>
+    <string name="crop_real_unavailable">Справжнє обрізання працює лише для шарів зображень і відео.</string>
+    <string name="a11y_crop_page_effect">Ефект обрізання</string>
+    <string name="a11y_crop_page_real">Обрізати зображення</string>
 </resources>

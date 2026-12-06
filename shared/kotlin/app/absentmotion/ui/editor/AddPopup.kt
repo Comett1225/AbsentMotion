@@ -1,5 +1,9 @@
 package app.absentmotion.ui.editor
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.input.pointer.pointerInput
+
 import app.absentmotion.platform.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
@@ -345,5 +349,48 @@ internal class AtLeastTwo(private val cell: Dp) : GridCells {
         val count = maxOf(2, (availableSize + spacing) / (cell.roundToPx() + spacing).coerceAtLeast(1))
         val total = availableSize - spacing * (count - 1)
         return List(count) { total / count + if (it < total % count) 1 else 0 }
+    }
+}
+
+@Composable
+internal fun ProjectToolsPreview(tools: List<String>, modifier: Modifier = Modifier) {
+    val userTools = app.absentmotion.ui.home.rememberUserTools().filter { "editor" in it.manifest.where && it.usable }
+    val tiles: List<Pair<ImageVector, String>> = tools.map { app.absentmotion.ui.home.toolInfo(it).let { t -> t.icon to stringResource(t.title) } } +
+        userTools.map { (app.absentmotion.ui.home.toolLogo(it) ?: app.absentmotion.ui.home.HomeIcons.ToolsTab) to it.manifest.name }
+    val label = stringResource(R.string.add_tab_tools)
+    Box(modifier.clearAndSetSemantics { contentDescription = label }) {
+        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(PopupBar)) {
+            Column(Modifier.weight(1f)) {
+                androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().height(58.dp).clipToBounds()) {
+                    val tabWidth = minOf(64.dp, (maxWidth - 6.dp) / (Tabs.size - 1))
+                    Row(Modifier.fillMaxHeight().horizontalScroll(androidx.compose.foundation.rememberScrollState(Int.MAX_VALUE), enabled = false).padding(start = 6.dp)) {
+                        Tabs.forEachIndexed { i, tab -> TabButton(tab, active = i == Tabs.lastIndex, enabled = true, Modifier.width(tabWidth)) {} }
+                    }
+                }
+                androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().background(Am.Panel).padding(bottom = 8.dp)) {
+                    val columns = maxOf(1, (maxWidth / 80.dp).toInt())
+                    Column {
+                        tiles.chunked(columns).forEach { row ->
+                            Row(Modifier.fillMaxWidth()) {
+                                row.forEach { (icon, title) ->
+                                    Column(Modifier.weight(1f).height(96.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                                        Icon(icon, null, Modifier.size(28.dp), tint = Am.OnDark)
+                                        Text(title, Modifier.padding(top = 6.dp, start = 4.dp, end = 4.dp), color = Am.OnDark, fontSize = 12.sp, lineHeight = 14.sp, textAlign = TextAlign.Center, maxLines = 3)
+                                    }
+                                }
+                                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                            }
+                        }
+                    }
+                }
+            }
+            Column(Modifier.width(SideRailWidth)) {
+                QuickItem(R.string.add_quick_freehand_brush, ChromeIcons.Freehand, height = 61.dp, iconTop = 7.dp, labelTop = 35.dp) {}
+                QuickItem(R.string.add_quick_pen_tool, ChromeIcons.VectorDrawing, height = 61.dp, iconTop = 6.5.dp, labelTop = 35.dp) {}
+                QuickItem(R.string.add_quick_text, ChromeIcons.TextTool, height = 48.dp, iconTop = 4.dp, labelTop = 31.dp) {}
+                QuickItem(R.string.add_quick_captions, ChromeIcons.Captions, height = 48.dp, iconTop = 4.dp, labelTop = 31.dp) {}
+            }
+        }
+        Box(Modifier.matchParentSize().pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } })
     }
 }

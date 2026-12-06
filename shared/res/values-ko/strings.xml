@@ -2817,6 +2817,7 @@
     <string name="settings_app_font">앱 글꼴</string>
     <string name="settings_home_picture">배경 사진</string>
     <string name="settings_quick_customize">빠른 설정 사용자 설정</string>
+    <string name="quick_unsaved_title">빠른 설정 변경 사항을 저장하시겠습니까?</string>
     <string name="accent_default">기본</string>
     <string name="accent_blue">파랑</string>
     <string name="accent_green">초록</string>
@@ -3147,4 +3148,7 @@
     <string name="timing_change">변화</string>
     <string name="update_ios_body">absentmotion.com에서 새 .ipa를 다운로드하고 이번에 설치한 것과 같은 방법으로 설치하세요. 프로젝트는 그대로 유지됩니다.</string>
     <string name="update_open_website">웹사이트 열기</string>
+    <string name="crop_real_unavailable">실제 자르기는 이미지 및 동영상 레이어에서만 작동합니다.</string>
+    <string name="a11y_crop_page_effect">자르기 효과</string>
+    <string name="a11y_crop_page_real">이미지 자르기</string>
 </resources>

@@ -155,12 +155,17 @@ struct Sight {
     std::vector<depth::Cut> cuts;
 };
 
+struct MediaCrop {
+    float left = 0, top = 0, right = 1, bottom = 1;
+};
+
 struct Layer {
     int64_t id = 0;
     int64_t noiseId = 0;
     std::string kind;
     std::string label, shape, fillType, outlineShape;
     std::string mediaUri, mediaFillMode;
+    MediaCrop mediaCrop;
     int startTime = 0, endTime = 0;
     bool hidden = false, video = false, force3d = false, mixPieces = true, alight = false;
     Anim location, pivot, scale, rotation, skew, opacity, fillColor, tilt;
@@ -356,7 +361,8 @@ SkPath StrokePath(const Layer& layer, const SkPath& path, float t);
 SkPath OutlineAt(const Layer& layer, float t);
 SkMatrix LayerMatrix(const Layer& layer, float t);
 
-SkRect MediaRect(const Layer& layer, const SkRect& bounds, int width, int height);
+SkRect MediaSourceRect(const Layer& layer, int width, int height);
+SkRect MediaRect(const Layer& layer, const SkRect& bounds, float width, float height);
 void DrawMedia(SkCanvas* canvas, const Layer& layer, const SkPath& path, float opacity,
                const MediaPictures& pictures, float t = -1);
 
@@ -407,6 +413,7 @@ private:
     const Scene* fPrevious;
 };
 void SetLayerBreak(const std::function<void()>* each);
+int64_t LayerWork();
 void NoteOrientedEffect(const std::string& id, bool oriented = true);
 bool WorldView();
 bool InsideGroup();

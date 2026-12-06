@@ -2,6 +2,8 @@ package app.absentmotion.model
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -114,5 +116,23 @@ class CropTest {
         assertEquals(0f, box.dragged(7, 0.1f, 0f).left, 1e-4f)
         assertEquals(0f, box.dragged(4, 0f, 0.1f).top, 1e-4f)
         assertEquals(0f, box.dragged(0, 0.1f, 0.1f).left, 1e-4f)
+    }
+
+    @Test fun realCropRoundTripsThroughXml() {
+        val raw = """<scene width="400" height="400" fps="30"><shape id="1" startTime="0" endTime="1000" fillType="media" fillImage="pic" s=".rect"><property name="size" type="vec2" value="100,80" /></shape></scene>"""
+        val layer = Scene.parse(raw).layer(1)!!
+        assertNull(layer.mediaCrop)
+        val first = layer.withMediaCrop(MediaCrop(0.1f, 0.2f, 0.9f, 0.8f))
+        val second = first.withMediaCrop(first.mediaCrop!!.cropped(CropBox(0.25f, 0f, 0.25f, 0.5f)))
+        val reloaded = Scene.parse(Scene.parse(raw).update(1) { second }.toXml()).layer(1)!!
+        val crop = reloaded.mediaCrop
+        assertNotNull(crop)
+        assertEquals(0.3f, crop!!.left, 1e-4f)
+        assertEquals(0.2f, crop.top, 1e-4f)
+        assertEquals(0.7f, crop.right, 1e-4f)
+        assertEquals(0.5f, crop.bottom, 1e-4f)
+        val cleared = Scene.parse(Scene.parse(raw).update(1) { reloaded.withMediaCrop(null) }.toXml()).layer(1)!!
+        assertNull(cleared.mediaCrop)
+        assertNull(cleared.node["mediaCrop"])
     }
 }

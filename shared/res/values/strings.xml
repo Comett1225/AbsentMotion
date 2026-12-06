@@ -2472,6 +2472,9 @@
     <string name="crop_reset">Reset</string>
     <string name="a11y_crop_ratio">Aspect ratio %1$s</string>
     <string name="a11y_crop_area">Crop area. Drag a corner or an edge to crop, or drag inside to move the crop.</string>
+    <string name="crop_real_unavailable">Real crop works only on image and video layers.</string>
+    <string name="a11y_crop_page_effect">Crop effect</string>
+    <string name="a11y_crop_page_real">Crop picture</string>
     <string name="effect_palette_presets">Presets</string>
     <string name="effect_palette_import">Import</string>
     <plurals name="effect_palette_colors">
@@ -2887,6 +2890,7 @@
     <string name="settings_app_font">App font</string>
     <string name="settings_home_picture">Background picture</string>
     <string name="settings_quick_customize">Customize quick settings</string>
+    <string name="quick_unsaved_title">Save the changes to quick settings?</string>
     <string name="accent_default">Default</string>
     <string name="accent_blue">Blue</string>
     <string name="accent_green">Green</string>

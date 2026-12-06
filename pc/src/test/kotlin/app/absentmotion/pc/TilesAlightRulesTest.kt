@@ -77,4 +77,19 @@ class TilesAlightRulesTest {
         val dark = (0 until 1280 step 4).sumOf { y -> (0 until 720 step 4).count { x -> image.getRGB(x, y).let { p -> maxOf(p shr 16 and 255, p shr 8 and 255, p and 255) < 12 } } }
         assertTrue("dark samples: $dark", dark < 600)
     }
+
+    @Test fun cropInsideTilesShrinksTheImageAtHalfAndQuarter() {
+        fun inside(zoom: Float) =
+            """<effect id="absent.tiles" hidden="false"><property name="zoom" type="float" value="$zoom"/><property name="sizing" type="float" value="2"/></effect>"""
+        fun blue(image: BufferedImage, x: Int, y: Int) = image.getRGB(x, y) and 255
+        val full = render(layer("""<location value="360,640,0"/>""", inside(1f)))
+        assertTrue(blue(full, 260, 640) > 100)
+        assertTrue(blue(full, 360, 640) > 100)
+        val half = render(layer("""<location value="360,640,0"/>""", inside(0.5f)))
+        assertTrue(blue(half, 360, 640) > 100)
+        assertTrue(blue(half, 260, 640) < 12)
+        val quarter = render(layer("""<location value="360,640,0"/>""", inside(0.25f)))
+        assertTrue(blue(quarter, 360, 640) > 100)
+        assertTrue(blue(quarter, 310, 640) < 12)
+    }
 }

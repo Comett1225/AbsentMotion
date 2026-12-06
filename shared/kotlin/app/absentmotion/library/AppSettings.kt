@@ -49,11 +49,13 @@ class AppSettings(private val context: Context) {
     private var accentState by mutableStateOf(prefs.getString("accent", null)?.toLongOrNull(16)?.toInt())
     private var uiFontState by mutableStateOf(prefs.getString("uiFont", null))
 
+    private fun show(palette: app.absentmotion.ui.theme.Palette) = androidx.compose.runtime.snapshots.Snapshot.global { Am.palette = palette }
+
     private fun look(accent: Int? = accentState) = Accents.apply(Themes.palette(context, themeState, systemDarkState), accent)
 
     init {
         if (!prefs.contains("theme")) prefs.edit().putString("theme", themeState).apply()
-        Am.palette = look()
+        show(look())
     }
 
     var accent: Int?
@@ -61,12 +63,12 @@ class AppSettings(private val context: Context) {
         set(value) {
             accentState = value
             prefs.edit().putString("accent", value?.let(Integer::toHexString)).apply()
-            Am.palette = look()
+            show(look())
         }
 
-    fun showAccent(value: Int) { Am.palette = look(value) }
+    fun showAccent(value: Int) { show(look(value)) }
 
-    fun restoreLook() { Am.palette = look() }
+    fun restoreLook() { show(look()) }
 
     val themeAccent: androidx.compose.ui.graphics.Color get() = Themes.palette(context, themeState, systemDarkState).HomeAccent
 
@@ -351,14 +353,14 @@ class AppSettings(private val context: Context) {
             themeState = value
             prefs.edit().putString("theme", value).apply()
             if (value == Themes.SYSTEM) systemDarkState = app.absentmotion.platform.systemDark(context)
-            Am.palette = look()
+            show(look())
         }
 
     var systemDark: Boolean
         get() = systemDarkState
         set(value) {
             systemDarkState = value
-            if (themeState == Themes.SYSTEM) Am.palette = look()
+            if (themeState == Themes.SYSTEM) show(look())
         }
 
     val themes: List<Pair<String, UiText>>

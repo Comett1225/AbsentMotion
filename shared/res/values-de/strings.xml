@@ -2853,6 +2853,7 @@
     <string name="settings_app_font">App-Schriftart</string>
     <string name="settings_home_picture">Hintergrundbild</string>
     <string name="settings_quick_customize">Schnelleinstellungen anpassen</string>
+    <string name="quick_unsaved_title">Änderungen an den Schnelleinstellungen speichern?</string>
     <string name="accent_default">Standard</string>
     <string name="accent_blue">Blau</string>
     <string name="accent_green">Grün</string>
@@ -3190,4 +3191,7 @@
     <string name="timing_change">Änderung</string>
     <string name="update_ios_body">Lade die neue .ipa von absentmotion.com herunter und installiere sie auf dieselbe Weise wie diese. Deine Projekte bleiben erhalten.</string>
     <string name="update_open_website">Website öffnen</string>
+    <string name="crop_real_unavailable">Echtes Zuschneiden funktioniert nur bei Bild- und Videoebenen.</string>
+    <string name="a11y_crop_page_effect">Zuschneiden-Effekt</string>
+    <string name="a11y_crop_page_real">Bild zuschneiden</string>
 </resources>

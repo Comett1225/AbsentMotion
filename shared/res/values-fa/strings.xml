@@ -2853,6 +2853,7 @@
     <string name="settings_app_font">فونت برنامه</string>
     <string name="settings_home_picture">تصویر پس‌زمینه</string>
     <string name="settings_quick_customize">سفارشی‌سازی تنظیمات سریع</string>
+    <string name="quick_unsaved_title">‏تغییرات تنظیمات سریع ذخیره شود؟</string>
     <string name="accent_default">پیش‌فرض</string>
     <string name="accent_blue">آبی</string>
     <string name="accent_green">سبز</string>
@@ -3190,4 +3191,7 @@
     <string name="timing_change">تغییر</string>
     <string name="update_ios_body">فایل جدید ‎.ipa‎ را از absentmotion.com دانلود کنید و همان‌طور که این نسخه را نصب کردید نصبش کنید. پروژه‌هایتان می‌مانند.</string>
     <string name="update_open_website">باز کردن وب‌سایت</string>
+    <string name="crop_real_unavailable">برش واقعی فقط روی لایه‌های تصویر و ویدیو کار می‌کند.</string>
+    <string name="a11y_crop_page_effect">افکت برش</string>
+    <string name="a11y_crop_page_real">برش تصویر</string>
 </resources>

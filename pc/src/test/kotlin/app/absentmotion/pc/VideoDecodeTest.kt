@@ -49,6 +49,40 @@ class VideoDecodeTest {
         }
     }
 
+    @Test fun aLiveFrameThatIsNotDecodedYetShowsTheNewestDecodedFrameInsteadOfFreezing() {
+        val file = File("../testdata/media/test-video.mp4").canonicalFile
+        val uri = file.absolutePath
+        val handle = DesktopNative.create()
+        try {
+            assertEquals(null, DesktopNative.setScene(handle, sceneXml(file, 1280, 720)))
+            fun still() = checkNotNull(DesktopNative.still(handle, 0.0, 64, 36, true))
+            NativeVideoSource(file).use { source ->
+                assertEquals(1, source.showLayer(handle, uri, 1, frameUs(0), true))
+                val first = still()
+                source.showLayer(handle, uri, 1, frameUs(45), false, 0)
+                Thread.sleep(800)
+                source.showLayer(handle, uri, 1, frameUs(100), false, 0)
+                assertTrue("the preview stayed on frame 0 while later frames were decoded", !first.contentEquals(still()))
+                assertEquals(1, source.showLayer(handle, uri, 1, frameUs(140), true))
+                val late = still()
+                source.showLayer(handle, uri, 1, frameUs(10), false, 0)
+                Thread.sleep(800)
+                source.showLayer(handle, uri, 1, frameUs(40), false, 0)
+                assertTrue("after jumping back the preview stayed on the later frame", !late.contentEquals(still()))
+            }
+            DesktopNative.clearLayerFrames(handle)
+            val blank = still()
+            NativeVideoSource(file).use { source ->
+                source.showLayer(handle, uri, 1, frameUs(45), false, 0)
+                Thread.sleep(800)
+                source.showLayer(handle, uri, 1, frameUs(100), false, 0)
+                assertTrue("a reader that had shown nothing yet stayed empty while frames were decoded", !blank.contentEquals(still()))
+            }
+        } finally {
+            DesktopNative.destroy(handle)
+        }
+    }
+
     @Test fun liveCutsBetweenSegmentsOfOneVideoNeverShowBlack() {
         val clip = out.resolve("long-gop.mp4")
         if (!clip.isFile) check(ProcessBuilder(app.absentmotion.Judge.ffmpeg, "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=1280x720:rate=30:duration=8",

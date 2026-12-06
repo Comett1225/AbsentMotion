@@ -80,6 +80,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.sp
 import app.absentmotion.editor.EditorPanel
 import app.absentmotion.editor.EditorState
+import app.absentmotion.editor.activeCropBox
 import app.absentmotion.editor.cameraDragged
 import app.absentmotion.editor.clearSelection
 import app.absentmotion.editor.switchLayer
@@ -207,14 +208,15 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
     LaunchedEffect(hasCamera) { if (hasCamera) state.cameraMode = true }
     val cropping = state.livePanel == EditorPanel.Crop
     val shownChange = state.previewChange
-    LaunchedEffect(state.selectedId, scene, mediaRevision, state.cameraMode, cropping, shownChange) {
-        if (quadFor != Triple(state.selectedId, cropping, shownChange)) {
-            quadFor = Triple(state.selectedId, cropping, shownChange)
+    val realCropping = cropping && state.cropPage == 1
+    LaunchedEffect(state.selectedId, scene, mediaRevision, state.cameraMode, cropping, shownChange, realCropping) {
+        if (quadFor != listOf(state.selectedId, cropping, shownChange, realCropping)) {
+            quadFor = listOf(state.selectedId, cropping, shownChange, realCropping)
             quad = null
             plane = null
             world = null
         }
-        if (cropping && shownChange == null) return@LaunchedEffect
+        if (cropping && shownChange == null && !realCropping) return@LaunchedEffect
         snapshotFlow { state.timeMs.takeUnless { state.playing } }.collectLatest { timeMs ->
             if (timeMs == null) return@collectLatest
             quad = state.selectedId?.let { state.engine.layerQuad(it, timeMs) }
@@ -262,7 +264,7 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
     val edgeQuad = quad.takeUnless { state.playing }
     val edgePoints = if (edgeQuad == null || state.selectedId == null) emptyList() else {
         val corners = List(4) { Offset(edgeQuad[2 * it], edgeQuad[2 * it + 1]) * scale + Offset(dx, dy) }
-        if (state.livePanel == EditorPanel.Crop) state.selected?.takeIf { it.cropIndex >= 0 }?.let { cropHandles(corners, it.cropBox()) }.orEmpty() else handlesOf(corners)
+        if (state.livePanel == EditorPanel.Crop) state.activeCropBox(state.selected)?.let { cropHandles(corners, it) }.orEmpty() else handlesOf(corners)
     }
     DisposableEffect(view, edgePoints, origin) {
         if (Build.VERSION.SDK_INT >= 29) {
@@ -343,12 +345,13 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
                     val starts = HashMap<PointerId, Offset>()
                     val startLayer = state.selected
                     val shownQuad = quad
-                    val frameQuad = shownQuad?.let { q -> startLayer?.let { uncroppedQuad(q, it) } ?: q }
+                    val cropPage = state.cropPage
+                    val frameQuad = shownQuad?.let { q -> startLayer?.let { if (state.livePanel == EditorPanel.Crop && cropPage == 1) q else uncroppedQuad(q, it) } ?: q }
                     val startQuad = (if (state.livePanel == EditorPanel.ColorFill || state.livePanel == EditorPanel.EditText) frameQuad else shownQuad)?.takeUnless { state.playing }
                         ?.let { q -> List(4) { Offset(q[2 * it], q[2 * it + 1]) * currentScale + currentOffset } }
                     val planeView = plane?.let { v -> Matrix().apply { setValues(v) } }
                     val adjusting = state.pointAdjust.takeIf { state.livePanel == EditorPanel.Effects }
-                    val cropFrom = startLayer?.takeIf { state.livePanel == EditorPanel.Crop && startQuad != null && it.cropIndex >= 0 }?.cropBox()
+                    val cropFrom = if (state.livePanel == EditorPanel.Crop && startQuad != null) state.activeCropBox(startLayer) else null
                     val cropGrab = if (cropFrom != null && startQuad != null) cropGrabAt(startQuad, cropFrom, down.position, density) else -1
                     val cropLock = state.cropAspect?.let { r -> startQuad?.let { q -> cropRatio(r, (q[1] - q[0]).getDistance(), (q[3] - q[0]).getDistance()) } }
                     val turning = state.turner
@@ -471,7 +474,8 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
                             }
                         } else if (moved && cropFrom != null && startQuad != null && cropGrab >= 0 && fingers == 1) {
                             val d = boxFraction(startQuad, position) - boxFraction(startQuad, down.position)
-                            state.setCrop(if (cropGrab == CROP_INSIDE) cropFrom.moved(d.x, d.y) else cropFrom.dragged(cropGrab, d.x, d.y, cropLock), "crop-drag")
+                            val next = if (cropGrab == CROP_INSIDE) cropFrom.moved(d.x, d.y) else cropFrom.dragged(cropGrab, d.x, d.y, cropLock)
+                            if (cropPage == 1) state.realCropBox = next else state.setCrop(next, "crop-drag")
                         } else if (moved && canvasGesture && (event.changes.size > 1 || deskLayout)) {
                             val move = (pan + held) / currentScale
                             held = Offset.Zero

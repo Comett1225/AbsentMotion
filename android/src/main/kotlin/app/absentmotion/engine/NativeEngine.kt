@@ -152,6 +152,8 @@ class NativeEngine(internal val backend: Backend) : AutoCloseable {
         @JvmStatic private external fun nativeShapeOutline(scene: ByteArray, t: Float, rounded: Boolean): String?
         @JvmStatic private external fun nativeSetPipelineDir(dir: String)
         @JvmStatic private external fun nativeDestroy(engine: Long)
+        @JvmStatic private external fun nativeWorked(): Long
+        fun worked(): Long = nativeWorked()
         @JvmStatic private external fun nativeInfo(engine: Long): String
         @JvmStatic private external fun nativeFailed(engine: Long): Boolean
         @JvmStatic private external fun nativeAttach(engine: Long, surface: Surface, forEncoder: Boolean): Long

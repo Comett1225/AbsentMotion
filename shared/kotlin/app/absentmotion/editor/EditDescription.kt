@@ -284,7 +284,7 @@ private fun childArea(name: String, before: List<XmlNode>, after: List<XmlNode>)
 private fun attributeArea(key: String): Int? = when (key) {
     "startTime", "endTime", "inTime", "outTime", "loop" -> R.string.history_timing
     "label" -> R.string.history_rename
-    "src", "fillImage", "fillVideo", "mediaFillMode" -> R.string.history_media
+    "src", "fillImage", "fillVideo", "mediaFillMode", "mediaCrop" -> R.string.history_media
     "fillType" -> R.string.history_fill
     "speed" -> R.string.history_speed
     "hidden" -> R.string.history_visibility

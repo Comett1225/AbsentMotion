@@ -2817,6 +2817,7 @@
     <string name="settings_app_font">Phông chữ ứng dụng</string>
     <string name="settings_home_picture">Ảnh nền</string>
     <string name="settings_quick_customize">Tùy chỉnh cài đặt nhanh</string>
+    <string name="quick_unsaved_title">Lưu thay đổi cài đặt nhanh?</string>
     <string name="accent_default">Mặc định</string>
     <string name="accent_blue">Xanh dương</string>
     <string name="accent_green">Xanh lá</string>
@@ -3147,4 +3148,7 @@
     <string name="timing_change">Thay đổi</string>
     <string name="update_ios_body">Tải .ipa mới từ absentmotion.com và cài đặt theo đúng cách bạn đã cài bản này. Dự án của bạn vẫn còn nguyên.</string>
     <string name="update_open_website">Mở trang web</string>
+    <string name="crop_real_unavailable">Cắt khung thật chỉ hoạt động với lớp hình ảnh và video.</string>
+    <string name="a11y_crop_page_effect">Hiệu ứng cắt khung</string>
+    <string name="a11y_crop_page_real">Cắt khung hình ảnh</string>
 </resources>

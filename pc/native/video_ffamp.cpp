@@ -46,6 +46,8 @@ constexpr auto kIdle = std::chrono::milliseconds(250);
 constexpr size_t kLanes = 8;
 constexpr auto kForgotten = std::chrono::seconds(10);
 constexpr int64_t kConvertedPixels = 2560 * 1600;
+constexpr int kLiveWaitMs = 1000;
+constexpr int64_t kMostStride = 60;
 std::atomic<bool> FewerFrames{false};
 
 int64_t Ahead() { return FewerFrames ? 1 : kAhead; }
@@ -98,7 +100,7 @@ struct Lane {
     std::map<int64_t, sk_sp<SkImage>> pictures;
     std::shared_ptr<Buffers> buffers = std::make_shared<Buffers>();
     std::set<int64_t> failed;
-    int64_t want = -1;
+    int64_t want = -1, stride = 1, from = -1;
     bool quit = false;
     std::thread worker;
     int64_t at = -1, shownIndex = -1, owner = INT64_MIN;
@@ -157,12 +159,13 @@ struct Lane {
             int64_t next = -1;
             bool convert = false;
             const int64_t ahead = Ahead();
+            const int64_t step = std::max<int64_t>(1, stride);
             if (want >= 0) {
-                const int64_t end = std::min(want + ahead, total - 1);
-                for (int64_t i = want; i <= end && next < 0; ++i) {
+                const int64_t end = std::min(want + ahead * step, total - 1);
+                for (int64_t i = want; i <= end && next < 0; i += step) {
                     const auto found = frames.find(i);
-                    if (found == frames.end() && !failed.count(i)) next = i, convert = i <= want + 1;
-                    else if (found != frames.end() && i <= want + 1 && !pictures.count(i) && !failed.count(i) && Converted(found->second)) next = i, convert = true;
+                    if (found == frames.end() && !failed.count(i)) next = i, convert = i <= want + step;
+                    else if (found != frames.end() && i <= want + step && !pictures.count(i) && !failed.count(i) && Converted(found->second)) next = i, convert = true;
                 }
             }
             if (next < 0) {
@@ -187,20 +190,30 @@ struct Lane {
                 if (picture) pictures[next] = std::move(picture);
                 else if (convert && Converted(frame)) failed.insert(next);
             }
-            std::erase_if(frames, [&](const auto& e) { return e.first < want || e.first > want + ahead; });
-            std::erase_if(pictures, [&](const auto& e) { return e.first < want || e.first > want + 1; });
-            std::erase_if(failed, [&](int64_t i) { return i < want || i > want + ahead; });
+            const int64_t reach = want + ahead * std::max<int64_t>(1, stride);
+            const auto below = frames.lower_bound(want);
+            const int64_t kept = below == frames.begin() ? -1 : std::prev(below)->first;
+            std::erase_if(frames, [&](const auto& e) { return (e.first < want && e.first != kept) || e.first > reach; });
+            std::erase_if(pictures, [&](const auto& e) { return (e.first < want && e.first != kept) || e.first > want + std::max<int64_t>(1, stride); });
+            std::erase_if(failed, [&](int64_t i) { return i < want || i > reach; });
             ready.notify_all();
         }
     }
 
     int show(jlong desktop, const std::string& uri, int64_t index, int waitMs, int64_t layer) {
-        if (GrDirectContext* context = DesktopContext(desktop); shown && !shown->isValid(context ? context->asRecorder() : nullptr)) shown.reset();
+        if (GrDirectContext* context = DesktopContext(desktop); shown && !shown->isValid(context ? context->asRecorder() : nullptr)) {
+            shown.reset();
+            shownIndex = -1;
+        }
         absent::Frame pick;
         sk_sp<SkImage> picture;
         bool have = false, gone = false;
+        int64_t nearest = -1;
         {
             std::unique_lock<std::mutex> hold(lock);
+            if (from < 0 || want < 0 || index < want || index - want > kMostStride) from = index;
+            if (want >= 0 && index > want && index - want <= kMostStride) stride = index - want;
+            else if (want >= 0 && index != want) stride = 1;
             want = index;
             wake.notify_one();
             if (waitMs < 0) {
@@ -218,7 +231,18 @@ struct Lane {
                     pick = found->second;
                     if (auto converted = pictures.find(index); converted != pictures.end()) picture = converted->second;
                 }
-            } else gone = failed.count(index) != 0;
+            } else {
+                gone = failed.count(index) != 0;
+                if (waitMs < kLiveWaitMs) {
+                    auto newest = frames.upper_bound(index);
+                    const bool current = shown && shownIndex >= from && shownIndex <= index;
+                    if (newest != frames.begin() && (--newest)->first >= from && newest->first != shownIndex && (!current || newest->first > shownIndex)) {
+                        pick = newest->second;
+                        nearest = newest->first;
+                        if (auto converted = pictures.find(nearest); converted != pictures.end()) picture = converted->second;
+                    }
+                }
+            }
         }
         if (pick) {
             GrDirectContext* context = DesktopContext(desktop);
@@ -226,8 +250,8 @@ struct Lane {
             if (!made) made = FfampImage(context, pick);
             if (made) {
                 shown = std::move(made);
-                shownIndex = index;
-            } else gone = true;
+                shownIndex = nearest >= 0 ? nearest : index;
+            } else if (nearest < 0) gone = true;
         }
         at = index;
         if (shown) { if (layer) DesktopInstallLayer(desktop, uri, layer, shown); else DesktopInstall(desktop, uri, shown); }
@@ -281,6 +305,7 @@ struct Video {
         }
         if (best->owner != layer) {
             best->owner = layer;
+            best->from = -1;
             if (best->shownIndex != index) {
                 best->shown.reset();
                 best->shownIndex = -1;

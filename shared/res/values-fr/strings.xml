@@ -2889,6 +2889,7 @@
     <string name="settings_app_font">Police de l’application</string>
     <string name="settings_home_picture">Image d’arrière-plan</string>
     <string name="settings_quick_customize">Personnaliser les paramètres rapides</string>
+    <string name="quick_unsaved_title">Enregistrer les modifications des paramètres rapides ?</string>
     <string name="accent_default">Par défaut</string>
     <string name="accent_blue">Bleu</string>
     <string name="accent_green">Vert</string>
@@ -3233,4 +3234,7 @@
     <string name="timing_change">Variation</string>
     <string name="update_ios_body">Téléchargez le nouveau .ipa depuis absentmotion.com et installez-le de la même façon que celui-ci. Vos projets sont conservés.</string>
     <string name="update_open_website">Ouvrir le site web</string>
+    <string name="crop_real_unavailable">Le recadrage réel fonctionne uniquement sur les calques d’image et de vidéo.</string>
+    <string name="a11y_crop_page_effect">Effet de recadrage</string>
+    <string name="a11y_crop_page_real">Recadrer l’image</string>
 </resources>

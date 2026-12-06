@@ -2853,6 +2853,7 @@
     <string name="settings_app_font">অ্যাপের ফন্ট</string>
     <string name="settings_home_picture">ব্যাকগ্রাউন্ড ছবি</string>
     <string name="settings_quick_customize">দ্রুত সেটিংস কাস্টমাইজ করুন</string>
+    <string name="quick_unsaved_title">দ্রুত সেটিংসের পরিবর্তনগুলো সেভ করবেন?</string>
     <string name="accent_default">ডিফল্ট</string>
     <string name="accent_blue">নীল</string>
     <string name="accent_green">সবুজ</string>
@@ -3190,4 +3191,7 @@
     <string name="timing_change">পরিবর্তন</string>
     <string name="update_ios_body">absentmotion.com থেকে নতুন .ipa ডাউনলোড করুন এবং এটি যেভাবে ইনস্টল করেছিলেন সেভাবেই ইনস্টল করুন। আপনার প্রজেক্ট থেকে যাবে।</string>
     <string name="update_open_website">ওয়েবসাইট খুলুন</string>
+    <string name="crop_real_unavailable">রিয়েল ক্রপ শুধু ইমেজ ও ভিডিও লেয়ারে কাজ করে।</string>
+    <string name="a11y_crop_page_effect">ক্রপ ইফেক্ট</string>
+    <string name="a11y_crop_page_real">ইমেজ ক্রপ</string>
 </resources>

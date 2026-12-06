@@ -2853,6 +2853,7 @@
     <string name="settings_app_font">Uygulama yazı tipi</string>
     <string name="settings_home_picture">Arka plan resmi</string>
     <string name="settings_quick_customize">Hızlı ayarları özelleştir</string>
+    <string name="quick_unsaved_title">Hızlı ayarlardaki değişiklikler kaydedilsin mi?</string>
     <string name="accent_default">Varsayılan</string>
     <string name="accent_blue">Mavi</string>
     <string name="accent_green">Yeşil</string>
@@ -3190,4 +3191,7 @@
     <string name="timing_change">Değişim</string>
     <string name="update_ios_body">Yeni .ipa dosyasını absentmotion.com adresinden indir ve bunu nasıl kurduysan aynı şekilde kur. Projelerin kalır.</string>
     <string name="update_open_website">Web sitesini aç</string>
+    <string name="crop_real_unavailable">Gerçek kırpma yalnızca görsel ve video katmanlarında çalışır.</string>
+    <string name="a11y_crop_page_effect">Kırpma efekti</string>
+    <string name="a11y_crop_page_real">Görseli kırp</string>
 </resources>

@@ -2817,6 +2817,7 @@
     <string name="settings_app_font">應用程式字型</string>
     <string name="settings_home_picture">背景圖片</string>
     <string name="settings_quick_customize">自訂快速設定</string>
+    <string name="quick_unsaved_title">儲存快速設定的變更？</string>
     <string name="accent_default">預設</string>
     <string name="accent_blue">藍色</string>
     <string name="accent_green">綠色</string>
@@ -3147,4 +3148,7 @@
     <string name="timing_change">變化</string>
     <string name="update_ios_body">請從 absentmotion.com 下載新的 .ipa，並用安裝目前版本的方式安裝。你的專案會保留。</string>
     <string name="update_open_website">開啟網站</string>
+    <string name="crop_real_unavailable">真實裁切僅適用於圖片和影片圖層。</string>
+    <string name="a11y_crop_page_effect">裁切特效</string>
+    <string name="a11y_crop_page_real">裁切圖片</string>
 </resources>

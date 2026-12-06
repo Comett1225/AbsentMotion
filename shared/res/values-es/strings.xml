@@ -2889,6 +2889,7 @@
     <string name="settings_app_font">Fuente de la app</string>
     <string name="settings_home_picture">Imagen de fondo</string>
     <string name="settings_quick_customize">Personalizar ajustes rápidos</string>
+    <string name="quick_unsaved_title">¿Guardar los cambios en los ajustes rápidos?</string>
     <string name="accent_default">Predeterminado</string>
     <string name="accent_blue">Azul</string>
     <string name="accent_green">Verde</string>
@@ -3233,4 +3234,7 @@
     <string name="timing_change">Cambio</string>
     <string name="update_ios_body">Descarga el nuevo .ipa desde absentmotion.com e instálalo de la misma forma que instalaste este. Tus proyectos se conservan.</string>
     <string name="update_open_website">Abrir sitio web</string>
+    <string name="crop_real_unavailable">El recorte real solo funciona en capas de imagen y video.</string>
+    <string name="a11y_crop_page_effect">Efecto de recorte</string>
+    <string name="a11y_crop_page_real">Recortar imagen</string>
 </resources>
