@@ -393,6 +393,7 @@ object VideoProxies {
             val size = f.length()
             if (total + size > budget && f.nameWithoutExtension !in keep && f.delete()) {
                 removed = true
+                if (evicted.size > 2048) evicted.clear()
                 owners.remove(f.nameWithoutExtension)?.let { uri -> evicted += uri; settled -= uri }
             } else total += size
         }

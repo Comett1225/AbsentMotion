@@ -24,6 +24,10 @@ import app.absentmotion.model.PropRef
 import app.absentmotion.model.Scene
 import app.absentmotion.model.nestedHostTime
 import app.absentmotion.model.nestedTime
+import app.absentmotion.model.EDIT_FLAG_FACE
+import app.absentmotion.model.EDIT_FLAG_GROUPS
+import app.absentmotion.model.EDIT_FLAG_OUTLINE
+import app.absentmotion.model.EDIT_FLAG_STAB
 import app.absentmotion.model.withOutlinesFollowing
 
 enum class EditorPanel(@StringRes val title: Int) {
@@ -419,7 +423,12 @@ class EditorState(
         if (previous != null && (step != previous.key || pivot != previous.pivotId)) endGesture()
         val before = scene
         val direct = change(before)
-        val changed = direct.withMattesFollowing(before).withOutlinesFollowing(before).withFacePathsFollowing().withStabPathsFollowing()
+        val flags = direct.node.editFlags()
+        var changed = direct
+        if (flags and EDIT_FLAG_GROUPS != 0) changed = changed.withMattesFollowing(before)
+        if (flags and EDIT_FLAG_OUTLINE != 0) changed = changed.withOutlinesFollowing(before)
+        if (flags and EDIT_FLAG_FACE != 0) changed = changed.withFacePathsFollowing()
+        if (flags and EDIT_FLAG_STAB != 0) changed = changed.withStabPathsFollowing()
         if (direct.node !== before.node) lockRefusal(before, direct, groupPath.indices.any { root.focused(groupPath.take(it))?.layer(groupPath[it])?.locked == true })?.let { return hint(it) }
         if (playing) {
             val recording = liveRecording ?: LiveRecording(before, step, settings.overwriteRecording, pivot, ::normalizedPoint)

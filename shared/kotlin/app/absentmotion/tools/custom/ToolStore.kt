@@ -72,6 +72,7 @@ class ToolStore internal constructor(private val root: File, private val appVers
         checkFiles(files)
         val manifest = parseManifest(files.getValue("tool.json").decodeToString(), Int.MAX_VALUE)
         val hash = packageHash(files)
+        if (SignedCache.size > 256) SignedCache.clear()
         val signed = SignedCache.getOrPut(hash + keys.joinToString { it.id }) { signed(files, keys) }
         val perms = record.getJSONArray("perms").let { a -> List(a.length()) { a.getString(it) } }.mapNotNull { id -> Perm.entries.firstOrNull { it.id == id } }.toSet()
         val hosts = record.getJSONArray("hosts").let { a -> List(a.length()) { a.getString(it) } }

@@ -36,6 +36,25 @@ data class XmlNode(
     override fun equals(other: Any?): Boolean = this === other || other is XmlNode &&
         name == other.name && attrs == other.attrs && children == other.children && text == other.text
 
+    @Volatile internal var keyCache: List<Keyframe>? = null
+    @Volatile internal var effectCache: List<XmlNode>? = null
+    @Volatile internal var mediaCache: List<MediaDeclaration>? = null
+    @Volatile private var editFlagsCache: Int = -1
+
+    internal fun editFlags(): Int {
+        val cached = editFlagsCache
+        if (cached >= 0) return cached
+        var flags = when {
+            name == "embedScene" -> EDIT_FLAG_GROUPS
+            name == "shape" && this["outlineShape"] != null -> EDIT_FLAG_OUTLINE
+            name == "facepath" -> EDIT_FLAG_FACE
+            name == "stabpath" -> EDIT_FLAG_STAB
+            else -> 0
+        }
+        for (child in children) flags = flags or child.editFlags()
+        editFlagsCache = flags
+        return flags
+    }
     internal fun layerList(): List<Layer> =
         layerCache ?: children.filter { it.name in Scene.LAYER_TAGS }.map { Layer(it) }.also { layerCache = it }
 
@@ -182,3 +201,8 @@ internal class XmlByteCount : OutputStream() {
 }
 
 internal fun XmlNode.xmlBytes(): Long = XmlByteCount().also { count -> count.writeUtf8(::writeXml) }.bytes
+
+internal const val EDIT_FLAG_GROUPS = 1
+internal const val EDIT_FLAG_OUTLINE = 2
+internal const val EDIT_FLAG_FACE = 4
+internal const val EDIT_FLAG_STAB = 8

@@ -35,6 +35,7 @@ object Waveforms {
     fun request(context: Context, uri: String) {
         val now = System.currentTimeMillis()
         synchronized(asked) {
+            if (asked.size > 1024) asked.clear()
             val before = asked[uri]
             if (before != null && (before == 0L || now - before < RETRY_MS)) return
             asked[uri] = Long.MAX_VALUE
@@ -42,6 +43,7 @@ object Waveforms {
         val app = context.applicationContext
         worker.execute {
             val peaks = load(app, uri)
+            if (ready.size > 512) ready.clear()
             ready[uri] = peaks
             synchronized(asked) { asked[uri] = if (peaks.data.isNotEmpty()) 0L else System.currentTimeMillis() }
         }
@@ -69,8 +71,15 @@ object Waveforms {
                 out.writeInt(peaks.data.size)
                 out.write(peaks.data)
             }
+            pruneCache(file)
         }
         return peaks
+    }
+
+    private fun pruneCache(current: File, keep: Int = 128) {
+        val files = current.parentFile?.listFiles() ?: return
+        if (files.size <= keep + 16) return
+        files.sortedBy { it.lastModified() }.dropLast(keep).forEach { if (it != current) runCatching { it.delete() } }
     }
 
     private fun decode(context: Context, uri: String): AudioPeaks = PcmDecoder(context, uri).use(::peaksOf)

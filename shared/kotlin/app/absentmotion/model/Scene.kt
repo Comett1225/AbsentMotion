@@ -30,7 +30,7 @@ value class Scene(val node: XmlNode) {
 
     val layers: List<Layer> get() = node.layerList()
 
-    val media: List<MediaDeclaration> get() = node.children.filter { it.name == "media" }.map(::MediaDeclaration)
+    val media: List<MediaDeclaration> get() = node.mediaCache ?: node.children.filter { it.name == "media" }.map(::MediaDeclaration).also { node.mediaCache = it }
 
     fun media(uri: String): MediaDeclaration? = media.firstOrNull { it.uri == uri }
     fun isMissing(uri: String): Boolean = media(uri)?.node?.get("missing") == "true"

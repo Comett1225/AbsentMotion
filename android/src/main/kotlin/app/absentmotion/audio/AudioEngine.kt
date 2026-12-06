@@ -84,7 +84,10 @@ class AudioEngine(context: Context) {
         lastScene = scene
         val next = AudioClip.of(scene, wait = false)
         clips = next
-        for (clip in next) if (sounds.putIfAbsent(clip.uri, true) == null) probe.execute { sounds[clip.uri] = OfflineMix.hasSoundTrack(context, clip.uri) }
+        for (clip in next) if (sounds.putIfAbsent(clip.uri, true) == null) {
+            if (sounds.size > 256) sounds.clear()
+            probe.execute { sounds[clip.uri] = OfflineMix.hasSoundTrack(context, clip.uri) }
+        }
     }
 
     fun play(startMs: Double, speed: Double = 1.0): Boolean {

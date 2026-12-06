@@ -110,13 +110,15 @@ private fun PositionTab(state: EditorState, layer: Layer, onFlip: (() -> Unit)?)
         state.keypad = KeypadRequest(fields, active) { v -> state.editSelected { it.withTransform("location", v[0], v[1], v[2]) } }
     }
     var others by remember { mutableStateOf(emptyList<SnapOther>()) }
-    LaunchedEffect(layer.id, state.scene.layers) {
+    LaunchedEffect(layer.id, state.scene.node) {
         snapshotFlow { state.timeMs.takeUnless { state.playing } }.collectLatest { timeMs ->
             if (timeMs == null) return@collectLatest
             kotlinx.coroutines.delay(120)
-            others = state.scene.layers.filter { it.id != layer.id && it.kind != "audio" && it.activeAt(state.sampleMs) }.map { o ->
+            val active = state.scene.layers.filter { it.id != layer.id && it.kind != "audio" && it.activeAt(state.sampleMs) }
+            val bounds = state.engine.layerBounds(active.map { it.id }.toLongArray(), timeMs)
+            others = active.mapIndexed { i, o ->
                 val at = state.scene.place(o, state.sampleMs)
-                SnapOther(at.x, at.y, state.engine.layerBounds(o.id, timeMs))
+                SnapOther(at.x, at.y, bounds.getOrNull(i))
             }
         }
     }
@@ -211,9 +213,11 @@ internal class SnapScene(val id: Long, val mine: FloatArray?, val others: List<S
 
 internal suspend fun EditorState.snapScene(id: Long): SnapScene {
     val ms = sampleMs
-    val others = scene.layers.filter { it.id != id && it.kind != "audio" && it.activeAt(ms) }.map { o ->
+    val active = scene.layers.filter { it.id != id && it.kind != "audio" && it.activeAt(ms) }
+    val bounds = engine.layerBounds(active.map { it.id }.toLongArray(), timeMs)
+    val others = active.mapIndexed { i, o ->
         val at = scene.place(o, ms)
-        SnapOther(at.x, at.y, engine.layerBounds(o.id, timeMs))
+        SnapOther(at.x, at.y, bounds.getOrNull(i))
     }
     return SnapScene(id, engine.layerBounds(id, timeMs), others)
 }

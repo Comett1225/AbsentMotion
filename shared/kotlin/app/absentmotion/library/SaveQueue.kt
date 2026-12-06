@@ -15,10 +15,14 @@ object DiskThread {
 
 class SaveQueue<T : Any>(
     private val executor: ScheduledExecutorService,
-    private val delayMs: Long,
+    private val delayMs: () -> Long,
     private val write: (T) -> Unit,
     private val failed: (Exception) -> Unit = {},
+    private val measured: (Long) -> Unit = {},
 ) {
+    constructor(executor: ScheduledExecutorService, delayMs: Long, write: (T) -> Unit, failed: (Exception) -> Unit = {}) :
+        this(executor, { delayMs }, write, failed)
+
     private var pending: T? = null
     private var scheduled: ScheduledFuture<*>? = null
     private var generation = 0L
@@ -28,7 +32,7 @@ class SaveQueue<T : Any>(
 
     @Synchronized fun submit(text: T) {
         pending = text
-        if (scheduled == null) scheduled = executor.schedule(::run, delayMs, TimeUnit.MILLISECONDS)
+        if (scheduled == null) scheduled = executor.schedule(::run, delayMs().coerceIn(0L, 60_000L), TimeUnit.MILLISECONDS)
     }
 
     @Synchronized fun cancel() { pending = null; generation++ }
@@ -41,6 +45,7 @@ class SaveQueue<T : Any>(
 
     private fun run() {
         val task = synchronized(this) { scheduled = null; pending?.let { it to generation }.also { pending = null } } ?: return
+        val started = System.nanoTime()
         try {
             write(task.first)
             failing = false
@@ -50,6 +55,8 @@ class SaveQueue<T : Any>(
                 failing = true
                 failed(e as? Exception ?: java.io.IOException(e))
             }
+        } finally {
+            measured((System.nanoTime() - started) / 1_000_000)
         }
     }
 }
@@ -61,7 +68,10 @@ class ProjectSaver(
     failed: (Exception) -> Unit,
     private val executor: ScheduledExecutorService = DiskThread.executor,
 ) {
-    private val project = SaveQueue<Scene>(executor, SAVE_DELAY_MS, { scene ->
+    private val writeMs = java.util.concurrent.atomic.AtomicLong(0)
+    private fun delay(base: Long) = base + (writeMs.get() * 4).coerceAtMost(2_000L)
+
+    private val project = SaveQueue<Scene>(executor, { delay(SAVE_DELAY_MS) }, { scene ->
         try {
             store.save(id, scene)
         } catch (e: Exception) {
@@ -70,9 +80,9 @@ class ProjectSaver(
         }
         recovery.clear(id)
         runCatching { store.versions.snapshot(id, scene, SNAPSHOT_GAP_MS) }
-    }, failed)
+    }, failed, { ms -> writeMs.set(ms) })
 
-    private val drafts = SaveQueue<Scene>(executor, DRAFT_DELAY_MS, { scene -> recovery.write(id, scene) })
+    private val drafts = SaveQueue<Scene>(executor, { delay(DRAFT_DELAY_MS) }, { scene -> recovery.write(id, scene) }, {}, { ms -> writeMs.set(ms) })
 
     init {
         executor.submit {

@@ -67,7 +67,9 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
         val files = dir.listFiles { f -> f.extension == "xml" && safeSegment(f.nameWithoutExtension) }.orEmpty()
         var parsed = false
         val infos = files.mapNotNull { file -> info(file, includeDamaged) { parsed = true } }
-        if (parsed || listed.size != files.size) writeIndex(files.mapTo(HashSet()) { it.nameWithoutExtension })
+        val present = files.mapTo(HashSet()) { it.nameWithoutExtension }
+        listed.keys.retainAll(present)
+        if (parsed || listed.size != files.size) writeIndex(present)
         return infos
     }
 

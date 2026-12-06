@@ -170,6 +170,8 @@ internal class SmoothKeeper(private val context: Context, private val state: Edi
             while (state.gestureOpen || tools.running != null || asking != null) delay(WAIT_MS)
             val scene = state.scene
             val change = scene.layers.asSequence().mapNotNull { scene.smoothChange(it) }.firstOrNull { it.node !in asked } ?: return@collectLatest
+            if (asked.size > 256) asked.clear()
+            if (failed.size > 256) failed.clear()
             if (change.small && change.node !in failed) update(scene, change)
             if (!change.small || change.node in failed) {
                 asked += change.node

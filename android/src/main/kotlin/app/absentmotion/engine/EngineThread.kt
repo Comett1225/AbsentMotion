@@ -50,6 +50,7 @@ import app.absentmotion.fonts.prepareText
 import app.absentmotion.model.fontNames
 import app.absentmotion.model.font
 import app.absentmotion.model.Scene
+import app.absentmotion.model.walkForEngine
 import app.absentmotion.model.imageUris
 import java.io.File
 import java.nio.ByteBuffer
@@ -203,6 +204,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
     private var walkNode: app.absentmotion.model.XmlNode? = null
     private var walkBudget = -1
     private var walkFonts: List<String> = emptyList()
+    private var walkImages: Set<String> = emptySet()
     private var walkKey: List<Any?> = emptyList()
     private val pendingView = AtomicReference<Pair<PreviewView, Long>?>(null)
     private val renderPosted = AtomicBoolean(false)
@@ -442,10 +444,12 @@ class EngineThread(private val background: Int, context: Context? = null, privat
         val budget = app.absentmotion.media.ModelDetail.budget.value
         val fresh = next.node !== walkNode || budget != walkBudget
         if (fresh) {
+            val scan = next.node.walkForEngine()
             walkNode = next.node
             walkBudget = budget
-            walkFonts = next.fontNames()
-            walkKey = listOf(next.node.imageUris(), next.node.modelUris(), next.media, budget)
+            walkFonts = scan.fonts
+            walkImages = scan.images
+            walkKey = listOf(scan.images, scan.models, scan.media, budget)
         }
         fonts?.let { library ->
             if (walkFonts != fontNames) {
@@ -463,7 +467,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
                 mediaKey = key
                 val serial = refreshes.get()
                 mediaJob?.cancel()
-                mediaJob = mediaScope.launch { media.update(next); pictureLoads.settled(next.node.imageUris()); checked(serial) }.also { loading -> loading.invokeOnCompletion { requestRender() } }
+                mediaJob = mediaScope.launch { media.update(next); pictureLoads.settled(walkImages); checked(serial) }.also { loading -> loading.invokeOnCompletion { requestRender() } }
             }
         }
         requestRender()
@@ -745,6 +749,14 @@ class EngineThread(private val background: Int, context: Context? = null, privat
             applyPending()
             prepareTextTime(timeMs)
             engine().layerBounds(layerId, timeMs.toDouble())
+        }
+    }
+
+    suspend fun layerBounds(ids: LongArray, timeMs: Int): List<FloatArray?> = captureLock.withLock {
+        withContext(dispatcher) {
+            applyPending()
+            prepareTextTime(timeMs)
+            ids.map { engine().layerBounds(it, timeMs.toDouble()) }
         }
     }
 

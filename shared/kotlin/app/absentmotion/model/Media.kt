@@ -85,6 +85,28 @@ fun XmlNode.modelKey(): String? = this["src"]?.let { src ->
     app.absentmotion.media.modelKey(src, this["pose"], children.mapNotNull { m -> if (m.name == "material") m["index"]?.let { i -> m["picture"]?.let { i to it } } else null })
 }
 
+internal class EngineSceneWalk(
+    val fonts: List<String>,
+    val images: Set<String>,
+    val models: Set<String>,
+    val media: List<MediaDeclaration>,
+)
+
+internal fun XmlNode.walkForEngine(): EngineSceneWalk {
+    val fonts = LinkedHashSet<String>()
+    val images = LinkedHashSet<String>()
+    val models = LinkedHashSet<String>()
+    fun walk(n: XmlNode) {
+        if (n.name == "media" || n.name == "facepath") return
+        if (n.name == "text") fonts += (n["font"] ?: "")
+        if (n.name == "model") n.modelKey()?.let { models += it }
+        if (n.usesMediaFill()) n["fillImage"]?.let { images += it }
+        n.children.forEach(::walk)
+    }
+    walk(this)
+    return EngineSceneWalk(fonts.toList(), images, models, children.filter { it.name == "media" }.map(::MediaDeclaration))
+}
+
 fun XmlNode.mapMediaUris(change: (String) -> String): XmlNode {
     val keys = when (name) { "media", "facepath" -> listOf("uri"); "ai" -> listOf("original", "result"); else -> listOf("fillImage", "fillVideo", "src") }
     val self = keys.fold(this) { node, key -> node[key]?.let { node.with(key, change(it)) } ?: node }
