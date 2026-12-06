@@ -5,6 +5,8 @@ import app.absentmotion.ui.adaptive.deskLayout
 import app.absentmotion.platform.Toast
 import app.absentmotion.editor.selectAll
 import app.absentmotion.editor.removeAllBookmarks
+import app.absentmotion.editor.beatLinks
+import app.absentmotion.editor.unlinkAllBeatLinks
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -257,11 +259,18 @@ internal fun LayerMenu(state: EditorState, onDismiss: () -> Unit) {
                 }
             }
         }
-        if (state.selectedLayer?.soundUri != null && !MultiSelect.active) MenuRow(stringResource(R.string.menu_mark_beats), enabled = !marking, busy = marking) {
-            marking = true
-            scope.launch {
-                val note = state.markBeatsNote(context)
-                Toast.makeText(context, note, Toast.LENGTH_SHORT).show()
+        val beatLayer = state.selectedLayer
+        if (beatLayer?.soundUri != null && !MultiSelect.active) {
+            val links = beatLayer.beatLinks
+            if (links.isEmpty()) MenuRow(stringResource(R.string.menu_mark_beats), enabled = !marking, busy = marking) {
+                marking = true
+                scope.launch {
+                    val note = state.markBeatsNote(context)
+                    Toast.makeText(context, note, Toast.LENGTH_SHORT).show()
+                    onDismiss()
+                }
+            } else MenuRow(stringResource(R.string.menu_unmark_beats)) {
+                state.unlinkAllBeatLinks(beatLayer.id)
                 onDismiss()
             }
         }
