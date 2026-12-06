@@ -24,6 +24,7 @@ import app.absentmotion.model.PropRef
 import app.absentmotion.model.Scene
 import app.absentmotion.model.nestedHostTime
 import app.absentmotion.model.nestedTime
+import app.absentmotion.model.speedable
 import app.absentmotion.model.withOutlinesFollowing
 
 enum class EditorPanel(@StringRes val title: Int) {
@@ -32,6 +33,15 @@ enum class EditorPanel(@StringRes val title: Int) {
     BorderShadow(R.string.edit_panel_frame_shadow), Blending(R.string.edit_panel_opacity_blend), Effects(R.string.edit_panel_effects), Camera(R.string.edit_panel_camera_options), Model(R.string.edit_panel_model_options), Crop(R.string.layer_tool_crop),
     Edge(R.string.cutout_edge), Light(R.string.light_options), Frame(R.string.layer_tool_frame),
     Textures(R.string.model_textures), Pose(R.string.model_pose),
+}
+
+fun EditorPanel.fits(layer: Layer): Boolean = when (this) {
+    EditorPanel.EditText -> layer.kind == "text"
+    EditorPanel.Model, EditorPanel.Textures, EditorPanel.Pose -> layer.kind == "model"
+    EditorPanel.Camera -> layer.kind == "camera"
+    EditorPanel.Light -> layer.kind == "light"
+    EditorPanel.Speed -> layer.speedable
+    else -> true
 }
 
 data class KeyTarget(val ref: PropRef, val default: String, val type: String = "float")
