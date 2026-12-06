@@ -38,16 +38,21 @@ internal fun Layer.withCycleLoop(ref: PropRef, settings: CycleSettings): Layer? 
     if (length <= 0) return null
     val first = keys.first().t
     val last = keys.last().t
-    val span = last - first
+    var span = last - first
     if (span <= 1e-4f) return null
     val repeats = settings.repeats.coerceIn(1, 20)
-    val pause = (settings.pauseMs.toFloat() / length).coerceIn(0f, 0.9f)
-    val block = keys.map { it.copy(t = it.t - first) }
+    var pause = (settings.pauseMs.toFloat() / length).coerceIn(0f, 0.9f)
+    val blocks = if (settings.mode == CycleMode.PingPong) repeats * 2 else repeats
+    val available = (1f - first).coerceAtLeast(0f)
+    val required = blocks * span + (blocks - 1) * pause
+    val factor = if (required > available && available > 0f) available / required else 1f
+    span *= factor
+    pause *= factor
+    val block = keys.map { it.copy(t = (it.t - first) * factor) }
     val reversed = block.reversed().map { it.copy(t = span - it.t) }
     val epsilon = 1f / length
     val elastic = Easing("elastic", listOf(0.25f, 1f, 0.5f, settings.elasticStrength.coerceIn(0f, 1f))).toString()
     val step = Easing("step", listOf(0.25f, 0f)).toString()
-    val blocks = if (settings.mode == CycleMode.PingPong) repeats * 2 else repeats
     val out = ArrayList<Keyframe>(keys.size * blocks)
     var start = first
     var forward = true
