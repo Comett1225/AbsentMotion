@@ -202,7 +202,7 @@ private fun Graph(state: EditorState, easing: Easing, overshoot: Boolean, modifi
                         val g = liveGeo ?: return@awaitEachGesture
                         val hs = liveHandles
                         val grabbed = hs.indices.minByOrNull { hypot(down.position.x - g.x(hs[it].x) * g.k, down.position.y - g.y(hs[it].y) * g.k) }
-                            ?.takeIf { (Offset(g.x(hs[it].x) * g.k, g.y(hs[it].y) * g.k) - down.position).getDistance() <= 32.dp.toPx() }
+                            ?.takeIf { (Offset(g.x(hs[it].x) * g.k, g.y(hs[it].y) * g.k) - down.position).getDistance() <= 22.dp.toPx() }
                             ?: return@awaitEachGesture
                         down.consume()
                         val position = Offset(hs[grabbed].x, hs[grabbed].y)
@@ -295,7 +295,7 @@ private fun DrawScope.drawGraph(g: Geo, samples: FloatArray, handles: List<Easin
     drawPath(path, Am.Accent, style = Stroke(8f, cap = StrokeCap.Round, join = StrokeJoin.Round))
     drawCircle(Am.Accent, 8f, Offset(left, bottom))
     drawCircle(Am.Accent, 8f, Offset(right, top))
-    for (h in handles) drawCircle(if (h.param) Yellow else Am.OnDark, 33.5f, Offset(g.x(h.x), g.y(h.y)))
+    for (h in handles) drawCircle(if (h.param) Yellow else Am.OnDark, 24f, Offset(g.x(h.x), g.y(h.y)))
 }
 
 @Composable
