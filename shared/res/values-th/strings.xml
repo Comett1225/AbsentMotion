@@ -1407,6 +1407,17 @@
     <string name="a11y_extend_end">ขยายจุดสิ้นสุดไปที่หัวอ่าน</string>
     <string name="a11y_shrink_end_to_playhead">หดจุดสิ้นสุดไปที่หัวอ่าน</string>
     <string name="a11y_stretch_end_to_playhead">ยืดจุดสิ้นสุดไปที่หัวอ่าน</string>
+    <string name="beat_link">เชื่อมจังหวะ</string>
+    <string name="beat_target">เลเยอร์เป้าหมาย</string>
+    <string name="beat_band">ความถี่</string>
+    <string name="beat_property">แอนิเมต</string>
+    <string name="beat_strength">ความแรง</string>
+    <string name="beat_markers">เพิ่มเครื่องหมาย</string>
+    <string name="beat_found">พบ %1$s จังหวะ</string>
+    <string name="beat_none">ไม่พบจังหวะ</string>
+    <string name="beat_bass">เบส</string>
+    <string name="beat_mid">กลาง</string>
+    <string name="beat_high">แหลม</string>
     <string name="a11y_move_to_playhead">ย้ายคลิปไปที่หัวอ่าน</string>
     <string name="a11y_add_keyframe">เพิ่มคีย์เฟรม</string>
     <string name="a11y_remove_keyframe">ลบคีย์เฟรม</string>

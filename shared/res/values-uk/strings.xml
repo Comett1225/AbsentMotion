@@ -1461,6 +1461,17 @@
     <string name="a11y_extend_end">Подовжити кінець до курсора відтворення</string>
     <string name="a11y_shrink_end_to_playhead">Стиснути кінець до курсора відтворення</string>
     <string name="a11y_stretch_end_to_playhead">Розтягнути кінець до курсора відтворення</string>
+    <string name="beat_link">Прив\'язка до біту</string>
+    <string name="beat_target">Цільовий шар</string>
+    <string name="beat_band">Частоти</string>
+    <string name="beat_property">Анімувати</string>
+    <string name="beat_strength">Сила</string>
+    <string name="beat_markers">Додати маркери</string>
+    <string name="beat_found">Знайдено ударів: %1$s</string>
+    <string name="beat_none">Удари не знайдено</string>
+    <string name="beat_bass">Низькі</string>
+    <string name="beat_mid">Середні</string>
+    <string name="beat_high">Високі</string>
     <string name="a11y_move_to_playhead">Перемістити кліп до курсора відтворення</string>
     <string name="a11y_add_keyframe">Додати ключовий кадр</string>
     <string name="a11y_remove_keyframe">Видалити ключовий кадр</string>

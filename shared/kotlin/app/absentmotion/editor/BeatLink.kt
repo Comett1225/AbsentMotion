@@ -17,7 +17,7 @@ import kotlin.math.sqrt
 
 internal enum class BeatBand { All, Bass, Mid, High }
 
-internal enum class BeatProperty { Scale, Rotation }
+internal enum class BeatProperty { Scale, Rotation, Position }
 
 internal data class Beat(val atMs: Int, val strength: Float)
 
@@ -107,10 +107,12 @@ internal fun Layer.withBeatKeys(beats: List<Beat>, property: BeatProperty, stren
     val name = when (property) {
         BeatProperty.Scale -> "scale"
         BeatProperty.Rotation -> "rotation"
+        BeatProperty.Position -> "location"
     }
     val defaults = when (property) {
         BeatProperty.Scale -> floatArrayOf(1f, 1f)
         BeatProperty.Rotation -> floatArrayOf(0f)
+        BeatProperty.Position -> floatArrayOf(0f, 0f, 0f)
     }
     val base = baseValues(name, defaults) ?: return null
     val keys = mutableListOf<Keyframe>()
@@ -128,6 +130,13 @@ internal fun Layer.withBeatKeys(beats: List<Beat>, property: BeatProperty, stren
         val peak = when (property) {
             BeatProperty.Scale -> FloatArray(base.size) { base[it] * (1 + strength * beat.strength) }
             BeatProperty.Rotation -> floatArrayOf(base[0] + 24f * strength * beat.strength)
+            BeatProperty.Position -> {
+                val random = java.util.Random(beat.atMs.toLong() * 31 + (beat.strength * 1000).toLong())
+                FloatArray(3) { axis ->
+                    val offset = if (axis < 2) (random.nextFloat() * 2 - 1) * 12f * strength * beat.strength else 0f
+                    base[axis] + offset
+                }
+            }
         }
         add(before, base, null)
         add(at, peak, RAMP_EASE)

@@ -1407,6 +1407,17 @@
     <string name="a11y_extend_end">將結尾延伸至播放頭</string>
     <string name="a11y_shrink_end_to_playhead">將結尾收縮至播放頭</string>
     <string name="a11y_stretch_end_to_playhead">將結尾拉伸至播放頭</string>
+    <string name="beat_link">節拍連結</string>
+    <string name="beat_target">目標圖層</string>
+    <string name="beat_band">頻率</string>
+    <string name="beat_property">動畫</string>
+    <string name="beat_strength">強度</string>
+    <string name="beat_markers">新增標記</string>
+    <string name="beat_found">找到 %1$s 個節拍</string>
+    <string name="beat_none">未找到節拍</string>
+    <string name="beat_bass">低音</string>
+    <string name="beat_mid">中音</string>
+    <string name="beat_high">高音</string>
     <string name="a11y_move_to_playhead">將片段移至播放頭</string>
     <string name="a11y_add_keyframe">新增關鍵影格</string>
     <string name="a11y_remove_keyframe">移除關鍵影格</string>

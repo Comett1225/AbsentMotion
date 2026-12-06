@@ -20,6 +20,8 @@ internal object AudioIcons {
     val Level = icon("Level", 15.dp, 12.dp, 24f, 19.2f, 2f, "M11 2.302A0.705 0.705 0 0 0 9.797 1.804L6.413 5.187A1.4 1.4 0 0 1 5.416 5.6L3 5.6A1 1 0 0 0 2 6.6L2 12.6A1 1 0 0 0 3 13.6L5.416 13.6" +
             "A1.4 1.4 0 0 1 6.413 14.013L9.796 17.397A0.705 0.705 0 0 0 11 16.898ZM16 6.6A5 5 0 0 1 16 12.6M19.364 15.964A9 9 0 0 0 19.364 3.236")
 
+    val Beat = icon("Beat", 16.dp, 16.dp, 24f, 24f, 2f, "M5 20L5 12M12 20L12 4M19 20L19 9")
+
     private fun icon(name: String, width: Dp, height: Dp, vw: Float, vh: Float, stroke: Float, path: String): ImageVector =
         ImageVector.Builder(name, width, height, vw, vh).apply {
             addPath(

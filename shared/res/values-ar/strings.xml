@@ -1497,6 +1497,17 @@
     <string name="a11y_extend_end">تمديد النهاية إلى رأس التشغيل</string>
     <string name="a11y_shrink_end_to_playhead">تقليص النهاية إلى رأس التشغيل</string>
     <string name="a11y_stretch_end_to_playhead">مد النهاية إلى رأس التشغيل</string>
+    <string name="beat_link">ربط الإيقاع</string>
+    <string name="beat_target">الطبقة الهدف</string>
+    <string name="beat_band">الترددات</string>
+    <string name="beat_property">تحريك</string>
+    <string name="beat_strength">الشدة</string>
+    <string name="beat_markers">إضافة علامات</string>
+    <string name="beat_found">تم العثور على %1$s نبضات</string>
+    <string name="beat_none">لم يتم العثور على نبضات</string>
+    <string name="beat_bass">الجهير</string>
+    <string name="beat_mid">المتوسط</string>
+    <string name="beat_high">الحاد</string>
     <string name="a11y_move_to_playhead">نقل المقطع إلى رأس التشغيل</string>
     <string name="a11y_add_keyframe">إضافة إطار مفتاحي</string>
     <string name="a11y_remove_keyframe">إزالة إطار مفتاحي</string>

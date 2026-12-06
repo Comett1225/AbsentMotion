@@ -1407,6 +1407,17 @@
     <string name="a11y_extend_end">끝 부분을 재생 헤드까지 늘리기</string>
     <string name="a11y_shrink_end_to_playhead">끝 부분을 재생 헤드까지 줄이기</string>
     <string name="a11y_stretch_end_to_playhead">끝 부분을 재생 헤드까지 잡아 늘리기</string>
+    <string name="beat_link">비트 링크</string>
+    <string name="beat_target">대상 레이어</string>
+    <string name="beat_band">주파수</string>
+    <string name="beat_property">애니메이트</string>
+    <string name="beat_strength">강도</string>
+    <string name="beat_markers">마커 추가</string>
+    <string name="beat_found">비트 %1$s개 찾음</string>
+    <string name="beat_none">비트를 찾지 못함</string>
+    <string name="beat_bass">저음</string>
+    <string name="beat_mid">중음</string>
+    <string name="beat_high">고음</string>
     <string name="a11y_move_to_playhead">클립을 재생 헤드로 이동</string>
     <string name="a11y_add_keyframe">키프레임 추가</string>
     <string name="a11y_remove_keyframe">키프레임 삭제</string>

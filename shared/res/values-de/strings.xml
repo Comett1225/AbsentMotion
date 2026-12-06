@@ -1425,6 +1425,17 @@
     <string name="a11y_extend_end">Ende bis zum Abspielkopf verlängern</string>
     <string name="a11y_shrink_end_to_playhead">Ende bis zum Abspielkopf verkürzen</string>
     <string name="a11y_stretch_end_to_playhead">Ende bis zum Abspielkopf dehnen</string>
+    <string name="beat_link">Beat-Kopplung</string>
+    <string name="beat_target">Zielebene</string>
+    <string name="beat_band">Frequenzen</string>
+    <string name="beat_property">Animieren</string>
+    <string name="beat_strength">Stärke</string>
+    <string name="beat_markers">Marker hinzufügen</string>
+    <string name="beat_found">%1$s Beats gefunden</string>
+    <string name="beat_none">Keine Beats gefunden</string>
+    <string name="beat_bass">Bass</string>
+    <string name="beat_mid">Mitten</string>
+    <string name="beat_high">Höhen</string>
     <string name="a11y_move_to_playhead">Clip zum Abspielkopf verschieben</string>
     <string name="a11y_add_keyframe">Keyframe hinzufügen</string>
     <string name="a11y_remove_keyframe">Keyframe entfernen</string>

@@ -1425,6 +1425,17 @@
     <string name="a11y_extend_end">Bitişi oynatma başlığına uzat</string>
     <string name="a11y_shrink_end_to_playhead">Bitişi oynatma başlığına kısalt</string>
     <string name="a11y_stretch_end_to_playhead">Bitişi oynatma başlığına ger</string>
+    <string name="beat_link">Ritim bağlantısı</string>
+    <string name="beat_target">Hedef katman</string>
+    <string name="beat_band">Frekanslar</string>
+    <string name="beat_property">Canlandır</string>
+    <string name="beat_strength">Güç</string>
+    <string name="beat_markers">İşaretçi ekle</string>
+    <string name="beat_found">%1$s vuruş bulundu</string>
+    <string name="beat_none">Vuruş bulunamadı</string>
+    <string name="beat_bass">Bas</string>
+    <string name="beat_mid">Orta</string>
+    <string name="beat_high">Tiz</string>
     <string name="a11y_move_to_playhead">Klibi oynatma başlığına taşı</string>
     <string name="a11y_add_keyframe">Anahtar kare ekle</string>
     <string name="a11y_remove_keyframe">Anahtar kareyi kaldır</string>

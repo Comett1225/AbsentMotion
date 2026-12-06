@@ -1443,6 +1443,17 @@
     <string name="a11y_extend_end">Estendi la fine fino all\'indicatore di riproduzione</string>
     <string name="a11y_shrink_end_to_playhead">Contrai la fine fino all\'indicatore di riproduzione</string>
     <string name="a11y_stretch_end_to_playhead">Stendi la fine fino all\'indicatore di riproduzione</string>
+    <string name="beat_link">Collegamento ritmico</string>
+    <string name="beat_target">Livello di destinazione</string>
+    <string name="beat_band">Frequenze</string>
+    <string name="beat_property">Anima</string>
+    <string name="beat_strength">Intensità</string>
+    <string name="beat_markers">Aggiungi indicatori</string>
+    <string name="beat_found">%1$s battiti trovati</string>
+    <string name="beat_none">Nessun battito trovato</string>
+    <string name="beat_bass">Bassi</string>
+    <string name="beat_mid">Medi</string>
+    <string name="beat_high">Alti</string>
     <string name="a11y_move_to_playhead">Sposta la clip sull\'indicatore di riproduzione</string>
     <string name="a11y_add_keyframe">Aggiungi keyframe</string>
     <string name="a11y_remove_keyframe">Rimuovi keyframe</string>

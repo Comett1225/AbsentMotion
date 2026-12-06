@@ -1461,6 +1461,17 @@
     <string name="a11y_extend_end">Продлить конец до курсора воспроизведения</string>
     <string name="a11y_shrink_end_to_playhead">Сжать конец до курсора воспроизведения</string>
     <string name="a11y_stretch_end_to_playhead">Растянуть конец до курсора воспроизведения</string>
+    <string name="beat_link">Привязка к биту</string>
+    <string name="beat_target">Целевой слой</string>
+    <string name="beat_band">Частоты</string>
+    <string name="beat_property">Анимировать</string>
+    <string name="beat_strength">Сила</string>
+    <string name="beat_markers">Добавить маркеры</string>
+    <string name="beat_found">Найдено ударов: %1$s</string>
+    <string name="beat_none">Удары не найдены</string>
+    <string name="beat_bass">Низкие</string>
+    <string name="beat_mid">Средние</string>
+    <string name="beat_high">Высокие</string>
     <string name="a11y_move_to_playhead">Переместить клип к курсору воспроизведения</string>
     <string name="a11y_add_keyframe">Добавить ключевой кадр</string>
     <string name="a11y_remove_keyframe">Удалить ключевой кадр</string>

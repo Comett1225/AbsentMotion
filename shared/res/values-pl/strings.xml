@@ -1461,6 +1461,17 @@
     <string name="a11y_extend_end">Wydłuż koniec do głowicy odtwarzania</string>
     <string name="a11y_shrink_end_to_playhead">Skróć koniec do głowicy odtwarzania</string>
     <string name="a11y_stretch_end_to_playhead">Rozciągnij koniec do głowicy odtwarzania</string>
+    <string name="beat_link">Powiązanie z rytmem</string>
+    <string name="beat_target">Warstwa docelowa</string>
+    <string name="beat_band">Częstotliwości</string>
+    <string name="beat_property">Animuj</string>
+    <string name="beat_strength">Siła</string>
+    <string name="beat_markers">Dodaj znaczniki</string>
+    <string name="beat_found">Znaleziono %1$s uderzeń</string>
+    <string name="beat_none">Nie znaleziono uderzeń</string>
+    <string name="beat_bass">Basy</string>
+    <string name="beat_mid">Średnie</string>
+    <string name="beat_high">Wysokie</string>
     <string name="a11y_move_to_playhead">Przenieś klip do głowicy odtwarzania</string>
     <string name="a11y_add_keyframe">Dodaj klatkę kluczową</string>
     <string name="a11y_remove_keyframe">Usuń klatkę kluczową</string>

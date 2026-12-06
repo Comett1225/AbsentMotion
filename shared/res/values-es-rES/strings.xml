@@ -1443,6 +1443,17 @@
     <string name="a11y_extend_end">Ampliar el final hasta el cabezal de reproducción</string>
     <string name="a11y_shrink_end_to_playhead">Reducir el final hasta el cabezal de reproducción</string>
     <string name="a11y_stretch_end_to_playhead">Estirar el final hasta el cabezal de reproducción</string>
+    <string name="beat_link">Enlace de ritmo</string>
+    <string name="beat_target">Capa de destino</string>
+    <string name="beat_band">Frecuencias</string>
+    <string name="beat_property">Animar</string>
+    <string name="beat_strength">Intensidad</string>
+    <string name="beat_markers">Añadir marcadores</string>
+    <string name="beat_found">%1$s pulsos encontrados</string>
+    <string name="beat_none">No se encontraron pulsos</string>
+    <string name="beat_bass">Graves</string>
+    <string name="beat_mid">Medios</string>
+    <string name="beat_high">Agudos</string>
     <string name="a11y_move_to_playhead">Mover el clip al cabezal de reproducción</string>
     <string name="a11y_add_keyframe">Añadir fotograma clave</string>
     <string name="a11y_remove_keyframe">Quitar fotograma clave</string>

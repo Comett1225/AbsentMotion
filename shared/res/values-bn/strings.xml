@@ -1425,6 +1425,17 @@
     <string name="a11y_extend_end">শেষটা প্লেহেড পর্যন্ত বাড়ান</string>
     <string name="a11y_shrink_end_to_playhead">শেষটা প্লেহেড পর্যন্ত ছোট করুন</string>
     <string name="a11y_stretch_end_to_playhead">শেষটা প্লেহেড পর্যন্ত টেনে বাড়ান</string>
+    <string name="beat_link">বিট লিংক</string>
+    <string name="beat_target">লক্ষ্য লেয়ার</string>
+    <string name="beat_band">কম্পাঙ্ক</string>
+    <string name="beat_property">অ্যানিমেট</string>
+    <string name="beat_strength">তীব্রতা</string>
+    <string name="beat_markers">মার্কার যোগ করুন</string>
+    <string name="beat_found">%1$sটি বিট পাওয়া গেছে</string>
+    <string name="beat_none">কোনো বিট পাওয়া যায়নি</string>
+    <string name="beat_bass">বেস</string>
+    <string name="beat_mid">মিড</string>
+    <string name="beat_high">ট্রেবল</string>
     <string name="a11y_move_to_playhead">ক্লিপটি প্লেহেডে সরান</string>
     <string name="a11y_add_keyframe">কীফ্রেম যোগ করুন</string>
     <string name="a11y_remove_keyframe">কীফ্রেম সরান</string>

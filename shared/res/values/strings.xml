@@ -1447,6 +1447,17 @@
     <string name="a11y_extend_end">Extend the end to the playhead</string>
     <string name="a11y_shrink_end_to_playhead">Shrink the end to the playhead</string>
     <string name="a11y_stretch_end_to_playhead">Stretch the end to the playhead</string>
+    <string name="beat_link">Beat Link</string>
+    <string name="beat_target">Target layer</string>
+    <string name="beat_band">Frequencies</string>
+    <string name="beat_property">Animate</string>
+    <string name="beat_strength">Strength</string>
+    <string name="beat_markers">Add markers</string>
+    <string name="beat_found">%1$s beats found</string>
+    <string name="beat_none">No beats found</string>
+    <string name="beat_bass">Bass</string>
+    <string name="beat_mid">Mids</string>
+    <string name="beat_high">Treble</string>
     <string name="a11y_move_to_playhead">Move the clip to the playhead</string>
     <string name="a11y_add_keyframe">Add keyframe</string>
     <string name="a11y_remove_keyframe">Remove keyframe</string>

@@ -1407,6 +1407,17 @@
     <string name="a11y_extend_end">Perpanjang akhir hingga playhead</string>
     <string name="a11y_shrink_end_to_playhead">Perkecil akhir hingga playhead</string>
     <string name="a11y_stretch_end_to_playhead">Rentangkan akhir hingga playhead</string>
+    <string name="beat_link">Tautan Ketukan</string>
+    <string name="beat_target">Lapisan target</string>
+    <string name="beat_band">Frekuensi</string>
+    <string name="beat_property">Animasi</string>
+    <string name="beat_strength">Kekuatan</string>
+    <string name="beat_markers">Tambah penanda</string>
+    <string name="beat_found">%1$s ketukan ditemukan</string>
+    <string name="beat_none">Tidak ada ketukan ditemukan</string>
+    <string name="beat_bass">Bass</string>
+    <string name="beat_mid">Tengah</string>
+    <string name="beat_high">Treble</string>
     <string name="a11y_move_to_playhead">Pindahkan klip ke playhead</string>
     <string name="a11y_add_keyframe">Tambah keyframe</string>
     <string name="a11y_remove_keyframe">Hapus keyframe</string>

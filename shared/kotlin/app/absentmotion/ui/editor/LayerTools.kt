@@ -158,10 +158,12 @@ fun LayerTools(state: EditorState, modifier: Modifier = Modifier, side: Boolean 
     var captions by remember(state.selectedId) { mutableStateOf(false) }
     var controls by remember(state.selectedId) { mutableStateOf(false) }
     var marking by remember(state.selectedId) { mutableStateOf(false) }
+    var beatLink by remember(state.selectedId) { mutableStateOf(false) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val ai = remember(state, context, scope) { app.absentmotion.ai.AiTools(context.applicationContext, state, scope) }
     if (captions) CaptionsSheet(state, clipId = state.selectedId) { captions = false }
+    if (beatLink) still?.takeIf { it.kind == "audio" }?.let { BeatLinkSheet(state, it) { beatLink = false } }
     if (properties) {
         ElementProperties(state, { properties = false }, modifier)
         return
@@ -195,6 +197,10 @@ fun LayerTools(state: EditorState, modifier: Modifier = Modifier, side: Boolean 
             val muted = !sound || silent
             SmallTool(if (muted) PanelIcons.AudioMuted else AudioIcons.Speaker, stringResource(R.string.volume_volume), Modifier.width(183.px).tutorialTarget("tool_volume"), ToolShape,
                 enabled = sound, iconSize = if (muted) 24.dp else 32.dp) { state.volumeOpen = true }
+            if (still?.kind == "audio") {
+                Spacer(Modifier.width(17.px))
+                SmallTool(AudioIcons.Beat, stringResource(R.string.beat_link), Modifier.width(122.px), ToolShape) { beatLink = true }
+            }
         }
         Spacer(Modifier.height(28.px))
         val kind = still?.kind

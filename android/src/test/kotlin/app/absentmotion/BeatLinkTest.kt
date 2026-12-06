@@ -82,4 +82,15 @@ class BeatLinkTest {
         assertEquals(22f, keys[1].v.toFloat(), 1e-3f)
         assertEquals(10f, keys[0].v.toFloat(), 1e-3f)
     }
+
+    @Test fun positionOffsetsXAndYButNotZ() {
+        val layer = Layer(XmlNode.parse("""<shape id="1" startTime="0" endTime="4000"><transform><location value="100,50,0"/></transform></shape>"""))
+        val stretched = layer.withBeatKeys(listOf(Beat(2000, 1f)), BeatProperty.Position, 1f)!!
+        val keys = stretched.element(PropRef(PropRef.Kind.Transform, "location"))!!.keyframes
+        assertEquals(3, keys.size)
+        val parts = keys[1].v.split(',')
+        assertEquals(0f, parts[2].toFloat(), 1e-3f)
+        assertEquals(100f, keys[0].v.split(',')[0].toFloat(), 1e-3f)
+        assertEquals(50f, keys[0].v.split(',')[1].toFloat(), 1e-3f)
+    }
 }
