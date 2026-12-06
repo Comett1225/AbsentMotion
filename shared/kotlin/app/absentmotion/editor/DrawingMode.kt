@@ -250,7 +250,7 @@ fun EditorState.switchBrushMask(id: Long) = edit { it.update(id) { layer -> laye
 
 fun EditorState.cutBrushMask(id: Long) {
     val layer = scene.layer(id)?.takeIf { it.hasBrushMask } ?: return
-    val piece = copyLayers(listOf(scene.pinnedPath(layer)), preserveOutsideParents = true, newId = scene::freeLayerId).single()
+    val piece = copyLayers(listOf(scene.pinnedPath(layer)), preserveOutsideParents = true, newId = scene.freeLayerIds()).single()
         .withLabel(AppText.get(R.string.edit_layer_copy_name, layer.label)).withBrushMask(on = true, invert = !layer.brushMaskInverted)
     edit { it.update(id) { l -> l.withBrushMask(on = true) }.addAbove(piece, id) }
     if (drawing?.layerId == id) leaveDrawing()

@@ -123,6 +123,11 @@ value class Scene(val node: XmlNode) {
 
     fun freeLayerId(): Long = node.layerIds().toHashSet().let { taken -> generateSequence { Layer.newId() }.first { it !in taken } }
 
+    fun freeLayerIds(): () -> Long {
+        val taken = node.layerIds().toHashSet()
+        return { generateSequence { Layer.newId() }.first { taken.add(it) } }
+    }
+
     private fun unique(layer: Layer): Layer {
         val taken = node.layerIds().toHashSet()
         val incoming = layer.node.layerIds().filter { it != 0L }
