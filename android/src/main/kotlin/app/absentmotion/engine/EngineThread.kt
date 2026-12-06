@@ -467,7 +467,8 @@ class EngineThread(private val background: Int, context: Context? = null, privat
                 mediaKey = key
                 val serial = refreshes.get()
                 mediaJob?.cancel()
-                mediaJob = mediaScope.launch { media.update(next); pictureLoads.settled(walkImages); checked(serial) }.also { loading -> loading.invokeOnCompletion { requestRender() } }
+                val images = walkImages
+                mediaJob = mediaScope.launch { media.update(next); pictureLoads.settled(images); checked(serial) }.also { loading -> loading.invokeOnCompletion { requestRender() } }
             }
         }
         requestRender()

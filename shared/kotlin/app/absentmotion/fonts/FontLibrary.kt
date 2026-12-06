@@ -291,35 +291,34 @@ class FontLibrary(context: Context) {
     }
     private fun checkFont(file: File) = checkNotNull(Typeface.Builder(file).build()) { "Not a font." }
     suspend fun resolve(name: String, download: Boolean = false): File? = withContext(Dispatchers.IO) {
-        localFile(name)?.let { return@withContext it }
+        localFile(name)?.let { found ->
+            val now = System.currentTimeMillis()
+            if (found.parentFile == cache && now - found.lastModified() > 86_400_000L) found.setLastModified(now)
+            return@withContext found
+        }
         val font = FontName.parse(name)
         if (!download || font.source != "googlefonts") return@withContext null
         val now = System.currentTimeMillis()
         if (failed.size > 64) failed.entries.removeIf { now - it.value >= 60_000 }
-        val lock = downloadLocks.getOrPut(name) { Mutex() }
-        try {
-            lock.withLock {
-                localFile(name)?.let { return@withLock it }
-                if (System.currentTimeMillis() - (failed[name] ?: 0L) < 60_000) return@withLock null
-                runCatching {
-                    val css = styleCss(font) ?: renderFile(name)?.let { return@withLock it }
-                        ?: googleFonts().firstOrNull { GoogleFonts.key(it.family) == GoogleFonts.key(font.family) }?.nearest(font.weight, font.italic)?.takeIf { it != font }?.let(::styleCss)
-                        ?: error(AppText.get(R.string.font_err_unavailable))
-                    val fontUrl = Regex("url\\((https://fonts\\.gstatic\\.com/[^)]+)\\)").find(css)?.groupValues?.get(1) ?: error(AppText.get(R.string.font_err_unavailable))
-                    val temporary = File.createTempFile("download-", ".font", cache)
-                    try {
-                        request(fontUrl) { input -> temporary.outputStream().use { copyLimited(input, it) } }
-                        checkFont(temporary)
-                        val destination = cachedFile(name)
-                        check(temporary.renameTo(destination))
-                        fontRevision.update { it + 1 }
-                        pruneGoogleCache(destination)
-                        destination
-                    } finally { temporary.delete() }
-                }.onSuccess { failed.remove(name) }.getOrElse { if (it is app.absentmotion.platform.MobileDataRefused) mobileRefused = true; failed[name] = System.currentTimeMillis(); null }
-            }
-        } finally {
-            downloadLocks.remove(name, lock)
+        downloadLocks.getOrPut(name) { Mutex() }.withLock {
+            localFile(name)?.let { return@withLock it }
+            if (System.currentTimeMillis() - (failed[name] ?: 0L) < 60_000) return@withLock null
+            runCatching {
+                val css = styleCss(font) ?: renderFile(name)?.let { return@withLock it }
+                    ?: googleFonts().firstOrNull { GoogleFonts.key(it.family) == GoogleFonts.key(font.family) }?.nearest(font.weight, font.italic)?.takeIf { it != font }?.let(::styleCss)
+                    ?: error(AppText.get(R.string.font_err_unavailable))
+                val fontUrl = Regex("url\\((https://fonts\\.gstatic\\.com/[^)]+)\\)").find(css)?.groupValues?.get(1) ?: error(AppText.get(R.string.font_err_unavailable))
+                val temporary = File.createTempFile("download-", ".font", cache)
+                try {
+                    request(fontUrl) { input -> temporary.outputStream().use { copyLimited(input, it) } }
+                    checkFont(temporary)
+                    val destination = cachedFile(name)
+                    check(temporary.renameTo(destination))
+                    fontRevision.update { it + 1 }
+                    pruneGoogleCache(destination)
+                    destination
+                } finally { temporary.delete() }
+            }.onSuccess { failed.remove(name) }.getOrElse { if (it is app.absentmotion.platform.MobileDataRefused) mobileRefused = true; failed[name] = System.currentTimeMillis(); null }
         }
     }
     @Volatile private var mobileRefused = false

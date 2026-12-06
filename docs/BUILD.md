@@ -182,6 +182,10 @@ Outputs: `android/build/outputs/apk/<flavour>/<type>/app-<flavour>-<type>.apk`, 
   runs on Android 8 to 12 images, through OpenGL when the image has no working Vulkan; `tools/smoke_check.py` renders a still on whichever device `ANDROID_SERIAL` names).
   `AM_PACKAGE=<app id>` points the device tools at a debug copy installed under another app id (an `applicationIdSuffix`), so a
   device that has the real app can be tested without touching it.
+- **A test copy beside the real app:** add `-PamTest=true` to any Android build (for example
+  `./gradlew -PamTest=true :app:assembleFossDebug`). The APK is `app.absentmotion.test`, named **AbsentMotion Test**, with `-test` after the
+  version. It installs next to the normal app with its own projects and settings, so a test build never touches the real one, and it cannot
+  update itself. Pair it with `AM_PACKAGE=app.absentmotion.test` for the device tools.
 
 - **Assets in the APK:** the task `packLanguages` (`android/build.gradle.kts`) copies `shared/assets` into the APK without the translated help pages
   and effect names, and adds one gzip pack per language (`assets/langpacks/<tag>.pack`), which the app unpacks the first time that language is

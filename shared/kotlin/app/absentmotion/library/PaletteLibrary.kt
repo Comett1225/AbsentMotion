@@ -148,7 +148,6 @@ class PaletteLibrary(private val file: File) {
         private val opened = HashMap<String, PaletteLibrary>()
 
         fun at(root: File): PaletteLibrary = synchronized(opened) {
-            if (opened.size > 32) opened.clear()
             opened.getOrPut(root.absolutePath) { PaletteLibrary(File(root, FILE)) }
         }
 

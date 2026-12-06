@@ -171,7 +171,7 @@ private fun EffectRow(state: EditorState, layer: Layer, instance: XmlNode, defin
             PanelSwitch(raw == "true") { if (enabled) set(param, it.toString(), false) }
         }
         "wheel" -> EffectWheel(state, param, raw, enabled, active == param, keyed, { select(param) }) { text, gesture -> set(param, text, gesture) }
-        "color" -> key(layer.id, state.effectIndex, param.id) { EffectColor(state, layer.id, state.effectIndex, param, raw, enabled, active == param, keyed, { select(param) }) { text, gesture -> set(param, text, gesture) } }
+        "color" -> key(layer.id, state.effectIndex, param.id) { EffectColor(state, layer.id, state.effectIndex, definition.category == "key", param, raw, enabled, active == param, keyed, { select(param) }) { text, gesture -> set(param, text, gesture) } }
         "choice" -> if (definition.key == "textblips" && param.id == "voice") BlipVoice(state, param, raw, instance["src"] != null, enabled) { set(param, it, false) }
             else EffectChoice(param, raw, enabled, definition.key) { set(param, it, false) }
         "text" -> if (param.palette) EffectPalette(param, raw, enabled, "${layer.id}:${state.effectIndex}") { set(param, it, false) }
@@ -732,7 +732,7 @@ internal fun pictureColors(bytes: ByteArray, limit: Int = Palettes.MAX_PICTURE_C
 }
 
 @Composable
-private fun EffectColor(state: EditorState, layerId: Long, effectIndex: Int, param: EffectParam, raw: String, enabled: Boolean, active: Boolean, keyed: Boolean, select: () -> Unit, set: (String, Boolean) -> Unit) {
+private fun EffectColor(state: EditorState, layerId: Long, effectIndex: Int, keying: Boolean, param: EffectParam, raw: String, enabled: Boolean, active: Boolean, keyed: Boolean, select: () -> Unit, set: (String, Boolean) -> Unit) {
     val color = parseColor(raw) ?: 0xFFFFFFFF.toInt()
     var expanded by remember(param.id) { mutableStateOf(false) }
     var library by remember(param.id) { mutableStateOf(false) }
@@ -742,7 +742,8 @@ private fun EffectColor(state: EditorState, layerId: Long, effectIndex: Int, par
     val picking = state.eyedropper === apply
     val stopPicking = { if (state.eyedropper === apply) state.eyedropper = null }
     DisposableEffect(state) { onDispose(stopPicking) }
-    val unaffected = remember(layerId, effectIndex) { { scene: Scene -> scene.update(layerId) { l -> l.effects.indices.drop(effectIndex).fold(l) { acc, i -> acc.withEffect(i) { it.with("hidden", "true") } } } } }
+    val catalog by state.engine.effects.collectAsState()
+    val unaffected = remember(layerId, effectIndex, keying, catalog) { { scene: Scene -> scene.pickingFrom(layerId, effectIndex) { id -> keying && catalog.find(id)?.category == "key" } } }
     if (picking) DisposableEffect(unaffected) {
         state.previewChange = unaffected
         onDispose { if (state.previewChange === unaffected) state.previewChange = null }
@@ -789,4 +790,8 @@ private fun EffectColor(state: EditorState, layerId: Long, effectIndex: Int, par
             if (rose.value) { own(); chip(); Swatches(swatches) } else { Swatches(swatches); chip(); own() }
         } }
     }
+}
+
+internal fun Scene.pickingFrom(layerId: Long, effectIndex: Int, hideBefore: (String) -> Boolean): Scene = update(layerId) { l ->
+    l.effects.indices.filter { it >= effectIndex || hideBefore(l.effects[it]["id"] ?: "") }.fold(l) { acc, i -> acc.withEffect(i) { it.with("hidden", "true") } }
 }

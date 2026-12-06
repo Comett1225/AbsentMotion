@@ -1,0 +1,6 @@
+Quality of life update: faster editor that uses less memory.
+Speed: stretch or shrink a layer's end to the playhead.
+Opacity & Blend categories open and close smoothly.
+Computers: the Layers list keeps the open panel.
+Fix: Chroma Key with a black, white or grey key removing grey objects.
+Fix: projects with thousands of layers freezing.

@@ -6,6 +6,24 @@ All notable changes to AbsentMotion are listed here, newest first. The format fo
 Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stands for the feature set as it stood on
 2026-10-12.
 
+## [Unreleased]
+
+## [5.5.3] - 2026-12-06
+
+### Added
+- Speed panel: Shrink end to playhead and Stretch end to playhead buttons under the speed ruler change the layer's length to the playhead and speed its content up or down to fit, keeping keyframes, speed ramps, time remap and group timing in step (one Undo step). Contributed by [krutkrutaya](https://github.com/krutkrutaya).
+- Building from source: `-PamTest=true` builds a test copy (`app.absentmotion.test`, AbsentMotion Test) that installs next to the normal app with its own data.
+
+### Changed
+- Opacity & Blend: blend categories open and close smoothly, and the arrow turns instead of jumping.
+- Computers: picking another layer in the Layers list keeps the open panel (Transform, Opacity & Blend, Effects, Frame & Shadow, or any panel when both layers are the same kind), the same as picking it on the timeline or the canvas. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#51).
+
+### Fixed
+- Projects with thousands of layers: the editor no longer stops responding while scrolling the timeline or duplicating many groups; layer icons are made off the UI thread, timeline icons compare cheaply, the scene is scanned once per change when it goes to the engine, and copied layers get their ids from one set. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#58).
+- Chroma Key and the other key effects: picking the colour of a second key with the eyedropper no longer picks the background left by the first key (which removed most of the layer); the preview shows the layer without the earlier keys while you pick.
+- Chroma Key and Advanced Chroma Key: a black, white or grey key colour now compares brightness as well, so a grey object stays visible next to a black key (two keys on one layer, such as green and black, no longer remove the whole layer). Green and other coloured keys work as before.
+- Editor speed and memory: keyframes, effects, media and easings are read from caches, easing curves are worked out without a trip to the engine, the engine scans a scene once per change, snapping remembers its targets, long sessions no longer grow font, waveform, video and project caches without limit, and big projects autosave less often. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#64).
+
 ## [5.5.2] - 2026-12-06
 
 ### Added

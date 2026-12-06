@@ -2,6 +2,14 @@ package app.absentmotion.ui.editor.panels
 
 import app.absentmotion.ui.editor.deskVerticalScroll
 import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -30,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -52,6 +61,7 @@ import app.absentmotion.model.blend
 import app.absentmotion.model.withBlend
 import app.absentmotion.ui.editor.PanelIcons
 import app.absentmotion.ui.theme.Am
+import app.absentmotion.ui.theme.Motion
 
 private class Mode(val id: String, @StringRes val name: Int)
 
@@ -92,29 +102,45 @@ internal fun BlendingPanel(state: EditorState, layer: Layer, modifier: Modifier 
             Categories.forEach { (name, modes) ->
                 val open = name in expanded.value
                 val current = modes.firstOrNull { it.id == blend }
-                Row(
-                    Modifier.fillMaxWidth().height(104.px).clip(PanelShape).background(RowFill)
-                        .clickable { if (modes.size == 1) state.editSelected { it.withBlend(modes[0].id) } else expanded.value = if (open) expanded.value - name else expanded.value + name },
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Box(Modifier.width(if (modes.size > 1) 101.px else 26.px), contentAlignment = Alignment.Center) {
-                        if (modes.size > 1) Chevron(open)
-                    }
-                    Text(stringResource(name), Modifier.weight(1f), color = Am.OnDark, fontSize = 15.sp, maxLines = 1, softWrap = false)
-                    if (current != null && (!open || modes.size == 1)) {
-                        Text(stringResource(current.name), color = Am.Accent, fontSize = 15.sp, maxLines = 1, softWrap = false)
-                        Tick()
-                    }
-                }
-                if (open && modes.size > 1) {
-                    modes.forEach { mode ->
-                        val selected = mode.id == blend
-                        Row(
-                            Modifier.fillMaxWidth().height(104.px).clip(PanelShape).background(Am.Field).clickable { state.editSelected { it.withBlend(mode.id) } },
-                            verticalAlignment = Alignment.CenterVertically,
+                Column(Modifier.fillMaxWidth()) {
+                    Row(
+                        Modifier.fillMaxWidth().height(104.px).clip(PanelShape).background(RowFill)
+                            .clickable { if (modes.size == 1) state.editSelected { it.withBlend(modes[0].id) } else expanded.value = if (open) expanded.value - name else expanded.value + name },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(Modifier.width(if (modes.size > 1) 101.px else 26.px), contentAlignment = Alignment.Center) {
+                            if (modes.size > 1) Chevron(open)
+                        }
+                        Text(stringResource(name), Modifier.weight(1f), color = Am.OnDark, fontSize = 15.sp, maxLines = 1, softWrap = false)
+                        AnimatedVisibility(
+                            current != null && (!open || modes.size == 1),
+                            enter = expandHorizontally(Motion.enter()) + fadeIn(Motion.enter()),
+                            exit = shrinkHorizontally(Motion.exit()) + fadeOut(Motion.exit()),
                         ) {
-                            Text(stringResource(mode.name), Modifier.padding(start = 101.px).weight(1f), color = if (selected) Am.Accent else Am.OnDark, fontSize = 15.sp, maxLines = 1, softWrap = false)
-                            if (selected) Tick()
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                current?.let { c ->
+                                    Text(stringResource(c.name), color = Am.Accent, fontSize = 15.sp, maxLines = 1, softWrap = false)
+                                    Tick()
+                                }
+                            }
+                        }
+                    }
+                    AnimatedVisibility(
+                        open && modes.size > 1,
+                        enter = expandVertically(Motion.enter()) + fadeIn(Motion.enter()),
+                        exit = shrinkVertically(Motion.exit()) + fadeOut(Motion.exit()),
+                    ) {
+                        Column(Modifier.padding(top = 18.px), verticalArrangement = Arrangement.spacedBy(18.px)) {
+                            modes.forEach { mode ->
+                                val selected = mode.id == blend
+                                Row(
+                                    Modifier.fillMaxWidth().height(104.px).clip(PanelShape).background(Am.Field).clickable { state.editSelected { it.withBlend(mode.id) } },
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Text(stringResource(mode.name), Modifier.padding(start = 101.px).weight(1f), color = if (selected) Am.Accent else Am.OnDark, fontSize = 15.sp, maxLines = 1, softWrap = false)
+                                    if (selected) Tick()
+                                }
+                            }
                         }
                     }
                 }
@@ -148,10 +174,10 @@ private fun Tick() {
 
 @Composable
 private fun Chevron(open: Boolean) {
-    Canvas(Modifier.size(14.dp)) {
+    val turn by animateFloatAsState(if (open) 90f else 0f, Motion.fast(), label = "chevron")
+    Canvas(Modifier.size(14.dp).rotate(turn)) {
         val path = Path().apply {
-            if (open) { moveTo(size.width * 0.1f, size.height * 0.3f); lineTo(size.width * 0.9f, size.height * 0.3f); lineTo(size.width * 0.5f, size.height * 0.85f) }
-            else { moveTo(size.width * 0.25f, size.height * 0.1f); lineTo(size.width * 0.25f, size.height * 0.9f); lineTo(size.width * 0.85f, size.height * 0.5f) }
+            moveTo(size.width * 0.25f, size.height * 0.1f); lineTo(size.width * 0.25f, size.height * 0.9f); lineTo(size.width * 0.85f, size.height * 0.5f)
             close()
         }
         drawPath(path, Am.OnDarkDim)

@@ -80,6 +80,13 @@ class NestedLayerIdsTest {
         assertNotEquals(101L, again[0].id)
         assertEquals("${again[0].id}", again[1].node["parent"])
         assertTrue(scene.freeLayerId() !in ids)
+        val next = scene.freeLayerIds()
+        val fresh = List(500) { next() }
+        assertEquals(500, fresh.toSet().size)
+        assertTrue(fresh.none { it in ids })
+        val copy = XmlNode.parse(scene.node.toXml())
+        assertTrue(copy !== scene.node && copy == scene.node && copy.hashCode() == scene.node.hashCode())
+        assertNotEquals(scene.node, scene.layers[0].node)
     }
 
     @Test fun groupsSharingChildIdsStillMixEverySoundOnItsOwn() {

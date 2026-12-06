@@ -22,31 +22,28 @@ internal object VideoSources {
 
     private val locks = java.util.concurrent.ConcurrentHashMap<String, Any>()
 
-    private fun index(context: Context, uri: String): Index {
-        if (locks.size > 256) locks.clear()
-        return synchronized(locks.getOrPut(uri) { Any() }) {
-            val key = uri + "\n" + mediaVersion(context, uri)
-            indices.get(key)?.let { return it }
-            val extractor = openDemuxer(context, Uri.parse(openableUri(uri)), "video/")
-            try {
-                val track = (0 until extractor.trackCount).first { extractor.getTrackFormat(it).getString(MediaFormat.KEY_MIME)?.startsWith("video/") == true }
-                extractor.selectTrack(track)
-                val samples = Stamps()
-                val syncs = Stamps()
-                while (extractor.hasSample) {
-                    val time = extractor.sampleTime
-                    if (time >= 0) {
-                        if (samples.count >= MAX_SAMPLES) throw IllegalStateException(AppText.get(R.string.media_error_too_many_frames))
-                        samples.add(time)
-                        if (extractor.sampleFlags and MediaExtractor.SAMPLE_FLAG_SYNC != 0) syncs.add(time)
-                    }
-                    if (!extractor.advance()) break
+    private fun index(context: Context, uri: String): Index = synchronized(locks.getOrPut(uri) { Any() }) {
+        val key = uri + "\n" + mediaVersion(context, uri)
+        indices.get(key)?.let { return it }
+        val extractor = openDemuxer(context, Uri.parse(openableUri(uri)), "video/")
+        try {
+            val track = (0 until extractor.trackCount).first { extractor.getTrackFormat(it).getString(MediaFormat.KEY_MIME)?.startsWith("video/") == true }
+            extractor.selectTrack(track)
+            val samples = Stamps()
+            val syncs = Stamps()
+            while (extractor.hasSample) {
+                val time = extractor.sampleTime
+                if (time >= 0) {
+                    if (samples.count >= MAX_SAMPLES) throw IllegalStateException(AppText.get(R.string.media_error_too_many_frames))
+                    samples.add(time)
+                    if (extractor.sampleFlags and MediaExtractor.SAMPLE_FLAG_SYNC != 0) syncs.add(time)
                 }
-                val stamps = samples.sortedDistinct()
-                check(stamps.isNotEmpty())
-                return Index(stamps, longestSyncGap(syncs.sortedDistinct(), stamps.last(), stamps.first())).also { indices.put(key, it) }
-            } finally { extractor.release() }
-        }
+                if (!extractor.advance()) break
+            }
+            val stamps = samples.sortedDistinct()
+            check(stamps.isNotEmpty())
+            return Index(stamps, longestSyncGap(syncs.sortedDistinct(), stamps.last(), stamps.first())).also { indices.put(key, it) }
+        } finally { extractor.release() }
     }
 
     private const val INDEX_BYTES = 16 shl 20

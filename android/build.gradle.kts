@@ -13,6 +13,7 @@ val appVersion = Properties().apply { rootProject.file("version.properties").inp
 val appAbi = providers.gradleProperty("amAbi").getOrElse("arm64-v8a")
 require(appAbi in setOf("arm64-v8a", "x86_64")) { "amAbi must be arm64-v8a or x86_64, not $appAbi" }
 val toolVerificationOff = providers.gradleProperty("toolVerificationOff").orNull == "true"
+val testCopy = providers.gradleProperty("amTest").orNull == "true"
 if (toolVerificationOff && gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) || it.contains("bundle", ignoreCase = true) || it == "build" || it == "assemble" }) {
     throw GradleException("toolVerificationOff is for debug builds only: release builds always check tool signatures")
 }
@@ -32,7 +33,9 @@ android {
     ndkVersion = "30.0.16248370"
 
     defaultConfig {
-        applicationId = "app.absentmotion"
+        applicationId = if (testCopy) "app.absentmotion.test" else "app.absentmotion"
+        if (testCopy) versionNameSuffix = "-test"
+        manifestPlaceholders["appLabel"] = if (testCopy) "AbsentMotion Test" else "AbsentMotion"
         minSdk = 33
         targetSdk = 37
         versionCode = appVersion.getProperty("versionCode").toInt()

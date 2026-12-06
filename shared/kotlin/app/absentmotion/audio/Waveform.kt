@@ -43,7 +43,7 @@ object Waveforms {
         val app = context.applicationContext
         worker.execute {
             val peaks = load(app, uri)
-            if (ready.size > 512) ready.clear()
+            if (ready.size > 512) { ready.clear(); synchronized(asked) { asked.clear() } }
             ready[uri] = peaks
             synchronized(asked) { asked[uri] = if (peaks.data.isNotEmpty()) 0L else System.currentTimeMillis() }
         }
