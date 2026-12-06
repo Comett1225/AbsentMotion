@@ -1264,6 +1264,14 @@
     <string name="menu_extract_audio">Extraer audio</string>
     <string name="menu_mark_beats">Marcar pulsos</string>
     <string name="menu_unmark_beats">Quitar pulsos</string>
+    <string name="loop">Bucle</string>
+    <string name="loop_property">Propiedad</string>
+    <string name="loop_mode">Modo</string>
+    <string name="loop_repeats">Repeticiones</string>
+    <string name="loop_pause">Pausa</string>
+    <string name="loop_elastic">Elástico</string>
+    <string name="loop_repeat">Repetir</string>
+    <string name="loop_ping_pong">Ping-pong</string>
     <string name="menu_remove_all_bookmarks">Quitar todos los marcadores</string>
     <string name="menu_no_new_beats">No se encontraron pulsos nuevos</string>
     <string name="menu_beats_not_found">No se pudieron encontrar los pulsos</string>

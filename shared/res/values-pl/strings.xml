@@ -1278,6 +1278,14 @@
     <string name="menu_extract_audio">Wyodrębnij dźwięk</string>
     <string name="menu_mark_beats">Oznacz uderzenia</string>
     <string name="menu_unmark_beats">Usuń uderzenia</string>
+    <string name="loop">Pętla</string>
+    <string name="loop_property">Właściwość</string>
+    <string name="loop_mode">Tryb</string>
+    <string name="loop_repeats">Powtórzenia</string>
+    <string name="loop_pause">Pauza</string>
+    <string name="loop_elastic">Sprężyste</string>
+    <string name="loop_repeat">Powtórz</string>
+    <string name="loop_ping_pong">Ping-pong</string>
     <string name="menu_remove_all_bookmarks">Usuń wszystkie zakładki</string>
     <string name="menu_no_new_beats">Nie znaleziono nowych uderzeń</string>
     <string name="menu_beats_not_found">Nie udało się znaleźć uderzeń</string>

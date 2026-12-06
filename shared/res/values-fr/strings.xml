@@ -1264,6 +1264,14 @@
     <string name="menu_extract_audio">Extraire l’audio</string>
     <string name="menu_mark_beats">Marquer les temps</string>
     <string name="menu_unmark_beats">Retirer les temps</string>
+    <string name="loop">Boucle</string>
+    <string name="loop_property">Propriété</string>
+    <string name="loop_mode">Mode</string>
+    <string name="loop_repeats">Répétitions</string>
+    <string name="loop_pause">Pause</string>
+    <string name="loop_elastic">Élastique</string>
+    <string name="loop_repeat">Répéter</string>
+    <string name="loop_ping_pong">Ping-pong</string>
     <string name="menu_remove_all_bookmarks">Supprimer tous les repères</string>
     <string name="menu_no_new_beats">Aucun nouveau temps détecté</string>
     <string name="menu_beats_not_found">Impossible de détecter les temps</string>

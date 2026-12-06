@@ -1236,6 +1236,14 @@
     <string name="menu_extract_audio">擷取音訊</string>
     <string name="menu_mark_beats">標記節拍</string>
     <string name="menu_unmark_beats">取消節拍標記</string>
+    <string name="loop">循環</string>
+    <string name="loop_property">屬性</string>
+    <string name="loop_mode">模式</string>
+    <string name="loop_repeats">重複次數</string>
+    <string name="loop_pause">暫停</string>
+    <string name="loop_elastic">彈性</string>
+    <string name="loop_repeat">重複</string>
+    <string name="loop_ping_pong">乒乓</string>
     <string name="menu_remove_all_bookmarks">移除所有書籤</string>
     <string name="menu_no_new_beats">找不到新的節拍</string>
     <string name="menu_beats_not_found">找不到節拍</string>

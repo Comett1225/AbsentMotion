@@ -1278,6 +1278,14 @@
     <string name="menu_extract_audio">Витягти аудіо</string>
     <string name="menu_mark_beats">Позначити удари</string>
     <string name="menu_unmark_beats">Зняти позначки</string>
+    <string name="loop">Цикл</string>
+    <string name="loop_property">Властивість</string>
+    <string name="loop_mode">Режим</string>
+    <string name="loop_repeats">Повтори</string>
+    <string name="loop_pause">Пауза</string>
+    <string name="loop_elastic">Пружність</string>
+    <string name="loop_repeat">Повтор</string>
+    <string name="loop_ping_pong">Пінг-понг</string>
     <string name="menu_remove_all_bookmarks">Видалити всі закладки</string>
     <string name="menu_no_new_beats">Нових ударів не знайдено</string>
     <string name="menu_beats_not_found">Не вдалося знайти удари</string>

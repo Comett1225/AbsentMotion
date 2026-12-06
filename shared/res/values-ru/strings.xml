@@ -1278,6 +1278,14 @@
     <string name="menu_extract_audio">Извлечь аудио</string>
     <string name="menu_mark_beats">Отметить биты</string>
     <string name="menu_unmark_beats">Убрать отметки</string>
+    <string name="loop">Цикл</string>
+    <string name="loop_property">Свойство</string>
+    <string name="loop_mode">Режим</string>
+    <string name="loop_repeats">Повторы</string>
+    <string name="loop_pause">Пауза</string>
+    <string name="loop_elastic">Упругость</string>
+    <string name="loop_repeat">Повтор</string>
+    <string name="loop_ping_pong">Пинг-понг</string>
     <string name="menu_remove_all_bookmarks">Удалить все закладки</string>
     <string name="menu_no_new_beats">Новые биты не найдены</string>
     <string name="menu_beats_not_found">Не удалось найти биты</string>

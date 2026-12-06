@@ -1250,6 +1250,14 @@
     <string name="menu_extract_audio">ऑडियो निकालें</string>
     <string name="menu_mark_beats">बीट्स मार्क करें</string>
     <string name="menu_unmark_beats">बीट मार्क हटाएँ</string>
+    <string name="loop">लूप</string>
+    <string name="loop_property">प्रॉपर्टी</string>
+    <string name="loop_mode">मोड</string>
+    <string name="loop_repeats">दोहराव</string>
+    <string name="loop_pause">रोक</string>
+    <string name="loop_elastic">लचीला</string>
+    <string name="loop_repeat">दोहराएँ</string>
+    <string name="loop_ping_pong">पिंग-पॉन्ग</string>
     <string name="menu_remove_all_bookmarks">सभी बुकमार्क हटाएं</string>
     <string name="menu_no_new_beats">कोई नई बीट नहीं मिली</string>
     <string name="menu_beats_not_found">बीट्स नहीं मिलीं</string>

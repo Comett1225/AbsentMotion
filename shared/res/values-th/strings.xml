@@ -1236,6 +1236,14 @@
     <string name="menu_extract_audio">แยกเสียง</string>
     <string name="menu_mark_beats">ทำเครื่องหมายบีต</string>
     <string name="menu_unmark_beats">ลบเครื่องหมายบีต</string>
+    <string name="loop">ลูป</string>
+    <string name="loop_property">คุณสมบัติ</string>
+    <string name="loop_mode">โหมด</string>
+    <string name="loop_repeats">จำนวนรอบ</string>
+    <string name="loop_pause">หยุดชั่วคราว</string>
+    <string name="loop_elastic">ยืดหยุ่น</string>
+    <string name="loop_repeat">ทำซ้ำ</string>
+    <string name="loop_ping_pong">ปิงปอง</string>
     <string name="menu_remove_all_bookmarks">ลบบุ๊กมาร์กทั้งหมด</string>
     <string name="menu_no_new_beats">ไม่พบบีตใหม่</string>
     <string name="menu_beats_not_found">ไม่พบบีต</string>

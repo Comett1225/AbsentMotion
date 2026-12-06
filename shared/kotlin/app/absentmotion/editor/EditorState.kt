@@ -402,6 +402,8 @@ class EditorState(
 
     var easingOpen by mutableStateOf(false)
 
+    var loopOpen by mutableStateOf(false)
+
     var easingHint by mutableStateOf(false)
     var easingBetween by mutableStateOf(false)
 

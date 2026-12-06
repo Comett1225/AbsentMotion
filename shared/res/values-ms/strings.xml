@@ -1236,6 +1236,14 @@
     <string name="menu_extract_audio">Ekstrak audio</string>
     <string name="menu_mark_beats">Tandakan Rentak</string>
     <string name="menu_unmark_beats">Buang tanda rentak</string>
+    <string name="loop">Gelung</string>
+    <string name="loop_property">Sifat</string>
+    <string name="loop_mode">Mod</string>
+    <string name="loop_repeats">Ulangan</string>
+    <string name="loop_pause">Jeda</string>
+    <string name="loop_elastic">Anjal</string>
+    <string name="loop_repeat">Ulang</string>
+    <string name="loop_ping_pong">Ping-Pong</string>
     <string name="menu_remove_all_bookmarks">Alih Keluar Semua Penanda Buku</string>
     <string name="menu_no_new_beats">Tiada rentak baharu ditemui</string>
     <string name="menu_beats_not_found">Rentak tidak ditemui</string>
