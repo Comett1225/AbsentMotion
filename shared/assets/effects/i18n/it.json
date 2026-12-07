@@ -10408,6 +10408,58 @@
      "label": "Quantità"
     }
    }
+  },
+  "sblur": {
+   "name": "S_Blur",
+   "description": "Sfocatura gaussiana in stile Sapphire: raggi orizzontali e verticali separati, bordi Limita, Rifletti o Mosaico su ciascun asse e Miscela con l'originale.",
+   "params": {
+    "blurx": {
+     "label": "Sfocatura X"
+    },
+    "blury": {
+     "label": "Sfocatura Y"
+    },
+    "wrapx": {
+     "label": "Bordi X",
+     "options": [
+      "Limita",
+      "Rifletti",
+      "Mosaico"
+     ]
+    },
+    "wrapy": {
+     "label": "Bordi Y",
+     "options": [
+      "Limita",
+      "Rifletti",
+      "Mosaico"
+     ]
+    },
+    "blend": {
+     "label": "Miscela"
+    }
+   }
+  },
+  "sblurdirectional": {
+   "name": "S_BlurDirectional",
+   "description": "Sfocatura di movimento direzionale lungo Angolo e Lunghezza sfocatura con campioni unilaterali o bidirezionali e dithering nello spazio immagine per nascondere le bande.",
+   "params": {
+    "angle": {
+     "label": "Angolo"
+    },
+    "bidirectional": {
+     "label": "Bidirezionale"
+    },
+    "samples": {
+     "label": "Campioni"
+    },
+    "blend": {
+     "label": "Miscela"
+    },
+    "blurLength": {
+     "label": "Lunghezza sfocatura"
+    }
+   }
   }
  }
 }

@@ -10408,6 +10408,58 @@
      "label": "양"
     }
    }
+  },
+  "sblur": {
+   "name": "S_Blur",
+   "description": "Sapphire 스타일 가우시안 흐림: 가로와 세로 반경을 따로 설정하고 각 축의 가장자리를 자르기, 반사, 타일 중에서 고르며 원본과 혼합합니다.",
+   "params": {
+    "blurx": {
+     "label": "흐림 X"
+    },
+    "blury": {
+     "label": "흐림 Y"
+    },
+    "wrapx": {
+     "label": "가장자리 X",
+     "options": [
+      "자르기",
+      "반사",
+      "타일"
+     ]
+    },
+    "wrapy": {
+     "label": "가장자리 Y",
+     "options": [
+      "자르기",
+      "반사",
+      "타일"
+     ]
+    },
+    "blend": {
+     "label": "혼합"
+    }
+   }
+  },
+  "sblurdirectional": {
+   "name": "S_BlurDirectional",
+   "description": "각도와 블러 길이를 따르는 방향성 모션 블러로, 한쪽 또는 양방향 샘플과 밴딩을 숨기는 이미지 공간 디더링을 사용합니다.",
+   "params": {
+    "angle": {
+     "label": "각도"
+    },
+    "bidirectional": {
+     "label": "양방향"
+    },
+    "samples": {
+     "label": "샘플"
+    },
+    "blend": {
+     "label": "혼합"
+    },
+    "blurLength": {
+     "label": "블러 길이"
+    }
+   }
   }
  }
 }

@@ -1,0 +1,63 @@
+{
+ "id": "sblur",
+ "name": "S_Blur",
+ "category": "ae",
+ "group": "aeblur",
+ "since": "5.5.5",
+ "description": "Sapphire-style Gaussian blur: separate horizontal and vertical radii, Clamp, Reflect or Tile edges on each axis, and Mix back to the original.",
+ "params": [
+  {
+   "id": "blurx",
+   "label": "Blur X",
+   "type": "float",
+   "default": 20,
+   "min": 0,
+   "max": 500,
+   "step": 0.1,
+   "unit": "px"
+  },
+  {
+   "id": "blury",
+   "label": "Blur Y",
+   "type": "float",
+   "default": 20,
+   "min": 0,
+   "max": 500,
+   "step": 0.1,
+   "unit": "px"
+  },
+  {
+   "id": "wrapx",
+   "label": "Wrap X",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    "Clamp",
+    "Reflect",
+    "Tile"
+   ]
+  },
+  {
+   "id": "wrapy",
+   "label": "Wrap Y",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    "Clamp",
+    "Reflect",
+    "Tile"
+   ]
+  },
+  {
+   "id": "blend",
+   "label": "Mix",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float blurx;\nuniform float blury;\nuniform float wrapx;\nuniform float wrapy;\nuniform float blend;\nfloat wrapAxis(float v, float lo, float span, float mode) {\n    if (mode < 0.5) return clamp(v, lo, lo + span);\n    if (mode < 1.5) {\n        float t = mod(v - lo, span * 2.0);\n        return lo + (t > span ? span * 2.0 - t : t);\n    }\n    return lo + mod(v - lo, span);\n}\nfloat dither(float2 p) {\n    return fract(52.9829189 * fract(dot(p, float2(0.06711056, 0.00583715))));\n}\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    if (blurx <= 0.01 && blury <= 0.01) return src;\n    float sx = max(blurx / 3.0, 0.001);\n    float sy = max(blury / 3.0, 0.001);\n    float jx = dither(coord);\n    float jy = dither(coord + 13.7);\n    float loX = screen.x + 0.5, spanX = max(screen.z - 1.0, 1.0);\n    float loY = screen.y + 0.5, spanY = max(screen.w - 1.0, 1.0);\n    float4 sum = float4(0.0);\n    float total = 0.0;\n    for (int y = 0; y < 7; y++) {\n        for (int x = 0; x < 7; x++) {\n            float ox = ((float(x) + jx) / 6.0 - 0.5) * 2.0 * blurx;\n            float oy = ((float(y) + jy) / 6.0 - 0.5) * 2.0 * blury;\n            float w = exp(-0.5 * (ox * ox / (sx * sx) + oy * oy / (sy * sy)));\n            float2 q = float2(wrapAxis(coord.x + ox, loX, spanX, wrapx), wrapAxis(coord.y + oy, loY, spanY, wrapy));\n            sum += float4(image.eval(q)) * w;\n            total += w;\n        }\n    }\n    return mix(src, half4(sum / total), half(clamp(blend, 0.0, 1.0)));\n}\n"
+}

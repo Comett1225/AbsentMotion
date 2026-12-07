@@ -10408,6 +10408,58 @@
      "label": "Quantidade"
     }
    }
+  },
+  "sblur": {
+   "name": "S_Blur",
+   "description": "Desfoque gaussiano no estilo Sapphire: raios horizontais e verticais separados, bordas Limitar, Refletir ou Mosaico em cada eixo e Mistura com o original.",
+   "params": {
+    "blurx": {
+     "label": "Desfoque X"
+    },
+    "blury": {
+     "label": "Desfoque Y"
+    },
+    "wrapx": {
+     "label": "Bordas X",
+     "options": [
+      "Limitar",
+      "Refletir",
+      "Mosaico"
+     ]
+    },
+    "wrapy": {
+     "label": "Bordas Y",
+     "options": [
+      "Limitar",
+      "Refletir",
+      "Mosaico"
+     ]
+    },
+    "blend": {
+     "label": "Mistura"
+    }
+   }
+  },
+  "sblurdirectional": {
+   "name": "S_BlurDirectional",
+   "description": "Desfoque de movimento direcional ao longo do Ângulo e Comprimento do desfoque com amostras unilaterais ou bidirecionais e dithering no espaço da imagem para esconder faixas.",
+   "params": {
+    "angle": {
+     "label": "Ângulo"
+    },
+    "bidirectional": {
+     "label": "Bidirecional"
+    },
+    "samples": {
+     "label": "Amostras"
+    },
+    "blend": {
+     "label": "Mistura"
+    },
+    "blurLength": {
+     "label": "Comprimento do desfoque"
+    }
+   }
   }
  }
 }

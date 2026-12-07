@@ -10408,6 +10408,58 @@
      "label": "Ilość"
     }
    }
+  },
+  "sblur": {
+   "name": "S_Blur",
+   "description": "Rozmycie Gaussa w stylu Sapphire: osobne promienie poziome i pionowe, krawędzie Przycinaj, Odbij lub Kafelki na każdej osi i Mieszanie z oryginałem.",
+   "params": {
+    "blurx": {
+     "label": "Rozmycie X"
+    },
+    "blury": {
+     "label": "Rozmycie Y"
+    },
+    "wrapx": {
+     "label": "Krawędzie X",
+     "options": [
+      "Przycinaj",
+      "Odbij",
+      "Kafelki"
+     ]
+    },
+    "wrapy": {
+     "label": "Krawędzie Y",
+     "options": [
+      "Przycinaj",
+      "Odbij",
+      "Kafelki"
+     ]
+    },
+    "blend": {
+     "label": "Mieszanie"
+    }
+   }
+  },
+  "sblurdirectional": {
+   "name": "S_BlurDirectional",
+   "description": "Kierunkowe rozmycie ruchu wzdłuż Kąta i Długości rozmycia z jednostronnymi lub dwukierunkowymi próbkami i ditheringiem w przestrzeni obrazu ukrywającym pasy.",
+   "params": {
+    "angle": {
+     "label": "Kąt"
+    },
+    "bidirectional": {
+     "label": "Dwukierunkowe"
+    },
+    "samples": {
+     "label": "Próbki"
+    },
+    "blend": {
+     "label": "Mieszanie"
+    },
+    "blurLength": {
+     "label": "Długość rozmycia"
+    }
+   }
   }
  }
 }

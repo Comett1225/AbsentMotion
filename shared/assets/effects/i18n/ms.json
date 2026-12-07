@@ -10408,6 +10408,58 @@
      "label": "Jumlah"
     }
    }
+  },
+  "sblur": {
+   "name": "S_Blur",
+   "description": "Kabur Gaussian gaya Sapphire: jejari mendatar dan menegak berasingan, tepi Had, Pantul atau Jubin pada setiap paksi dan Campuran dengan asal.",
+   "params": {
+    "blurx": {
+     "label": "Kabur X"
+    },
+    "blury": {
+     "label": "Kabur Y"
+    },
+    "wrapx": {
+     "label": "Tepi X",
+     "options": [
+      "Had",
+      "Pantul",
+      "Jubin"
+     ]
+    },
+    "wrapy": {
+     "label": "Tepi Y",
+     "options": [
+      "Had",
+      "Pantul",
+      "Jubin"
+     ]
+    },
+    "blend": {
+     "label": "Campuran"
+    }
+   }
+  },
+  "sblurdirectional": {
+   "name": "S_BlurDirectional",
+   "description": "Kabur gerakan berarah sepanjang Sudut dan Panjang kabur dengan sampel satu hala atau dua hala dan dithering ruang imej untuk menyembunyikan jalur.",
+   "params": {
+    "angle": {
+     "label": "Sudut"
+    },
+    "bidirectional": {
+     "label": "Dua hala"
+    },
+    "samples": {
+     "label": "Sampel"
+    },
+    "blend": {
+     "label": "Campuran"
+    },
+    "blurLength": {
+     "label": "Panjang kabur"
+    }
+   }
   }
  }
 }

@@ -10408,6 +10408,58 @@
      "label": "Lượng"
     }
    }
+  },
+  "sblur": {
+   "name": "S_Blur",
+   "description": "Làm mờ Gaussian kiểu Sapphire: bán kính ngang và dọc riêng, viền Giới hạn, Phản chiếu hoặc Lát trên mỗi trục và Trộn với bản gốc.",
+   "params": {
+    "blurx": {
+     "label": "Nhòe X"
+    },
+    "blury": {
+     "label": "Nhòe Y"
+    },
+    "wrapx": {
+     "label": "Viền X",
+     "options": [
+      "Giới hạn",
+      "Phản chiếu",
+      "Lát"
+     ]
+    },
+    "wrapy": {
+     "label": "Viền Y",
+     "options": [
+      "Giới hạn",
+      "Phản chiếu",
+      "Lát"
+     ]
+    },
+    "blend": {
+     "label": "Trộn"
+    }
+   }
+  },
+  "sblurdirectional": {
+   "name": "S_BlurDirectional",
+   "description": "Nhòe chuyển động có hướng theo Góc và Độ dài nhòe với mẫu một chiều hoặc hai chiều và dithering trong không gian ảnh để giấu vệt màu.",
+   "params": {
+    "angle": {
+     "label": "Góc"
+    },
+    "bidirectional": {
+     "label": "Hai chiều"
+    },
+    "samples": {
+     "label": "Mẫu"
+    },
+    "blend": {
+     "label": "Trộn"
+    },
+    "blurLength": {
+     "label": "Độ dài nhòe"
+    }
+   }
   }
  }
 }

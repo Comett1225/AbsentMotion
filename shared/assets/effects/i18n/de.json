@@ -10408,6 +10408,58 @@
      "label": "Menge"
     }
    }
+  },
+  "sblur": {
+   "name": "S_Blur",
+   "description": "Gaußscher Weichzeichner im Sapphire-Stil: getrennte Radien für X und Y, Ränder als Begrenzen, Spiegeln oder Kacheln pro Achse und Mischung mit dem Original.",
+   "params": {
+    "blurx": {
+     "label": "Unschärfe X"
+    },
+    "blury": {
+     "label": "Unschärfe Y"
+    },
+    "wrapx": {
+     "label": "Ränder X",
+     "options": [
+      "Begrenzen",
+      "Spiegeln",
+      "Kacheln"
+     ]
+    },
+    "wrapy": {
+     "label": "Ränder Y",
+     "options": [
+      "Begrenzen",
+      "Spiegeln",
+      "Kacheln"
+     ]
+    },
+    "blend": {
+     "label": "Mischung"
+    }
+   }
+  },
+  "sblurdirectional": {
+   "name": "S_BlurDirectional",
+   "description": "Gerichtete Bewegungsunschärfe entlang Winkel und Unschärfelänge mit ein- oder beidseitigen Abtastungen und Bildraum-Dithering gegen Streifen.",
+   "params": {
+    "angle": {
+     "label": "Winkel"
+    },
+    "bidirectional": {
+     "label": "Beidseitig"
+    },
+    "samples": {
+     "label": "Abtastungen"
+    },
+    "blend": {
+     "label": "Mischung"
+    },
+    "blurLength": {
+     "label": "Unschärfelänge"
+    }
+   }
   }
  }
 }

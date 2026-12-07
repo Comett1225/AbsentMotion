@@ -10408,6 +10408,58 @@
      "label": "Hoeveelheid"
     }
    }
+  },
+  "sblur": {
+   "name": "S_Blur",
+   "description": "Gaussiaanse vervaging in Sapphire-stijl: aparte horizontale en verticale stralen, randen Beperken, Spiegelen of Tegels per as en Mengen met het origineel.",
+   "params": {
+    "blurx": {
+     "label": "Vervaging X"
+    },
+    "blury": {
+     "label": "Vervaging Y"
+    },
+    "wrapx": {
+     "label": "Randen X",
+     "options": [
+      "Beperken",
+      "Spiegelen",
+      "Tegels"
+     ]
+    },
+    "wrapy": {
+     "label": "Randen Y",
+     "options": [
+      "Beperken",
+      "Spiegelen",
+      "Tegels"
+     ]
+    },
+    "blend": {
+     "label": "Mengen"
+    }
+   }
+  },
+  "sblurdirectional": {
+   "name": "S_BlurDirectional",
+   "description": "Gerichte bewegingsonscherpte langs Hoek en Onscherptelengte met eenzijdige of tweezijdige monsters en beeldruimte-dithering tegen banden.",
+   "params": {
+    "angle": {
+     "label": "Hoek"
+    },
+    "bidirectional": {
+     "label": "Tweezijdig"
+    },
+    "samples": {
+     "label": "Monsters"
+    },
+    "blend": {
+     "label": "Mengen"
+    },
+    "blurLength": {
+     "label": "Onscherptelengte"
+    }
+   }
   }
  }
 }

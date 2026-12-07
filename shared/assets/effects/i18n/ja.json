@@ -10408,6 +10408,58 @@
      "label": "量"
     }
    }
+  },
+  "sblur": {
+   "name": "S_Blur",
+   "description": "Sapphire 風のガウスぼかし：水平と垂直の半径を個別に設定し、各軸の端を切り詰め・反射・タイルから選び、元の映像と混合します。",
+   "params": {
+    "blurx": {
+     "label": "ぼかし X"
+    },
+    "blury": {
+     "label": "ぼかし Y"
+    },
+    "wrapx": {
+     "label": "端 X",
+     "options": [
+      "切り詰め",
+      "反射",
+      "タイル"
+     ]
+    },
+    "wrapy": {
+     "label": "端 Y",
+     "options": [
+      "切り詰め",
+      "反射",
+      "タイル"
+     ]
+    },
+    "blend": {
+     "label": "混合"
+    }
+   }
+  },
+  "sblurdirectional": {
+   "name": "S_BlurDirectional",
+   "description": "角度とブラー長に沿った方向性モーションブラー。片側または双方向のサンプルと、バンディングを隠す画像空間ディザリング付き。",
+   "params": {
+    "angle": {
+     "label": "角度"
+    },
+    "bidirectional": {
+     "label": "双方向"
+    },
+    "samples": {
+     "label": "サンプル"
+    },
+    "blend": {
+     "label": "混合"
+    },
+    "blurLength": {
+     "label": "ブラー長"
+    }
+   }
   }
  }
 }

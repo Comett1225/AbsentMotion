@@ -10408,6 +10408,58 @@
      "label": "Halaga"
     }
    }
+  },
+  "sblur": {
+   "name": "S_Blur",
+   "description": "Gaussian blur na istilong Sapphire: hiwalay na pahalang at patayong radius, Limitahan, Ipakita o Tile na gilid sa bawat axis at Paghahalo sa orihinal.",
+   "params": {
+    "blurx": {
+     "label": "Blur X"
+    },
+    "blury": {
+     "label": "Blur Y"
+    },
+    "wrapx": {
+     "label": "Gilid X",
+     "options": [
+      "Limitahan",
+      "Ipakita",
+      "Tile"
+     ]
+    },
+    "wrapy": {
+     "label": "Gilid Y",
+     "options": [
+      "Limitahan",
+      "Ipakita",
+      "Tile"
+     ]
+    },
+    "blend": {
+     "label": "Paghahalo"
+    }
+   }
+  },
+  "sblurdirectional": {
+   "name": "S_BlurDirectional",
+   "description": "Direksyonal na motion blur sa Anggulo at Haba ng blur na may one-sided o bidirectional na samples at image-space dithering para itago ang banding.",
+   "params": {
+    "angle": {
+     "label": "Anggulo"
+    },
+    "bidirectional": {
+     "label": "Dalawang direksyon"
+    },
+    "samples": {
+     "label": "Mga sample"
+    },
+    "blend": {
+     "label": "Paghahalo"
+    },
+    "blurLength": {
+     "label": "Haba ng blur"
+    }
+   }
   }
  }
 }

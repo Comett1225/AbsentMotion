@@ -10408,6 +10408,58 @@
      "label": "Miktar"
     }
    }
+  },
+  "sblur": {
+   "name": "S_Blur",
+   "description": "Sapphire tarzı Gauss bulanıklığı: ayrı yatay ve dikey yarıçaplar, her eksende Sınırla, Yansıt veya Döşe kenarları ve orijinalle Karışım.",
+   "params": {
+    "blurx": {
+     "label": "Bulanıklık X"
+    },
+    "blury": {
+     "label": "Bulanıklık Y"
+    },
+    "wrapx": {
+     "label": "Kenarlar X",
+     "options": [
+      "Sınırla",
+      "Yansıt",
+      "Döşe"
+     ]
+    },
+    "wrapy": {
+     "label": "Kenarlar Y",
+     "options": [
+      "Sınırla",
+      "Yansıt",
+      "Döşe"
+     ]
+    },
+    "blend": {
+     "label": "Karışım"
+    }
+   }
+  },
+  "sblurdirectional": {
+   "name": "S_BlurDirectional",
+   "description": "Açı ve Bulanıklık uzunluğu boyunca tek yönlü veya iki yönlü örneklerle ve bantları gizleyen görüntü uzayı ditheringiyle yönlü hareket bulanıklığı.",
+   "params": {
+    "angle": {
+     "label": "Açı"
+    },
+    "bidirectional": {
+     "label": "İki yönlü"
+    },
+    "samples": {
+     "label": "Örnekler"
+    },
+    "blend": {
+     "label": "Karışım"
+    },
+    "blurLength": {
+     "label": "Bulanıklık uzunluğu"
+    }
+   }
   }
  }
 }

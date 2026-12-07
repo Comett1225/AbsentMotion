@@ -10408,6 +10408,58 @@
      "label": "Quantité"
     }
    }
+  },
+  "sblur": {
+   "name": "S_Blur",
+   "description": "Flou gaussien façon Sapphire : rayons horizontaux et verticaux séparés, bords Limiter, Réfléchir ou Mosaïque sur chaque axe, et Mélange avec l'original.",
+   "params": {
+    "blurx": {
+     "label": "Flou X"
+    },
+    "blury": {
+     "label": "Flou Y"
+    },
+    "wrapx": {
+     "label": "Bords X",
+     "options": [
+      "Limiter",
+      "Réfléchir",
+      "Mosaïque"
+     ]
+    },
+    "wrapy": {
+     "label": "Bords Y",
+     "options": [
+      "Limiter",
+      "Réfléchir",
+      "Mosaïque"
+     ]
+    },
+    "blend": {
+     "label": "Mélange"
+    }
+   }
+  },
+  "sblurdirectional": {
+   "name": "S_BlurDirectional",
+   "description": "Flou de mouvement directionnel selon l'Angle et la Longueur du flou, avec échantillons unilatéraux ou bidirectionnels et tramage spatial pour masquer les bandes.",
+   "params": {
+    "angle": {
+     "label": "Angle"
+    },
+    "bidirectional": {
+     "label": "Bidirectionnel"
+    },
+    "samples": {
+     "label": "Échantillons"
+    },
+    "blend": {
+     "label": "Mélange"
+    },
+    "blurLength": {
+     "label": "Longueur du flou"
+    }
+   }
   }
  }
 }

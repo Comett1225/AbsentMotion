@@ -10408,6 +10408,58 @@
      "label": "数量"
     }
    }
+  },
+  "sblur": {
+   "name": "S_Blur",
+   "description": "Sapphire 风格的高斯模糊：水平和垂直半径分开设置，每个轴可选择截断、反射或平铺边缘，并与原图混合。",
+   "params": {
+    "blurx": {
+     "label": "模糊 X"
+    },
+    "blury": {
+     "label": "模糊 Y"
+    },
+    "wrapx": {
+     "label": "边缘 X",
+     "options": [
+      "截断",
+      "反射",
+      "平铺"
+     ]
+    },
+    "wrapy": {
+     "label": "边缘 Y",
+     "options": [
+      "截断",
+      "反射",
+      "平铺"
+     ]
+    },
+    "blend": {
+     "label": "混合"
+    }
+   }
+  },
+  "sblurdirectional": {
+   "name": "S_BlurDirectional",
+   "description": "沿角度和模糊长度的方向性运动模糊，支持单向或双向采样，并用图像空间抖动隐藏色带。",
+   "params": {
+    "angle": {
+     "label": "角度"
+    },
+    "bidirectional": {
+     "label": "双向"
+    },
+    "samples": {
+     "label": "采样"
+    },
+    "blend": {
+     "label": "混合"
+    },
+    "blurLength": {
+     "label": "模糊长度"
+    }
+   }
   }
  }
 }

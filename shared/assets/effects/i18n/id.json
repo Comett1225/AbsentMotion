@@ -10408,6 +10408,58 @@
      "label": "Jumlah"
     }
    }
+  },
+  "sblur": {
+   "name": "S_Blur",
+   "description": "Blur Gaussian bergaya Sapphire: radius horizontal dan vertikal terpisah, tepi Batasi, Pantul atau Ubin di setiap sumbu dan Campuran dengan aslinya.",
+   "params": {
+    "blurx": {
+     "label": "Blur X"
+    },
+    "blury": {
+     "label": "Blur Y"
+    },
+    "wrapx": {
+     "label": "Tepi X",
+     "options": [
+      "Batasi",
+      "Pantul",
+      "Ubin"
+     ]
+    },
+    "wrapy": {
+     "label": "Tepi Y",
+     "options": [
+      "Batasi",
+      "Pantul",
+      "Ubin"
+     ]
+    },
+    "blend": {
+     "label": "Campuran"
+    }
+   }
+  },
+  "sblurdirectional": {
+   "name": "S_BlurDirectional",
+   "description": "Blur gerak terarah sepanjang Sudut dan Panjang blur dengan sampel satu arah atau dua arah dan dithering ruang gambar untuk menyembunyikan pita.",
+   "params": {
+    "angle": {
+     "label": "Sudut"
+    },
+    "bidirectional": {
+     "label": "Dua arah"
+    },
+    "samples": {
+     "label": "Sampel"
+    },
+    "blend": {
+     "label": "Campuran"
+    },
+    "blurLength": {
+     "label": "Panjang blur"
+    }
+   }
   }
  }
 }
