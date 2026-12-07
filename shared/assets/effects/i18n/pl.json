@@ -12157,6 +12157,23 @@
      "label": "Odwróć głębokość"
     }
    }
+  },
+  "timereverse": {
+   "name": "Time Reverse / Freeze AE",
+   "description": "Ponownie mapuje zegar warstwy: przytrzymaj zatrzymaną klatkę, odtwórz klip w trybie odwrotnym lub odbijaj się od niego za pomocą ping-ponga.",
+   "params": {
+    "mode": {
+     "label": "Tryb",
+     "options": [
+      "Zamroź",
+      "Odwróć",
+      "Ping-pong"
+     ]
+    },
+    "freeze": {
+     "label": "Zamrożenie czasu"
+    }
+   }
   }
  }
 }

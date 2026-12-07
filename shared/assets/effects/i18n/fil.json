@@ -12157,6 +12157,23 @@
      "label": "Baliktarin ang Lalim"
     }
    }
+  },
+  "timereverse": {
+   "name": "Time Reverse / Freeze AE",
+   "description": "Remaps ang layer clock: humawak ng isang Freeze frame, i-play ang clip sa Reverse, o bounce sa pamamagitan nito gamit ang Ping-Pong.",
+   "params": {
+    "mode": {
+     "label": "Mode",
+     "options": [
+      "I-freeze",
+      "Baliktarin",
+      "Ping-Pong"
+     ]
+    },
+    "freeze": {
+     "label": "Oras ng I-freeze"
+    }
+   }
   }
  }
 }

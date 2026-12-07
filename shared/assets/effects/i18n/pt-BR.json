@@ -12157,6 +12157,23 @@
      "label": "Inverter profundidade"
     }
    }
+  },
+  "timereverse": {
+   "name": "Time Reverse / Freeze AE",
+   "description": "Remapeia o relógio da camada: segure um quadro Congelado, reproduza o clipe em Reverso ou salte através dele com Ping-Pong.",
+   "params": {
+    "mode": {
+     "label": "Modo",
+     "options": [
+      "Congelar",
+      "Reverso",
+      "Pingue-pongue"
+     ]
+    },
+    "freeze": {
+     "label": "Tempo de congelamento"
+    }
+   }
   }
  }
 }

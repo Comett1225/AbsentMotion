@@ -12157,6 +12157,23 @@
      "label": "Đảo ngược độ sâu"
     }
    }
+  },
+  "timereverse": {
+   "name": "Time Reverse / Freeze AE",
+   "description": "Ánh xạ lại đồng hồ lớp: giữ khung Đóng băng, phát clip ở chế độ Đảo ngược hoặc bật lại bằng Ping-Pong.",
+   "params": {
+    "mode": {
+     "label": "Chế độ",
+     "options": [
+      "Đóng băng",
+      "Đảo ngược",
+      "bóng bàn"
+     ]
+    },
+    "freeze": {
+     "label": "Thời gian đóng băng"
+    }
+   }
   }
  }
 }

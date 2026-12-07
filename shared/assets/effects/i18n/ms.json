@@ -12157,6 +12157,23 @@
      "label": "Kedalaman Songsang"
     }
    }
+  },
+  "timereverse": {
+   "name": "Time Reverse / Freeze AE",
+   "description": "Memetakan semula jam lapisan: tahan bingkai Pembekuan, mainkan klip dalam Songsang, atau lantun melaluinya dengan Ping-Pong.",
+   "params": {
+    "mode": {
+     "label": "Mod",
+     "options": [
+      "Pegun",
+      "Songsang",
+      "Ping-Pong"
+     ]
+    },
+    "freeze": {
+     "label": "Masa Beku"
+    }
+   }
   }
  }
 }

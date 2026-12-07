@@ -12157,6 +12157,23 @@
      "label": "Invert Depth"
     }
    }
+  },
+  "timereverse": {
+   "name": "Time Reverse / Freeze AE",
+   "description": "レイヤークロックを再マッピングします。フリーズフレームを保持するか、クリップを逆再生するか、ピンポンでクリップをバウンスします。",
+   "params": {
+    "mode": {
+     "label": "モード",
+     "options": [
+      "フリーズ",
+      "逆にします",
+      "ピンポン"
+     ]
+    },
+    "freeze": {
+     "label": "フリーズタイム"
+    }
+   }
   }
  }
 }

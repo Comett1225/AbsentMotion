@@ -12157,6 +12157,23 @@
      "label": "Inverti profondità"
     }
    }
+  },
+  "timereverse": {
+   "name": "Time Reverse / Freeze AE",
+   "description": "Rimappa l'orologio del livello: tieni premuto un fermo immagine, riproduci la clip al contrario o rimbalzala con Ping-Pong.",
+   "params": {
+    "mode": {
+     "label": "Modalità",
+     "options": [
+      "Congela",
+      "Inverso",
+      "Ping-pong"
+     ]
+    },
+    "freeze": {
+     "label": "Congelare il tempo"
+    }
+   }
   }
  }
 }

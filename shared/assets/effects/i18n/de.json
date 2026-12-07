@@ -12157,6 +12157,23 @@
      "label": "Tiefe umkehren"
     }
    }
+  },
+  "timereverse": {
+   "name": "Time Reverse / Freeze AE",
+   "description": "Ordnet den Ebenentakt neu zu: Halten Sie ein Standbild gedrückt, spielen Sie den Clip rückwärts ab oder springen Sie mit Ping-Pong durch ihn hindurch.",
+   "params": {
+    "mode": {
+     "label": "Modus",
+     "options": [
+      "Einfrieren",
+      "Umgekehrt",
+      "Pingpong"
+     ]
+    },
+    "freeze": {
+     "label": "Zeit einfrieren"
+    }
+   }
   }
  }
 }

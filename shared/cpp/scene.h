@@ -1,5 +1,6 @@
 #pragma once
 
+#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <string>
@@ -223,8 +224,25 @@ struct Layer {
         const float fps = stepRate(timeMs);
         return fps > 0 ? (stepMiddle ? MiddleMs(timeMs, startTime, fps) : HeldMs(timeMs, startTime, fps)) : timeMs;
     }
+    double remappedMs(double timeMs) const {
+        const double stepped = steppedMs(timeMs);
+        if (endTime <= startTime) return stepped;
+        const LayerEffect* e = effect("absent.timereverse");
+        if (!e) return stepped;
+        const double span = endTime - startTime;
+        const float t = (float)std::clamp((stepped - startTime) / span, 0.0, 1.0);
+        const int mode = (int)std::lround(e->value("mode", t, 0));
+        if (mode == 0) {
+            const float freeze = std::clamp(e->value("freeze", t, 0.5f), 0.0f, 1.0f);
+            return startTime + span * freeze;
+        }
+        if (mode == 1) return endTime - (stepped - startTime);
+        double cycle = std::fmod((stepped - startTime) / span, 2.0);
+        if (cycle < 0) cycle += 2.0;
+        return startTime + span * (cycle <= 1.0 ? cycle : 2.0 - cycle);
+    }
     float localTime(double timeMs) const {
-        return endTime > startTime ? (float)((steppedMs(timeMs) - startTime) / (endTime - startTime)) : 0.0f;
+        return endTime > startTime ? (float)((remappedMs(timeMs) - startTime) / (endTime - startTime)) : 0.0f;
     }
 };
 

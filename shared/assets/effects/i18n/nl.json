@@ -12157,6 +12157,23 @@
      "label": "Diepte omkeren"
     }
    }
+  },
+  "timereverse": {
+   "name": "Time Reverse / Freeze AE",
+   "description": "Herwijst de laagklok: houd een Freeze-frame vast, speel de clip omgekeerd af of stuiter er doorheen met Ping-Pong.",
+   "params": {
+    "mode": {
+     "label": "Modus",
+     "options": [
+      "Bevriezen",
+      "Omgekeerd",
+      "Pingpong"
+     ]
+    },
+    "freeze": {
+     "label": "Tijd bevriezen"
+    }
+   }
   }
  }
 }

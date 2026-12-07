@@ -51,6 +51,15 @@ class ClipTimingTest {
         assertEquals(2300.0, track.timeAt(2300.0, true, quantize = false)!!.ms, 0.0)
     }
 
+    @Test fun aTimeReverseEffectRemapsTheLayerClock() {
+        fun layer(properties: String) = scene("""<shape id="5" startTime="0" endTime="3999" fillType="media" fillVideo="clip"><effect id="absent.timereverse">$properties</effect></shape>""").layer(5)!!
+        assertEquals(listOf("absent.timereverse"), layer("""<property name="mode" value="1"/>""").effects.map { it["id"] })
+        assertEquals("1", layer("""<property name="mode" value="1"/>""").effects.single().effectProperty("mode")?.valueAt(0f))
+        assertEquals(2999.0, layer("""<property name="mode" value="1"/>""").steppedMs(1000.0), 0.0)
+        assertEquals(999.75, layer("""<property name="mode" value="0"/><property name="freeze" value="0.25"/>""").steppedMs(1000.0), 0.0)
+        assertEquals(3000.0, layer("""<property name="mode" value="2"/>""").steppedMs(3000.0), 1e-6)
+    }
+
     @Test fun aKeyframedGroupSpeedUsesItsFirstKeyLikeTheEngine() {
         val s = scene(group(0, 3999, children = """<speedMap><kf t="0" v="2"/><kf t="1000000000" v="4"/></speedMap>"""))
         assertEquals(2000.0, s.layer(1)!!.nestedTime(1000.0, 30).ms, 0.0)

@@ -12157,6 +12157,23 @@
      "label": "깊이 반전"
     }
    }
+  },
+  "timereverse": {
+   "name": "Time Reverse / Freeze AE",
+   "description": "레이어 시계를 다시 매핑합니다. 고정 프레임을 유지하거나, 클립을 역방향으로 재생하거나, 탁구로 튕겨보세요.",
+   "params": {
+    "mode": {
+     "label": "모드",
+     "options": [
+      "동결",
+      "역방향",
+      "탁구"
+     ]
+    },
+    "freeze": {
+     "label": "동결 시간"
+    }
+   }
   }
  }
 }

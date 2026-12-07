@@ -12157,6 +12157,23 @@
      "label": "Invertir profundidad"
     }
    }
+  },
+  "timereverse": {
+   "name": "Time Reverse / Freeze AE",
+   "description": "Reasigna el reloj de la capa: mantén un fotograma congelado, reproduce el clip en reversa o rebota a través de él con Ping-Pong.",
+   "params": {
+    "mode": {
+     "label": "Modo",
+     "options": [
+      "Congelar",
+      "Reverso",
+      "Ping pong"
+     ]
+    },
+    "freeze": {
+     "label": "Congelar el tiempo"
+    }
+   }
   }
  }
 }

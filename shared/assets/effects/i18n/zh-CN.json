@@ -12157,6 +12157,23 @@
      "label": "反转深度"
     }
    }
+  },
+  "timereverse": {
+   "name": "Time Reverse / Freeze AE",
+   "description": "重新映射图层时钟：保持冻结帧，反向播放剪辑，或使用乒乓球弹跳。",
+   "params": {
+    "mode": {
+     "label": "模式",
+     "options": [
+      "冻结",
+      "反向",
+      "乒乓球"
+     ]
+    },
+    "freeze": {
+     "label": "冻结时间"
+    }
+   }
   }
  }
 }

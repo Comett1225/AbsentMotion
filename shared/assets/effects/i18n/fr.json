@@ -12157,6 +12157,23 @@
      "label": "Inverser la profondeur"
     }
    }
+  },
+  "timereverse": {
+   "name": "Time Reverse / Freeze AE",
+   "description": "Remappe l'horloge des calques : maintenez un arrêt sur image, lisez le clip en mode inversé ou faites-le rebondir avec Ping-Pong.",
+   "params": {
+    "mode": {
+     "label": "Mode",
+     "options": [
+      "Geler",
+      "Inverser",
+      "Ping-pong"
+     ]
+    },
+    "freeze": {
+     "label": "Temps de gel"
+    }
+   }
   }
  }
 }

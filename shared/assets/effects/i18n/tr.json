@@ -12157,6 +12157,23 @@
      "label": "Derinliği Ters Çevir"
     }
    }
+  },
+  "timereverse": {
+   "name": "Time Reverse / Freeze AE",
+   "description": "Katman saatini yeniden eşler: Bir Dondurulmuş çerçeveyi tutun, klibi Ters yönde oynatın veya Ping-Pong ile sektirin.",
+   "params": {
+    "mode": {
+     "label": "Mod",
+     "options": [
+      "Dondur",
+      "Ters",
+      "Masa Tenisi"
+     ]
+    },
+    "freeze": {
+     "label": "Zamanı Dondur"
+    }
+   }
   }
  }
 }

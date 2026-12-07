@@ -12157,6 +12157,23 @@
      "label": "Balikkan Kedalaman"
     }
    }
+  },
+  "timereverse": {
+   "name": "Time Reverse / Freeze AE",
+   "description": "Memetakan ulang jam lapisan: tahan bingkai Freeze, putar klip secara Terbalik, atau pantulkan dengan Ping-Pong.",
+   "params": {
+    "mode": {
+     "label": "Modus",
+     "options": [
+      "Bekukan",
+      "Membalikkan",
+      "Ping-pong"
+     ]
+    },
+    "freeze": {
+     "label": "Waktu Beku"
+    }
+   }
   }
  }
 }

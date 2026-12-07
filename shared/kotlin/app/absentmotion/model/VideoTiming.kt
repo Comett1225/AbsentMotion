@@ -123,13 +123,29 @@ val Layer.videoTiming: VideoTiming
 fun Layer.mediaTimeMs(timeMs: Double): Double = videoTiming.mediaMs(timeMs - startTime)
 
 fun Layer.steppedMs(timeMs: Double): Double {
-    val effect = effects.firstOrNull { it["id"] == "absent.timequant" && it["hidden"] != "true" } ?: return timeMs
-    if (endTime <= startTime) return timeMs
-    val fps = effect.effectProperty("fps")?.valueAt(((timeMs - startTime) / (endTime - startTime)).toFloat())?.finiteFloat() ?: 8f
-    if (!(fps > 0f)) return timeMs
-    if ((effect.effectProperty("style")?.valueAt(0f)?.finiteFloat() ?: 0f) > 0.5f)
-        return startTime + (maxOf(kotlin.math.ceil((timeMs - startTime) * fps / 1000 - 1e-6) - 1, 0.0) + 0.5) * 1000 / fps
-    return startTime + kotlin.math.floor((timeMs - startTime) * fps / 1000 + 1e-4) * 1000 / fps
+    val effect = effects.firstOrNull { it["id"] == "absent.timequant" && it["hidden"] != "true" }
+    val stepped = if (effect == null || endTime <= startTime) timeMs else {
+        val fps = effect.effectProperty("fps")?.valueAt(((timeMs - startTime) / (endTime - startTime)).toFloat())?.finiteFloat() ?: 8f
+        if (!(fps > 0f)) timeMs
+        else if ((effect.effectProperty("style")?.valueAt(0f)?.finiteFloat() ?: 0f) > 0.5f)
+            startTime + (maxOf(kotlin.math.ceil((timeMs - startTime) * fps / 1000 - 1e-6) - 1, 0.0) + 0.5) * 1000 / fps
+        else startTime + kotlin.math.floor((timeMs - startTime) * fps / 1000 + 1e-4) * 1000 / fps
+    }
+    val reverse = effects.firstOrNull { it["id"] == "absent.timereverse" && it["hidden"] != "true" } ?: return stepped
+    if (endTime <= startTime) return stepped
+    val span = (endTime - startTime).toDouble()
+    fun value(name: String, fallback: Float) =
+        reverse.effectProperty(name)?.valueAt(((stepped - startTime) / span).toFloat().coerceIn(0f, 1f))?.finiteFloat() ?: fallback
+    val mode = value("mode", 0f).roundToInt()
+    val freeze = value("freeze", 0.5f).coerceIn(0f, 1f)
+    return when (mode) {
+        0 -> startTime + span * freeze
+        1 -> endTime - (stepped - startTime)
+        else -> {
+            val cycle = (((stepped - startTime) / span) % 2.0 + 2.0) % 2.0
+            startTime + span * if (cycle <= 1.0) cycle else 2.0 - cycle
+        }
+    }
 }
 
 fun Layer.videoTimeUs(timeMs: Int, scene: Scene, timing: VideoTiming = videoTiming): Long {

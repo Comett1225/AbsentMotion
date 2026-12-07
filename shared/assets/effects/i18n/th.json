@@ -12157,6 +12157,23 @@
      "label": "Invert Depth"
     }
    }
+  },
+  "timereverse": {
+   "name": "Time Reverse / Freeze AE",
+   "description": "ทำการแมปนาฬิกาเลเยอร์ใหม่: กดค้างเฟรม Freeze, เล่นคลิปแบบ Reverse หรือตีกลับผ่านคลิปด้วย Ping-Pong",
+   "params": {
+    "mode": {
+     "label": "โหมด",
+     "options": [
+      "แช่แข็ง",
+      "ย้อนกลับ",
+      "ปิงปอง"
+     ]
+    },
+    "freeze": {
+     "label": "แช่แข็งเวลา"
+    }
+   }
   }
  }
 }
