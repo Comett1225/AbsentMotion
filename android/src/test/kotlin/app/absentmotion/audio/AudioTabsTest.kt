@@ -23,6 +23,7 @@ class AudioTabsTest {
     @Test fun filtersAndDynamicsStayInTheirOwnTabs() {
         assertEquals("eq", audioTabOf(FxKind.Eq))
         assertEquals("eq", audioTabOf(FxKind.BassTreble))
+        assertEquals("space", audioTabOf(FxKind.EightD))
         assertEquals("eq", audioTabOf(FxKind.LowPass))
         assertEquals("eq", audioTabOf(FxKind.HighPass))
         assertEquals("dynamics", audioTabOf(FxKind.Compressor))
@@ -60,6 +61,14 @@ class AudioTabsTest {
         assertEquals(0f, shaped.values[5], 0.01f)
         assertEquals(0f, shaped.values[8], 0.01f)
         assertEquals(0f, shaped.values[11], 0.01f)
+    }
+
+    @Test fun eightDMapsToAutoPan() {
+        val spec = listOf(AudioFx.of(FxKind.EightD, "speed" to 0.25f, "depth" to 0.6f, "phase" to 90f)).spec()!!
+        assertArrayEquals(intArrayOf(NativeFx.AUTOPAN), spec.kinds)
+        assertEquals(0.25f, spec.values[2], 0.001f)
+        assertEquals(0.6f, spec.values[3], 0.001f)
+        assertEquals(90f, spec.values[4], 0.001f)
     }
 
     @Test fun anEqualizerBandCanBeKeyframed() {

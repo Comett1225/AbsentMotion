@@ -245,6 +245,25 @@ private:
     void configure(int samples) noexcept;
 };
 
+struct AutoPan {
+    struct Params {
+        float speedHz = 0.15f;
+        float depth = 0.8f;
+        float phaseDeg = 0.0f;
+    } params;
+    void prepare(double sampleRate, int maxBlock);
+    void reset() noexcept;
+    void process(float* data, int frames) noexcept;
+
+private:
+    double sampleRate_ = 48000.0;
+    int rampSamples_ = 720;
+    bool prepared_ = false;
+    double phase_ = 0.0;
+    std::array<detail::Ramp, 2> controls_;
+    void configure(int samples) noexcept;
+};
+
 struct RingModulator {
     struct Params {
         float frequencyHz = 100.0f;

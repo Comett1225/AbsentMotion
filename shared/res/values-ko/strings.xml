@@ -3242,4 +3242,6 @@
     <string name="audio_tab_space">공간</string>
     <string name="audio_tab_pitch">피치</string>
     <string name="audio_fx_bass_treble">저음과 고음</string>
+    <string name="audio_fx_8d">8D 오디오</string>
+    <string name="audio_param_phase">위상</string>
 </resources>

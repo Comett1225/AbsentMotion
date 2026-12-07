@@ -3285,4 +3285,6 @@
     <string name="audio_tab_space">اسپیس</string>
     <string name="audio_tab_pitch">پچ</string>
     <string name="audio_fx_bass_treble">باس اور ٹریبل</string>
+    <string name="audio_fx_8d">‏8D آڈیو</string>
+    <string name="audio_param_phase">فیز</string>
 </resources>

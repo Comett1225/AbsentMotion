@@ -3285,4 +3285,6 @@
     <string name="audio_tab_space">स्पेस</string>
     <string name="audio_tab_pitch">पिच</string>
     <string name="audio_fx_bass_treble">बास और ट्रेबल</string>
+    <string name="audio_fx_8d">8D ऑडियो</string>
+    <string name="audio_param_phase">फ़ेज़</string>
 </resources>

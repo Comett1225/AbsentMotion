@@ -3242,4 +3242,6 @@
     <string name="audio_tab_space">Không gian</string>
     <string name="audio_tab_pitch">Cao độ</string>
     <string name="audio_fx_bass_treble">Trầm và bổng</string>
+    <string name="audio_fx_8d">Âm thanh 8D</string>
+    <string name="audio_param_phase">Pha</string>
 </resources>

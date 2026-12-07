@@ -3371,4 +3371,6 @@
     <string name="audio_tab_space">Przestrzeń</string>
     <string name="audio_tab_pitch">Wysokość</string>
     <string name="audio_fx_bass_treble">Bas i soprany</string>
+    <string name="audio_fx_8d">Dźwięk 8D</string>
+    <string name="audio_param_phase">Faza</string>
 </resources>

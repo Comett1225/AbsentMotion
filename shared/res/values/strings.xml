@@ -3319,4 +3319,6 @@
     <string name="audio_tab_space">Space</string>
     <string name="audio_tab_pitch">Pitch</string>
     <string name="audio_fx_bass_treble">Bass &amp; Treble</string>
+    <string name="audio_fx_8d">8D Audio</string>
+    <string name="audio_param_phase">Phase</string>
 </resources>

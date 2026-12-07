@@ -3285,4 +3285,6 @@
     <string name="audio_tab_space">Alan</string>
     <string name="audio_tab_pitch">Perde</string>
     <string name="audio_fx_bass_treble">Bas ve tiz</string>
+    <string name="audio_fx_8d">8D Ses</string>
+    <string name="audio_param_phase">Faz</string>
 </resources>

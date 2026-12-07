@@ -3242,4 +3242,6 @@
     <string name="audio_tab_space">空间</string>
     <string name="audio_tab_pitch">音高</string>
     <string name="audio_fx_bass_treble">低音与高音</string>
+    <string name="audio_fx_8d">8D 音频</string>
+    <string name="audio_param_phase">相位</string>
 </resources>

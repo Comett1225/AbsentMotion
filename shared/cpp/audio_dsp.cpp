@@ -601,6 +601,40 @@ void Vibrato::process(float* data, int frames) noexcept {
     }
 }
 
+void AutoPan::prepare(double sampleRate, int) {
+    sampleRate_ = rate(sampleRate);
+    rampSamples_ = rampLength(sampleRate_);
+    prepared_ = true;
+    reset();
+}
+
+void AutoPan::configure(int samples) noexcept {
+    const double hz = bound(params.speedHz, 0.01, 2.0, 0.15);
+    controls_[0].set(2.0 * pi * hz / sampleRate_, samples);
+    controls_[1].set(bound(params.depth, 0.0, 1.0, 0.8), samples);
+}
+
+void AutoPan::reset() noexcept {
+    phase_ = bound(params.phaseDeg, -180.0, 180.0, 0.0) * pi / 180.0;
+    configure(0);
+}
+
+void AutoPan::process(float* data, int frames) noexcept {
+    if (!prepared_ || !data || frames <= 0) return;
+    configure(rampSamples_);
+    constexpr double rootTwo = 1.4142135623730951;
+    for (int frame = 0; frame < frames; ++frame) {
+        const double pan = controls_[1].next() * std::sin(phase_);
+        phase_ += controls_[0].next();
+        if (phase_ >= 2.0 * pi) phase_ -= 2.0 * pi;
+        const double angle = (pan + 1.0) * pi * 0.25;
+        const double left = std::cos(angle) * rootTwo;
+        const double right = std::sin(angle) * rootTwo;
+        data[2 * frame] = output(clean(data[2 * frame]) * left);
+        data[2 * frame + 1] = output(clean(data[2 * frame + 1]) * right);
+    }
+}
+
 void RingModulator::prepare(double sampleRate, int) {
     sampleRate_ = rate(sampleRate);
     rampSamples_ = rampLength(sampleRate_);

@@ -3285,4 +3285,6 @@
     <string name="audio_tab_space">فضا</string>
     <string name="audio_tab_pitch">زیروبمی</string>
     <string name="audio_fx_bass_treble">باس و زیر</string>
+    <string name="audio_fx_8d">صدای 8D</string>
+    <string name="audio_param_phase">فاز</string>
 </resources>

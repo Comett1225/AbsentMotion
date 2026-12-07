@@ -3371,4 +3371,6 @@
     <string name="audio_tab_space">Простір</string>
     <string name="audio_tab_pitch">Висота</string>
     <string name="audio_fx_bass_treble">Темброблок</string>
+    <string name="audio_fx_8d">8D-звук</string>
+    <string name="audio_param_phase">Фаза</string>
 </resources>

@@ -3242,4 +3242,6 @@
     <string name="audio_tab_space">空間</string>
     <string name="audio_tab_pitch">ピッチ</string>
     <string name="audio_fx_bass_treble">低音と高音</string>
+    <string name="audio_fx_8d">8Dオーディオ</string>
+    <string name="audio_param_phase">フェーズ</string>
 </resources>

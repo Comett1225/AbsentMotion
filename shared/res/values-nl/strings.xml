@@ -3285,4 +3285,6 @@
     <string name="audio_tab_space">Ruimte</string>
     <string name="audio_tab_pitch">Toonhoogte</string>
     <string name="audio_fx_bass_treble">Bas en hoog</string>
+    <string name="audio_fx_8d">8D-audio</string>
+    <string name="audio_param_phase">Fase</string>
 </resources>

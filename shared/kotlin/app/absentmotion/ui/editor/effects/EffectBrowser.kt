@@ -614,14 +614,14 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
 
 internal val VoiceOrder = listOf(FxKind.HighPitch, FxKind.LowPitch, FxKind.Voice)
 
-internal val AudioOrder = listOf(FxKind.Reverb, FxKind.Echo, FxKind.Eq, FxKind.BassTreble, FxKind.LowPass, FxKind.HighPass, FxKind.Compressor, FxKind.Gate, FxKind.Vibrato, FxKind.RingModulator)
+internal val AudioOrder = listOf(FxKind.Reverb, FxKind.Echo, FxKind.EightD, FxKind.Eq, FxKind.BassTreble, FxKind.LowPass, FxKind.HighPass, FxKind.Compressor, FxKind.Gate, FxKind.Vibrato, FxKind.RingModulator)
 
 internal val AudioTabs = listOf("eq" to R.string.audio_tab_eq, "dynamics" to R.string.audio_tab_dynamics, "space" to R.string.audio_tab_space, "pitch" to R.string.audio_tab_pitch)
 
 internal fun audioTabOf(kind: FxKind): String = when (kind) {
     FxKind.Eq, FxKind.BassTreble, FxKind.LowPass, FxKind.HighPass -> "eq"
     FxKind.Compressor, FxKind.Gate -> "dynamics"
-    FxKind.Reverb, FxKind.Echo -> "space"
+    FxKind.Reverb, FxKind.Echo, FxKind.EightD -> "space"
     else -> "pitch"
 }
 
