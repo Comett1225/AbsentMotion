@@ -44,6 +44,7 @@ struct Rack {
     std::vector<Unit> units;
     dsp::Chain chain;
     std::size_t values = 0;
+    bool fresh = true;
 };
 
 Rack* rackOf(jlong handle) {
@@ -167,6 +168,7 @@ Java_app_absentmotion_audio_NativeFx_nativeSet(JNIEnv* env, jclass, jlong handle
         p += 2 + paramCount(unit.kind);
     }
     env->ReleasePrimitiveArrayCritical(values, data, JNI_ABORT);
+    if (rack->fresh) rack->chain.reset();
     return JNI_TRUE;
 }
 
@@ -180,11 +182,15 @@ Java_app_absentmotion_audio_NativeFx_nativeProcess(JNIEnv* env, jclass, jlong ha
     if (!samples) return;
     rack->chain.process(samples, count);
     env->ReleasePrimitiveArrayCritical(data, samples, 0);
+    rack->fresh = false;
 }
 
 extern "C" JNIEXPORT void JNICALL
 Java_app_absentmotion_audio_NativeFx_nativeReset(JNIEnv*, jclass, jlong handle) {
-    if (Rack* rack = rackOf(handle)) rack->chain.reset();
+    if (Rack* rack = rackOf(handle)) {
+        rack->chain.reset();
+        rack->fresh = true;
+    }
 }
 
 extern "C" JNIEXPORT jint JNICALL

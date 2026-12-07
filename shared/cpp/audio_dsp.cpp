@@ -3,73 +3,10 @@
 #include <algorithm>
 #include <cmath>
 
-#if defined(__SSE2__) || defined(_M_X64) || (defined(_M_IX86_FP) && _M_IX86_FP >= 2)
-#include <xmmintrin.h>
-#define DSP_FLUSH_MXCSR 1
-#elif defined(__aarch64__)
-#define DSP_FLUSH_FPCR 1
-#endif
-
 namespace dsp {
 namespace {
 
 constexpr double pi = 3.14159265358979323846;
-constexpr int subBlockSize = 32;
-
-bool sanitizeBlock(float* data, int frames) noexcept {
-    const int count = 2 * frames;
-    bool finite = true;
-    for (int i = 0; i < count; ++i) {
-        const float value = data[i];
-        const bool valid = std::isfinite(value);
-        finite = finite & valid;
-        data[i] = valid ? value : 0.0f;
-    }
-    return finite;
-}
-
-#if defined(DSP_FLUSH_FPCR)
-std::uint64_t readFpcr() noexcept {
-    std::uint64_t value;
-    asm volatile("mrs %0, fpcr" : "=r"(value));
-    return value;
-}
-
-void writeFpcr(std::uint64_t value) noexcept {
-    asm volatile("msr fpcr, %0" : : "r"(value));
-}
-#endif
-
-class ScopedFlushDenormals {
-public:
-    ScopedFlushDenormals() noexcept {
-#if defined(DSP_FLUSH_MXCSR)
-        previous_ = _mm_getcsr();
-        _mm_setcsr(previous_ | 0x8040u);
-#elif defined(DSP_FLUSH_FPCR)
-        previous_ = readFpcr();
-        writeFpcr(previous_ | (std::uint64_t{1} << 24));
-#endif
-    }
-
-    ~ScopedFlushDenormals() noexcept {
-#if defined(DSP_FLUSH_MXCSR)
-        _mm_setcsr(previous_);
-#elif defined(DSP_FLUSH_FPCR)
-        writeFpcr(previous_);
-#endif
-    }
-
-    ScopedFlushDenormals(const ScopedFlushDenormals&) = delete;
-    ScopedFlushDenormals& operator=(const ScopedFlushDenormals&) = delete;
-
-private:
-#if defined(DSP_FLUSH_MXCSR)
-    unsigned int previous_ = 0;
-#elif defined(DSP_FLUSH_FPCR)
-    std::uint64_t previous_ = 0;
-#endif
-};
 
 double bound(double value, double low, double high, double fallback) noexcept {
     return std::isfinite(value) ? std::clamp(value, low, high) : fallback;
@@ -111,50 +48,27 @@ void timeControl(detail::Ramp& control, double& key, double milliseconds, double
 namespace detail {
 
 void Ramp::reset(double nextValue) noexcept {
-    value = target = origin = nextValue;
+    value = target = nextValue;
     step = 0.0;
     remaining = 0;
-    elapsed = 0;
 }
 
 void Ramp::set(double nextValue, int samples) noexcept {
     if (samples <= 0) {
         reset(nextValue);
     } else if (nextValue != target) {
-        origin = value;
         target = nextValue;
         remaining = samples;
-        elapsed = 0;
         step = (target - value) / samples;
     }
 }
 
-void Ramp::ramp(double nextValue, int samples) noexcept {
-    target = nextValue;
-    if (samples <= 0) {
-        reset(nextValue);
-        return;
+double Ramp::next() noexcept {
+    if (remaining > 0) {
+        value += step;
+        if (--remaining == 0) value = target;
     }
-    origin = value;
-    remaining = samples;
-    elapsed = 0;
-    step = (target - value) / samples;
-}
-
-void Ramp::advance(int samples) noexcept {
-    if (remaining <= 0) {
-        origin = value;
-        step = 0.0;
-        elapsed = 0;
-        return;
-    }
-    if (samples >= remaining) {
-        reset(target);
-    } else {
-        elapsed += samples;
-        remaining -= samples;
-        value = origin + step * static_cast<double>(elapsed);
-    }
+    return value;
 }
 
 void Biquad::set(Shape shape, double sampleRate, double frequency, double gain, double q, int samples) noexcept {
@@ -211,7 +125,7 @@ void Biquad::set(Shape shape, double sampleRate, double frequency, double gain, 
         break;
     }
     const std::array<double, 5> values{{b0 / a0, b1 / a0, b2 / a0, a1 / a0, a2 / a0}};
-    for (std::size_t i = 0; i < values.size(); ++i) coefficients[i].ramp(values[i], configured ? samples : 0);
+    for (std::size_t i = 0; i < values.size(); ++i) coefficients[i].set(values[i], configured ? samples : 0);
     configured = true;
 }
 
@@ -219,33 +133,16 @@ void Biquad::clear() noexcept {
     history = {};
 }
 
-void Biquad::beginBlock(int) noexcept {
-    active_ = coefficients[0].remaining > 0;
-    if (active_) {
-        for (std::size_t i = 0; i < current_.size(); ++i) {
-            view_[i] = coefficients[i].view();
-            current_[i] = view_[i].at(0);
-        }
-    } else {
-        for (std::size_t i = 0; i < current_.size(); ++i) current_[i] = coefficients[i].value;
-    }
-}
-
-void Biquad::sample(int offset) noexcept {
-    if (!active_) return;
-    for (std::size_t i = 0; i < current_.size(); ++i) current_[i] = view_[i].at(offset);
-}
-
-void Biquad::advanceBlock(int samples) noexcept {
-    for (auto& coefficient : coefficients) coefficient.advance(samples);
+void Biquad::tick() noexcept {
+    for (auto& coefficient : coefficients) coefficient.next();
 }
 
 double Biquad::run(double input, int channel) noexcept {
     auto& h = history[static_cast<std::size_t>(channel)];
-    const double result = current_[0] * input + current_[1] * h[0] + current_[2] * h[1] -
-                          current_[3] * h[2] - current_[4] * h[3];
+    const double result = clean(coefficients[0].value * input + coefficients[1].value * h[0] +
+                                coefficients[2].value * h[1] - coefficients[3].value * h[2] - coefficients[4].value * h[3]);
     h[1] = h[0];
-    h[0] = input;
+    h[0] = clean(input);
     h[3] = h[2];
     h[2] = result;
     return result;
@@ -262,7 +159,7 @@ void StereoBuffer::clear() noexcept {
 }
 
 void StereoBuffer::write(double left, double right) noexcept {
-    data[position] = {{left, right}};
+    data[position] = {{clean(left), clean(right)}};
 }
 
 double StereoBuffer::read(double delay, int channel) const noexcept {
@@ -288,8 +185,8 @@ void Comb::clear() noexcept {
 
 double Comb::run(double input, double feedback, double damping) noexcept {
     const double delayed = data[position];
-    low = delayed * (1.0 - damping) + low * damping;
-    data[position] = input + low * feedback;
+    low = clean(delayed * (1.0 - damping) + low * damping);
+    data[position] = clean(input + low * feedback);
     if (++position == data.size()) position = 0;
     return delayed;
 }
@@ -301,8 +198,8 @@ void Allpass::clear() noexcept {
 
 double Allpass::run(double input) noexcept {
     const double delayed = data[position];
-    const double result = delayed - input;
-    data[position] = input + delayed * 0.5;
+    const double result = clean(delayed - input);
+    data[position] = clean(input + delayed * 0.5);
     if (++position == data.size()) position = 0;
     return result;
 }
@@ -333,28 +230,14 @@ void Equalizer::reset() noexcept {
 
 void Equalizer::process(float* data, int frames) noexcept {
     if (!data || frames <= 0) return;
-    [[maybe_unused]] ScopedFlushDenormals flush;
-    if (!sanitizeBlock(data, frames)) reset();
     configure(rampSamples_);
-    for (int offset = 0; offset < frames;) {
-        int block = std::min(subBlockSize, frames - offset);
-        for (auto& filter : filters_) block = std::min(block, filter.blockLimit(block));
-        bool ramping = false;
-        for (auto& filter : filters_) {
-            filter.beginBlock(block);
-            ramping = ramping || filter.ramping();
+    for (int frame = 0; frame < frames; ++frame) {
+        for (auto& filter : filters_) filter.tick();
+        for (int channel = 0; channel < 2; ++channel) {
+            double value = clean(data[2 * frame + channel]);
+            for (auto& filter : filters_) value = filter.run(value, channel);
+            data[2 * frame + channel] = output(value);
         }
-        for (int i = 0; i < block; ++i) {
-            if (ramping) for (auto& filter : filters_) filter.sample(i);
-            for (int channel = 0; channel < 2; ++channel) {
-                const int index = 2 * (offset + i) + channel;
-                double value = data[index];
-                for (auto& filter : filters_) value = filter.run(value, channel);
-                data[index] = output(value);
-            }
-        }
-        for (auto& filter : filters_) filter.advanceBlock(block);
-        offset += block;
     }
 }
 
@@ -386,52 +269,21 @@ void Filters::reset() noexcept {
 
 void Filters::process(float* data, int frames) noexcept {
     if (!data || frames <= 0) return;
-    [[maybe_unused]] ScopedFlushDenormals flush;
-    if (!sanitizeBlock(data, frames)) reset();
     configure(rampSamples_);
-    for (int offset = 0; offset < frames;) {
-        int block = std::min(subBlockSize, frames - offset);
-        for (auto& filter : low_) block = std::min(block, filter.blockLimit(block));
-        for (auto& filter : high_) block = std::min(block, filter.blockLimit(block));
-        block = std::min(block, lowMix_.blockLimit(block));
-        block = std::min(block, highMix_.blockLimit(block));
-        block = std::min(block, secondMix_.blockLimit(block));
-        bool ramping = false;
-        for (auto& filter : low_) {
-            filter.beginBlock(block);
-            ramping = ramping || filter.ramping();
+    for (int frame = 0; frame < frames; ++frame) {
+        for (auto& filter : low_) filter.tick();
+        for (auto& filter : high_) filter.tick();
+        const double lowMix = lowMix_.next(), highMix = highMix_.next(), second = secondMix_.next();
+        for (int channel = 0; channel < 2; ++channel) {
+            double value = clean(data[2 * frame + channel]);
+            const double high1 = high_[0].run(value, channel);
+            const double high2 = high_[1].run(high1, channel);
+            value += highMix * (high1 + second * (high2 - high1) - value);
+            const double low1 = low_[0].run(value, channel);
+            const double low2 = low_[1].run(low1, channel);
+            value += lowMix * (low1 + second * (low2 - low1) - value);
+            data[2 * frame + channel] = output(value);
         }
-        for (auto& filter : high_) {
-            filter.beginBlock(block);
-            ramping = ramping || filter.ramping();
-        }
-        const auto lowView = lowMix_.view(), highView = highMix_.view(), secondView = secondMix_.view();
-        for (int i = 0; i < block; ++i) {
-            if (ramping) {
-                for (auto& filter : low_) filter.sample(i);
-                for (auto& filter : high_) filter.sample(i);
-            }
-            const double lowMix = lowView.at(i);
-            const double highMix = highView.at(i);
-            const double second = secondView.at(i);
-            for (int channel = 0; channel < 2; ++channel) {
-                const int index = 2 * (offset + i) + channel;
-                double value = data[index];
-                const double high1 = high_[0].run(value, channel);
-                const double high2 = high_[1].run(high1, channel);
-                value += highMix * (high1 + second * (high2 - high1) - value);
-                const double low1 = low_[0].run(value, channel);
-                const double low2 = low_[1].run(low1, channel);
-                value += lowMix * (low1 + second * (low2 - low1) - value);
-                data[index] = output(value);
-            }
-        }
-        for (auto& filter : low_) filter.advanceBlock(block);
-        for (auto& filter : high_) filter.advanceBlock(block);
-        lowMix_.advance(block);
-        highMix_.advance(block);
-        secondMix_.advance(block);
-        offset += block;
     }
 }
 
@@ -469,37 +321,22 @@ void Reverb::reset() noexcept {
 
 void Reverb::process(float* data, int frames) noexcept {
     if (!prepared_ || !data || frames <= 0) return;
-    [[maybe_unused]] ScopedFlushDenormals flush;
-    if (!sanitizeBlock(data, frames)) reset();
     configure(rampSamples_);
-    for (int offset = 0; offset < frames;) {
-        int block = std::min(subBlockSize, frames - offset);
-        for (auto& control : controls_) block = std::min(block, control.blockLimit(block));
-        std::array<detail::Ramp::View, 6> view{};
-        for (std::size_t i = 0; i < controls_.size(); ++i) view[i] = controls_[i].view();
-        for (int i = 0; i < block; ++i) {
-            const double feedback = view[0].at(i);
-            const double damping = view[1].at(i);
-            const double dry = view[3].at(i);
-            const int index = 2 * (offset + i);
-            const double left = data[index], right = data[index + 1];
-            preDelay_.write((left + right) * 0.015, 0.0);
-            const double input = preDelay_.read(view[5].at(i), 0);
-            preDelay_.advance();
-            std::array<double, 2> wet{};
-            for (std::size_t channel = 0; channel < 2; ++channel) {
-                for (auto& comb : combs_[channel]) wet[channel] += comb.run(input, feedback, damping);
-                for (auto& allpass : allpasses_[channel]) wet[channel] = allpass.run(wet[channel]);
-            }
-            const double wetGain = view[2].at(i);
-            const double width = view[4].at(i);
-            const double same = wetGain * (0.5 + 0.5 * width);
-            const double cross = wetGain * (0.5 - 0.5 * width);
-            data[index] = output(left * dry + same * wet[0] + cross * wet[1]);
-            data[index + 1] = output(right * dry + same * wet[1] + cross * wet[0]);
+    for (int frame = 0; frame < frames; ++frame) {
+        for (auto& control : controls_) control.next();
+        const double left = clean(data[2 * frame]), right = clean(data[2 * frame + 1]);
+        preDelay_.write((left + right) * 0.015, 0.0);
+        const double input = preDelay_.read(controls_[5].value, 0);
+        preDelay_.advance();
+        std::array<double, 2> wet{};
+        for (std::size_t channel = 0; channel < 2; ++channel) {
+            for (auto& comb : combs_[channel]) wet[channel] += comb.run(input, controls_[0].value, controls_[1].value);
+            for (auto& allpass : allpasses_[channel]) wet[channel] = allpass.run(wet[channel]);
         }
-        for (auto& control : controls_) control.advance(block);
-        offset += block;
+        const double same = controls_[2].value * (0.5 + 0.5 * controls_[4].value);
+        const double cross = controls_[2].value * (0.5 - 0.5 * controls_[4].value);
+        data[2 * frame] = output(left * controls_[3].value + same * wet[0] + cross * wet[1]);
+        data[2 * frame + 1] = output(right * controls_[3].value + same * wet[1] + cross * wet[0]);
     }
 }
 
@@ -532,34 +369,21 @@ void Delay::reset() noexcept {
 
 void Delay::process(float* data, int frames) noexcept {
     if (!prepared_ || !data || frames <= 0) return;
-    [[maybe_unused]] ScopedFlushDenormals flush;
-    if (!sanitizeBlock(data, frames)) reset();
     configure(rampSamples_);
-    for (int offset = 0; offset < frames;) {
-        int block = std::min(subBlockSize, frames - offset);
-        for (auto& control : controls_) block = std::min(block, control.blockLimit(block));
-        std::array<detail::Ramp::View, 6> view{};
-        for (std::size_t i = 0; i < controls_.size(); ++i) view[i] = controls_[i].view();
-        for (int i = 0; i < block; ++i) {
-            const int index = 2 * (offset + i);
-            const double left = data[index], right = data[index + 1];
-            const double delay = view[0].at(i);
-            const double delayedL = buffer_.read(delay, 0);
-            const double delayedR = buffer_.read(delay, 1);
-            const double cutoff = view[4].at(i);
-            low_[0] += cutoff * (delayedL - low_[0]);
-            low_[1] += cutoff * (delayedR - low_[1]);
-            const double lowCut = view[5].at(i);
-            const double feedbackL = delayedL - lowCut * low_[0], feedbackR = delayedR - lowCut * low_[1];
-            const double ping = view[3].at(i), feedback = view[1].at(i), mix = view[2].at(i);
-            buffer_.write(left + ping * ((left + right) * 0.5 - left) + feedback * (feedbackL + ping * (feedbackR - feedbackL)),
-                          right * (1.0 - ping) + feedback * (feedbackR + ping * (feedbackL - feedbackR)));
-            buffer_.advance();
-            data[index] = output(left + mix * (delayedL - left));
-            data[index + 1] = output(right + mix * (delayedR - right));
-        }
-        for (auto& control : controls_) control.advance(block);
-        offset += block;
+    for (int frame = 0; frame < frames; ++frame) {
+        for (auto& control : controls_) control.next();
+        const double left = clean(data[2 * frame]), right = clean(data[2 * frame + 1]);
+        const double delayedL = buffer_.read(controls_[0].value, 0);
+        const double delayedR = buffer_.read(controls_[0].value, 1);
+        low_[0] = clean(low_[0] + controls_[4].value * (delayedL - low_[0]));
+        low_[1] = clean(low_[1] + controls_[4].value * (delayedR - low_[1]));
+        const double feedbackL = delayedL - controls_[5].value * low_[0], feedbackR = delayedR - controls_[5].value * low_[1];
+        const double ping = controls_[3].value, feedback = controls_[1].value, mix = controls_[2].value;
+        buffer_.write(left + ping * ((left + right) * 0.5 - left) + feedback * (feedbackL + ping * (feedbackR - feedbackL)),
+                      right * (1.0 - ping) + feedback * (feedbackR + ping * (feedbackL - feedbackR)));
+        buffer_.advance();
+        data[2 * frame] = output(left + mix * (delayedL - left));
+        data[2 * frame + 1] = output(right + mix * (delayedR - right));
     }
 }
 
@@ -585,32 +409,22 @@ void Compressor::reset() noexcept {
 
 void Compressor::process(float* data, int frames) noexcept {
     if (!data || frames <= 0) return;
-    [[maybe_unused]] ScopedFlushDenormals flush;
-    if (!sanitizeBlock(data, frames)) reset();
     configure(rampSamples_);
-    for (int offset = 0; offset < frames;) {
-        int block = std::min(subBlockSize, frames - offset);
-        for (auto& control : controls_) block = std::min(block, control.blockLimit(block));
-        std::array<detail::Ramp::View, 6> view{};
-        for (std::size_t i = 0; i < controls_.size(); ++i) view[i] = controls_[i].view();
-        for (int i = 0; i < block; ++i) {
-            const int index = 2 * (offset + i);
-            const double left = data[index], right = data[index + 1];
-            const double peak = std::max(std::abs(left), std::abs(right));
-            const double pole = peak > envelope_ ? view[2].at(i) : view[3].at(i);
-            envelope_ = peak + pole * (envelope_ - peak);
-            const double level = 20.0 * std::log10(std::max(envelope_, 1.0e-20));
-            const double over = level - view[0].at(i), knee = view[4].at(i);
-            const double slope = 1.0 / view[1].at(i) - 1.0;
-            double reduction = 0.0;
-            if (over >= knee * 0.5) reduction = slope * over;
-            else if (knee > 0.0 && over > -knee * 0.5) reduction = slope * (over + knee * 0.5) * (over + knee * 0.5) / (2.0 * knee);
-            const double gain = dbGain(reduction + view[5].at(i));
-            data[index] = output(left * gain);
-            data[index + 1] = output(right * gain);
-        }
-        for (auto& control : controls_) control.advance(block);
-        offset += block;
+    for (int frame = 0; frame < frames; ++frame) {
+        for (auto& control : controls_) control.next();
+        const double left = clean(data[2 * frame]), right = clean(data[2 * frame + 1]);
+        const double peak = std::max(std::abs(left), std::abs(right));
+        const double pole = peak > envelope_ ? controls_[2].value : controls_[3].value;
+        envelope_ = clean(peak + pole * (envelope_ - peak));
+        const double level = 20.0 * std::log10(std::max(envelope_, 1.0e-20));
+        const double over = level - controls_[0].value, knee = controls_[4].value;
+        const double slope = 1.0 / controls_[1].value - 1.0;
+        double reduction = 0.0;
+        if (over >= knee * 0.5) reduction = slope * over;
+        else if (knee > 0.0 && over > -knee * 0.5) reduction = slope * (over + knee * 0.5) * (over + knee * 0.5) / (2.0 * knee);
+        const double gain = dbGain(reduction + controls_[5].value);
+        data[2 * frame] = output(left * gain);
+        data[2 * frame + 1] = output(right * gain);
     }
 }
 
@@ -636,29 +450,19 @@ void NoiseGate::reset() noexcept {
 
 void NoiseGate::process(float* data, int frames) noexcept {
     if (!data || frames <= 0) return;
-    [[maybe_unused]] ScopedFlushDenormals flush;
-    if (!sanitizeBlock(data, frames)) reset();
     configure(rampSamples_);
-    for (int offset = 0; offset < frames;) {
-        int block = std::min(subBlockSize, frames - offset);
-        for (auto& control : controls_) block = std::min(block, control.blockLimit(block));
-        std::array<detail::Ramp::View, 5> view{};
-        for (std::size_t i = 0; i < controls_.size(); ++i) view[i] = controls_[i].view();
-        for (int i = 0; i < block; ++i) {
-            const int index = 2 * (offset + i);
-            const double left = data[index], right = data[index + 1];
-            const bool above = std::max(std::abs(left), std::abs(right)) >= view[0].at(i);
-            if (above) holdRemaining_ = static_cast<int>(std::ceil(view[2].at(i)));
-            const bool open = above || holdRemaining_ > 0;
-            if (!above && holdRemaining_ > 0) --holdRemaining_;
-            const double target = open ? 1.0 : view[4].at(i);
-            const double pole = open ? view[1].at(i) : view[3].at(i);
-            gain_ = target + pole * (gain_ - target);
-            data[index] = output(left * gain_);
-            data[index + 1] = output(right * gain_);
-        }
-        for (auto& control : controls_) control.advance(block);
-        offset += block;
+    for (int frame = 0; frame < frames; ++frame) {
+        for (auto& control : controls_) control.next();
+        const double left = clean(data[2 * frame]), right = clean(data[2 * frame + 1]);
+        const bool above = std::max(std::abs(left), std::abs(right)) >= controls_[0].value;
+        if (above) holdRemaining_ = static_cast<int>(std::ceil(controls_[2].value));
+        const bool open = above || holdRemaining_ > 0;
+        if (!above && holdRemaining_ > 0) --holdRemaining_;
+        const double target = open ? 1.0 : controls_[4].value;
+        const double pole = open ? controls_[1].value : controls_[3].value;
+        gain_ = clean(target + pole * (gain_ - target));
+        data[2 * frame] = output(left * gain_);
+        data[2 * frame + 1] = output(right * gain_);
     }
 }
 
@@ -700,8 +504,9 @@ double PitchShifter::read(double position, std::size_t channel) const noexcept {
     return y1 + 0.5 * t * (y2 - y0 + t * (2.0 * y0 - 5.0 * y1 + 4.0 * y2 - y3 + t * (3.0 * (y1 - y2) + y3 - y0)));
 }
 
-void PitchShifter::restart(Head& head, const Head& other, double ratio) noexcept {
+void PitchShifter::restart(Head& head, const Head& other) noexcept {
     constexpr int guard = 4;
+    const double ratio = ratio_.value;
     const std::int64_t nominal = written_ - guard - search_ - static_cast<std::int64_t>(std::ceil(std::max(0.0, ratio - 1.0) * grain_));
     const std::int64_t end = static_cast<std::int64_t>(std::floor(other.position));
     const auto score = [&](int shift, int stride) {
@@ -732,38 +537,29 @@ void PitchShifter::restart(Head& head, const Head& other, double ratio) noexcept
 
 void PitchShifter::process(float* data, int frames) noexcept {
     if (!prepared_ || !data || frames <= 0) return;
-    [[maybe_unused]] ScopedFlushDenormals flush;
-    if (!sanitizeBlock(data, frames)) reset();
     configure(rampSamples_);
     const double lowest = 4.0 - static_cast<double>(mask_);
-    for (int offset = 0; offset < frames;) {
-        const int block = std::min({subBlockSize, frames - offset, ratio_.blockLimit(subBlockSize)});
-        const auto ratioView = ratio_.view();
-        for (int i = 0; i < block; ++i) {
-            const double ratio = ratioView.at(i);
-            const int index = 2 * (offset + i);
-            const double left = data[index], right = data[index + 1];
-            const std::size_t slot = static_cast<std::size_t>(written_) & mask_;
-            ring_[slot] = {{static_cast<float>(left), static_cast<float>(right)}};
-            mono_[slot] = static_cast<float>(0.5 * (left + right));
-            ++written_;
-            const double newest = static_cast<double>(written_) - 3.0;
-            double sum[2] = {0.0, 0.0};
-            for (std::size_t headIndex = 0; headIndex < 2; ++headIndex) {
-                Head& head = heads_[headIndex];
-                if (head.phase == 0) restart(head, heads_[1 - headIndex], ratio);
-                head.position = std::clamp(head.position, static_cast<double>(written_) + lowest, newest);
-                const double weight = shape_[static_cast<std::size_t>(head.phase)];
-                sum[0] += weight * read(head.position, 0);
-                sum[1] += weight * read(head.position, 1);
-                head.position += ratio;
-                if (++head.phase == grain_) head.phase = 0;
-            }
-            data[index] = output(sum[0]);
-            data[index + 1] = output(sum[1]);
+    for (int frame = 0; frame < frames; ++frame) {
+        ratio_.next();
+        const double left = clean(data[2 * frame]), right = clean(data[2 * frame + 1]);
+        const std::size_t slot = static_cast<std::size_t>(written_) & mask_;
+        ring_[slot] = {{static_cast<float>(left), static_cast<float>(right)}};
+        mono_[slot] = static_cast<float>(0.5 * (left + right));
+        ++written_;
+        const double newest = static_cast<double>(written_) - 3.0;
+        double sum[2] = {0.0, 0.0};
+        for (std::size_t i = 0; i < 2; ++i) {
+            Head& head = heads_[i];
+            if (head.phase == 0) restart(head, heads_[1 - i]);
+            head.position = std::clamp(head.position, static_cast<double>(written_) + lowest, newest);
+            const double weight = shape_[static_cast<std::size_t>(head.phase)];
+            sum[0] += weight * read(head.position, 0);
+            sum[1] += weight * read(head.position, 1);
+            head.position += ratio_.value;
+            if (++head.phase == grain_) head.phase = 0;
         }
-        ratio_.advance(block);
-        offset += block;
+        data[2 * frame] = output(sum[0]);
+        data[2 * frame + 1] = output(sum[1]);
     }
 }
 
@@ -791,26 +587,17 @@ void Vibrato::reset() noexcept {
 
 void Vibrato::process(float* data, int frames) noexcept {
     if (!prepared_ || !data || frames <= 0) return;
-    [[maybe_unused]] ScopedFlushDenormals flush;
-    if (!sanitizeBlock(data, frames)) reset();
     configure(rampSamples_);
-    for (int offset = 0; offset < frames;) {
-        int block = std::min(subBlockSize, frames - offset);
-        for (auto& control : controls_) block = std::min(block, control.blockLimit(block));
-        const auto rateView = controls_[0].view(), depthView = controls_[1].view();
-        for (int i = 0; i < block; ++i) {
-            const int index = 2 * (offset + i);
-            const double delay = 1.0 + depthView.at(i) * (1.0 - std::cos(phase_));
-            const double left = buffer_.read(delay, 0), right = buffer_.read(delay, 1);
-            buffer_.write(data[index], data[index + 1]);
-            buffer_.advance();
-            phase_ += rateView.at(i);
-            if (phase_ >= 2.0 * pi) phase_ -= 2.0 * pi;
-            data[index] = output(left);
-            data[index + 1] = output(right);
-        }
-        for (auto& control : controls_) control.advance(block);
-        offset += block;
+    for (int frame = 0; frame < frames; ++frame) {
+        for (auto& control : controls_) control.next();
+        const double delay = 1.0 + controls_[1].value * (1.0 - std::cos(phase_));
+        const double left = buffer_.read(delay, 0), right = buffer_.read(delay, 1);
+        buffer_.write(data[2 * frame], data[2 * frame + 1]);
+        buffer_.advance();
+        phase_ += controls_[0].value;
+        if (phase_ >= 2.0 * pi) phase_ -= 2.0 * pi;
+        data[2 * frame] = output(left);
+        data[2 * frame + 1] = output(right);
     }
 }
 
@@ -832,22 +619,13 @@ void RingModulator::reset() noexcept {
 
 void RingModulator::process(float* data, int frames) noexcept {
     if (!prepared_ || !data || frames <= 0) return;
-    [[maybe_unused]] ScopedFlushDenormals flush;
-    if (!sanitizeBlock(data, frames)) reset();
     configure(rampSamples_);
-    for (int offset = 0; offset < frames;) {
-        const int block = std::min({subBlockSize, frames - offset, step_.blockLimit(subBlockSize)});
-        const auto stepView = step_.view();
-        for (int i = 0; i < block; ++i) {
-            const double carrier = std::sin(phase_);
-            phase_ += stepView.at(i);
-            if (phase_ >= 2.0 * pi) phase_ -= 2.0 * pi;
-            const int index = 2 * (offset + i);
-            data[index] = output(data[index] * carrier);
-            data[index + 1] = output(data[index + 1] * carrier);
-        }
-        step_.advance(block);
-        offset += block;
+    for (int frame = 0; frame < frames; ++frame) {
+        const double carrier = std::sin(phase_);
+        phase_ += step_.next();
+        if (phase_ >= 2.0 * pi) phase_ -= 2.0 * pi;
+        data[2 * frame] = output(clean(data[2 * frame]) * carrier);
+        data[2 * frame + 1] = output(clean(data[2 * frame + 1]) * carrier);
     }
 }
 
@@ -885,60 +663,50 @@ void Limiter::reset() noexcept {
 
 void Limiter::process(float* data, int frames) noexcept {
     if (!prepared_ || !data || frames <= 0) return;
-    [[maybe_unused]] ScopedFlushDenormals flush;
-    if (!sanitizeBlock(data, frames)) reset();
     configure(rampSamples_);
-    for (int offset = 0; offset < frames;) {
-        int block = std::min(subBlockSize, frames - offset);
-        for (auto& control : controls_) block = std::min(block, control.blockLimit(block));
-        const std::array<detail::Ramp::View, 3> view{{controls_[0].view(), controls_[1].view(), controls_[2].view()}};
-        for (int i = 0; i < block; ++i) {
-            const int index = 2 * (offset + i);
-            const double left = data[index], right = data[index + 1];
-            const double latency = view[0].at(i);
-            double peak = std::max(std::abs(left), std::abs(right));
-            for (int channel = 0; channel < 2; ++channel) {
-                auto& h = history_[static_cast<std::size_t>(channel)];
-                h[0] = h[1]; h[1] = h[2]; h[2] = h[3]; h[3] = channel == 0 ? left : right;
-                for (int phase = 1; phase < 4; ++phase) {
-                    const double t = phase * 0.25;
-                    const double interpolated = h[1] + 0.5 * t * (h[2] - h[0] + t * (2.0 * h[0] - 5.0 * h[1] + 4.0 * h[2] - h[3] + t * (3.0 * (h[1] - h[2]) + h[3] - h[0])));
-                    peak = std::max(peak, std::abs(interpolated));
-                }
+    for (int frame = 0; frame < frames; ++frame) {
+        for (auto& control : controls_) control.next();
+        const double left = clean(data[2 * frame]), right = clean(data[2 * frame + 1]);
+        double peak = std::max(std::abs(left), std::abs(right));
+        for (int channel = 0; channel < 2; ++channel) {
+            auto& h = history_[static_cast<std::size_t>(channel)];
+            h[0] = h[1]; h[1] = h[2]; h[2] = h[3]; h[3] = channel == 0 ? left : right;
+            for (int phase = 1; phase < 4; ++phase) {
+                const double t = phase * 0.25;
+                const double interpolated = h[1] + 0.5 * t * (h[2] - h[0] + t * (2.0 * h[0] - 5.0 * h[1] + 4.0 * h[2] - h[3] + t * (3.0 * (h[1] - h[2]) + h[3] - h[0])));
+                peak = std::max(peak, std::abs(interpolated));
             }
-            const double ceiling = view[1].at(i);
-            const double desired = peak > ceiling ? ceiling / peak : 1.0;
-            if (desired <= gain_) {
-                gain_ = desired;
-                holdRemaining_ = static_cast<int>(std::ceil(sampleRate_ * 0.005)) + 3;
-            } else if (holdRemaining_ > 0) {
-                --holdRemaining_;
-            } else {
-                gain_ = desired + view[2].at(i) * (gain_ - desired);
-            }
-            const std::size_t size = gains_.size();
-            gains_[gainPosition_] = gain_;
-            const int width = std::min(static_cast<int>(latency), static_cast<int>(size) - 2) + 1;
-            if (width != boxWidth_ || ++sinceExact_ >= width) {
-                boxWidth_ = width;
-                sinceExact_ = 0;
-                gainSum_ = 0.0;
-                for (int j = 0; j < width; ++j) gainSum_ += gains_[(gainPosition_ + size - static_cast<std::size_t>(j)) % size];
-            } else {
-                gainSum_ += gain_ - gains_[(gainPosition_ + size - static_cast<std::size_t>(width)) % size];
-            }
-            if (++gainPosition_ == size) gainPosition_ = 0;
-            const double smoothed = std::min(1.0, gainSum_ / width);
-            buffer_.write(left, right);
-            const double delayedL = buffer_.read(latency, 0);
-            const double delayedR = buffer_.read(latency, 1);
-            buffer_.advance();
-            const double safeCeiling = std::nextafter(static_cast<float>(ceiling), 0.0f);
-            data[index] = output(std::clamp(delayedL * smoothed, -safeCeiling, safeCeiling));
-            data[index + 1] = output(std::clamp(delayedR * smoothed, -safeCeiling, safeCeiling));
         }
-        for (auto& control : controls_) control.advance(block);
-        offset += block;
+        const double ceiling = controls_[1].value;
+        const double desired = peak > ceiling ? ceiling / peak : 1.0;
+        if (desired <= gain_) {
+            gain_ = desired;
+            holdRemaining_ = static_cast<int>(std::ceil(sampleRate_ * 0.005)) + 3;
+        } else if (holdRemaining_ > 0) {
+            --holdRemaining_;
+        } else {
+            gain_ = desired + controls_[2].value * (gain_ - desired);
+        }
+        const std::size_t size = gains_.size();
+        gains_[gainPosition_] = gain_;
+        const int width = std::min(static_cast<int>(controls_[0].value), static_cast<int>(size) - 2) + 1;
+        if (width != boxWidth_ || ++sinceExact_ >= width) {
+            boxWidth_ = width;
+            sinceExact_ = 0;
+            gainSum_ = 0.0;
+            for (int i = 0; i < width; ++i) gainSum_ += gains_[(gainPosition_ + size - static_cast<std::size_t>(i)) % size];
+        } else {
+            gainSum_ += gain_ - gains_[(gainPosition_ + size - static_cast<std::size_t>(width)) % size];
+        }
+        if (++gainPosition_ == size) gainPosition_ = 0;
+        const double smoothed = std::min(1.0, gainSum_ / width);
+        buffer_.write(left, right);
+        const double delayedL = buffer_.read(controls_[0].value, 0);
+        const double delayedR = buffer_.read(controls_[0].value, 1);
+        buffer_.advance();
+        const double safeCeiling = std::nextafter(static_cast<float>(ceiling), 0.0f);
+        data[2 * frame] = output(std::clamp(delayedL * smoothed, -safeCeiling, safeCeiling));
+        data[2 * frame + 1] = output(std::clamp(delayedR * smoothed, -safeCeiling, safeCeiling));
     }
 }
 
@@ -980,20 +748,17 @@ void Chain::process(float* data, int frames) noexcept {
         slot.amount.set(slot.bypass ? 0.0 : bound(slot.mix, 0.0, 1.0, 1.0), rampSamples_);
         for (int offset = 0; offset < frames;) {
             const int block = std::min(maxBlock_, frames - offset);
-            const int length = slot.amount.blockLimit(block);
             float* current = data + 2 * offset;
-            std::copy_n(current, 2 * length, dry_.data());
-            slot.processEffect(slot.effect, current, length);
-            const auto amountView = slot.amount.view();
-            for (int frame = 0; frame < length; ++frame) {
-                const double amount = amountView.at(frame);
+            std::copy_n(current, 2 * block, dry_.data());
+            slot.processEffect(slot.effect, current, block);
+            for (int frame = 0; frame < block; ++frame) {
+                const double amount = slot.amount.next();
                 for (int channel = 0; channel < 2; ++channel) {
                     const int index = 2 * frame + channel;
                     current[index] = output(dry_[static_cast<std::size_t>(index)] + amount * (static_cast<double>(current[index]) - dry_[static_cast<std::size_t>(index)]));
                 }
             }
-            slot.amount.advance(length);
-            offset += length;
+            offset += block;
         }
     }
 }

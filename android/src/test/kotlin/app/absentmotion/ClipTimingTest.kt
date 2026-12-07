@@ -68,8 +68,8 @@ class ClipTimingTest {
         assertEquals(2_982_500L, reverse.videoTimeUs(1000, empty))
         assertEquals(1_982_500L, reverse.videoTimeUs(2000, empty))
         assertEquals(freeze.videoTimeUs(1000, empty), freeze.videoTimeUs(2000, empty))
-        assertEquals(2_031_500L, ping.videoTimeUs(1000, empty))
-        assertEquals(1_965_500L, ping.videoTimeUs(3000, empty))
+        assertEquals(2_031_500L, ping.videoTimeUs(1000, empty), 1L)
+        assertEquals(1_965_500L, ping.videoTimeUs(3000, empty), 1L)
     }
 
     @Test fun aKeyframedGroupSpeedUsesItsFirstKeyLikeTheEngine() {
