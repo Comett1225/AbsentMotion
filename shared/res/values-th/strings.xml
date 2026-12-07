@@ -2320,6 +2320,10 @@
     <string name="model_no_materials">โมเดลนี้ไม่มีวัสดุ</string>
     <string name="model_bones">กระดูก</string>
     <string name="model_bone_number">กระดูก %1$s</string>
+    <string name="bone_dynamics">พลวัตกระดูก</string>
+    <string name="bone_stiffness">ความแข็ง</string>
+    <string name="bone_damping">การหน่วง</string>
+    <string name="bone_delay">ความหน่วงเวลา</string>
     <string name="model_turn_x">หมุน X</string>
     <string name="model_turn_y">หมุน Y</string>
     <string name="model_turn_z">หมุน Z</string>

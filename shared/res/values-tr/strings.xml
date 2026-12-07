@@ -2347,6 +2347,10 @@
     <string name="model_no_materials">Bu modelin malzemesi yok.</string>
     <string name="model_bones">Kemikler</string>
     <string name="model_bone_number">Kemik %1$s</string>
+    <string name="bone_dynamics">Kemik dinamiği</string>
+    <string name="bone_stiffness">Sertlik</string>
+    <string name="bone_damping">Sönümleme</string>
+    <string name="bone_delay">Gecikme</string>
     <string name="model_turn_x">Döndür X</string>
     <string name="model_turn_y">Döndür Y</string>
     <string name="model_turn_z">Döndür Z</string>

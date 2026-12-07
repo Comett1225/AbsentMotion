@@ -2320,6 +2320,10 @@
     <string name="model_no_materials">이 모델에는 재질이 없습니다.</string>
     <string name="model_bones">본</string>
     <string name="model_bone_number">본 %1$s</string>
+    <string name="bone_dynamics">본 다이내믹스</string>
+    <string name="bone_stiffness">강성</string>
+    <string name="bone_damping">감쇠</string>
+    <string name="bone_delay">지연</string>
     <string name="model_turn_x">회전 X</string>
     <string name="model_turn_y">회전 Y</string>
     <string name="model_turn_z">회전 Z</string>

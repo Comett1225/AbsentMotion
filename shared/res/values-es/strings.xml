@@ -2374,6 +2374,10 @@
     <string name="model_no_materials">Este modelo no tiene materiales.</string>
     <string name="model_bones">Huesos</string>
     <string name="model_bone_number">Hueso %1$s</string>
+    <string name="bone_dynamics">Dinámica de huesos</string>
+    <string name="bone_stiffness">Rigidez</string>
+    <string name="bone_damping">Amortiguación</string>
+    <string name="bone_delay">Retardo</string>
     <string name="model_turn_x">Girar X</string>
     <string name="model_turn_y">Girar Y</string>
     <string name="model_turn_z">Girar Z</string>

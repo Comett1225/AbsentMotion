@@ -2347,6 +2347,10 @@
     <string name="model_no_materials">Dit model heeft geen materialen.</string>
     <string name="model_bones">Botten</string>
     <string name="model_bone_number">Bot %1$s</string>
+    <string name="bone_dynamics">Botdynamiek</string>
+    <string name="bone_stiffness">Stijfheid</string>
+    <string name="bone_damping">Demping</string>
+    <string name="bone_delay">Vertraging</string>
     <string name="model_turn_x">Draai X</string>
     <string name="model_turn_y">Draai Y</string>
     <string name="model_turn_z">Draai Z</string>

@@ -2320,6 +2320,10 @@
     <string name="model_no_materials">Model ini tidak memiliki material.</string>
     <string name="model_bones">Tulang</string>
     <string name="model_bone_number">Tulang %1$s</string>
+    <string name="bone_dynamics">Dinamika Tulang</string>
+    <string name="bone_stiffness">Kekakuan</string>
+    <string name="bone_damping">Peredaman</string>
+    <string name="bone_delay">Tunda</string>
     <string name="model_turn_x">Putar X</string>
     <string name="model_turn_y">Putar Y</string>
     <string name="model_turn_z">Putar Z</string>
