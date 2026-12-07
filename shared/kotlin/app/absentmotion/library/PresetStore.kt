@@ -130,6 +130,9 @@ class PresetStore(private val dir: File) {
         .sortedByDescending { it.second }
         .mapNotNull { load(it.first.nameWithoutExtension) }
 
+    fun titles(): List<String> = dir.listFiles { f -> f.extension == "xml" }.orEmpty()
+        .mapNotNull { file -> runCatching { file.reader().use { Scene.header(it).title } }.getOrNull() }
+
     fun load(id: String): SavedPreset? {
         val file = file(id)
         val modified = file.lastModified()

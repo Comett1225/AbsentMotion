@@ -10,7 +10,7 @@ private fun nearest(value: Double) = sign(value) * floor(abs(value) + 0.5)
 
 internal val Layer.nestedCut: Int get() = (node["inTime"]?.toIntOrNull() ?: 0).coerceAtLeast(0)
 
-private class NestedClock(private val layer: Layer, private val hostFps: Int) {
+internal class NestedClock(private val layer: Layer, private val hostFps: Int) {
     private val scene = layer.nested!!
     private val method = scene.node["retime"] ?: "off"
     private val picks = layer.node.child("frame") != null
@@ -84,11 +84,23 @@ internal fun Layer.pickedFrame(at: Double, hostFps: Int): Int? {
     return Math.floorMod(frame, scene.frameCount)
 }
 
+private fun Layer.nestedClock(hostFps: Int): NestedClock {
+    val cache = node.sceneCache()
+    cache.clocks?.get(hostFps)?.let { return it }
+    val clock = NestedClock(this, hostFps)
+    synchronized(cache) {
+        val clocks = cache.clocks.orEmpty()
+        clocks[hostFps]?.let { return it }
+        cache.clocks = clocks + (hostFps to clock)
+    }
+    return clock
+}
+
 internal fun Layer.nestedTime(at: Double, hostFps: Int, quantize: Boolean = true): SceneTime =
-    if (nested == null) SceneTime(at) else NestedClock(this, hostFps).at(at, quantize)
+    if (nested == null) SceneTime(at) else nestedClock(hostFps).at(at, quantize)
 
 internal fun Layer.nestedHostTime(inner: Double, hostFps: Int): Double =
-    if (nested == null) inner else NestedClock(this, hostFps).hostTime(inner)
+    if (nested == null) inner else nestedClock(hostFps).hostTime(inner)
 
 internal class LayerTrack(val layer: Layer, val scene: Scene, val parents: List<Pair<Layer, Int>>) {
     private val clocks = parents.map { (parent, fps) -> NestedClock(parent, fps) }

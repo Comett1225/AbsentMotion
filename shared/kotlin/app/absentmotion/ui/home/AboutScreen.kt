@@ -58,6 +58,7 @@ import app.absentmotion.ui.export.ExportIcons
 import app.absentmotion.ui.theme.Am
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.util.zip.GZIPInputStream
 import androidx.compose.ui.res.stringResource
 import app.absentmotion.R
 import app.absentmotion.Tier
@@ -66,7 +67,7 @@ import app.absentmotion.ui.HoldName
 internal const val HOME_PAGE ="https://github.com/Comett1225/AbsentMotion"
 internal const val WEBSITE = "https://absentmotion.com/"
 
-internal const val LICENCES_ASSET = "licenses.txt"
+internal const val LICENCES_ASSET = "licenses.txt.gz"
 
 private object LicenceCache {
     @Volatile private var parts: List<LicencePart>? = null
@@ -212,7 +213,7 @@ private fun LicencesPage(onBack: () -> Unit) {
     val parts by produceState<List<LicencePart>?>(null) {
         value = withContext(Dispatchers.IO) {
             LicenceCache.get {
-                runCatching { licenceParts(context.assets.open(LICENCES_ASSET).bufferedReader().use { it.readText() }) }.getOrNull()
+                runCatching { licenceParts(GZIPInputStream(context.assets.open(LICENCES_ASSET)).bufferedReader().use { it.readText() }) }.getOrNull()
             } ?: emptyList()
         }
     }

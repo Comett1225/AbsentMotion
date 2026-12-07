@@ -46,6 +46,7 @@ private:
         SkMatrix matrix;
         SkIRect taken = SkIRect::MakeEmpty(), subset = SkIRect::MakeEmpty();
         sk_sp<SkImage> image;
+        uint64_t used = 0;
     };
     struct Pass {
         std::string target, blur, when;
@@ -92,6 +93,7 @@ private:
                         SkIRect* subset, SkMatrix* fromDevice) const;
     std::map<std::string, Definition> fDefinitions;
     mutable std::mutex fHeldLock;
+    mutable uint64_t fHeldTick = 0;
     mutable std::map<std::tuple<int64_t, int, int>, Held> fHeld;
 };
 

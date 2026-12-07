@@ -20,6 +20,7 @@ data class XmlNode(
         @Volatile var layers: List<Layer>? = null
         @Volatile var ids: Map<Long, XmlNode>? = null
         @Volatile var tracks: List<LayerTrack>? = null
+        @Volatile var clocks: Map<Int, NestedClock>? = null
         @Volatile var media: List<MediaDeclaration>? = null
         @Volatile var mediaIndex: Map<String, MediaDeclaration>? = null
         @Volatile var mediaFill: MediaFill? = null

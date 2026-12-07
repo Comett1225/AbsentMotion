@@ -405,9 +405,12 @@ uniform shader image;
 uniform float n;
 half4 main(float2 p) {
     float best = n;
-    for (int i = -24; i <= 24; i++) {
-        float d = abs(float(i));
-        if (d < best && image.eval(p + float2(float(i), 0.0)).a > 0.5) best = d;
+    for (int i = 0; i <= 24; i++) {
+        float d = float(i);
+        if (d >= best) break;
+        if (image.eval(p + float2(d, 0.0)).a > 0.5) best = d;
+        else if (d > 0.0 && image.eval(p - float2(d, 0.0)).a > 0.5) best = d;
+        if (best <= 0.0) break;
     }
     return half4(half(best / n), 0.0, 0.0, 1.0);
 }
@@ -418,13 +421,18 @@ uniform shader image;
 uniform float n;
 half4 main(float2 p) {
     float best = n;
-    for (int j = -24; j <= 24; j++) {
-        float dy = abs(float(j));
-        if (dy < best) {
-            half4 s = image.eval(p + float2(0.0, float(j)));
-            float h = (float(s.r) + 1.0 - float(s.a)) * n;
+    for (int j = 0; j <= 24; j++) {
+        float dy = float(j);
+        if (dy >= best) break;
+        half4 s = image.eval(p + float2(0.0, dy));
+        float h = (float(s.r) + 1.0 - float(s.a)) * n;
+        best = min(best, sqrt(h * h + dy * dy));
+        if (dy > 0.0 && dy < best) {
+            s = image.eval(p - float2(0.0, dy));
+            h = (float(s.r) + 1.0 - float(s.a)) * n;
             best = min(best, sqrt(h * h + dy * dy));
         }
+        if (best <= dy) break;
     }
     return half4(half(best / n), 0.0, 0.0, 1.0);
 }
@@ -1390,12 +1398,17 @@ sk_sp<SkImage> EffectRuntime::held(SkCanvas* canvas, const Scene& scene, const L
     if (!taken->intersect(SkIRect::MakeWH(device->width(), device->height()))) return nullptr;
     const double at = layer.steppedMs(timeMs);
     std::lock_guard<std::mutex> lock(fHeldLock);
-    if (fHeld.size() > 16) fHeld.clear();
+    const uint64_t used = ++fHeldTick;
+    if (fHeld.size() > 64) {
+        const auto oldest = std::min_element(fHeld.begin(), fHeld.end(), [](const auto& a, const auto& b) { return a.second.used < b.second.used; });
+        fHeld.erase(oldest);
+    }
     Held& kept = fHeld[{layer.id, device->width(), device->height()}];
     if (!kept.image || kept.at != at || kept.matrix != device->localToDevice() || kept.taken != *taken) {
         const sk_sp<SkSpecialImage> snap = device->snapSpecial(*taken, true);
         kept = {at, device->localToDevice(), *taken, snap ? snap->subset() : SkIRect::MakeEmpty(), snap ? snap->asImage() : nullptr};
     }
+    kept.used = used;
     *subset = kept.subset;
     return kept.image;
 }

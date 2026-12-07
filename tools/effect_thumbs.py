@@ -453,7 +453,7 @@ def main():
         thumbs.append((key, image, diff))
         note = "   <- hardly visible" if diff < SAME else "   <- does not move" if moving is not None and moving < SAME else ""
         if show.get("animate"):
-            quality = save_animated(frames, target)
+            quality = save_slow(frames, target)
             note += f"   animated q{quality} {target.stat().st_size // 1024} KB"
             if getattr(Image.open(target), "n_frames", 1) > 1:
                 slow = save_slow(frames, SLOW / target.name)

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-import argparse, re, sys
+import argparse, gzip, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "shared/assets/licenses.txt"
+OUT = ROOT / "shared/assets/licenses.txt.gz"
 
 TITLE = "AbsentMotion: licences and notices"
 INTRO = (
@@ -123,14 +123,15 @@ def main():
     args = parser.parse_args()
     text = build().encode("utf-8")
     if args.check:
-        if not OUT.exists() or OUT.read_bytes() != text:
+        if not OUT.exists() or gzip.decompress(OUT.read_bytes()) != text:
             print("%s is out of date: run tools/gen_licenses.py" % OUT.relative_to(ROOT), file=sys.stderr)
             return 1
         print("%s is up to date" % OUT.relative_to(ROOT))
         return 0
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_bytes(text)
-    print("wrote %s (%d bytes, %d lines)" % (OUT.relative_to(ROOT), len(text), text.count(b"\n")))
+    packed = gzip.compress(text, compresslevel=9, mtime=0)
+    OUT.write_bytes(packed)
+    print("wrote %s (%d bytes, %d lines)" % (OUT.relative_to(ROOT), len(packed), text.count(b"\n")))
     return 0
 
 if __name__ == "__main__":

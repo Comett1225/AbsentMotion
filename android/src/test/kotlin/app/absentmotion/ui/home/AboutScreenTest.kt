@@ -4,9 +4,10 @@ import app.absentmotion.TestData
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.util.zip.GZIPInputStream
 
 class AboutScreenTest {
-    private val asset get() = TestData.project.resolve("shared/assets/$LICENCES_ASSET").readText()
+    private val asset get() = GZIPInputStream(TestData.project.resolve("shared/assets/$LICENCES_ASSET").inputStream()).bufferedReader().use { it.readText() }
 
     @Test fun assetHoldsTheLicenceAndTheThirdPartyNotices() {
         val text = asset

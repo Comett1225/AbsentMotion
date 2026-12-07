@@ -49,7 +49,7 @@ suspend fun EditorState.savePreset(store: PresetStore): SavedPreset? {
     val layer = selected?.takeIf { canSavePreset(it) } ?: return null
     val scene = scene
     return withContext(Dispatchers.IO) {
-        val preset = presetScene(scene, layer, presetTitle(layer, store.list().map { it.title }))
+        val preset = presetScene(scene, layer, presetTitle(layer, store.titles()))
         SavedPreset(store.save(preset), preset)
     }
 }

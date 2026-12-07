@@ -692,7 +692,7 @@ internal suspend fun renderPresetPicture(engine: EngineThread, scene: Scene, pro
     val probeCount = probes.coerceAtLeast(1)
     val times = List(probeCount) { start + (span * (2L * it + 1) / (2 * probeCount)).toInt() }.distinct()
     val long = maxOf(scene.width, scene.height, 1)
-    fun size(edge: Int) = (edge * scene.width / long).coerceAtLeast(1) to (edge * scene.height / long).coerceAtLeast(1)
+    fun size(longest: Int) = (longest * scene.width / long).coerceAtLeast(1) to (longest * scene.height / long).coerceAtLeast(1)
     val (probeWidth, probeHeight) = size(PRESET_PROBE_SIDE)
     val (width, height) = size(edge.coerceAtLeast(1))
     val pixels = engine.exportSession(scene) {

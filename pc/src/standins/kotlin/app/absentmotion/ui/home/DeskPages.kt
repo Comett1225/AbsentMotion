@@ -56,6 +56,7 @@ import app.absentmotion.ui.theme.Am
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.zip.GZIPInputStream
 
 @Composable
 private fun PageHeader(title: String, onBack: (() -> Unit)? = null, trailing: @Composable () -> Unit = {}) {
@@ -128,7 +129,7 @@ private fun DeskLicences(onBack: () -> Unit) {
     val context = LocalContext.current
     val parts by produceState<List<LicencePart>?>(null) {
         value = withContext(Dispatchers.IO) {
-            runCatching { licenceParts(context.assets.open(LICENCES_ASSET).bufferedReader().use { it.readText() }) }.getOrDefault(emptyList())
+            runCatching { licenceParts(GZIPInputStream(context.assets.open(LICENCES_ASSET)).bufferedReader().use { it.readText() }) }.getOrDefault(emptyList())
         }
     }
     Column(Modifier.fillMaxSize()) {
