@@ -297,6 +297,7 @@ object PlatformFeatures {
     const val userFiles = false
     const val linkFolders = true
     val ffamp = android.os.Process.is64Bit()
+    const val opticalFlow = false
 }
 
 fun textFieldFocused(): Boolean = app.absentmotion.desk.DeskTyping.active > 0

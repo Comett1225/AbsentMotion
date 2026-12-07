@@ -138,6 +138,7 @@ struct Export {
     FILE* sound = nullptr;
     int videoTrack = -1, audioTrack = -1;
     int fps = 30, rate = 48000, channels = 2, step = 1024;
+    int tick = 1;
     int64_t frames = 0, soundFrames = 0, soundDone = 0, soundPackets = 0, frameBytes = 0;
     bool configured = false, done = false;
     std::string error;
@@ -193,7 +194,7 @@ struct Export {
     }
 
     bool frame(const uint8_t* pixels) {
-        if (!encoder->encodeBGRA(pixels, frames, 1, true)) return fail("the video encoder refused a frame");
+        if (!encoder->encodeBGRA(pixels, frames * tick, tick, true)) return fail("the video encoder refused a frame");
         ++frames;
         if (!feed(std::min(soundFrames, frames * rate / fps), false)) return false;
         drain();
@@ -399,7 +400,21 @@ JNIEXPORT jboolean JNICALL JNI(encoderWorks)(JNIEnv* e, jobject, jstring codec, 
     }) ? JNI_TRUE : JNI_FALSE;
 }
 
+static jlong exportOpened(JNIEnv* e, jstring path, jstring codec, jint width, jint height, jint fps, jint bitrate, jint sound, jint soundBitrate, jint rate, jint channels, jstring pcmPath, jboolean software, bool interpolate);
+
 JNIEXPORT jlong JNICALL JNI(exportOpen)(JNIEnv* e, jobject, jstring path, jstring codec, jint width, jint height, jint fps, jint bitrate, jint sound, jint soundBitrate, jint rate, jint channels, jstring pcmPath, jboolean software) {
+    return exportOpened(e, path, codec, width, height, fps, bitrate, sound, soundBitrate, rate, channels, pcmPath, software, false);
+}
+
+JNIEXPORT jlong JNICALL JNI(exportOpenHw)(JNIEnv* e, jobject, jstring path, jstring codec, jint width, jint height, jint fps, jint bitrate, jint sound, jint soundBitrate, jint rate, jint channels, jstring pcmPath, jboolean software) {
+    return exportOpened(e, path, codec, width, height, fps, bitrate, sound, soundBitrate, rate, channels, pcmPath, software, true);
+}
+
+JNIEXPORT jboolean JNICALL JNI(opticalFlow)(JNIEnv*, jobject) {
+    return absent::opticalFlowAvailable() ? JNI_TRUE : JNI_FALSE;
+}
+
+static jlong exportOpened(JNIEnv* e, jstring path, jstring codec, jint width, jint height, jint fps, jint bitrate, jint sound, jint soundBitrate, jint rate, jint channels, jstring pcmPath, jboolean software, bool interpolate) {
     const std::string file = DesktopString(e, path), name = DesktopString(e, codec), samples = pcmPath ? DesktopString(e, pcmPath) : std::string();
     return Guarded<jlong>(0, [&]() -> jlong {
         auto made = std::make_unique<Export>();
@@ -410,6 +425,11 @@ JNIEXPORT jlong JNICALL JNI(exportOpen)(JNIEnv* e, jobject, jstring path, jstrin
         absent::EncodeSpec spec = SpecOf(name, width, height, fps, bitrate, fps);
         spec.bgra = true;
         spec.software = software == JNI_TRUE;
+        spec.interpolate = interpolate;
+        if (interpolate) {
+            spec.timescale = uint32_t(x.fps) * 2;
+            x.tick = 2;
+        }
         if (!spec.codec) return 0;
         x.encoder = OpenNamed(spec);
         x.writer = absent::Writer::open(file);

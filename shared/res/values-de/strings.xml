@@ -3230,4 +3230,6 @@
     <string name="crop_real_unavailable">Echtes Zuschneiden funktioniert nur bei Bild- und Videoebenen.</string>
     <string name="a11y_crop_page_effect">Zuschneiden-Effekt</string>
     <string name="a11y_crop_page_real">Bild zuschneiden</string>
+    <string name="export_hardware_interpolation">Hardware-Interpolation</string>
+    <string name="export_hardware_interpolation_hint">NvOFFRUC verdoppelt die Bildrate mit NVIDIA Optical Flow. Die Dateilänge bleibt gleich; ältere NVIDIA-Karten kodieren normal weiter.</string>
 </resources>

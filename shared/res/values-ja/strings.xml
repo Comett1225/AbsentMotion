@@ -3187,4 +3187,6 @@
     <string name="crop_real_unavailable">実際のクロップは画像レイヤーと動画レイヤーでのみ使えます。</string>
     <string name="a11y_crop_page_effect">クロップエフェクト</string>
     <string name="a11y_crop_page_real">画像をクロップ</string>
+    <string name="export_hardware_interpolation">ハードウェア補間</string>
+    <string name="export_hardware_interpolation_hint">NvOFFRUC は NVIDIA Optical Flow でフレームレートを 2 倍にします。ファイルの長さは変わりません。古い NVIDIA カードでは通常のエンコードになります。</string>
 </resources>

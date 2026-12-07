@@ -267,6 +267,7 @@ object PlatformFeatures {
     const val userFiles = true
     const val linkFolders = true
     val ffamp: Boolean by lazy { runCatching { app.absentmotion.media.FfampNative.divxDecoder() }.isSuccess }
+    val opticalFlow: Boolean by lazy { app.absentmotion.media.FfampEngine.opticalFlow() }
 }
 
 fun textFieldFocused(): Boolean = app.absentmotion.desk.DeskTyping.active > 0

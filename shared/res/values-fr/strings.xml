@@ -3273,4 +3273,6 @@
     <string name="crop_real_unavailable">Le recadrage réel fonctionne uniquement sur les calques d’image et de vidéo.</string>
     <string name="a11y_crop_page_effect">Effet de recadrage</string>
     <string name="a11y_crop_page_real">Recadrer l’image</string>
+    <string name="export_hardware_interpolation">Interpolation matérielle</string>
+    <string name="export_hardware_interpolation_hint">NvOFFRUC double la cadence avec NVIDIA Optical Flow. La durée du fichier reste la même ; les anciennes cartes NVIDIA encodent normalement.</string>
 </resources>

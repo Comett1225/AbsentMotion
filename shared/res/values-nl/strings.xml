@@ -3230,4 +3230,6 @@
     <string name="crop_real_unavailable">Echt uitsnijden werkt alleen op afbeeldings- en videolagen.</string>
     <string name="a11y_crop_page_effect">Uitsnij-effect</string>
     <string name="a11y_crop_page_real">Afbeelding uitsnijden</string>
+    <string name="export_hardware_interpolation">Hardware-interpolatie</string>
+    <string name="export_hardware_interpolation_hint">NvOFFRUC verdubbelt de framerate met NVIDIA Optical Flow. De bestandsduur blijft gelijk; oudere NVIDIA-kaarten coderen gewoon.</string>
 </resources>

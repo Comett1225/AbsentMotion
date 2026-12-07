@@ -1207,7 +1207,7 @@ private fun VideoFields(
     Field(stringResource(R.string.export_format)) { Segments(containerChoices(s, check), s.container, { it.label }, onReason) { onChange(withContainer(s, it, check)) } }
     Field(stringResource(R.string.export_codec)) { Segments(codecChoices(s, check), s.codec, { it.shortName }, onReason) { onChange(s.copy(codec = it)) } }
     FrameRateField(rates, s, onChange)
-    SmoothingFields(scene, s, w, h, onChange, onReason, onHelp)
+    SmoothingFields(scene, s, w, h, true, onChange, onReason, onHelp)
     val context = LocalContext.current
     val report by DeviceCapabilities.of(context).report.collectAsState()
     val sole = remember(scene) { app.absentmotion.export.soleVideo(scene) }
@@ -1448,12 +1448,19 @@ private fun FrameRateField(rates: List<Int>, s: ExportSettings, onChange: (Expor
 }
 
 @Composable
-private fun SmoothingFields(scene: Scene, s: ExportSettings, w: Int, h: Int, onChange: (ExportSettings) -> Unit, onReason: (UiText) -> Unit, onHelp: () -> Unit) {
+private fun SmoothingFields(scene: Scene, s: ExportSettings, w: Int, h: Int, video: Boolean, onChange: (ExportSettings) -> Unit, onReason: (UiText) -> Unit, onHelp: () -> Unit) {
     Field(stringResource(R.string.export_interpolation), onHelp = onHelp) {
         Segments(FrameInterpolation.entries.map { if (it == FrameInterpolation.Ai) Tier.choice(it, Feature.AiSmooth) else Choice(it) }, s.interpolation, { stringResource(it.label) }, onReason) { onChange(s.copy(interpolation = it)) }
         Segments(levelChoices(s), s.interpolationLevel, { stringResource(it.label) }, onReason) { onChange(s.copy(interpolationLevel = it)) }
         Hint(stringResource(R.string.export_interpolation_hint))
         AiSmoothHint(scene, s, w, h)
+    }
+    if (app.absentmotion.platform.PlatformFeatures.opticalFlow && video) Field(stringResource(R.string.export_hardware_interpolation)) {
+        Hint(stringResource(R.string.export_hardware_interpolation_hint))
+        Switch(
+            s.hardwareInterpolation, { onChange(s.copy(hardwareInterpolation = it)) },
+            colors = SwitchDefaults.colors(checkedTrackColor = Navy, checkedThumbColor = Am.OnNavy, uncheckedThumbColor = Am.Thumb, uncheckedTrackColor = Am.SwitchOff, uncheckedBorderColor = Color.Transparent),
+        )
     }
     Field(stringResource(R.string.export_motion_blur), onHelp = onHelp) {
         Segments(MotionBlur.entries.map { Choice(it) }, s.motionBlur, { stringResource(it.label) }, onReason) { onChange(s.copy(motionBlur = it)) }
@@ -1494,7 +1501,7 @@ private fun FormatFields(kind: ExportKind, scene: Scene, s: ExportSettings, onRe
     }
     if (moving) {
         FrameRateField(if (images) VideoFrameRates + scene.fps else GifFrameRates, s, onChange)
-        SmoothingFields(scene, s, w, h, onChange, onReason, onHelp)
+        SmoothingFields(scene, s, w, h, kind == ExportKind.Video, onChange, onReason, onHelp)
     }
     if (images) Field(stringResource(R.string.export_quality), "${s.imageQuality}%", if (s.image.lossy) null else txt(R.string.export_reason_image_lossless, txt(s.image.label)), onReason) {
         StepSlider(ImageQualities, s.imageQuality) { onChange(s.copy(imageQuality = it)) }

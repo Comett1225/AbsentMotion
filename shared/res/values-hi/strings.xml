@@ -3230,4 +3230,6 @@
     <string name="crop_real_unavailable">रियल क्रॉप केवल इमेज और वीडियो लेयर पर काम करता है।</string>
     <string name="a11y_crop_page_effect">क्रॉप इफ़ेक्ट</string>
     <string name="a11y_crop_page_real">इमेज क्रॉप करें</string>
+    <string name="export_hardware_interpolation">हार्डवेयर इंटरपोलेशन</string>
+    <string name="export_hardware_interpolation_hint">NvOFFRUC NVIDIA Optical Flow के साथ फ़्रेम दर दोगुनी करता है। फ़ाइल की अवधि वही रहती है; पुराने NVIDIA कार्ड सामान्य एन्कोडिंग पर लौटते हैं।</string>
 </resources>

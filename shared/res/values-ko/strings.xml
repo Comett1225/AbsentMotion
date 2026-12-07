@@ -3187,4 +3187,6 @@
     <string name="crop_real_unavailable">실제 자르기는 이미지 및 동영상 레이어에서만 작동합니다.</string>
     <string name="a11y_crop_page_effect">자르기 효과</string>
     <string name="a11y_crop_page_real">이미지 자르기</string>
+    <string name="export_hardware_interpolation">하드웨어 보간</string>
+    <string name="export_hardware_interpolation_hint">NvOFFRUC는 NVIDIA Optical Flow로 프레임 속도를 두 배로 높입니다. 파일 길이는 그대로이며, 구형 NVIDIA 카드에서는 일반 인코딩으로 대체됩니다.</string>
 </resources>

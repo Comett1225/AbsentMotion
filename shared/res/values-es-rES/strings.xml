@@ -3273,4 +3273,6 @@
     <string name="crop_real_unavailable">El recorte real solo funciona en capas de imagen y vídeo.</string>
     <string name="a11y_crop_page_effect">Efecto de recorte</string>
     <string name="a11y_crop_page_real">Recortar imagen</string>
+    <string name="export_hardware_interpolation">Interpolación por hardware</string>
+    <string name="export_hardware_interpolation_hint">NvOFFRUC duplica la tasa de fotogramas con NVIDIA Optical Flow. La duración del archivo no cambia; las tarjetas NVIDIA antiguas siguen codificando normal.</string>
 </resources>

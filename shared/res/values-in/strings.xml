@@ -3187,4 +3187,6 @@
     <string name="crop_real_unavailable">Pangkas asli hanya berfungsi pada lapisan gambar dan video.</string>
     <string name="a11y_crop_page_effect">Efek pangkas</string>
     <string name="a11y_crop_page_real">Pangkas gambar</string>
+    <string name="export_hardware_interpolation">Interpolasi perangkat keras</string>
+    <string name="export_hardware_interpolation_hint">NvOFFRUC menggandakan laju bingkai dengan NVIDIA Optical Flow. Durasi berkas tetap sama; kartu NVIDIA lama kembali ke pengodean biasa.</string>
 </resources>

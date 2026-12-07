@@ -3230,4 +3230,6 @@
     <string name="crop_real_unavailable">برش واقعی فقط روی لایه‌های تصویر و ویدیو کار می‌کند.</string>
     <string name="a11y_crop_page_effect">افکت برش</string>
     <string name="a11y_crop_page_real">برش تصویر</string>
+    <string name="export_hardware_interpolation">درون‌یابی سخت‌افزاری</string>
+    <string name="export_hardware_interpolation_hint">‏NvOFFRUC نرخ فریم را با NVIDIA Optical Flow دو برابر می‌کند. طول فایل تغییر نمی‌کند؛ کارت‌های قدیمی‌تر NVIDIA به رمزگذاری معمولی برمی‌گردند.</string>
 </resources>
