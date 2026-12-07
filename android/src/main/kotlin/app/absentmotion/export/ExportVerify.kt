@@ -154,20 +154,21 @@ private class Frame(val pts: Long, val look: FloatArray?)
 
 private fun decodeFrames(extractor: MediaExtractor, track: Int, format: MediaFormat, looks: FrameLooks?): Decoded {
     val budget = decodeBudgetMs(format.intOr(MediaFormat.KEY_WIDTH, 1920), format.intOr(MediaFormat.KEY_HEIGHT, 1080))
+    val deadline = SystemClock.elapsedRealtime() + budget
     format.setInteger(MediaFormat.KEY_COLOR_FORMAT, android.media.MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Flexible)
     val codec = try { openDecoder(format, null) } catch (e: Exception) { return Decoded() }
     try {
         extractor.selectTrack(track)
         extractor.seekTo(0, MediaExtractor.SEEK_TO_CLOSEST_SYNC)
         val turned = format.intOr(MediaFormat.KEY_ROTATION, 0)
-        val first = frameAt(codec, extractor, SystemClock.elapsedRealtime() + budget, 0, looks != null)
+        val first = frameAt(codec, extractor, deadline, 0, looks != null)
         var middle: Boolean? = null
         val firstLook = first?.look?.let { uprightLook(it, turned) }
         val firstLooks = if (looks != null && firstLook != null) firstLooksRight(looks, firstLook) else null
-        if (looks != null && firstLook != null) {
+        if (looks != null && firstLook != null && SystemClock.elapsedRealtime() < deadline) {
             codec.flush()
             extractor.seekTo(looks.middleUs, MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
-            middle = frameAt(codec, extractor, SystemClock.elapsedRealtime() + budget, looks.middleUs, true)?.look
+            middle = frameAt(codec, extractor, deadline, looks.middleUs, true)?.look
                 ?.let { middleLooksRight(looks, firstLook, uprightLook(it, turned)) }
         }
         var lastSample = 0L
@@ -178,7 +179,7 @@ private fun decodeFrames(extractor: MediaExtractor, track: Int, format: MediaFor
         }
         codec.flush()
         extractor.seekTo(lastSample, MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
-        val last = decode(codec, extractor, SystemClock.elapsedRealtime() + budget)?.let { it >= 0 && lastSample - it <= 1_000 }
+        val last = if (SystemClock.elapsedRealtime() >= deadline) null else decode(codec, extractor, deadline)?.let { it >= 0 && lastSample - it <= 1_000 }
         return Decoded(first?.let { it.pts >= 0 }, middle, last, firstLooks)
     } catch (e: MediaCodec.CodecException) {
         return if (app.absentmotion.media.codecBusy(e)) Decoded() else Decoded(false, null, false)
@@ -266,7 +267,7 @@ internal fun pictureExpectationFor(kind: ExportKind, scene: app.absentmotion.mod
 internal class GifFacts(val width: Int, val height: Int, val frames: Int, val durationUs: Long, val complete: Boolean)
 
 internal fun gifFacts(input: InputStream): GifFacts? {
-    val data = DataInputStream(input.buffered())
+    val data = DataInputStream(java.io.BufferedInputStream(input, 1 shl 16))
     val buffer = ByteArray(768)
     var width = 0
     var height = -1
@@ -276,12 +277,19 @@ internal fun gifFacts(input: InputStream): GifFacts? {
     fun byte() = data.readUnsignedByte()
     fun short() = byte() or (byte() shl 8)
     fun skip(count: Int) = data.readFully(buffer, 0, count)
-    fun table(packed: Int) { if (packed and 0x80 != 0) skip(3 shl ((packed and 7) + 1)) }
+    fun discard(count: Int) {
+        var left = count
+        while (left > 0) {
+            val moved = data.skipBytes(left)
+            if (moved <= 0) { data.readByte(); left-- } else left -= moved
+        }
+    }
+    fun table(packed: Int) { if (packed and 0x80 != 0) discard(3 shl ((packed and 7) + 1)) }
     fun blocks() {
         while (true) {
             val size = byte()
             if (size == 0) return
-            skip(size)
+            discard(size)
         }
     }
     fun facts(complete: Boolean) = if (height < 0) null else GifFacts(width, height, frames, centiseconds * 10_000, complete)

@@ -793,12 +793,12 @@ static double PickedTime(const Retiming& r, float frame) {
 double NestedTime(const Layer& group, double timeMs) {
     if (!group.frame.empty()) {
         const int fps = std::max(1, group.retiming.hostFps);
-        const long long ms = (long long)std::floor(group.steppedMs(timeMs));
+        const long long ms = (long long)std::floor(group.remappedMs(timeMs));
         const double at = (4.0 * (((ms + 1) * fps + 999) / 1000 - 1) + 3) * 250 / fps;
         const float t = group.endTime > group.startTime ? (float)((at - group.startTime) / (group.endTime - group.startTime)) : 0.0f;
         return PickedTime(group.retiming, group.frame.get(0, t, 0));
     }
-    return RetimedTime(group.retiming, group.startTime, group.endTime, group.steppedMs(timeMs));
+    return RetimedTime(group.retiming, group.startTime, group.endTime, group.remappedMs(timeMs));
 }
 
 namespace {

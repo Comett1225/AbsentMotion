@@ -179,10 +179,14 @@ internal class PcmDecoder(private val context: Context, private val uri: String)
             }
         } else {
             val src = buffer.asShortBuffer()
-            for (f in 0 until frames) {
-                val l = src.get(f * channels)
-                out[2 * f] = l
-                out[2 * f + 1] = if (channels > 1) src.get(f * channels + 1) else l
+            if (channels == 2) {
+                src.get(out, 0, frames * 2)
+            } else {
+                for (f in 0 until frames) {
+                    val l = src.get(f * channels)
+                    out[2 * f] = l
+                    out[2 * f + 1] = l
+                }
             }
         }
         chunk.frames = frames

@@ -16,13 +16,28 @@ data class MotionRecord(val transition: Boolean, val id: String, val ms: Int, va
 
     companion object {
         fun parse(text: String?): MotionRecord? {
-            val p = text?.trim()?.split(Regex("\\s+")) ?: return null
+            val trimmed = text?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+            val first = trimmed[0]
+            if (first != 'a' && first != 't') return null
+            val p = splitWhitespace(trimmed)
             val ms = p.getOrNull(2)?.toIntOrNull() ?: return null
             return when (p[0]) {
                 "a" -> MotionRecord(false, p[1], ms)
                 "t" -> MotionRecord(true, p[1], ms, p.getOrNull(3)?.toIntOrNull() ?: 0, p.getOrNull(4)?.toIntOrNull() ?: 0, p.getOrNull(5)?.toLongOrNull() ?: 0)
                 else -> null
             }
+        }
+
+        private fun splitWhitespace(text: String): List<String> {
+            val out = ArrayList<String>(6)
+            var start = -1
+            for (i in text.indices) {
+                if (text[i].isWhitespace()) {
+                    if (start >= 0) { out += text.substring(start, i); start = -1 }
+                } else if (start < 0) start = i
+            }
+            if (start >= 0) out += text.substring(start)
+            return out
         }
     }
 }

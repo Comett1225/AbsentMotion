@@ -1,0 +1,384 @@
+SAPPHIRE EFFECTS VERIFICATION REPORT
+========================================
+
+Generated: 2026-12-07 23:10:04 +0400
+Repository: C:\Users\varenya\AbsentMotion
+HEAD: 3eb6dc1bc
+Working tree: 39 modified/untracked path(s) present during the run
+
+SUMMARY
+-------
+Skia RuntimeEffect compile check: 262/262 Sapphire shaders compiled, 0 failed
+Effects unit tests: 166 tests, 18 failed, 0 errors, 1 skipped, 147 passed
+
+A concurrent editor was changing the working tree during verification. The shader
+result was produced from the sapphire assets present at 23:00-23:10; the unit-test
+result was produced by the test task that completed at 23:07. Exact inputs are
+identified below. No source or asset files were edited for this report.
+
+1. SKIA RUNTIMEEFFECT COMPILE CHECK
+-----------------------------------
+Source set: shared/assets/effects/sapphire_*.json (262 files)
+Extraction: the "sksl" string from each JSON, compiled as SkSL::ProgramKind::kRuntimeShader
+Settings:   SkSL::Compiler, fMaxVersionAllowed=k300, fOptimize=true, fInlineThreshold=0,
+            program must define main()
+Input hash:  sha256(stem + sksl for all 262 files) = a1657927f5075c10bff0332c4072bfda7d31089032a879fa45ef7d3d60abaf3e
+Result:     262/262 OK, 0 ERR
+
+Per-file results:
+  OK  sapphire_advanceddefocus.sksl
+  OK  sapphire_aurora.sksl
+  OK  sapphire_autopaint.sksl
+  OK  sapphire_bandpass.sksl
+  OK  sapphire_beauty.sksl
+  OK  sapphire_blurchannels.sksl
+  OK  sapphire_blurchroma.sksl
+  OK  sapphire_blurmocurves.sksl
+  OK  sapphire_blurmotion.sksl
+  OK  sapphire_bokehlights.sksl
+  OK  sapphire_brushchalk.sksl
+  OK  sapphire_brushoil.sksl
+  OK  sapphire_cardflip.sksl
+  OK  sapphire_cartoonpaint.sksl
+  OK  sapphire_caustics.sksl
+  OK  sapphire_channelswitcher.sksl
+  OK  sapphire_clampchroma.sksl
+  OK  sapphire_cloudscolorsmooth.sksl
+  OK  sapphire_cloudsmultcolor.sksl
+  OK  sapphire_cloudsperspective.sksl
+  OK  sapphire_cloudspsyko.sksl
+  OK  sapphire_cloudsvortex.sksl
+  OK  sapphire_colorfuse.sksl
+  OK  sapphire_convolve.sksl
+  OK  sapphire_convolvecomp.sksl
+  OK  sapphire_crosshatch.sksl
+  OK  sapphire_cuttodissolve.sksl
+  OK  sapphire_defocusprism.sksl
+  OK  sapphire_diffuse.sksl
+  OK  sapphire_digitaldamage.sksl
+  OK  sapphire_dissolve.sksl
+  OK  sapphire_dissolveautopaint.sksl
+  OK  sapphire_dissolvebubble.sksl
+  OK  sapphire_dissolvedefocus.sksl
+  OK  sapphire_dissolvediffuse.sksl
+  OK  sapphire_dissolvedigitaldamage.sksl
+  OK  sapphire_dissolvedistort.sksl
+  OK  sapphire_dissolveedgerays.sksl
+  OK  sapphire_dissolvefilm.sksl
+  OK  sapphire_dissolveflashbulbs.sksl
+  OK  sapphire_dissolveglare.sksl
+  OK  sapphire_dissolveglint.sksl
+  OK  sapphire_dissolveglintrainbow.sksl
+  OK  sapphire_dissolveglow.sksl
+  OK  sapphire_dissolvelensflare.sksl
+  OK  sapphire_dissolvelightleak.sksl
+  OK  sapphire_dissolveluma.sksl
+  OK  sapphire_dissolvepixelmosh.sksl
+  OK  sapphire_dissolvepixelsort.sksl
+  OK  sapphire_dissolvepuddle.sksl
+  OK  sapphire_dissolverays.sksl
+  OK  sapphire_dissolvespeckle.sksl
+  OK  sapphire_dissolvestatic.sksl
+  OK  sapphire_dissolvetiles.sksl
+  OK  sapphire_dissolveultraglow.sksl
+  OK  sapphire_dissolvevortex.sksl
+  OK  sapphire_dissolvewaves.sksl
+  OK  sapphire_dissolvezap.sksl
+  OK  sapphire_distort.sksl
+  OK  sapphire_distortblur.sksl
+  OK  sapphire_distortchroma.sksl
+  OK  sapphire_distortrgb.sksl
+  OK  sapphire_dogvision.sksl
+  OK  sapphire_edgeawareblur.sksl
+  OK  sapphire_edgeblur.sksl
+  OK  sapphire_edgedetect.sksl
+  OK  sapphire_edgedetectdouble.sksl
+  OK  sapphire_edgeflash.sksl
+  OK  sapphire_edgesindirection.sksl
+  OK  sapphire_effect.sksl
+  OK  sapphire_embossdistort.sksl
+  OK  sapphire_embossglass.sksl
+  OK  sapphire_embossshiny.sksl
+  OK  sapphire_etching.sksl
+  OK  sapphire_feedback.sksl
+  OK  sapphire_feedbackbubble.sksl
+  OK  sapphire_feedbackdistort.sksl
+  OK  sapphire_fieldremove.sksl
+  OK  sapphire_filmburn.sksl
+  OK  sapphire_filmburntransition.sksl
+  OK  sapphire_filmdamage.sksl
+  OK  sapphire_filmroll.sksl
+  OK  sapphire_flashbulbs.sksl
+  OK  sapphire_flickermatch.sksl
+  OK  sapphire_flickermatchcolor.sksl
+  OK  sapphire_flickermatchmatte.sksl
+  OK  sapphire_flickermchmattecolor.sksl
+  OK  sapphire_flickerremove.sksl
+  OK  sapphire_flickerremovecolor.sksl
+  OK  sapphire_flickerremovematte.sksl
+  OK  sapphire_flickerrmmattecolor.sksl
+  OK  sapphire_fluttercut.sksl
+  OK  sapphire_flyseyecircles.sksl
+  OK  sapphire_flyseyehex.sksl
+  OK  sapphire_flyseyerect.sksl
+  OK  sapphire_freelens.sksl
+  OK  sapphire_freezeframe.sksl
+  OK  sapphire_getframe.sksl
+  OK  sapphire_glare.sksl
+  OK  sapphire_glintrainbow.sksl
+  OK  sapphire_glowaura.sksl
+  OK  sapphire_glowdarks.sksl
+  OK  sapphire_glowdist.sksl
+  OK  sapphire_glownoise.sksl
+  OK  sapphire_gloworthicon.sksl
+  OK  sapphire_glowrainbow.sksl
+  OK  sapphire_glowrings.sksl
+  OK  sapphire_gradient.sksl
+  OK  sapphire_gradientmulti.sksl
+  OK  sapphire_gradientradial.sksl
+  OK  sapphire_grain.sksl
+  OK  sapphire_grainremove.sksl
+  OK  sapphire_grainstatic.sksl
+  OK  sapphire_grunge.sksl
+  OK  sapphire_halation.sksl
+  OK  sapphire_halftone.sksl
+  OK  sapphire_halftonecolor.sksl
+  OK  sapphire_halftonerings.sksl
+  OK  sapphire_hotspots.sksl
+  OK  sapphire_hyperpull.sksl
+  OK  sapphire_hyperpush.sksl
+  OK  sapphire_jitterframes.sksl
+  OK  sapphire_jpegdamage.sksl
+  OK  sapphire_kaleidodiamonds.sksl
+  OK  sapphire_kaleidooct.sksl
+  OK  sapphire_kaleidopolar.sksl
+  OK  sapphire_kaleidoradial.sksl
+  OK  sapphire_kaleidosquares.sksl
+  OK  sapphire_kaleidotriangles.sksl
+  OK  sapphire_laserbeam.sksl
+  OK  sapphire_layer.sksl
+  OK  sapphire_lensflare.sksl
+  OK  sapphire_lensflareautotrack.sksl
+  OK  sapphire_light3d.sksl
+  OK  sapphire_lightleak.sksl
+  OK  sapphire_luna.sksl
+  OK  sapphire_mathops.sksl
+  OK  sapphire_matteops.sksl
+  OK  sapphire_matteopscomp.sksl
+  OK  sapphire_median.sksl
+  OK  sapphire_mochawhip.sksl
+  OK  sapphire_monochrome.sksl
+  OK  sapphire_mosaic.sksl
+  OK  sapphire_motiondetect.sksl
+  OK  sapphire_multitone.sksl
+  OK  sapphire_muzzleflash.sksl
+  OK  sapphire_nearestcolor.sksl
+  OK  sapphire_nightsky.sksl
+  OK  sapphire_ociotransform.sksl
+  OK  sapphire_parallaxstrips.sksl
+  OK  sapphire_parallaxstripstransition.sksl
+  OK  sapphire_pixelmosh.sksl
+  OK  sapphire_pixelsort.sksl
+  OK  sapphire_posterize.sksl
+  OK  sapphire_prismlens.sksl
+  OK  sapphire_pseudocolor.sksl
+  OK  sapphire_psykoblobs.sksl
+  OK  sapphire_psykostripes.sksl
+  OK  sapphire_quadtone.sksl
+  OK  sapphire_rackdfcomp.sksl
+  OK  sapphire_randomedits.sksl
+  OK  sapphire_repairframes.sksl
+  OK  sapphire_retime.sksl
+  OK  sapphire_reverseclip.sksl
+  OK  sapphire_reverseedits.sksl
+  OK  sapphire_romantile.sksl
+  OK  sapphire_scanlinesmono.sksl
+  OK  sapphire_shake.sksl
+  OK  sapphire_shape.sksl
+  OK  sapphire_showbadcolors.sksl
+  OK  sapphire_sketch.sksl
+  OK  sapphire_softfocus.sksl
+  OK  sapphire_solarize.sksl
+  OK  sapphire_sparkles.sksl
+  OK  sapphire_sparklescolor.sksl
+  OK  sapphire_streaks.sksl
+  OK  sapphire_stretchframeedges.sksl
+  OK  sapphire_stripslide.sksl
+  OK  sapphire_stripslidetransition.sksl
+  OK  sapphire_swish3d.sksl
+  OK  sapphire_swishpan.sksl
+  OK  sapphire_texturecells.sksl
+  OK  sapphire_texturechromaspiral.sksl
+  OK  sapphire_textureflux.sksl
+  OK  sapphire_texturefolded.sksl
+  OK  sapphire_textureloops.sksl
+  OK  sapphire_texturemicro.sksl
+  OK  sapphire_texturemoire.sksl
+  OK  sapphire_textureneurons.sksl
+  OK  sapphire_texturenoiseemboss.sksl
+  OK  sapphire_texturenoisepaint.sksl
+  OK  sapphire_textureplasma.sksl
+  OK  sapphire_textureridges.sksl
+  OK  sapphire_texturespots.sksl
+  OK  sapphire_texturetiles.sksl
+  OK  sapphire_textureweave.sksl
+  OK  sapphire_threshold.sksl
+  OK  sapphire_tilescramble.sksl
+  OK  sapphire_timeaverage.sksl
+  OK  sapphire_timedisplace.sksl
+  OK  sapphire_timeslice.sksl
+  OK  sapphire_timewarprgb.sksl
+  OK  sapphire_tint.sksl
+  OK  sapphire_trails.sksl
+  OK  sapphire_trailsdiffuse.sksl
+  OK  sapphire_transition.sksl
+  OK  sapphire_tvchannelchange.sksl
+  OK  sapphire_tvdamage.sksl
+  OK  sapphire_ultraglow.sksl
+  OK  sapphire_ultragrain.sksl
+  OK  sapphire_ultrazap.sksl
+  OK  sapphire_vhsdamage.sksl
+  OK  sapphire_vintagecolor2strip.sksl
+  OK  sapphire_vintagecolor3strip.sksl
+  OK  sapphire_warpbubble.sksl
+  OK  sapphire_warpbubble2.sksl
+  OK  sapphire_warpcornerpin.sksl
+  OK  sapphire_warpdrops.sksl
+  OK  sapphire_warpfisheye.sksl
+  OK  sapphire_warpmagnify.sksl
+  OK  sapphire_warpperspective.sksl
+  OK  sapphire_warppuddle.sksl
+  OK  sapphire_warppuff.sksl
+  OK  sapphire_warprepeat.sksl
+  OK  sapphire_warptransform.sksl
+  OK  sapphire_warpwaves.sksl
+  OK  sapphire_warpwaves2.sksl
+  OK  sapphire_whiplash.sksl
+  OK  sapphire_wipeblobs.sksl
+  OK  sapphire_wipebubble.sksl
+  OK  sapphire_wipecells.sksl
+  OK  sapphire_wipechecker.sksl
+  OK  sapphire_wipecircle.sksl
+  OK  sapphire_wipeclock.sksl
+  OK  sapphire_wipeclouds.sksl
+  OK  sapphire_wipediffuse.sksl
+  OK  sapphire_wipedots.sksl
+  OK  sapphire_wipedoublewedge.sksl
+  OK  sapphire_wipeflux.sksl
+  OK  sapphire_wipefourwedges.sksl
+  OK  sapphire_wipeline.sksl
+  OK  sapphire_wipemoire.sksl
+  OK  sapphire_wipepixelate.sksl
+  OK  sapphire_wipeplasma.sksl
+  OK  sapphire_wipepointalize.sksl
+  OK  sapphire_wiperectangle.sksl
+  OK  sapphire_wiperings.sksl
+  OK  sapphire_wipestar.sksl
+  OK  sapphire_wipestripes.sksl
+  OK  sapphire_wipetiles.sksl
+  OK  sapphire_wipeweave.sksl
+  OK  sapphire_wipewedge.sksl
+  OK  sapphire_zapfrom.sksl
+  OK  sapphire_zapto.sksl
+  OK  sapphire_zcomp.sksl
+  OK  sapphire_zconvolve.sksl
+  OK  sapphire_zdefocus.sksl
+  OK  sapphire_zebrafy.sksl
+  OK  sapphire_zebrafycolor.sksl
+  OK  sapphire_zfogexponential.sksl
+  OK  sapphire_zfoglinear.sksl
+  OK  sapphire_zglow.sksl
+
+2. EFFECTS UNIT TESTS
+---------------------
+Task:     :app:testFossDebugUnitTest
+Filter:   app.absentmotion.effects.*
+Command:  gradlew.bat :app:testFossDebugUnitTest --tests "app.absentmotion.effects.*"
+          --no-daemon --max-workers=4 -Dorg.gradle.jvmargs=-Xmx3g
+          -Pkotlin.compiler.execution.strategy=in-process
+          -Dorg.gradle.daemon.registry.base=...\sapphire_check\daemon-registry
+          --init-script ...\sapphire_check\nowerror.init.gradle
+
+The temporary init script set compilerOptions.allWarningsAsErrors=false for KotlinCompile
+tasks. This was required because the tree contains a pre-existing warning at
+android/src/main/kotlin/app/absentmotion/MainActivity.kt:156 (unnecessary safe call on a
+non-null FontLibrary receiver) and the module normally treats main-source warnings as
+errors. The script changes only the compiler warning policy for this verification build;
+it does not change source, assets or test behavior.
+
+Result: 166 tests, 18 failed, 0 errors, 1 skipped, 147 passed
+Gradle task outcome: FAILED (18 failing tests)
+
+Per-suite results:
+  Suite                                                      Tests  Fail  Skip  Time(s)
+  app.absentmotion.effects.AddedEffectsTest                     15     2     0    0.289
+  app.absentmotion.effects.AlightParityTest                      7     2     0    1.218
+  app.absentmotion.effects.DatamoshTest                          7     0     0    0.643
+  app.absentmotion.effects.DistortTextAuditTest                  4     4     0    0.433
+  app.absentmotion.effects.EffectControlsTest                    3     0     0    0.260
+  app.absentmotion.effects.EffectPackTest                       19     0     0    2.191
+  app.absentmotion.effects.EffectParentingTest                   2     2     0    0.001
+  app.absentmotion.effects.EffectRecommendationsTest            13     0     0    1.245
+  app.absentmotion.effects.EffectSearchRankTest                  2     0     0    0.001
+  app.absentmotion.effects.EffectSearchTest                      6     1     0   15.196
+  app.absentmotion.effects.EffectShortcutTest                    2     0     0    0.336
+  app.absentmotion.effects.EffectTranslationTest                 5     0     0    3.507
+  app.absentmotion.effects.FeedbackTrailTest                     8     0     0    0.003
+  app.absentmotion.effects.MotionBlurTest                        6     0     0    0.617
+  app.absentmotion.effects.MoveEffectsTest                      13     1     0    1.170
+  app.absentmotion.effects.PaletteFilesTest                     18     0     0    0.226
+  app.absentmotion.effects.PathAndPuppetTest                    17     1     0    1.595
+  app.absentmotion.effects.PresetFavouritesTest                  2     0     0    0.013
+  app.absentmotion.effects.RepeatEffectsTest                     4     0     0    0.357
+  app.absentmotion.effects.StylizeEffectsTest                    4     1     0    0.376
+  app.absentmotion.effects.TextEffectsTest                       4     0     0    0.414
+  app.absentmotion.effects.TextSpacingEffectTest                 5     4     1    0.438
+
+Failures:
+   1. app.absentmotion.effects.AddedEffectsTest.updatesAndRemovesWithoutChangingEffectEntriesInProjects
+      java.util.NoSuchElementException: List is empty.
+   2. app.absentmotion.effects.AddedEffectsTest.projectSaveAndBundleRoundTripKeepEffectVersionAndSource
+      java.util.NoSuchElementException: List is empty.
+   3. app.absentmotion.effects.AlightParityTest.alightRepeatOpacityAndTextEffectsImportWithTheirSettings
+      java.lang.AssertionError: expected:<[absent.blockdissolve, absent.dissolve, absent.fade, absent.feather, absent.channelremaphsv, absent.echo, absent.countupdown, absent.repeat, absent.linearrepeat, absent.textrandomizer]> but was:<[]>
+   4. app.absentmotion.effects.AlightParityTest.newlySupportedImportControlsKeepKeysAndDoNotRepeatMigration
+      java.lang.AssertionError: expected:<[absent.dissolve, absent.threshold, absent.clouds, absent.backdrop, absent.feather]> but was:<[null, null, null, null, null]>
+   5. app.absentmotion.effects.DistortTextAuditTest.newlyAddedEffectsUseTheRecordedDefaults
+      java.util.NoSuchElementException: List is empty.
+   6. app.absentmotion.effects.DistortTextAuditTest.correctedDistortionsPreserveOldValuesAndKeyframes
+      java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0
+   7. app.absentmotion.effects.DistortTextAuditTest.importedMagnifierKeepsItsControls
+      java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0
+   8. app.absentmotion.effects.DistortTextAuditTest.importedTextRangesAndEvolutionAreRetained
+      java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0
+   9. app.absentmotion.effects.EffectParentingTest.theSwitchIsSavedOnTheEffectAndCanBeTurnedOff
+      java.lang.NullPointerException
+  10. app.absentmotion.effects.EffectParentingTest.onlyLayersWithChildrenOfferTheSwitch
+      java.lang.NullPointerException
+  11. app.absentmotion.effects.EffectSearchTest.namesComeFirstThenDescriptions
+      org.junit.ComparisonFailure: expected:<Echo [Keyframes]> but was:<Echo [AE]>
+  12. app.absentmotion.effects.MoveEffectsTest.aSixtyFpsClipAtFrameRateTwelveShowsTwelveFramesASecondInPreviewExportAndGroups
+      java.util.NoSuchElementException: List is empty.
+  13. app.absentmotion.effects.PathAndPuppetTest.pinsAreAddedNumberedAndRemovedInPairs
+      java.lang.NullPointerException
+  14. app.absentmotion.effects.StylizeEffectsTest.alightImportsUseAlightDefaultsAndKeepPatternKeyframes
+      java.lang.NullPointerException
+  15. app.absentmotion.effects.TextSpacingEffectTest.theBuiltInEffectAndAlightsBothSpaceTheTextButNotWhenHidden
+      java.util.NoSuchElementException: List is empty.
+  16. app.absentmotion.effects.TextSpacingEffectTest.itIsABuiltInTextEffectWithLetterAndLineSpacing
+      java.util.NoSuchElementException: List is empty.
+  17. app.absentmotion.effects.TextSpacingEffectTest.alightTextSpacingImportsAsTheBuiltInEffectWithTheSameValues
+      java.lang.AssertionError: expected:<{textspacing → Text Spacing=1}> but was:<{textspacing → Text Spacing=5}>
+  18. app.absentmotion.effects.TextSpacingEffectTest.keyframedSpacingChangesOverTimeAndLaysTheTextOutEveryFrame
+      java.util.NoSuchElementException: List is empty.
+
+Skipped:
+  - app.absentmotion.effects.TextSpacingEffectTest.theEngineSpacesTheLettersAndTheLinesAndFollowsTheKeyframes
+
+3. ARTIFACTS
+------------
+HTML test report: android/build/reports/tests/testFossDebugUnitTest/index.html
+JUnit XML:        android/build/test-results/testFossDebugUnitTest/TEST-*.xml
+SkSL checker log: C:\Users\varenya\AppData\Local\Temp\opencode\sapphire_check\sksl_result_current.txt
+
+END OF REPORT

@@ -228,6 +228,8 @@ fun HomeScreen(
     var search by remember { mutableStateOf<String?>(null) }
     val query = app.absentmotion.ui.editor.debounced(search.orEmpty())
     val drawer = rememberDrawerState(DrawerValue.Closed)
+    var drawerOpened by remember { mutableStateOf(false) }
+    LaunchedEffect(drawer.isOpen) { if (drawer.isOpen) drawerOpened = true }
     val pageStates = rememberSaveableStateHolder()
     var settingsOpen by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
@@ -274,7 +276,11 @@ fun HomeScreen(
 
     val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == LayoutDirection.Rtl
     ModalNavigationDrawer(
-        drawerContent = { SettingsDrawer(settings, drawer) { scope.launch { drawer.close() }; settingsOpen = true } },
+        drawerContent = {
+            if (drawerOpened || drawer.isOpen || drawer.targetValue == DrawerValue.Open) {
+                SettingsDrawer(settings, drawer) { scope.launch { drawer.close() }; settingsOpen = true }
+            }
+        },
         drawerState = drawer,
         scrimColor = Color.Black.copy(alpha = 0.94f),
         gesturesEnabled = drawer.isOpen,
@@ -526,11 +532,11 @@ private fun ProjectsPane(
     var origin by remember { mutableStateOf(Offset.Zero) }
     val byName = settings.sortBy == "name"
     val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
-    val rows = remember(shown, byName, locale) {
+    LaunchedEffect(shown, byName, locale) {
         if (listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0) listState.requestScrollToItem(0)
         if (gridState.firstVisibleItemIndex == 0 && gridState.firstVisibleItemScrollOffset == 0) gridState.requestScrollToItem(0)
-        listRows(shown, byName, dateHeader(locale))
     }
+    val rows = remember(shown, byName, locale) { listRows(shown, byName, dateHeader(locale)) }
     val card: @Composable (ProjectInfo, Int, Modifier) -> Unit = { info, i, itemModifier ->
         ProjectCard(
             info, version, thumbs, itemModifier.enterOnce(seen, info.id, i), menuOpen = menu?.id == info.id,
@@ -897,9 +903,10 @@ internal fun duration(ms: Int): String {
 
 internal class Thumb(val stamp: Long, val image: ImageBitmap)
 
+@Suppress("UNUSED_PARAMETER")
 @Composable
 private fun Thumbnail(info: ProjectInfo, version: Int, cache: MutableMap<String, Thumb>, modifier: Modifier) {
-    val bitmap by produceState<ImageBitmap?>(cache[info.id]?.image, info.id, info.modified, info.thumbnail, version) {
+    val bitmap by produceState<ImageBitmap?>(cache[info.id]?.image, info.id, info.modified, info.thumbnail) {
         val file = info.thumbnail
         if (file == null) {
             value = null

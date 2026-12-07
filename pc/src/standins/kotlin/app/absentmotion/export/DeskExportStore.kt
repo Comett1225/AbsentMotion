@@ -44,6 +44,7 @@ class MediaStoreExport(context: Context) : ExportStore {
     }
 
     private companion object {
+        const val PreferredTtlNs = 60L * 1_000_000_000L
         val Lock = Any()
         val mine = HashSet<String>()
         val moved = ConcurrentHashMap<File, File>()
@@ -51,9 +52,15 @@ class MediaStoreExport(context: Context) : ExportStore {
 
     private fun preferred(root: String): File {
         System.getProperty("am.exports")?.let { return File(it).resolve(root) }
+        val now = System.nanoTime()
+        preferredCache[root]?.takeIf { now - it.second < PreferredTtlNs }?.let { return it.first }
         val known = if (DeskOs.windows) DesktopNative.exportFolder(root) else null
-        return known?.let(::File) ?: Environment.getExternalStorageDirectory().resolve(root)
+        val found = known?.let(::File) ?: Environment.getExternalStorageDirectory().resolve(root)
+        preferredCache[root] = found to now
+        return found
     }
+
+    private val preferredCache = ConcurrentHashMap<String, Pair<File, Long>>()
 
     private fun base(mimeOrRoot: String): File = preferred(rootFor(mimeOrRoot)).let { moved[it] ?: it }
 
@@ -125,7 +132,7 @@ class MediaStoreExport(context: Context) : ExportStore {
     override fun save(folder: String?, name: String, mime: String, write: (OutputStream) -> Unit): Uri {
         val file = open(folder, name, mime)
         return try {
-            fdStream(file.fd).use(write)
+            fdStream(file.fd).buffered(1 shl 16).use(write)
             file.publish()
         } catch (t: Throwable) {
             file.discard()
@@ -177,7 +184,16 @@ internal fun freeFile(dir: File, name: String): File {
     dir.mkdirs()
     val base = name.substringBeforeLast('.')
     val extension = name.substringAfterLast('.', "").let { if (it.isEmpty()) "" else ".$it" }
-    return generateSequence(1) { it + 1 }.map { File(dir, if (it == 1) name else "$base ($it)$extension") }.first { !it.exists() }
+    val existing = dir.list()?.toHashSet() ?: return generateSequence(1) { it + 1 }
+        .map { File(dir, if (it == 1) name else "$base ($it)$extension") }
+        .first { !it.exists() }
+    if (name !in existing) return File(dir, name)
+    var suffix = 2
+    while (true) {
+        val candidate = "$base ($suffix)$extension"
+        if (candidate !in existing) return File(dir, candidate)
+        suffix++
+    }
 }
 
 class FolderExport(private val dir: File) : ExportStore {
@@ -195,7 +211,7 @@ class FolderExport(private val dir: File) : ExportStore {
     override fun save(folder: String?, name: String, mime: String, write: (OutputStream) -> Unit): Uri {
         val file = File(if (folder == null) dir else File(dir, folder), name)
         file.parentFile!!.mkdirs()
-        try { file.outputStream().use(write) } catch (t: Throwable) { file.delete(); throw t }
+        try { file.outputStream().buffered(1 shl 16).use(write) } catch (t: Throwable) { file.delete(); throw t }
         return Uri.fromFile(file)
     }
 
@@ -245,7 +261,7 @@ class BundleFolder(private val dir: File) : ExportStore {
     override fun save(folder: String?, name: String, mime: String, write: (OutputStream) -> Unit): Uri {
         val file = open(folder, name, mime)
         return try {
-            fdStream(file.fd).use(write)
+            fdStream(file.fd).buffered(1 shl 16).use(write)
             file.publish()
         } catch (t: Throwable) {
             file.discard()

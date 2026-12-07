@@ -110,6 +110,7 @@ class FrameStore(val first: Int, val budget: Long, private val file: java.io.Fil
     private data class Record(val data: ByteArray?, val offset: Long, val size: Int)
     private val records = java.util.TreeMap<Int, Record>()
     private val disk = file?.let { java.io.RandomAccessFile(it, "rw").apply { setLength(0) } }
+    private val io = Any()
     private var end = 0L
     private var closed = false
     @Volatile var bytes = 0L
@@ -126,7 +127,7 @@ class FrameStore(val first: Int, val budget: Long, private val file: java.io.Fil
         val target = disk
         val offset = end
         if (target != null) {
-            try { target.seek(offset); target.write(frame) }
+            try { synchronized(io) { target.seek(offset); target.write(frame) } }
             catch (_: java.io.IOException) { return false }
             end += frame.size
         }
@@ -170,19 +171,32 @@ class FrameStore(val first: Int, val budget: Long, private val file: java.io.Fil
 
     @Synchronized operator fun contains(frame: Int): Boolean = !closed && records.containsKey(frame)
 
-    @Synchronized operator fun get(frame: Int): ByteArray? {
-        if (closed) return null
-        val record = records[frame] ?: return null
+    operator fun get(frame: Int): ByteArray? {
+        val record = synchronized(this) {
+            if (closed) return null
+            records[frame] ?: return null
+        }
         record.data?.let { return it }
+        val out = ByteArray(record.size)
         return try {
-            ByteArray(record.size).also { disk!!.seek(record.offset); disk.readFully(it) }
+            synchronized(io) {
+                val buffer = ByteBuffer.wrap(out)
+                var at = record.offset
+                val channel = disk!!.channel
+                while (buffer.hasRemaining()) {
+                    val read = channel.read(buffer, at)
+                    if (read <= 0) return null
+                    at += read
+                }
+            }
+            out
         } catch (_: java.io.IOException) { null }
     }
 
     @Synchronized override fun close() {
         if (closed) return
         closed = true
-        runCatching { disk?.close() }
+        synchronized(io) { runCatching { disk?.close() } }
         records.clear()
         bytes = 0L
         count = 0
@@ -210,6 +224,7 @@ class FramePlayer internal constructor(private val store: FrameStore, val width:
     private val thread = HandlerThread("am-cache-decode").apply { start() }
     private val handler = Handler(thread.looper)
     private val decoded = HashMap<Int, Decoded>()
+    private val stale = ArrayList<Decoded>()
     private val recent = ArrayDeque<Int>()
     @Volatile private var wanted = -1
     @Volatile private var ahead = false
@@ -262,7 +277,10 @@ class FramePlayer internal constructor(private val store: FrameStore, val width:
             Decoded(bitmap, bitmap.asImageBitmap())
         }
         synchronized(this) {
-            if (closed || version != epoch.get()) return null
+            if (closed || version != epoch.get()) {
+                if (!store.raw) made.bitmap?.recycle() else releaseFrameImage(made.image)
+                return null
+            }
             decoded[frame] = made
         }
         return made
@@ -290,7 +308,16 @@ class FramePlayer internal constructor(private val store: FrameStore, val width:
 
     internal fun drop() {
         epoch.incrementAndGet()
-        val gone = synchronized(this) { decoded.values.toList().also { decoded.clear(); recent.clear() } }
+        val gone = synchronized(this) {
+            val previous = decoded.values.toList()
+            decoded.clear()
+            recent.clear()
+            if (!store.raw) {
+                stale += previous
+                while (stale.size > 6) stale.removeAt(0).bitmap?.recycle()
+            }
+            previous
+        }
         shown = null
         if (store.raw) gone.forEach { releaseFrameImage(it.image) }
     }
@@ -300,6 +327,10 @@ class FramePlayer internal constructor(private val store: FrameStore, val width:
         handler.removeCallbacks(work)
         thread.quitSafely()
         drop()
+        synchronized(this) {
+            stale.forEach { it.bitmap?.recycle() }
+            stale.clear()
+        }
     }
 }
 

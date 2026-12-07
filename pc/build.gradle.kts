@@ -92,7 +92,7 @@ if (target != null && !(isMac && macArch in jdkArch)) throw GradleException("-Pt
 if (macArch != null && System.getProperty("os.arch") != jdkArch[macArch]) throw GradleException("-Ptarget=$target needs Gradle on a ${jdkArch[macArch]} JDK 21 (JAVA_HOME; for x64 also arch -x86_64)")
 val nativeDir = macArch?.let { "native-$it" } ?: "native"
 val gcFlags = listOf("-XX:+UseZGC", "-XX:+ZGenerational", "-XX:MaxRAMPercentage=35", "-XX:ZUncommitDelay=30")
-val appArchive = "\$APPDIR/app-${(System.currentTimeMillis() / 1000).toString(16)}.jsa"
+val appArchive = "\$APPDIR/app-${rootDir.resolve("../version.properties").takeIf { it.isFile }?.readLines()?.firstOrNull { it.startsWith("versionCode=") }?.substringAfter('=')?.trim() ?: "dev"}.jsa"
 val judgeTools = if (isMac) listOf("ffmpeg", "ffprobe").mapNotNull { name ->
     (System.getenv("PATH").orEmpty().split(File.pathSeparatorChar) + listOf("/opt/homebrew/bin", "/usr/local/bin")).map { File(it, name) }.firstOrNull { it.isFile && it.canExecute() }?.let { "am.$name" to it.absolutePath }
 }.toMap() else emptyMap()
@@ -127,7 +127,7 @@ compose.desktop {
             packageVersion = rootDir.resolve("../version.properties").readLines().first { it.startsWith("versionName=") }.substringAfter('=').trim()
             jvmArgs += gcFlags + "-Dapple.awt.application.name=AbsentMotion"
             if (isMac && macArch == null) jvmArgs += "-XX:SharedArchiveFile=\$APPDIR/app.jsa"
-            if (isWindows) jvmArgs += listOf("-XX:SharedArchiveFile=$appArchive", "-XX:+AutoCreateSharedArchive", "-XX:+VerifySharedSpaces", "-Dam.cdsArchive=$appArchive")
+            if (isWindows) jvmArgs += listOf("-XX:SharedArchiveFile=$appArchive", "-XX:+AutoCreateSharedArchive", "-Dam.cdsArchive=$appArchive")
             modules("jdk.localedata", "jdk.management")
             macOS {
                 bundleID = "app.absentmotion.desktop"

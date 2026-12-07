@@ -102,7 +102,7 @@ data class XmlNode(
     }
 
     private fun write(out: Appendable, depth: Int) {
-        repeat(depth) { out.append("  ") }
+        out.append(Indent, 0, minOf(depth * 2, Indent.length))
         out.append('<').append(name)
         for ((key, value) in attrs) {
             out.append(' ').append(key).append("=\"")
@@ -119,7 +119,7 @@ data class XmlNode(
         } else {
             out.append('\n')
             for (child in children) child.write(out, depth + 1)
-            repeat(depth) { out.append("  ") }
+            out.append(Indent, 0, minOf(depth * 2, Indent.length))
         }
         out.append("</").append(name).append(">\n")
     }
@@ -156,6 +156,8 @@ data class XmlNode(
             }
         }
 
+        private val Indent = " ".repeat(512)
+
         const val IMPORT_NODES = 500_000
 
         const val PROJECT_NODES = 2_000_000
@@ -185,10 +187,24 @@ data class XmlNode(
             return if (kids == null) XmlNode(name, attrs, text = text?.toString().orEmpty()) else XmlNode(name, attrs, kids)
         }
 
+        private val NeedsEscape = BooleanArray(128).also { table ->
+            for (c in 0 until 128) table[c] = c < 0x20 || c == 34 || c == 38 || c == 60 || c == 62
+        }
+
+        private fun needsEscape(c: Char): Boolean =
+            if (c.code < 128) NeedsEscape[c.code] else c == '\uFFFE' || c == '\uFFFF'
+
         private fun escape(out: Appendable, s: String) {
+            var first = 0
+            while (first < s.length && !needsEscape(s[first])) first++
+            if (first == s.length) {
+                appendRange(out, s, 0, s.length)
+                return
+            }
             var from = 0
-            for (i in s.indices) {
+            for (i in first until s.length) {
                 val c = s[i]
+                if (!needsEscape(c)) continue
                 val entity = when (c) {
                     '&' -> "&amp;"
                     '<' -> "&lt;"
@@ -197,7 +213,7 @@ data class XmlNode(
                     '\n' -> "&#10;"
                     '\r' -> "&#13;"
                     '\t' -> "&#9;"
-                    else -> if (c >= ' ' && c != '\uFFFE' && c != '\uFFFF') continue else ""
+                    else -> ""
                 }
                 appendRange(out, s, from, i)
                 out.append(entity)

@@ -165,7 +165,7 @@ private fun RemapTime(state: EditorState, layer: Layer, modifier: Modifier) {
                 Alignment.CenterEnd,
             ) { Text(formatFixed(seconds, 2) + "s", color = Am.OnDark, fontSize = 13.sp, maxLines = 1) }
         }
-        Row(Modifier.fillMaxWidth().height(34.dp).padding(horizontal = 15.dp), Arrangement.spacedBy(6.dp)) {
+        Row(Modifier.fillMaxWidth().height(34.dp).padding(horizontal = 15.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) {
             RampChip(stringResource(R.string.remap_reverse), true) { state.reverseRemap() }
             RampChip(stringResource(R.string.remap_turn_off), true) { state.turnOffRemap() }
         }
@@ -195,7 +195,7 @@ private fun NormalSpeed(state: EditorState, layer: Layer, ai: AiTools, modifier:
             }
         }
         StretchRow(state, layer, Modifier.padding(horizontal = 15.dp).fillMaxWidth().height(34.dp))
-        if (timed) Row(Modifier.fillMaxWidth().height(34.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 15.dp), Arrangement.spacedBy(6.dp)) {
+        if (timed) Row(Modifier.fillMaxWidth().height(34.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 15.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) {
             RampChip(stringResource(R.string.smooth_clip), video, layer.aiMarks.any { it.kind == AiKind.Smooth }) { state.playing = false; ai.apply(AiAction.Smooth) }
             RampChip(stringResource(R.string.speed_reverse), video, layer.reverseMark != null) { state.playing = false; ai.apply(AiAction.Reverse) }
             RampChip(stringResource(R.string.speed_freeze_frame), inside, typed = true) { state.askNumber(secondsLabel, 2f, if (PlatformFeatures.desktop) "s" else "", 0.1f, 30f, confirm = true) { state.freezeFrame(it) } }

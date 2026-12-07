@@ -42,6 +42,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -163,7 +164,8 @@ internal fun SettingsPage(settings: AppSettings, onRestored: () -> Unit, onClose
 
 @Composable
 private fun Header(title: String, scroll: ScrollState, onBack: () -> Unit) {
-    val lined by animateFloatAsState(if (scroll.value > 4) 1f else 0f, Ease, label = "line")
+    val past by remember { derivedStateOf { scroll.value > 4 } }
+    val lined by animateFloatAsState(if (past) 1f else 0f, Ease, label = "line")
     Column {
         Row(Modifier.fillMaxWidth().height(60.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(48.dp).clip(CircleShape).clickable(onClick = onBack), contentAlignment = Alignment.Center) {

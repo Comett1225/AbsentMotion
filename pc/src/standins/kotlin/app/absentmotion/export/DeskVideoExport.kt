@@ -91,10 +91,23 @@ internal object ExportPriority {
 }
 
 internal object EncoderTrouble {
+    private const val BadNs = 10L * 60 * 1_000_000_000L
     val bad: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    private val badUntil = java.util.concurrent.ConcurrentHashMap<String, Long>()
     @Volatile var last: String? = null
 
-    fun blameLast() { last?.let { bad += it } }
+    fun isBad(name: String): Boolean {
+        if (name !in bad) { badUntil.remove(name); return false }
+        val until = badUntil[name] ?: return true
+        if (System.nanoTime() < until) return true
+        bad.remove(name)
+        badUntil.remove(name)
+        return false
+    }
+
+    fun blameLast() { last?.let { bad += it; badUntil[it] = System.nanoTime() + BadNs } }
+
+    fun good(name: String) { bad.remove(name); badUntil.remove(name) }
 }
 
 internal object DeskEncoders {
@@ -228,8 +241,10 @@ internal suspend fun writePcm(mix: AudioMix, totalUs: Long, rate: Int, file: Fil
             val next = minOf(totalFrames, frame + chunk)
             val pcm = mix(frame * 1_000_000 / rate, next * 1_000_000 / rate)
             val wanted = ((next - frame) * 2).toInt()
+            val used = minOf(pcm.size, wanted)
             shorts.clear()
-            shorts.put(pcm, 0, minOf(pcm.size, wanted))
+            shorts.put(pcm, 0, used)
+            if (used < wanted) java.util.Arrays.fill(bytes.array(), used * 2, wanted * 2, 0.toByte())
             out.write(bytes.array(), 0, wanted * 2)
             frame = next
             progress(frame.toFloat() / totalFrames)
@@ -244,11 +259,12 @@ internal suspend fun exportVideo(
     val (width, height) = exportSize(scene, s.shortSide, even = true)
     val frames = frameCount(scene, s.fps)
     EncoderTrouble.last = null
-    val names = DeskEncoders.video(s.codec).filter { it !in EncoderTrouble.bad && !(ExportDebug.refuseHardware && DeskEncoders.hardware(it)) }.toMutableList()
+    val names = DeskEncoders.video(s.codec).filter { !EncoderTrouble.isBad(it) && !(ExportDebug.refuseHardware && DeskEncoders.hardware(it)) }.toMutableList()
     val result = exportTemp(s.container.ext)
     checkStorage()
     val log = exportTemp("log")
     val pcm = audio?.let { exportTemp("pcm") }
+    var pcmMade = false
     var sink: MediaSink? = null
     val frameBytes = width * height * 4
     val buffers = frameBufferCount(width, height)
@@ -276,11 +292,14 @@ internal suspend fun exportVideo(
     ExportPriority.enter()
     try {
         val mixed = if (pcm != null) 0.05f else 0f
-        if (audio != null && pcm != null) writePcm(audio, (scene.totalTime + 1) * 1000L, s.audio.effectiveRate, pcm) { report(it * mixed) }
         var trouble: Throwable? = null
         while (true) {
             val encoder = withContext(Dispatchers.IO) { names.firstOrNull { DeskEncoders.works(it, s, width, height) } }
                 ?: throw trouble ?: ExportError(txt(R.string.desk_export_no_encoder, s.codec.label, "${width}x$height"))
+            if (!pcmMade && audio != null && pcm != null) {
+                writePcm(audio, (scene.totalTime + 1) * 1000L, s.audio.effectiveRate, pcm) { report(it * mixed) }
+                pcmMade = true
+            }
             names.subList(0, names.indexOf(encoder) + 1).clear()
             if (!DeskEncoders.hardware(encoder) && DeskEncoders.video(s.codec).any(DeskEncoders::hardware)) note(txt(R.string.desk_export_note_software))
             EncoderTrouble.last = encoder
@@ -401,6 +420,7 @@ internal suspend fun exportVideo(
             }
             if (problem != null) throw problem
             Log.i("AMExport", "${written.get()} frames written by $encoder")
+            EncoderTrouble.good(encoder)
             running.close()
             val looked = drawnLooks?.also(looks)?.let { withContext(Dispatchers.IO) { decodedLooks(result, it) } }
             if (looked != null && (looked.first == false || looked.second == false) && names.isNotEmpty()) {

@@ -45,13 +45,17 @@ internal suspend fun exportAudio(s: ExportSettings, totalUs: Long, mix: AudioMix
                 val wanted = ((next - frame) * 2).toInt()
                 val outBytes = if (floats) {
                     val made = (mix as FloatMix).floats(from, to)
+                    val used = minOf(made.size, wanted)
                     floatsOut!!.clear()
-                    floatsOut.put(made, 0, minOf(made.size, wanted))
+                    floatsOut.put(made, 0, used)
+                    if (used < wanted) java.util.Arrays.fill(bytes.array(), used * 4, wanted * 4, 0.toByte())
                     wanted * 4
                 } else {
                     val made = mix(from, to)
+                    val used = minOf(made.size, wanted)
                     shortsOut!!.clear()
-                    shortsOut.put(made, 0, minOf(made.size, wanted))
+                    shortsOut.put(made, 0, used)
+                    if (used < wanted) java.util.Arrays.fill(bytes.array(), used * 2, wanted * 2, 0.toByte())
                     wanted * 2
                 }
                 stdin.write(bytes.array(), 0, outBytes)

@@ -114,7 +114,7 @@ internal val LocalPresence: ProvidableCompositionLocal<PresenceState?> = composi
 @Composable
 fun Presence(visible: Boolean, content: @Composable () -> Unit) {
     val state = remember { MutableTransitionState(false) }
-    state.targetState = visible
+    SideEffect { state.targetState = visible }
     val transition = rememberTransition(state, label = "presence")
     val progress = transition.animateFloat(
         transitionSpec = { if (targetState) Motion.enter() else Motion.exit() },

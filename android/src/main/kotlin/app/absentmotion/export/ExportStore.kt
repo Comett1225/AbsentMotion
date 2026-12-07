@@ -166,7 +166,7 @@ class MediaStoreExport(context: Context) : ExportStore {
     override fun save(folder: String?, name: String, mime: String, write: (OutputStream) -> Unit): Uri {
         val file = open(folder, name, mime)
         return try {
-            fdStream(file.fd).use(write)
+            fdStream(file.fd).buffered(1 shl 16).use(write)
             file.publish()
         } catch (t: Throwable) {
             file.discard()
@@ -195,7 +195,16 @@ internal fun freeFile(dir: File, name: String): File {
     dir.mkdirs()
     val base = name.substringBeforeLast('.')
     val extension = name.substringAfterLast('.', "").let { if (it.isEmpty()) "" else ".$it" }
-    return generateSequence(1) { it + 1 }.map { File(dir, if (it == 1) name else "$base ($it)$extension") }.first { !it.exists() }
+    val existing = dir.list()?.toHashSet() ?: return generateSequence(1) { it + 1 }
+        .map { File(dir, if (it == 1) name else "$base ($it)$extension") }
+        .first { !it.exists() }
+    if (name !in existing) return File(dir, name)
+    var suffix = 2
+    while (true) {
+        val candidate = "$base ($suffix)$extension"
+        if (candidate !in existing) return File(dir, candidate)
+        suffix++
+    }
 }
 
 class FolderExport(private val dir: File) : ExportStore {
@@ -212,7 +221,7 @@ class FolderExport(private val dir: File) : ExportStore {
     override fun save(folder: String?, name: String, mime: String, write: (OutputStream) -> Unit): Uri {
         val file = File(if (folder == null) dir else File(dir, folder), name)
         file.parentFile!!.mkdirs()
-        try { file.outputStream().use(write) } catch (t: Throwable) { file.delete(); throw t }
+        try { file.outputStream().buffered(1 shl 16).use(write) } catch (t: Throwable) { file.delete(); throw t }
         return Uri.fromFile(file)
     }
 
@@ -324,7 +333,7 @@ class TreeExport(context: Context, private val tree: Uri) : ExportStore {
     override fun save(folder: String?, name: String, mime: String, write: (OutputStream) -> Unit): Uri {
         val file = open(folder(folder), name, mime, seeks = false)
         return try {
-            fdStream(file.fd).use(write)
+            fdStream(file.fd).buffered(1 shl 16).use(write)
             file.publish()
         } catch (t: Throwable) {
             file.discard()

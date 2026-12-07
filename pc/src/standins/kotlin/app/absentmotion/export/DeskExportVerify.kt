@@ -5,6 +5,7 @@ import android.net.Uri
 import android.os.SystemClock
 import app.absentmotion.R
 import app.absentmotion.media.MediaEngine
+import app.absentmotion.media.Stills
 import app.absentmotion.i18n.UiText
 import app.absentmotion.i18n.txt
 import kotlinx.coroutines.Dispatchers
@@ -70,8 +71,11 @@ private fun imageLook(image: java.awt.image.BufferedImage): FloatArray {
 }
 
 internal fun decodedLooks(file: File, looks: FrameLooks): Pair<Boolean?, Boolean?> {
-    val first = runCatching { MediaEngine.current.still(file, 0, LookSide) }.getOrNull()?.let(::imageLook) ?: return null to null
-    val middle = runCatching { MediaEngine.current.still(file, looks.middleUs / 1000, LookSide) }.getOrNull()?.let(::imageLook)
+    val decoded = runCatching {
+        Stills(file, LookSide).use { stills -> stills.at(0) to stills.at(looks.middleUs / 1000) }
+    }.getOrNull() ?: return null to null
+    val first = decoded.first?.let(::imageLook) ?: return null to null
+    val middle = decoded.second?.let(::imageLook)
     return firstLooksRight(looks, first) to middle?.let { middleLooksRight(looks, first, it) }
 }
 

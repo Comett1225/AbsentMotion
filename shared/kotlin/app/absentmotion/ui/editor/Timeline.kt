@@ -220,6 +220,7 @@ private val BookmarkPeakHalf = 2.5.dp
 private val PillOutline = 1.1.dp
 
 private var lockReveal by mutableFloatStateOf(0f)
+private val lockShown by derivedStateOf { lockReveal > 0.5f }
 internal val HeaderWidth: Dp get() = 62.dp + LockZone * lockReveal
 private val HeaderInset = 1.dp
 private val TagStripWidth = 2.1.dp
@@ -643,7 +644,7 @@ private fun HeaderPictures(view: TimelineView, drawLift: DrawScope.() -> Unit) {
                             app.absentmotion.platform.Hint(eyeLabel) { Box(Modifier.size(28.dp).pointerHoverIcon(PointerIcon.Hand)) }
                         }
                         val lockLabel = stringResource(if (layer.node["lock"] == null) R.string.layer_lock else R.string.layer_unlock)
-                        if (lockReveal > 0.5f) Box(Modifier.offset { IntOffset(EyeZone.roundToPx(), (view.rowTop(row) - view.rulerH).roundToInt()) }) {
+                        if (lockShown) Box(Modifier.offset { IntOffset(EyeZone.roundToPx(), (view.rowTop(row) - view.rulerH).roundToInt()) }) {
                             app.absentmotion.platform.Hint(lockLabel) { Box(Modifier.size(LockZone, 28.dp).pointerHoverIcon(PointerIcon.Hand)) }
                         }
                     }

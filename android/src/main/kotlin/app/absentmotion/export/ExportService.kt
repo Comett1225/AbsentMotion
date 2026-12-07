@@ -114,6 +114,16 @@ class ExportService : Service() {
     private var shown = -1
     private var titled = 0
     private var lock: PowerManager.WakeLock? = null
+    private val channelMade = java.util.concurrent.atomic.AtomicBoolean()
+    private val percentFormat by lazy { java.text.NumberFormat.getPercentInstance() }
+    private val cancelIntent by lazy {
+        PendingIntent.getService(this, 1, Intent(this, ExportService::class.java).setAction(ActionCancel), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+    }
+    private val openIntent by lazy {
+        packageManager.getLaunchIntentForPackage(packageName)?.let {
+            PendingIntent.getActivity(this, 0, it, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        }
+    }
 
     override fun attachBaseContext(newBase: Context) = super.attachBaseContext(newBase.inAppLanguage())
 
@@ -127,8 +137,10 @@ class ExportService : Service() {
                 return START_NOT_STICKY
             }
         }
-        val channel = NotificationChannelCompat.Builder(Channel, NotificationManagerCompat.IMPORTANCE_LOW).setName(getString(R.string.export_notify_channel)).build()
-        NotificationManagerCompat.from(this).createNotificationChannel(channel)
+        if (channelMade.compareAndSet(false, true)) {
+            val channel = NotificationChannelCompat.Builder(Channel, NotificationManagerCompat.IMPORTANCE_LOW).setName(getString(R.string.export_notify_channel)).build()
+            NotificationManagerCompat.from(this).createNotificationChannel(channel)
+        }
         shown = percent()
         titled = ExportRun.title
         try {
@@ -194,21 +206,18 @@ class ExportService : Service() {
     private fun progressNotification(percent: Int) = NotificationCompat.Builder(this, Channel)
         .setSmallIcon(R.drawable.ic_notification)
         .setContentTitle(getString(ExportRun.title))
-        .setContentText(java.text.NumberFormat.getPercentInstance().format(percent / 100.0))
+        .setContentText(percentFormat.format(percent / 100.0))
         .setProgress(100, percent, false)
         .setOngoing(true)
         .setOnlyAlertOnce(true)
         .setSilent(true)
         .setCategory(NotificationCompat.CATEGORY_PROGRESS)
         .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
-        .setContentIntent(openApp())
-        .addAction(0, getString(R.string.cancel),
-            PendingIntent.getService(this, 1, Intent(this, ExportService::class.java).setAction(ActionCancel), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
+        .setContentIntent(openIntent)
+        .addAction(0, getString(R.string.cancel), cancelIntent)
         .build()
 
-    private fun openApp(): PendingIntent? = packageManager.getLaunchIntentForPackage(packageName)?.let {
-        PendingIntent.getActivity(this, 0, it, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-    }
+    private fun openApp(): PendingIntent? = openIntent
 
     override fun onTimeout(startId: Int, fgsType: Int) {
         handler.removeCallbacks(tick)

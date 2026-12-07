@@ -488,18 +488,20 @@ private val effectStills = object : android.util.LruCache<String, android.graphi
 
 @androidx.compose.runtime.Composable
 fun EffectPicture(catalog: app.absentmotion.effects.EffectCatalog, path: String?, scale: androidx.compose.ui.layout.ContentScale) {
-    val cached = androidx.compose.runtime.remember(path) { path?.let(effectStills::get) }
     val drawable by key(path) {
-        androidx.compose.runtime.produceState<android.graphics.drawable.Drawable?>(null, catalog) {
-            if (cached == null) value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { catalog.drawable(path) }
-                ?.also { if (path != null && it is android.graphics.drawable.BitmapDrawable) effectStills.put(path, it) }
+        androidx.compose.runtime.produceState<android.graphics.drawable.Drawable?>(path?.let(effectStills::get), path) {
+            if (path == null) { value = null; return@produceState }
+            val cached = effectStills[path]
+            if (cached != null) value = cached
+            else value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { catalog.drawable(path) }
+                ?.also { if (it is android.graphics.drawable.BitmapDrawable) effectStills.put(path, it) }
         }
     }
     androidx.compose.runtime.DisposableEffect(drawable) {
         val shown = drawable
         onDispose { if (Build.VERSION.SDK_INT >= 28) (shown as? android.graphics.drawable.AnimatedImageDrawable)?.stop() }
     }
-    val d = cached ?: drawable
+    val d = drawable
     when {
         Build.VERSION.SDK_INT >= 28 && d is android.graphics.drawable.AnimatedImageDrawable -> androidx.compose.ui.viewinterop.AndroidView({ android.widget.ImageView(it) },
             androidx.compose.ui.Modifier.fillMaxSize().clipToBounds(), update = { v ->

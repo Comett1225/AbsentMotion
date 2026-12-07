@@ -29,11 +29,15 @@ internal fun MediaCodec.configureFitting(format: MediaFormat, surface: android.v
     }
 }
 
+private val decoderNameCache = java.util.concurrent.ConcurrentHashMap<String, List<String>>()
+
 internal fun decoderNames(format: MediaFormat, anySize: Boolean = false): List<String> {
     val mime = format.getString(MediaFormat.KEY_MIME).orEmpty()
-    val list = MediaCodecList(MediaCodecList.REGULAR_CODECS)
     val width = format.intOr(MediaFormat.KEY_WIDTH, 0)
     val height = format.intOr(MediaFormat.KEY_HEIGHT, 0)
+    val key = "$mime $width x $height $anySize"
+    decoderNameCache[key]?.let { return it }
+    val list = MediaCodecList(MediaCodecList.REGULAR_CODECS)
     val others = list.codecInfos.filter { info ->
         !info.isEncoder && !info.alias && mime in info.supportedTypes && info.getCapabilitiesForType(mime).let { caps ->
             !caps.isFeatureRequired(MediaCodecInfo.CodecCapabilities.FEATURE_SecurePlayback) &&
@@ -41,7 +45,7 @@ internal fun decoderNames(format: MediaFormat, anySize: Boolean = false): List<S
                 (anySize || caps.videoCapabilities?.isSizeSupported(width, height) != false)
         }
     }.sortedByDescending { it.hardware }.map { it.name }
-    return (listOfNotNull(list.findDecoderForFormat(format)) + others).distinct()
+    return (listOfNotNull(list.findDecoderForFormat(format)) + others).distinct().also { decoderNameCache[key] = it }
 }
 
 internal fun openDecoder(format: MediaFormat, surface: android.view.Surface?): MediaCodec {
@@ -76,7 +80,7 @@ internal fun openDecoder(format: MediaFormat, surface: android.view.Surface?): M
     throw last ?: ExportError(txt(R.string.media_error_no_decoder))
 }
 
-private const val MAX_IMAGES = 3
+private const val MAX_IMAGES = 5
 private const val DECODER_WAITS = 10
 private const val DECODER_WAIT_MS = 300L
 
@@ -123,6 +127,7 @@ internal class VideoDecoder(private val context: Context, private val uri: Strin
             hdr = format.requestSdr()
             soft = ffamp?.softFrames(context, uri)
             if (soft == null) codec = systemOrFfamp({ openDecoder(format, frames!!.surface) }, ::rescued) { null }
+            flushable = codec != null
         } catch (e: Exception) { close(); throw e }
     }
 
@@ -156,16 +161,18 @@ internal class VideoDecoder(private val context: Context, private val uri: Strin
         try {
             while (!outputEnded && !obsolete() && System.nanoTime() < deadline) {
                 if (!inputEnded) {
-                    val index = decoder.dequeueInputBuffer(0)
-                    if (index >= 0) {
+                    while (true) {
+                        val index = decoder.dequeueInputBuffer(0)
+                        if (index < 0) break
                         val size = extractor.readSampleData(decoder.getInputBuffer(index)!!, 0)
                         if (size < 0) {
                             decoder.queueInputBuffer(index, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
                             inputEnded = true
-                        } else {
-                            decoder.queueInputBuffer(index, 0, size, extractor.sampleTime, 0)
-                            extractor.advance()
+                            queued = true
+                            break
                         }
+                        decoder.queueInputBuffer(index, 0, size, extractor.sampleTime, 0)
+                        extractor.advance()
                         queued = true
                     }
                 }

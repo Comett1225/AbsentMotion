@@ -29,7 +29,7 @@ class AudioEngine(context: Context) {
     @Volatile private var releasing = false
     private val releaseIdle = Runnable { if (session?.stopRequested != false) closeStreams() }
 
-    @Volatile var quality = Resampler.ULTRA
+    @Volatile var quality = Resampler.HIGH
 
     @Volatile var log = false
 
@@ -282,7 +282,7 @@ class AudioEngine(context: Context) {
     private companion object {
         const val BLOCK = 1024
         const val IDLE_MS = 8000L
-        val probe: java.util.concurrent.ExecutorService = java.util.concurrent.Executors.newSingleThreadExecutor { Thread(it, "am-audio-probe").apply { isDaemon = true } }
+        val probe: java.util.concurrent.ExecutorService = java.util.concurrent.Executors.newFixedThreadPool(2) { Thread(it, "am-audio-probe").apply { isDaemon = true } }
         val ATTRIBUTES: AudioAttributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
     }
 }

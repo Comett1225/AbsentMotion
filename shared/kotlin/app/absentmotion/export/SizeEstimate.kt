@@ -38,13 +38,15 @@ internal fun videoBytesFrom(file: File, fromUs: Long): Long {
         extractor.setDataSource(file.path)
         extractor.selectTrack(0)
         val buffer by lazy { ByteBuffer.allocate(extractor.getTrackFormat(0).run { if (containsKey(MediaFormat.KEY_MAX_INPUT_SIZE)) getInteger(MediaFormat.KEY_MAX_INPUT_SIZE) else 1 shl 24 }) }
-        val packets = ArrayList<Pair<Long, Long>>()
+        var first = Long.MAX_VALUE
+        var total = 0L
         while (extractor.sampleTime >= 0) {
-            packets += extractor.sampleTime to if (Build.VERSION.SDK_INT >= 28) extractor.sampleSize else extractor.readSampleData(buffer, 0).toLong()
+            val time = extractor.sampleTime
+            if (time < first) first = time
+            if (time - first >= fromUs) total += if (Build.VERSION.SDK_INT >= 28) extractor.sampleSize else extractor.readSampleData(buffer, 0).toLong()
             extractor.advance()
         }
-        val first = packets.minOf { it.first }
-        return packets.filter { it.first - first >= fromUs }.sumOf { it.second }
+        return total
     } finally {
         extractor.release()
     }

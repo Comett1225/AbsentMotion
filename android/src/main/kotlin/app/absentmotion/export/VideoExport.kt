@@ -79,6 +79,18 @@ internal suspend fun exportVideo(
 }
 
 private const val LookSide = 32
+private const val WorkerJoinMs = 10_000L
+
+private fun joinBounded(workers: List<Thread>) {
+    val deadline = System.nanoTime() + WorkerJoinMs * 1_000_000L
+    for (worker in workers) {
+        if (!worker.isAlive) continue
+        val left = (deadline - System.nanoTime()) / 1_000_000L
+        if (left <= 0) break
+        worker.join(left)
+    }
+    workers.filter { it.isAlive }.forEach { Log.w("AMExport", "${it.name} did not stop") }
+}
 
 internal suspend fun <T> holdingVideo(hold: () -> Job?, release: () -> Job?, block: suspend () -> T): T {
     val held = hold()
@@ -90,13 +102,33 @@ internal suspend fun <T> holdingVideo(hold: () -> Job?, release: () -> Job?, blo
     }
 }
 
-private val HighRefused: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+private const val EncoderBadNs = 10L * 60 * 1_000_000_000L
+private val HighRefused = java.util.concurrent.ConcurrentHashMap<String, Long>()
+
+private fun highRefused(key: String): Boolean {
+    val until = HighRefused[key] ?: return false
+    if (System.nanoTime() < until) return true
+    HighRefused.remove(key, until)
+    return false
+}
 
 internal object EncoderTrouble {
     val bad: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    private val badUntil = java.util.concurrent.ConcurrentHashMap<String, Long>()
     @Volatile var last: String? = null
 
-    fun blameLast() { last?.let { bad += it } }
+    fun isBad(name: String): Boolean {
+        if (name !in bad) { badUntil.remove(name); return false }
+        val until = badUntil[name] ?: return true
+        if (System.nanoTime() < until) return true
+        bad.remove(name)
+        badUntil.remove(name)
+        return false
+    }
+
+    fun blameLast() { last?.let { bad += it; badUntil[it] = System.nanoTime() + EncoderBadNs } }
+
+    fun good(name: String) { bad.remove(name); badUntil.remove(name) }
 }
 
 internal fun openVideoEncoder(s: ExportSettings, width: Int, height: Int, hot: Boolean, note: (UiText) -> Unit = {}, bitrate: Int? = null): MediaCodec =
@@ -104,8 +136,18 @@ internal fun openVideoEncoder(s: ExportSettings, width: Int, height: Int, hot: B
 
 private data class OpenedEncoder(val codec: MediaCodec, val width: Int, val height: Int)
 
+private object CodecCatalog {
+    val infos: Array<MediaCodecInfo> by lazy { MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos }
+    private val capabilities = java.util.concurrent.ConcurrentHashMap<String, MediaCodecInfo.CodecCapabilities>()
+
+    fun capabilities(info: MediaCodecInfo, mime: String): MediaCodecInfo.CodecCapabilities? =
+        capabilities["${info.name}|$mime"] ?: runCatching { info.getCapabilitiesForType(mime) }.getOrNull()?.also {
+            capabilities["${info.name}|$mime"] = it
+        }
+}
+
 private fun MediaCodecInfo.encodeSize(mime: String, width: Int, height: Int, pad540p: Boolean): Pair<Int, Int>? {
-    val caps = getCapabilitiesForType(mime).videoCapabilities ?: return null
+    val caps = CodecCatalog.capabilities(this, mime)?.videoCapabilities ?: return null
     if (caps.isSizeSupported(width, height)) return width to height
     if (!pad540p || mime != Codec.H264.mime || minOf(width, height) != 540) return null
     val (w, h) = alignedAvc540p(width, height, caps.widthAlignment, caps.heightAlignment)
@@ -119,34 +161,36 @@ private fun openVideoEncoder(
     s: ExportSettings, width: Int, height: Int, hot: Boolean, note: (UiText) -> Unit, bitrate: Int? = null, pad540p: Boolean,
 ): OpenedEncoder {
     val mime = s.codec.mime
-    val all = MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos.filter { it.isEncoder && !it.alias && mime in it.supportedTypes }
+    val all = CodecCatalog.infos.filter { it.isEncoder && !it.alias && mime in it.supportedTypes }
     val requested = width to height
     val infos = encoderOrder(all.mapNotNull { info -> info.encodeSize(mime, width, height, pad540p)?.let { info to it } }
-        .ifEmpty { all.map { it to requested } }, { it.first.name in EncoderTrouble.bad }, { it.first.hardware }, { it.second == requested })
+        .ifEmpty { all.map { it to requested } }, { EncoderTrouble.isBad(it.first.name) }, { it.first.hardware }, { it.second == requested })
     if (infos.isEmpty()) throw ExportError(txt(R.string.export_error_cannot_encode, s.codec.label, "${width}x$height"))
     var last: Throwable? = null
     for ((info, size) in infos) {
         val (w, h) = size
         if (ExportDebug.refuseHardware && info.hardware) continue
-        val caps = info.getCapabilitiesForType(mime)
-        val rated = runCatching { caps.videoCapabilities!!.getSupportedFrameRatesFor(w, h).upper }.getOrDefault(0.0)
+        val caps = CodecCatalog.capabilities(info, mime) ?: continue
+        val video = caps.videoCapabilities ?: continue
+        val rated = runCatching { video.getSupportedFrameRatesFor(w, h).upper }.getOrDefault(0.0)
         val key = "${info.name} ${w}x$h ${s.fps}"
-        val high = mime == MediaFormat.MIMETYPE_VIDEO_AVC && key !in HighRefused && caps.profileLevels.any { it.profile == MediaCodecInfo.CodecProfileLevel.AVCProfileHigh }
+        val high = mime == MediaFormat.MIMETYPE_VIDEO_AVC && !highRefused(key) && caps.profileLevels.any { it.profile == MediaCodecInfo.CodecProfileLevel.AVCProfileHigh }
         val codec = try { MediaCodec.createByCodecName(info.name) } catch (e: Exception) {
             last = e
             Log.w("AMExport", "cannot create ${info.name}", e)
             continue
         }
         var highFailed = false
-        val rate = encoderBitrate(bitrate ?: videoBitrate(width, height, s), caps.videoCapabilities!!.bitrateRange.let { it.lower..it.upper })
+        val rate = encoderBitrate(bitrate ?: videoBitrate(width, height, s), video.bitrateRange.let { it.lower..it.upper })
         val mode = bitrateMode(bitrate == null && s.bitrate > 0) { caps.encoderCapabilities?.isBitrateModeSupported(it) == true }
         for (bestEffort in if (hot || rated < 2.0 * s.fps) listOf(true, false) else listOf(false, true)) for (profile in if (high) listOf(true, false) else listOf(false)) for (picked in listOf(mode, null).distinct()) {
             try {
                 codec.configure(encoderFormat(info, s, w, h, profile, bestEffort, hot, rate, picked), null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
                 Log.i("AMExport", "encoding with ${info.name}${if (profile) " (High)" else ""}${if (bestEffort) " at best effort" else ""} at $rate bps, mode ${picked ?: "default"}; rated for ${rated.toInt()} fps at ${w}x$h")
-                if (highFailed && !profile) HighRefused += key
+                if (highFailed && !profile) HighRefused[key] = System.nanoTime() + EncoderBadNs
                 if (!info.hardware && infos.any { it.first.hardware }) note(txt(R.string.export_note_software))
                 EncoderTrouble.last = info.name
+                EncoderTrouble.good(info.name)
                 return OpenedEncoder(codec, w, h)
             } catch (e: Exception) {
                 last = e
@@ -184,7 +228,7 @@ private fun encoderFormat(info: MediaCodecInfo, s: ExportSettings, width: Int, h
     if (hot) setInteger(MediaFormat.KEY_OPERATING_RATE, s.fps)
 }
 
-private fun hardwareEncodes(mime: String, width: Int, height: Int): Boolean = MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos.any {
+private fun hardwareEncodes(mime: String, width: Int, height: Int): Boolean = CodecCatalog.infos.any {
     it.isEncoder && !it.alias && it.hardware && mime in it.supportedTypes && it.encodeSize(mime, width, height, pad540p = true) != null
 }
 
@@ -327,7 +371,7 @@ private suspend fun encode(
                 }
             }
         }
-        runInterruptible(Dispatchers.IO) { workers.forEach { it.join() } }
+        runInterruptible(Dispatchers.IO) { joinBounded(workers) }
         failure.get()?.let { throw it }
         mux.finish()
         if (picture != null) writeMov(picture, audio.takeIf { pcm }, s, (scene.totalTime + 1) * 1000L, out, checkStorage) { progress(MovDrawnShare + it * (1f - MovDrawnShare)) }
@@ -336,9 +380,17 @@ private suspend fun encode(
         withContext(NonCancellable + Dispatchers.IO) {
             stop.set(true)
             videoDone.set(true)
-            workers.forEach { it.join() }
-            runCatching { encoder.stop() }; encoder.release(); surface?.release()
-            audioEncoder?.let { runCatching { it.stop() }; it.release() }
+            runCatching { encoder.stop() }
+            audioEncoder?.let { runCatching { it.stop() } }
+            runCatching { mux.release() }
+            joinBounded(workers)
+            val stuck = workers.filter { it.isAlive }
+            if (stuck.isEmpty()) {
+                encoder.release(); surface?.release()
+                audioEncoder?.let { runCatching { it.release() } }
+            } else {
+                Log.w("AMExport", "keeping the encoders open because ${stuck.joinToString { it.name }} still uses them")
+            }
             mux.release()
             pictureFile?.close()
             picture?.delete()
@@ -532,8 +584,17 @@ internal fun createAudioEncoder(a: AudioSettings): MediaCodec =
 
 internal fun startEncoder(format: MediaFormat, label: String): MediaCodec {
     val mime = format.getString(MediaFormat.KEY_MIME)!!
-    val names = MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos
-        .filter { it.isEncoder && !it.alias && it.supportedTypes.any { type -> type.equals(mime, ignoreCase = true) } }.map { it.name }
+    var infos = CodecCatalog.infos
+        .filter { it.isEncoder && !it.alias && it.supportedTypes.any { type -> type.equals(mime, ignoreCase = true) } }
+        .sortedByDescending { it.hardware }
+    if (mime.startsWith("audio/")) {
+        val audio = MediaFormat.createAudioFormat(mime, format.getInteger(MediaFormat.KEY_SAMPLE_RATE), format.getInteger(MediaFormat.KEY_CHANNEL_COUNT))
+        if (format.containsKey(MediaFormat.KEY_BIT_RATE)) audio.setInteger(MediaFormat.KEY_BIT_RATE, format.getInteger(MediaFormat.KEY_BIT_RATE))
+        runCatching { MediaCodecList(MediaCodecList.REGULAR_CODECS).findEncoderForFormat(audio) }.getOrNull()?.let { found ->
+            infos = infos.sortedByDescending { it.name == found.name }
+        }
+    }
+    val names = infos.map { it.name }
     if (names.isEmpty()) throw ExportError(txt(R.string.export_support_no_encoder, label))
     for (name in names) {
         val codec = try { MediaCodec.createByCodecName(name) } catch (e: Exception) { Log.w("AMExport", "cannot create $name", e); continue }

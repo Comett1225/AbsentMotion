@@ -62,6 +62,8 @@ internal fun videoUnavailable(name: String, failure: Exception): ExportError = (
 class VideoLibrary(context: Context, private val engine: EngineThread) {
     private val context = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    private val decoding = Dispatchers.IO.limitedParallelism(minOf(4, Runtime.getRuntime().availableProcessors().coerceAtLeast(1)))
     private val requests = Channel<Request>(Channel.CONFLATED)
     private val lock = Mutex()
     private val sessions = mutableMapOf<Long, Session>()
@@ -106,12 +108,17 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
 
     private fun visible(request: Request) = shown?.takeIf { it.first === request }?.second ?: request.scene.videoSamples(request.timeMs, request.playing, request.warm).also { shown = request to it }
 
+    /** Codec teardown can block for milliseconds; never do it while the library mutex is held. */
+    private fun closeLater(session: Session) {
+        scope.launch { runCatching { session.close() } }
+    }
+
     private suspend fun reconcile(request: Request) {
         val wanted = visible(request).associateBy { it.layer.id }
         for ((id, session) in sessions.toMap()) {
             if (wanted[id]?.layer?.mediaFill?.uri != session.uri) {
                 sessions.remove(id)
-                session.close()
+                closeLater(session)
             }
         }
         for ((id, layer) in wanted) sessions.getOrPut(id) { Session(id, layer.layer.mediaFill!!.uri) }
@@ -126,7 +133,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
             reconcile(request)
             val wanted = visible(request)
             wanted.forEach { installed.remove(it.layer.id) }
-            if (wanted.isNotEmpty()) withContext(Dispatchers.IO) {
+            if (wanted.isNotEmpty()) withContext(decoding) {
                 wanted.map { layer -> async { sessions.getValue(layer.layer.id).exact(request, layer) } }.awaitAll()
             }
             draw()
@@ -150,7 +157,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
         lock.withLock {
             if (holds.get() > 0) return@withLock
             val now = latest?.let { request -> request.scene.videoSamples(request.timeMs, request.playing, warm = false).map { it.layer.id }.toSet() }.orEmpty()
-            for ((id, session) in sessions.toMap()) if (id !in now) { sessions.remove(id); session.close() }
+            for ((id, session) in sessions.toMap()) if (id !in now) { sessions.remove(id); closeLater(session) }
         }
     }
 
@@ -168,7 +175,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
     fun settle(): Job = scope.launch {
         lock.withLock {
             if (holds.get() > 0) {
-                sessions.values.forEach { it.close() }
+                sessions.values.forEach(::closeLater)
                 sessions.clear()
             } else {
                 VideoProxies.paused = false
@@ -182,28 +189,36 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
         latest = null
         scope.launch {
             lock.withLock {
-                if (latest == null) { sessions.values.forEach { it.close() }; sessions.clear() }
+                if (latest == null) { sessions.values.forEach(::closeLater); sessions.clear() }
             }
         }
     }
 
-    suspend fun retry() = lock.withLock {
-        VideoProxies.forgetChecks()
-        proxiesFor = null
-        for ((id, session) in sessions.toMap()) {
-            if (session.failed || session.generation != engine.generation || session.version != fileVersion(context.contentResolver, Uri.parse(session.uri))) {
-                sessions.remove(id)
-                session.close()
+    suspend fun retry() {
+        val closing = lock.withLock {
+            VideoProxies.forgetChecks()
+            proxiesFor = null
+            val stale = ArrayList<Session>()
+            for ((id, session) in sessions.toMap()) {
+                if (session.failed || session.generation != engine.generation || session.version != fileVersion(context.contentResolver, Uri.parse(session.uri))) {
+                    sessions.remove(id)
+                    stale += session
+                }
             }
+            latest?.let { requests.trySend(it) }
+            stale
         }
-        latest?.let { requests.trySend(it) }
+        withContext(Dispatchers.IO) { closing.forEach { runCatching { it.close() } } }
     }
 
     suspend fun close() {
         closed = true; latest = null
         if (holds.getAndSet(0) > 0) VideoProxies.paused = false
         requests.close()
-        lock.withLock { sessions.values.forEach { it.close() }; sessions.clear() }
+        val closing = lock.withLock { sessions.values.toList().also { sessions.clear() } }
+        withContext(Dispatchers.IO) { closing.forEach { it.close() } }
+        val late = lock.withLock { sessions.values.toList().also { sessions.clear() } }
+        withContext(Dispatchers.IO) { late.forEach { it.close() } }
         scope.cancel()
     }
 

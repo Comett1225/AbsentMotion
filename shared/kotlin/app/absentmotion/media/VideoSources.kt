@@ -21,9 +21,17 @@ internal object VideoSources {
     fun syncGapUs(context: Context, uri: String): Long = index(context, uri).syncGapUs
 
     private val locks = java.util.concurrent.ConcurrentHashMap<String, Any>()
+    private class Version(val value: String?, val at: Long)
+    private val versions = java.util.concurrent.ConcurrentHashMap<String, Version>()
+
+    private fun version(context: Context, uri: String): String? {
+        val now = System.nanoTime()
+        versions[uri]?.takeIf { now - it.at < VersionTtlNs }?.let { return it.value }
+        return mediaVersion(context, uri).also { versions[uri] = Version(it, now) }
+    }
 
     private fun index(context: Context, uri: String): Index = synchronized(locks.getOrPut(uri) { Any() }) {
-        val key = uri + "\n" + mediaVersion(context, uri)
+        val key = uri + "\n" + version(context, uri)
         indices.get(key)?.let { return it }
         val extractor = openDemuxer(context, Uri.parse(openableUri(uri)), "video/")
         try {
@@ -48,6 +56,7 @@ internal object VideoSources {
 
     private const val INDEX_BYTES = 16 shl 20
     private const val MAX_SAMPLES = 1_000_000
+    private const val VersionTtlNs = 1_000_000_000L
 }
 
 internal class Stamps {

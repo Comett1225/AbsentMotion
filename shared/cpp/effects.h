@@ -68,6 +68,7 @@ private:
         bool extent = false;
         bool pointwise = false;
         bool timed = false;
+        bool oriented = false;
         bool palette = false;
         bool matrix = false;
         bool glyphs = false;

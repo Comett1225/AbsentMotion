@@ -1275,8 +1275,8 @@ std::string EffectRuntime::load(const std::string& xml) {
         d.pointwise = Pointwise(sksl) && d.passes.empty() && d.repeat.empty();
         d.timed = (shader->findUniform("time") && Mentions(sksl, "time") > 1) || shader->findUniform("beat") ||
                   shader->findUniform("beatTime") || shader->findUniform("beatIndex") || anyPass("time", nullptr);
-        const bool oriented = shader->findUniform("orient") != nullptr || anyPass("orient", nullptr);
-        if (added || oriented) NoteOrientedEffect(id, oriented);
+        d.oriented = shader->findUniform("orient") != nullptr || anyPass("orient", nullptr);
+        if (added || d.oriented) NoteOrientedEffect(id, d.oriented);
         d.palette = shader->findChild("palette") != nullptr;
         d.matrix = shader->findChild("thresholds") != nullptr;
         d.glyphs = shader->findChild("glyphs") != nullptr;
@@ -1910,10 +1910,10 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
     const float ds = device.getScaleX();
     bool sharp = device.isScaleTranslate() && ds > 0 && ds < 0.999f && std::abs(device.getScaleY() - ds) < 1e-4f * ds;
     bool first = true, insetSource = false;
+    const float lt = sharp ? layer.localTime(timeMs) : 0;
     for (const LayerEffect& e : layer.effects) {
         if (!sharp || e.hidden) continue;
         const Definition* d = find(e.id);
-        const float lt = layer.localTime(timeMs);
         static const std::array<std::string_view, 5> kSharp = {"absent.hexgrid", "absent.hexagontilerotate", "absent.star", "absent.glowscan", "absent.cross"};
         const bool cube = d && layer.alight && e.id == "absent.box" && Value(e, &d->defaults, "faceStyle", 0, lt, 0) > 0.5f;
         const bool card = d && layer.alight && e.id == "absent.flip" && Value(e, &d->defaults, "style", 0, lt, 0) > 0.5f;
@@ -2068,7 +2068,7 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
     const float margin = bent ? std::max({(float)scene.width, (float)scene.height, bounds.width(), bounds.height()}) : 0;
     const bool capture = !bent && lift < 0 && std::any_of(layer.effects.begin(), layer.effects.end(), [&](const LayerEffect& e) {
         const Definition* d = e.hidden ? nullptr : find(e.id);
-        return !e.hidden && (WrapsLayer(e.id) || (d && d->shader && d->shader->findUniform("orient")));
+        return !e.hidden && (WrapsLayer(e.id) || (d && d->oriented));
     });
     const SkRect window = capture ? Budgeted(SkRect::MakeWH(at.width(), at.height()), local, canvas->getTotalMatrix(), kWrapPixels) : SkRect::MakeEmpty();
     SkRect drawn = SkRect::MakeEmpty();

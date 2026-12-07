@@ -22,11 +22,15 @@ data class EffectCatalog(
     private val shownAddedEffects: Set<String> = emptySet(),
     internal val shownAddedCreators: Set<String> = emptySet(),
 ) {
-    fun find(id: String): EffectDefinition? = definitions.firstOrNull { it.id == id }
+    private val byId: Map<String, EffectDefinition> by lazy {
+        HashMap<String, EffectDefinition>(definitions.size).also { map -> for (effect in definitions) map.putIfAbsent(effect.id, effect) }
+    }
+
+    fun find(id: String): EffectDefinition? = byId[id]
 
     fun isNew(effect: EffectDefinition): Boolean = effect.since in newest
 
-    private val tiles: List<EffectDefinition> get() = definitions + definitions.flatMap { it.shortcutTiles() }
+    private val tiles: List<EffectDefinition> by lazy { definitions + definitions.flatMap { it.shortcutTiles() } }
 
     fun listed(category: String? = null): List<EffectDefinition> = tiles.filter {
         when {
@@ -69,9 +73,10 @@ data class EffectCatalog(
         return byName + rest.filter { matchesSearch(query, it.name, it.description, *it.aliases.toTypedArray()) }.sortedBy { it.name.lowercase() }
     }
 
-    val categories: List<Pair<String, String>> get() =
+    val categories: List<Pair<String, String>> by lazy {
         (EffectCategories.take(Categories.size) + (if (definitions.any(::isNew)) listOf("new" to "New") else emptyList()) + EffectCategories.drop(Categories.size))
             .map { (k, v) -> k to (categoryNames[k] ?: v) }
+    }
 
     fun aeVendors(): List<Pair<String, String>> = AeVendors.map { (key, name) -> key to (categoryNames[key] ?: name) }
 
@@ -83,7 +88,7 @@ data class EffectCatalog(
         val pictures = mutableMapOf<String, java.io.File>()
         val added = store.definitions().map { effect ->
             fun path(file: java.io.File, extension: String) = file.takeIf { it.isFile }?.let {
-                "added/${effect.key}/${java.util.UUID.randomUUID()}.$extension".also { path -> pictures[path] = it }
+                "added/${effect.key}/${it.lastModified()}-${it.length()}.$extension".also { path -> pictures[path] = it }
             }
             effect.copy(addedPicture = path(store.picture(effect.key), "webp"), addedHero = path(store.hero(effect.key), "hero.webp"))
         }
@@ -102,8 +107,11 @@ data class EffectCatalog(
 
     fun loadInto(load: (String) -> String): EffectCatalog {
         val status = definitions.associate { it.id to load(it.runtimeXml()).substringBefore('\n') }
-        return copy(definitions = definitions.map { it.copy(status = status.getValue(it.id)) })
+        return withStatuses(status)
     }
+
+    fun withStatuses(status: Map<String, String>): EffectCatalog =
+        copy(definitions = definitions.map { it.copy(status = status[it.id] ?: it.status) })
 
     fun withRuntimeStatusFrom(previous: EffectCatalog): EffectCatalog {
         if (message != null && previous.definitions.isNotEmpty()) return previous
@@ -120,7 +128,8 @@ data class EffectCatalog(
 
         val AeGroups = linkedMapOf("aecolor" to "Color Correction", "aetone" to "Color & Tone", "aeshake" to "Shakes", "aeblur" to "Blur & Glow", "aeglow" to "Glow & Lighting", "aedistort" to "Distort & Warp", "aetime" to "Time & Motion", "aestylize" to "Stylize", "aenoise" to "Generate & Noise", "aekey" to "Keying")
 
-        val AeVendors = linkedMapOf("sapphire" to "Sapphire", "aftereffects" to "After Effects", "cycore" to "CyCoreFX HD")
+        val AeVendors = linkedMapOf(EffectDefinition.SapphireVendor to "Sapphire", EffectDefinition.DefaultVendor to "After Effects",
+            EffectDefinition.CycoreVendor to "CyCoreFX HD")
 
         fun read(context: Context): EffectCatalog {
             val tag = currentLanguage(context).tag

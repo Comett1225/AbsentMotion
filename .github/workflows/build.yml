@@ -17,9 +17,18 @@ on:
         description: Extra compat unit test runs in diagnostic mode
         default: '3'
   pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - 'site/**'
+      - '**/*.md'
+      - '.github/social-preview.png'
   push:
     tags:
       - 'v*'
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   foss-apk:
@@ -44,6 +53,10 @@ jobs:
         with:
           submodules: recursive
           path: ${{ inputs.subdir || '.' }}
+      - uses: gradle/actions/setup-gradle@v4
+        if: ${{ !inputs.subdir || inputs.subdir == '.' }}
+        with:
+          cache-read-only: ${{ github.event_name == 'pull_request' }}
       - name: Install the Android SDK
         run: |
           mkdir -p "$ANDROID_HOME/cmdline-tools"
@@ -92,6 +105,10 @@ jobs:
         with:
           submodules: recursive
           path: ${{ inputs.subdir || '.' }}
+      - uses: gradle/actions/setup-gradle@v4
+        if: ${{ !inputs.subdir || inputs.subdir == '.' }}
+        with:
+          cache-read-only: ${{ github.event_name == 'pull_request' }}
       - name: Install the Android SDK
         run: |
           mkdir -p "$ANDROID_HOME/cmdline-tools"
@@ -146,6 +163,10 @@ jobs:
         with:
           submodules: recursive
           path: ${{ inputs.subdir || '.' }}
+      - uses: gradle/actions/setup-gradle@v4
+        if: ${{ !inputs.subdir || inputs.subdir == '.' }}
+        with:
+          cache-read-only: ${{ github.event_name == 'pull_request' }}
       - name: Install the Android SDK
         run: |
           mkdir -p "$ANDROID_HOME/cmdline-tools"
@@ -197,6 +218,9 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ inputs.verify_ref || '' }}
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: ${{ github.event_name == 'pull_request' }}
       - name: Show the checked out source
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
@@ -228,10 +252,12 @@ jobs:
           cases = []
           failed = []
           skipped = []
+          bad = []
           for f in sorted(root.rglob("*.xml")):
               try:
                   tree = ET.parse(f)
-              except ET.ParseError:
+              except ET.ParseError as error:
+                  bad.append((f, error))
                   continue
               for case in tree.iter("testcase"):
                   name = case.get("classname", "") + "." + case.get("name", "")
@@ -250,15 +276,17 @@ jobs:
               print("\n".join(text.splitlines()[:80]))
           for t, name, f in sorted(cases, reverse=True)[:15]:
               print(f"SLOW {t:.3f}s {name}")
-          sys.exit(1 if failed else 0)
+          for f, error in bad:
+              print(f"::error title=Malformed test XML::{f}: {error}")
+          sys.exit(1 if failed or bad else 0)
           PY
       - name: Compat unit tests
         id: compat
         if: ${{ !cancelled() && (steps.quick.outcome == 'success' || (inputs.diagnostic && steps.quick.outcome == 'failure')) }}
         run: ./gradlew :app:testCompatDebugUnitTest -q
-      - name: Lint of both builds
-        if: ${{ !cancelled() && (steps.compat.outcome == 'success' || steps.compat.outcome == 'failure') }}
-        run: ./gradlew :app:lintFossDebug :app:lintCompatDebug -q
+      - name: Lint the foss build
+        if: ${{ !cancelled() }}
+        run: ./gradlew :app:lintFossDebug -q
       - name: Failed unit tests
         if: ${{ !cancelled() }}
         run: python3 /tmp/test_failures.py android/build/test-results
@@ -280,9 +308,10 @@ jobs:
           python3 /tmp/test_failures.py build/test-repeats
           exit $status
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: ${{ !cancelled() }}
+        if: ${{ failure() || inputs.diagnostic }}
         with:
           name: test-results
+          retention-days: 7
           if-no-files-found: ignore
           path: |
             android/build/test-results

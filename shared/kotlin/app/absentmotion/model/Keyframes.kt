@@ -103,7 +103,11 @@ private fun XmlNode.keyTime(): Float? = (this["t"]?.toFloatOrNull() ?: 0f).takeI
 
 val XmlNode.keyframes: List<Keyframe>
     get() = keyCache ?: children.filter { it.name == "kf" }.mapNotNull { n ->
-        n.keyTime()?.let { Keyframe(it, n["v"] ?: "", n["e"], n["gen"], n.attrs - KnownKeyAttributes) }
+        n.keyTime()?.let {
+            val extra = if (n.attrs.size <= KnownKeyAttributes.size && n.attrs.keys.all(KnownKeyAttributes::contains)) emptyMap()
+            else n.attrs - KnownKeyAttributes
+            Keyframe(it, n["v"] ?: "", n["e"], n["gen"], extra)
+        }
     }.sortedBy { it.t }.also { keyCache = it }
 
 val XmlNode.isKeyframed: Boolean get() = children.any { it.name == "kf" && it.keyTime() != null }

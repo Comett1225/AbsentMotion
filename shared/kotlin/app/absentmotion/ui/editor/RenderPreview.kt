@@ -191,13 +191,14 @@ internal fun CachedFrame(state: EditorState, usable: Boolean, live: LiveHandoff,
         }
     }
     val rendered by state.engine.rendered.collectAsState()
-    val frame = state.frame
-    val timeMs = state.timeMs
-    val playing = state.playing
-    val covered = PreviewCache.covers(frame)
-    if (!live.active(playing, timeMs, covered, rendered)) return
+    val active by remember { derivedStateOf { live.active(state.playing, state.timeMs, PreviewCache.covers(state.frame), rendered) } }
+    if (!active) return
     val background = Am.PreviewBg
     Canvas(Modifier.fillMaxSize()) {
+        val frame = state.frame
+        val timeMs = state.timeMs
+        val playing = state.playing
+        val covered = PreviewCache.covers(frame)
         val shown = player.shown ?: return@Canvas
         if (!live.draws(playing, frame, timeMs, covered, rendered, shown.frame)) return@Canvas
         drawRect(background)

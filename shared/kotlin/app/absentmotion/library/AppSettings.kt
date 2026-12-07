@@ -45,7 +45,13 @@ class AppSettings(private val context: Context) {
 
     private var themeState by mutableStateOf(Themes.firstChoice(prefs.getString("theme", null), prefs.getInt("onboarding", 0), prefs.getBoolean("lookChosen", false)))
     private var systemDarkState by mutableStateOf(app.absentmotion.platform.systemDark(context))
-    private var customThemeState by mutableStateOf(Themes.custom(context)?.let { it.name ?: "" })
+    private var customThemeState by mutableStateOf(
+        when {
+            prefs.getString("theme", null) == Themes.CUSTOM -> Themes.custom(context)?.let { it.name ?: "" }
+            Themes.hasCustom(context) -> ""
+            else -> null
+        },
+    )
     private var accentState by mutableStateOf(prefs.getString("accent", null)?.toLongOrNull(16)?.toInt())
     private var uiFontState by mutableStateOf(prefs.getString("uiFont", null))
 
@@ -352,6 +358,7 @@ class AppSettings(private val context: Context) {
         set(value) {
             themeState = value
             prefs.edit().putString("theme", value).apply()
+            if (value == Themes.CUSTOM) customThemeState = Themes.custom(context)?.let { it.name ?: "" }
             if (value == Themes.SYSTEM) systemDarkState = app.absentmotion.platform.systemDark(context)
             show(look())
         }

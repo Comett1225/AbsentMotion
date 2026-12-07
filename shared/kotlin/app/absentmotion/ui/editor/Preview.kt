@@ -155,7 +155,9 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
     var gesture by remember { mutableIntStateOf(IDLE) }
     val divisor = if (state.settings.quickerWhileMoving && (state.playing || gesture != IDLE)) PreviewQuality.Quarter.divisor else state.settings.previewQuality.divisor
     val quality = 1f / divisor
-    val selection = if (MultiSelect.ids.isNotEmpty()) MultiSelect.ids.toList() else listOfNotNull(state.selectedId)
+    val selection = remember(MultiSelect.ids, state.selectedId) {
+        MultiSelect.ids.toList().ifEmpty { listOfNotNull(state.selectedId) }
+    }
     val refPx = if (LocalWide.current) LocalDensity.current.density * PhoneWidth.value / 1080f else 0f
 
     var tapGeneration by remember { mutableIntStateOf(0) }

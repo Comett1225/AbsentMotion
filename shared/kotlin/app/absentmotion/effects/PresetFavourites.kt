@@ -9,16 +9,29 @@ internal class PresetFavourites(initial: Set<String>, private val save: (Set<Str
     var keys by mutableStateOf(initial.toSet())
         private set
 
-    fun contains(effect: EffectDefinition, preset: EffectPreset): Boolean = key(effect, preset) in keys
+    private var index: Map<String, Set<String>>? = null
+
+    private fun index(): Map<String, Set<String>> = index ?: keys
+        .groupBy({ it.substringBefore('#') }, { it.substringAfter('#') })
+        .mapValues { (_, slugs) -> slugs.toSet() }
+        .also { index = it }
+
+    fun contains(effect: EffectDefinition, preset: EffectPreset): Boolean = preset.slug in index()[effect.id].orEmpty()
 
     fun toggle(effect: EffectDefinition, preset: EffectPreset) {
         val key = key(effect, preset)
+        index = null
         keys = if (key in keys) keys - key else keys + key
         save(keys)
     }
 
-    fun resolve(definitions: List<EffectDefinition>): List<Pair<EffectDefinition, EffectPreset>> =
-        definitions.flatMap { effect -> effect.presets.mapNotNull { preset -> if (contains(effect, preset)) effect to preset else null } }
+    fun resolve(definitions: List<EffectDefinition>): List<Pair<EffectDefinition, EffectPreset>> {
+        val byEffect = index()
+        return definitions.flatMap { effect ->
+            val slugs = byEffect[effect.id] ?: return@flatMap emptyList()
+            effect.presets.mapNotNull { preset -> if (preset.slug in slugs) effect to preset else null }
+        }
+    }
 
     companion object {
         fun key(effect: EffectDefinition, preset: EffectPreset): String = "${effect.id}#${preset.slug}"

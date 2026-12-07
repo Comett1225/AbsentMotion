@@ -498,9 +498,11 @@ fun LayerPanel(state: EditorState, modifier: Modifier = Modifier) {
     if (tab !in transformTabs(basic, desk)) SideEffect { tab = 0 }
     val canPivot = (!desk || basic) && selected.kind != "camera"
     val shown = if (tab == 0 && pivotMode && canPivot) PIVOT_TAB else tab
-    val catalog by state.engine.effects.collectAsState()
     val threeD = !desk && shown == ROTATE_TAB && (state.settings.rotate3d || layer.hasTilt()) && (selected.kind != "camera" || state.scene.depthOrder)
-    val turn = if (move) turnFor(selected, catalog, shown, threeD) else null
+    val turn = if (move && (shown == ROTATE_TAB || shown == TILT_TAB)) {
+        val catalog by state.engine.effects.collectAsState()
+        turnFor(selected, catalog, shown, threeD)
+    } else null
     var menuOpen by remember { mutableStateOf(false) }
     val named = panel != EditorPanel.EditShape && panel != EditorPanel.Camera && panel != EditorPanel.Model && panel != EditorPanel.Light && panel != EditorPanel.Pose && !(move && shown == ROTATE_TAB && turn != null)
     val known = if (!named) null else when {

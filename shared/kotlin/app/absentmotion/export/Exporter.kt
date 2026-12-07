@@ -69,7 +69,7 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
         val saved = ArrayList<Uri>()
         try {
             CrashLogs.note("export ${kind.name.lowercase()}: ${s.shortSide}p, ${s.fps} fps, ${s.codec} ${s.container}, quality ${s.quality}, bitrate ${s.bitrate}, smoothing ${s.interpolation} ${s.interpolationLevel}, blur ${s.motionBlur}, image ${s.image}")
-            return CrashLogs.during("exporting ${kind.name.lowercase()}") { withContext(Dispatchers.Default) {
+            return CrashLogs.during("exporting ${kind.name.lowercase()}") { withContext(Dispatchers.IO) {
                 when (kind) {
                     ExportKind.Video -> s.fixedFormat(app.absentmotion.platform.platformSdk).let { f ->
                         formatProblem(f, false, app.absentmotion.platform.platformSdk)?.let { throw ExportError(it) }
@@ -188,7 +188,9 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
     }
 
     private suspend fun save(saved: MutableList<Uri>, folder: String?, name: String, mime: String, target: ExportStore = store, write: (java.io.OutputStream) -> Unit) =
-        withContext(Dispatchers.IO) { saved.add(target.save(folder, name, mime, write)) }
+        withContext(Dispatchers.IO) {
+            saved.add(target.save(folder, name, mime) { out -> write(out.buffered(1 shl 16)) })
+        }
 
     private suspend fun checkPicture(width: Int, height: Int) {
         val side = engine.maxPictureSize()
@@ -246,32 +248,41 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
         val frames = frameCount(scene, s.fps)
         val lanes = workLanes(width.toLong() * height * 6)
         val coders = java.util.concurrent.ConcurrentLinkedQueue<GifFrameCoder>()
+        val throttle = ProgressThrottle(progress)
         engine.exportSession(scene, s.smoothing, s.fps) {
             out.buffered().use { stream ->
                 val writer = GifWriter(stream, width, height)
                 coroutineScope {
-                    val coding = ArrayDeque<Deferred<ByteArray>>()
+                    val coding = ArrayDeque<Deferred<CodedGif>>()
                     for (k in 0 until frames) {
                         currentCoroutineContext().ensureActive()
                         val pixels = still(frameTimeMs(scene, s.fps, k), width, height) ?: throw ExportError(txt(R.string.export_error_draw_frame, k.toString()))
                         val delay = writer.delay((k + 1) * 1000L / s.fps)
                         coding += async(Dispatchers.Default) {
                             val coder = coders.poll() ?: GifFrameCoder(width, height)
-                            try { coder.encode(ImageEncode.flatten(pixels, s.background, pixels), delay) } finally { coders.offer(coder) }
+                            try { CodedGif(coder, coder.retain(ImageEncode.flatten(pixels, s.background, pixels), delay)) }
+                            catch (t: Throwable) { coders.offer(coder); throw t }
                         }
-                        while (coding.size >= lanes) writer.write(coding.removeFirst().await())
-                        progress((k + 1f - coding.size) / frames)
+                        while (coding.size >= lanes) {
+                            val coded = coding.removeFirst().await()
+                            writer.write(coded.frame)
+                            coders.offer(coded.coder)
+                        }
+                        throttle.report((k + 1f - coding.size) / frames)
                         if (k % 30 == 0) checkStorage()
                         pauseMs().takeIf { it > 0 }?.let { kotlinx.coroutines.delay(it) }
                     }
                     while (coding.isNotEmpty()) {
-                        writer.write(coding.removeFirst().await())
-                        progress((frames - coding.size).toFloat() / frames)
+                        val coded = coding.removeFirst().await()
+                        writer.write(coded.frame)
+                        coders.offer(coded.coder)
+                        throttle.report((frames - coding.size).toFloat() / frames)
                     }
                 }
                 writer.finish()
             }
         }
+        throttle.report(1f)
     }
 
     private suspend fun sequence(saved: MutableList<Uri>, scene: Scene, s: ExportSettings, name: String, progress: (Float) -> Unit): ExportResult {
@@ -281,6 +292,7 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
         checkPicture(width, height)
         val folder = withContext(Dispatchers.IO) { store.sequenceFolder(name, s.image.mime) }
         val lanes = workLanes(width.toLong() * height * 8)
+        val throttle = ProgressThrottle(progress)
         val bitmaps = java.util.concurrent.ConcurrentLinkedQueue<Bitmap>()
         val uris = arrayOfNulls<Uri>(frames)
         try {
@@ -301,12 +313,12 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
                             }
                         }
                         while (saving.size >= lanes) saving.removeFirst().await()
-                        progress((k + 1f - saving.size) / frames)
+                        throttle.report((k + 1f - saving.size) / frames)
                         if (k % 30 == 0) store.storage(s.image.mime).requireStorage()
                     }
                     while (saving.isNotEmpty()) {
                         saving.removeFirst().await()
-                        progress((frames - saving.size).toFloat() / frames)
+                        throttle.report((frames - saving.size).toFloat() / frames)
                     }
                 }
             }
@@ -314,6 +326,7 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
             generateSequence { bitmaps.poll() }.forEach { app.absentmotion.platform.recycleBitmap(it) }
         }
         synchronized(saved) { saved.clear(); saved.addAll(uris.filterNotNull()) }
+        throttle.report(1f)
         return ExportResult(saved, s.image.mime, store.location("Pictures/$AppFolder/$folder"))
     }
 
@@ -340,14 +353,26 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
     }
 
     private fun encode(pixels: ByteArray, width: Int, height: Int, settings: ExportSettings, reuse: Bitmap?, out: OutputStream) {
-        val buffered = out.buffered(1 shl 16)
-        app.absentmotion.platform.encodeRgba(pixels, width, height, settings, reuse, buffered)
-        buffered.flush()
+        app.absentmotion.platform.encodeRgba(pixels, width, height, settings, reuse, out)
     }
 }
 
 internal const val StallMs = 60_000L
 private const val CommunityThumbSide = 640f
+
+private class CodedGif(val coder: GifFrameCoder, val frame: GifFrame)
+
+/** Coalesces progress updates so a frame loop cannot drive Compose state at video frame rate. */
+private class ProgressThrottle(private val emit: (Float) -> Unit) {
+    private var last = -1f
+
+    fun report(value: Float) {
+        val done = value.coerceIn(0f, 1f)
+        if (done < 1f && done - last < 0.005f) return
+        last = done
+        emit(done)
+    }
+}
 private const val CommunityRenderLimit = 3072f
 private const val StallGraceMs = 5_000L
 

@@ -61,6 +61,7 @@ android {
             enableV1Signing = false
             enableV2Signing = true
             enableV3Signing = true
+            enableV4Signing = true
             storeFile = rootProject.file(keys.getProperty("storeFile"))
             storePassword = keys.getProperty("storePassword")
             keyAlias = keys.getProperty("keyAlias")
@@ -142,10 +143,10 @@ android {
             res.directories += "src/compat/res"
             manifest.srcFile("src/compat/AndroidManifest.xml")
         }
-        named("testCompat32") { kotlin.directories += "src/testFoss/kotlin" }
     }
 }
 
+@org.gradle.api.tasks.CacheableTask
 abstract class PackLanguages : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
@@ -212,6 +213,9 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach 
 
 tasks.withType<Test>().configureEach {
     jvmArgs("--enable-native-access=ALL-UNNAMED")
+    maxHeapSize = "1g"
+    minHeapSize = "512m"
+    maxParallelForks = if (System.getenv("CI") != null) 2 else (Runtime.getRuntime().availableProcessors() / 2).coerceIn(1, 4)
     testLogging.quiet.events(org.gradle.api.tasks.testing.logging.TestLogEvent.FAILED)
     inputs.dir("../shared/assets").withPropertyName("mainAssets").withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.dir("../shared/res").withPropertyName("mainRes").withPathSensitivity(PathSensitivity.RELATIVE)

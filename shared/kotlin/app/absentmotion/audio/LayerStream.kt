@@ -102,11 +102,13 @@ internal class LayerStream(val uri: String, startMs: Double, val loopMs: Double?
                 if (placed && append(chunk, handled)) keepHead(false)
             }
         } catch (e: Exception) {
-            failedAt = System.nanoTime()
-            failed = true
-            lock.withLock { changed.signalAll() }
-            Log.w("AMAudio", "Cannot decode $uri", e)
+            if (!closed) {
+                failedAt = System.nanoTime()
+                failed = true
+                Log.w("AMAudio", "Cannot decode $uri", e)
+            }
         } finally {
+            if (!closed) lock.withLock { changed.signalAll() }
             decoder?.close()
         }
     }
@@ -294,6 +296,7 @@ internal class LayerStream(val uri: String, startMs: Double, val loopMs: Double?
 
     fun close() {
         closed = true
+        thread.interrupt()
         lock.withLock { changed.signalAll() }
     }
 

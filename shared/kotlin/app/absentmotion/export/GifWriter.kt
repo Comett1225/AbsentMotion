@@ -25,9 +25,19 @@ class GifWriter(private val out: OutputStream, private val width: Int, private v
 
     fun write(frame: ByteArray) = out.write(frame)
 
+    fun write(frame: GifFrame) = out.write(frame.bytes, 0, frame.size)
+
     fun finish() = out.write(0x3B)
 
     private fun short(v: Int) { out.write(v and 255); out.write(v shr 8 and 255) }
+}
+
+/** A compressed frame that keeps the coder's reusable buffer alive until [GifWriter.write]. */
+class GifFrame internal constructor(val bytes: ByteArray, val size: Int)
+
+private class FrameBuffer(size: Int) : ByteArrayOutputStream(size) {
+    val data: ByteArray get() = buf
+    val used: Int get() = count
 }
 
 class GifFrameCoder(private val width: Int, private val height: Int) {
@@ -38,15 +48,23 @@ class GifFrameCoder(private val width: Int, private val height: Int) {
     private val want = IntArray(3)
     private val count = IntArray(KEYS)
     private val sum = Array(3) { IntArray(KEYS) }
-    private val frame = ByteArrayOutputStream(width * height / 2 + 1024)
+    private val frame = FrameBuffer(width * height / 2 + 1024)
     private val keys = IntArray(HASH)
     private val codes = IntArray(HASH)
     private val stamps = IntArray(HASH)
+    private val stampCounter = IntArray(1)
 
     fun encode(rgba: ByteArray, delay: Int): ByteArray {
         frame.reset()
         encode(rgba, delay, frame)
         return frame.toByteArray()
+    }
+
+    /** Encodes into the coder's reusable buffer. The caller must not reuse the coder until the frame is written. */
+    fun retain(rgba: ByteArray, delay: Int): GifFrame {
+        frame.reset()
+        encode(rgba, delay, frame)
+        return GifFrame(frame.data, frame.used)
     }
 
     fun encode(rgba: ByteArray, delay: Int, out: OutputStream) {
@@ -88,7 +106,7 @@ class GifFrameCoder(private val width: Int, private val height: Int) {
         out.write(0x2C); short(out, 0); short(out, 0); short(out, width); short(out, height)
         out.write(0x87)
         for (c in palette) { out.write(c shr 16); out.write(c shr 8); out.write(c) }
-        Lzw(out, keys, codes, stamps).encode(indices)
+        Lzw(out, keys, codes, stamps, stampCounter).encode(indices)
     }
 
     private fun short(out: OutputStream, v: Int) { out.write(v and 255); out.write(v shr 8 and 255) }
@@ -137,7 +155,8 @@ class GifFrameCoder(private val width: Int, private val height: Int) {
         return palette
     }
 
-    private class Lzw(private val out: OutputStream, private val keys: IntArray, private val codes: IntArray, private val stamps: IntArray) {
+    private class Lzw(private val out: OutputStream, private val keys: IntArray, private val codes: IntArray,
+                      private val stamps: IntArray, private val generation: IntArray) {
         private val block = ByteArray(255)
         private var blockSize = 0
         private var acc = 0
@@ -146,14 +165,14 @@ class GifFrameCoder(private val width: Int, private val height: Int) {
         private var maxCode = 511
         private var free = 258
         private var clearing = false
-        private var generation = 0
 
+        // One counter per coder, so a stamp from an earlier frame never validates a stale dictionary entry.
         private fun nextStamp(): Int {
-            if (++generation == Int.MAX_VALUE) {
+            if (++generation[0] == Int.MAX_VALUE) {
                 stamps.fill(0)
-                generation = 1
+                generation[0] = 1
             }
-            return generation
+            return generation[0]
         }
 
         fun encode(data: ByteArray) {

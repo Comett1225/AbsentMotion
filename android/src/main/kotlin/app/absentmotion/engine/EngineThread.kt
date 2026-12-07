@@ -55,6 +55,7 @@ import app.absentmotion.model.imageUris
 import java.io.File
 import java.nio.ByteBuffer
 import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 
@@ -225,6 +226,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
     }
     private val effectJob = context?.let { app -> mediaScope.launch {
         val catalog = EffectCatalog.read(app)
+        val ids = catalog.definitions.map { it.id }
         val sources = catalog.definitions.map { it.runtimeXml() }
         val status = HashMap<String, String>()
         var made = -1
@@ -237,10 +239,10 @@ class EngineThread(private val background: Int, context: Context? = null, privat
                 if (mediaJob?.isActive == true) pauseWatch() else gpuCheck?.keep(native.openGl)
                 native.loadEffect(sources[at])
             }.getOrElse { e -> "shader error: ${e.message}" }
-            status[sources[at]] = result
+            status[ids[at]] = result
             at++
         }
-        effectCatalog.value = if (closed) catalog else catalog.loadInto { status[it] ?: "" }
+        effectCatalog.value = if (closed) catalog else catalog.withStatuses(status)
         withContext(dispatcher) { surviveLater(); renderNow() }
     } }
 
@@ -434,7 +436,9 @@ class EngineThread(private val background: Int, context: Context? = null, privat
             } finally { done.countDown() }
         }
         if (android.os.Looper.myLooper() == handler.looper) release.run()
-        else if (handler.post(release)) done.await()
+        else if (handler.post(release)) {
+            if (!done.await(250, TimeUnit.MILLISECONDS)) Log.w("AMEngine", "the surface release is still queued behind a long frame")
+        }
         val back = synchronized(shown) { topSurface() }
         if (back != null) attachSoon(back) else videos?.suspendPreview()
     }

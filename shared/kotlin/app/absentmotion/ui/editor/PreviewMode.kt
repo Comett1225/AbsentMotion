@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -97,6 +98,7 @@ private fun ModeCell(modifier: Modifier, enabled: Boolean, onClick: () -> Unit, 
 @Composable
 private fun ZoomBlock(state: EditorState) {
     Column(Modifier.fillMaxWidth().height(127.dp).padding(5.dp).clip(RoundedCornerShape(3.dp)).background(Am.PanelInset)) {
+        val percent = remember { derivedStateOf { (state.canvasZoom * 100).toInt() } }
         val zoomIn = stringResource(R.string.a11y_zoom_in)
         val zoomOut = stringResource(R.string.a11y_zoom_out)
         Box(Modifier.weight(1f).fillMaxWidth().semantics { contentDescription = zoomIn }.clickable { state.zoomStep(true) }, Alignment.Center) {
@@ -107,7 +109,7 @@ private fun ZoomBlock(state: EditorState) {
             HoldName(zoomIn)
         }
         Box(Modifier.height(20.dp).fillMaxWidth(), Alignment.Center) {
-            Text("${(state.canvasZoom * 100).toInt()}%", color = Color.White, fontSize = deskSp(10f), textAlign = TextAlign.Center, maxLines = 1)
+            Text("${percent.value}%", color = Color.White, fontSize = deskSp(10f), textAlign = TextAlign.Center, maxLines = 1)
         }
         Box(Modifier.weight(1f).fillMaxWidth().semantics { contentDescription = zoomOut }.clickable { state.zoomStep(false) }, Alignment.Center) {
             Canvas(Modifier.size(8.dp)) { units(8f) { drawLine(Color.White, Offset(7.2f, 4f), Offset(0.8f, 4f), 1.2f, StrokeCap.Round) } }

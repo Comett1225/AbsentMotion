@@ -94,8 +94,17 @@ internal object ProxyRules {
 
     fun earlierKey(uri: String, version: String?): String? = digest(uri, version, "")
 
+    private val hex = "0123456789abcdef".toCharArray()
+
     private fun digest(uri: String, version: String?, mark: String): String? = version?.let {
-        MessageDigest.getInstance("SHA-256").digest("$uri\n$it$mark".toByteArray()).joinToString("") { b -> "%02x".format(b) }.take(32)
+        val bytes = MessageDigest.getInstance("SHA-256").digest("$uri\n$it$mark".toByteArray())
+        val out = CharArray(32)
+        for (i in 0 until 16) {
+            val v = bytes[i].toInt() and 255
+            out[2 * i] = hex[v ushr 4]
+            out[2 * i + 1] = hex[v and 15]
+        }
+        String(out)
     }
 
     fun sameFrames(source: LongArray, proxy: LongArray): Boolean =
@@ -118,6 +127,7 @@ object VideoProxies {
     private val settled = Collections.synchronizedSet(HashSet<String>())
     private val retryAt = java.util.concurrent.ConcurrentHashMap<String, Long>()
     private val owners = java.util.concurrent.ConcurrentHashMap<String, String>()
+    private val touched = java.util.concurrent.ConcurrentHashMap<String, Long>()
     private val evicted = Collections.synchronizedSet(HashSet<String>())
     private val open = java.util.concurrent.ConcurrentHashMap<Any, Set<String>>()
     private val making = MutableStateFlow<Map<String, Float>>(emptyMap())
@@ -167,9 +177,10 @@ object VideoProxies {
 
     internal fun ready(context: Context, uri: String, version: String?): String? {
         if (clearing || uri in removing || !used(context)) return null
-        val file = File(dir(context), (ProxyRules.key(uri, version, shortSide(context)) ?: return null) + ".mp4")
+        val key = ProxyRules.key(uri, version, shortSide(context)) ?: return null
+        val file = File(dir(context), "$key.mp4")
         if (!file.isFile) return null
-        file.setLastModified(System.currentTimeMillis())
+        touched[key] = System.currentTimeMillis()
         return Uri.fromFile(file).toString()
     }
 
@@ -281,6 +292,7 @@ object VideoProxies {
         settled.clear()
         forced.clear()
         interrupted.clear()
+        touched.clear()
         clearing = true
         making.value = emptyMap()
         made.update { it + 1 }
@@ -385,7 +397,7 @@ object VideoProxies {
     internal fun trim(context: Context, budget: Long = budget(context)) {
         val folder = dir(context)
         folder.listFiles { f -> f.extension == "part" }?.forEach { it.delete() }
-        val copies = folder.listFiles { f -> f.extension == "mp4" }?.sortedByDescending { it.lastModified() } ?: return
+        val copies = folder.listFiles { f -> f.extension == "mp4" }?.sortedByDescending { maxOf(it.lastModified(), touched[it.nameWithoutExtension] ?: 0L) } ?: return
         val keep = kept(context)
         var total = 0L
         var removed = false
@@ -746,6 +758,10 @@ private class ProxyGl(private val surface: Surface, private val width: Int, priv
     private var context = EGL14.EGL_NO_CONTEXT
     private var window = EGL14.EGL_NO_SURFACE
     private var program = 0
+    private var cornerLocation = -1
+    private var transformLocation = -1
+    private var acrossLocation = -1
+    private var downLocation = -1
     var texture = 0
         private set
     private val quad = ByteBuffer.allocateDirect(8 * 4).order(ByteOrder.nativeOrder()).asFloatBuffer().apply { put(floatArrayOf(0f, 0f, 1f, 0f, 0f, 1f, 1f, 1f)).position(0) }
@@ -762,6 +778,10 @@ private class ProxyGl(private val surface: Surface, private val width: Int, priv
             window = EGL14.eglCreateWindowSurface(display, configs[0], surface, intArrayOf(EGL14.EGL_NONE), 0)
             check(EGL14.eglMakeCurrent(display, window, window, context)) { "cannot use the EGL surface" }
             program = link(VERTEX, FRAGMENT)
+            cornerLocation = GLES20.glGetAttribLocation(program, "corner")
+            transformLocation = GLES20.glGetUniformLocation(program, "transform")
+            acrossLocation = GLES20.glGetUniformLocation(program, "across")
+            downLocation = GLES20.glGetUniformLocation(program, "down")
             texture = IntArray(1).also { GLES20.glGenTextures(1, it, 0) }[0]
             GLES20.glBindTexture(GLES11Ext.GL_TEXTURE_EXTERNAL_OES, texture)
             GLES20.glTexParameteri(GLES11Ext.GL_TEXTURE_EXTERNAL_OES, GLES20.GL_TEXTURE_MIN_FILTER, GLES20.GL_LINEAR)
@@ -803,14 +823,13 @@ private class ProxyGl(private val surface: Surface, private val width: Int, priv
     private fun paint(matrix: FloatArray, x: Int, y: Int, width: Int, height: Int) {
         GLES20.glViewport(x, y, width, height)
         GLES20.glUseProgram(program)
-        val corner = GLES20.glGetAttribLocation(program, "corner")
-        GLES20.glEnableVertexAttribArray(corner)
-        GLES20.glVertexAttribPointer(corner, 2, GLES20.GL_FLOAT, false, 0, quad)
-        GLES20.glUniformMatrix4fv(GLES20.glGetUniformLocation(program, "transform"), 1, false, matrix, 0)
+        GLES20.glEnableVertexAttribArray(cornerLocation)
+        GLES20.glVertexAttribPointer(cornerLocation, 2, GLES20.GL_FLOAT, false, 0, quad)
+        GLES20.glUniformMatrix4fv(transformLocation, 1, false, matrix, 0)
         val dx = 0.25f / width
         val dy = 0.25f / height
-        GLES20.glUniform2f(GLES20.glGetUniformLocation(program, "across"), matrix[0] * dx, matrix[1] * dx)
-        GLES20.glUniform2f(GLES20.glGetUniformLocation(program, "down"), matrix[4] * dy, matrix[5] * dy)
+        GLES20.glUniform2f(acrossLocation, matrix[0] * dx, matrix[1] * dx)
+        GLES20.glUniform2f(downLocation, matrix[4] * dy, matrix[5] * dy)
         GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4)
     }
 
