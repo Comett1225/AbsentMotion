@@ -3187,4 +3187,5 @@
     <string name="crop_real_unavailable">Pangkas sebenar hanya berfungsi pada lapisan imej dan video.</string>
     <string name="a11y_crop_page_effect">Kesan pangkas</string>
     <string name="a11y_crop_page_real">Pangkas imej</string>
+    <string name="squash_stretch">Himpit dan regang</string>
 </resources>

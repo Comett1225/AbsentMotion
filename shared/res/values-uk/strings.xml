@@ -3316,4 +3316,5 @@
     <string name="crop_real_unavailable">Справжнє обрізання працює лише для шарів зображень і відео.</string>
     <string name="a11y_crop_page_effect">Ефект обрізання</string>
     <string name="a11y_crop_page_real">Обрізати зображення</string>
+    <string name="squash_stretch">Стиск і розтяг</string>
 </resources>

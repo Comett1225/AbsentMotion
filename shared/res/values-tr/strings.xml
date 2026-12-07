@@ -3230,4 +3230,5 @@
     <string name="crop_real_unavailable">Gerçek kırpma yalnızca görsel ve video katmanlarında çalışır.</string>
     <string name="a11y_crop_page_effect">Kırpma efekti</string>
     <string name="a11y_crop_page_real">Görseli kırp</string>
+    <string name="squash_stretch">Ez ve uzat</string>
 </resources>

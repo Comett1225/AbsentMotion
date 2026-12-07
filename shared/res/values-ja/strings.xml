@@ -3187,4 +3187,5 @@
     <string name="crop_real_unavailable">実際のクロップは画像レイヤーと動画レイヤーでのみ使えます。</string>
     <string name="a11y_crop_page_effect">クロップエフェクト</string>
     <string name="a11y_crop_page_real">画像をクロップ</string>
+    <string name="squash_stretch">スクワッシュ＆ストレッチ</string>
 </resources>

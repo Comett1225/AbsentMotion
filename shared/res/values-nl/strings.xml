@@ -3230,4 +3230,5 @@
     <string name="crop_real_unavailable">Echt uitsnijden werkt alleen op afbeeldings- en videolagen.</string>
     <string name="a11y_crop_page_effect">Uitsnij-effect</string>
     <string name="a11y_crop_page_real">Afbeelding uitsnijden</string>
+    <string name="squash_stretch">Pletten en strekken</string>
 </resources>

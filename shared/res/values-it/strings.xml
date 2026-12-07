@@ -3273,4 +3273,5 @@
     <string name="crop_real_unavailable">Il ritaglio reale funziona solo su livelli di immagine e video.</string>
     <string name="a11y_crop_page_effect">Effetto ritaglio</string>
     <string name="a11y_crop_page_real">Ritaglia immagine</string>
+    <string name="squash_stretch">Schiaccia e allunga</string>
 </resources>

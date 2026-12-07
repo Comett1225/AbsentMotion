@@ -3230,4 +3230,5 @@
     <string name="crop_real_unavailable">রিয়েল ক্রপ শুধু ইমেজ ও ভিডিও লেয়ারে কাজ করে।</string>
     <string name="a11y_crop_page_effect">ক্রপ ইফেক্ট</string>
     <string name="a11y_crop_page_real">ইমেজ ক্রপ</string>
+    <string name="squash_stretch">চেপে ধরুন ও টানুন</string>
 </resources>

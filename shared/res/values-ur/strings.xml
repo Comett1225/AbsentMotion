@@ -3230,4 +3230,5 @@
     <string name="crop_real_unavailable">حقیقی کروپ صرف امیج اور ویڈیو لیئرز پر کام کرتا ہے۔</string>
     <string name="a11y_crop_page_effect">کروپ ایفیکٹ</string>
     <string name="a11y_crop_page_real">تصویر کروپ کریں</string>
+    <string name="squash_stretch">دباؤ اور کھنچاؤ</string>
 </resources>

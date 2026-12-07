@@ -3273,4 +3273,5 @@
     <string name="crop_real_unavailable">O recorte real funciona apenas em camadas de imagem e vídeo.</string>
     <string name="a11y_crop_page_effect">Efeito de recorte</string>
     <string name="a11y_crop_page_real">Recortar imagem</string>
+    <string name="squash_stretch">Esmagar e esticar</string>
 </resources>

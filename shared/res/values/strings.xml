@@ -3264,4 +3264,5 @@
     <string name="timing_change">Change</string>
     <string name="update_ios_body">Download the new .ipa from absentmotion.com and install it the same way you installed this one. Your projects stay.</string>
     <string name="update_open_website">Open website</string>
+    <string name="squash_stretch">Squash &amp; stretch</string>
 </resources>
