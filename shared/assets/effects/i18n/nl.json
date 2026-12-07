@@ -19,7 +19,9 @@
   "aeshake": "Schudden",
   "aeblur": "Vervagen en gloed",
   "aestylize": "Stileren",
-  "aedistort": "Vervormen en deformeren"
+  "aedistort": "Vervormen en deformeren",
+  "aeglow": "Gloed en licht",
+  "aetone": "Kleur en toon"
  },
  "effects": {
   "advancedchromakey": {
@@ -10699,6 +10701,48 @@
       "Spiegel",
       "Transparant"
      ]
+    }
+   }
+  },
+  "sglint": {
+   "name": "S_Glint",
+   "description": "Sterrenflikkeringen uit heldere lichten: Drempel kiest de lichten, Lengte strekt de stralen, Stralen en Rotatie vormen de ster, Intensiteit schaalt en Regenboog kleurt elke straal.",
+   "params": {
+    "threshold": {
+     "label": "Drempel"
+    },
+    "rayLength": {
+     "label": "Lengte"
+    },
+    "rayCount": {
+     "label": "Stralen"
+    },
+    "rotation": {
+     "label": "Rotatie"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "rainbow": {
+     "label": "Regenboog"
+    }
+   }
+  },
+  "tritone": {
+   "name": "Tritone",
+   "description": "Driekleurige tint: Schaduwen, Middentonen en Hooglichten bepalen het palet op helderheid en Hoeveelheid mengt met het origineel.",
+   "params": {
+    "shadows": {
+     "label": "Schaduwen"
+    },
+    "midtones": {
+     "label": "Middentonen"
+    },
+    "highlights": {
+     "label": "Hooglichten"
+    },
+    "amount": {
+     "label": "Hoeveelheid"
     }
    }
   }

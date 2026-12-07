@@ -19,7 +19,9 @@
   "aeshake": "Wstrząsy",
   "aeblur": "Rozmycie i poświata",
   "aestylize": "Stylizacja",
-  "aedistort": "Zniekształcenie i deformacja"
+  "aedistort": "Zniekształcenie i deformacja",
+  "aeglow": "Poświata i światło",
+  "aetone": "Kolor i ton"
  },
  "effects": {
   "advancedchromakey": {
@@ -10699,6 +10701,48 @@
       "Lustro",
       "Przezroczyste"
      ]
+    }
+   }
+  },
+  "sglint": {
+   "name": "S_Glint",
+   "description": "Gwiezdne błyski z jasnych świateł: Próg wybiera światła, Długość rozciąga promienie, Promienie i Obrót układają gwiazdę, Intensywność skaluje, a Tęcza barwi każdy promień.",
+   "params": {
+    "threshold": {
+     "label": "Próg"
+    },
+    "rayLength": {
+     "label": "Długość"
+    },
+    "rayCount": {
+     "label": "Promienie"
+    },
+    "rotation": {
+     "label": "Obrót"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "rainbow": {
+     "label": "Tęcza"
+    }
+   }
+  },
+  "tritone": {
+   "name": "Tritone",
+   "description": "Trójkolorowe tonowanie: Cienie, Półcienie i Światła ustalają paletę według jasności, a Ilość miesza z oryginałem.",
+   "params": {
+    "shadows": {
+     "label": "Cienie"
+    },
+    "midtones": {
+     "label": "Półtony"
+    },
+    "highlights": {
+     "label": "Światła"
+    },
+    "amount": {
+     "label": "Ilość"
     }
    }
   }

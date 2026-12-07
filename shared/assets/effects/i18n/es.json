@@ -19,7 +19,9 @@
   "aeshake": "Sacudidas",
   "aeblur": "Desenfoque y brillo",
   "aestylize": "Estilizar",
-  "aedistort": "Distorsión y deformación"
+  "aedistort": "Distorsión y deformación",
+  "aeglow": "Resplandor e iluminación",
+  "aetone": "Color y tono"
  },
  "effects": {
   "advancedchromakey": {
@@ -10699,6 +10701,48 @@
       "Espejo",
       "Transparente"
      ]
+    }
+   }
+  },
+  "sglint": {
+   "name": "S_Glint",
+   "description": "Destellos estelares de las luces brillantes: Umbral elige las luces, Longitud estira los rayos, Rayos y Rotación forman la estrella, Intensidad la escala y Arcoíris tiñe cada rayo.",
+   "params": {
+    "threshold": {
+     "label": "Umbral"
+    },
+    "rayLength": {
+     "label": "Longitud"
+    },
+    "rayCount": {
+     "label": "Rayos"
+    },
+    "rotation": {
+     "label": "Rotación"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "rainbow": {
+     "label": "Arcoíris"
+    }
+   }
+  },
+  "tritone": {
+   "name": "Tritone",
+   "description": "Tonalización de tres colores: Sombras, Tonos medios y Luces fijan la paleta por luminancia y Cantidad mezcla con el original.",
+   "params": {
+    "shadows": {
+     "label": "Sombras"
+    },
+    "midtones": {
+     "label": "Medios tonos"
+    },
+    "highlights": {
+     "label": "Luces"
+    },
+    "amount": {
+     "label": "Cantidad"
     }
    }
   }

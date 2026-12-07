@@ -19,7 +19,9 @@
   "aeshake": "Guncangan",
   "aeblur": "Buram dan cahaya",
   "aestylize": "Stilisasi",
-  "aedistort": "Distorsi dan warp"
+  "aedistort": "Distorsi dan warp",
+  "aeglow": "Cahaya dan penerangan",
+  "aetone": "Warna dan nada"
  },
  "effects": {
   "advancedchromakey": {
@@ -10699,6 +10701,48 @@
       "Cermin",
       "Transparan"
      ]
+    }
+   }
+  },
+  "sglint": {
+   "name": "S_Glint",
+   "description": "Kilau bintang dari sorotan terang: Ambang memilih cahaya, Panjang menarik sinar, Sinar dan Rotasi menyusun bintang, Intensitas menskalakan dan Pelangi mewarnai setiap sinar.",
+   "params": {
+    "threshold": {
+     "label": "Ambang"
+    },
+    "rayLength": {
+     "label": "Panjang"
+    },
+    "rayCount": {
+     "label": "Sinar"
+    },
+    "rotation": {
+     "label": "Rotasi"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "rainbow": {
+     "label": "Pelangi"
+    }
+   }
+  },
+  "tritone": {
+   "name": "Tritone",
+   "description": "Toning tiga warna: Bayangan, Nada tengah dan Sorotan menetapkan palet menurut luminansi dan Jumlah mencampur dengan aslinya.",
+   "params": {
+    "shadows": {
+     "label": "Bayangan"
+    },
+    "midtones": {
+     "label": "Midtone"
+    },
+    "highlights": {
+     "label": "Highlight"
+    },
+    "amount": {
+     "label": "Jumlah"
     }
    }
   }

@@ -19,7 +19,9 @@
   "aeshake": "Rung lắc",
   "aeblur": "Mờ và phát sáng",
   "aestylize": "Cách điệu",
-  "aedistort": "Biến dạng và uốn"
+  "aedistort": "Biến dạng và uốn",
+  "aeglow": "Phát sáng và ánh sáng",
+  "aetone": "Màu và tông"
  },
  "effects": {
   "advancedchromakey": {
@@ -10699,6 +10701,48 @@
       "Gương",
       "Trong suốt"
      ]
+    }
+   }
+  },
+  "sglint": {
+   "name": "S_Glint",
+   "description": "Lóe sao từ vùng sáng: Ngưỡng chọn ánh sáng, Độ dài kéo tia, Tia và Xoay xếp ngôi sao, Cường độ chỉnh tỉ lệ và Cầu vồng nhuộm từng tia.",
+   "params": {
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "rayLength": {
+     "label": "Độ dài"
+    },
+    "rayCount": {
+     "label": "Tia"
+    },
+    "rotation": {
+     "label": "Xoay"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "rainbow": {
+     "label": "Cầu vồng"
+    }
+   }
+  },
+  "tritone": {
+   "name": "Tritone",
+   "description": "Tông ba màu: Vùng tối, Trung gian và Vùng sáng đặt bảng màu theo độ sáng và Lượng pha với bản gốc.",
+   "params": {
+    "shadows": {
+     "label": "Vùng tối"
+    },
+    "midtones": {
+     "label": "Vùng trung gian"
+    },
+    "highlights": {
+     "label": "Vùng sáng"
+    },
+    "amount": {
+     "label": "Mức"
     }
    }
   }

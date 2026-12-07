@@ -19,7 +19,9 @@
   "aeshake": "Tremores",
   "aeblur": "Desfoque e brilho",
   "aestylize": "Estilizar",
-  "aedistort": "Distorção e deformação"
+  "aedistort": "Distorção e deformação",
+  "aeglow": "Brilho e luz",
+  "aetone": "Cor e tom"
  },
  "effects": {
   "advancedchromakey": {
@@ -10699,6 +10701,48 @@
       "Espelho",
       "Transparente"
      ]
+    }
+   }
+  },
+  "sglint": {
+   "name": "S_Glint",
+   "description": "Brilhos em estrela das luzes brilhantes: Limiar escolhe as luzes, Comprimento estica os raios, Raios e Rotação montam a estrela, Intensidade escala e Arco-íris colore cada raio.",
+   "params": {
+    "threshold": {
+     "label": "Limiar"
+    },
+    "rayLength": {
+     "label": "Comprimento"
+    },
+    "rayCount": {
+     "label": "Raios"
+    },
+    "rotation": {
+     "label": "Rotação"
+    },
+    "intensity": {
+     "label": "Intensidade"
+    },
+    "rainbow": {
+     "label": "Arco-íris"
+    }
+   }
+  },
+  "tritone": {
+   "name": "Tritone",
+   "description": "Tonificação de três cores: Sombras, Tons médios e Luzes definem a paleta por luminância e Quantidade mistura com o original.",
+   "params": {
+    "shadows": {
+     "label": "Sombras"
+    },
+    "midtones": {
+     "label": "Tons médios"
+    },
+    "highlights": {
+     "label": "Realces"
+    },
+    "amount": {
+     "label": "Quantidade"
     }
    }
   }

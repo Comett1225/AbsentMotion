@@ -19,7 +19,9 @@
   "aeshake": "Sarsıntılar",
   "aeblur": "Bulanıklık ve parlaklık",
   "aestylize": "Stilize",
-  "aedistort": "Bozulma ve bükülme"
+  "aedistort": "Bozulma ve bükülme",
+  "aeglow": "Parlaklık ve ışık",
+  "aetone": "Renk ve ton"
  },
  "effects": {
   "advancedchromakey": {
@@ -10699,6 +10701,48 @@
       "Ayna",
       "Şeffaf"
      ]
+    }
+   }
+  },
+  "sglint": {
+   "name": "S_Glint",
+   "description": "Parlak ışıklardan yıldız parıltıları: Eşik ışıkları seçer, Uzunluk ışınları uzatır, Işınlar ve Dönüş yıldızı kurar, Yoğunluk ölçekler ve Gökkuşağı her ışını renklendirir.",
+   "params": {
+    "threshold": {
+     "label": "Eşik"
+    },
+    "rayLength": {
+     "label": "Uzunluk"
+    },
+    "rayCount": {
+     "label": "Işınlar"
+    },
+    "rotation": {
+     "label": "Dönüş"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "rainbow": {
+     "label": "Gökkuşağı"
+    }
+   }
+  },
+  "tritone": {
+   "name": "Tritone",
+   "description": "Üç renkli tonlama: Gölgeler, Orta tonlar ve Işıklar parlaklığa göre paleti belirler, Miktar orijinalle karıştırır.",
+   "params": {
+    "shadows": {
+     "label": "Gölgeler"
+    },
+    "midtones": {
+     "label": "Orta Tonlar"
+    },
+    "highlights": {
+     "label": "Vurgular"
+    },
+    "amount": {
+     "label": "Miktar"
     }
    }
   }

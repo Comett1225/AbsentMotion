@@ -19,7 +19,9 @@
   "aeshake": "Scosse",
   "aeblur": "Sfocatura e bagliore",
   "aestylize": "Stilizza",
-  "aedistort": "Distorsione e deformazione"
+  "aedistort": "Distorsione e deformazione",
+  "aeglow": "Bagliore e luce",
+  "aetone": "Colore e tono"
  },
  "effects": {
   "advancedchromakey": {
@@ -10699,6 +10701,48 @@
       "Specchio",
       "Trasparente"
      ]
+    }
+   }
+  },
+  "sglint": {
+   "name": "S_Glint",
+   "description": "Bagliori a stella dalle luci brillanti: Soglia sceglie le luci, Lunghezza allunga i raggi, Raggi e Rotazione compongono la stella, Intensità la scala e Arcobaleno colora ogni raggio.",
+   "params": {
+    "threshold": {
+     "label": "Soglia"
+    },
+    "rayLength": {
+     "label": "Lunghezza"
+    },
+    "rayCount": {
+     "label": "Raggi"
+    },
+    "rotation": {
+     "label": "Rotazione"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "rainbow": {
+     "label": "Arcobaleno"
+    }
+   }
+  },
+  "tritone": {
+   "name": "Tritone",
+   "description": "Tonalizzazione a tre colori: Ombre, Mezzitoni e Luci impostano la tavolozza per luminanza e Quantità miscela con l'originale.",
+   "params": {
+    "shadows": {
+     "label": "Ombre"
+    },
+    "midtones": {
+     "label": "Mezzitoni"
+    },
+    "highlights": {
+     "label": "Luci"
+    },
+    "amount": {
+     "label": "Quantità"
     }
    }
   }

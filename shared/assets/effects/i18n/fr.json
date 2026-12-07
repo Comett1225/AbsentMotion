@@ -19,7 +19,9 @@
   "aeshake": "Secousses",
   "aeblur": "Flou et éclat",
   "aestylize": "Styliser",
-  "aedistort": "Distorsion et déformation"
+  "aedistort": "Distorsion et déformation",
+  "aeglow": "Éclat et lumière",
+  "aetone": "Couleur et tonalité"
  },
  "effects": {
   "advancedchromakey": {
@@ -10699,6 +10701,48 @@
       "Miroir",
       "Transparent"
      ]
+    }
+   }
+  },
+  "sglint": {
+   "name": "S_Glint",
+   "description": "Éclats en étoile depuis les hautes lumières : Seuil choisit les lumières, Longueur étire les rayons, Rayons et Rotation composent l'étoile, Intensité l'échelle et Arc-en-ciel teinte chaque rayon.",
+   "params": {
+    "threshold": {
+     "label": "Seuil"
+    },
+    "rayLength": {
+     "label": "Longueur"
+    },
+    "rayCount": {
+     "label": "Rayons"
+    },
+    "rotation": {
+     "label": "Rotation"
+    },
+    "intensity": {
+     "label": "Intensité"
+    },
+    "rainbow": {
+     "label": "Arc-en-ciel"
+    }
+   }
+  },
+  "tritone": {
+   "name": "Tritone",
+   "description": "Teinte tricolore : Ombres, Tons moyens et Hautes lumières définissent la palette selon la luminance et Quantité mélange à l'original.",
+   "params": {
+    "shadows": {
+     "label": "Ombres"
+    },
+    "midtones": {
+     "label": "Tons moyens"
+    },
+    "highlights": {
+     "label": "Hautes lumières"
+    },
+    "amount": {
+     "label": "Quantité"
     }
    }
   }

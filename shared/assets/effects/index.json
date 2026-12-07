@@ -256,5 +256,7 @@
  "cclens",
  "sturbulentdisplace",
  "swarppolar",
- "opticscompensation"
+ "opticscompensation",
+ "sglint",
+ "tritone"
 ]

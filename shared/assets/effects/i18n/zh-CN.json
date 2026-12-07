@@ -19,7 +19,9 @@
   "aeshake": "抖动",
   "aeblur": "模糊与发光",
   "aestylize": "风格化",
-  "aedistort": "扭曲与变形"
+  "aedistort": "扭曲与变形",
+  "aeglow": "发光与光照",
+  "aetone": "色彩与色调"
  },
  "effects": {
   "advancedchromakey": {
@@ -10699,6 +10701,48 @@
       "镜像",
       "透明"
      ]
+    }
+   }
+  },
+  "sglint": {
+   "name": "S_Glint",
+   "description": "明亮高光形成星芒：阈值选择光源，长度拉伸光线，光线和旋转排列星形，强度缩放，彩虹为每条光线着色。",
+   "params": {
+    "threshold": {
+     "label": "阈值"
+    },
+    "rayLength": {
+     "label": "长度"
+    },
+    "rayCount": {
+     "label": "光线"
+    },
+    "rotation": {
+     "label": "旋转"
+    },
+    "intensity": {
+     "label": "强度"
+    },
+    "rainbow": {
+     "label": "彩虹"
+    }
+   }
+  },
+  "tritone": {
+   "name": "Tritone",
+   "description": "三色色调：阴影、中间调和高光按亮度决定调色板，数量控制与原图的混合。",
+   "params": {
+    "shadows": {
+     "label": "阴影"
+    },
+    "midtones": {
+     "label": "中间调"
+    },
+    "highlights": {
+     "label": "高光"
+    },
+    "amount": {
+     "label": "数量"
     }
    }
   }

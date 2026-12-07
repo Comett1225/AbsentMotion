@@ -19,7 +19,9 @@
   "aeshake": "흔들림",
   "aeblur": "흐림과 빛",
   "aestylize": "스타일화",
-  "aedistort": "왜곡과 워프"
+  "aedistort": "왜곡과 워프",
+  "aeglow": "글로우와 조명",
+  "aetone": "색상과 톤"
  },
  "effects": {
   "advancedchromakey": {
@@ -10699,6 +10701,48 @@
       "거울",
       "투명"
      ]
+    }
+   }
+  },
+  "sglint": {
+   "name": "S_Glint",
+   "description": "밝은 하이라이트에서 별빛: 임계값이 빛을 고르고, 길이가 광선을 늘리며, 광선과 회전이 별을 만들고, 강도가 크기를 조정하며 무지개가 각 광선을 물들입니다.",
+   "params": {
+    "threshold": {
+     "label": "임계값"
+    },
+    "rayLength": {
+     "label": "길이"
+    },
+    "rayCount": {
+     "label": "광선"
+    },
+    "rotation": {
+     "label": "회전"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "rainbow": {
+     "label": "무지개"
+    }
+   }
+  },
+  "tritone": {
+   "name": "Tritone",
+   "description": "3색 토닝: 그림자, 중간 톤, 하이라이트가 휘도에 따라 팔레트를 정하고 양이 원본과 섞습니다.",
+   "params": {
+    "shadows": {
+     "label": "어두운 영역"
+    },
+    "midtones": {
+     "label": "중간 영역"
+    },
+    "highlights": {
+     "label": "밝은 영역"
+    },
+    "amount": {
+     "label": "양"
     }
    }
   }

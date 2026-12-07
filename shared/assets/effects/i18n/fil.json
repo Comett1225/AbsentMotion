@@ -19,7 +19,9 @@
   "aeshake": "Pagyanig",
   "aeblur": "Labo at kinang",
   "aestylize": "Istilo",
-  "aedistort": "Distortion at warp"
+  "aedistort": "Distortion at warp",
+  "aeglow": "Kinang at ilaw",
+  "aetone": "Kulay at tono"
  },
  "effects": {
   "advancedchromakey": {
@@ -10699,6 +10701,48 @@
       "Salamin",
       "Transparent"
      ]
+    }
+   }
+  },
+  "sglint": {
+   "name": "S_Glint",
+   "description": "Star glints mula sa maliwanag na ilaw: pinipili ng Hangganan ang mga ilaw, hinihila ng Haba ang sinag, binubuo ng mga Sinag at Pag-ikot ang bituin, sinusukat ng Tindi at kinukulayan ng Bahaghari ang bawat sinag.",
+   "params": {
+    "threshold": {
+     "label": "Hangganan"
+    },
+    "rayLength": {
+     "label": "Haba"
+    },
+    "rayCount": {
+     "label": "Mga sinag"
+    },
+    "rotation": {
+     "label": "Pag-ikot"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "rainbow": {
+     "label": "Bahaghari"
+    }
+   }
+  },
+  "tritone": {
+   "name": "Tritone",
+   "description": "Tatlong-kulay na tono: itinatakda ng Anino, Midtone at Ilaw ang palette ayon sa liwanag at ang Halaga ay humahalo sa orihinal.",
+   "params": {
+    "shadows": {
+     "label": "Mga anino"
+    },
+    "midtones": {
+     "label": "Mga midtone"
+    },
+    "highlights": {
+     "label": "Mga highlight"
+    },
+    "amount": {
+     "label": "Dami"
     }
    }
   }

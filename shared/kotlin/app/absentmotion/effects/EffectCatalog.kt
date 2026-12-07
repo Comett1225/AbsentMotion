@@ -115,7 +115,7 @@ data class EffectCatalog(
             "procedural" to "Procedural", "3d" to "3D", "move" to "Move/Transform", "repeat" to "Repeat", "key" to "Matte/Mask/Key",
             "opacity" to "Opacity/Visibility", "text" to "Text", "other" to "Other")
 
-        val AeGroups = linkedMapOf("aecolor" to "Color Correction", "aeshake" to "Shakes", "aeblur" to "Blur & Glow", "aedistort" to "Distort & Warp", "aestylize" to "Stylize")
+        val AeGroups = linkedMapOf("aecolor" to "Color Correction", "aetone" to "Color & Tone", "aeshake" to "Shakes", "aeblur" to "Blur & Glow", "aeglow" to "Glow & Lighting", "aedistort" to "Distort & Warp", "aestylize" to "Stylize")
 
         fun read(context: Context): EffectCatalog {
             val tag = currentLanguage(context).tag

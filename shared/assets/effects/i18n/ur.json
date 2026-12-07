@@ -19,7 +19,9 @@
   "aeshake": "جھٹکے",
   "aeblur": "دھندلاہٹ اور چمک",
   "aestylize": "انداز سازی",
-  "aedistort": "تحریف اور بگاڑ"
+  "aedistort": "تحریف اور بگاڑ",
+  "aeglow": "چمک اور روشنی",
+  "aetone": "رنگ اور ٹون"
  },
  "effects": {
   "advancedchromakey": {
@@ -10699,6 +10701,48 @@
       "آئینہ",
       "شفاف"
      ]
+    }
+   }
+  },
+  "sglint": {
+   "name": "S_Glint",
+   "description": "روشن ہائی لائٹس سے ستارہ چمک: حد روشنیاں چنتی ہے، لمبائی شعاعیں کھینچتی ہے، شعاعیں اور گردش ستارہ بناتے ہیں، شدت پیمانہ کرتی ہے اور قوس قزح ہر شعاع کو رنگتی ہے۔",
+   "params": {
+    "threshold": {
+     "label": "حد"
+    },
+    "rayLength": {
+     "label": "لمبائی"
+    },
+    "rayCount": {
+     "label": "شعاعیں"
+    },
+    "rotation": {
+     "label": "گردش"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "rainbow": {
+     "label": "قوس قزح"
+    }
+   }
+  },
+  "tritone": {
+   "name": "Tritone",
+   "description": "سہ رنگ ٹوننگ: سائے، درمیانی ٹون اور روشنی چمک کے مطابق پیلیٹ طے کرتے ہیں اور مقدار اصل کے ساتھ ملاتی ہے۔",
+   "params": {
+    "shadows": {
+     "label": "شیڈوز"
+    },
+    "midtones": {
+     "label": "مڈ ٹونز"
+    },
+    "highlights": {
+     "label": "ہائی لائٹس"
+    },
+    "amount": {
+     "label": "مقدار"
     }
    }
   }

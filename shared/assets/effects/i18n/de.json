@@ -19,7 +19,9 @@
   "aeshake": "Verwackeln",
   "aeblur": "Weichzeichnen & Leuchten",
   "aestylize": "Stilisieren",
-  "aedistort": "Verzerren & Verformen"
+  "aedistort": "Verzerren & Verformen",
+  "aeglow": "Leuchten & Licht",
+  "aetone": "Farbe & Ton"
  },
  "effects": {
   "advancedchromakey": {
@@ -10699,6 +10701,48 @@
       "Spiegeln",
       "Transparent"
      ]
+    }
+   }
+  },
+  "sglint": {
+   "name": "S_Glint",
+   "description": "Sternenglitzer aus hellen Lichtern: Schwellenwert wählt die Lichter, Länge zieht die Strahlen, Strahlen und Drehung ordnen den Stern, Intensität skaliert ihn und Regenbogen färbt jeden Strahl.",
+   "params": {
+    "threshold": {
+     "label": "Schwellenwert"
+    },
+    "rayLength": {
+     "label": "Länge"
+    },
+    "rayCount": {
+     "label": "Strahlen"
+    },
+    "rotation": {
+     "label": "Drehung"
+    },
+    "intensity": {
+     "label": "Intensität"
+    },
+    "rainbow": {
+     "label": "Regenbogen"
+    }
+   }
+  },
+  "tritone": {
+   "name": "Tritone",
+   "description": "Dreifarbige Tonung: Schatten, Mitteltöne und Lichter legen die Palette nach Helligkeit fest, Menge mischt mit dem Original.",
+   "params": {
+    "shadows": {
+     "label": "Schatten"
+    },
+    "midtones": {
+     "label": "Mitteltöne"
+    },
+    "highlights": {
+     "label": "Lichter"
+    },
+    "amount": {
+     "label": "Anteil"
     }
    }
   }

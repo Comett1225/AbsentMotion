@@ -19,7 +19,9 @@
   "aeshake": "シェイク",
   "aeblur": "ぼかしとグロー",
   "aestylize": "スタイル化",
-  "aedistort": "歪みとワープ"
+  "aedistort": "歪みとワープ",
+  "aeglow": "グローとライト",
+  "aetone": "カラーとトーン"
  },
  "effects": {
   "advancedchromakey": {
@@ -10699,6 +10701,48 @@
       "ミラー",
       "透明"
      ]
+    }
+   }
+  },
+  "sglint": {
+   "name": "S_Glint",
+   "description": "明るいハイライトから星のきらめき：しきい値が光を選び、長さが光線を伸ばし、光線と回転が星を作り、強さが拡大し、レインボーが各光線を着色します。",
+   "params": {
+    "threshold": {
+     "label": "しきい値"
+    },
+    "rayLength": {
+     "label": "長さ"
+    },
+    "rayCount": {
+     "label": "光線"
+    },
+    "rotation": {
+     "label": "回転"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "rainbow": {
+     "label": "レインボー"
+    }
+   }
+  },
+  "tritone": {
+   "name": "Tritone",
+   "description": "3色トーニング：シャドウ、ミッドトーン、ハイライトが輝度に応じてパレットを決め、量が元の映像と混合します。",
+   "params": {
+    "shadows": {
+     "label": "シャドウ"
+    },
+    "midtones": {
+     "label": "ミッドトーン"
+    },
+    "highlights": {
+     "label": "ハイライト"
+    },
+    "amount": {
+     "label": "量"
     }
    }
   }
