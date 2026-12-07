@@ -13,7 +13,8 @@
   "other": "其他",
   "procedural": "程序化",
   "repeat": "重複",
-  "text": "文字"
+  "text": "文字",
+  "ae": "After Effects"
  },
  "effects": {
   "advancedchromakey": {
@@ -10273,6 +10274,24 @@
     },
     "intensity": {
      "label": "Intensity"
+    }
+   }
+  },
+  "sshake": {
+   "name": "S_Shake",
+   "description": "Shakes the layer with random position and rotation, like Sapphire S_Shake.",
+   "params": {
+    "amplitude": {
+     "label": "Amplitude"
+    },
+    "frequency": {
+     "label": "Frequency"
+    },
+    "rotation": {
+     "label": "Rotation"
+    },
+    "seed": {
+     "label": "Seed"
     }
    }
   }

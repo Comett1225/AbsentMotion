@@ -240,5 +240,6 @@
  "drawingprogress",
  "stroketaper",
  "strokecolor",
- "lightsweep"
+ "lightsweep",
+ "sshake"
 ]

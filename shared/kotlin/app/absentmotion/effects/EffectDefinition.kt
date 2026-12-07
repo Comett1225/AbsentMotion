@@ -201,7 +201,7 @@ data class EffectDefinition(
 
         fun parse(json: JSONObject, openImage: ((String) -> InputStream)?): EffectDefinition {
             val category = json.getString("category")
-            require(category in EffectCatalog.Categories) { "${json.getString("id")}: unknown category $category" }
+            require(category in EffectCatalog.Categories || category == "ae") { "${json.getString("id")}: unknown category $category" }
             return parse(json, category, openImage)
         }
 

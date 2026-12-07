@@ -1,0 +1,46 @@
+{
+ "id": "sshake",
+ "name": "S_Shake",
+ "category": "ae",
+ "since": "5.5.5",
+ "description": "Shakes the layer like Sapphire's S_Shake: random position and rotation, keyframe the amplitude to build or stop a shake.",
+ "params": [
+  {
+   "id": "amplitude",
+   "label": "Amplitude",
+   "type": "float",
+   "default": 20,
+   "min": 0,
+   "max": 500,
+   "step": 0.1
+  },
+  {
+   "id": "frequency",
+   "label": "Frequency",
+   "type": "float",
+   "default": 6,
+   "min": 0,
+   "max": 30,
+   "step": 0.01
+  },
+  {
+   "id": "rotation",
+   "label": "Rotation",
+   "type": "angle",
+   "default": 5,
+   "min": 0,
+   "max": 180,
+   "step": 0.1
+  },
+  {
+   "id": "seed",
+   "label": "Seed",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 100,
+   "step": 0.01
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float amplitude;\nuniform float frequency;\nuniform float rotation;\nuniform float seed;\nfloat hash(float n) { return fract(sin(n * 127.1) * 43758.5453); }\nfloat noise(float x) {\n    float i = floor(x);\n    float f = fract(x);\n    f = f * f * (3.0 - 2.0 * f);\n    return mix(hash(i), hash(i + 1.0), f) * 2.0 - 1.0;\n}\nhalf4 main(float2 p) {\n    float tick = time * frequency;\n    float2 shake = float2(noise(tick + seed), noise(tick + seed + 31.7)) * amplitude;\n    float angle = radians(rotation) * noise(tick + seed + 57.3);\n    float2 q = p - size * 0.5;\n    float c = cos(angle);\n    float s = sin(angle);\n    q = float2(c * q.x - s * q.y, s * q.x + c * q.y) + size * 0.5;\n    return image.eval(q - shake);\n}\n"
+}

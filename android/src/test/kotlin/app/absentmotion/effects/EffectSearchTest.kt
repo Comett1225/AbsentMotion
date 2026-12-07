@@ -82,7 +82,7 @@ class EffectSearchTest {
         val names = Regex("""^ "([^"]+)": \[""", RegexOption.MULTILINE).findAll(text).map { it.groupValues[1] }.toList()
         assertEquals(names, EffectCatalog.Categories.values.toList())
         assertEquals(names, catalog.categories.take(names.size).map { it.second })
-        assertTrue(catalog.definitions.all { it.category in EffectCatalog.Categories && it.alsoIn.isEmpty() })
+        assertTrue(catalog.definitions.all { (it.category in EffectCatalog.Categories || it.category == "ae") && it.alsoIn.isEmpty() })
         val keys = EffectCatalog.Categories.entries.associate { (key, name) -> name to key }
         var count = 0
         for (name in names) {

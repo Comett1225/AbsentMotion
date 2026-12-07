@@ -23,7 +23,7 @@ class EffectPackTest {
         assertEquals("index.json and the effect files", files.sorted(), index.sorted())
         assertEquals("ids are unique", index.size, index.toSet().size)
         assertEquals("every listed effect parses", index, catalog.definitions.map { it.key })
-        assertTrue(catalog.definitions.all { it.id == "absent.${it.key}" && it.category in EffectCatalog.Categories })
+        assertTrue(catalog.definitions.all { it.id == "absent.${it.key}" && (it.category in EffectCatalog.Categories || it.category == "ae") })
     }
 
     @Test fun shadersDeclareTheContractAndOneUniformPerParam() {
@@ -178,10 +178,10 @@ class EffectPackTest {
         assertTrue(fresh.none { it in listOf("textpath", "puppet") })
         assertTrue(listOf("blur", "glow", "vhs", "oscillate", "timequant").none { it in fresh })
         assertEquals(File("../version.properties").readLines().first { it.startsWith("versionName=") }.removePrefix("versionName="), releases.last())
-        assertEquals(EffectCatalog.Categories.keys.toList() + "new" + "ai", catalog.categories.map { it.first })
+        assertEquals(EffectCatalog.Categories.keys.toList() + "new" + "ai" + "ae", catalog.categories.map { it.first })
         val old = EffectCatalog(catalog.definitions.map { d -> d.copy(since = null, shortcuts = d.shortcuts.map { it.copy(since = null) }) }, newest = catalog.newest)
         assertTrue(old.listed("new").isEmpty())
-        assertEquals(EffectCatalog.Categories.keys.toList() + "ai", old.categories.map { it.first })
+        assertEquals(EffectCatalog.Categories.keys.toList() + "ai" + "ae", old.categories.map { it.first })
     }
 
     @Test fun thumbnailsStaySmallAndMovingEffectsAnimate() {

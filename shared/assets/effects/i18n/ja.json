@@ -13,7 +13,8 @@
   "other": "その他",
   "procedural": "プロシージャル",
   "repeat": "繰り返し",
-  "text": "テキスト"
+  "text": "テキスト",
+  "ae": "After Effects"
  },
  "effects": {
   "advancedchromakey": {
@@ -10273,6 +10274,24 @@
     },
     "intensity": {
      "label": "Intensity"
+    }
+   }
+  },
+  "sshake": {
+   "name": "S_Shake",
+   "description": "Shakes the layer with random position and rotation, like Sapphire S_Shake.",
+   "params": {
+    "amplitude": {
+     "label": "Amplitude"
+    },
+    "frequency": {
+     "label": "Frequency"
+    },
+    "rotation": {
+     "label": "Rotation"
+    },
+    "seed": {
+     "label": "Seed"
     }
    }
   }

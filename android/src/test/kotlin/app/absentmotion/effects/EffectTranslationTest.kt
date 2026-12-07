@@ -50,7 +50,7 @@ class EffectTranslationTest {
                 for (preset in e.presets) need(t?.optJSONObject("presets")?.optString(preset.slug).orEmpty().isNotBlank(), "${e.key} preset ${preset.slug}")
             }
             val names = json.getJSONObject("categories")
-            for (key in EffectCatalog.Categories.keys + "new" + "ai") need(names.optString(key).isNotBlank(), "category $key")
+            for (key in EffectCatalog.Categories.keys + "new" + "ai" + "ae") need(names.optString(key).isNotBlank(), "category $key")
             assertTrue("${language.tag} misses ${missing.size} of $total effect texts ($hint): ${missing.take(20)}", missing.isEmpty())
             val local = EffectCatalog.parse(language.tag) { File(pack, it).inputStream() }
             assertEquals(shape(english), shape(local))
