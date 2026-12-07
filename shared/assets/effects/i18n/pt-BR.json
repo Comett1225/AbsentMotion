@@ -10908,6 +10908,60 @@
      "label": "Semente"
     }
    }
+  },
+  "saura": {
+   "name": "S_Aura",
+   "description": "Aura estilo sabre entre dois pontos: Largura do núcleo e Largura do brilho formam o feixe, Cor e Cor do brilho tingem núcleo e halo, Brilho e Cintilação o animam.",
+   "params": {
+    "start": {
+     "label": "Início"
+    },
+    "end": {
+     "label": "Fim"
+    },
+    "coreWidth": {
+     "label": "Largura do núcleo"
+    },
+    "glowWidth": {
+     "label": "Largura do brilho"
+    },
+    "color": {
+     "label": "Cor"
+    },
+    "glowColor": {
+     "label": "Cor do brilho"
+    },
+    "brightness": {
+     "label": "Brilho"
+    },
+    "flicker": {
+     "label": "Cintilação"
+    },
+    "seed": {
+     "label": "Semente"
+    }
+   }
+  },
+  "sgrid": {
+   "name": "S_Grid",
+   "description": "Grade procedural: Largura da célula e Altura da célula definem o espaçamento, Espessura as linhas, Cor e Opacidade as desenham sobre a camada.",
+   "params": {
+    "cellWidth": {
+     "label": "Largura da célula"
+    },
+    "cellHeight": {
+     "label": "Altura da célula"
+    },
+    "thickness": {
+     "label": "Espessura"
+    },
+    "color": {
+     "label": "Cor"
+    },
+    "opacity": {
+     "label": "Alfa"
+    }
+   }
   }
  }
 }

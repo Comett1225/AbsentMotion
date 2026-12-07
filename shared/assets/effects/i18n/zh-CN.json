@@ -10908,6 +10908,60 @@
      "label": "种子"
     }
    }
+  },
+  "saura": {
+   "name": "S_Aura",
+   "description": "两点之间的光剑风格光环：核心宽度和辉光宽度塑造光束，颜色和辉光颜色给核心与光晕上色，亮度和闪烁让它动起来。",
+   "params": {
+    "start": {
+     "label": "起点"
+    },
+    "end": {
+     "label": "终点"
+    },
+    "coreWidth": {
+     "label": "核心宽度"
+    },
+    "glowWidth": {
+     "label": "辉光宽度"
+    },
+    "color": {
+     "label": "颜色"
+    },
+    "glowColor": {
+     "label": "辉光颜色"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "flicker": {
+     "label": "闪烁"
+    },
+    "seed": {
+     "label": "种子"
+    }
+   }
+  },
+  "sgrid": {
+   "name": "S_Grid",
+   "description": "程序化网格：单元格宽度和单元格高度决定间距，粗细决定线条，颜色和不透明度把网格画在图层上。",
+   "params": {
+    "cellWidth": {
+     "label": "单元格宽度"
+    },
+    "cellHeight": {
+     "label": "单元格高度"
+    },
+    "thickness": {
+     "label": "粗细"
+    },
+    "color": {
+     "label": "颜色"
+    },
+    "opacity": {
+     "label": "透明度"
+    }
+   }
   }
  }
 }

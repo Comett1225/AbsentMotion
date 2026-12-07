@@ -10908,6 +10908,60 @@
      "label": "Benih"
     }
    }
+  },
+  "saura": {
+   "name": "S_Aura",
+   "description": "Aura gaya pedang antara dua titik: Lebar teras dan Lebar cahaya membentuk pancaran, Warna dan Warna cahaya mewarnakan teras dan halo, Kecerahan dan Kelip menggerakkannya.",
+   "params": {
+    "start": {
+     "label": "Mula"
+    },
+    "end": {
+     "label": "Tamat"
+    },
+    "coreWidth": {
+     "label": "Lebar teras"
+    },
+    "glowWidth": {
+     "label": "Lebar cahaya"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "glowColor": {
+     "label": "Warna cahaya"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "flicker": {
+     "label": "Kelip"
+    },
+    "seed": {
+     "label": "Benih"
+    }
+   }
+  },
+  "sgrid": {
+   "name": "S_Grid",
+   "description": "Grid prosedur: Lebar sel dan Tinggi sel menetapkan jarak, Ketebalan garisan, Warna dan Kelegapan melukisnya pada lapisan.",
+   "params": {
+    "cellWidth": {
+     "label": "Lebar sel"
+    },
+    "cellHeight": {
+     "label": "Tinggi sel"
+    },
+    "thickness": {
+     "label": "Ketebalan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "opacity": {
+     "label": "Alfa"
+    }
+   }
   }
  }
 }

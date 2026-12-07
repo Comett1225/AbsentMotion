@@ -10908,6 +10908,60 @@
      "label": "Seme"
     }
    }
+  },
+  "saura": {
+   "name": "S_Aura",
+   "description": "Aura in stile sciabola tra due punti: Larghezza nucleo e Larghezza bagliore formano il fascio, Colore e Colore bagliore tingono nucleo e alone, Luminosità e Sfarfallio lo animano.",
+   "params": {
+    "start": {
+     "label": "Inizio"
+    },
+    "end": {
+     "label": "Fine"
+    },
+    "coreWidth": {
+     "label": "Larghezza nucleo"
+    },
+    "glowWidth": {
+     "label": "Larghezza bagliore"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "glowColor": {
+     "label": "Colore bagliore"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "flicker": {
+     "label": "Sfarfallio"
+    },
+    "seed": {
+     "label": "Seme"
+    }
+   }
+  },
+  "sgrid": {
+   "name": "S_Grid",
+   "description": "Griglia procedurale: Larghezza cella e Altezza cella impostano la spaziatura, Spessore le linee, Colore e Opacità le disegnano sul livello.",
+   "params": {
+    "cellWidth": {
+     "label": "Larghezza cella"
+    },
+    "cellHeight": {
+     "label": "Altezza cella"
+    },
+    "thickness": {
+     "label": "Spessore"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "opacity": {
+     "label": "Alfa"
+    }
+   }
   }
  }
 }

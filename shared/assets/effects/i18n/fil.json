@@ -10908,6 +10908,60 @@
      "label": "Binhi"
     }
    }
+  },
+  "saura": {
+   "name": "S_Aura",
+   "description": "Aura na parang sable sa pagitan ng dalawang punto: hinuhubog ng Lapad ng core at Lapad ng glow ang sinag, kinukulayan ng Kulay at Kulay ng glow ang core at halo, ginagalaw ng Liwanag at Kislap.",
+   "params": {
+    "start": {
+     "label": "Simula"
+    },
+    "end": {
+     "label": "Wakas"
+    },
+    "coreWidth": {
+     "label": "Lapad ng core"
+    },
+    "glowWidth": {
+     "label": "Lapad ng glow"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "glowColor": {
+     "label": "Kulay ng glow"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "flicker": {
+     "label": "Kislap"
+    },
+    "seed": {
+     "label": "Binhi"
+    }
+   }
+  },
+  "sgrid": {
+   "name": "S_Grid",
+   "description": "Procedural na grid: itinatakda ng Lapad ng cell at Taas ng cell ang espasyo, Kapal ang mga linya, at iginuguhit ng Kulay at Opacity sa layer.",
+   "params": {
+    "cellWidth": {
+     "label": "Lapad ng cell"
+    },
+    "cellHeight": {
+     "label": "Taas ng cell"
+    },
+    "thickness": {
+     "label": "Kapal"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "opacity": {
+     "label": "Alpha"
+    }
+   }
   }
  }
 }

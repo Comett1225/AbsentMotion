@@ -1,0 +1,89 @@
+{
+ "id": "saura",
+ "name": "S_Aura",
+ "category": "ae",
+ "group": "aeglow",
+ "since": "5.5.5",
+ "description": "Saber-style aura between two points: Core Width and Glow Width shape the beam, Color and Glow Color tint core and halo, Brightness and Flicker animate it.",
+ "params": [
+  {
+   "id": "start",
+   "label": "Start",
+   "type": "point",
+   "default": [
+    0.2,
+    0.5
+   ]
+  },
+  {
+   "id": "end",
+   "label": "End",
+   "type": "point",
+   "default": [
+    0.8,
+    0.5
+   ]
+  },
+  {
+   "id": "coreWidth",
+   "label": "Core Width",
+   "type": "float",
+   "default": 3,
+   "min": 0.5,
+   "max": 40,
+   "step": 0.1,
+   "unit": "px"
+  },
+  {
+   "id": "glowWidth",
+   "label": "Glow Width",
+   "type": "float",
+   "default": 24,
+   "min": 1,
+   "max": 120,
+   "step": 0.1,
+   "unit": "px"
+  },
+  {
+   "id": "color",
+   "label": "Color",
+   "type": "color",
+   "default": "#ffffffff"
+  },
+  {
+   "id": "glowColor",
+   "label": "Glow Color",
+   "type": "color",
+   "default": "#ff4080ff"
+  },
+  {
+   "id": "brightness",
+   "label": "Brightness",
+   "type": "float",
+   "default": 1.5,
+   "min": 0,
+   "max": 5,
+   "step": 0.01
+  },
+  {
+   "id": "flicker",
+   "label": "Flicker",
+   "type": "float",
+   "default": 0.1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "seed",
+   "label": "Seed",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 100,
+   "step": 0.01
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float2 start;\nuniform float2 end;\nuniform float coreWidth;\nuniform float glowWidth;\nuniform float brightness;\nuniform float flicker;\nuniform float seed;\nlayout(color) uniform half4 color;\nlayout(color) uniform half4 glowColor;\nfloat hash(float n) { return fract(sin((n + seed * 41.0) * 127.1) * 43758.5453); }\nfloat noise(float x) {\n    float i = floor(x);\n    float f = fract(x);\n    f = f * f * (3.0 - 2.0 * f);\n    return mix(hash(i), hash(i + 1.0), f) * 2.0 - 1.0;\n}\nfloat segment(float2 p, float2 a, float2 b) {\n    float2 ab = b - a;\n    float t = clamp(dot(p - a, ab) / max(dot(ab, ab), 0.0001), 0.0, 1.0);\n    return length(p - (a + ab * t));\n}\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float d = segment(coord, start * size, end * size);\n    float pulse = 1.0 + flicker * 0.5 * noise(time * 8.0 + seed);\n    float core = 1.0 - smoothstep(0.0, max(coreWidth, 0.5), d);\n    float halo = exp(-d / max(glowWidth, 1.0)) * (1.0 - core);\n    float3 base = src.a > 0.0 ? float3(src.rgb) / float(src.a) : float3(0.0);\n    float3 lit = float3(color.rgb) * core * brightness * pulse + float3(glowColor.rgb) * halo * brightness * pulse;\n    float peak = max(lit.r, max(lit.g, lit.b));\n    half a = max(src.a, half(clamp(peak, 0.0, 1.0)));\n    return half4(half3(base + lit) * a, a);\n}\n"
+}

@@ -10908,6 +10908,60 @@
      "label": "Zaad"
     }
    }
+  },
+  "saura": {
+   "name": "S_Aura",
+   "description": "Saber-achtige aura tussen twee punten: Kernbreedte en Gloedbreedte vormen de straal, Kleur en Gloedkleur kleuren kern en halo, Helderheid en Flikkering bewegen hem.",
+   "params": {
+    "start": {
+     "label": "Start"
+    },
+    "end": {
+     "label": "Einde"
+    },
+    "coreWidth": {
+     "label": "Kernbreedte"
+    },
+    "glowWidth": {
+     "label": "Gloedbreedte"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "glowColor": {
+     "label": "Gloedkleur"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "flicker": {
+     "label": "Flikkering"
+    },
+    "seed": {
+     "label": "Zaad"
+    }
+   }
+  },
+  "sgrid": {
+   "name": "S_Grid",
+   "description": "Procedureel raster: Celbreedte en Celhoogte bepalen de afstand, Dikte de lijnen, Kleur en Doorzichtigheid tekenen ze over de laag.",
+   "params": {
+    "cellWidth": {
+     "label": "Celbreedte"
+    },
+    "cellHeight": {
+     "label": "Celhoogte"
+    },
+    "thickness": {
+     "label": "Dikte"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "opacity": {
+     "label": "Alfa"
+    }
+   }
   }
  }
 }

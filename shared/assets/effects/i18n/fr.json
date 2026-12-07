@@ -10908,6 +10908,60 @@
      "label": "Graine"
     }
    }
+  },
+  "saura": {
+   "name": "S_Aura",
+   "description": "Aura façon sabre entre deux points : Largeur du cœur et Largeur de l'éclat forment le faisceau, Couleur et Couleur de l'éclat teintent cœur et halo, Luminosité et Scintillement l'animent.",
+   "params": {
+    "start": {
+     "label": "Début"
+    },
+    "end": {
+     "label": "Fin"
+    },
+    "coreWidth": {
+     "label": "Largeur du cœur"
+    },
+    "glowWidth": {
+     "label": "Largeur de l'éclat"
+    },
+    "color": {
+     "label": "Couleur"
+    },
+    "glowColor": {
+     "label": "Couleur de l'éclat"
+    },
+    "brightness": {
+     "label": "Luminosité"
+    },
+    "flicker": {
+     "label": "Scintillement"
+    },
+    "seed": {
+     "label": "Graine"
+    }
+   }
+  },
+  "sgrid": {
+   "name": "S_Grid",
+   "description": "Grille procédurale : Largeur de cellule et Hauteur de cellule règlent l'espacement, Épaisseur les lignes, Couleur et Opacité les dessinent sur le calque.",
+   "params": {
+    "cellWidth": {
+     "label": "Largeur de cellule"
+    },
+    "cellHeight": {
+     "label": "Hauteur de cellule"
+    },
+    "thickness": {
+     "label": "Épaisseur"
+    },
+    "color": {
+     "label": "Couleur"
+    },
+    "opacity": {
+     "label": "Alpha"
+    }
+   }
   }
  }
 }

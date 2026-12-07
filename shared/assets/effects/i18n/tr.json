@@ -10908,6 +10908,60 @@
      "label": "Tohum"
     }
    }
+  },
+  "saura": {
+   "name": "S_Aura",
+   "description": "İki nokta arasında kılıç tarzı aura: Çekirdek genişliği ve Parlama genişliği ışını oluşturur, Renk ve Parlama rengi çekirdek ile haleyi renklendirir, Parlaklık ve Titreme hareket ettirir.",
+   "params": {
+    "start": {
+     "label": "Başlangıç"
+    },
+    "end": {
+     "label": "Bitiş"
+    },
+    "coreWidth": {
+     "label": "Çekirdek genişliği"
+    },
+    "glowWidth": {
+     "label": "Parlama genişliği"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "glowColor": {
+     "label": "Parlama rengi"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "flicker": {
+     "label": "Titreme"
+    },
+    "seed": {
+     "label": "Tohum"
+    }
+   }
+  },
+  "sgrid": {
+   "name": "S_Grid",
+   "description": "Prosedürel ızgara: Hücre genişliği ve Hücre yüksekliği aralığı, Kalınlık çizgileri belirler, Renk ve Opaklık katmanın üzerine çizer.",
+   "params": {
+    "cellWidth": {
+     "label": "Hücre genişliği"
+    },
+    "cellHeight": {
+     "label": "Hücre yüksekliği"
+    },
+    "thickness": {
+     "label": "Kalınlık"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "opacity": {
+     "label": "Alfa"
+    }
+   }
   }
  }
 }

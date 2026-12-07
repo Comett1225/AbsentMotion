@@ -10908,6 +10908,60 @@
      "label": "Semilla"
     }
    }
+  },
+  "saura": {
+   "name": "S_Aura",
+   "description": "Aura estilo sable entre dos puntos: Ancho del núcleo y Ancho del resplandor forman el haz, Color y Color del resplandor tiñen núcleo y halo, Brillo y Parpadeo lo animan.",
+   "params": {
+    "start": {
+     "label": "Inicio"
+    },
+    "end": {
+     "label": "Fin"
+    },
+    "coreWidth": {
+     "label": "Ancho del núcleo"
+    },
+    "glowWidth": {
+     "label": "Ancho del resplandor"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "glowColor": {
+     "label": "Color del resplandor"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "flicker": {
+     "label": "Parpadeo"
+    },
+    "seed": {
+     "label": "Semilla"
+    }
+   }
+  },
+  "sgrid": {
+   "name": "S_Grid",
+   "description": "Cuadrícula procedural: Ancho de celda y Alto de celda fijan el espaciado, Grosor las líneas, Color y Opacidad las dibujan sobre la capa.",
+   "params": {
+    "cellWidth": {
+     "label": "Ancho de celda"
+    },
+    "cellHeight": {
+     "label": "Alto de celda"
+    },
+    "thickness": {
+     "label": "Grosor"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "opacity": {
+     "label": "Alfa"
+    }
+   }
   }
  }
 }

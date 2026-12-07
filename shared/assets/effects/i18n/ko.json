@@ -10908,6 +10908,60 @@
      "label": "시드"
     }
    }
+  },
+  "saura": {
+   "name": "S_Aura",
+   "description": "두 점 사이의 세이버 스타일 오라: 코어 너비와 글로우 너비가 빛줄기를 만들고, 색상과 글로우 색상이 코어와 halo를 물들이며, 밝기와 깜박임이 움직입니다.",
+   "params": {
+    "start": {
+     "label": "시작"
+    },
+    "end": {
+     "label": "끝"
+    },
+    "coreWidth": {
+     "label": "코어 너비"
+    },
+    "glowWidth": {
+     "label": "글로우 너비"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "glowColor": {
+     "label": "글로우 색상"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "flicker": {
+     "label": "깜박임"
+    },
+    "seed": {
+     "label": "시드"
+    }
+   }
+  },
+  "sgrid": {
+   "name": "S_Grid",
+   "description": "절차적 그리드: 셀 너비와 셀 높이가 간격을 정하고, 두께가 선을, 색상과 불투명도가 레이어 위에 그립니다.",
+   "params": {
+    "cellWidth": {
+     "label": "셀 너비"
+    },
+    "cellHeight": {
+     "label": "셀 높이"
+    },
+    "thickness": {
+     "label": "두께"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "opacity": {
+     "label": "알파"
+    }
+   }
   }
  }
 }

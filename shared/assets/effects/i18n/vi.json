@@ -10908,6 +10908,60 @@
      "label": "Hạt giống"
     }
    }
+  },
+  "saura": {
+   "name": "S_Aura",
+   "description": "Hào quang kiểu kiếm giữa hai điểm: Độ rộng lõi và Độ rộng phát sáng tạo chùm, Màu và Màu phát sáng nhuộm lõi và quầng, Độ sáng và Nhấp nháy chuyển động.",
+   "params": {
+    "start": {
+     "label": "Bắt đầu"
+    },
+    "end": {
+     "label": "Kết thúc"
+    },
+    "coreWidth": {
+     "label": "Độ rộng lõi"
+    },
+    "glowWidth": {
+     "label": "Độ rộng phát sáng"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "glowColor": {
+     "label": "Màu phát sáng"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "flicker": {
+     "label": "Nhấp nháy"
+    },
+    "seed": {
+     "label": "Hạt giống"
+    }
+   }
+  },
+  "sgrid": {
+   "name": "S_Grid",
+   "description": "Lưới thủ tục: Độ rộng ô và Chiều cao ô đặt khoảng cách, Độ dày các đường, Màu và Độ mờ vẽ lên lớp.",
+   "params": {
+    "cellWidth": {
+     "label": "Độ rộng ô"
+    },
+    "cellHeight": {
+     "label": "Chiều cao ô"
+    },
+    "thickness": {
+     "label": "Độ dày"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "opacity": {
+     "label": "Alpha"
+    }
+   }
   }
  }
 }

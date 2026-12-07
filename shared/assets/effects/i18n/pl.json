@@ -10908,6 +10908,60 @@
      "label": "Ziarno"
     }
    }
+  },
+  "saura": {
+   "name": "S_Aura",
+   "description": "Aura w stylu miecza między dwoma punktami: Szerokość rdzenia i Szerokość poświaty tworzą wiązkę, Kolor i Kolor poświaty barwią rdzeń i aureolę, Jasność i Migotanie ją poruszają.",
+   "params": {
+    "start": {
+     "label": "Początek"
+    },
+    "end": {
+     "label": "Koniec"
+    },
+    "coreWidth": {
+     "label": "Szerokość rdzenia"
+    },
+    "glowWidth": {
+     "label": "Szerokość poświaty"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "glowColor": {
+     "label": "Kolor poświaty"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "flicker": {
+     "label": "Migotanie"
+    },
+    "seed": {
+     "label": "Ziarno"
+    }
+   }
+  },
+  "sgrid": {
+   "name": "S_Grid",
+   "description": "Proceduralna siatka: Szerokość komórki i Wysokość komórki ustalają odstęp, Grubość linie, Kolor i Krycie rysują je na warstwie.",
+   "params": {
+    "cellWidth": {
+     "label": "Szerokość komórki"
+    },
+    "cellHeight": {
+     "label": "Wysokość komórki"
+    },
+    "thickness": {
+     "label": "Grubość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "opacity": {
+     "label": "Alfa"
+    }
+   }
   }
  }
 }

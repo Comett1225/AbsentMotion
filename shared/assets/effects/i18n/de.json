@@ -10908,6 +10908,60 @@
      "label": "Startwert"
     }
    }
+  },
+  "saura": {
+   "name": "S_Aura",
+   "description": "Aura im Säbelstil zwischen zwei Punkten: Kernbreite und Leuchtenbreite formen den Strahl, Farbe und Leuchtenfarbe färben Kern und Hof, Helligkeit und Flackern bewegen ihn.",
+   "params": {
+    "start": {
+     "label": "Start"
+    },
+    "end": {
+     "label": "Ende"
+    },
+    "coreWidth": {
+     "label": "Kernbreite"
+    },
+    "glowWidth": {
+     "label": "Leuchtenbreite"
+    },
+    "color": {
+     "label": "Farbe"
+    },
+    "glowColor": {
+     "label": "Leuchtenfarbe"
+    },
+    "brightness": {
+     "label": "Helligkeit"
+    },
+    "flicker": {
+     "label": "Flackern"
+    },
+    "seed": {
+     "label": "Startwert"
+    }
+   }
+  },
+  "sgrid": {
+   "name": "S_Grid",
+   "description": "Prozedurales Gitter: Zellbreite und Zellhöhe bestimmen den Abstand, Dicke die Linien, Farbe und Deckkraft zeichnen sie über die Ebene.",
+   "params": {
+    "cellWidth": {
+     "label": "Zellbreite"
+    },
+    "cellHeight": {
+     "label": "Zellhöhe"
+    },
+    "thickness": {
+     "label": "Dicke"
+    },
+    "color": {
+     "label": "Farbe"
+    },
+    "opacity": {
+     "label": "Alpha"
+    }
+   }
   }
  }
 }

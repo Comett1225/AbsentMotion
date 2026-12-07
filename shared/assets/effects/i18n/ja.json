@@ -10908,6 +10908,60 @@
      "label": "シード"
     }
    }
+  },
+  "saura": {
+   "name": "S_Aura",
+   "description": "2点間のサーベル風オーラ：コア幅とグロー幅が光線を作り、色とグロー色がコアと halo を着色し、明るさとフリッカーが動かします。",
+   "params": {
+    "start": {
+     "label": "開始"
+    },
+    "end": {
+     "label": "終点"
+    },
+    "coreWidth": {
+     "label": "コア幅"
+    },
+    "glowWidth": {
+     "label": "グロー幅"
+    },
+    "color": {
+     "label": "色"
+    },
+    "glowColor": {
+     "label": "グロー色"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "flicker": {
+     "label": "フリッカー"
+    },
+    "seed": {
+     "label": "シード"
+    }
+   }
+  },
+  "sgrid": {
+   "name": "S_Grid",
+   "description": "プロシージャルグリッド：セル幅とセル高さが間隔を決め、太さが線を、色と不透明度がレイヤー上に描きます。",
+   "params": {
+    "cellWidth": {
+     "label": "セル幅"
+    },
+    "cellHeight": {
+     "label": "セル高さ"
+    },
+    "thickness": {
+     "label": "太さ"
+    },
+    "color": {
+     "label": "色"
+    },
+    "opacity": {
+     "label": "アルファ"
+    }
+   }
   }
  }
 }
