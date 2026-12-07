@@ -125,7 +125,7 @@ float lighting(V normal, V light, float intensity, float shading) {
     return std::clamp(1 - shading + shading * (0.25f + intensity * std::max(0.0f, dot(unit(normal), light))), 0.0f, 1.5f);
 }
 
-SkColor litSurface(SkColor c, const LightSet& lights, const PieceView& view, V normal, V position, float alpha, float light, float intensity,
+SkColor litSurface(SkColor c, const LightSet& lights, const PieceView& view, V normal, V position, float alpha, V light, float intensity,
                    float shading) {
     if (lights.count) return shadeWithLights(c, 0, lights, view, normal, position, alpha);
     return shade(c, lighting(normal, light, intensity, shading), alpha);
