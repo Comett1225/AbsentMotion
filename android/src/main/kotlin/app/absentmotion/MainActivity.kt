@@ -153,7 +153,8 @@ class MainActivity : ComponentActivity() {
     private val engineDelegate = lazy {
         EngineThread(background = Am.PreviewBg.toArgb(), context = applicationContext) { settings.openGl }.also { engine ->
             lifecycleScope.launch {
-                engine.fonts.revision.collect { settings.uiFont?.takeIf { FontName.parse(it).source == "imported" && engine.fonts.localFile(it) == null }?.let { settings.uiFont = null } }
+                val fonts = engine.fonts ?: return@launch
+                fonts.revision.collect { settings.uiFont?.takeIf { FontName.parse(it).source == "imported" && fonts.localFile(it) == null }?.let { settings.uiFont = null } }
             }
         }
     }
