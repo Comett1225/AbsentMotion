@@ -43,7 +43,6 @@ import app.absentmotion.media.boneProperty
 import app.absentmotion.model.Layer
 import app.absentmotion.model.PropRef
 import app.absentmotion.model.Pt
-import app.absentmotion.model.keyframes
 import app.absentmotion.model.posed
 import app.absentmotion.model.withoutPose
 import app.absentmotion.ui.adaptive.deskLayout
@@ -117,7 +116,7 @@ internal fun PosePanel(state: EditorState, layer: Layer, modifier: Modifier = Mo
             }
         }
         if (keyRef != null) AccentPill(stringResource(R.string.bone_dynamics), Modifier.fillMaxWidth().height(36.dp).padding(top = 4.dp),
-            enabled = layer.keyframes(keyRef).size >= 2, primary = false) { dynamics = true }
+            primary = false) { dynamics = true }
         AccentPill(stringResource(R.string.model_reset_pose), Modifier.fillMaxWidth().height(40.dp).padding(top = 4.dp), enabled = layer.posed, primary = false) {
             state.editSelected { it.withoutPose() }
         }

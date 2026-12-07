@@ -653,6 +653,17 @@ bool ParseLayer(const XmlNode& node, int fps, Layer* out) {
         if (c->name != "property") continue;
         l.props.push_back({StrAttr(*c, "name"), StrAttr(*c, "type"), ParseAnim(c.get())});
     }
+    if (l.kind == "model" && l.value("model.dynamics", 0, 0, 0) > 0.5f) {
+        const auto setting = [&](const char* name, float fallback, float low, float high) {
+            const float value = l.value(name, 0, 0, fallback);
+            return std::isfinite(value) ? std::clamp(value, low, high) : fallback;
+        };
+        l.liveBones = std::make_shared<const LiveBoneDynamics>(LiveBoneDynamics{
+            setting("model.dynamics.stiffness", 80.f, 5.f, 300.f),
+            setting("model.dynamics.damping", 8.f, 1.f, 40.f),
+            setting("model.dynamics.delay", 80.f, 0.f, 500.f),
+        });
+    }
     ParseSteps(&l);
     ParseStyle(*n, &l);
     return true;

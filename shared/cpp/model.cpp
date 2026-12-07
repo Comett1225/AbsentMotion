@@ -1,12 +1,11 @@
-﻿#include <algorithm>
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstdint>
 #include <cstdlib>
+#include <iterator>
 #include <map>
-#include <mutex>
 #include <type_traits>
-#include <unordered_map>
 
 #include "include/core/SkCanvas.h"
 #include "include/core/SkImage.h"
@@ -72,154 +71,215 @@ bool SetModelParts(Model* model, std::vector<int> parts, std::vector<int> ints, 
 
 namespace {
 
-std::vector<SkM44> BoneLocalsAt(const ModelSkin& s, const Layer& l, float t, bool* moved, std::vector<char>* keyedOut) {
+size_t BoneIndex(const ModelSkin& s, const std::string& name) {
+    const size_t count = s.ids.size();
+    if (name.size() < 8 || name.compare(0, 5, "bone.") != 0) return count;
+    const size_t dot = name.size() - 2;
+    if (name[dot] != '.' || name.back() < 'x' || name.back() > 'z') return count;
+    char* end = nullptr;
+    const long id = strtol(name.c_str() + 5, &end, 10);
+    if (end != name.c_str() + dot) return count;
+    return (size_t)(std::find(s.ids.begin(), s.ids.end(), (int)id) - s.ids.begin());
+}
+
+void SetTurn(SkV3& turn, char axis, float degrees) {
+    (axis == 'x' ? turn.x : axis == 'y' ? turn.y : turn.z) = degrees;
+}
+
+SkM44 BoneLocal(const ModelSkin& s, size_t b, const SkV3& r) {
+    SkM44 local = SkM44::ColMajor(&s.locals[b * 16]);
+    if (r.x != 0 || r.y != 0 || r.z != 0)
+        local = local * SkM44::Rotate({0, 0, 1}, r.z * kRadians) * SkM44::Rotate({0, 1, 0}, r.y * kRadians) * SkM44::Rotate({1, 0, 0}, r.x * kRadians);
+    return local;
+}
+
+std::vector<SkM44> ExactBoneWorlds(const ModelSkin& s, const Layer& l, float t, bool* moved) {
     const size_t count = s.parents.size();
     std::vector<SkV3> turn(count, SkV3{0, 0, 0});
-    std::vector<char> keyed(count, 0);
     for (const Property& p : l.props) {
-        if (p.name.size() < 8 || p.name.compare(0, 5, "bone.") != 0) continue;
-        const size_t dot = p.name.size() - 2;
-        const char axis = p.name.back();
-        if (p.name[dot] != '.' || axis < 'x' || axis > 'z') continue;
-        char* end = nullptr;
-        const long id = strtol(p.name.c_str() + 5, &end, 10);
-        if (end != p.name.c_str() + dot) continue;
-        const auto at = std::find(s.ids.begin(), s.ids.end(), (int)id);
-        if (at == s.ids.end()) continue;
-        const size_t index = (size_t)(at - s.ids.begin());
-        if (!p.anim.keys.empty()) keyed[index] = 1;
+        const size_t bone = BoneIndex(s, p.name);
+        if (bone == count) continue;
         const float degrees = p.anim.get(0, t, 0);
         if (!std::isfinite(degrees) || degrees == 0) continue;
-        SkV3& r = turn[index];
-        (axis == 'x' ? r.x : axis == 'y' ? r.y : r.z) = degrees;
+        SetTurn(turn[bone], p.name.back(), degrees);
         if (moved) *moved = true;
     }
-    if (keyedOut) *keyedOut = keyed;
-    std::vector<SkM44> locals(count);
+    std::vector<SkM44> worlds(count);
     for (size_t b = 0; b < count; b++) {
-        SkM44 local = SkM44::ColMajor(&s.locals[b * 16]);
-        const SkV3 r = turn[b];
-        if (r.x != 0 || r.y != 0 || r.z != 0)
-            local = local * SkM44::Rotate({0, 0, 1}, r.z * kRadians) * SkM44::Rotate({0, 1, 0}, r.y * kRadians) * SkM44::Rotate({1, 0, 0}, r.x * kRadians);
-        locals[b] = local;
+        const SkM44 local = BoneLocal(s, b, turn[b]);
+        worlds[b] = s.parents[b] >= 0 ? worlds[(size_t)s.parents[b]] * local : local;
     }
-    return locals;
-}
-
-std::vector<SkM44> ExactWorlds(const std::vector<SkM44>& locals, const ModelSkin& s) {
-    std::vector<SkM44> worlds(locals.size());
-    for (size_t b = 0; b < locals.size(); b++)
-        worlds[b] = s.parents[b] >= 0 ? worlds[(size_t)s.parents[b]] * locals[b] : locals[b];
     return worlds;
 }
 
-struct LiveDynamics {
-    bool enabled = false;
-    float stiffness = 80.f;
-    float damping = 8.f;
-    float delay = 0.08f;
+constexpr int kSpringHz = 120;
+constexpr float kSpringStep = 1.f / kSpringHz;
+constexpr double kSpringStepsPerMs = kSpringHz / 1000.0;
+constexpr int kMaxSpringSteps = 180 * kSpringHz;
+using Matrix = std::array<float, 16>;
+
+void NormalizeRotation(Matrix& m, const Matrix& target) {
+    const auto column = [](const Matrix& a, int i) { return SkV3{a[i], a[i + 1], a[i + 2]}; };
+    const SkV3 x = column(m, 0).normalize();
+    const SkV3 y = (column(m, 4) - x * x.dot(column(m, 4))).normalize();
+    const SkV3 z = x.cross(y);
+    if (!(z.dot(z) > 0.5f)) return;
+    const SkV3 tx = column(target, 0), ty = column(target, 4), tz = column(target, 8);
+    const SkV3 axes[] = {x * tx.length(), y * ty.length(), z * std::copysign(tz.length(), tx.cross(ty).dot(tz))};
+    for (int c = 0; c < 3; c++) {
+        m[c * 4] = axes[c].x;
+        m[c * 4 + 1] = axes[c].y;
+        m[c * 4 + 2] = axes[c].z;
+    }
+}
+
+struct BoneSpring {
+    Matrix value{}, velocity{};
+
+    SkM44 advance(const SkM44& targetWorld, const LiveBoneDynamics& settings) {
+        Matrix target;
+        targetWorld.getColMajor(target.data());
+        for (int i : {0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14}) {
+            velocity[i] += (settings.stiffness * (target[i] - value[i]) - settings.damping * velocity[i]) * kSpringStep;
+            value[i] += velocity[i] * kSpringStep;
+        }
+        if (value == target) return targetWorld;
+        Matrix pose = value;
+        NormalizeRotation(pose, target);
+        return SkM44::ColMajor(pose.data());
+    }
 };
 
-LiveDynamics liveDynamics(const Layer& l) {
-    LiveDynamics d;
-    const Property* on = l.prop("model.dynamics");
-    if (!on || on->anim.get(0, 0, 0) <= 0.5f) return d;
-    d.enabled = true;
-    if (const Property* p = l.prop("model.dynamics.stiffness")) d.stiffness = std::clamp(p->anim.get(0, 0, 80.f), 1.f, 300.f);
-    if (const Property* p = l.prop("model.dynamics.damping")) d.damping = std::clamp(p->anim.get(0, 0, 8.f), 1.f, 40.f);
-    if (const Property* p = l.prop("model.dynamics.delay")) d.delay = std::clamp(p->anim.get(0, 0, 80.f), 0.f, 500.f) / 1000.f;
-    return d;
-}
-
-void NormalizeRotation(std::array<float, 16>& m, const std::array<float, 16>& target) {
-    auto length = [](const float* v, int c) {
-        return std::sqrt(v[c * 4] * v[c * 4] + v[c * 4 + 1] * v[c * 4 + 1] + v[c * 4 + 2] * v[c * 4 + 2]);
-    };
-    const float tx = length(target.data(), 0), ty = length(target.data(), 1), tz = length(target.data(), 2);
-    auto scale = [&](int c, float len) {
-        const float now = length(m.data(), c);
-        if (now > 1e-6f) for (int i = 0; i < 3; i++) m[c * 4 + i] = m[c * 4 + i] / now * len;
-    };
-    scale(0, tx > 1e-6f ? tx : 1.f);
-    const float dot = m[0] * m[4] + m[1] * m[5] + m[2] * m[6];
-    for (int i = 0; i < 3; i++) m[4 + i] -= dot * m[i];
-    scale(1, ty > 1e-6f ? ty : 1.f);
-    m[8] = m[1] * m[6] - m[2] * m[5];
-    m[9] = m[2] * m[4] - m[0] * m[6];
-    m[10] = m[0] * m[5] - m[1] * m[4];
-    scale(2, tz > 1e-6f ? tz : 1.f);
-    m[15] = 1.f;
-}
+struct BoneTrack {
+    size_t property, bone;
+    char axis;
+};
 
 struct SpringState {
-    bool valid = false;
-    float lastT = 0.f;
-    float stiffness = 0.f, damping = 0.f, delay = 0.f;
-    std::vector<std::array<float, 16>> world;
-    std::vector<std::array<float, 16>> velocity;
+    std::weak_ptr<const LiveBoneDynamics> settings;
+    std::weak_ptr<const ModelSkin> skin;
+    int step = -1;
+    int historyWidth = 0, historyLength = 0;
+    double delaySteps = 0;
+    std::vector<BoneTrack> tracks;
+    std::vector<int> springIndex, historyIndex;
+    std::vector<BoneSpring> springs;
+    std::vector<SkV3> turns;
+    std::vector<SkM44> worlds, history;
+
+    void bind(const Layer& l, const std::shared_ptr<const ModelSkin>& s) {
+        settings = l.liveBones;
+        skin = s;
+        const size_t count = s->parents.size();
+        std::vector<bool> keyed(count), animated(count);
+        for (size_t i = 0; i < l.props.size(); i++) {
+            const Property& p = l.props[i];
+            const size_t bone = BoneIndex(*s, p.name);
+            if (bone == count) continue;
+            tracks.push_back({i, bone, p.name.back()});
+            if (!p.anim.keys.empty()) keyed[bone] = true;
+        }
+        delaySteps = l.liveBones->delayMs * kSpringStepsPerMs;
+        springIndex.assign(count, -1);
+        historyIndex.assign(count, -1);
+        for (size_t b = 0; b < count; b++) {
+            const int parent = s->parents[b];
+            const bool movingParent = parent >= 0 && animated[parent];
+            animated[b] = keyed[b] || movingParent;
+            if (!movingParent || keyed[b]) continue;
+            springIndex[b] = (int)springs.size();
+            springs.emplace_back();
+            if (delaySteps > 0 && historyIndex[parent] < 0) historyIndex[parent] = historyWidth++;
+        }
+        historyLength = (int)std::ceil(delaySteps) + 1;
+        history.resize((size_t)historyLength * historyWidth);
+        turns.resize(count);
+        worlds.resize(count);
+    }
+
+    void sampleTurns(const Layer& l, float t) {
+        std::fill(turns.begin(), turns.end(), SkV3{0, 0, 0});
+        for (const auto& [property, bone, axis] : tracks) {
+            const float degrees = l.props[property].anim.get(0, t, 0);
+            if (std::isfinite(degrees) && degrees != 0) SetTurn(turns[bone], axis, degrees);
+        }
+    }
+
+    SkM44& past(int tick, int bone) {
+        return history[(size_t)(tick % historyLength) * historyWidth + historyIndex[bone]];
+    }
+
+    SkM44 delayedParent(int parent) {
+        if (delaySteps == 0) return worlds[parent];
+        const double at = std::max(0.0, step - delaySteps);
+        const int before = (int)at;
+        const float fraction = (float)(at - before);
+        if (fraction == 0) return past(before, parent);
+        Matrix a, b;
+        past(before, parent).getColMajor(a.data());
+        past(before + 1, parent).getColMajor(b.data());
+        for (size_t i = 0; i < a.size(); i++) a[i] = std::lerp(a[i], b[i], fraction);
+        return SkM44::ColMajor(a.data());
+    }
+
+    void advance(const ModelSkin& s, const Layer& l, int tick, float t) {
+        step = tick;
+        sampleTurns(l, t);
+        for (size_t b = 0; b < worlds.size(); b++) {
+            const int parent = s.parents[b];
+            const int spring = springIndex[b];
+            const SkM44 local = BoneLocal(s, b, turns[b]);
+            if (tick > 0 && spring >= 0) {
+                worlds[b] = springs[spring].advance(delayedParent(parent) * local, *l.liveBones);
+            } else {
+                worlds[b] = parent >= 0 ? worlds[parent] * local : local;
+                if (spring >= 0) {
+                    worlds[b].getColMajor(springs[spring].value.data());
+                    springs[spring].velocity = {};
+                }
+            }
+            if (historyIndex[b] >= 0) past(tick, (int)b) = worlds[b];
+        }
+    }
 };
 
-std::mutex springLock;
-std::unordered_map<int64_t, SpringState> springs;
+std::vector<SkM44> BoneWorlds(const std::shared_ptr<const ModelSkin>& skin, const Layer& l, float t, double timeMs, bool* moved) {
+    const ModelSkin& s = *skin;
+    if (!l.liveBones) return ExactBoneWorlds(s, l, t, moved);
+    const double length = (double)l.endTime - l.startTime;
+    const double elapsed = l.steppedMs(timeMs) - l.startTime;
+    const double tick = elapsed * kSpringStepsPerMs;
+    if (!(length > 0 && tick >= 0 && tick <= kMaxSpringSteps)) return ExactBoneWorlds(s, l, t, moved);
 
-std::vector<SkM44> BoneWorlds(const ModelSkin& s, const Layer& l, float t, bool* moved) {
-    bool movedLocals = false;
-    std::vector<char> keyed;
-    const std::vector<SkM44> locals = BoneLocalsAt(s, l, t, &movedLocals, &keyed);
-    const LiveDynamics dynamics = liveDynamics(l);
-    const size_t count = locals.size();
-    std::vector<SkM44> worlds = ExactWorlds(locals, s);
-    if (!dynamics.enabled || count == 0) {
-        if (moved) *moved = movedLocals;
-        return worlds;
+    thread_local std::array<SpringState, 4> cache;
+    auto found = cache.end();
+    for (auto at = cache.begin(); at != cache.end(); ++at) {
+        if (at->settings.expired() || at->skin.expired()) *at = {};
+        else if (at->settings.lock() == l.liveBones && at->skin.lock() == skin) found = at;
     }
-    std::vector<std::array<float, 16>> target(count);
-    for (size_t b = 0; b < count; b++) worlds[b].getColMajor(target[b].data());
-    const int64_t key = l.id ? l.id : int64_t(reinterpret_cast<uintptr_t>(&l));
-    std::lock_guard<std::mutex> hold(springLock);
-    SpringState& state = springs[key];
-    const bool changed = !state.valid || state.world.size() != count || state.stiffness != dynamics.stiffness ||
-                         state.damping != dynamics.damping || state.delay != dynamics.delay;
-    if (changed || t < state.lastT || t - state.lastT > 0.5f) {
-        state.valid = true;
-        state.lastT = t;
-        state.stiffness = dynamics.stiffness;
-        state.damping = dynamics.damping;
-        state.delay = dynamics.delay;
-        state.world = target;
-        state.velocity.assign(count, {});
-        if (moved) *moved = true;
-        return worlds;
+    if (found == cache.end()) {
+        found = std::prev(cache.end());
+        *found = {};
+        found->bind(l, skin);
     }
-    const float dt = std::clamp(t - state.lastT, 0.f, 1.f / 15.f);
-    if (dt <= 1e-6f) {
-        if (moved) *moved = true;
-        return worlds;
-    }
-    const float stiffness = dynamics.stiffness / (1.f + dynamics.delay * 4.f);
-    for (size_t b = 0; b < count; b++) {
-        const SkM44 targetWorld = s.parents[b] >= 0 ? worlds[(size_t)s.parents[b]] * locals[b] : locals[b];
-        std::array<float, 16> target{};
-        targetWorld.getColMajor(target.data());
-        if (keyed[b]) {
-            state.world[b] = target;
-            state.velocity[b] = {};
-            worlds[b] = targetWorld;
-            continue;
-        }
-        std::array<float, 16>& current = state.world[b];
-        std::array<float, 16>& velocity = state.velocity[b];
-        for (int i = 0; i < 15; i++) {
-            velocity[i] += (stiffness * (target[i] - current[i]) - dynamics.damping * velocity[i]) * dt;
-            current[i] += velocity[i] * dt;
-        }
-        current[15] = 1.f;
-        NormalizeRotation(current, target);
-        worlds[b] = SkM44::ColMajor(current.data());
-    }
-    state.lastT = t;
+    std::rotate(cache.begin(), found, std::next(found));
+    SpringState& state = cache.front();
+    if (state.springs.empty()) return ExactBoneWorlds(s, l, t, moved);
+
+    const int target = (int)tick;
+    if (target < state.step) state.step = -1;
+    for (int step = state.step + 1; step <= target; step++)
+        state.advance(s, l, step, (float)(step / (kSpringStepsPerMs * length)));
     if (moved) *moved = true;
-    return worlds;
+    std::vector<SkM44> pose = state.worlds;
+    state.sampleTurns(l, t);
+    for (size_t b = 0; b < pose.size(); b++) {
+        if (state.springIndex[b] >= 0) continue;
+        const SkM44 local = BoneLocal(s, b, state.turns[b]);
+        const int parent = s.parents[b];
+        pose[b] = parent >= 0 ? pose[parent] * local : local;
+    }
+    return pose;
 }
 
 struct Shape {
@@ -228,12 +288,12 @@ struct Shape {
     const float* normals(const Model& m) const { return turned.empty() ? m.normals.data() : turned.data(); }
 };
 
-Shape Posed(const Model& m, const Layer& l, float t) {
+Shape Posed(const Model& m, const Layer& l, float t, double timeMs) {
     Shape shape;
     if (!m.skin) return shape;
     const ModelSkin& s = *m.skin;
     bool moved = false;
-    const std::vector<SkM44> worlds = BoneWorlds(s, l, t, &moved);
+    const std::vector<SkM44> worlds = BoneWorlds(m.skin, l, t, timeMs, &moved);
     if (!moved) return shape;
     std::vector<std::array<float, 16>> joints(s.jointBones.size());
     for (size_t j = 0; j < joints.size(); j++)
@@ -293,7 +353,7 @@ SkRect ModelBounds(const Layer& l, double timeMs) {
     if (found == Models().end() || !l.projected || !SeenPlacement(l, timeMs, &p)) return SkRect::MakeEmpty();
     const Model& m = *found->second;
     const SkM44 body = Body(l, p, timeMs);
-    const Shape shape = Posed(m, l, l.localTime(timeMs));
+    const Shape shape = Posed(m, l, l.localTime(timeMs), timeMs);
     const float* positions = shape.positions(m);
     float left = INFINITY, top = INFINITY, right = -INFINITY, bottom = -INFINITY;
     for (size_t v = 0; v + 2 < m.positions.size(); v += 3) {
@@ -317,7 +377,7 @@ std::vector<float> ModelJoints(const std::vector<Layer>& layers, const Layer& la
     if (!l.projected || !SeenPlacement(l, timeMs, &p)) return {};
     const ModelSkin& s = *found->second->skin;
     const SkM44 body = Body(l, p, timeMs) * s.normalise;
-    const std::vector<SkM44> worlds = BoneWorlds(s, l, l.localTime(timeMs), nullptr);
+    const std::vector<SkM44> worlds = BoneWorlds(found->second->skin, l, l.localTime(timeMs), timeMs, nullptr);
     std::vector<float> xy;
     xy.reserve(worlds.size() * 2);
     for (const SkM44& world : worlds) {
@@ -351,7 +411,7 @@ void DrawModel(SkCanvas* canvas, const Layer& l, double timeMs, float alpha, con
     const SkV3 light = SkV3{std::cos(angle), -std::sin(angle), -1.2f}.normalize();
     const float ambient = l.value("ambient", 0, t, 0.35f), intensity = l.value("intensity", 0, t, 1);
 
-    const Shape shape = Posed(m, l, t);
+    const Shape shape = Posed(m, l, t, timeMs);
     const float* vertexAt = shape.positions(m);
     const float* normalAt = shape.normals(m);
     std::vector<uint32_t> tints;
