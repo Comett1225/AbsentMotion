@@ -708,4 +708,22 @@ private fun paxPath(data: ByteArray): String? {
         position += length
     }
     return found
-}
+}
+
+private class Bounded(private val input: InputStream, private var left: Long) : InputStream() {
+    override fun read(): Int {
+        if (left <= 0) return -1
+        val value = input.read()
+        if (value >= 0) left--
+        return value
+    }
+
+    override fun read(b: ByteArray, off: Int, len: Int): Int {
+        if (left <= 0) return -1
+        val count = input.read(b, off, minOf(len.toLong(), left).toInt())
+        if (count > 0) left -= count
+        return count
+    }
+
+    fun finish() = skipFully(input, left).also { left = 0 }
+}

@@ -38,6 +38,9 @@ object DeskVideoDownloader : VideoFetcher {
     private val changes = MutableStateFlow(0)
     override val revision = changes.asStateFlow()
     private val busy = AtomicInteger()
+    private val thumbnailCache = android.util.LruCache<String, ImageBitmap>(16)
+    private val thumbnailMisses = android.util.LruCache<String, Long>(16)
+    private const val ThumbnailRetryMs = 5 * 60 * 1000L
 
     private val asset: String? = run {
         val arch = System.getProperty("os.arch").orEmpty().lowercase()
