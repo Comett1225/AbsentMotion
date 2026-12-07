@@ -223,6 +223,8 @@ value class Scene(val node: XmlNode) {
 
         fun parse(source: java.io.Reader) = Scene(XmlNode.parse(source).withoutAnyValueLinks().withoutStrayBlends().uniqueIds())
 
+        fun header(source: java.io.Reader) = Scene(XmlNode.parseRoot(source))
+
         fun parseForEngine(xml: String): Pair<Scene, String> = XmlNode.parse(xml).withoutAnyValueLinks().withoutStrayBlends().let { raw ->
             raw.uniqueIds().let { node -> Scene(node) to if (node === raw) xml else node.toXml() }
         }
