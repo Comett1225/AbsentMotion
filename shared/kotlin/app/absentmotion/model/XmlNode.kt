@@ -155,17 +155,26 @@ data class XmlNode(
                     for (i in 0 until count) put(parser.getAttributeName(i), parser.getAttributeValue(i))
                 }
             }
-            val children = ArrayList<XmlNode>()
-            val text = StringBuilder()
+            var children: ArrayList<XmlNode>? = null
+            var text: StringBuilder? = null
             while (true) {
                 when (parser.next()) {
-                    XmlPullParser.START_TAG -> children += read(parser, depth + 1, budget)
-                    XmlPullParser.TEXT -> text.append(parser.text)
+                    XmlPullParser.START_TAG -> {
+                        val child = read(parser, depth + 1, budget)
+                        (children ?: ArrayList<XmlNode>().also { children = it }).add(child)
+                    }
+                    XmlPullParser.TEXT -> {
+                        val chunk = parser.text
+                        if (chunk.isNotEmpty() && !(chunk.isBlank() && (chunk.indexOf('\n') >= 0 || chunk.indexOf('\t') >= 0))) {
+                            (text ?: StringBuilder().also { text = it }).append(chunk)
+                        }
+                    }
                     XmlPullParser.END_TAG -> break
                     XmlPullParser.END_DOCUMENT -> throw IllegalArgumentException(AppText.get(R.string.xml_err_unexpected_end, name))
                 }
             }
-            return if (children.isEmpty()) XmlNode(name, attrs, text = text.toString()) else XmlNode(name, attrs, children)
+            val childList = children
+            return if (childList == null) XmlNode(name, attrs, text = text?.toString() ?: "") else XmlNode(name, attrs, childList)
         }
 
         private fun escape(out: Appendable, s: String) {
