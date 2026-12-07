@@ -17,7 +17,11 @@ data class DisplayFacts(
 object DeskDetect {
     var forced = false
 
-    fun wanted(facts: DisplayFacts): Boolean = facts.dex || facts.samsung && (facts.deskMode || facts.otherDisplay)
+    fun wanted(facts: DisplayFacts, keyboardMouse: Boolean = false): Boolean =
+        facts.dex || facts.samsung && (facts.deskMode || facts.otherDisplay) || keyboardMouse
+
+    fun useDesk(facts: DisplayFacts, keyboardMouse: Boolean, roomy: Boolean): Boolean =
+        wanted(facts, keyboardMouse) && (keyboardMouse || roomy)
 
     fun roomy(widthDp: Int, heightDp: Int): Boolean = widthDp >= 820 && heightDp >= 560
 
@@ -39,6 +43,9 @@ object DeskDetect {
         if (Build.VERSION.SDK_INT >= 30) activity.display?.displayId ?: Display.DEFAULT_DISPLAY else activity.windowManager.defaultDisplay.displayId
 
     fun refresh(activity: Activity) {
-        DeskLayout.detected = forced || wanted(facts(activity)) && activity.resources.configuration.let { roomy(it.screenWidthDp, it.screenHeightDp) }
+        val facts = facts(activity)
+        val input = Peripherals.keyboard && Peripherals.mouse
+        val roomy = activity.resources.configuration.let { roomy(it.screenWidthDp, it.screenHeightDp) }
+        DeskLayout.detected = forced || useDesk(facts, input, roomy)
     }
 }

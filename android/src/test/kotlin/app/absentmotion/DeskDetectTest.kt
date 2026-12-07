@@ -67,6 +67,15 @@ class DeskDetectTest {
     }
 
     @Test
+    fun keyboardAndMouseUnlockDesktopLayoutOnAPhone() {
+        assertTrue(DeskDetect.useDesk(DisplayFacts(), keyboardMouse = true, roomy = false))
+        assertTrue(DeskDetect.useDesk(DisplayFacts(), keyboardMouse = true, roomy = true))
+        assertFalse(DeskDetect.useDesk(DisplayFacts(), keyboardMouse = false, roomy = false))
+        assertTrue(DeskDetect.useDesk(DisplayFacts(dex = true), keyboardMouse = false, roomy = true))
+        assertFalse(DeskDetect.useDesk(DisplayFacts(dex = true), keyboardMouse = false, roomy = false))
+    }
+
+    @Test
     fun manufacturerMatchIgnoresCase() {
         assertTrue(DeskDetect.samsung("samsung"))
         assertTrue(DeskDetect.samsung("Samsung"))
