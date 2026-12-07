@@ -10986,6 +10986,69 @@
      "label": "掃描"
     }
    }
+  },
+  "sinfinitezoom": {
+   "name": "S_InfiniteZoom",
+   "description": "對數極座標隧道縮放：圖層的環圈向中心流動，「扭轉」將它們捲成螺旋，「速度」決定節奏。",
+   "params": {
+    "speed": {
+     "label": "速度"
+    },
+    "twist": {
+     "label": "扭轉"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "ccpageturn": {
+   "name": "CC Page Turn",
+   "description": "像紙張一樣捲起圖層：「進度」移動摺線，「捲曲」設定捲筒寬度，「角度」傾斜摺線，「陰影」加深浮起感，「背面」為背面著色。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "curl": {
+     "label": "捲曲"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "shadow": {
+     "label": "陰影"
+    },
+    "backside": {
+     "label": "背面"
+    }
+   }
+  },
+  "sedgerays": {
+   "name": "S_EdgeRays",
+   "description": "把圖層邊緣變成光束：「閾值」挑選輪廓，「長度」拉長光束，「強度」與「顏色」設定強弱。",
+   "params": {
+    "reach": {
+     "label": "長度"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
   }
  }
 }

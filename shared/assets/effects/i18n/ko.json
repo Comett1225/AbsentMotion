@@ -10986,6 +10986,69 @@
      "label": "스윕"
     }
    }
+  },
+  "sinfinitezoom": {
+   "name": "S_InfiniteZoom",
+   "description": "로그 극좌표 터널 줌: 레이어의 고리가 중심으로 흐르고, «비틀기»가 나선으로 꼬며, «속도»가 빠르기를 정합니다.",
+   "params": {
+    "speed": {
+     "label": "속도"
+    },
+    "twist": {
+     "label": "비틀기"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "amount": {
+     "label": "양"
+    }
+   }
+  },
+  "ccpageturn": {
+   "name": "CC Page Turn",
+   "description": "레이어를 종이처럼 말아 줍니다. «진행»은 접힘을 옮기고, «말림»은 롤 너비를 정하며, «각도»는 기울이고, «그림자»는 들뜸을 깊게 하며, «뒷면»은 뒷면을 색칠합니다.",
+   "params": {
+    "progress": {
+     "label": "진행"
+    },
+    "curl": {
+     "label": "말림"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "shadow": {
+     "label": "그림자"
+    },
+    "backside": {
+     "label": "뒷면"
+    }
+   }
+  },
+  "sedgerays": {
+   "name": "S_EdgeRays",
+   "description": "레이어 가장자리를 빛줄기로 바꿉니다. «임계값»은 윤곽을 고르고, «길이»는 줄기를 늘리며, «강도»와 «색»은 세기를 정합니다.",
+   "params": {
+    "reach": {
+     "label": "길이"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "color": {
+     "label": "색"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "amount": {
+     "label": "양"
+    }
+   }
   }
  }
 }

@@ -10986,6 +10986,69 @@
      "label": "Sapuan"
     }
    }
+  },
+  "sinfinitezoom": {
+   "name": "S_InfiniteZoom",
+   "description": "Zoom terowongan log-polar: cincin lapisan mengalir ke tengah, «Putaran» memilinnya menjadi spiral dan «Kecepatan» mengatur tempo.",
+   "params": {
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "twist": {
+     "label": "Putaran"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "ccpageturn": {
+   "name": "CC Page Turn",
+   "description": "Menggulung lapisan seperti lembar kertas: «Kemajuan» menggeser lipatan, «Gulungan» mengatur lebar gulungan, «Sudut» memiringkannya, «Bayangan» memperdalam angkatan dan «Sisi belakang» mewarnai bagian belakang.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "curl": {
+     "label": "Gulungan"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "shadow": {
+     "label": "Bayangan"
+    },
+    "backside": {
+     "label": "Sisi belakang"
+    }
+   }
+  },
+  "sedgerays": {
+   "name": "S_EdgeRays",
+   "description": "Mengubah tepi lapisan menjadi berkas cahaya: «Ambang» memilih kontur, «Panjang» memanjangkan berkas, «Intensitas» dan «Warna» menentukan kekuatannya.",
+   "params": {
+    "reach": {
+     "label": "Panjang"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
   }
  }
 }

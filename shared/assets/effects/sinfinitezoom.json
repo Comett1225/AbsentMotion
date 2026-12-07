@@ -1,0 +1,46 @@
+{
+ "id": "sinfinitezoom",
+ "name": "S_InfiniteZoom",
+ "category": "ae",
+ "group": "aedistort",
+ "since": "5.5.5",
+ "description": "Log-polar tunnel zoom: the layer repeats in rings that flow toward the centre, with Twist spiralling the rings and Speed setting how fast they travel.",
+ "params": [
+  {
+   "id": "speed",
+   "label": "Speed",
+   "type": "float",
+   "default": 0.25,
+   "min": -2,
+   "max": 2,
+   "step": 0.01
+  },
+  {
+   "id": "twist",
+   "label": "Twist",
+   "type": "angle",
+   "default": 30,
+   "min": -360,
+   "max": 360,
+   "step": 1,
+   "unit": "\u00b0"
+  },
+  {
+   "id": "center",
+   "label": "Center",
+   "type": "point",
+   "default": [0.5, 0.5]
+  },
+  {
+   "id": "amount",
+   "label": "Amount",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float speed;\nuniform float twist;\nuniform float2 center;\nuniform float amount;\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float2 lo = screen.xy + 0.5;\n    float2 hi = screen.xy + screen.zw - 0.5;\n    float2 c = center * size;\n    float2 d = coord - c;\n    float r = max(length(d), 0.001);\n    float base = max(min(size.x, size.y) * 0.5, 1.0);\n    float rings = log2(r / base) + time * speed;\n    float ring = fract(rings);\n    float offset = radians(twist) * rings;\n    float cs = cos(offset);\n    float sn = sin(offset);\n    float2 dir = d / r;\n    float2 turned = float2(cs * dir.x - sn * dir.y, sn * dir.x + cs * dir.y);\n    float2 q = c + turned * base * exp(ring * 0.6931472);\n    half4 zoom = image.eval(clamp(q, lo, hi));\n    return mix(src, zoom, half(clamp(amount, 0.0, 1.0)));\n}\n"
+}

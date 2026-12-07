@@ -10986,6 +10986,69 @@
      "label": "Barrido"
     }
    }
+  },
+  "sinfinitezoom": {
+   "name": "S_InfiniteZoom",
+   "description": "Zoom de túnel log-polar: los anillos de la capa fluyen hacia el centro, «Torsión» los enrolla en espiral y «Velocidad» marca el ritmo.",
+   "params": {
+    "speed": {
+     "label": "Velocidad"
+    },
+    "twist": {
+     "label": "Torsión"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "amount": {
+     "label": "Cantidad"
+    }
+   }
+  },
+  "ccpageturn": {
+   "name": "CC Page Turn",
+   "description": "Enrolla la capa como una hoja: «Progreso» mueve el pliegue, «Curvatura» define el rollo, «Ángulo» lo inclina, «Sombra» profundiza el levantamiento y «Reverso» colorea la parte posterior.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "curl": {
+     "label": "Curvatura"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "shadow": {
+     "label": "Sombra"
+    },
+    "backside": {
+     "label": "Reverso"
+    }
+   }
+  },
+  "sedgerays": {
+   "name": "S_EdgeRays",
+   "description": "Convierte los bordes de la capa en haces de luz: «Umbral» elige los contornos, «Longitud» estira los haces y «Intensidad» y «Color» fijan su fuerza.",
+   "params": {
+    "reach": {
+     "label": "Longitud"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "amount": {
+     "label": "Cantidad"
+    }
+   }
   }
  }
 }

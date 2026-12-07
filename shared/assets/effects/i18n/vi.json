@@ -10986,6 +10986,69 @@
      "label": "Quét"
     }
    }
+  },
+  "sinfinitezoom": {
+   "name": "S_InfiniteZoom",
+   "description": "Thu phóng đường hầm log-polar: các vòng của lớp chảy về tâm, «Xoắn» cuộn chúng thành xoắn ốc và «Tốc độ» đặt nhịp.",
+   "params": {
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "twist": {
+     "label": "Xoắn"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "amount": {
+     "label": "Lượng"
+    }
+   }
+  },
+  "ccpageturn": {
+   "name": "CC Page Turn",
+   "description": "Cuộn lớp như tờ giấy: «Tiến độ» di chuyển nếp gấp, «Độ cuộn» đặt chiều rộng cuộn, «Góc» nghiêng nó, «Bóng» làm sâu độ nâng và «Mặt sau» tô màu mặt trái.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "curl": {
+     "label": "Độ cuộn"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "shadow": {
+     "label": "Bóng"
+    },
+    "backside": {
+     "label": "Mặt sau"
+    }
+   }
+  },
+  "sedgerays": {
+   "name": "S_EdgeRays",
+   "description": "Biến mép lớp thành tia sáng: «Ngưỡng» chọn đường viền, «Độ dài» kéo dài tia, «Cường độ» và «Màu» đặt độ mạnh.",
+   "params": {
+    "reach": {
+     "label": "Độ dài"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "amount": {
+     "label": "Lượng"
+    }
+   }
   }
  }
 }

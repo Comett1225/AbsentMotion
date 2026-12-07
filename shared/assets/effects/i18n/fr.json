@@ -10986,6 +10986,69 @@
      "label": "Balayage"
     }
    }
+  },
+  "sinfinitezoom": {
+   "name": "S_InfiniteZoom",
+   "description": "Zoom tunnel log-polaire : les anneaux du calque affluent vers le centre, « Torsion » les enroule en spirale et « Vitesse » règle le rythme.",
+   "params": {
+    "speed": {
+     "label": "Vitesse"
+    },
+    "twist": {
+     "label": "Torsion"
+    },
+    "center": {
+     "label": "Centre"
+    },
+    "amount": {
+     "label": "Quantité"
+    }
+   }
+  },
+  "ccpageturn": {
+   "name": "CC Page Turn",
+   "description": "Enroule le calque comme une feuille : « Progression » déplace le pli, « Enroulement » règle le rouleau, « Angle » l'incline, « Ombre » accentue le relief et « Verso » colore l'envers.",
+   "params": {
+    "progress": {
+     "label": "Progression"
+    },
+    "curl": {
+     "label": "Enroulement"
+    },
+    "angle": {
+     "label": "Angle"
+    },
+    "shadow": {
+     "label": "Ombre"
+    },
+    "backside": {
+     "label": "Verso"
+    }
+   }
+  },
+  "sedgerays": {
+   "name": "S_EdgeRays",
+   "description": "Transforme les bords du calque en rayons lumineux : « Seuil » choisit les contours, « Longueur » étire les faisceaux, « Intensité » et « Couleur » règlent leur force.",
+   "params": {
+    "reach": {
+     "label": "Longueur"
+    },
+    "intensity": {
+     "label": "Intensité"
+    },
+    "threshold": {
+     "label": "Seuil"
+    },
+    "color": {
+     "label": "Couleur"
+    },
+    "center": {
+     "label": "Centre"
+    },
+    "amount": {
+     "label": "Quantité"
+    }
+   }
   }
  }
 }

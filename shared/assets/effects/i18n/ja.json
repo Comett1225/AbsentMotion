@@ -10986,6 +10986,69 @@
      "label": "スイープ"
     }
    }
+  },
+  "sinfinitezoom": {
+   "name": "S_InfiniteZoom",
+   "description": "対数極座標のトンネルズーム：レイヤーの輪が中心へ流れ、「ツイスト」が螺旋状にねじり、「速度」が速さを決めます。",
+   "params": {
+    "speed": {
+     "label": "速度"
+    },
+    "twist": {
+     "label": "ツイスト"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "ccpageturn": {
+   "name": "CC Page Turn",
+   "description": "レイヤーを紙のように丸めます。「進行」で折り目を動かし、「カール」で巻き幅を決め、「角度」で傾け、「影」で浮きを深め、「裏面」で裏側を着色します。",
+   "params": {
+    "progress": {
+     "label": "進行"
+    },
+    "curl": {
+     "label": "カール"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "shadow": {
+     "label": "影"
+    },
+    "backside": {
+     "label": "裏面"
+    }
+   }
+  },
+  "sedgerays": {
+   "name": "S_EdgeRays",
+   "description": "レイヤーの縁を光の筋に変えます。「しきい値」で輪郭を選び、「長さ」で筋を伸ばし、「強度」と「色」で強さを決めます。",
+   "params": {
+    "reach": {
+     "label": "長さ"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "color": {
+     "label": "色"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
   }
  }
 }

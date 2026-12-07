@@ -10986,6 +10986,69 @@
      "label": "Durchlauf"
     }
    }
+  },
+  "sinfinitezoom": {
+   "name": "S_InfiniteZoom",
+   "description": "Log-polarer Tunnelzoom: Ringe der Ebene fließen zur Mitte, „Drehung“ spiralt sie, „Geschwindigkeit“ bestimmt das Tempo.",
+   "params": {
+    "speed": {
+     "label": "Geschwindigkeit"
+    },
+    "twist": {
+     "label": "Drehung"
+    },
+    "center": {
+     "label": "Mitte"
+    },
+    "amount": {
+     "label": "Stärke"
+    }
+   }
+  },
+  "ccpageturn": {
+   "name": "CC Page Turn",
+   "description": "Rollt die Ebene wie Papier: „Fortschritt“ bewegt die Falte, „Einrollung“ setzt die Rollbreite, „Winkel“ neigt sie, „Schatten“ vertieft die Anhebung, „Rückseite“ färbt die Kehrseite.",
+   "params": {
+    "progress": {
+     "label": "Fortschritt"
+    },
+    "curl": {
+     "label": "Einrollung"
+    },
+    "angle": {
+     "label": "Winkel"
+    },
+    "shadow": {
+     "label": "Schatten"
+    },
+    "backside": {
+     "label": "Rückseite"
+    }
+   }
+  },
+  "sedgerays": {
+   "name": "S_EdgeRays",
+   "description": "Macht Kanten der Ebene zu Lichtstrahlen: „Schwelle“ wählt die Konturen, „Länge“ zieht die Strahlen, „Intensität“ und „Farbe“ setzen ihre Stärke.",
+   "params": {
+    "reach": {
+     "label": "Länge"
+    },
+    "intensity": {
+     "label": "Intensität"
+    },
+    "threshold": {
+     "label": "Schwelle"
+    },
+    "color": {
+     "label": "Farbe"
+    },
+    "center": {
+     "label": "Mitte"
+    },
+    "amount": {
+     "label": "Stärke"
+    }
+   }
   }
  }
 }

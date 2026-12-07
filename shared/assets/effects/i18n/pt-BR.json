@@ -10986,6 +10986,69 @@
      "label": "Varredura"
     }
    }
+  },
+  "sinfinitezoom": {
+   "name": "S_InfiniteZoom",
+   "description": "Zoom de túnel log-polar: os anéis da camada fluem para o centro, «Torção» os enrola em espiral e «Velocidade» define o ritmo.",
+   "params": {
+    "speed": {
+     "label": "Velocidade"
+    },
+    "twist": {
+     "label": "Torção"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "amount": {
+     "label": "Quantidade"
+    }
+   }
+  },
+  "ccpageturn": {
+   "name": "CC Page Turn",
+   "description": "Enrola a camada como uma folha: «Progresso» move a dobra, «Enrolamento» define o rolo, «Ângulo» a inclina, «Sombra» aprofunda o relevo e «Verso» colore o avesso.",
+   "params": {
+    "progress": {
+     "label": "Progresso"
+    },
+    "curl": {
+     "label": "Enrolamento"
+    },
+    "angle": {
+     "label": "Ângulo"
+    },
+    "shadow": {
+     "label": "Sombra"
+    },
+    "backside": {
+     "label": "Verso"
+    }
+   }
+  },
+  "sedgerays": {
+   "name": "S_EdgeRays",
+   "description": "Transforma as bordas da camada em raios de luz: «Limiar» isola os contornos, «Comprimento» estica os feixes, «Intensidade» e «Cor» definem a força.",
+   "params": {
+    "reach": {
+     "label": "Comprimento"
+    },
+    "intensity": {
+     "label": "Intensidade"
+    },
+    "threshold": {
+     "label": "Limiar"
+    },
+    "color": {
+     "label": "Cor"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "amount": {
+     "label": "Quantidade"
+    }
+   }
   }
  }
 }

@@ -10986,6 +10986,69 @@
      "label": "扫描"
     }
    }
+  },
+  "sinfinitezoom": {
+   "name": "S_InfiniteZoom",
+   "description": "对数极坐标隧道缩放：图层的环圈向中心流动，「扭转」将它们卷成螺旋，「速度」决定节奏。",
+   "params": {
+    "speed": {
+     "label": "速度"
+    },
+    "twist": {
+     "label": "扭转"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "ccpageturn": {
+   "name": "CC Page Turn",
+   "description": "像纸张一样卷起图层：「进度」移动折线，「卷曲」设置卷筒宽度，「角度」倾斜折线，「阴影」加深浮起感，「背面」为背面着色。",
+   "params": {
+    "progress": {
+     "label": "进度"
+    },
+    "curl": {
+     "label": "卷曲"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "shadow": {
+     "label": "阴影"
+    },
+    "backside": {
+     "label": "背面"
+    }
+   }
+  },
+  "sedgerays": {
+   "name": "S_EdgeRays",
+   "description": "把图层边缘变成光束：「阈值」挑选轮廓，「长度」拉长光束，「强度」与「颜色」设置强弱。",
+   "params": {
+    "reach": {
+     "label": "长度"
+    },
+    "intensity": {
+     "label": "强度"
+    },
+    "threshold": {
+     "label": "阈值"
+    },
+    "color": {
+     "label": "颜色"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
   }
  }
 }

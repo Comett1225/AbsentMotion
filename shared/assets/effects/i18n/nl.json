@@ -10986,6 +10986,69 @@
      "label": "Veeg"
     }
    }
+  },
+  "sinfinitezoom": {
+   "name": "S_InfiniteZoom",
+   "description": "Log-polaire tunnelzoom: ringen van de laag stromen naar het midden, ‘Draaiing’ spiraalt ze en ‘Snelheid’ bepaalt het tempo.",
+   "params": {
+    "speed": {
+     "label": "Snelheid"
+    },
+    "twist": {
+     "label": "Draaiing"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "amount": {
+     "label": "Hoeveelheid"
+    }
+   }
+  },
+  "ccpageturn": {
+   "name": "CC Page Turn",
+   "description": "Kruit de laag als een vel papier: ‘Voortgang’ verplaatst de vouw, ‘Krul’ bepaalt de rolbreedte, ‘Hoek’ kantelt hem, ‘Schaduw’ verdiept de lichting en ‘Achterkant’ kleurt de keerzijde.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "curl": {
+     "label": "Krul"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "shadow": {
+     "label": "Schaduw"
+    },
+    "backside": {
+     "label": "Achterkant"
+    }
+   }
+  },
+  "sedgerays": {
+   "name": "S_EdgeRays",
+   "description": "Maakt van de randen van de laag lichtstralen: ‘Drempel’ kiest de contouren, ‘Lengte’ rekt de stralen, ‘Intensiteit’ en ‘Kleur’ bepalen hun kracht.",
+   "params": {
+    "reach": {
+     "label": "Lengte"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "amount": {
+     "label": "Hoeveelheid"
+    }
+   }
   }
  }
 }

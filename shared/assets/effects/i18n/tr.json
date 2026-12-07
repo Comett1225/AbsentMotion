@@ -10986,6 +10986,69 @@
      "label": "Tarama"
     }
    }
+  },
+  "sinfinitezoom": {
+   "name": "S_InfiniteZoom",
+   "description": "Log-polar tünel yakınlaştırma: katmanın halkaları merkeze akar, «Büküm» onları sarmalar, «Hız» tempoyu belirler.",
+   "params": {
+    "speed": {
+     "label": "Hız"
+    },
+    "twist": {
+     "label": "Büküm"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "amount": {
+     "label": "Miktar"
+    }
+   }
+  },
+  "ccpageturn": {
+   "name": "CC Page Turn",
+   "description": "Katmanı kâğıt gibi kıvırır: «İlerleme» katlamayı taşır, «Kıvrım» rulo genişliğini belirler, «Açı» onu eğer, «Gölge» kalkmayı derinleştirir, «Arka yüz» arkayı renklendirir.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "curl": {
+     "label": "Kıvrım"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "shadow": {
+     "label": "Gölge"
+    },
+    "backside": {
+     "label": "Arka yüz"
+    }
+   }
+  },
+  "sedgerays": {
+   "name": "S_EdgeRays",
+   "description": "Katmanın kenarlarını ışık huzmelerine çevirir: «Eşik» konturları seçer, «Uzunluk» huzmeleri uzatır, «Yoğunluk» ve «Renk» güçlerini belirler.",
+   "params": {
+    "reach": {
+     "label": "Uzunluk"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "amount": {
+     "label": "Miktar"
+    }
+   }
   }
  }
 }

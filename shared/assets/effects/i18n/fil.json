@@ -10986,6 +10986,69 @@
      "label": "Sweep"
     }
    }
+  },
+  "sinfinitezoom": {
+   "name": "S_InfiniteZoom",
+   "description": "Log-polar na tunnel zoom: dumadaloy ang mga singsing ng layer patungo sa gitna, iniiikot sila ng «Pagpilipit» at ang «Bilis» ang nagtatakda ng tiyempo.",
+   "params": {
+    "speed": {
+     "label": "Bilis"
+    },
+    "twist": {
+     "label": "Pagpilipit"
+    },
+    "center": {
+     "label": "Gitna"
+    },
+    "amount": {
+     "label": "Dami"
+    }
+   }
+  },
+  "ccpageturn": {
+   "name": "CC Page Turn",
+   "description": "Inilulukot ang layer na parang papel: ginagalaw ng «Pag-usad» ang tiklop, itinatakda ng «Kulot» ang lapad ng rolyo, inihihilis ito ng «Anggulo», pinapalalim ng «Anino» ang pag-angat at kinukulayan ng «Likod» ang likuran.",
+   "params": {
+    "progress": {
+     "label": "Pag-usad"
+    },
+    "curl": {
+     "label": "Kulot"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "shadow": {
+     "label": "Anino"
+    },
+    "backside": {
+     "label": "Likod"
+    }
+   }
+  },
+  "sedgerays": {
+   "name": "S_EdgeRays",
+   "description": "Ginagawang sinag ng liwanag ang mga gilid ng layer: pinipili ng «Hangganan» ang mga tabas, hinihila ng «Haba» ang mga sinag at itinatakda ng «Tindi» at «Kulay» ang lakas nila.",
+   "params": {
+    "reach": {
+     "label": "Haba"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "threshold": {
+     "label": "Hangganan"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "center": {
+     "label": "Gitna"
+    },
+    "amount": {
+     "label": "Dami"
+    }
+   }
   }
  }
 }

@@ -10986,6 +10986,69 @@
      "label": "Scorrimento"
     }
    }
+  },
+  "sinfinitezoom": {
+   "name": "S_InfiniteZoom",
+   "description": "Zoom tunnel log-polare: gli anelli del livello scorrono verso il centro, «Torsione» li avvolge a spirale e «Velocità» ne regola il ritmo.",
+   "params": {
+    "speed": {
+     "label": "Velocità"
+    },
+    "twist": {
+     "label": "Torsione"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "amount": {
+     "label": "Quantità"
+    }
+   }
+  },
+  "ccpageturn": {
+   "name": "CC Page Turn",
+   "description": "Arrotola il livello come un foglio: «Avanzamento» sposta la piega, «Arricciatura» imposta il rotolo, «Angolo» la inclina, «Ombra» accentua il rilievo e «Retro» colora il rovescio.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "curl": {
+     "label": "Arricciatura"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "shadow": {
+     "label": "Ombra"
+    },
+    "backside": {
+     "label": "Retro"
+    }
+   }
+  },
+  "sedgerays": {
+   "name": "S_EdgeRays",
+   "description": "Trasforma i bordi del livello in raggi di luce: «Soglia» isola i contorni, «Lunghezza» allunga i raggi, «Intensità» e «Colore» ne regolano la forza.",
+   "params": {
+    "reach": {
+     "label": "Lunghezza"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "amount": {
+     "label": "Quantità"
+    }
+   }
   }
  }
 }
