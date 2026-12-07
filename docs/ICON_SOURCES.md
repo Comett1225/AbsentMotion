@@ -10,8 +10,9 @@ third-party notices file is generated from it.
   under the MIT licence below, so both notices apply to them. The Licence column says "ISC and MIT (Feather)" for those.
 - **Tabler Icons** (https://tabler.io/icons, https://github.com/tabler/tabler-icons), MIT licence, version **3.31.0** (SVG files at
   `https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/<name>.svg`). Used the same way as the Lucide shapes.
-- **Simple Icons** (https://simpleicons.org, https://github.com/simple-icons/simple-icons), CC0-1.0: only the Discord logo, used
-  as Discord publishes it, to link to the project's Discord server.
+- **Simple Icons** (https://simpleicons.org, https://github.com/simple-icons/simple-icons), CC0-1.0: the Discord logo (used as
+  Discord publishes it, to link to the project's Discord server) and the website download-list platform logos (`android`,
+  `googlechrome`, `apple`, `linux`, `ios`).
 - **Material Symbols** (https://github.com/google/material-design-icons, Apache-2.0): none are used.
 - **Own drawing**: made for AbsentMotion from circles, lines, rectangles and arcs; Apache-2.0 like the rest of the code (GPL-3.0 in 5.0 to 5.4.6).
 - **Toji Motion logo** (`shared/assets/effect-packs/toji-motion.png`): the modder Toji Motion's own logo, shown only on the tile of
@@ -292,19 +293,20 @@ listing and the README; the macOS and Linux icons keep their own padded frame.
 
 ## Website
 
-The "All downloads" list on the website shows a small mark for each kind of device (`DEVICE_ICONS` in `tools/site_build.py`,
-inline SVG on a 24 unit grid in the text colour). Each one is an own drawing made for the site from rectangles, circles, lines
-and simple curves; none is copied or traced from a company's logo, and neither the Android robot nor Tux is used.
+The "All downloads" list on the website shows a platform logo for each entry (`DEVICE_ICONS` in `tools/site_build.py`, inline SVG
+on a 24 unit grid in the text colour), and the hero shows the Discord logo (`SHORT["discord"]` button). The Android robot is
+reproduced from work created and shared by Google (Creative Commons 3.0 Attribution License), the Linux penguin (Tux) is by
+Larry Ewing using GIMP, and trademark attributions for all shown brands appear in the website footer.
 
-| Mark | Entries | Source | Licence | What it shows |
-| --- | --- | --- | --- | --- |
-| `android` | Latest, Compatible | own drawing | Apache-2.0 (own) | a phone with a camera dot |
-| `android-go` | Compatible 32-bit | own drawing | Apache-2.0 (own) | the phone with the word "go" |
-| `chromebook` | Latest and Compatible, Intel or AMD | own drawing | Apache-2.0 (own) | a laptop with a ring, hub and three spokes on the screen |
-| `mac` | Mac, Apple silicon and Mac, Intel | own drawing | Apache-2.0 (own) | an apple with a leaf |
-| `windows` | Windows | own drawing | Apache-2.0 (own) | four squares |
-| `linux` | both Linux entries | own drawing | Apache-2.0 (own) | a penguin |
-| `ios` | iPhone and iPad | own drawing | Apache-2.0 (own) | a tablet and a phone |
+| Mark | Entries | Source | Upstream icon | Licence | URL | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| `android` | Latest, Compatible, Compatible 32-bit | Simple Icons | `android` | CC0-1.0 (Google CC BY 3.0 artwork) | https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/android.svg | - |
+| `chromebook` | Latest and Compatible, Intel or AMD | Simple Icons | `googlechrome` | CC0-1.0 | https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/googlechrome.svg | - |
+| `mac` | Mac, Apple silicon and Mac, Intel | Simple Icons | `apple` | CC0-1.0 | https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/apple.svg | - |
+| `windows` | Windows | own drawing | - | Apache-2.0 (own) | - | four-square grid representing the Windows logo |
+| `linux` | both Linux entries | Simple Icons | `linux` | CC0-1.0 (Tux by Larry Ewing using GIMP) | https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/linux.svg | - |
+| `ios` | iPhone and iPad | Simple Icons | `ios` | CC0-1.0 | https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/ios.svg | - |
+| `discord` | Join Discord button | Simple Icons | `discord` | CC0-1.0 | https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/discord.svg | - |
 
 ## Licence texts
 

@@ -121,6 +121,7 @@ figcaption{font-size:.9rem;color:var(--mid);margin-top:.4rem}
 .presets img{border-radius:.5rem;background:#000}
 .sw{display:inline-block;width:.9em;height:.9em;margin-right:.4em;border:1px solid var(--line);border-radius:3px;vertical-align:-.1em}
 footer{max-width:72rem;margin:0 auto;padding:1.5rem 1rem 3rem;color:var(--mid);font-size:.9rem;border-top:1px solid var(--line)}
+footer .legal{margin:.7rem 0 0;font-size:.8rem;line-height:1.5}
 body.app .wrap{padding:.6rem 1rem 2.5rem}
 body.app .top{position:static;padding:.5rem 1rem}
 body.app h1{font-size:1.7rem}
