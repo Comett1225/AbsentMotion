@@ -10141,6 +10141,39 @@
      ]
     }
    }
+  },
+  "lightsweep": {
+   "name": "Light Sweep",
+   "description": "Sweeps a soft band of light across the layer.",
+   "params": {
+    "angle": {
+     "label": "Angle"
+    },
+    "width": {
+     "label": "Width"
+    },
+    "softness": {
+     "label": "Softness"
+    },
+    "intensity": {
+     "label": "Intensity"
+    }
+   }
+  },
+  "cheapstars": {
+   "name": "Cheap Stars",
+   "description": "Adds a cheap layer of twinkling stars.",
+   "params": {
+    "density": {
+     "label": "Density"
+    },
+    "starSize": {
+     "label": "Size"
+    },
+    "brightness": {
+     "label": "Brightness"
+    }
+   }
   }
  }
 }

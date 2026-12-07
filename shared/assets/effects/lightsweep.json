@@ -2,7 +2,7 @@
  "id": "lightsweep",
  "name": "Light Sweep",
  "category": "drawing",
- "since": "5.5.3",
+ "since": "5.5.4",
  "description": "Sweeps a soft band of light across the layer. Animate Angle or Intensity for a moving highlight.",
  "params": [
   {
