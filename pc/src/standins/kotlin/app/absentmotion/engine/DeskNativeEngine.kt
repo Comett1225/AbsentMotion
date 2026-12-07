@@ -98,7 +98,7 @@ class NativeEngine(backend: Backend = Backend.GANESH, processor: Boolean = false
     }
 
     companion object {
-        fun ease(easing: String, us: FloatArray): FloatArray = FloatArray(us.size) { ease(easing, us[it]) }
+        fun ease(easing: String, us: FloatArray): FloatArray = if (easing.isEmpty()) us.copyOf() else DesktopNative.easeArray(easing, us)
         fun ease(easing: String, u: Float): Float = if (easing.isEmpty()) u else DesktopNative.ease(easing, u)
         fun blipTimes(text: String, speed: Float, pause: Float, every: Int): FloatArray = DesktopNative.blipTimes(text, speed, pause, every)
         fun captionCpuLevel(): Int = 0

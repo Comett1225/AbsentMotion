@@ -11,6 +11,7 @@ import app.absentmotion.i18n.txt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import org.jetbrains.skia.makeFromFileName
 import java.io.File
 import kotlin.math.abs
 
@@ -167,24 +168,29 @@ internal fun pictureExpectationFor(kind: ExportKind, scene: app.absentmotion.mod
 suspend fun verifyPicture(context: Context, uri: Uri, expect: PictureExpectation): Verification = withContext(Dispatchers.IO) {
     val start = SystemClock.elapsedRealtime()
     try {
-        val bytes = uri.toFile()?.readBytes() ?: throw java.io.FileNotFoundException(uri.toString())
-        val codec = runCatching { org.jetbrains.skia.Codec.makeFromData(org.jetbrains.skia.Data.makeFromBytes(bytes)) }.getOrNull()
-        val problems = ArrayList<UiText>()
-        var durationUs = 0L
-        if (codec == null) problems += txt(R.string.export_verify_picture)
-        else codec.use {
-            if (it.width != expect.width || it.height != expect.height) problems += txt(R.string.export_verify_size, "${it.width}x${it.height}", "${expect.width}x${expect.height}")
-            if (expect.animated) {
-                val frames = it.framesInfo
-                durationUs = frames.sumOf { f -> f.duration.toLong() } * 1000
-                if (frames.any { f -> !f.isFullyReceived }) problems += txt(R.string.export_verify_picture)
-                if (frames.size != expect.frames) problems += txt(R.string.export_verify_frames, frames.size.toString(), expect.frames.toString())
-                if (abs(durationUs - expect.durationUs) > expect.frameUs + 10_000) {
-                    problems += txt(R.string.export_verify_duration, "%.3f".format(java.util.Locale.ROOT, durationUs / 1e6), "%.3f".format(java.util.Locale.ROOT, expect.durationUs / 1e6))
+        val file = uri.toFile() ?: throw java.io.FileNotFoundException(uri.toString())
+        val data = org.jetbrains.skia.Data.makeFromFileName(file.path) ?: throw java.io.FileNotFoundException(uri.toString())
+        try {
+            val codec = runCatching { org.jetbrains.skia.Codec.makeFromData(data) }.getOrNull()
+            val problems = ArrayList<UiText>()
+            var durationUs = 0L
+            if (codec == null) problems += txt(R.string.export_verify_picture)
+            else codec.use {
+                if (it.width != expect.width || it.height != expect.height) problems += txt(R.string.export_verify_size, "${it.width}x${it.height}", "${expect.width}x${expect.height}")
+                if (expect.animated) {
+                    val frames = it.framesInfo
+                    durationUs = frames.sumOf { f -> f.duration.toLong() } * 1000
+                    if (frames.any { f -> !f.isFullyReceived }) problems += txt(R.string.export_verify_picture)
+                    if (frames.size != expect.frames) problems += txt(R.string.export_verify_frames, frames.size.toString(), expect.frames.toString())
+                    if (abs(durationUs - expect.durationUs) > expect.frameUs + 10_000) {
+                        problems += txt(R.string.export_verify_duration, "%.3f".format(java.util.Locale.ROOT, durationUs / 1e6), "%.3f".format(java.util.Locale.ROOT, expect.durationUs / 1e6))
+                    }
                 }
             }
+            Verification(problems, durationUs, codec != null, null, SystemClock.elapsedRealtime() - start)
+        } finally {
+            data.close()
         }
-        Verification(problems, durationUs, codec != null, null, SystemClock.elapsedRealtime() - start)
     } catch (e: Exception) {
         Verification(listOf(txt(R.string.export_verify_unreadable, e.message ?: e.javaClass.simpleName)), 0, null, null, SystemClock.elapsedRealtime() - start)
     } catch (e: OutOfMemoryError) {

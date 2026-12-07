@@ -6,6 +6,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <map>
+#include <memory>
 #include <mutex>
 #include <set>
 #include <string>
@@ -2322,19 +2323,24 @@ void DrawContentIcon(SkCanvas* canvas, const Layer& layer, const MediaPictures& 
 
 
 static std::mutex gOrientedLock;
-static std::set<std::string> gOrientedIds;
+static std::atomic<std::shared_ptr<const std::set<std::string>>> gOrientedIds;
 
 void NoteOrientedEffect(const std::string& id, bool oriented) {
     std::lock_guard<std::mutex> hold(gOrientedLock);
-    if (oriented) gOrientedIds.insert(id);
-    else gOrientedIds.erase(id);
+    const auto current = gOrientedIds.load(std::memory_order_acquire);
+    const bool has = current && current->count(id) != 0;
+    if (has == oriented) return;
+    auto next = std::make_shared<std::set<std::string>>(current ? *current : std::set<std::string>{});
+    if (oriented) next->insert(id);
+    else next->erase(id);
+    gOrientedIds.store(std::move(next), std::memory_order_release);
 }
 
 static void FaceForward(std::vector<Layer>* seen) {
-    std::lock_guard<std::mutex> hold(gOrientedLock);
-    if (gOrientedIds.empty()) return;
+    const auto ids = gOrientedIds.load(std::memory_order_acquire);
+    if (!ids || ids->empty()) return;
     for (Layer& l : *seen) {
-        if (l.projected && std::any_of(l.effects.begin(), l.effects.end(), [](const LayerEffect& e) { return !e.hidden && gOrientedIds.count(e.id); })) {
+        if (l.projected && std::any_of(l.effects.begin(), l.effects.end(), [&](const LayerEffect& e) { return !e.hidden && ids->count(e.id); })) {
             l.projected = false;
         }
     }

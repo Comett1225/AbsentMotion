@@ -8,6 +8,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import app.absentmotion.ui.editor.panels.ThinSlider
@@ -66,8 +68,6 @@ import app.absentmotion.editor.toggleMaskBrush
 import app.absentmotion.editor.drawOnLayer
 import app.absentmotion.model.maskable
 import app.absentmotion.ui.theme.presence
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.graphics.graphicsLayer
 import app.absentmotion.ui.theme.Am
 import app.absentmotion.ui.theme.enterFade
@@ -318,7 +318,7 @@ private fun FreehandOverlay(state: EditorState, mode: FreehandMode, modifier: Mo
     val edgesNow by rememberUpdatedState(edges)
     val highlight = Am.Accent.copy(alpha = 0.75f).toArgb()
     DisposableEffect(Unit) { onDispose { DrawingKeys.space = false } }
-    Canvas(
+    Box(
         modifier.onSizeChanged { size = it }
             .canvasNavigation(state, frame) { fingers -> if (fingers == 2 && state.canUndo) state.undo() else if (fingers == 3 && state.canRedo) state.redo() }
             .then(if (deskLayout) Modifier.pointerHoverIcon(if (DrawingKeys.space) PointerIcon.Hand else PointerIcon.Crosshair) else Modifier)
@@ -481,34 +481,37 @@ private fun FreehandOverlay(state: EditorState, mode: FreehandMode, modifier: Mo
                 }
             },
     ) {
-        for (stroke in strokes) {
-            stroke.version
-            for (i in stroke.doomed) {
-                val gone = stroke.existing.getOrNull(i) ?: continue
-                val (path, filled) = strokeShape(gone.points, gone.tool, gone.width, gone.look)
-                drawLiveStroke(path, filled, highlight, gone.width, 1f, stroke.toScreen, false)
+        Canvas(Modifier.fillMaxSize()) {
+            for (stroke in strokes) {
+                stroke.version
+                for (i in stroke.doomed) {
+                    val gone = stroke.existing.getOrNull(i) ?: continue
+                    val (path, filled) = strokeShape(gone.points, gone.tool, gone.width, gone.look)
+                    drawLiveStroke(path, filled, highlight, gone.width, 1f, stroke.toScreen, false)
+                }
+                val (path, filled) = strokeShape(stroke.points, stroke.tool, stroke.width, stroke.look)
+                drawLiveStroke(path, filled, stroke.shown, stroke.width, stroke.opacity * (stroke.look?.coverage ?: 1f), stroke.toScreen, stroke.tool == DrawTool.Eraser, softness(stroke.hardness, stroke.width))
             }
-            val (path, filled) = strokeShape(stroke.points, stroke.tool, stroke.width, stroke.look)
-            drawLiveStroke(path, filled, stroke.shown, stroke.width, stroke.opacity * (stroke.look?.coverage ?: 1f), stroke.toScreen, stroke.tool == DrawTool.Eraser, softness(stroke.hardness, stroke.width))
+            for (smart in smartStrokes) {
+                val loops = smart.outline
+                val path = app.absentmotion.platform.DrawPath()
+                if (loops.isEmpty()) {
+                    val (trail, filled) = strokeShape(smart.trail, DrawTool.Pen, smart.width)
+                    drawLiveStroke(trail, filled, smart.shown, smart.width, 0.5f, smart.toScreen, smart.restore)
+                    continue
+                }
+                for (loop in loops) {
+                    path.moveTo(loop[0].x, loop[0].y)
+                    for (i in 1 until loop.size) path.lineTo(loop[i].x, loop[i].y)
+                    path.close()
+                }
+                drawLiveStroke(path, true, smart.shown, smart.width, 1f, smart.toScreen, smart.restore, softness(smart.hardness, smart.width))
+            }
+            picking?.let { drawLoupe(it) }
         }
-        for (smart in smartStrokes) {
-            val loops = smart.outline
-            val path = app.absentmotion.platform.DrawPath()
-            if (loops.isEmpty()) {
-                val (trail, filled) = strokeShape(smart.trail, DrawTool.Pen, smart.width)
-                drawLiveStroke(trail, filled, smart.shown, smart.width, 0.5f, smart.toScreen, smart.restore)
-                continue
-            }
-            for (loop in loops) {
-                path.moveTo(loop[0].x, loop[0].y)
-                for (i in 1 until loop.size) path.lineTo(loop[i].x, loop[i].y)
-                path.close()
-            }
-            drawLiveStroke(path, true, smart.shown, smart.width, 1f, smart.toScreen, smart.restore, softness(smart.hardness, smart.width))
-        }
-        picking?.let { drawLoupe(it) }
-        val at = cursor
-        if (at != null && picking == null && !DrawingKeys.space && mode.tool != DrawTool.Fill) {
+        Canvas(Modifier.fillMaxSize()) {
+            val at = cursor ?: return@Canvas
+            if (picking != null || DrawingKeys.space || mode.tool == DrawTool.Fill) return@Canvas
             val m = mode.screenMatrix(state.scene, state.timeMs)
             val v = floatArrayOf(1f, 0f, 0f, 1f).also { m?.mapVectors(it) }
             val r = mode.width / (m?.let(mode::layerUnit) ?: 1f) / 2 * frame().first * sqrt(abs(v[0] * v[3] - v[1] * v[2]))
@@ -622,8 +625,9 @@ private fun DrawingTopRow(state: EditorState, mode: FreehandMode, modifier: Modi
 private fun LayersPopup(state: EditorState, mode: FreehandMode, onDismiss: () -> Unit) {
     val layers = state.scene.layers
     MenuPopup(DropOrRise, onDismiss, origin = androidx.compose.ui.graphics.TransformOrigin(0f, 1f)) {
-        Column(Modifier.heightIn(max = 320.dp).verticalScroll(rememberScrollState())) {
-            for (index in layers.indices.reversed()) {
+        LazyColumn(Modifier.heightIn(max = 320.dp)) {
+            items(count = layers.size, key = { layers[layers.lastIndex - it].id }) { row ->
+                val index = layers.lastIndex - row
                 val layer = layers[index]
                 val current = layer.id == mode.layerId
                 val usable = layer.maskable

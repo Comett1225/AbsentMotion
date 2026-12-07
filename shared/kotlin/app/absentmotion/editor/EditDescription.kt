@@ -39,7 +39,9 @@ fun summarizeEdit(before: Scene, after: Scene, effectName: (String) -> String? =
         val areas = changed.map { area(it.old, it.new) }.distinct()
         val audio = areas.singleOrNull() == R.string.history_audio_effects
         val fx = if (audio || areas.singleOrNull() == R.string.history_effects) changed.map { fxEdit(it.old, it.new, audio) } else null
-        val keyframed = changed.singleOrNull()?.takeIf { fx == null }?.let { keyframeVerb(it.old.node, it.new.node) }
+        val single = changed.singleOrNull()?.takeIf { fx == null }
+        val frames = single?.takeIf { it.old.node.attrs == it.new.node.attrs }?.let { keyframeLists(it.old.node, it.new.node) }
+        val keyframed = single?.let { keyframeVerb(it.old.node, it.new.node, frames) }
         val text = when {
             keyframed != null -> txt(keyframed)
             areas.size == 1 -> fx?.let { fxText(it, audio, effectName) } ?: txt(areas.single())
@@ -47,7 +49,7 @@ fun summarizeEdit(before: Scene, after: Scene, effectName: (String) -> String? =
             else -> txt(R.string.history_edit_layers)
         }
         val first = changed.first()
-        return EditSummary(text, spotOf(first, area(first.old, first.new), fx?.first(), audio, undone))
+        return EditSummary(text, spotOf(first, area(first.old, first.new), fx?.first(), audio, undone, frames))
     }
     return when {
         diff.reorders > 0 -> EditSummary(txt(R.string.history_reorder), diff.moved?.let { EditSpot(it.path, it.layer.id) })
@@ -177,27 +179,34 @@ private fun fxText(edits: List<FxEdit?>, audio: Boolean, effectName: (String) ->
     return txt(if (verb == 0) R.string.library_text_value else verb, joined)
 }
 
-private fun spotOf(change: Changed, @StringRes area: Int, fx: FxEdit?, audio: Boolean, undone: Boolean): EditSpot? {
+private fun spotOf(change: Changed, @StringRes area: Int, fx: FxEdit?, audio: Boolean, undone: Boolean, frames: KeyframeLists?): EditSpot? {
     val now = if (undone) change.old else change.new
-    val key = { if (area == R.string.history_timing) null else changedKey(change.old.node, change.new.node, undone) }
+    val key = { if (area == R.string.history_timing) null else changedKey(frames ?: keyframeLists(change.old.node, change.new.node), undone) }
     if (fx == null) return EditSpot(change.path, now.id, area, keyT = key())
     val index = (if (undone) fx.before else fx.after).firstOrNull() ?: return null
     val node = (if (audio) now.audioEffects.map { it.node } else now.effects)[index]
     return EditSpot(change.path, now.id, area, index, fxType(node, audio), if (fx.verb == 0) key() else null)
 }
 
-private fun changedKey(old: XmlNode, new: XmlNode, undone: Boolean): Float? {
+private class KeyframeLists(val was: List<Pair<String, XmlNode>>, val now: List<Pair<String, XmlNode>>)
+
+private fun keyframeLists(old: XmlNode, new: XmlNode): KeyframeLists {
     val was = ArrayList<Pair<String, XmlNode>>().also { keys(old, "", it) }
     val now = ArrayList<Pair<String, XmlNode>>().also { keys(new, "", it) }
-    val (here, there) = if (undone) was to now else now to was
+    return KeyframeLists(was, now)
+}
+
+private fun changedKey(frames: KeyframeLists, undone: Boolean): Float? {
+    val (here, there) = if (undone) frames.was to frames.now else frames.now to frames.was
     return (here.firstOrNull { it !in there } ?: there.firstOrNull { it !in here })?.second?.get("t")?.toFloatOrNull()?.takeIf { it.isFinite() }
 }
 
 @StringRes
-private fun keyframeVerb(old: XmlNode, new: XmlNode): Int? {
+private fun keyframeVerb(old: XmlNode, new: XmlNode, frames: KeyframeLists?): Int? {
     if (old.attrs != new.attrs) return null
-    val was = ArrayList<Pair<String, XmlNode>>().also { keys(old, "", it) }
-    val now = ArrayList<Pair<String, XmlNode>>().also { keys(new, "", it) }
+    val lists = frames ?: keyframeLists(old, new)
+    val was = lists.was
+    val now = lists.now
     return when {
         now.size > was.size -> R.string.a11y_add_keyframe
         now.size < was.size -> R.string.a11y_remove_keyframe

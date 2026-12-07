@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -109,13 +110,18 @@ private fun ZoomBlock(state: EditorState) {
             HoldName(zoomIn)
         }
         Box(Modifier.height(20.dp).fillMaxWidth(), Alignment.Center) {
-            Text("${percent.value}%", color = Color.White, fontSize = deskSp(10f), textAlign = TextAlign.Center, maxLines = 1)
+            ZoomPercent(percent)
         }
         Box(Modifier.weight(1f).fillMaxWidth().semantics { contentDescription = zoomOut }.clickable { state.zoomStep(false) }, Alignment.Center) {
             Canvas(Modifier.size(8.dp)) { units(8f) { drawLine(Color.White, Offset(7.2f, 4f), Offset(0.8f, 4f), 1.2f, StrokeCap.Round) } }
             HoldName(zoomOut)
         }
     }
+}
+
+@Composable
+private fun ZoomPercent(percent: State<Int>) {
+    Text("${percent.value}%", color = Color.White, fontSize = deskSp(10f), textAlign = TextAlign.Center, maxLines = 1)
 }
 
 private fun DrawScope.units(width: Float, block: DrawScope.() -> Unit) = scale(size.width / width, Offset.Zero, block)

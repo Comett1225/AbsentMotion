@@ -16,7 +16,9 @@
 #include <vulkan/vulkan.h>
 
 #include <algorithm>
+#include <atomic>
 #include <chrono>
+#include <condition_variable>
 #include <cinttypes>
 #include <cmath>
 #include <cstdlib>
@@ -279,7 +281,7 @@ private:
                    std::vector<uint8_t>* rgba);
     void collectTimings(Target*);
     void syncGpu();
-    void deleteDeadTextures(skgpu::graphite::Recorder* cleanup = nullptr);
+    void deleteDeadTextures(skgpu::graphite::Recorder* cleanup = nullptr, size_t limit = ~size_t{0});
     int failGpu(Target* target);
     bool fGpuFailed = false;
     bool fNoGrab = false;
@@ -384,6 +386,7 @@ private:
         uint64_t seen = 0;
     };
     static constexpr uint64_t kUploadIdle = 32;
+    static constexpr size_t kDeadTextureBudget = 4;
     static constexpr uint64_t kEncoderWaitNs = 5'000'000'000ull;
     std::map<std::pair<uint32_t, bool>, Uploaded> fUploads;
     uint64_t fDraws = 0;
@@ -665,13 +668,15 @@ EngineImpl::~EngineImpl() {
     }
 }
 
-void EngineImpl::deleteDeadTextures(skgpu::graphite::Recorder* cleanup) {
-    for (const auto& tex : fDeadTextures) {
+void EngineImpl::deleteDeadTextures(skgpu::graphite::Recorder* cleanup, size_t limit) {
+    const size_t count = std::min(limit, fDeadTextures.size());
+    for (size_t i = 0; i < count; i++) {
+        const DeadTexture tex = fDeadTextures[i];
         if (cleanup) cleanup->deleteBackendTexture(tex.texture);
         else fGraphite->deleteBackendTexture(tex.texture);
         AHardwareBuffer_release(tex.buffer);
     }
-    fDeadTextures.clear();
+    fDeadTextures.erase(fDeadTextures.begin(), fDeadTextures.begin() + count);
 }
 
 void EngineImpl::syncGpu() {
@@ -1084,12 +1089,16 @@ bool EngineImpl::setPicture(const std::string& uri, int64_t layerId, AHardwareBu
 }
 
 bool EngineImpl::setVideoFrame(const std::string& uri, int64_t layerId, int64_t pts, AHardwareBuffer* buffer, int colorStandard, int colorRange, const FrameCrop& crop) {
+#ifdef AM_FRAME_TRACE
     const auto start = std::chrono::steady_clock::now();
+#endif
     const auto key = std::make_pair(uri, layerId);
     auto image = buffer ? this->copyFrame(buffer, true, colorStandard, colorRange, crop, &key) : nullptr;
     if (!image) return false;
+#ifdef AM_FRAME_TRACE
     __android_log_print(ANDROID_LOG_INFO, "AMInterp", "import pts=%" PRId64 " size=%dx%d ms=%.2f", pts, image->width(),
                         image->height(), std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count());
+#endif
     fVideoFrames[{uri, layerId}].frames[pts] = std::move(image);
     return true;
 }
@@ -1155,11 +1164,13 @@ sk_sp<SkImage> EngineImpl::flowFor(VideoFrames& video, int64_t a, int64_t b, con
     auto flow = EstimateFlow(this->gpuContext(), video.frames[a], video.frames[b], params, &stats);
     if (!flow) return nullptr;
     video.flows[{a, b}] = flow;
+#ifdef AM_FRAME_TRACE
     __android_log_print(ANDROID_LOG_INFO, "AMInterp",
                         "flow a=%" PRId64 " b=%" PRId64 " size=%dx%d field=%dx%d levels=%d fuse=%d passes=%d recordings=1 estimate=%.2f "
                         "held=%.1fMB cache=%.1fMB",
                         a, b, video.frames[a]->width(), video.frames[a]->height(), flow->width(), flow->height(), stats.levels,
                         params.fuse, stats.passes, stats.ms, this->heldMegabytes(), fRecorder ? fRecorder->currentBudgetedBytes() / 1048576.0 : 0.0);
+#endif
     return flow;
 }
 
@@ -1206,8 +1217,10 @@ bool EngineImpl::interpolateVideo(const std::string& uri, int64_t layerId, const
                 mixed = SynthesizeFrame(this->gpuContext(), first, second, flowMode ? field : nullptr, r.t, params.divisor, &ms,
                                         r.soft ? (before ? before : first) : nullptr, r.soft ? (after ? after : second) : nullptr);
             }
+#ifdef AM_FRAME_TRACE
             __android_log_print(ANDROID_LOG_INFO, "AMInterp", "frame a=%" PRId64 " b=%" PRId64 " t=%.4f mode=%s synthesis=%.2f",
                                 r.a, r.b, r.t, r.mode == SmoothMode::Ai ? "ai" : flowMode ? "flow" : r.soft ? "soft" : "blend", ms);
+#endif
             if (!mixed) return fail("frame synthesis returned no image");
             image = std::move(mixed);
         }
@@ -1267,10 +1280,14 @@ bool EngineImpl::moshFrame(const std::string& uri, int64_t layerId, int step, AH
     auto found = fMosh.find(key);
     if (found == fMosh.end() || !buffer || step < 0 || step >= (int)found->second.pts.size() || fGpuFailed) return false;
     Mosh& m = found->second;
+#ifdef AM_FRAME_TRACE
     const auto start = std::chrono::steady_clock::now();
+#endif
     auto frame = this->copyFrame(buffer, true, colorStandard, colorRange, crop, &key, kMaxSide);
     if (!frame) return false;
+#ifdef AM_FRAME_TRACE
     double flowMs = 0;
+#endif
     if (step == 0) {
         m.state = m.previous = frame;
         m.motion = nullptr;
@@ -1286,7 +1303,9 @@ bool EngineImpl::moshFrame(const std::string& uri, int64_t layerId, int step, AH
             FlowStats stats;
             flow = EstimateFlow(this->gpuContext(), m.previous, frame, m.params.flow, &stats);
             if (!flow) return false;
+#ifdef AM_FRAME_TRACE
             flowMs = stats.ms;
+#endif
         }
         sk_sp<SkImage> motion;
         const float salt = (float)(((uint64_t)layerId * 131 + (uint64_t)step * 7919) % 997) + 0.5f;
@@ -1302,9 +1321,11 @@ bool EngineImpl::moshFrame(const std::string& uri, int64_t layerId, int step, AH
         return false;
     }
     if (step == (int)m.pts.size() - 1) fPictures[key] = m.state;
+#ifdef AM_FRAME_TRACE
     __android_log_print(ANDROID_LOG_INFO, "AMMosh", "step %d/%d pts=%" PRId64 " size=%dx%d flow=%.2f total=%.2f held=%.1fMB", step,
                         (int)m.pts.size() - 1, m.pts[step], frame->width(), frame->height(), flowMs,
                         std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count(), this->heldMegabytes());
+#endif
     return true;
 }
 
@@ -1650,35 +1671,54 @@ bool EngineImpl::readSurface(SkSurface* surface, const SkImageInfo& out, bool ti
     struct Read {
         std::vector<uint8_t>* rgba;
         int width, height;
-        bool done = false, ok = false;
+        std::atomic<bool> done{false}, ok{false};
+        std::mutex lock;
+        std::condition_variable ready;
     };
-    auto read = std::make_shared<Read>(Read{rgba, width, height});
+    auto read = std::make_shared<Read>();
+    read->rgba = rgba;
+    read->width = width;
+    read->height = height;
     fGraphite->asyncRescaleAndReadPixels(
             surface, out, SkIRect::MakeWH(width, height), SkImage::RescaleGamma::kSrc,
             SkImage::RescaleMode::kNearest,
             [](void* context, std::unique_ptr<const SkImage::AsyncReadResult> result) {
                 std::unique_ptr<std::shared_ptr<Read>> holder(static_cast<std::shared_ptr<Read>*>(context));
                 Read* r = holder->get();
-                r->done = true;
-                if (!result || !r->rgba) return;
-                const auto* src = static_cast<const uint8_t*>(result->data(0));
-                for (int y = 0; y < r->height; y++) {
-                    memcpy(r->rgba->data() + (size_t)y * r->width * 4, src + y * result->rowBytes(0), (size_t)r->width * 4);
+                {
+                    std::lock_guard<std::mutex> hold(r->lock);
+                    if (result && r->rgba) {
+                        const auto* src = static_cast<const uint8_t*>(result->data(0));
+                        for (int y = 0; y < r->height; y++) {
+                            memcpy(r->rgba->data() + (size_t)y * r->width * 4, src + y * result->rowBytes(0), (size_t)r->width * 4);
+                        }
+                        r->ok.store(true, std::memory_order_release);
+                    }
+                    r->done.store(true, std::memory_order_release);
                 }
-                r->ok = true;
+                r->ready.notify_one();
             },
             new std::shared_ptr<Read>(read));
     if (!fGraphite->submit(skgpu::graphite::SyncToCpu::kYes)) {
         LOGE("offscreen submit failed");
-        read->rgba = nullptr;
+        {
+            std::lock_guard<std::mutex> hold(read->lock);
+            read->rgba = nullptr;
+        }
         recording.reset();
         this->failGpu(nullptr);
         return false;
     }
     if (tidy) this->deleteDeadTextures();
     fGraphite->checkAsyncWorkCompletion();
-    read->rgba = nullptr;
-    return read->done && read->ok;
+    bool ok = false;
+    {
+        std::unique_lock<std::mutex> hold(read->lock);
+        read->ready.wait_for(hold, std::chrono::seconds(5), [&] { return read->done.load(std::memory_order_acquire); });
+        ok = read->done.load(std::memory_order_acquire) && read->ok.load(std::memory_order_acquire);
+        read->rgba = nullptr;
+    }
+    return ok;
 }
 
 int EngineImpl::failGpu(Target* target) {
@@ -1701,7 +1741,7 @@ int EngineImpl::frame(Target* target, int64_t presentTimeNs, bool sync,
         return -1000;
     }
     if (this->gl()) return this->glFrame(target, presentTimeNs, sync, paint);
-    if (fGraphite) this->deleteDeadTextures();
+    if (fGraphite) this->deleteDeadTextures(nullptr, kDeadTextureBudget);
 
     VkSemaphore acquired = VK_NULL_HANDLE;
     VkResult r = VK_SUCCESS;

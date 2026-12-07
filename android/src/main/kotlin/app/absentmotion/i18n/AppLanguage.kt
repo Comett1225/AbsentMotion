@@ -11,9 +11,6 @@ import android.os.LocaleList
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.material3.LocalTextStyle
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 
@@ -108,7 +105,7 @@ fun applyLanguage(context: Context, language: AppLanguage) {
         return
     }
     val shown = currentLanguage(context)
-    context.chosen().edit().putString("tag", language.tag).commit()
+    context.chosen().edit().putString("tag", language.tag).apply()
     if (shown == language) return
     var c: Context? = context
     while (c is ContextWrapper && c !is Activity) c = c.baseContext
@@ -124,6 +121,5 @@ fun Context.inAppLanguage(): Context {
 @Composable
 fun Ltr(content: @Composable () -> Unit) = CompositionLocalProvider(
     LocalLayoutDirection provides LayoutDirection.Ltr,
-    LocalTextStyle provides LocalTextStyle.current.copy(textAlign = TextAlign.Left, textDirection = TextDirection.Content),
     content = content,
 )

@@ -113,13 +113,14 @@ internal fun BackupRows(settings: AppSettings, onRestored: () -> Unit) {
         if (folder.isBlank()) return
         run(txt(R.string.backup_backing_up_title), txt(R.string.backup_webdav_done, folder), txt(R.string.backup_stopped)) { current ->
             val ai = context.getExternalFilesDir(null)?.resolve("ai")
-            val needed = Backup.files(context.filesDir, includeMedia = true, ai).sumOf { it.second.length() }
+            val files = Backup.files(context.filesDir, includeMedia = true, ai)
+            val needed = files.sumOf { it.second.length() }
             if (needed + (50L shl 20) > context.cacheDir.usableSpace) return@run listOf(txt(R.string.backup_no_space, formatBytes(needed)))
             val name = "AbsentMotion-backup-${stamp()}.${Backup.EXTENSION}"
             val temp = File.createTempFile("absentmotion-backup-", ".zip", context.cacheDir)
             try {
                 temp.outputStream().use { output ->
-                    Backup.write(context.filesDir, output, includeMedia = true, ai) { done, total -> current.report(done.toFloat() / total) }
+                    Backup.writeFiles(context.filesDir, files, output, { done, total -> current.report(done.toFloat() / total) }, ai)
                 }
                 listOf(txt(R.string.backup_webdav_done, WebDav.upload(folder, user, password, temp, name)))
             } finally {
@@ -199,11 +200,12 @@ private fun stamp() = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yy
 private fun backUp(context: Context, task: BackupTask): List<UiText> {
     val root = context.filesDir
     val ai = context.getExternalFilesDir(null)?.resolve("ai")
-    val needed = Backup.files(root, includeMedia = true, ai).sumOf { it.second.length() }
+    val files = Backup.files(root, includeMedia = true, ai)
+    val needed = files.sumOf { it.second.length() }
     if (needed + (50L shl 20) > freeSpace()) return listOf(txt(R.string.backup_no_space, formatBytes(needed)))
     val name = "AbsentMotion-backup-${stamp()}.${Backup.EXTENSION}"
     val uri = MediaStoreExport(context).save(null, name, "application/octet-stream") { out ->
-        Backup.write(root, out, includeMedia = true, ai) { done, total -> task.report(done.toFloat() / total) }
+        Backup.writeFiles(root, files, out, { done, total -> task.report(done.toFloat() / total) }, ai)
     }
     task.progress = 1f
     val written = runCatching {
@@ -234,10 +236,11 @@ private fun restoreBackup(context: Context, uri: Uri, task: BackupTask): List<Ui
 suspend fun autoBackupIfDue(context: Context, settings: AppSettings) = withContext(Dispatchers.IO) {
     if (!settings.weeklyBackup || System.currentTimeMillis() - settings.lastAutoBackup < WEEK_MS) return@withContext
     try {
-        val needed = Backup.files(context.filesDir, includeMedia = false).sumOf { it.second.length() }
+        val files = Backup.files(context.filesDir, includeMedia = false)
+        val needed = files.sumOf { it.second.length() }
         if (needed + (50L shl 20) > freeSpace()) throw java.io.IOException("not enough free storage for the weekly backup")
         val name = "$WEEKLY_PREFIX${stamp()}.${Backup.EXTENSION}"
-        val saved = MediaStoreExport(context).save(null, name, "application/octet-stream") { Backup.write(context.filesDir, it, includeMedia = false) }
+        val saved = MediaStoreExport(context).save(null, name, "application/octet-stream") { Backup.writeFiles(context.filesDir, files, it) }
         settings.autoBackupUri?.takeIf { it != saved.toString() }?.let { old -> runCatching { if (isWeeklyBackupName(displayName(context, Uri.parse(old)))) context.contentResolver.delete(Uri.parse(old), null, null) } }
         settings.autoBackupUri = saved.toString()
         settings.lastAutoBackup = System.currentTimeMillis()

@@ -373,7 +373,9 @@ class Speech(private val context: Context) {
 @Composable
 fun DialogStatusBarIcons(darkIcons: Boolean) {}
 
-fun sheetDialogProperties() = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
+private val SheetDialogProperties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
+
+fun sheetDialogProperties() = SheetDialogProperties
 
 @androidx.compose.runtime.Composable
 fun InstantSheet() {}

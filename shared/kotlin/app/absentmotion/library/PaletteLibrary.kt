@@ -86,12 +86,14 @@ class PaletteLibrary(private val file: File) {
         private set
     var chosenId by mutableStateOf(DEFAULT)
         private set
+    private var saved: String? = null
 
     init {
         if (file.exists()) runCatching { parse(file.readText()) }.getOrNull()?.let { (found, chosen) ->
             user = found
             chosenId = chosen?.takeIf { id -> get(id) != null } ?: DEFAULT
         } ?: file.renameTo(File(file.path + ".unreadable"))
+        saved = toJson()
     }
 
     val all get() = BuiltInPalettes.take(1) + user + BuiltInPalettes.drop(1)
@@ -138,9 +140,13 @@ class PaletteLibrary(private val file: File) {
     fun toJson(): String = JSONObject().put("version", 1).put("chosen", chosenId).put("palettes", JSONArray().apply {
         for (p in user) put(JSONObject().put("id", p.id).put("name", p.name).put("locked", p.locked)
             .put("colors", JSONArray(p.colors.map { String.format(Locale.US, "#%06x", it and 0xFFFFFF) })))
-    }).toString(1)
+    }).toString()
 
-    private fun save() = runCatching { writeAtomically(file, toJson(), sync = false) }
+    private fun save() {
+        val text = toJson()
+        if (text == saved) return
+        runCatching { writeAtomically(file, text, sync = false) }.onSuccess { saved = text }
+    }
 
     companion object {
         const val FILE = "palettes.json"

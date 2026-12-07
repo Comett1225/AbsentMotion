@@ -14,15 +14,36 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
 
+private const val MAX_SAMPLES = 2048
+
+private class BenchSamples(private val limit: Int) {
+    private val values = ArrayDeque<Double>()
+    var total = 0
+        private set
+
+    fun add(value: Double) {
+        if (values.size == limit) values.removeFirst()
+        values.add(value)
+        total++
+    }
+
+    fun clear() {
+        values.clear()
+        total = 0
+    }
+
+    fun snapshot(): Collection<Double> = values
+}
+
 internal suspend fun runBench(activity: Activity, state: EditorState, seconds: Int, proxies: Boolean = false) {
     val thread = HandlerThread("am-bench").apply { start() }
     val kinds = mapOf("ui" to FrameMetrics.TOTAL_DURATION, "uiInput" to FrameMetrics.INPUT_HANDLING_DURATION,
         "uiAnimation" to FrameMetrics.ANIMATION_DURATION, "uiLayout" to FrameMetrics.LAYOUT_MEASURE_DURATION,
         "uiDraw" to FrameMetrics.DRAW_DURATION, "uiSync" to FrameMetrics.SYNC_DURATION) +
         if (android.os.Build.VERSION.SDK_INT >= 31) mapOf("uiGpu" to FrameMetrics.GPU_DURATION) else emptyMap()
-    val ui = kinds.keys.associateWith { ArrayList<Double>() }
+    val ui = kinds.keys.associateWith { BenchSamples(MAX_SAMPLES) }
     val listener = Window.OnFrameMetricsAvailableListener { _, metrics, _ ->
-        synchronized(ui) { for ((name, kind) in kinds) ui.getValue(name) += metrics.getMetric(kind) / 1e6 }
+        synchronized(ui) { for ((name, kind) in kinds) ui.getValue(name).add(metrics.getMetric(kind) / 1e6) }
     }
     activity.window.addOnFrameMetricsAvailableListener(listener, Handler(thread.looper))
     suspend fun phase(name: String, run: suspend () -> Int) {
@@ -37,11 +58,10 @@ internal suspend fun runBench(activity: Activity, state: EditorState, seconds: I
         val result = JSONObject().put("phase", name).put("seconds", elapsed).put("advanced", advanced)
             .put("renders", renders.size).put("distinct", distinct).put("previewFps", distinct / elapsed)
             .put("renderP50", renders.percentile(50)).put("renderP95", renders.percentile(95)).put("renderMax", renders.maxOrNull() ?: 0.0)
-        synchronized(ui) {
-            val frames = ui.getValue("ui")
-            result.put("uiFrames", frames.size).put("uiSlow", frames.count { it > 1000.0 / 60 })
-            for ((kind, values) in ui) result.put(kind + "P50", values.percentile(50)).put(kind + "P95", values.percentile(95))
-        }
+        val samples = synchronized(ui) { ui.mapValues { it.value.total to it.value.snapshot().toList() } }
+        val (uiFrames, uiTimes) = samples.getValue("ui")
+        result.put("uiFrames", uiFrames).put("uiSlow", uiTimes.count { it > 1000.0 / 60 })
+        for ((kind, sample) in samples) result.put(kind + "P50", sample.second.percentile(50)).put(kind + "P95", sample.second.percentile(95))
         Log.i("AMBench", result.toString())
     }
     try {
@@ -96,4 +116,4 @@ internal suspend fun runBench(activity: Activity, state: EditorState, seconds: I
     Log.i("AMBench", "done")
 }
 
-private fun List<Double>.percentile(p: Int): Double = if (isEmpty()) 0.0 else sorted()[((size - 1) * p / 100.0).toInt()]
+private fun Collection<Double>.percentile(p: Int): Double = if (isEmpty()) 0.0 else sorted()[((size - 1) * p / 100.0).toInt()]

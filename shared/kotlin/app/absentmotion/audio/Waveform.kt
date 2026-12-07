@@ -7,6 +7,9 @@ import app.absentmotion.platform.Log
 import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.io.File
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption.ATOMIC_MOVE
+import java.nio.file.StandardCopyOption.REPLACE_EXISTING
 import java.util.concurrent.Executors
 import kotlin.math.abs
 
@@ -59,19 +62,28 @@ object Waveforms {
         val version = "pts|" + runCatching { app.absentmotion.media.fileVersion(context.contentResolver, android.net.Uri.parse(uri)) }.getOrNull().orEmpty()
         runCatching {
             DataInputStream(file.inputStream().buffered()).use { input ->
-                if (input.readUTF() == uri && input.readUTF() == version) return AudioPeaks(ByteArray(input.readInt()).also { input.readFully(it) })
+                if (input.readUTF() == uri && input.readUTF() == version) {
+                    val count = input.readInt()
+                    if (count in 0..MAX_BINS && count.toLong() <= file.length()) {
+                        return AudioPeaks(ByteArray(count).also { input.readFully(it) })
+                    }
+                }
             }
         }
         val peaks = runCatching { decode(context, uri) }.onFailure { Log.w("AMAudio", "No waveform for $uri", it) }.getOrDefault(AudioPeaks(ByteArray(0)))
-        if (peaks.data.isNotEmpty()) runCatching {
-            file.parentFile?.mkdirs()
-            DataOutputStream(file.outputStream().buffered()).use { out ->
-                out.writeUTF(uri)
-                out.writeUTF(version)
-                out.writeInt(peaks.data.size)
-                out.write(peaks.data)
-            }
-            pruneCache(file)
+        if (peaks.data.isNotEmpty()) {
+            val temp = File(file.parentFile, "${file.name}.tmp")
+            runCatching {
+                file.parentFile?.mkdirs()
+                DataOutputStream(temp.outputStream().buffered()).use { out ->
+                    out.writeUTF(uri)
+                    out.writeUTF(version)
+                    out.writeInt(peaks.data.size)
+                    out.write(peaks.data)
+                }
+                Files.move(temp.toPath(), file.toPath(), REPLACE_EXISTING, ATOMIC_MOVE)
+                pruneCache(file)
+            }.onFailure { temp.delete() }
         }
         return peaks
     }

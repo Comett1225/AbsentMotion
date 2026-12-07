@@ -13,10 +13,14 @@ fun Layer.addEffect(effect: XmlNode) = copy(node = node.copy(children = node.chi
 
 fun Scene.effectTargets(ids: Set<Long>): List<Layer> = layers.filter { it.id in ids && it.canAnimate }
 
-fun Scene.withEffectsPasted(ids: Set<Long>, effects: List<XmlNode>): Scene =
-    effectTargets(ids).fold(this) { scene, target ->
-        scene.update(target.id) { layer -> effects.fold(layer) { next, effect -> next.addEffect(effect) } }
+fun Scene.withEffectsPasted(ids: Set<Long>, effects: List<XmlNode>): Scene {
+    val targets = effectTargets(ids)
+    if (targets.isEmpty()) return this
+    val added = effects.map { it.with("gen", null) }
+    return updateAll(targets.mapTo(HashSet()) { it.id }) { layer ->
+        layer.copy(node = layer.node.copy(children = layer.node.children + added))
     }
+}
 
 fun Layer.removeEffect(index: Int): Layer {
     effects.getOrNull(index)?.let { app.absentmotion.library.CrashLogs.note("removed effect ${it["id"]}") }

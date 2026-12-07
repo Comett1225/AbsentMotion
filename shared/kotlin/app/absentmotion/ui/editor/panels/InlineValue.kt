@@ -146,7 +146,9 @@ private fun selectedAll(text: String) = TextFieldValue(text, TextRange(0, text.l
 @Composable
 internal fun InlineValue(request: KeypadRequest, anchor: ValueBoxes.Slot, onClose: () -> Unit, modifier: Modifier = Modifier) {
     val fields = request.fields
-    val texts = remember(request) { fields.map { formatPlain(it.value) }.toMutableStateList() }
+    val original = remember(request) { fields.map { formatPlain(it.value) } }
+    val texts = remember(request) { original.toMutableStateList() }
+    val outside = remember(request) { BooleanArray(fields.size) { keypadOutside(original[it], fields[it].min, fields[it].max) } }
     var active by remember(request) { mutableIntStateOf(request.active.coerceIn(0, fields.lastIndex)) }
     var edit by remember(request) { mutableStateOf(selectedAll(texts[active])) }
     var origin by remember { mutableStateOf<Offset?>(null) }
@@ -184,8 +186,15 @@ internal fun InlineValue(request: KeypadRequest, anchor: ValueBoxes.Slot, onClos
         fun Modifier.over(r: Rect) = offset { IntOffset((r.left - at.x).roundToInt(), (r.top - at.y).roundToInt()) }
             .size(with(density) { r.width.toDp() }, with(density) { r.height.toDp() })
         fun fontSize(r: Rect) = with(density) { (r.height.toDp().value * 0.5f).coerceIn(10f, 15f).sp }
-        fun colour(i: Int) = if (keypadOutside(texts[i], fields[i].min, fields[i].max)) Am.Gold else Am.OnDark
-        if (boxes != null) for (i in fields.indices) if (i != active && texts[i] != formatPlain(fields[i].value)) {
+        val activeOutside = keypadOutside(texts[active], fields[active].min, fields[active].max)
+        fun colour(i: Int) = if (
+            when {
+                i == active -> activeOutside
+                texts[i] == original[i] -> outside[i]
+                else -> keypadOutside(texts[i], fields[i].min, fields[i].max)
+            }
+        ) Am.Gold else Am.OnDark
+        if (boxes != null) for (i in fields.indices) if (i != active && texts[i] != original[i]) {
             Box(Modifier.over(boxes[i]).clip(PanelShape).background(PanelDark), Alignment.Center) {
                 Text(texts[i] + fields[i].unit, color = colour(i), fontSize = fontSize(boxes[i]), maxLines = 1, softWrap = false)
             }
@@ -194,6 +203,7 @@ internal fun InlineValue(request: KeypadRequest, anchor: ValueBoxes.Slot, onClos
         val focus = remember { FocusRequester() }
         Box(Modifier.over(here).clip(PanelShape).background(PanelDark).border(1.dp, PanelGreen, PanelShape), Alignment.Center) {
             if (boxes == null && fields.size > 1) Text(fields[active].label, Modifier.align(Alignment.CenterStart).padding(start = 4.dp), color = PanelCaption, fontSize = fontSize(here) * 0.75f, maxLines = 1)
+            val suffix = remember(fields[active].unit) { UnitSuffix(fields[active].unit) }
             BasicTextField(
                 edit,
                 { next -> if ((!settling || next.text != edit.text) && next.text.all { keypadChar(it) != null }) { edit = next; texts[active] = next.text } },
@@ -212,7 +222,7 @@ internal fun InlineValue(request: KeypadRequest, anchor: ValueBoxes.Slot, onClos
                 singleLine = true,
                 textStyle = TextStyle(color = colour(active), fontSize = fontSize(here), textAlign = TextAlign.Center).withUiFont(),
                 cursorBrush = SolidColor(Am.OnDark),
-                visualTransformation = UnitSuffix(fields[active].unit),
+                visualTransformation = suffix,
             )
         }
         LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }

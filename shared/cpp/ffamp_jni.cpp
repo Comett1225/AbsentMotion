@@ -28,6 +28,7 @@ struct Video {
     std::deque<android::SoftPicture> ready;
     std::vector<int64_t> later;
     double start;
+    std::vector<android::SoftPicture> out;
 };
 
 struct Audio {
@@ -180,16 +181,17 @@ JNIEXPORT jstring JNICALL Java_app_absentmotion_ffamp_FfampNative_videoName(JNIE
 
 JNIEXPORT jint JNICALL Java_app_absentmotion_ffamp_FfampNative_videoFeed(JNIEnv*, jobject, jlong v, jint index) {
     auto* d = reinterpret_cast<Video*>(v);
-    std::vector<android::SoftPicture> out;
-    if (index < 0) d->soft->drain(out);
+    d->out.clear();
+    if (index < 0) d->soft->drain(d->out);
     else {
         if (size_t(index) >= d->track->samples.size()) return -1;
         const Sample& s = d->track->samples[size_t(index)];
-        d->packet.resize(s.size);
+        if (d->packet.size() < s.size) d->packet.resize(s.size);
         if (!d->file->reader->read(*d->track, uint32_t(index), d->packet.data())) return -1;
-        d->soft->decode(d->packet.data(), d->packet.size(), micros(*d->track, s.pts, d->start), out, d->later[size_t(index) + 1]);
+        d->soft->decode(d->packet.data(), s.size, micros(*d->track, s.pts, d->start), d->out, d->later[size_t(index) + 1]);
     }
-    for (auto& p : out) d->ready.push_back(std::move(p));
+    for (auto& p : d->out) d->ready.push_back(std::move(p));
+    d->out.clear();
     return jint(d->ready.size());
 }
 

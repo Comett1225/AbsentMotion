@@ -35,6 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
@@ -125,7 +126,7 @@ internal fun DeskMediaViewer(kind: ExportKind, uris: List<Uri>, onClose: () -> U
 @Composable
 private fun PictureStage(file: File) {
     val picture by produceState<ImageBitmap?>(null, file) {
-        value = withContext(Dispatchers.IO) { runCatching { org.jetbrains.skia.Image.makeFromEncoded(file.readBytes()).toComposeImageBitmap() }.getOrNull() }
+        value = withContext(Dispatchers.IO) { runCatching { android.graphics.BitmapFactory.decodeThumb(file, ViewerSide)?.asImageBitmap() }.getOrNull() }
     }
     picture?.let { Image(it, null, Modifier.fillMaxSize().padding(24.dp), contentScale = ContentScale.Fit) }
 }

@@ -22,10 +22,27 @@ object DeskJump {
         if (target >= last) state.parkAtEnd() else state.frame = target.coerceAtLeast(0)
     }
 
-    private fun keyFrames(state: EditorState): List<Int> =
-        (state.chosenLayers.ifEmpty { state.scene.layers }).flatMap { layer ->
+    private var cachedNode: Any? = null
+    private var cachedSelected: Long? = null
+    private var cachedScope: Any? = null
+    private var cachedIds: List<Long>? = null
+    private var cachedFrames: List<Int> = emptyList()
+
+    private fun keyFrames(state: EditorState): List<Int> {
+        val layers = state.chosenLayers.ifEmpty { state.scene.layers }
+        val ids = layers.map { it.id }
+        if (state.scene.node === cachedNode && state.selectedId == cachedSelected &&
+            state.keyScope == cachedScope && ids == cachedIds) return cachedFrames
+        val frames = layers.flatMap { layer ->
             layer.keyframeTimes(if (layer.id == state.selectedId) state.keyScope else null).filter { it in layer.startTime..layer.endTime }
         }.map { state.scene.frameAt(it).coerceIn(0, maxOf(state.scene.lastFrame, 0)) }
+        cachedNode = state.scene.node
+        cachedSelected = state.selectedId
+        cachedScope = state.keyScope
+        cachedIds = ids
+        cachedFrames = frames
+        return frames
+    }
 
     fun previousKey(state: EditorState) {
         state.playing = false

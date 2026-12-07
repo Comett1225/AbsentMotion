@@ -10,6 +10,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,7 +35,9 @@ import app.absentmotion.ui.HoldName
 internal fun FramePanel(state: EditorState, layer: Layer, modifier: Modifier = Modifier) {
     val count = layer.nested?.frameCount ?: return
     val picking = layer.element(FrameRef) != null
-    val shown = layer.shownFrame(state.sampleMs.toDouble(), state.scene.fps)
+    val shown by remember(layer, state.scene.fps) {
+        derivedStateOf { layer.shownFrame(state.sampleMs.toDouble(), state.scene.fps) }
+    }
     val label = stringResource(R.string.layer_tool_frame)
     fun pick(frame: Int) = state.editSelected { it.withPickedFrame(Math.floorMod(frame, count)) }
     Row(modifier.padding(horizontal = 40.px), Arrangement.spacedBy(17.px, Alignment.CenterHorizontally), Alignment.CenterVertically) {

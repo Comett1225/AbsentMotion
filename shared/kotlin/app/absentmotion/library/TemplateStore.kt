@@ -25,11 +25,35 @@ class TemplateStore(private val root: File, private val open: (String) -> InputS
     constructor(root: File, resolver: ContentResolver) : this(root, { uri -> resolver.openInputStream(Uri.parse(uri)) })
     constructor(context: Context) : this(File(context.filesDir, "templates"), context.applicationContext.contentResolver)
 
-    fun list(): List<SavedTemplate> = root.listFiles { f -> f.isDirectory }.orEmpty().mapNotNull { dir ->
-        val file = File(dir, "scene.xml")
-        val scene = runCatching { Scene.parse(file.readText()) }.getOrNull() ?: return@mapNotNull null
-        SavedTemplate(dir.name, scene, File(dir, "thumb.png").takeIf { it.exists() }, file.savedTime())
-    }.sortedByDescending { it.modified }
+    private data class Stamp(val directory: Long, val count: Int, val scene: Long, val thumb: Long)
+
+    private var cache: Pair<Stamp, List<SavedTemplate>>? = null
+
+    @Synchronized
+    fun list(): List<SavedTemplate> {
+        val dirs = root.listFiles { f -> f.isDirectory }.orEmpty()
+        val key = stamp(dirs)
+        cache?.let { (cached, cachedList) -> if (cached == key) return cachedList }
+        val templates = dirs.mapNotNull { dir ->
+            val file = File(dir, "scene.xml")
+            val scene = runCatching { Scene.parse(file.readText()) }.getOrNull() ?: return@mapNotNull null
+            SavedTemplate(dir.name, scene, File(dir, "thumb.png").takeIf { it.exists() }, file.savedTime())
+        }.sortedByDescending { it.modified }
+        cache = key to templates
+        return templates
+    }
+
+    private fun stamp(dirs: Array<out File>): Stamp {
+        var scene = 0L
+        var thumb = 0L
+        for (dir in dirs) {
+            val s = File(dir, "scene.xml").savedTime()
+            if (s > scene) scene = s
+            val t = File(dir, "thumb.png").lastModified()
+            if (t > thumb) thumb = t
+        }
+        return Stamp(root.lastModified(), dirs.size, scene, thumb)
+    }
 
     fun load(id: String): Scene? = runCatching { Scene.parse(File(root, "$id/scene.xml").readText()) }.getOrNull()
 
@@ -38,8 +62,10 @@ class TemplateStore(private val root: File, private val open: (String) -> InputS
         write(id, scene.withTitle(title))
     }
 
+    @Synchronized
     fun delete(id: String) {
         root.child(id).deleteRecursively()
+        cache = null
     }
 
     suspend fun add(scene: Scene, timeMs: Int, engine: EngineThread): String = withContext(Dispatchers.IO) {
@@ -123,7 +149,11 @@ class TemplateStore(private val root: File, private val open: (String) -> InputS
             .map { File(dir, it) }.first { !it.exists() }
     }
 
-    private fun write(id: String, scene: Scene) = writeAtomically(File(root, "$id/scene.xml"), write = scene::writeXml)
+    @Synchronized
+    private fun write(id: String, scene: Scene) {
+        writeAtomically(File(root, "$id/scene.xml"), write = scene::writeXml)
+        cache = null
+    }
 }
 
 internal fun canReplaceProject(template: Scene?, projects: ProjectStore): Boolean =

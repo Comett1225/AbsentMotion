@@ -120,12 +120,27 @@ internal suspend fun addPresetBundle(context: Context, file: File, review: suspe
 class PresetStore(private val dir: File) {
     constructor(context: Context) : this(File(context.filesDir, "presets"))
 
+    private class Cached(val modified: Long, val length: Long, val preset: SavedPreset?)
+    private val parsed = object : LinkedHashMap<String, Cached>(32, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Cached>) = size > 128
+    }
+
     fun list(): List<SavedPreset> = dir.listFiles { f -> f.extension == "xml" }.orEmpty()
         .map { it to it.savedTime() }
         .sortedByDescending { it.second }
         .mapNotNull { load(it.first.nameWithoutExtension) }
 
-    fun load(id: String): SavedPreset? = runCatching { SavedPreset(id, Scene.parse(file(id).readText())) }.getOrNull()?.takeIf { it.layer != null }
+    fun load(id: String): SavedPreset? {
+        val file = file(id)
+        val modified = file.lastModified()
+        val length = file.length()
+        synchronized(parsed) {
+            parsed[id]?.takeIf { it.modified == modified && it.length == length }?.let { return it.preset }
+        }
+        val preset = runCatching { SavedPreset(id, Scene.parse(file.readText())) }.getOrNull()?.takeIf { it.layer != null }
+        synchronized(parsed) { parsed[id] = Cached(modified, length, preset) }
+        return preset
+    }
 
     fun save(scene: Scene): String {
         val id = UUID.randomUUID().toString()
@@ -145,6 +160,7 @@ class PresetStore(private val dir: File) {
 
     fun delete(id: String) {
         file(id).delete()
+        synchronized(parsed) { parsed.remove(id) }
         mediaDir(id).deleteRecursively()
     }
 
@@ -179,7 +195,10 @@ class PresetStore(private val dir: File) {
 
     private fun mediaDir(id: String) = File(dir.parentFile, "media").child("preset-$id")
 
-    private fun write(id: String, scene: Scene) = writeAtomically(file(id), write = scene::writeXml)
+    private fun write(id: String, scene: Scene) {
+        writeAtomically(file(id), write = scene::writeXml)
+        synchronized(parsed) { parsed.remove(id) }
+    }
 
     private fun file(id: String) = File(dir, "$id.xml")
 }

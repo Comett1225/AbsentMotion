@@ -43,6 +43,13 @@ SkPath StrokedOutline(const FreehandStroke& s) {
     return skpathutils::FillPathWithPaint(s.geometry, p);
 }
 
+bool StrokeBoxContains(const FreehandStroke& s, SkPoint p) {
+    SkRect r = s.geometry.getBounds();
+    if (!s.filled) r.outset(s.width / 2, s.width / 2);
+    r.outset(1, 1);
+    return r.contains(p.fX, p.fY);
+}
+
 SkPath Band(const std::vector<SkPoint>& pts, const std::vector<float>& radius) {
     SkPathBuilder b;
     for (size_t i = 0; i < pts.size(); i++) b.addCircle(pts[i].fX, pts[i].fY, radius[i], SkPathDirection::kCW);
@@ -220,7 +227,8 @@ void ParseStrokes(const XmlNode& drawing, Layer* layer) {
     const char* look = drawing.attr("strokeLook");
     ParseStrokeList(drawing, look && !strcmp(look, "alight"), &layer->strokes);
     layer->hasDrawingEraser = false;
-    SkRect all = SkRect::MakeEmpty();
+    layer->hasDrawingInk = false;
+    SkRect all = SkRect::MakeEmpty(), ink = SkRect::MakeEmpty();
     bool any = false;
     for (const FreehandStroke& s : layer->strokes) {
         layer->hasDrawingEraser |= s.tool == kEraser;
@@ -228,11 +236,18 @@ void ParseStrokes(const XmlNode& drawing, Layer* layer) {
         SkRect box = s.geometry.getBounds();
         if (!s.filled) box.outset(s.width / 2, s.width / 2);
         const float soft = (1 - s.hardness) * std::max(s.width, 0.0f) / 4;
+        if (s.tool != kEraser) {
+            SkRect drawn = box;
+            drawn.outset(soft * 3, soft * 3);
+            if (layer->hasDrawingInk) ink.join(drawn); else ink = drawn;
+            layer->hasDrawingInk = true;
+        }
         box.outset(soft * 3 + 1, soft * 3 + 1);
         if (any) all.join(box); else all = box;
         any = true;
     }
     layer->drawingAllBounds = any ? all : SkRect::MakeEmpty();
+    layer->drawingInkBounds = layer->hasDrawingInk ? ink : SkRect::MakeEmpty();
 }
 
 void ParsePaint(const XmlNode& node, Layer* layer) {
@@ -443,7 +458,25 @@ sk_sp<SkImage> DabSprite(float hardness) {
     return made[k];
 }
 
+struct GrainKey {
+    uint32_t image;
+    float amount, size;
+    bool operator<(const GrainKey& o) const {
+        if (image != o.image) return image < o.image;
+        if (amount != o.amount) return amount < o.amount;
+        return size < o.size;
+    }
+};
+
 sk_sp<SkShader> Grain(float amount, float size, const sk_sp<SkImage>& texture) {
+    const GrainKey key = {texture ? texture->uniqueID() : 0, amount, size};
+    static std::mutex lock;
+    static std::map<GrainKey, sk_sp<SkShader>> made;
+    {
+        const std::lock_guard<std::mutex> hold(lock);
+        if (auto it = made.find(key); it != made.end()) return it->second;
+    }
+    sk_sp<SkShader> shader;
     if (texture) {
         static const sk_sp<SkRuntimeEffect> paper = SkRuntimeEffect::MakeForShader(SkString(R"(
 uniform shader paper;
@@ -456,9 +489,9 @@ half4 main(float2 xy) {
         builder.uniform("amount") = std::clamp(amount, 0.0f, 1.0f);
         const SkMatrix scale = SkMatrix::Scale(std::max(size, 0.05f), std::max(size, 0.05f));
         builder.child("paper") = texture->makeShader(SkTileMode::kRepeat, SkTileMode::kRepeat, SkSamplingOptions(SkFilterMode::kLinear, SkMipmapMode::kLinear), &scale);
-        return builder.makeShader();
-    }
-    static const sk_sp<SkRuntimeEffect> effect = SkRuntimeEffect::MakeForShader(SkString(R"(
+        shader = builder.makeShader();
+    } else {
+        static const sk_sp<SkRuntimeEffect> effect = SkRuntimeEffect::MakeForShader(SkString(R"(
 uniform float size;
 uniform float amount;
 float hash(float2 p) {
@@ -477,11 +510,15 @@ half4 main(float2 xy) {
     float n = 0.65 * noise(p) + 0.35 * noise(p * 2.7 + 13.1);
     return half4(mix(1.0, smoothstep(0.3, 0.7, n), amount));
 })")).effect;
-    if (!effect) return nullptr;
-    SkRuntimeEffectBuilder builder(effect);
-    builder.uniform("size") = std::max(size, 0.05f);
-    builder.uniform("amount") = std::clamp(amount, 0.0f, 1.0f);
-    return builder.makeShader();
+        if (!effect) return nullptr;
+        SkRuntimeEffectBuilder builder(effect);
+        builder.uniform("size") = std::max(size, 0.05f);
+        builder.uniform("amount") = std::clamp(amount, 0.0f, 1.0f);
+        shader = builder.makeShader();
+    }
+    const std::lock_guard<std::mutex> hold(lock);
+    if (made.size() > 32) made.clear();
+    return made.try_emplace(key, std::move(shader)).first->second;
 }
 
 void Dabs(SkCanvas* canvas, const FreehandStroke& s, const std::vector<SkPoint>& pts, const std::vector<float>& radius, const std::vector<float>& alpha) {
@@ -568,6 +605,7 @@ void PaintStroke(SkCanvas* canvas, const FreehandStroke& s, const SkPath& geomet
 }
 
 void DrawDrawing(SkCanvas* canvas, const Layer& layer, float opacity, float t) {
+    if (!layer.drawingAllBounds.isEmpty() && !layer.drawingAllBounds.intersects(canvas->getLocalClipBounds())) return;
     const Anim* recolor = StrokeRecolor(layer);
     float tint[4];
     if (recolor) for (int i = 0; i < 4; i++) tint[i] = recolor->get(i, t, 1);
@@ -591,7 +629,8 @@ bool BrushMasked(const Layer& layer) { return layer.brushMask.on && (layer.brush
 bool BrushMaskHides(const Layer& layer, SkPoint local) {
     bool covered = false;
     for (auto it = layer.brushMask.strokes.rbegin(); it != layer.brushMask.strokes.rend(); ++it) {
-        if (it->geometry.isEmpty() || !(it->filled ? it->geometry : StrokedOutline(*it)).contains(local.fX, local.fY)) continue;
+        if (it->geometry.isEmpty() || !StrokeBoxContains(*it, local) ||
+            !(it->filled ? it->geometry : StrokedOutline(*it)).contains(local.fX, local.fY)) continue;
         covered = it->tool != kEraser && it->color[0] > 0;
         break;
     }
@@ -610,17 +649,7 @@ void DrawBrushMask(SkCanvas* canvas, const Layer& layer) {
 }
 
 SkPath DrawingBounds(const Layer& layer) {
-    SkRect all = SkRect::MakeEmpty();
-    bool any = false;
-    for (const FreehandStroke& s : layer.strokes) {
-        if (s.tool == kEraser || s.geometry.isEmpty()) continue;
-        SkRect r = s.geometry.getBounds();
-        if (!s.filled) r.outset(s.width / 2, s.width / 2);
-        r.outset(Softness(s) * 3, Softness(s) * 3);
-        if (any) all.join(r); else all = r;
-        any = true;
-    }
-    return any ? SkPath::Rect(all) : SkPath();
+    return layer.hasDrawingInk ? SkPath::Rect(layer.drawingInkBounds) : SkPath();
 }
 
 SkPath DrawingStrokes(const Layer& layer) {
@@ -639,6 +668,7 @@ SkPath DrawingStrokes(const Layer& layer) {
 bool DrawingContains(const Layer& layer, SkPoint local) {
     for (auto it = layer.strokes.rbegin(); it != layer.strokes.rend(); ++it) {
         if (it->geometry.isEmpty() || (it->tool != kEraser && it->color[0] <= 0)) continue;
+        if (!StrokeBoxContains(*it, local)) continue;
         if ((it->filled ? it->geometry : StrokedOutline(*it)).contains(local.fX, local.fY)) return it->tool != kEraser;
     }
     return false;
@@ -799,22 +829,31 @@ void DrawPointEdit(SkCanvas* canvas, const Layer& layer, const SkMatrix& toTarge
 
 std::string OutlineSvg(const SkPath& path) {
     CNumbers();
-    auto num = [](float v) {
-        char b[32];
-        snprintf(b, sizeof b, "%.4f", v);
-        std::string n = b;
-        n.erase(n.find_last_not_of('0') + 1);
-        if (n.back() == '.') n.pop_back();
-        return n == "-0" ? std::string("0") : n;
-    };
-    auto pt = [&](SkPoint p) { return num(p.fX) + " " + num(p.fY); };
     std::string d;
+    d.reserve((size_t)path.countVerbs() * 24);
+    char b[32];
+    auto num = [&](float v) {
+        snprintf(b, sizeof b, "%.4f", v);
+        size_t n = strlen(b);
+        while (n > 0 && b[n - 1] == '0') n--;
+        if (n > 0 && b[n - 1] == '.') n--;
+        if (n == 2 && b[0] == '-' && b[1] == '0') {
+            d += '0';
+            return;
+        }
+        d.append(b, n);
+    };
+    auto pt = [&](SkPoint p) {
+        num(p.fX);
+        d += ' ';
+        num(p.fY);
+    };
     for (const Piece& s : Pieces(path)) {
         switch (s.verb) {
-            case SkPathVerb::kMove: d += "M " + pt(s.p); break;
-            case SkPathVerb::kCubic: d += "C " + pt(s.c1) + ", " + pt(s.c2) + ", " + pt(s.p); break;
+            case SkPathVerb::kMove: d += "M "; pt(s.p); break;
+            case SkPathVerb::kCubic: d += "C "; pt(s.c1); d += ", "; pt(s.c2); d += ", "; pt(s.p); break;
             case SkPathVerb::kClose: d += "Z"; break;
-            default: d += "L " + pt(s.p); break;
+            default: d += "L "; pt(s.p); break;
         }
     }
     return d;

@@ -101,10 +101,12 @@ internal fun XmlNode.walkForEngine(): EngineSceneWalk {
         if (n.name == "text") fonts += (n["font"] ?: "")
         if (n.name == "model") n.modelKey()?.let { models += it }
         if (n.usesMediaFill()) n["fillImage"]?.let { images += it }
-        n.children.forEach(::walk)
+        for (child in n.children) walk(child)
     }
     walk(this)
-    return EngineSceneWalk(fonts.toList(), images, models, children.filter { it.name == "media" }.map(::MediaDeclaration))
+    val media = ArrayList<MediaDeclaration>()
+    for (child in children) if (child.name == "media") media += MediaDeclaration(child)
+    return EngineSceneWalk(fonts.toList(), images, models, media)
 }
 
 fun XmlNode.mapMediaUris(change: (String) -> String): XmlNode {

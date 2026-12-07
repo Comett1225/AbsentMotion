@@ -37,6 +37,17 @@ internal class UpdateService : Service() {
     private var downloadId = 0
     private var lastStartId = 0
     private var lock: PowerManager.WakeLock? = null
+    private val formatter by lazy { NumberFormat.getNumberInstance(resources.configuration.locales[0]).apply { maximumFractionDigits = 1 } }
+    private val megabyteUnit by lazy { getString(R.string.compress_megabytes) }
+    private var totalShown = Long.MIN_VALUE
+    private var totalText = ""
+    private var cancelFor = Int.MIN_VALUE
+    private var cachedCancel: PendingIntent? = null
+    private val openIntent by lazy {
+        PendingIntent.getActivity(this, 0,
+            Intent(this, MainActivity::class.java).setAction(OpenUpdate).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+    }
 
     override fun attachBaseContext(newBase: Context) = super.attachBaseContext(newBase.inAppLanguage())
 
@@ -80,7 +91,8 @@ internal class UpdateService : Service() {
         }.getOrNull()
         watching = scope.launch {
             val progress = launch {
-                var shown = 0L
+                var shownPercent = updatePercent(0, total)
+                var shownText = formatMegabytes(0)
                 while (isActive) {
                     delay(TickMs)
                     val done = when (val step = Updater.downloadStep(id)) {
@@ -88,9 +100,12 @@ internal class UpdateService : Service() {
                         is UpdateStep.Checking -> total
                         else -> break
                     }
-                    if (done != shown) {
-                        shown = done
-                        if (canNotify(this@UpdateService)) post(ProgressId, progressNotification(id, version, done, total))
+                    val percent = updatePercent(done, total)
+                    val text = formatMegabytes(done)
+                    if (percent != shownPercent || text != shownText) {
+                        shownPercent = percent
+                        shownText = text
+                        if (canNotify(this@UpdateService)) post(ProgressId, progressNotification(id, version, done, total, text))
                     }
                 }
             }
@@ -102,10 +117,12 @@ internal class UpdateService : Service() {
         return START_NOT_STICKY
     }
 
-    private fun progressNotification(id: Int, version: String, done: Long, total: Long): Notification {
-        val unit = getString(R.string.compress_megabytes)
-        val locale = resources.configuration.locales[0]
-        val text = getString(R.string.update_progress, "${updateMegabytes(done, locale)} $unit", "${updateMegabytes(total, locale)} $unit")
+    private fun progressNotification(id: Int, version: String, done: Long, total: Long, doneText: String = formatMegabytes(done)): Notification {
+        if (total != totalShown) {
+            totalShown = total
+            totalText = "${formatMegabytes(total)} $megabyteUnit"
+        }
+        val text = getString(R.string.update_progress, "$doneText $megabyteUnit", totalText)
         return NotificationCompat.Builder(this, Channel)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(getString(R.string.update_notification_downloading, version))
@@ -117,10 +134,20 @@ internal class UpdateService : Service() {
             .setSilent(true)
             .setCategory(NotificationCompat.CATEGORY_PROGRESS)
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
-            .setContentIntent(openApp())
-            .addAction(0, getString(R.string.cancel), PendingIntent.getService(this, id,
-                Intent(this, UpdateService::class.java).setAction(ActionCancel).putExtra(DownloadId, id), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
+            .setContentIntent(openIntent)
+            .addAction(0, getString(R.string.cancel), cancelIntent(id))
             .build()
+    }
+
+    private fun formatMegabytes(bytes: Long): String = formatter.format(bytes / (1024.0 * 1024))
+
+    private fun cancelIntent(id: Int): PendingIntent {
+        cachedCancel?.takeIf { cancelFor == id }?.let { return it }
+        return PendingIntent.getService(this, id,
+            Intent(this, UpdateService::class.java).setAction(ActionCancel).putExtra(DownloadId, id), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT).also {
+            cancelFor = id
+            cachedCancel = it
+        }
     }
 
     private fun postResult(id: Int) {
@@ -135,12 +162,8 @@ internal class UpdateService : Service() {
         if (!canNotify(this)) return
         post(ResultId, NotificationCompat.Builder(this, Channel).setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title).setContentText(body).setStyle(NotificationCompat.BigTextStyle().bigText(body))
-            .setPriority(NotificationCompat.PRIORITY_DEFAULT).setContentIntent(openApp()).setAutoCancel(true).build())
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT).setContentIntent(openIntent).setAutoCancel(true).build())
     }
-
-    private fun openApp(): PendingIntent = PendingIntent.getActivity(this, 0,
-        Intent(this, MainActivity::class.java).setAction(OpenUpdate).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
-        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
 
     private fun post(id: Int, notification: Notification) {
         try {

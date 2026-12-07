@@ -35,15 +35,16 @@ internal class FolderGroup<T>(val folder: File, val items: List<T>)
 internal fun <T> groupByFolder(items: List<T>, query: String, roots: List<File>, file: (T) -> File, texts: (T) -> Array<String>): List<FolderGroup<T>> {
     val entries = items.map { item ->
         val found = file(item)
-        item to (found.parentFile ?: found)
+        Triple(item, found.parentFile ?: found, texts(item).joinToString(" ") { foldedSearchText(it) })
     }
     val parents = entries.groupBy { it.second }
     val named = (parents.keys + roots).filter { matchesSearch(query, it.name.ifEmpty { it.path }) }.toSet()
-    val matched = entries.filter { matchesSearch(query, *texts(it.first)) }
+    val matched = entries.filter { matchesFoldedSearch(query, it.third) }
     val groups = matched.groupBy { it.second }
     return (groups.keys + (named - groups.keys)).distinct()
-        .sortedWith(compareBy({ it.name.lowercase() }, { it.path }))
-        .map { folder -> FolderGroup(folder, groups[folder].orEmpty().map { it.first }) }
+        .map { it to it.name.lowercase() }
+        .sortedWith(compareBy({ it.second }, { it.first.path }))
+        .map { (folder, _) -> FolderGroup(folder, groups[folder].orEmpty().map { it.first }) }
 }
 
 internal fun shortFolderPath(folder: File): String = folder.parentFile?.path?.let(::homeShortPath) ?: ""
@@ -63,6 +64,8 @@ internal fun <T> ColumnScope.DeskFolderContent(
     val paths = remember(library.mediaRevision, library.audioRevision) { app.absentmotion.platform.libraryFolders() }
     val pinned = remember(library.mediaRevision, library.audioRevision) { app.absentmotion.platform.pinnedLibraryFolders() }
     val roots = remember(paths) { paths.map(::File) }
+    val resolved = remember(items) { HashMap<T, File>() }
+    val fileOf: (T) -> File = { item -> resolved.getOrPut(item) { file(item) } }
     val searching = query.isNotBlank()
     val current = opened?.takeIf { !searching }
     val plainSearch = searching && (!app.absentmotion.platform.PlatformFeatures.desktop || !app.absentmotion.platform.PlatformFeatures.linkFolders)
@@ -70,10 +73,11 @@ internal fun <T> ColumnScope.DeskFolderContent(
         if (plainSearch) items.filter { matchesSearch(query, *texts(it)) } else emptyList()
     }
     val groups: List<FolderGroup<T>> = remember(items, query, roots, searching, plainSearch) {
-        if (searching && !plainSearch) groupByFolder(items, query, roots, file, texts) else emptyList()
+        if (searching && !plainSearch) groupByFolder(items, query, roots, fileOf, texts) else emptyList()
     }
     val openedItems: List<T> = remember(items, current) {
-        current?.let { base -> items.filter { file(it).startsWith(File(base)) } }.orEmpty()
+        val base = current?.let { File(it) }
+        if (base != null) items.filter { fileOf(it).startsWith(base) } else emptyList()
     }
     if (current != null) Row(Modifier.fillMaxWidth().height(36.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.tutorialTarget("${tutorialSection}_folder_back")) {

@@ -27,13 +27,16 @@ class MediaKeeper(
 
     data class Collected(val scene: Scene, val copied: Int, val unreadable: Int, val noSpace: Boolean)
 
-    fun keep(id: String, media: MediaDeclaration, scene: Scene? = null, cancelled: () -> Boolean = { false }): MediaDeclaration {
+    fun keep(id: String, media: MediaDeclaration, scene: Scene? = null, cancelled: () -> Boolean = { false }): MediaDeclaration =
+        keep(id, media, scene, null, cancelled)
+
+    private fun keep(id: String, media: MediaDeclaration, scene: Scene?, known: MutableMap<Long, MutableList<File>>?, cancelled: () -> Boolean): MediaDeclaration {
         if (!collectable(media.uri)) return media
         scene?.media?.firstOrNull { media.size > 0 && it.size == media.size && it.filename == media.filename && store.inMediaFolder(it.uri) && same(media.uri, it.uri) }
             ?.let { return MediaDeclaration(media.node.with("uri", it.uri).with("missing", null)) }
         val dir = store.mediaDir(id).apply { mkdirs() }
         val base = safeName(media.filename.ifEmpty { media.uri.substringAfterLast('/') })
-        earlierCopy(dir, base, media)?.let { return MediaDeclaration(media.node.with("uri", it.toURI().toString()).with("missing", null)) }
+        earlierCopy(dir, base, media, known)?.let { return MediaDeclaration(media.node.with("uri", it.toURI().toString()).with("missing", null)) }
         val needed = maxOf(media.size, 0) + RESERVE
         if (free(dir) < needed) throw NoSpace(needed)
         val temp = File.createTempFile("keep-", ".part", dir)
@@ -49,6 +52,7 @@ class MediaKeeper(
                 val name = (sequenceOf(base) + generateSequence(2) { it + 1 }.map { "${it}_$base" }).first { !File(dir, it).exists() }
                 File(dir, name).also { if (!temp.renameTo(it)) throw IOException(AppText.get(R.string.keep_err_cannot_keep, name)) }
             }
+            known?.let { index -> synchronized(index) { index.getOrPut(target.length()) { ArrayList() } += target } }
             return MediaDeclaration(media.node.with("uri", target.toURI().toString()).with("missing", null))
         } catch (e: IOException) {
             if (free(dir) < RESERVE) throw NoSpace(needed)
@@ -58,10 +62,11 @@ class MediaKeeper(
         }
     }
 
-    private fun earlierCopy(dir: File, base: String, media: MediaDeclaration): File? {
+    private fun earlierCopy(dir: File, base: String, media: MediaDeclaration, known: Map<Long, MutableList<File>>? = null): File? {
         if (media.size <= 0) return null
         val numbered = Regex("[0-9]+_" + Regex.escape(base))
-        return dir.listFiles { f -> f.isFile && f.length() == media.size && (f.name == base || numbered.matches(f.name)) }.orEmpty()
+        val files = if (known != null) known[media.size].orEmpty() else dir.listFiles { f -> f.isFile && f.length() == media.size }.orEmpty()
+        return files.filter { f -> f.isFile && f.length() == media.size && (f.name == base || numbered.matches(f.name)) }
             .sortedBy { it.name }.firstOrNull { same(media.uri, it.toURI().toString()) }
     }
 
@@ -91,10 +96,12 @@ class MediaKeeper(
             node.children.forEach(::declarations)
         }
         declarations(scene.node)
+        val known = HashMap<Long, MutableList<File>>()
+        store.mediaDir(id).listFiles()?.forEach { file -> if (file.isFile) known.getOrPut(file.length()) { ArrayList() } += file }
         for (uri in scene.node.storedMediaUris().filter(::collectable)) {
             val media = declared[uri] ?: MediaDeclaration(XmlNode("media", mapOf("uri" to uri, "filename" to scene.mediaName(uri))))
             try {
-                result = result.replaceMedia(media.uri, keep(id, media, result))
+                result = result.replaceMedia(media.uri, keep(id, media, result, known, { false }))
                 copied++
             } catch (e: NoSpace) {
                 return Collected(result, copied, unreadable, true)

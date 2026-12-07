@@ -201,8 +201,9 @@ struct Layer {
     bool keyedPoints = false;
     bool outlineEdited = false;
     std::vector<FreehandStroke> strokes, paint;
-    bool hasDrawingEraser = false;
+    bool hasDrawingEraser = false, hasDrawingInk = false;
     SkRect drawingAllBounds = SkRect::MakeEmpty();
+    SkRect drawingInkBounds = SkRect::MakeEmpty();
     BrushMask brushMask;
     Camera camera;
     std::string lightType;

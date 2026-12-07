@@ -66,11 +66,31 @@ class VideoTiming(layer: Layer) {
         }
     }
 
+    private fun firstMediaAfter(media: Double): Int {
+        var lo = 0
+        var hi = points.size
+        while (lo < hi) {
+            val mid = (lo + hi) / 2
+            if (points[mid].media > media) hi = mid else lo = mid + 1
+        }
+        return lo
+    }
+
+    private fun firstItemAfter(item: Double): Int {
+        var lo = 0
+        var hi = points.size
+        while (lo < hi) {
+            val mid = (lo + hi) / 2
+            if (points[mid].item > item) hi = mid else lo = mid + 1
+        }
+        return lo
+    }
+
     private fun itemAt(media: Double): Double {
         val first = points.first(); val last = points.last()
         if (media <= first.media) return first.item + (media - first.media) / first.speed
         if (media >= last.media) return last.item + (media - last.media) / last.speed
-        val next = points.indexOfFirst { it.media > media }
+        val next = firstMediaAfter(media)
         val a = points[next - 1]; val b = points[next]
         val acceleration = (b.speed - a.speed) / (b.item - a.item)
         val distance = media - a.media
@@ -83,11 +103,15 @@ class VideoTiming(layer: Layer) {
         val first = points.first(); val last = points.last()
         if (item <= first.item) return first.media + (item - first.item) * first.speed
         if (item >= last.item) return last.media + (item - last.item) * last.speed
-        val next = points.indexOfFirst { it.item > item }
+        val next = firstItemAfter(item)
         val a = points[next - 1]; val b = points[next]
         val elapsed = item - a.item
         return a.media + a.speed * elapsed + (b.speed - a.speed) * elapsed * elapsed / (2 * (b.item - a.item))
     }
+
+    internal fun originItem(): Double = itemAt(origin)
+
+    internal fun mediaMs(originItem: Double, localMs: Double): Double = remapped(localMs) ?: mediaAt(originItem + localMs)
 
     fun mediaMs(localMs: Double): Double = remapped(localMs) ?: mediaAt(itemAt(origin) + localMs)
     fun localMs(mediaMs: Double): Double {
@@ -102,7 +126,7 @@ class VideoTiming(layer: Layer) {
         val item = itemAt(origin) + localMs
         if (item <= points.first().item) return points.first().speed.toFloat()
         if (item >= points.last().item) return points.last().speed.toFloat()
-        val next = points.indexOfFirst { it.item > item }
+        val next = firstItemAfter(item)
         val a = points[next - 1]; val b = points[next]
         return (a.speed + (b.speed - a.speed) * (item - a.item) / (b.item - a.item)).toFloat()
     }

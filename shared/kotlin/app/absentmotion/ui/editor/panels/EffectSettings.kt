@@ -22,7 +22,10 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.horizontalDrag
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.input.pointer.pointerInput
@@ -299,7 +302,7 @@ internal fun EffectNumbers(state: EditorState, param: EffectParam, raw: String, 
         if (gesture && changed == latest) return
         set(stored(changed), gesture)
     }
-    val decimals = param.step.toBigDecimal().stripTrailingZeros().scale().coerceAtLeast(0).let { if (percent) (it - 2).coerceAtLeast(0) else it }
+    val decimals = remember(param.step, param.percent) { param.step.toBigDecimal().stripTrailingZeros().scale().coerceAtLeast(0).let { if (percent) (it - 2).coerceAtLeast(0) else it } }
     val unit = if (percent) "%" else if (param.kind == "angle") "\u00BA" else param.unit
     fun keypad(index: Int) {
         state.keypad = KeypadRequest(values.mapIndexed { i, v -> KeypadField(if (count == 1) param.label else listOf("X", "Y")[i], v * factor, unit, param.min * factor, param.max * factor) }, index) { next ->
@@ -348,8 +351,10 @@ internal fun EffectNumbers(state: EditorState, param: EffectParam, raw: String, 
 private fun EffectWheel(state: EditorState, param: EffectParam, raw: String, enabled: Boolean, active: Boolean, keyed: Boolean,
                          select: () -> Unit, set: (String, Boolean) -> Unit) {
     fun parts(text: String) = text.split(',').map { it.trim().finiteFloat() ?: 0f }.let { v -> List(3) { v.getOrElse(it) { 0f } } }
-    val values = parts(raw)
-    val defaults = parts(param.default)
+    val values = remember(raw) { parts(raw) }
+    val defaults = remember(param.default) { parts(param.default) }
+    val hues = remember { List(13) { Color(app.absentmotion.platform.Color.HSVToColor(floatArrayOf(it * 30f % 360f, 1f, 1f))) } }
+    val sweep = remember(hues) { Brush.sweepGradient(hues) }
     val latest by rememberUpdatedState(values)
     fun store(hue: Float, amount: Float, bias: Float, gesture: Boolean) =
         set(formatFloats(floatArrayOf(((hue % 360f) + 360f) % 360f, amount.coerceIn(0f, 1f), bias.coerceIn(-1f, 1f))), gesture)
@@ -363,13 +368,19 @@ private fun EffectWheel(state: EditorState, param: EffectParam, raw: String, ena
     Row(Modifier.fillMaxWidth().height(disc + 8.dp).padding(3.dp).alpha(if (enabled) 1f else 0.35f), verticalAlignment = Alignment.CenterVertically) {
         PropertyLabel(param.label, active, enabled, Modifier.width(75.dp).height(45.dp).keyframeMark(keyed), select)
         Box(Modifier.padding(horizontal = 6.dp).size(disc)) {
-            Canvas(Modifier.fillMaxSize().semantics { contentDescription = param.label }) {
+            Canvas(Modifier.fillMaxSize().semantics { contentDescription = param.label }.drawWithCache {
                 val centre = Offset(size.width / 2f, size.height / 2f)
                 val radius = size.minDimension / 2f
-                val hues = List(13) { Color(app.absentmotion.platform.Color.HSVToColor(floatArrayOf(it * 30f % 360f, 1f, 1f))) }
-                drawCircle(androidx.compose.ui.graphics.Brush.sweepGradient(hues, centre), radius, centre)
-                drawCircle(androidx.compose.ui.graphics.Brush.radialGradient(listOf(Color.White, Color.White.copy(alpha = 0f)), centre, radius), radius, centre)
-                drawCircle(Color(0x66000000), radius, centre, style = androidx.compose.ui.graphics.drawscope.Stroke(1.dp.toPx()))
+                val shade = Brush.radialGradient(listOf(Color.White, Color.White.copy(alpha = 0f)), centre, radius)
+                val edge = Stroke(1.dp.toPx())
+                onDrawBehind {
+                    drawCircle(sweep, radius, centre)
+                    drawCircle(shade, radius, centre)
+                    drawCircle(Color(0x66000000), radius, centre, style = edge)
+                }
+            }) {
+                val centre = Offset(size.width / 2f, size.height / 2f)
+                val radius = size.minDimension / 2f
                 val angle = Math.toRadians(values[0].toDouble())
                 val dot = centre + Offset(cos(angle).toFloat(), sin(angle).toFloat()) * (values[1].coerceIn(0f, 1f) * radius)
                 drawCircle(Color.Black, 7.dp.toPx(), dot)

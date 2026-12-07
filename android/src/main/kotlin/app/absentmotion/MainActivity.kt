@@ -125,10 +125,14 @@ import app.absentmotion.ui.theme.enterFade
 import app.absentmotion.ui.tutorial.Tutorial
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import java.io.File
 import app.absentmotion.ui.editor.MediaPicks
@@ -555,20 +559,30 @@ class MainActivity : ComponentActivity() {
         if (uris.isEmpty()) return
         val target = editor?.takeUnless { closingEditor }
         lifecycleScope.launch {
-            val (effects, remaining) = withContext(Dispatchers.IO) {
-                uris.map { uri -> uri to readAddedEffectUri(applicationContext, uri) }.partition { it.second != null }
+            val classified = withContext(Dispatchers.IO) {
+                kotlinx.coroutines.coroutineScope {
+                    val gate = Semaphore(4)
+                    uris.map { uri ->
+                        async {
+                            gate.withPermit {
+                                val effect = readAddedEffectUri(applicationContext, uri)
+                                Triple(uri, effect, if (effect == null) readSharedMedia(uri) else null)
+                            }
+                        }
+                    }.awaitAll()
+                }
             }
+            val effects = classified.mapNotNull { it.second }
             if (effects.isNotEmpty()) {
                 if (editor != null) {
                     addedEffectsOnHome = true
                     closeEditor()
                 }
-                addedEffects.present(effects.mapNotNull { it.second })
+                addedEffects.present(effects)
             }
-            val classified = withContext(Dispatchers.IO) { remaining.map { (uri, _) -> uri to readSharedMedia(uri) } }
-            val projects = classified.filter { it.second == null }.map { it.first }
+            val projects = classified.filter { it.second == null && it.third == null }.map { it.first }
             if (projects.isNotEmpty()) importUris(projects, classifyEffects = false)
-            val media = classified.mapNotNull { it.second }
+            val media = classified.mapNotNull { it.third }
             if (media.isEmpty()) return@launch
             if (target != null && editor === target && !closingEditor) queueSharedMedia(target.projectId, media)
             else sharedMedia += media

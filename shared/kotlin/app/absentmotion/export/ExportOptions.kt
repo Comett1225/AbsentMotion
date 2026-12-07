@@ -254,6 +254,9 @@ fun optionNote(kind: ExportKind, scene: Scene, s: ExportSettings): UiText? = whe
     ExportKind.FrameAs -> if (s.image.lossy) txt(R.string.export_note_image_quality, txt(s.image.label), "${s.imageQuality}") else txt(s.image.label)
 }
 
+private fun imageBytesPerPixel(image: ImageKind, quality: Int): Double =
+    image.bytesPerPixel * if (image.lossy) quality.coerceIn(50, 100) / 95.0 else 1.0
+
 fun estimateBytes(kind: ExportKind, scene: Scene, s: ExportSettings, hasAudio: Boolean, bitrates: IntRange? = null): Long {
     val seconds = (scene.totalTime + 1) / 1000.0
     val frames = frameCount(scene, s.fps)
@@ -263,10 +266,10 @@ fun estimateBytes(kind: ExportKind, scene: Scene, s: ExportSettings, hasAudio: B
         }
         ExportKind.Gif -> exportSize(scene, s.shortSide, false).let { it.first.toLong() * it.second * frames * GifBytesPerPixel }.toLong()
         ExportKind.Sequence -> exportSize(scene, s.shortSide, false).let {
-            (it.first.toLong() * it.second * frames * s.image.bytesPerPixel)
+            (it.first.toLong() * it.second * frames * imageBytesPerPixel(s.image, s.imageQuality))
         }.toLong()
         ExportKind.Frame -> (scene.width.toLong() * scene.height * ImageKind.Png.bytesPerPixel).toLong()
-        ExportKind.FrameAs -> (scene.width.toLong() * scene.height * s.image.bytesPerPixel).toLong()
+        ExportKind.FrameAs -> (scene.width.toLong() * scene.height * imageBytesPerPixel(s.image, s.imageQuality)).toLong()
         ExportKind.Xml -> scene.savedNode().xmlBytes()
         ExportKind.Audio -> (audioBytesPerSecond(s) * seconds).toLong() + 4096
         ExportKind.Package -> scene.savedNode().xmlBytes() + scene.packageBytes()

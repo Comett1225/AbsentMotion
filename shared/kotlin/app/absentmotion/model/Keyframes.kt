@@ -110,7 +110,7 @@ val XmlNode.keyframes: List<Keyframe>
         }
     }.sortedBy { it.t }.also { keyCache = it }
 
-val XmlNode.isKeyframed: Boolean get() = children.any { it.name == "kf" && it.keyTime() != null }
+val XmlNode.isKeyframed: Boolean get() = (keyCache ?: keyframes).isNotEmpty()
 
 fun XmlNode.withKeyframes(keys: List<Keyframe>): XmlNode = copy(
     attrs = attrs - "value",
@@ -123,13 +123,23 @@ fun XmlNode.withKeyframes(keys: List<Keyframe>): XmlNode = copy(
     },
 )
 
+private fun List<Keyframe>.firstAfter(t: Float): Int {
+    var lo = 0
+    var hi = size
+    while (lo < hi) {
+        val mid = (lo + hi) ushr 1
+        if (this[mid].t <= t) lo = mid + 1 else hi = mid
+    }
+    return lo
+}
+
 fun XmlNode.valueAt(time: Float): String? {
     val keys = keyframes
     if (keys.isEmpty()) return this["value"]
     val t = loopTime(time, keys.first().t, keys.last().t)
     if (t <= keys.first().t) return keys.first().v
     if (t >= keys.last().t) return keys.last().v
-    val next = keys.indexOfFirst { it.t > t }
+    val next = keys.firstAfter(t)
     val a = keys[next - 1]
     val b = keys[next]
     val u = (t - a.t) / (b.t - a.t)
@@ -201,16 +211,19 @@ private fun cubicBezier(x1: Double, y1: Double, x2: Double, y2: Double, u: Doubl
 private val XmlNode.linkedComponents: Set<Int>
     get() = children.filter { it.name == "valueLink" }.map { it["component"]?.toIntOrNull() ?: 0 }.toSet()
 
-private fun XmlNode.fullyLinked(width: Int): Boolean = linkedComponents.let { it.isNotEmpty() && (width <= 1 || (0 until width).all(it::contains)) }
+private fun XmlNode.fullyLinked(width: Int): Boolean = fullyLinked(width, linkedComponents)
+
+private fun fullyLinked(width: Int, linked: Set<Int>): Boolean = linked.isNotEmpty() && (width <= 1 || (0 until width).all(linked::contains))
 
 fun XmlNode.withValueAt(t: Float, value: String, snap: ClosedFloatingPointRange<Float>): XmlNode {
     val linked = linkedComponents
     if (linked.isNotEmpty()) {
         val parts = value.split(",")
-        if (fullyLinked(parts.size)) return this
+        if (fullyLinked(parts.size, linked)) return this
         val kept = (valueAt(t) ?: this["value"])?.split(",") ?: return this
-        return copy(children = children.filterNot { it.name == "valueLink" }).withValueAt(t, parts.indices.joinToString(",") { i -> if (i in linked) kept.getOrElse(i) { parts[i] } else parts[i] }, snap)
-            .let { it.copy(children = it.children + children.filter { c -> c.name == "valueLink" }) }
+        val (links, rest) = children.partition { it.name == "valueLink" }
+        return copy(children = rest).withValueAt(t, parts.indices.joinToString(",") { i -> if (i in linked) kept.getOrElse(i) { parts[i] } else parts[i] }, snap)
+            .let { it.copy(children = it.children + links) }
     }
     if (!isKeyframed) return with("value", value)
     val keys = keyframes

@@ -53,9 +53,11 @@ internal fun homeFileDropTarget(enabled: Boolean, onHover: (Boolean) -> Unit, on
                 if (!accept) return false
                 val files = event.droppedFiles()
                 if (files.isEmpty()) return false
-                DeskLibrary.remember(files)
                 val import = receive
-                scope.launch { import(files.map(Uri::fromFile)) }
+                scope.launch {
+                    DeskLibrary.remember(files)
+                    import(files.map(Uri::fromFile))
+                }
                 return true
             }
         }

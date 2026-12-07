@@ -10,13 +10,15 @@ import app.absentmotion.i18n.AppText
 import app.absentmotion.library.openableUri
 
 internal object VideoSources {
-    private class Index(val timestamps: LongArray, val syncGapUs: Long)
+    private class Index(val timestamps: LongArray, val keyframes: LongArray, val syncGapUs: Long)
 
     private val indices = object : LruCache<String, Index>(INDEX_BYTES) {
-        override fun sizeOf(key: String, value: Index) = value.timestamps.size * 8 + 64
+        override fun sizeOf(key: String, value: Index) = (value.timestamps.size + value.keyframes.size) * 8 + 64
     }
 
     fun timestamps(context: Context, uri: String): LongArray = index(context, uri).timestamps
+
+    fun keyframes(context: Context, uri: String): LongArray = index(context, uri).keyframes
 
     fun syncGapUs(context: Context, uri: String): Long = index(context, uri).syncGapUs
 
@@ -50,7 +52,8 @@ internal object VideoSources {
             }
             val stamps = samples.sortedDistinct()
             check(stamps.isNotEmpty())
-            return Index(stamps, longestSyncGap(syncs.sortedDistinct(), stamps.last(), stamps.first())).also { indices.put(key, it) }
+            val keys = syncs.sortedDistinct()
+            return Index(stamps, keys, longestSyncGap(keys, stamps.last(), stamps.first())).also { indices.put(key, it) }
         } finally { extractor.release() }
     }
 

@@ -19,8 +19,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
@@ -51,7 +53,11 @@ import kotlin.math.log10
 private val MixRed = Color(0xFFFF3B30)
 private val MixYellow = Color(0xFFFFCC00)
 private val MixGreen = Color(0xFF34C759)
-private val Digits: TextStyle @Composable get() = TextStyle(fontFeatureSettings = "tnum", fontFamily = androidx.compose.material3.LocalTextStyle.current.fontFamily)
+@Composable
+private fun digitsStyle(): TextStyle {
+    val family = androidx.compose.material3.LocalTextStyle.current.fontFamily
+    return remember(family) { TextStyle(fontFeatureSettings = "tnum", fontFamily = family) }
+}
 private val BarWidth = 5.dp
 private val BarGap = 2.dp
 private val StripWidth = 18.dp
@@ -116,7 +122,8 @@ internal fun DeskMasterMeter(state: EditorState, height: Dp, modifier: Modifier 
 private fun MeterReadout(state: EditorState, mix: LiveMix, modifier: Modifier, bar: Dp, labelSize: TextUnit, decimals: Int) {
     val left = remember { MeterBallistics() }
     val right = remember { MeterBallistics() }
-    var highest by remember(mix) { mutableFloatStateOf(mix.highest) }
+    val highest = remember(mix) { mutableStateOf(MeterBallistics.decibels(mix.highest, decimals)) }
+    val digits = digitsStyle()
     val playing = state.playing
     LaunchedEffect(mix, playing) {
         if (playing) mix.restart()
@@ -129,15 +136,21 @@ private fun MeterReadout(state: EditorState, mix: LiveMix, modifier: Modifier, b
             if (!playing) after += dt
             left.step(if (playing) mix.masterLeft else 0f, dt)
             right.step(if (playing) mix.masterRight else 0f, dt)
-            highest = mix.highest
+            val text = MeterBallistics.decibels(mix.highest, decimals)
+            if (text != highest.value) highest.value = text
         }
     }
     val label = stringResource(R.string.meter_master)
     Column(modifier.fillMaxWidth().semantics { contentDescription = label }, horizontalAlignment = Alignment.CenterHorizontally) {
         ChannelMeter(left, right, Modifier.weight(1f), bar = bar, labelSize = labelSize)
-        Text(MeterBallistics.decibels(highest, decimals), Modifier.padding(top = 4.dp).wrapContentWidth(unbounded = true), color = Am.OnDark, fontSize = (labelSize.value + 1f).sp, style = Digits, maxLines = 1, softWrap = false)
+        MeterValue(highest, digits, labelSize)
         Text("dB", color = Am.OnDarkDim, fontSize = labelSize, maxLines = 1, softWrap = false)
     }
+}
+
+@Composable
+private fun MeterValue(highest: State<String>, digits: TextStyle, labelSize: TextUnit) {
+    Text(highest.value, Modifier.padding(top = 4.dp).wrapContentWidth(unbounded = true), color = Am.OnDark, fontSize = (labelSize.value + 1f).sp, style = digits, maxLines = 1, softWrap = false)
 }
 
 @Composable

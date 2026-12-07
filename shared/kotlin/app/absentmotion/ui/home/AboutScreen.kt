@@ -68,6 +68,17 @@ internal const val WEBSITE = "https://absentmotion.com/"
 
 internal const val LICENCES_ASSET = "licenses.txt"
 
+private object LicenceCache {
+    @Volatile private var parts: List<LicencePart>? = null
+
+    fun get(load: () -> List<LicencePart>?): List<LicencePart>? {
+        parts?.let { return it }
+        val loaded = load() ?: return null
+        parts = loaded
+        return loaded
+    }
+}
+
 @Composable
 fun AboutScreen(settings: app.absentmotion.library.AppSettings, onClose: () -> Unit) {
     var licences by remember { mutableStateOf(false) }
@@ -200,7 +211,9 @@ private fun LicencesPage(onBack: () -> Unit) {
     val context = LocalContext.current
     val parts by produceState<List<LicencePart>?>(null) {
         value = withContext(Dispatchers.IO) {
-            runCatching { licenceParts(context.assets.open(LICENCES_ASSET).bufferedReader().use { it.readText() }) }.getOrDefault(emptyList())
+            LicenceCache.get {
+                runCatching { licenceParts(context.assets.open(LICENCES_ASSET).bufferedReader().use { it.readText() }) }.getOrNull()
+            } ?: emptyList()
         }
     }
     Column(Modifier.fillMaxSize().navigationBarsPadding()) {
@@ -211,7 +224,7 @@ private fun LicencesPage(onBack: () -> Unit) {
                 Text(stringResource(if (shown == null) R.string.about_loading else R.string.about_licence_unreadable), color = Am.HomeMid, fontSize = 14.sp)
             }
         } else LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp)) {
-            items(shown) { part ->
+            items(shown, key = { it.id }) { part ->
                 val gap = if (part.last) 12.dp else 0.dp
                 when (part.heading) {
                     0 -> Text(part.text, Modifier.padding(bottom = gap), color = Am.HomeInk, fontSize = 11.sp, lineHeight = 15.sp, fontFamily = FontFamily.Monospace)
@@ -225,7 +238,7 @@ private fun LicencesPage(onBack: () -> Unit) {
     }
 }
 
-internal class LicencePart(val text: String, val heading: Int, val last: Boolean)
+internal class LicencePart(val id: Int, val text: String, val heading: Int, val last: Boolean)
 
 private const val CHUNK = 24
 
@@ -237,11 +250,11 @@ internal fun licenceParts(text: String): List<LicencePart> {
         val underline = block.getOrNull(1)?.trim().orEmpty()
         if (block.size == 2 && underline.length >= 3 && underline.all { it == '-' || it == '=' }) {
             val title = block[0].trim()
-            parts += LicencePart(title, if (underline[0] == '=' && title == title.uppercase()) 2 else 1, true)
+            parts += LicencePart(parts.size, title, if (underline[0] == '=' && title == title.uppercase()) 2 else 1, true)
         } else {
             val margin = block.minOf { indent(it) }
             val lines = reflow(if (margin > 8) block.map { it.drop(margin - 4) } else block)
-            lines.chunked(CHUNK).forEachIndexed { i, chunk -> parts += LicencePart(chunk.joinToString("\n"), 0, (i + 1) * CHUNK >= lines.size) }
+            lines.chunked(CHUNK).forEachIndexed { i, chunk -> parts += LicencePart(parts.size, chunk.joinToString("\n"), 0, (i + 1) * CHUNK >= lines.size) }
         }
         block.clear()
     }

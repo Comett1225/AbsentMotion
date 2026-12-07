@@ -59,14 +59,6 @@ bool TilesLayer(const std::string& id) {
 
 bool WrapsLayer(const std::string& id) { return TilesLayer(id) || id == "absent.mirror" || id == "absent.kaleidoscope" || id == "absent.offset"; }
 
-bool CroppedBefore(const Layer& layer, float t, size_t before) {
-    for (size_t k = 0; k < std::min(before, layer.effects.size()); k++) {
-        const LayerEffect& e = layer.effects[k];
-        if (!e.hidden && e.id == "absent.crop" && (e.value("left", t, 0) > 0 || e.value("top", t, 0) > 0 || e.value("right", t, 0) > 0 || e.value("bottom", t, 0) > 0)) return true;
-    }
-    return false;
-}
-
 constexpr float kGlowScanSmoothing = 0.0802f;
 constexpr float kGlowScanSharp = 0.92f;
 constexpr float kDarkGlowSpread = 0.14f;
@@ -1144,10 +1136,13 @@ const Kernel& KernelFor(int method) {
 void Diffuse(std::vector<uint8_t>* rgba, int w, int h, const Palette& palette, int method, float strength, float amount) {
     const Kernel& kernel = KernelFor(method);
     struct Share { int dx, dy; float k; };
-    std::vector<Share> shares;
+    static thread_local std::vector<Share> shares;
+    shares.clear();
     for (const Tap& tap : kernel.taps) shares.push_back({tap.dx, tap.dy, strength * tap.weight / kernel.divisor});
     const bool whole = amount >= 1;
-    std::vector<float> error((size_t)3 * w * 3, 0.0f);
+    static thread_local std::vector<float> error;
+    error.resize((size_t)3 * w * 3);
+    std::fill(error.begin(), error.end(), 0.0f);
     for (int y = 0; y < h; y++) {
         float* rows[3] = {&error[(size_t)(y % 3) * w * 3], &error[(size_t)((y + 1) % 3) * w * 3], &error[(size_t)((y + 2) % 3) * w * 3]};
         std::fill(rows[2], rows[2] + (size_t)w * 3, 0.0f);
@@ -1561,16 +1556,27 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
     bool any = false;
     SkRect backdropWindow = SkRect::MakeEmpty();
     const size_t end = before >= 0 ? std::min((size_t)before, layer.effects.size()) : layer.effects.size();
-    const auto pointwiseAfter = [&](size_t from) {
-        for (size_t j = from; j < end; j++) {
-            const LayerEffect& next = layer.effects[j];
-            if (next.hidden || next.id == kLift || (layer.video && next.id == "absent.datamosh")) continue;
-            if (next.id == kPuppet || BuiltIn(next.id)) return false;
-            const Definition* d = find(next.id);
-            if (d && d->shader && (!d->pointwise || d->blurred)) return false;
+    std::vector<uint8_t> cropped(end + 1, 0);
+    for (size_t k = 0; k < end; k++) {
+        cropped[k + 1] = cropped[k];
+        const LayerEffect& e = layer.effects[k];
+        if (!e.hidden && e.id == "absent.crop" &&
+            (e.value("left", t, 0) > 0 || e.value("top", t, 0) > 0 || e.value("right", t, 0) > 0 || e.value("bottom", t, 0) > 0)) {
+            cropped[k + 1] = 1;
         }
-        return true;
-    };
+    }
+    std::vector<uint8_t> pointwiseSuffix(end + 1, 1);
+    for (size_t j = end; j-- > 0;) {
+        const LayerEffect& next = layer.effects[j];
+        if (next.hidden || next.id == kLift || (layer.video && next.id == "absent.datamosh")) {
+            pointwiseSuffix[j] = pointwiseSuffix[j + 1];
+        } else if (next.id == kPuppet || BuiltIn(next.id)) {
+            pointwiseSuffix[j] = 0;
+        } else {
+            const Definition* d = find(next.id);
+            pointwiseSuffix[j] = (!d || !d->shader || (d->pointwise && !d->blurred)) && pointwiseSuffix[j + 1];
+        }
+    }
     bool wrapped = false;
     const auto kept = [&](size_t k) {
         if (!backdropWindow.isEmpty()) return backdropWindow;
@@ -1580,7 +1586,7 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
             return around.isEmpty() ? *window : around;
         }
         wrapped = wrapped || WrapsLayer(layer.effects[k].id);
-        if (wrapped && !pointwiseAfter(k + 1)) {
+        if (wrapped && !pointwiseSuffix[k + 1]) {
             const SkRect wide = Budgeted(bounds.makeOutset(reach, reach), bounds, SkMatrix::Scale(tPixel, tPixel), kWrapPixels);
             if (!wide.isEmpty()) return wide;
         }
@@ -1602,7 +1608,7 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
                 const float extent = GlowExtent(value);
                 const SkRect lit = (first ? f->computeFastBounds(bounds) : bounds).makeOutset(extent, extent);
                 f = GlowFilter(value, f, withBackdrop);
-                if (first && !lit.contains(bounds) && pointwiseAfter(k + 1)) f = SkImageFilters::Crop(lit, f);
+                if (first && !lit.contains(bounds) && pointwiseSuffix[k + 1]) f = SkImageFilters::Crop(lit, f);
             } else if (e.id == "absent.outline") {
                 f = OutlineFilter(value, f);
             } else {
@@ -1635,6 +1641,16 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
             const auto value = [&](std::string_view name, int i, float fallback) {
                 const auto p = propIndex.find(name);
                 return valueOf(p == propIndex.end() ? nullptr : p->second, name, i, t, fallback);
+            };
+            const auto frequency = propIndex.find("frequency");
+            const Property* frequencyProp = frequency == propIndex.end() ? nullptr : frequency->second;
+            const auto frequencyDefault = defaultIndex.find("frequency");
+            const Anim* frequencyAnim = frequencyDefault == defaultIndex.end() ? nullptr : frequencyDefault->second;
+            const auto frequencyAt = [&](float time) {
+                const float fallback = frequencyAnim ? frequencyAnim->get(0, time, 0) : 0;
+                if (!frequencyProp) return fallback;
+                const float v = frequencyProp->anim.get(0, time, fallback);
+                return std::isfinite(v) ? v : fallback;
             };
             SkRuntimeShaderBuilder b(d->shader);
             const std::shared_ptr<const Palette> colors = d->palette ? this->palette(e, d, t) : nullptr;
@@ -1676,7 +1692,7 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
                     if (automatic && name == "size") v = {shaderArea.width() * s, shaderArea.height() * s};
                     else if (automatic && name == "time") v = {e.owner ? (float)((layer.steppedMs(timeMs) - e.ownerStart) / 1000.0) : seconds};
                     else if (automatic && name == "layer") v = {std::max(tiled.width(), 1.0f), std::max(tiled.height(), 1.0f)};
-                    else if (automatic && name == "cropped") v = {!backdropTiles && layer.kind != "embedScene" && CroppedBefore(layer, t, at) ? 1.0f : 0.0f};
+                    else if (automatic && name == "cropped") v = {!backdropTiles && layer.kind != "embedScene" && cropped[at] ? 1.0f : 0.0f};
                     else if (automatic && name == "fromLayer") v = {toShader[0], toShader[3], toShader[6], toShader[1], toShader[4], toShader[7], toShader[2], toShader[5], toShader[8]};
                     else if (automatic && name == "toLayer") {
                         SkMatrix inverse;
@@ -1686,11 +1702,8 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
                     else if (automatic && name == "duration") v = {(float)((layer.endTime - layer.startTime) / 1000.0)};
                     else if (automatic && name == "cycles") {
                         const double span = std::max((double)(layer.endTime - layer.startTime), 1.0);
-                        const Property* frequency = nullptr;
-                        const auto found = propIndex.find("frequency");
-                        if (found != propIndex.end()) frequency = found->second;
                         double sum = 0;
-                        for (int k = 0; k < 64; k++) sum += valueOf(frequency, "frequency", 0, (float)(seconds * (k + 0.5) / 64 * 1000.0 / span), 0);
+                        for (int k = 0; k < 64; k++) sum += frequencyAt((float)(seconds * (k + 0.5) / 64 * 1000.0 / span));
                         v = {(float)(sum * seconds / 64)};
                     }
                     else if (automatic && name == "orient") {

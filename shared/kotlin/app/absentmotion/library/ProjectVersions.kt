@@ -41,16 +41,18 @@ class ProjectVersions(private val root: File, private val now: () -> Long = Syst
         }
 
     private fun snapshot(id: String, minGapMs: Long, same: (File) -> Boolean, write: (File) -> Unit): Boolean {
-        val newest = list(id).firstOrNull()
+        val versions = list(id)
+        val newest = versions.firstOrNull()
         val time = now()
         val last = newest?.time?.takeIf { it <= time } ?: written[id]
         if (newest != null && (last != null && time - last in 0 until minGapMs || runCatching { same(newest.file) }.getOrDefault(false))) return false
         var name = maxOf(time, (newest?.time ?: 0) + 1)
         while (File(dir(id), "$name.xml").exists()) name++
-        write(File(dir(id), "$name.xml"))
+        val target = File(dir(id), "$name.xml")
+        write(target)
         if (written.size > 512) written.clear()
         written[id] = time
-        prune(id)
+        prune(id, versions + Version(target, name))
         return true
     }
 
@@ -61,8 +63,9 @@ class ProjectVersions(private val root: File, private val now: () -> Long = Syst
     internal fun keepDamaged(id: String, source: File) =
         writeFileAtomically(File(dir(id), "${now()}.damaged")) { out -> source.inputStream().use { it.copyTo(out) } }
 
-    fun prune(id: String) {
-        val all = list(id)
+    fun prune(id: String) = prune(id, list(id))
+
+    private fun prune(id: String, all: List<Version>) {
         val keep = retained(all.map { it.time }, now(), zone())
         all.filter { it.time !in keep }.forEach { it.file.delete(); it.thumbnail.delete() }
     }

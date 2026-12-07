@@ -214,20 +214,41 @@ internal fun cmapFormat4(codes: Map<Int, Int>): ByteArray? {
 private fun cmapGlyph(cmap: ByteArray, at: Int, code: Int): Int = when (u16(cmap, at)) {
     4 -> {
         val segments = u16(cmap, at + 6) / 2
-        (0 until segments).firstOrNull { u16(cmap, at + 14 + it * 2) >= code }?.let { s ->
-            val start = u16(cmap, at + 16 + segments * 2 + s * 2)
-            val delta = u16(cmap, at + 16 + segments * 4 + s * 2)
-            val rangeAt = at + 16 + segments * 6 + s * 2
+        var low = 0
+        var high = segments
+        while (low < high) {
+            val mid = (low + high) ushr 1
+            if (u16(cmap, at + 14 + mid * 2) < code) low = mid + 1 else high = mid
+        }
+        if (low >= segments) 0 else {
+            val start = u16(cmap, at + 16 + segments * 2 + low * 2)
+            val delta = u16(cmap, at + 16 + segments * 4 + low * 2)
+            val rangeAt = at + 16 + segments * 6 + low * 2
             val range = u16(cmap, rangeAt)
             when {
                 code < start -> 0
                 range == 0 -> (code + delta) and 0xFFFF
                 else -> u16(cmap, rangeAt + range + (code - start) * 2).let { if (it == 0) 0 else (it + delta) and 0xFFFF }
             }
-        } ?: 0
+        }
     }
-    12 -> (0 until minOf(u32(cmap, at + 12), 0x10000L).toInt()).map { at + 16 + it * 12 }
-        .firstOrNull { u32(cmap, it) <= code && code <= u32(cmap, it + 4) }?.let { (u32(cmap, it + 8) + code - u32(cmap, it)).toInt() } ?: 0
+    12 -> {
+        var low = 0
+        var high = minOf(u32(cmap, at + 12), 0x10000L).toInt() - 1
+        var glyph = 0
+        while (low <= high) {
+            val mid = (low + high) ushr 1
+            val record = at + 16 + mid * 12
+            val start = u32(cmap, record)
+            val end = u32(cmap, record + 4)
+            when {
+                code < start -> high = mid - 1
+                code > end -> low = mid + 1
+                else -> { glyph = (u32(cmap, record + 8) + code - start).toInt(); low = high + 1 }
+            }
+        }
+        glyph
+    }
     else -> cmapCodes(cmap, at)[code] ?: 0
 }
 
@@ -303,7 +324,11 @@ fun fontFace(file: java.io.File, index: Int = 0): FontFace? {
         os2?.let { u16(it, 62) and 1 != 0 } ?: found["head"]?.let { u16(it, 44) and 2 != 0 } ?: false)
 }
 
-private fun unicodeMapped(cmap: ByteArray) = (0 until u16(cmap, 2)).any { u16(cmap, 4 + it * 8) == 0 || u16(cmap, 4 + it * 8) == 3 && u16(cmap, 6 + it * 8) in setOf(1, 10) }
+private fun unicodeMapped(cmap: ByteArray) = (0 until u16(cmap, 2)).any { i ->
+    val platform = u16(cmap, 4 + i * 8)
+    val encoding = u16(cmap, 6 + i * 8)
+    platform == 0 || platform == 3 && (encoding == 1 || encoding == 10)
+}
 
 fun unicodeCopy(file: java.io.File, target: java.io.File): java.io.File? = runCatching {
     if (target.isFile) return@runCatching target
@@ -330,9 +355,19 @@ fun unicodeMapsOnce(dir: java.io.File, marker: java.io.File) {
     runCatching { marker.parentFile?.mkdirs(); marker.createNewFile() }
 }
 
-internal fun unicodeGlyph(cmap: ByteArray, code: Int): Int = (0 until u16(cmap, 2))
-    .filter { u16(cmap, 4 + it * 8) == 0 || u16(cmap, 4 + it * 8) == 3 && u16(cmap, 6 + it * 8) in setOf(1, 10) }
-    .firstNotNullOfOrNull { cmapGlyph(cmap, u32(cmap, 8 + it * 8).toInt(), code).takeIf { glyph -> glyph != 0 } } ?: 0
+internal fun unicodeGlyph(cmap: ByteArray, code: Int): Int {
+    for (i in 0 until u16(cmap, 2)) {
+        val platform = u16(cmap, 4 + i * 8)
+        if (platform != 0) {
+            if (platform != 3) continue
+            val encoding = u16(cmap, 6 + i * 8)
+            if (encoding != 1 && encoding != 10) continue
+        }
+        val glyph = cmapGlyph(cmap, u32(cmap, 8 + i * 8).toInt(), code)
+        if (glyph != 0) return glyph
+    }
+    return 0
+}
 
 internal fun fontTable(font: ByteArray, tag: String): ByteArray? = tables(font).firstOrNull { it.tag == tag }?.data
 

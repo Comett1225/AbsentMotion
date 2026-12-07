@@ -53,6 +53,8 @@ private val foldedTexts = object : LinkedHashMap<String, String>(256, 0.75f, tru
     override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, String>) = size > 4096
 }
 
+private val corpusTexts = java.util.concurrent.ConcurrentHashMap<String, String>()
+
 private fun needsNormalization(text: String): Boolean {
     for (char in text) {
         if (char < '\u0080') continue
@@ -64,17 +66,20 @@ private fun needsNormalization(text: String): Boolean {
     return false
 }
 
-private fun folded(text: String): String = synchronized(foldedTexts) {
-    foldedTexts.getOrPut(text) {
-        when {
-            text.all { it < '\u0080' } -> text.lowercase(Locale.ROOT)
-            !needsNormalization(text) -> text.lowercase(Locale.ROOT)
-            else -> Normalizer.normalize(text, Normalizer.Form.NFD).replace(Marks, "").lowercase(Locale.ROOT)
-        }
-    }
+private fun fold(text: String): String = when {
+    text.all { it < '\u0080' } -> text.lowercase(Locale.ROOT)
+    !needsNormalization(text) -> text.lowercase(Locale.ROOT)
+    else -> Normalizer.normalize(text, Normalizer.Form.NFD).replace(Marks, "").lowercase(Locale.ROOT)
 }
 
-internal fun foldedSearchText(text: String): String = folded(text)
+private fun folded(text: String): String = synchronized(foldedTexts) {
+    foldedTexts.getOrPut(text) { fold(text) }
+}
+
+internal fun foldedSearchText(text: String): String {
+    if (corpusTexts.size > 8192) corpusTexts.clear()
+    return corpusTexts.computeIfAbsent(text) { fold(it) }
+}
 
 internal fun matchesFoldedSearch(query: String, foldedText: String): Boolean {
     val words = wordsOf(query)

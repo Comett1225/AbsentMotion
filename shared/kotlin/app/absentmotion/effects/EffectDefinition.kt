@@ -5,11 +5,18 @@ import app.absentmotion.model.XmlNode
 import app.absentmotion.model.withKeyframes
 import app.absentmotion.model.formatFloats
 import app.absentmotion.model.valueAt
+import app.absentmotion.ui.editor.foldedSearchText
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.InputStream
 import java.util.Base64
 import java.util.Locale
+
+private val ColourPattern = Regex("#[0-9a-f]{8}")
+private val SlugSeparators = Regex("[^a-z0-9]+")
+private val PageSeparators = Regex("[^a-z0-9]")
+private val StageNamePattern = Regex("[A-Za-z][A-Za-z0-9_]{0,31}")
+private val PngFilePattern = Regex("[a-z0-9_-]+\\.png")
 
 data class EffectParam(
     val id: String,
@@ -51,7 +58,7 @@ data class EffectParam(
             "point" -> (d as JSONArray).let { formatFloats(floatArrayOf(it.getDouble(0).toFloat(), it.getDouble(1).toFloat())) }
             "wheel" -> (d as JSONArray).let { a -> formatFloats(floatArrayOf(a.getDouble(0).toFloat().mod(360f), a.getDouble(1).toFloat().coerceIn(0f, 1f), a.getDouble(2).toFloat().coerceIn(-1f, 1f))) }
             "color" -> (d as String).lowercase(Locale.US).let { if (it.length == 7) "#ff" + it.drop(1) else it }
-                .also { require(Regex("#[0-9a-f]{8}").matches(it)) { "$id: colour $d" } }
+                .also { require(ColourPattern.matches(it)) { "$id: colour $d" } }
             "switch" -> (d == true || (d as? Number)?.toInt() == 1).toString()
             "text" -> d as String
             else -> formatFloats(floatArrayOf((d as Number).toFloat()))
@@ -96,7 +103,7 @@ data class EffectShortcut(val key: String, val name: String, val description: St
 
 data class EffectPreset(
     val name: String, val values: Map<String, String>, val keys: Map<String, List<Keyframe>>,
-    val slug: String = name.lowercase(Locale.US).replace(Regex("[^a-z0-9]+"), "-").trim('-'),
+    val slug: String = name.lowercase(Locale.US).replace(SlugSeparators, "-").trim('-'),
 )
 
 data class EffectDefinition(
@@ -135,6 +142,13 @@ data class EffectDefinition(
     val isAdded: Boolean get() = id.startsWith(AddedEffectPrefix)
     val thumbnail: String get() = if (isAdded) addedPicture ?: "added/$key.webp" else "thumb/${shortcut ?: key}.webp"
     val hero: String get() = if (isAdded) addedHero ?: thumbnail else "thumb/${shortcut ?: key}.hero.avif"
+
+    internal val sortName: String by lazy { name.lowercase(Locale.ROOT) }
+    internal val foldedName: String by lazy { foldedSearchText(name) }
+    internal val foldedAliases: List<String> by lazy { aliases.map { foldedSearchText(it) } }
+    internal val foldedSearch: String by lazy {
+        foldedSearchText((listOf(name, description) + aliases).joinToString("\n"))
+    }
 
     fun shortcutTiles(): List<EffectDefinition> = shortcuts.map { s ->
         copy(name = s.name, description = s.description, since = s.since ?: since, shortcut = s.key, shortcuts = emptyList(), alsoIn = s.also, aliases = emptyList())
@@ -189,14 +203,18 @@ data class EffectDefinition(
         return number?.let { kotlin.math.round(it).toInt() } in values
     }
 
-    fun runtimeXml(): String = XmlNode("effect", listOfNotNull("id" to id, sksl?.let { "sksl" to it }, repeat?.let { "repeat" to it },
-        condition?.let { "when" to it.first }, condition?.let { "above" to it.second.toString() }).toMap(),
-        params.map { XmlNode("param", mapOf("name" to it.id, "value" to it.missingDefault)) } +
-            passes.map { p ->
-                XmlNode("pass", listOfNotNull("target" to p.target, p.sksl?.let { "sksl" to it }, p.blur?.let { "blur" to it }, "downsample" to "${p.downsample}",
-                    p.condition?.let { "when" to it.first }, p.condition?.let { "above" to it.second.toString() }).toMap())
-            } +
-            images.map { (name, png) -> XmlNode("image", mapOf("name" to name, "png" to png)) }).toXml()
+    private val cachedRuntimeXml: String by lazy {
+        XmlNode("effect", listOfNotNull("id" to id, sksl?.let { "sksl" to it }, repeat?.let { "repeat" to it },
+            condition?.let { "when" to it.first }, condition?.let { "above" to it.second.toString() }).toMap(),
+            params.map { XmlNode("param", mapOf("name" to it.id, "value" to it.missingDefault)) } +
+                passes.map { p ->
+                    XmlNode("pass", listOfNotNull("target" to p.target, p.sksl?.let { "sksl" to it }, p.blur?.let { "blur" to it }, "downsample" to "${p.downsample}",
+                        p.condition?.let { "when" to it.first }, p.condition?.let { "above" to it.second.toString() }).toMap())
+                } +
+                images.map { (name, png) -> XmlNode("image", mapOf("name" to name, "png" to png)) }).toXml()
+    }
+
+    fun runtimeXml(): String = cachedRuntimeXml
 
     companion object {
         const val DefaultVendor = "aftereffects"
@@ -232,7 +250,11 @@ data class EffectDefinition(
             val sksl = json.optString("sksl").takeIf { it.isNotBlank() }
             require(native || sksl != null) { "$key: no shader" }
             val parsed = List(params.length()) { EffectParam.parse(params.getJSONObject(it)) }
-            parsed.forEachIndexed { i, p -> require(p.after == null || parsed.take(i).any { it.id == p.after }) { "$key.${p.id}: after ${p.after} is not an earlier parameter" } }
+            val seen = HashSet<String>(parsed.size)
+            for (p in parsed) {
+                require(p.after == null || p.after in seen) { "$key.${p.id}: after ${p.after} is not an earlier parameter" }
+                seen += p.id
+            }
             val stages = stages(key, json, parsed, openImage)
             val presets = json.optJSONArray("presets") ?: JSONArray()
             val shortcuts = json.optJSONArray("shortcuts") ?: JSONArray()
@@ -240,7 +262,7 @@ data class EffectDefinition(
             return EffectDefinition("absent.$key", key, name, category, json.optString("description"),
                 parsed, if (native) null else sksl, native, since = json.optString("since").takeIf { it.isNotBlank() },
                 presets = List(presets.length()) { preset(key, parsed, presets.getJSONObject(it)) },
-                page = name.lowercase(Locale.US).replace(Regex("[^a-z0-9]"), ""),
+                page = name.lowercase(Locale.US).replace(PageSeparators, ""),
                 aliases = List(aliases.length()) { aliases.optString(it) }.filter { it.isNotBlank() },
                 passes = stages.passes, images = stages.images, repeat = stages.repeat, condition = stages.condition, group = group, vendor = vendor,
                 alsoIn = (json.optJSONArray("also") ?: JSONArray()).let { a -> List(a.length()) { a.getString(it) } }.onEach { require(it in EffectCatalog.Categories && it != category) { "$key: unknown also category $it" } },
@@ -256,17 +278,15 @@ data class EffectDefinition(
         private class Stages(val passes: List<EffectPass>, val images: Map<String, String>, val repeat: String?, val condition: Pair<String, Float>?)
 
         private fun stages(key: String, json: JSONObject, params: List<EffectParam>, openImage: ((String) -> InputStream)?): Stages {
-            val name = Regex("[A-Za-z][A-Za-z0-9_]{0,31}")
-            val pngFile = Regex("[a-z0-9_-]+\\.png")
             val numbers = params.filter { it.kind == "float" || it.kind == "angle" || it.kind == "choice" || it.kind == "switch" }.map { it.id }.toSet()
             fun number(id: String) = id.also { require(it in numbers) { "$key: $it is not a number setting" } }
             fun condition(o: JSONObject?) = o?.let { number(it.getString("param")) to it.getDouble("above").toFloat() }
             val taken = mutableSetOf("image", "backdrop")
             val pictures = json.optJSONObject("images")?.let { o ->
                 o.keys().asSequence().toList().associateWith { n ->
-                    require(name.matches(n) && taken.add(n)) { "$key: image name $n" }
+                    require(StageNamePattern.matches(n) && taken.add(n)) { "$key: image name $n" }
                     val source = o.getString(n)
-                    if (openImage != null && pngFile.matches(source)) {
+                    if (openImage != null && PngFilePattern.matches(source)) {
                         openImage(source).use { Base64.getEncoder().encodeToString(it.readBytes()) }.also { require(it.isNotEmpty()) }
                     } else source.also { require(Base64.getDecoder().decode(it).isNotEmpty()) }
                 }
@@ -276,7 +296,7 @@ data class EffectDefinition(
             require(list.length() <= 8) { "$key: too many passes" }
             val passes = List(list.length()) { i ->
                 val p = list.getJSONObject(i)
-                val target = p.getString("target").also { require(name.matches(it) && taken.add(it)) { "$key: pass target $it" } }
+                val target = p.getString("target").also { require(StageNamePattern.matches(it) && taken.add(it)) { "$key: pass target $it" } }
                 val sksl = p.optString("sksl").takeIf { it.isNotBlank() }
                 val raw = p.opt("blur")
                 val blur = if (raw is Number) raw.toDouble().also { require(it.isFinite()) { "$key: pass $target blur" } }.toString() else (raw as? String)?.let(::number)

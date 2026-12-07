@@ -223,7 +223,7 @@ private fun Swatch(argb: Int) {
 private fun CustomSize(form: Form) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         NumberField(form.customW, form::editWidth, form::commitSides, Modifier.weight(1f))
-        val tint = if (form.linked) Am.Navy else Am.HomeFaint
+        val tint = if (form.linked) Am.Navy else Am.HomeDim
         DeskIconButton(HomeIcons.Link, stringResource(R.string.newproject_link), form::toggleLink, tint = tint, tooltip = stringResource(R.string.newproject_link))
         NumberField(form.customH, form::editHeight, form::commitSides, Modifier.weight(1f))
     }

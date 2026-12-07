@@ -309,7 +309,9 @@ internal fun AiVideoDialog(tools: AiTools, scene: Scene) {
 internal fun AiNoiseDialog(tools: AiTools) {
     if (tools.noiseSetup == null) return
     val context = LocalContext.current
-    val missing = if (app.absentmotion.ai.AiModel.revision >= 0 && app.absentmotion.ai.AiModel.Noise.installed(context)) 0L else app.absentmotion.ai.AiModel.Noise.bytes
+    val missing = remember(app.absentmotion.ai.AiModel.revision) {
+        if (app.absentmotion.ai.AiModel.revision >= 0 && app.absentmotion.ai.AiModel.Noise.installed(context)) 0L else app.absentmotion.ai.AiModel.Noise.bytes
+    }
     AlertDialog(onDismissRequest = { tools.noiseSetup = null },
         title = { Text(stringResource(AiAction.Noise.title), color = Am.OnDark) },
         text = {
@@ -514,6 +516,7 @@ internal fun AiProgressDialog(tools: AiTools) {
 @Composable
 internal fun AiSmoothDialog(tools: AiTools, scene: Scene) {
     val layer = tools.smoothSetup ?: return
+    val context = LocalContext.current
     var help by remember { mutableStateOf(false) }
     val previous = layer.aiMarks.firstOrNull { it.kind == AiKind.Smooth }
     val media = previous?.media ?: layer.mediaFill?.uri?.let(scene::media)
@@ -525,7 +528,7 @@ internal fun AiSmoothDialog(tools: AiTools, scene: Scene) {
     val estimate = if (ai && plan != null) app.absentmotion.ui.export.aiSmoothEstimate(
         AiSmooth.gmac(s.level, plan.frames.toDouble(), media.width, media.height), s.level) else null
     val cannot = estimate?.verdict == AiVerdict.Cannot
-    val download = ai && !AiSmooth.installed(LocalContext.current, s.level)
+    val download = remember(ai, s.level, app.absentmotion.ai.AiModel.revision) { ai && !AiSmooth.installed(context, s.level) }
     AlertDialog(onDismissRequest = { tools.smoothSetup = null },
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {

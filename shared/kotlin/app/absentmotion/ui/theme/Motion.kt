@@ -31,6 +31,7 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -113,6 +114,9 @@ internal val LocalPresence: ProvidableCompositionLocal<PresenceState?> = composi
 
 @Composable
 fun Presence(visible: Boolean, content: @Composable () -> Unit) {
+    var seen by remember { mutableStateOf(false) }
+    if (visible && !seen) seen = true
+    if (!seen) return
     val state = remember { MutableTransitionState(false) }
     SideEffect { state.targetState = visible }
     val transition = rememberTransition(state, label = "presence")

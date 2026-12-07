@@ -73,6 +73,15 @@ data class Palette(
     val SelectionBorder: Color? = null,
     val SelectionHandle: Color? = null,
 ) {
+    val editorIsLight: Boolean = TopBar.luminance() > 0.5f
+    val homeIsLight: Boolean = HomeBg.luminance() > 0.5f
+    private val navyIsLight: Boolean = Navy.luminance() > 0.5f
+    val OnScrimAccent: Color = if (homeIsLight) OnNavyAccent else HomeAccent
+    val DoneBg: Color = if (navyIsLight) HomeBg else Navy
+    val OnDone: Color = if (navyIsLight) HomeInk else OnNavy
+    val OnDoneAccent: Color = if (navyIsLight) HomeAccent else OnNavyAccent
+    val DoneButton: Color = if (navyIsLight) Card else NavyHi
+
     fun toMap(): Map<String, Color> = linkedMapOf(
         "TopBar" to TopBar,
         "PreviewBg" to PreviewBg,
@@ -492,14 +501,13 @@ data class Palette(
 object Am {
     var palette: Palette by globalState { mutableStateOf(Palette.AbsentMotion) }
 
-    val editorIsLight: Boolean get() = palette.TopBar.luminance() > 0.5f
-    val homeIsLight: Boolean get() = palette.HomeBg.luminance() > 0.5f
-    val OnScrimAccent: Color get() = if (homeIsLight) palette.OnNavyAccent else palette.HomeAccent
-    private val navyIsLight: Boolean get() = palette.Navy.luminance() > 0.5f
-    val DoneBg: Color get() = if (navyIsLight) palette.HomeBg else palette.Navy
-    val OnDone: Color get() = if (navyIsLight) palette.HomeInk else palette.OnNavy
-    val OnDoneAccent: Color get() = if (navyIsLight) palette.HomeAccent else palette.OnNavyAccent
-    val DoneButton: Color get() = if (navyIsLight) palette.Card else palette.NavyHi
+    val editorIsLight: Boolean get() = palette.editorIsLight
+    val homeIsLight: Boolean get() = palette.homeIsLight
+    val OnScrimAccent: Color get() = palette.OnScrimAccent
+    val DoneBg: Color get() = palette.DoneBg
+    val OnDone: Color get() = palette.OnDone
+    val OnDoneAccent: Color get() = palette.OnDoneAccent
+    val DoneButton: Color get() = palette.DoneButton
 
     val TopBar: Color get() = palette.TopBar
     val PreviewBg: Color get() = palette.PreviewBg

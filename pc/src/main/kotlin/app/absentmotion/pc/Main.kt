@@ -116,19 +116,31 @@ fun main(args: Array<String>) {
             LaunchedEffect(window) { app.absentmotion.desk.copyDrops(window) }
             if (DeskOs.mac) DeskMenus(desk)
             DisposableEffect(window) {
+                var pending: java.awt.Rectangle? = null
+                fun flush() {
+                    val rect = pending ?: return
+                    pending = null
+                    prefs.putInt("windowWidth", rect.width); prefs.putInt("windowHeight", rect.height)
+                    prefs.putInt("windowX", rect.x); prefs.putInt("windowY", rect.y)
+                }
+                val timer = javax.swing.Timer(400) { flush() }.apply { isRepeats = false }
                 val listener = object : ComponentAdapter() {
                     private fun save() {
                         if (!window.isShowing || window.extendedState != java.awt.Frame.NORMAL) return
-                        prefs.putInt("windowWidth", window.width); prefs.putInt("windowHeight", window.height)
-                        prefs.putInt("windowX", window.x); prefs.putInt("windowY", window.y)
+                        pending = java.awt.Rectangle(window.x, window.y, window.width, window.height)
+                        timer.restart()
                     }
                     override fun componentMoved(e: ComponentEvent) = save()
                     override fun componentResized(e: ComponentEvent) = save()
                 }
+                val closing = object : java.awt.event.WindowAdapter() {
+                    override fun windowClosing(e: java.awt.event.WindowEvent) { timer.stop(); flush() }
+                }
                 val maximized = java.awt.event.WindowStateListener { prefs.putBoolean("windowMaximized", it.newState and java.awt.Frame.MAXIMIZED_BOTH == java.awt.Frame.MAXIMIZED_BOTH) }
                 window.addComponentListener(listener)
                 window.addWindowStateListener(maximized)
-                onDispose { window.removeComponentListener(listener); window.removeWindowStateListener(maximized) }
+                window.addWindowListener(closing)
+                onDispose { timer.stop(); flush(); window.removeComponentListener(listener); window.removeWindowStateListener(maximized); window.removeWindowListener(closing) }
             }
             app.absentmotion.ui.theme.ThemeFadeHost { app.absentmotion.ui.theme.FollowSystemTheme(desk.settings); app.absentmotion.ui.theme.UiFontHost(desk.settings) { DeskApp(desk) } }
         } }

@@ -59,6 +59,10 @@ private val BrowserLine get() = Am.Line
 @OptIn(ExperimentalFoundationApi::class)
 internal fun FontBrowser(library: FontLibrary, onSelect: (String) -> Unit, onClose: () -> Unit, googleList: (suspend () -> List<GoogleFamily>)? = null, deviceList: List<FontName>? = null) {
     val context = LocalContext.current
+    val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+    val languageChoices = remember(locale) {
+        FontCatalog.languages.keys.map { it to context.getString(LanguageLabels.getValue(it)) }.sortedBy { it.second }
+    }
     val searchFocus = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
     val links = androidx.compose.ui.platform.LocalUriHandler.current
@@ -233,7 +237,7 @@ internal fun FontBrowser(library: FontLibrary, onSelect: (String) -> Unit, onClo
                         MenuPopup(DropOrRise, { languageMenu = false }) {
                             Column(Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState())) {
                                 MenuRow(stringResource(R.string.all_languages), trailing = if (language == 0) PanelIcons.Check else null) { language = 0; languageMenu = false }
-                                FontCatalog.languages.keys.map { it to stringResource(LanguageLabels.getValue(it)) }.sortedBy { it.second }.forEach { (id, label) ->
+                                languageChoices.forEach { (id, label) ->
                                     MenuRow(label, trailing = if (language == id) PanelIcons.Check else null) { language = id; languageMenu = false }
                                 }
                             }

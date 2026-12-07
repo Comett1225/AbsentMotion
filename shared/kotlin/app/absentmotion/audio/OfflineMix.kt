@@ -27,8 +27,23 @@ internal class OfflineMix(
     private val block = FloatArray(BLOCK * 2)
     private var index = Long.MIN_VALUE
 
-    override fun invoke(startUs: Long, endUs: Long): ShortArray =
-        floats(startUs, endUs).let { mixed -> ShortArray(mixed.size) { (mixed[it] * 32767f).roundToInt().coerceIn(-32768, 32767).toShort() } }
+    override fun invoke(startUs: Long, endUs: Long): ShortArray {
+        val first = Math.round(startUs * rate / 1e6)
+        val frames = (Math.round(endUs * rate / 1e6) - first).toInt()
+        val out = ShortArray(frames * 2)
+        var f = first
+        while (f < first + frames) {
+            val i = Math.floorDiv(f, BLOCK.toLong())
+            val mixed = blockAt(i)
+            val offset = (f - i * BLOCK).toInt()
+            val take = min(BLOCK - offset, (first + frames - f).toInt())
+            val src = 2 * offset
+            val dst = (2 * (f - first)).toInt()
+            for (k in 0 until 2 * take) out[dst + k] = (mixed[src + k] * 32767f).roundToInt().coerceIn(-32768, 32767).toShort()
+            f += take
+        }
+        return out
+    }
 
     override fun floats(startUs: Long, endUs: Long): FloatArray {
         val first = Math.round(startUs * rate / 1e6)

@@ -63,11 +63,6 @@ internal fun updateDownloadHint(canNotify: Boolean) = if (canNotify) R.string.up
 @Composable
 internal fun UpdateDialog() {
     val context = LocalContext.current
-    val notify = rememberUpdateNotifyAsk()
-    fun start(release: Release) {
-        val download = { Updates.answer = null; Updater.start(context, release) }
-        if (notify.ready(download)) download()
-    }
     val step = Updater.step
     val prompt = Updater.confirm
     LaunchedEffect(prompt) {
@@ -77,7 +72,7 @@ internal fun UpdateDialog() {
         Updater.confirmShown(context, failed)
     }
     if (step != UpdateStep.Idle) {
-        if (!Updater.hidden) UpdateFlowDialog(step, ::start)
+        if (!Updater.hidden) UpdateFlowHost(step)
         return
     }
     val shown = Updates.answer ?: return
@@ -94,6 +89,11 @@ internal fun UpdateDialog() {
     fun open(link: String) = runCatching { links.openUri(link) }.onFailure {
         android.widget.Toast.makeText(context, context.getString(R.string.update_open_failed), android.widget.Toast.LENGTH_LONG).show()
     }
+    val notify = rememberUpdateNotifyAsk()
+    fun start(release: Release) {
+        val download = { Updates.answer = null; Updater.start(context, release) }
+        if (notify.ready(download)) download()
+    }
     UpdateCard(HomeIcons.ArrowDown, stringResource(R.string.update_available, release.version), close) {
         UpdateOfferContent(
             available, Updates.installed(context), warnMetered(available, remember(available) { Updater.metered(context) }), Updates.source.label,
@@ -102,6 +102,17 @@ internal fun UpdateDialog() {
             },
         )
     }
+}
+
+@Composable
+private fun UpdateFlowHost(step: UpdateStep) {
+    val context = LocalContext.current
+    val notify = rememberUpdateNotifyAsk()
+    fun start(release: Release) {
+        val download = { Updates.answer = null; Updater.start(context, release) }
+        if (notify.ready(download)) download()
+    }
+    UpdateFlowDialog(step, ::start)
 }
 
 @Composable

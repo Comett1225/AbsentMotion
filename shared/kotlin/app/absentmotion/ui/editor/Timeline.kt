@@ -1426,9 +1426,29 @@ private class TimelineView(val state: EditorState, density: Density, private val
     }
 
     private fun keyNear(layer: Layer, x: Float, time: TimeScale): Int? {
+        val frames = keyFrames(layer)
+        if (frames.isEmpty()) return null
         val scene = state.scene
-        fun distance(frame: Int) = abs(time.x(scene.frameStart(frame).toFloat()) - x)
-        return keyFrames(layer).minByOrNull(::distance)?.takeIf { distance(it) <= KeyGrab.px }
+        var low = 0
+        var high = frames.lastIndex
+        while (low <= high) {
+            val mid = (low + high).ushr(1)
+            if (time.x(scene.frameStart(frames[mid]).toFloat()) < x) low = mid + 1 else high = mid - 1
+        }
+        var best = -1
+        var bestDistance = Float.MAX_VALUE
+        if (low <= frames.lastIndex) {
+            best = low
+            bestDistance = abs(time.x(scene.frameStart(frames[low]).toFloat()) - x)
+        }
+        if (low > 0) {
+            val distance = abs(time.x(scene.frameStart(frames[low - 1]).toFloat()) - x)
+            if (distance <= bestDistance) {
+                best = low - 1
+                bestDistance = distance
+            }
+        }
+        return if (best >= 0 && bestDistance <= KeyGrab.px) frames[best] else null
     }
 
     fun grabKey(hit: Hit.Key, scope: KeyScope? = if (hit.id == state.selectedId) state.keyScope else null) {

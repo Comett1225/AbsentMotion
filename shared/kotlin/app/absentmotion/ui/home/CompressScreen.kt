@@ -26,6 +26,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -65,7 +66,6 @@ import app.absentmotion.tools.CustomVideoSides
 import app.absentmotion.tools.DiscordLimit
 import app.absentmotion.tools.PickedMedia
 import app.absentmotion.tools.SoundKbps
-import app.absentmotion.tools.clearCompressed
 import app.absentmotion.tools.compressPicture
 import app.absentmotion.tools.compressVideo
 import app.absentmotion.tools.estimatePicture
@@ -83,10 +83,8 @@ import app.absentmotion.ui.theme.Am
 import app.absentmotion.ui.theme.animatedColor
 import app.absentmotion.ui.theme.withUiFont
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.util.Locale
 import app.absentmotion.ui.editor.panels.DoubleTapToType
 import app.absentmotion.ui.HoldName
@@ -127,8 +125,8 @@ internal fun CompressScreen(initial: android.net.Uri? = null, onClose: () -> Uni
     var step by remember { mutableStateOf<Step>(Step.Ready) }
     var work by remember { mutableStateOf<Job?>(null) }
     var saving by remember { mutableStateOf(false) }
-    val running = step is Step.Running
-    LaunchedEffect(Unit) { withContext(Dispatchers.IO) { clearCompressed(context) } }
+    val running by remember { derivedStateOf { step is Step.Running } }
+    val done by remember { derivedStateOf { step as? Step.Done } }
     val picker = rememberMediaPicker { uri ->
         if (uri != null) scope.launch {
             work?.cancel()
@@ -217,8 +215,7 @@ internal fun CompressScreen(initial: android.net.Uri? = null, onClose: () -> Uni
     }) {
         Spacer(Modifier.height(20.dp))
         PickCard(picked, unreadable, !running) { picker.launch() }
-        val done = step as? Step.Done
-        if (done != null && picked != null) ResultPreview(done.result, picked!!.uri)
+        if (done != null && picked != null) ResultPreview(done!!.result, picked!!.uri)
     }
 }
 

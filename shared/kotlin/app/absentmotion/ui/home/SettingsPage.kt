@@ -46,6 +46,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -121,6 +122,7 @@ private val Ease = tween<Float>(280, easing = FastOutSlowInEasing)
 @Composable
 internal fun SettingsPage(settings: AppSettings, onRestored: () -> Unit, onClose: () -> Unit) {
     var open by remember { mutableStateOf<SettingsSection?>(null) }
+    var entered by rememberSaveable { mutableStateOf(false) }
     var about by remember { mutableStateOf(false) }
     var help by remember { mutableStateOf(false) }
     var crashLogs by remember { mutableStateOf(false) }
@@ -129,6 +131,7 @@ internal fun SettingsPage(settings: AppSettings, onRestored: () -> Unit, onClose
     var whatsNew by remember { mutableStateOf(false) }
     var tools by remember { mutableStateOf(false) }
     val mainScroll = rememberScrollState()
+    LaunchedEffect(Unit) { delay(650L); entered = true }
     BackHandler { if (open != null) open = null else onClose() }
     fun choose(section: SettingsSection) {
         when (section) {
@@ -144,8 +147,8 @@ internal fun SettingsPage(settings: AppSettings, onRestored: () -> Unit, onClose
                 (slideInHorizontally(tween(300, easing = FastOutSlowInEasing)) { if (forward) it / 5 else -it / 5 } + fadeIn(tween(240, 60))) togetherWith
                     (slideOutHorizontally(tween(300, easing = FastOutSlowInEasing)) { if (forward) -it / 5 else it / 5 } + fadeOut(tween(160)))
             }, label = "settings") { page ->
-                if (page == null) Main(settings, mainScroll, ::choose, { whatsNew = true }, { about = true }, { crashLogs = true }, onClose)
-                else Page(page, settings, onRestored, { help = true }, { demoNote = it }) { open = null }
+                if (page == null) Main(settings, mainScroll, ::choose, { whatsNew = true }, { about = true }, { crashLogs = true }, onClose, entered)
+                else Page(page, settings, onRestored, { help = true }, { demoNote = it }, entered) { open = null }
             }
         }
     }
@@ -189,10 +192,14 @@ private fun Modifier.pressable(onClick: () -> Unit): Modifier {
 }
 
 @Composable
-private fun Appear(index: Int, content: @Composable () -> Unit) {
-    val shown = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { delay(25L * index); shown.animateTo(1f, tween(320, easing = FastOutSlowInEasing)) }
-    Box(Modifier.graphicsLayer { alpha = shown.value; translationY = (1f - shown.value) * 24.dp.toPx() }) { content() }
+private fun Appear(index: Int, animate: Boolean, content: @Composable () -> Unit) {
+    val shown = remember(animate) { if (animate) Animatable(0f) else null }
+    LaunchedEffect(shown) {
+        val anim = shown ?: return@LaunchedEffect
+        delay(25L * index)
+        anim.animateTo(1f, tween(320, easing = FastOutSlowInEasing))
+    }
+    Box(Modifier.graphicsLayer { val progress = shown?.value ?: 1f; alpha = progress; translationY = (1f - progress) * 24.dp.toPx() }) { content() }
 }
 
 @Composable
@@ -209,26 +216,26 @@ private fun summary(section: SettingsSection): String =
 @Composable
 private fun Main(
     settings: AppSettings, scroll: ScrollState, onOpen: (SettingsSection) -> Unit, onWhatsNew: () -> Unit,
-    onAbout: () -> Unit, onCrashLogs: () -> Unit, onClose: () -> Unit,
+    onAbout: () -> Unit, onCrashLogs: () -> Unit, onClose: () -> Unit, entered: Boolean,
 ) {
     Column(Modifier.fillMaxSize()) {
         Header(stringResource(R.string.settings), scroll, onClose)
         Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 16.dp).padding(top = 8.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             var i = 0
-            Appear(i++) { AppCard(settings, onWhatsNew) }
-            Appear(i++) { WideTile(SettingsSection.Customization, swatches = true) { onOpen(SettingsSection.Customization) } }
+            Appear(i++, entered) { AppCard(settings, onWhatsNew) }
+            Appear(i++, entered) { WideTile(SettingsSection.Customization, swatches = true) { onOpen(SettingsSection.Customization) } }
             listOf(SettingsSection.Editor, SettingsSection.Playback, SettingsSection.Projects, SettingsSection.Ai, SettingsSection.Backup,
                 SettingsSection.Tools, SettingsSection.Language, SettingsSection.Help).chunked(2).forEach { pair ->
-                Appear(i++) {
+                Appear(i++, entered) {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         pair.forEach { section -> Tile(section, Modifier.weight(1f)) { onOpen(section) } }
                     }
                 }
             }
-            Appear(i++) { WideTile(SettingsSection.Advanced) { onOpen(SettingsSection.Advanced) } }
-            Appear(i++) { Text(stringResource(R.string.settings_section_support), Modifier.padding(start = 4.dp, top = 8.dp), color = Am.HomeDim, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
-            Appear(i++) { SupportCard(onCrashLogs) }
-            Appear(i) {
+            Appear(i++, entered) { WideTile(SettingsSection.Advanced) { onOpen(SettingsSection.Advanced) } }
+            Appear(i++, entered) { Text(stringResource(R.string.settings_section_support), Modifier.padding(start = 4.dp, top = 8.dp), color = Am.HomeDim, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
+            Appear(i++, entered) { SupportCard(onCrashLogs) }
+            Appear(i, entered) {
                 Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Am.Card).pressable(onAbout).padding(horizontal = 16.dp, vertical = 14.dp),
                     verticalAlignment = Alignment.CenterVertically) {
                     Badge("info", Color(0xFF8A8F98), 36)
@@ -326,20 +333,20 @@ private fun SupportCard(onCrashLogs: () -> Unit) {
 
 @Composable
 private fun Page(
-    section: SettingsSection, settings: AppSettings, onRestored: () -> Unit, onHelp: () -> Unit, onDemoMode: (Boolean) -> Unit, onBack: () -> Unit,
+    section: SettingsSection, settings: AppSettings, onRestored: () -> Unit, onHelp: () -> Unit, onDemoMode: (Boolean) -> Unit, entered: Boolean, onBack: () -> Unit,
 ) {
     val scroll = rememberScrollState()
     Column(Modifier.fillMaxSize()) {
         Header(stringResource(section.title), scroll, onBack)
         Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 16.dp).padding(top = 8.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Appear(0) {
+            Appear(0, entered) {
                 Row(Modifier.padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     Badge(section.icon, section.tint, 40)
                     Spacer(Modifier.width(12.dp))
                     Text(summary(section), color = Am.HomeMid, fontSize = 14.sp)
                 }
             }
-            Appear(1) {
+            Appear(1, entered) {
                 Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(OpenColor).padding(vertical = 6.dp)) {
                     when (section) {
                         SettingsSection.Customization -> CustomizationRows(settings)

@@ -69,8 +69,12 @@ object DeskLibrary {
     @Synchronized fun remember(files: List<File>) {
         val picked = files.filter { it.isFile }.map { it.absoluteFile }
         if (picked.isEmpty()) return
-        write("hidden", read("hidden").filter { it !in picked })
-        write("recent:$project", (picked + read("recent:$project").filter { it !in picked }).take(RECENT_LIMIT))
+        val edit = prefs.edit()
+        edit.putString("hidden", read("hidden").filter { it !in picked }.joinToString("\n") { it.absolutePath })
+        edit.putString("recent:$project", (picked + read("recent:$project").filter { it !in picked }).take(RECENT_LIMIT).joinToString("\n") { it.absolutePath })
+        edit.commit()
+        revision.intValue++
+        android.content.ContentResolver.notifyLibraryChanged()
     }
 
     @Synchronized fun link(folder: File) {

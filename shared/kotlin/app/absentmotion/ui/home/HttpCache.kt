@@ -1,6 +1,8 @@
 package app.absentmotion.ui.home
 
 import app.absentmotion.library.sha256String
+import app.absentmotion.library.writeAtomically
+import app.absentmotion.library.writeFileAtomically
 import app.absentmotion.platform.readAtMost
 import java.io.File
 import java.net.HttpURLConnection
@@ -22,12 +24,22 @@ internal class HttpCache(private val dir: File) {
                     val bytes = stream.use { it.readAtMost(maxBytes + 1) }
                     if (bytes.size > maxBytes) return@get null
                     connection.getHeaderField("ETag")?.let { value ->
-                        runCatching { dir.mkdirs(); body.writeBytes(bytes); tag.writeText(value) }
+                        runCatching {
+                            writeFileAtomically(body, sync = false) { it.write(bytes) }
+                            writeAtomically(tag, value, sync = false)
+                            prune()
+                        }
                     } ?: runCatching { tag.delete() }
                     bytes
                 }
                 else -> null
             }
         }
+    }
+
+    private fun prune(keep: Int = 64) {
+        val files = dir.listFiles { file -> file.isFile && (file.extension == "body" || file.extension == "etag") } ?: return
+        if (files.size <= keep + 8) return
+        files.sortedBy { it.lastModified() }.dropLast(keep).forEach { runCatching { it.delete() } }
     }
 }

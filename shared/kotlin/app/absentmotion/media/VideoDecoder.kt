@@ -83,6 +83,7 @@ internal fun openDecoder(format: MediaFormat, surface: android.view.Surface?): M
 private const val MAX_IMAGES = 5
 private const val DECODER_WAITS = 10
 private const val DECODER_WAIT_MS = 300L
+private const val MIN_SEEK_JUMP_US = 500_000L
 
 internal fun codecBusy(e: Throwable): Boolean = e is MediaCodec.CodecException &&
     (e.isTransient || e.errorCode == MediaCodec.CodecException.ERROR_INSUFFICIENT_RESOURCE || e.errorCode == MediaCodec.CodecException.ERROR_RECLAIMED)
@@ -111,6 +112,7 @@ internal class VideoDecoder(private val context: Context, private val uri: Strin
         private set
     var timestamps: LongArray
         private set
+    private var keyframes = LongArray(0)
     var seeks = 0
         private set
 
@@ -121,6 +123,7 @@ internal class VideoDecoder(private val context: Context, private val uri: Strin
             readColor(format)
             extractor.selectTrack(track)
             timestamps = VideoSources.timestamps(context, uri)
+            keyframes = VideoSources.keyframes(context, uri)
             extractor.seekTo(0, MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
             frames = decodedFrames(format.getInteger(MediaFormat.KEY_WIDTH), format.getInteger(MediaFormat.KEY_HEIGHT), MAX_IMAGES)
             format.setInteger(MediaFormat.KEY_ROTATION, 0)
@@ -144,6 +147,12 @@ internal class VideoDecoder(private val context: Context, private val uri: Strin
 
     fun wantedPts(timeUs: Long): Long = timestamps.ptsAt(timeUs)
 
+    private fun keyframeBefore(timeUs: Long): Long? {
+        val at = keyframes.binarySearch(timeUs)
+        val before = if (at >= 0) at else -at - 2
+        return if (before >= 0) keyframes[before] else null
+    }
+
     fun frame(timeUs: Long, exact: Boolean, obsolete: () -> Boolean): DecodedFrame? {
         val wanted = wantedPts(timeUs)
         if (wanted == currentPts) return current
@@ -154,7 +163,12 @@ internal class VideoDecoder(private val context: Context, private val uri: Strin
 
     private fun decoded(decoder: MediaCodec, wanted: Long, exact: Boolean, obsolete: () -> Boolean): DecodedFrame? {
         val at = if (skipped) decodedTo else currentPts
-        if (!positioned || (if (skipped) wanted <= at else wanted < at) || wanted - at > 1_000_000 || outputEnded) reposition(decoder, wanted)
+        val start = at == Long.MIN_VALUE
+        val back = if (skipped) wanted <= at else wanted < at
+        val sync = keyframeBefore(wanted)
+        val jump = sync != null && !start && sync > at && sync - at >= MIN_SEEK_JUMP_US
+        val far = sync == null && !start && wanted - at > 1_000_000
+        if (!positioned || start || back || outputEnded || jump || far) reposition(decoder, wanted)
         val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10)
         var held = -1
         var heldPts = 0L

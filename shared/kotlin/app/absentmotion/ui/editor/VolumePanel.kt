@@ -143,10 +143,14 @@ private fun VolumeSlider(percent: Int, state: EditorState, modifier: Modifier) {
     Canvas(modifier.sliderSemantics(percent / 100f, 0f..MAX_GAIN) { state.setGain((it * 100).roundToInt() / 100f, "gain"); state.endGesture() }.pointerInput(state) {
         awaitEachGesture {
             val down = awaitFirstDown()
+            var applied = Int.MIN_VALUE
             fun update(x: Float) {
                 val pad = SliderPad.toPx()
                 val fraction = ((x - pad) / (size.width - 2 * pad).coerceAtLeast(1f)).coerceIn(0f, 1f)
-                state.setGain((fraction * MAX_GAIN * 100).roundToInt() / 100f, "gain")
+                val percent = (fraction * MAX_GAIN * 100).roundToInt()
+                if (percent == applied) return
+                applied = percent
+                state.setGain(percent / 100f, "gain")
             }
             down.consume()
             update(down.position.x)

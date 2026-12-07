@@ -223,6 +223,7 @@ class AppSettings(private val context: Context) {
     var previewCopies: Boolean
         get() = previewCopiesState
         set(value) {
+            if (value == previewCopiesState) return
             previewCopiesState = value
             prefs.edit().putBoolean(app.absentmotion.media.VideoProxies.SETTING, value).apply()
             app.absentmotion.media.VideoProxies.settingChanged()
@@ -233,6 +234,7 @@ class AppSettings(private val context: Context) {
     var useProxies: Boolean
         get() = useProxiesState
         set(value) {
+            if (value == useProxiesState) return
             useProxiesState = value
             prefs.edit().putBoolean(app.absentmotion.media.VideoProxies.USE, value).apply()
             app.absentmotion.media.VideoProxies.settingChanged()
@@ -243,6 +245,7 @@ class AppSettings(private val context: Context) {
     var proxySize: Int
         get() = proxySizeState
         set(value) {
+            if (value == proxySizeState) return
             proxySizeState = value
             prefs.edit().putInt(app.absentmotion.media.VideoProxies.SIZE, value).apply()
             app.absentmotion.media.VideoProxies.settingChanged()
@@ -286,9 +289,11 @@ class AppSettings(private val context: Context) {
     private var videoFolderState by mutableStateOf(prefs.getString("videoFolder", null))
     private var soundFolderState by mutableStateOf(prefs.getString("soundFolder", null))
 
+    private var communityCreatorState by mutableStateOf(prefs.getString("communityCreator", "").orEmpty())
+
     var communityCreator: String
-        get() = prefs.getString("communityCreator", "").orEmpty()
-        set(value) { prefs.edit().putString("communityCreator", value).apply() }
+        get() = communityCreatorState
+        set(value) { communityCreatorState = value; prefs.edit().putString("communityCreator", value).apply() }
 
     var bundlesFolder: String?
         get() = bundlesFolderState
@@ -306,9 +311,11 @@ class AppSettings(private val context: Context) {
         get() = keepMediaCopiesState
         set(value) { keepMediaCopiesState = value; prefs.edit().putBoolean("keepMediaCopies", value).apply() }
 
+    private var soundViewState by mutableStateOf(app.absentmotion.audio.SoundView.parse(prefs.getString("soundView", null)))
+
     var soundView: app.absentmotion.audio.SoundView
-        get() = app.absentmotion.audio.SoundView.parse(prefs.getString("soundView", null))
-        set(value) { prefs.edit().putString("soundView", value.text).apply() }
+        get() = soundViewState
+        set(value) { soundViewState = value; prefs.edit().putString("soundView", value.text).apply() }
 
     private var weeklyBackupState by mutableStateOf(prefs.getBoolean("weeklyBackup", false))
 
@@ -336,22 +343,29 @@ class AppSettings(private val context: Context) {
     val newestLink: String? get() = newestLinkState
 
     fun rememberNewest(version: String, link: String) {
+        if (version == newestVersionState && link == newestLinkState) return
         newestVersionState = version
         newestLinkState = link
         prefs.edit().putString("newestVersion", version).putString("newestLink", link).apply()
     }
 
+    private var lastAutoBackupState by mutableStateOf(prefs.getLong("lastAutoBackup", 0L))
+
     var lastAutoBackup: Long
-        get() = prefs.getLong("lastAutoBackup", 0L)
-        set(value) { prefs.edit().putLong("lastAutoBackup", value).apply() }
+        get() = lastAutoBackupState
+        set(value) { lastAutoBackupState = value; prefs.edit().putLong("lastAutoBackup", value).apply() }
+
+    private var autoBackupUriState by mutableStateOf(prefs.getString("autoBackupUri", null))
 
     var autoBackupUri: String?
-        get() = prefs.getString("autoBackupUri", null)
-        set(value) { prefs.edit().putString("autoBackupUri", value).apply() }
+        get() = autoBackupUriState
+        set(value) { autoBackupUriState = value; prefs.edit().putString("autoBackupUri", value).apply() }
+
+    private var autoBackupFailedState by mutableStateOf(prefs.getBoolean("autoBackupFailed", false))
 
     var autoBackupFailed: Boolean
-        get() = prefs.getBoolean("autoBackupFailed", false)
-        set(value) { prefs.edit().putBoolean("autoBackupFailed", value).apply() }
+        get() = autoBackupFailedState
+        set(value) { autoBackupFailedState = value; prefs.edit().putBoolean("autoBackupFailed", value).apply() }
 
     var theme: String
         get() = themeState
@@ -438,17 +452,23 @@ class AppSettings(private val context: Context) {
         get() = quickSettingsState
         set(value) { quickSettingsState = app.absentmotion.ui.home.quickSettings(value); prefs.edit().putString("quickSettings", quickSettingsState.joinToString(",")).apply() }
 
+    private var templateHintsState by mutableIntStateOf(prefs.getInt("templateHints", 0))
+
     var templateHints: Int
-        get() = prefs.getInt("templateHints", 0)
-        set(value) { prefs.edit().putInt("templateHints", value).apply() }
+        get() = templateHintsState
+        set(value) { templateHintsState = value; prefs.edit().putInt("templateHints", value).apply() }
+
+    private var lookChosenState by mutableStateOf(prefs.getBoolean("lookChosen", false))
 
     var lookChosen: Boolean
-        get() = prefs.getBoolean("lookChosen", false) || themeState != Themes.DEFAULT && themeState != Themes.SYSTEM
-        set(value) { prefs.edit().putBoolean("lookChosen", value).apply() }
+        get() = lookChosenState || themeState != Themes.DEFAULT && themeState != Themes.SYSTEM
+        set(value) { lookChosenState = value; prefs.edit().putBoolean("lookChosen", value).apply() }
+
+    private var onboardingState by mutableIntStateOf(prefs.getInt("onboarding", 0))
 
     var onboarding: Int
-        get() = prefs.getInt("onboarding", 0)
-        set(value) { prefs.edit().putInt("onboarding", value).apply() }
+        get() = onboardingState
+        set(value) { onboardingState = value; prefs.edit().putInt("onboarding", value).apply() }
 
     private var whatsNewSeenState by mutableStateOf(prefs.getString("whatsNewSeen", null))
 
@@ -462,27 +482,38 @@ class AppSettings(private val context: Context) {
         get() = tutorialStepState
         set(value) { tutorialStepState = value; prefs.edit().putString("tutorialStep", value).apply() }
 
+    private var tutorialProjectState by mutableStateOf(prefs.getString("tutorialProject", null))
+
     var tutorialProject: String?
-        get() = prefs.getString("tutorialProject", null)
-        set(value) { prefs.edit().putString("tutorialProject", value).apply() }
+        get() = tutorialProjectState
+        set(value) { tutorialProjectState = value; prefs.edit().putString("tutorialProject", value).apply() }
+
+    private var tutorialAskState by mutableIntStateOf(prefs.getInt("tutorialAsk", 0))
 
     var tutorialAsk: Int
-        get() = prefs.getInt("tutorialAsk", 0)
-        set(value) { prefs.edit().putInt("tutorialAsk", value).apply() }
+        get() = tutorialAskState
+        set(value) { tutorialAskState = value; prefs.edit().putInt("tutorialAsk", value).apply() }
 
     var sortBy: String
         get() = sortByState
         set(value) { sortByState = value; prefs.edit().putString("sortBy", value).apply() }
 
-    var newProject: NewProjectChoice
-        get() = NewProjectChoice(
+    private var newProjectState by mutableStateOf(
+        NewProjectChoice(
             prefs.getString("np.aspect", "1:1")!!, prefs.getInt("np.resolution", 1080),
             prefs.getInt("np.customWidth", 1280), prefs.getInt("np.customHeight", 720),
             prefs.getInt("np.fps", 60), prefs.getInt("np.background", 0),
-        )
-        set(v) = prefs.edit().putString("np.aspect", v.aspect).putInt("np.resolution", v.resolution)
-            .putInt("np.customWidth", v.customWidth).putInt("np.customHeight", v.customHeight)
-            .putInt("np.fps", v.fps).putInt("np.background", v.background).apply()
+        ),
+    )
+
+    var newProject: NewProjectChoice
+        get() = newProjectState
+        set(v) {
+            newProjectState = v
+            prefs.edit().putString("np.aspect", v.aspect).putInt("np.resolution", v.resolution)
+                .putInt("np.customWidth", v.customWidth).putInt("np.customHeight", v.customHeight)
+                .putInt("np.fps", v.fps).putInt("np.background", v.background).apply()
+        }
 
     companion object {
         const val LIGHTER_PREVIEW = "lighterPreview"

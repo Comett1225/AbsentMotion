@@ -104,12 +104,31 @@ fun EditorScreen(state: EditorState, onExit: () -> Unit) {
                     app.absentmotion.ui.editor.effects.EnhanceCompare(images, Modifier.padding(vertical = 16.dp))
                 }
             }
-            val color = remember { arrayOfNulls<FullColor>(1) }.also { if (state.fullColor != null) it[0] = state.fullColor }[0]
-            Presence(state.fullColor != null) { color?.let { PhoneScreen(onDismiss = { state.endGesture(); state.fullColor = null }, title = stringResource(R.string.color), onConfirm = { state.endGesture(); state.fullColor = null }) { Box(Modifier.fillMaxSize().presence(rise = 16.dp)) { FullColorPicker(state, it) } } } }
+            FullColorHost(state)
             if (state.cameraOpen) EditorCamera(state, scope)
             if (state.captionsOpen) CaptionsSheet(state) { state.captionsOpen = false }
             if (state.recordOpen) RecordSheet(state, { state.recordOpen = false })
             if (deskLayout) SourcePickBar(state, Modifier.align(Alignment.BottomCenter).padding(16.dp).widthIn(max = 560.dp).fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp)))
+        }
+    }
+}
+
+@Composable
+private fun FullColorHost(state: EditorState) {
+    val request = state.fullColor
+    val held = remember { arrayOfNulls<FullColor>(1) }
+    if (request != null) held[0] = request
+    Presence(request != null) {
+        held[0]?.let { color ->
+            key(color.start) {
+                PhoneScreen(
+                    onDismiss = { state.endGesture(); state.fullColor = null },
+                    title = stringResource(R.string.color),
+                    onConfirm = { state.endGesture(); state.fullColor = null },
+                ) {
+                    Box(Modifier.fillMaxSize().presence(rise = 16.dp)) { FullColorPicker(state, color) }
+                }
+            }
         }
     }
 }

@@ -63,8 +63,10 @@ internal object FfampNative {
 
 internal class FfampSource private constructor(private val descriptor: ParcelFileDescriptor?, val handle: Long) : Closeable {
     val tracks: Int = FfampNative.tracks(handle)
+    private val infos = java.util.concurrent.ConcurrentHashMap<Int, LongArray>()
 
-    fun info(track: Int): LongArray = FfampNative.track(handle, track) ?: throw IOException("No track $track")
+    fun info(track: Int): LongArray = infos[track]
+        ?: (FfampNative.track(handle, track) ?: throw IOException("No track $track")).also { infos[track] = it }
 
     fun first(kind: Int): Int = (0 until tracks).firstOrNull { info(it)[0] == kind.toLong() } ?: -1
 
@@ -165,6 +167,7 @@ internal class Table(source: FfampSource, track: Int) {
 internal class FfampExtractor(private val source: FfampSource) : Demuxer {
     private var track = -1
     private var table: Table? = null
+    private val tables = HashMap<Int, Table>()
     private var at = 0
 
     override val trackCount: Int get() = source.tracks
@@ -173,7 +176,7 @@ internal class FfampExtractor(private val source: FfampSource) : Demuxer {
 
     override fun selectTrack(index: Int) {
         track = index
-        table = Table(source, index)
+        table = tables.getOrPut(index) { Table(source, index) }
         at = 0
     }
 

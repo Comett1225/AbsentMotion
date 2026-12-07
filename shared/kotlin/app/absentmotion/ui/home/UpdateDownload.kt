@@ -61,6 +61,7 @@ private fun noSpace(error: Throwable): Boolean =
 internal const val MAX_APK_BYTES = 400L shl 20
 internal const val MAX_SUMS_BYTES = 64 shl 10
 private const val SPARE_BYTES = 32L shl 20
+private const val APK_SAMPLE_BYTES = 64 * 1024
 
 internal fun spaceNeeded(size: Long, partial: Long): Long = (size - partial).coerceAtLeast(0) + size + SPARE_BYTES
 
@@ -101,6 +102,8 @@ internal class UpdateFiles(val dir: File, val resume: File, val ask: File, val f
     val apk = File(dir, "update.apk")
     val part = File(dir, "update.apk.part")
     val stamp = File(dir, "update.txt")
+    val verified = File(dir, "update.apk.verified")
+    val ifRange = File(dir, "update.apk.ifrange")
 
     fun stampOf(release: Release, sha256: String) =
         listOf(release.version, release.apk?.size ?: 0, sha256, release.apk?.name.orEmpty(), release.apk?.url.orEmpty(), release.link).joinToString("\n")
@@ -115,6 +118,8 @@ internal class UpdateFiles(val dir: File, val resume: File, val ask: File, val f
         apk.delete()
         part.delete()
         stamp.delete()
+        verified.delete()
+        ifRange.delete()
     }
 }
 
@@ -124,6 +129,55 @@ internal fun sha256Of(input: InputStream): String {
     val digest = MessageDigest.getInstance("SHA-256")
     DigestInputStream(input, digest).use(::drain)
     return hex(digest.digest())
+}
+
+private fun apkSample(file: File, size: Long): String {
+    val digest = MessageDigest.getInstance("SHA-256")
+    val buffer = ByteArray(APK_SAMPLE_BYTES)
+    file.inputStream().use { input ->
+        var left = minOf(size, APK_SAMPLE_BYTES.toLong()).toInt()
+        while (left > 0) {
+            val read = input.read(buffer, 0, left)
+            if (read < 0) break
+            digest.update(buffer, 0, read)
+            left -= read
+        }
+    }
+    if (size > APK_SAMPLE_BYTES) {
+        java.io.RandomAccessFile(file, "r").use { input ->
+            input.seek(size - APK_SAMPLE_BYTES)
+            var left = APK_SAMPLE_BYTES
+            while (left > 0) {
+                val read = input.read(buffer, 0, left)
+                if (read < 0) break
+                digest.update(buffer, 0, read)
+                left -= read
+            }
+        }
+    }
+    return hex(digest.digest())
+}
+
+private fun apkRecord(files: UpdateFiles, sha256: String, size: Long): String? {
+    val apk = files.apk
+    if (!apk.isFile || apk.length() != size) return null
+    val sample = runCatching { apkSample(apk, size) }.getOrNull() ?: return null
+    return "$sha256\n$size\n${apk.lastModified()}\n$sample"
+}
+
+private fun apkRecordMatches(files: UpdateFiles, sha256: String, size: Long): Boolean {
+    val record = runCatching { files.verified.readText() }.getOrNull() ?: return false
+    return record == apkRecord(files, sha256, size)
+}
+
+private fun rememberApk(files: UpdateFiles, sha256: String, size: Long) {
+    val record = apkRecord(files, sha256, size) ?: return
+    runCatching { files.verified.writeText(record) }
+}
+
+private fun UpdateFiles.ifRangeValue(): String? {
+    val value = runCatching { ifRange.readText() }.getOrNull() ?: return null
+    return value.takeIf { it.isNotEmpty() && '\n' !in it && '\r' !in it }
 }
 
 private fun drain(input: InputStream) {
@@ -148,25 +202,43 @@ internal fun downloadApk(http: TrustedHttp, release: Release, sha256: String, fi
         try { files.stamp.writeText(stamp) } catch (e: IOException) { throw UpdateProblem(failureOf(e, spaceNeeded(size, 0)).takeIf { it is UpdateFailure.Storage } ?: UpdateFailure.Save, e) }
     }
     if (files.apk.isFile) {
-        if (files.apk.length() == size && sha256Of(files.apk) == sha256) return files.apk
+        if (files.apk.length() == size && sha256Of(files.apk) == sha256) {
+            rememberApk(files, sha256, size)
+            return files.apk
+        }
         files.apk.delete()
     }
     if (files.part.length() > size) files.part.delete()
     if (files.part.length() == size) {
-        if (sha256Of(files.part) == sha256 && files.part.renameTo(files.apk)) return files.apk
+        if (sha256Of(files.part) == sha256 && files.part.renameTo(files.apk)) {
+            rememberApk(files, sha256, size)
+            return files.apk
+        }
         files.part.delete()
     }
     val have = files.part.length()
+    if (have == 0L) files.ifRange.delete()
     progress(have)
-    http.get(url, if (have > 0) mapOf("Range" to "bytes=$have-") else emptyMap()) { connection ->
+    val headers = if (have > 0) buildMap<String, String> {
+        put("Range", "bytes=$have-")
+        files.ifRangeValue()?.let { put("If-Range", it) }
+    } else emptyMap()
+    http.get(url, headers) { connection ->
         val code = connection.responseCode
         if (code == 416 && have > 0) {
             files.part.delete()
+            files.ifRange.delete()
             throw UpdateProblem(UpdateFailure.Connection)
+        }
+        if (code == 200 || code == 206) {
+            val validator = connection.getHeaderField("ETag")?.takeIf { it.startsWith("\"") }
+                ?: connection.getHeaderField("Last-Modified")?.takeIf { it.isNotBlank() }
+            if (validator != null) runCatching { files.ifRange.writeText(validator) } else if (code == 200) files.ifRange.delete()
         }
         val resume = have > 0 && code == 206 && contentRangeStart(connection.getHeaderField("Content-Range")) == have
         if (code == 206 && !resume) {
             files.part.delete()
+            files.ifRange.delete()
             throw UpdateProblem(UpdateFailure.Connection)
         }
         if (code != 200 && !resume) throw UpdateProblem(UpdateFailure.Server(code))
@@ -177,6 +249,7 @@ internal fun downloadApk(http: TrustedHttp, release: Release, sha256: String, fi
         }
         connection.inputStream.use { receive(it, files, resume, size, sha256, active, progress) }
     }
+    rememberApk(files, sha256, size)
     return files.apk
 }
 
@@ -352,5 +425,9 @@ internal fun keptFor(files: UpdateFiles, release: Release): Boolean {
 internal fun cachedApkReady(files: UpdateFiles, resume: UpdateResume): Boolean {
     val apk = resume.release.apk ?: return false
     if (!files.holds(resume.stamp) || !files.apk.isFile || files.apk.length() != apk.size) return false
-    return runCatching { sha256Of(files.apk) }.getOrNull() == apk.sha256
+    val sha = apk.sha256 ?: return false
+    if (apkRecordMatches(files, sha, apk.size)) return true
+    val ready = runCatching { sha256Of(files.apk) }.getOrNull() == sha
+    if (ready) rememberApk(files, sha, apk.size)
+    return ready
 }

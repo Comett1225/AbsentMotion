@@ -197,10 +197,7 @@ fun LayerTools(state: EditorState, modifier: Modifier = Modifier, side: Boolean 
             }
             Spacer(Modifier.width(17.px))
             val sound = still?.let { it.kind == "audio" || it.mediaFill?.video == true } == true
-            val silent by remember(state) { derivedStateOf { (state.selected?.gain ?: 1f) <= 0f } }
-            val muted = !sound || silent
-            SmallTool(if (muted) PanelIcons.AudioMuted else AudioIcons.Speaker, stringResource(R.string.volume_volume), Modifier.width(183.px).tutorialTarget("tool_volume"), ToolShape,
-                enabled = sound, iconSize = if (muted) 24.dp else 32.dp) { state.volumeOpen = true }
+            VolumeTool(state, sound, Modifier.width(183.px))
         }
         Spacer(Modifier.height(28.px))
         val kind = still?.kind
@@ -443,6 +440,14 @@ private fun SmallTool(icon: ImageVector, description: String, modifier: Modifier
         PanelIcon(icon, Am.OnDark, size = iconSize, description = description)
         HoldName(description)
     }
+}
+
+@Composable
+private fun VolumeTool(state: EditorState, sound: Boolean, modifier: Modifier) {
+    val silent = (state.selected?.gain ?: 1f) <= 0f
+    val muted = !sound || silent
+    SmallTool(if (muted) PanelIcons.AudioMuted else AudioIcons.Speaker, stringResource(R.string.volume_volume), modifier.tutorialTarget("tool_volume"), ToolShape,
+        enabled = sound, iconSize = if (muted) 24.dp else 32.dp) { state.volumeOpen = true }
 }
 
 @Composable

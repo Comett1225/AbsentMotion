@@ -126,8 +126,12 @@ internal class LiveRecording(
     fun capture(before: Scene, after: Scene, frame: Int, fresh: Set<Long> = emptySet()): Boolean {
         val olds = before.layers
         val nexts = after.layers
-        if (before.fps != after.fps || olds.map { it.id } != nexts.map { it.id }) return false
-        for (i in olds.indices) if (olds[i].startTime != nexts[i].startTime || olds[i].endTime != nexts[i].endTime) return false
+        if (before.fps != after.fps || olds.size != nexts.size) return false
+        for (i in olds.indices) {
+            val old = olds[i]
+            val next = nexts[i]
+            if (old.id != next.id || old.startTime != next.startTime || old.endTime != next.endTime) return false
+        }
         class Found(val address: RecordedProperty, val old: XmlNode, val layer: Layer, val node: XmlNode, val value: String, val effect: String?)
         val found = ArrayList<Found>()
         var whole = false

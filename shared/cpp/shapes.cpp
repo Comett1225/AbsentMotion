@@ -378,13 +378,14 @@ SkPath Svg(const char* d) {
     return path ? *path : SkPath();
 }
 
-SkPath Fitted(const SkPath& design, float w, float h) {
-    const SkRect from = design.computeTightBounds();
+SkPath Fitted(const SkPath& design, SkRect from, float w, float h) {
     if (from.isEmpty()) return SkPath();
     SkMatrix m = SkMatrix::Translate(-from.centerX(), -from.centerY());
     m.postScale(2 * w / from.width(), 2 * h / from.height());
     return design.makeTransform(m);
 }
+
+SkPath Fitted(const SkPath& design, float w, float h) { return Fitted(design, design.computeTightBounds(), w, h); }
 
 SkPath Mapped(const SkPath& design, SkRect from, float w, float h) {
     SkMatrix m = SkMatrix::Translate(-from.centerX(), -from.centerY());
@@ -432,7 +433,8 @@ SkPath Cloud(const Params& p, float w, float h) {
 
 SkPath LightningBolt(const Params&, float w, float h) {
     static const SkPath design = Polygon({{34, -100}, {-52, 8}, {-6, 8}, {-34, 100}, {56, -26}, {10, -26}});
-    return Fitted(design, w, h);
+    static const SkRect bounds = design.computeTightBounds();
+    return Fitted(design, bounds, w, h);
 }
 
 SkPath CheckMark(const Params& p, float w, float h) {
@@ -504,7 +506,8 @@ SkPath SpeechBubble(const Params& p, float w, float h) {
 SkPath Shield(const Params&, float w, float h) {
     static const SkPath design = Svg("M -85 -68 C -50 -68 -25 -84 0 -100 C 25 -84 50 -68 85 -68 C 88 -20 82 20 66 52 C 50 80 25 92 0 100 "
                                      "C -25 92 -50 80 -66 52 C -82 20 -88 -20 -85 -68 Z");
-    return Fitted(design, w, h);
+    static const SkRect bounds = design.computeTightBounds();
+    return Fitted(design, bounds, w, h);
 }
 
 SkPath House(const Params& p, float w, float h) {
@@ -535,7 +538,8 @@ SkPath Flag(const Params& p, float w, float h) {
 SkPath CrescentAndStar(const Params&, float w, float h) {
     static const SkPath design = Join({Combine(Oval(-14, 0, 90, 90), Oval(24, -8, 72, 72), kDifference_SkPathOp),
                                        Regular(10, 34, 14, 90).makeTransform(SkMatrix::Translate(50, -8))});
-    return Fitted(design, w, h);
+    static const SkRect bounds = design.computeTightBounds();
+    return Fitted(design, bounds, w, h);
 }
 
 SkPath Sun(const Params& p, float w, float h) {
@@ -556,7 +560,8 @@ SkPath Leaf(const Params&, float w, float h) {
     static const SkPath design = Combine(
         Combine(Svg("M -66 66 C -100 -20 -36 -92 82 -92 C 92 20 24 100 -66 66 Z"), Polygon({{-62, 58}, {-72, 70}, {-98, 98}, {-90, 106}, {-62, 82}})),
         Svg("M -52 52 Q 12 8 56 -56 Q -8 -12 -52 52 Z"), kDifference_SkPathOp);
-    return Fitted(design, w, h);
+    static const SkRect bounds = design.computeTightBounds();
+    return Fitted(design, bounds, w, h);
 }
 
 SkPath SealBurst(const Params& p, float w, float h) {
@@ -681,7 +686,8 @@ SkPath Eye(const Params& p, float w, float h) {
 SkPath Umbrella(const Params&, float w, float h) {
     static const SkPath design = Unite({Svg("M -95 10 A 95 90 0 0 1 95 10 Q 63.33 -18 31.67 10 Q 0 -18 -31.67 10 Q -63.33 -18 -95 10 Z"),
                                         Box(-4, -102, 4, -70), Svg("M 5 -24 L 5 68 A 22 22 0 0 1 -39 68 L -29 68 A 12 12 0 0 0 -5 68 L -5 -24 Z")});
-    return Fitted(design, w, h);
+    static const SkRect bounds = design.computeTightBounds();
+    return Fitted(design, bounds, w, h);
 }
 
 SkPath MusicNote(const Params&, float w, float h) {
@@ -690,7 +696,8 @@ SkPath MusicNote(const Params&, float w, float h) {
         tilt.postTranslate(-34, 70);
         return Unite({Oval(0, 0, 40, 28).makeTransform(tilt), Box(-14, -100, 4, 66), Svg("M 0 -96 C 10 -62 72 -66 66 -8 C 60 -50 30 -44 0 -36 Z")});
     }();
-    return Fitted(design, w, h);
+    static const SkRect bounds = design.computeTightBounds();
+    return Fitted(design, bounds, w, h);
 }
 
 SkPath Droplet(float cx, float cy, float r, float height) {
@@ -710,13 +717,15 @@ SkPath Droplet(float cx, float cy, float r, float height) {
 
 SkPath DropletPair(const Params&, float w, float h) {
     static const SkPath design = Join({Droplet(-36, 28, 50, 104), Droplet(62, 62, 30, 62)});
-    return Fitted(design, w, h);
+    static const SkRect bounds = design.computeTightBounds();
+    return Fitted(design, bounds, w, h);
 }
 
 SkPath Key(const Params&, float w, float h) {
     static const SkPath design = Combine(Unite({Oval(-58, 0, 42, 42), Box(-24, -10, 100, 10), Box(60, 2, 76, 38), Box(82, 2, 98, 28)}),
                                          Oval(-58, 0, 18, 18), kDifference_SkPathOp);
-    return Fitted(design, w, h);
+    static const SkRect bounds = design.computeTightBounds();
+    return Fitted(design, bounds, w, h);
 }
 
 SkPath LocationPin(const Params& p, float w, float h) {
@@ -1018,9 +1027,11 @@ bool ShapeOutlineSvg(const std::string& sceneXml, float t, bool rounded, std::st
     if (layer.kind != "shape") return false;
     SkPath path = ShapePath(layer, t, rounded);
     int moves = 0, closes = 0;
-    for (const Piece& s : Pieces(path)) {
-        if (s.verb == SkPathVerb::kMove) moves++;
-        if (s.verb == SkPathVerb::kClose) closes++;
+    SkPath::Iter iter(path, false);
+    SkPoint points[4];
+    for (SkPathVerb verb = iter.next(points); verb != SkPathVerb::kDone; verb = iter.next(points)) {
+        if (verb == SkPathVerb::kMove) moves++;
+        if (verb == SkPathVerb::kClose) closes++;
     }
     if (moves == closes) {
         if (auto simple = Simplify(path)) path = *simple;

@@ -121,6 +121,8 @@ private val CardMin = 240.dp
 private val CardMax = 400.dp
 private val TileGap = 16.dp
 private val GridPad = 24.dp
+private val ThumbLimit = CardMax - 24.dp
+private const val ThumbBudget = 64L * 1024 * 1024
 
 internal fun deskKey(letter: String): String = app.absentmotion.desk.ShortcutPlatform.commandKey + letter
 
@@ -220,7 +222,7 @@ internal fun DeskHome(
                                 assets, importToSection, Modifier.padding(start = GridPad, end = GridPad, top = 8.dp).then(WideCard), onImportLink,
                             )
                             ProjectsPane(
-                                Modifier.weight(1f), shown, loaded, assets, query, settings, version, selected, { selected = it },
+                                Modifier.weight(1f), shown, loaded, assets, query, settings, selected, { selected = it },
                                 onOpen = { info -> if (info.damaged) onHistory(info) else onOpen(info.id) },
                                 onExport = onExport, onDuplicate = duplicate, onHistory = onHistory, onDelete = { deleting = it },
                                 onNew = newProject, onImport = importToSection, onCollect = onCollect,
@@ -323,7 +325,7 @@ private fun DeskTab(label: String, selected: Boolean, tight: Boolean = false, on
 
 @Composable
 private fun ProjectsPane(
-    modifier: Modifier, shown: List<ProjectInfo>, loaded: Boolean, assets: Boolean, query: String, settings: AppSettings, version: Int,
+    modifier: Modifier, shown: List<ProjectInfo>, loaded: Boolean, assets: Boolean, query: String, settings: AppSettings,
     selected: String?, onSelect: (String?) -> Unit,
     onOpen: (ProjectInfo) -> Unit, onExport: (String) -> Unit, onDuplicate: (String) -> Unit, onHistory: (ProjectInfo) -> Unit, onDelete: (ProjectInfo) -> Unit,
     onNew: () -> Unit, onImport: () -> Unit, onCollect: ((String) -> Unit)?,
@@ -333,7 +335,7 @@ private fun ProjectsPane(
     val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
     val rows = remember(shown, byName, locale) { listRows(shown, byName, dateHeader(locale)) }
     val cards = remember(rows) { rows.filterIsInstance<ListRow.Card>().map { it.info } }
-    val thumbs = remember { object : LinkedHashMap<String, Thumb>(16, 0.75f, true) { override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Thumb>?) = size > 96 } }
+    val thumbs = remember { ThumbCache() }
     val seen = remember { HashSet<Any>() }
     val grid = rememberLazyGridState()
     val focus = remember { FocusRequester() }
@@ -420,7 +422,7 @@ private fun ProjectsPane(
                             is ListRow.Date -> Text(row.text, Modifier.padding(top = if (i == 0) 0.dp else 12.dp), color = Am.HomeMid, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                             is ListRow.Card -> {
                                 val info = row.info
-                                val picture = rememberProjectThumb(info, version, thumbs)
+                                val picture = rememberProjectThumb(info, thumbs)
                                 DeskCard(
                                     info.title, if (info.damaged) null else factLine(info), picture, if (info.damaged) null else duration(info.durationMs),
                                     if (info.damaged) stringResource(R.string.damaged_restore_a_version) else null,
@@ -452,17 +454,36 @@ private fun ProjectsPane(
 internal fun factLine(info: ProjectInfo): String = facts(info).flatten().joinToString("  ·  ") { it.second }
 
 @Composable
-private fun rememberProjectThumb(info: ProjectInfo, version: Int, cache: MutableMap<String, Thumb>): ImageBitmap? {
-    val bitmap by produceState<ImageBitmap?>(cache[info.id]?.image, info.id, info.modified, info.thumbnail, version) {
+private fun rememberProjectThumb(info: ProjectInfo, cache: ThumbCache): ImageBitmap? {
+    val limit = with(androidx.compose.ui.platform.LocalDensity.current) { ThumbLimit.roundToPx() }
+    val bitmap by produceState<ImageBitmap?>(cache[info.id]?.image, info.id, info.modified, info.thumbnail, limit) {
         val file = info.thumbnail
         if (file == null) { value = null; return@produceState }
         val stamp = withContext(Dispatchers.IO) { file.lastModified() }
         cache[info.id]?.takeIf { it.stamp == stamp }?.let { value = it.image; return@produceState }
-        val decoded = withContext(Dispatchers.IO) { BitmapFactory.decodeFile(file.path)?.asImageBitmap() }
+        val decoded = withContext(Dispatchers.IO) { decodeThumbnail(file, limit) }
         if (decoded != null) { cache[info.id] = Thumb(stamp, decoded); value = decoded }
     }
     return bitmap
 }
+
+private class ThumbCache {
+    private val entries = LinkedHashMap<String, Thumb>(16, 0.75f, true)
+    private var bytes = 0L
+    operator fun get(id: String): Thumb? = entries[id]
+    operator fun set(id: String, thumb: Thumb) {
+        entries.put(id, thumb)?.let { bytes -= it.bytes() }
+        bytes += thumb.bytes()
+        val oldest = entries.values.iterator()
+        while (oldest.hasNext() && (bytes > ThumbBudget || entries.size > 96)) {
+            val thumb = oldest.next()
+            oldest.remove()
+            bytes -= thumb.bytes()
+        }
+    }
+}
+
+private fun Thumb.bytes(): Long = image.width.toLong() * image.height * 4L
 
 @Composable
 internal fun DeskCard(

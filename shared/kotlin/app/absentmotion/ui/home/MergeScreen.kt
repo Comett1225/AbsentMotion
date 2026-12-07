@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -77,7 +78,7 @@ internal fun MergeScreen(onClose: () -> Unit) {
         job.copy -> estimate
         else -> stringResource(R.string.tools_merge_no_fast) + "\n" + estimate
     }
-    val done = work.step as? ToolStep.Done
+    val done by remember { derivedStateOf { work.step as? ToolStep.Done } }
     ToolSheet(stringResource(R.string.tools_merge), { if (work.running) work.cancel() else onClose() }, bottom = {
         ToolBar(
             work, hint, false, done?.let { stringResource(R.string.tools_done_facts, formatBytes(it.bytes), clockWhole(mergeLengthUs(facts))) }.orEmpty(),

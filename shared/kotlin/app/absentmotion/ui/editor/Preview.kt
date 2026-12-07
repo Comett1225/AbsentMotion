@@ -171,19 +171,11 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
         else -> 8
     }
     val shownId = state.selectedId?.takeIf { handles != HIDDEN && !editingText } ?: 0
-    var blurSettled by remember { mutableStateOf(false) }
-    val blurred = remember(state.scene) { state.scene.node.hasEffect(setOf("absent.motionblur", "absent.shutterblur")) }
-    LaunchedEffect(state.scene, blurred) {
-        snapshotFlow { state.timeMs to state.playing }.collectLatest { (_, playing) ->
-            blurSettled = false
-            if (!playing && blurred) { kotlinx.coroutines.delay(300); blurSettled = true }
-        }
-    }
     val baseView = if (size.width > 0) PreviewView(
         0, scale * quality, dx * quality, dy * quality, shownId, handles,
         pixels = state.pixelMode, divisor = divisor, gridSpacing = if (state.gridMode) state.gridSpacing.toFloat() else 0f,
         solo = state.soloMode, soloIds = selection, camera = state.cameraMode, guides = state.snapGuides, refPx = refPx * quality,
-        accurateBlur = state.settings.fullMotionBlur || blurSettled,
+        accurateBlur = state.settings.fullMotionBlur || (!state.playing && gesture == IDLE),
     ) else null
     val cacheMatch by remember(state, mediaRevision) { derivedStateOf { cacheMatches(state, mediaRevision) } }
     val cacheUsable = cacheMatch && app.absentmotion.editor.cacheFrameSize(scene.width, scene.height, scale, divisor).first <= (PreviewCache.player?.width ?: 0) * 1.25f
@@ -231,11 +223,12 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
     var multiBox by remember { mutableStateOf<FloatArray?>(null, SameFloats) }
     var multiMoving by remember { mutableStateOf(false) }
     val multiIds = MultiSelect.ids
+    val multiIdArray = remember(multiIds) { multiIds.toLongArray() }
     LaunchedEffect(multiIds, scene, mediaRevision) {
         if (multiIds.isEmpty()) { multiBox = null; return@LaunchedEffect }
         snapshotFlow { state.timeMs.takeUnless { state.playing } }.collectLatest { timeMs ->
             if (timeMs == null) return@collectLatest
-            val boxes = multiIds.mapNotNull { state.engine.layerBounds(it, timeMs) }
+            val boxes = state.engine.layerBounds(multiIdArray, timeMs).filterNotNull()
             multiBox = if (boxes.isEmpty()) null else floatArrayOf(boxes.minOf { it[0] }, boxes.minOf { it[1] }, boxes.maxOf { it[2] }, boxes.maxOf { it[3] })
         }
     }
@@ -268,10 +261,11 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
         val corners = List(4) { Offset(edgeQuad[2 * it], edgeQuad[2 * it + 1]) * scale + Offset(dx, dy) }
         if (state.livePanel == EditorPanel.Crop) state.activeCropBox(state.selected)?.let { cropHandles(corners, it) }.orEmpty() else handlesOf(corners)
     }
-    DisposableEffect(view, edgePoints, origin) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            view.systemGestureExclusionRects = GestureEdges.bands(edgePoints.map { it + origin }, view.width.toFloat(), screenDensity).map { Rect(it.left.toInt(), it.top.toInt(), it.right.toInt(), it.bottom.toInt()) }
-        }
+    val edgeRects = remember(view, edgePoints, origin, screenDensity, size) {
+        if (Build.VERSION.SDK_INT < 29) emptyList() else GestureEdges.bands(edgePoints.map { it + origin }, view.width.toFloat(), screenDensity).map { Rect(it.left.toInt(), it.top.toInt(), it.right.toInt(), it.bottom.toInt()) }
+    }
+    DisposableEffect(view, edgeRects) {
+        if (Build.VERSION.SDK_INT >= 29) view.systemGestureExclusionRects = edgeRects
         onDispose { if (Build.VERSION.SDK_INT >= 29) view.systemGestureExclusionRects = emptyList() }
     }
 
@@ -861,6 +855,3 @@ private fun LayerPointsOverlay(points: LayerPoints, world: FloatArray, scale: Fl
         }
     }
 }
-
-private fun app.absentmotion.model.XmlNode.hasEffect(ids: Set<String>): Boolean =
-    (name == "effect" && this["id"] in ids && this["hidden"] != "true") || children.any { it.hasEffect(ids) }

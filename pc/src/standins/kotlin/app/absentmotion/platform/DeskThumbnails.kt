@@ -22,13 +22,22 @@ import org.jetbrains.skia.Data
 
 private class Animation(val frames: List<ImageBitmap>, val durations: IntArray, val bytes: Long)
 
-private val animations = LinkedHashMap<String, Animation>(64, 0.75f, true)
+private data class AnimationKey(val path: String, val stamp: Long)
 
-private fun keep(path: String, animation: Animation) = synchronized(animations) {
-    animations[path] = animation
-    var total = animations.values.sumOf { it.bytes }
+private val animations = LinkedHashMap<AnimationKey, Animation>(64, 0.75f, true)
+private var animationBytes = 0L
+
+private fun animationKey(path: String): AnimationKey {
+    val file = java.io.File(path)
+    return AnimationKey(path, if (file.isFile) file.lastModified() * 31 + file.length() else 0L)
+}
+
+private fun keep(key: AnimationKey, animation: Animation) = synchronized(animations) {
+    animations.remove(key)?.let { animationBytes -= it.bytes }
+    animations[key] = animation
+    animationBytes += animation.bytes
     val oldest = animations.values.iterator()
-    while (total > CacheBytes && animations.size > 1) { total -= oldest.next().bytes; oldest.remove() }
+    while (animationBytes > CacheBytes && animations.size > 1) { animationBytes -= oldest.next().bytes; oldest.remove() }
 }
 
 internal fun decodeFrames(bytes: ByteArray): Pair<List<org.jetbrains.skia.Bitmap>, IntArray>? = runCatching {
@@ -65,9 +74,10 @@ private const val AnimationBytes = 32L shl 20
 @Composable
 fun EffectPicture(catalog: app.absentmotion.effects.EffectCatalog, path: String?, scale: ContentScale) {
     if (path == null) return
+    val cacheKey = animationKey(path)
     val animation by key(path) {
-        produceState(synchronized(animations) { animations[path] }, catalog) {
-            if (value == null) value = withContext(Dispatchers.IO) { catalog.bytes(path)?.let(::decode) }?.also { keep(path, it) }
+        produceState(synchronized(animations) { animations[cacheKey] }, catalog, cacheKey) {
+            if (value == null) value = withContext(Dispatchers.IO) { catalog.bytes(path)?.let(::decode) }?.also { keep(cacheKey, it) }
         }
     }
     val shown = animation ?: return

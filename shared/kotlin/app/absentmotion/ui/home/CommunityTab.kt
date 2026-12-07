@@ -136,8 +136,14 @@ import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withLock
 
 internal var sessionIndex: CommunityIndex? = null
+private val communityImageLoads = Semaphore(4)
+private val sessionThumbs = mutableStateMapOf<String, ImageBitmap?>()
+private val sessionFiles = mutableStateMapOf<String, String>()
+private val sessionThumbKeeper = ThumbKeeper(sessionThumbs, sessionFiles)
 private val communityFiles = EffectCatalog(open = { File(it).inputStream() })
 internal var sessionAllowed by mutableStateOf(false)
 
@@ -304,9 +310,9 @@ fun CommunityTab(modifier: Modifier, engine: (() -> EngineThread)? = null, onImp
     var attempt by remember { mutableIntStateOf(0) }
     var selected by remember { mutableStateOf<CommunityItem?>(null) }
     var toolReview by remember { mutableStateOf<app.absentmotion.tools.custom.Review?>(null) }
-    val thumbs = remember { mutableStateMapOf<String, ImageBitmap?>() }
-    val files = remember { mutableStateMapOf<String, String>() }
-    val keeper = remember { ThumbKeeper(thumbs, files) }
+    val thumbs = sessionThumbs
+    val files = sessionFiles
+    val keeper = sessionThumbKeeper
     val allowed = sessionAllowed
     var refused by remember { mutableStateOf(false) }
 
@@ -702,26 +708,28 @@ private fun CommunityItemsPage(
                 }
                 LaunchedEffect(key) {
                     if (!thumbs.containsKey(key)) {
-                        val loaded = withRetries(3, 2000) { withContext(Dispatchers.IO) {
-                            try {
-                                val first = item.coverContent()
-                                val own = if (item.kind == CommunityKind.Effect) client.thumbnail(item) else null
-                                val file = if (own == null) first?.let { client.effectPicture(item, it.thumbnail, hero = false) } else null
-                                val bytes = when (item.kind) {
-                                    CommunityKind.Bundle -> client.thumbnail(item)
-                                    CommunityKind.Preset -> engine?.let { client.presetPicture(item, it()) }
-                                    CommunityKind.Effect -> own ?: file?.readBytes() ?: engine?.let {
-                                        client.renderedEffectPictures(item, it(), context).let { rendered -> rendered[first?.id] ?: rendered.values.firstOrNull() }
+                        val loaded = communityImageLoads.withLock {
+                            withRetries(3, 2000) { withContext(Dispatchers.IO) {
+                                try {
+                                    val first = item.coverContent()
+                                    val own = if (item.kind == CommunityKind.Effect) client.thumbnail(item) else null
+                                    val file = if (own == null) first?.let { client.effectPicture(item, it.thumbnail, hero = false) } else null
+                                    val bytes = when (item.kind) {
+                                        CommunityKind.Bundle -> client.thumbnail(item)
+                                        CommunityKind.Preset -> engine?.let { client.presetPicture(item, it()) }
+                                        CommunityKind.Effect -> own ?: file?.readBytes() ?: engine?.let {
+                                            client.renderedEffectPictures(item, it(), context).let { rendered -> rendered[first?.id] ?: rendered.values.firstOrNull() }
+                                        }
+                                        CommunityKind.Brush, CommunityKind.Tool -> null
                                     }
-                                    CommunityKind.Brush, CommunityKind.Tool -> null
+                                    Result.success(decodeCommunityThumb(bytes) to file?.path)
+                                } catch (e: CancellationException) {
+                                    throw e
+                                } catch (e: Exception) {
+                                    Result.failure(e)
                                 }
-                                Result.success(decodeCommunityThumb(bytes) to file?.path)
-                            } catch (e: CancellationException) {
-                                throw e
-                            } catch (e: Exception) {
-                                Result.failure(e)
-                            }
-                        } }
+                            } }
+                        }
                         loaded.onSuccess { (still, file) ->
                             file?.let { files[key] = it }
                             thumbs[key] = still

@@ -1,5 +1,6 @@
 package app.absentmotion.model
 
+import java.util.Formatter
 import java.util.Locale
 import kotlin.math.ceil
 import kotlin.math.hypot
@@ -41,12 +42,22 @@ enum class BrushPreset(val look: BrushLook?, val hardness: Float) {
 
 private fun Float.text(digits: Int = 3) = String.format(Locale.US, "%.${digits}f", this)
 
+private fun strokePoints(points: List<StrokePoint>): String {
+    val text = StringBuilder(points.size * 18)
+    val format = Formatter(text, Locale.US)
+    points.forEachIndexed { i, p ->
+        if (i > 0) text.append(';')
+        format.format("%.2f,%.2f,%.2f", p.x, p.y, p.pressure)
+    }
+    return text.toString()
+}
+
 data class Stroke(val points: List<StrokePoint>, val color: Int, val tool: DrawTool, val width: Float, val hardness: Float = 1f, val look: BrushLook? = null, val area: Boolean = false) {
     fun toNode(): XmlNode = XmlNode(
         "stroke",
         linkedMapOf(
             "color" to formatColor(color), "width" to String.format(Locale.US, "%.1f", width), "type" to tool.xml,
-            "points" to points.joinToString(";") { String.format(Locale.US, "%.2f,%.2f,%.2f", it.x, it.y, it.pressure) },
+            "points" to strokePoints(points),
         ).apply {
             if (hardness < 1f) put("hardness", String.format(Locale.US, "%.2f", hardness.coerceAtLeast(0f)))
             if (area && tool == DrawTool.Eraser) put("fill", "true")

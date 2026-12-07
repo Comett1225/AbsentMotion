@@ -219,10 +219,10 @@ private fun TopTab(icon: ImageVector, description: String, active: Boolean, modi
 @Composable
 private fun Wheel(hsva: Hsva, start: Int, argb: Int, onChange: (Hsva) -> Unit, onEnd: () -> Unit, onHex: () -> Unit, onSave: () -> Unit) {
     val u = with(LocalDensity.current) { 1.px.toPx() }
+    val hues = remember { List(13) { Color(app.absentmotion.platform.Color.HSVToColor(floatArrayOf(it * 30f % 360f, 1f, 1f))) } }
     Box(Modifier.size(WHEEL.px)) {
         Canvas(Modifier.fillMaxSize()) {
             val centre = Offset(size.width / 2f, size.height / 2f)
-            val hues = List(13) { Color(app.absentmotion.platform.Color.HSVToColor(floatArrayOf(it * 30f % 360f, 1f, 1f))) }
             drawCircle(Brush.sweepGradient(hues, centre), RING_MID * u, centre, style = Stroke(RING_THICK * u))
             for (i in 0 until 12) {
                 val angle = Math.toRadians(i * 30.0)

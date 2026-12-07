@@ -282,6 +282,7 @@ private:
     detail::StereoBuffer buffer_;
     std::vector<double> gains_;
     std::size_t gainPosition_ = 0;
+    std::size_t gainMask_ = 0;
     double gainSum_ = 0.0;
     int boxWidth_ = 0;
     int sinceExact_ = 0;

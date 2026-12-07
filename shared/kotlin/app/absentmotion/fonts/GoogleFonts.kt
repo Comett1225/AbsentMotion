@@ -74,12 +74,21 @@ object GoogleFonts {
             .put("fonts", JSONArray(family.weights.map { "$it" } + family.italics.map { "${it}i" }))
     })).toString()
 
+    private class ParsedFonts(val path: String, val modified: Long, val families: List<GoogleFamily>)
+
+    @Volatile private var parsedFonts: ParsedFonts? = null
+
     fun load(cache: File, now: Long, fetch: () -> String): List<GoogleFamily> {
-        val cached = if (cache.isFile) parse(cache.readText()) else emptyList()
+        val cached = if (cache.isFile) {
+            val modified = cache.lastModified()
+            parsedFonts?.takeIf { it.path == cache.path && it.modified == modified }?.families
+                ?: parse(cache.readText()).also { parsedFonts = ParsedFonts(cache.path, modified, it) }
+        } else emptyList()
         if (cached.isNotEmpty() && now - cache.lastModified() in 0 until MAX_AGE) return cached
         val fresh = runCatching { parse(fetch()) }.getOrDefault(emptyList())
         if (fresh.isEmpty()) return cached
         runCatching { cache.parentFile?.mkdirs(); cache.writeText(slim(fresh)); cache.setLastModified(now) }
+            .onSuccess { parsedFonts = ParsedFonts(cache.path, cache.lastModified(), fresh) }
         return fresh
     }
 

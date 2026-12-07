@@ -103,7 +103,7 @@ object DeskScale {
 object DeskGlobalKeys {
     fun handle(app: DeskAppState, event: KeyEvent): Boolean {
         if (event.type != KeyEventType.KeyDown || DeskTyping.active > 0 || !DeskKeys.bindable(event)) return false
-        when (DeskShortcuts.find(DeskShortcuts.chord(event)) { it.global }) {
+        when (DeskShortcuts.findGlobal(DeskShortcuts.chord(event))) {
             Shortcut.ZoomIn -> DeskScale.zoomIn()
             Shortcut.ZoomOut -> DeskScale.zoomOut()
             Shortcut.ActualSize -> DeskScale.reset()

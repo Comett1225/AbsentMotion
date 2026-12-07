@@ -166,8 +166,13 @@ internal fun argbToRgba(argb: IntArray, opaque: Boolean): ByteArray {
     return out
 }
 
-private fun whiteBacked(argb: IntArray): IntArray = argbToRgba(argb, true).let { rgba ->
-    IntArray(argb.size) { i -> (255 shl 24) or ((rgba[4 * i].toInt() and 255) shl 16) or ((rgba[4 * i + 1].toInt() and 255) shl 8) or (rgba[4 * i + 2].toInt() and 255) }
+private fun whiteBacked(argb: IntArray): IntArray = IntArray(argb.size) { i ->
+    val c = argb[i]
+    val a = c ushr 24
+    if (a == 255) c else {
+        fun ch(shift: Int) = ((c shr shift and 255) * a + 255 * (255 - a) + 127) / 255
+        (255 shl 24) or (ch(16) shl 16) or (ch(8) shl 8) or ch(0)
+    }
 }
 
 private fun Bitmap.argb(): IntArray = IntArray(width * height).also { getPixels(it, 0, width, 0, 0, width, height) }

@@ -6,6 +6,7 @@ import android.content.Context
 import android.hardware.HardwareBuffer
 import android.os.Handler
 import android.os.HandlerThread
+import android.os.Process
 import android.util.Log
 import android.view.Surface
 import kotlinx.coroutines.android.asCoroutineDispatcher
@@ -69,7 +70,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
     private val gpuCheck = context?.let { GpuCheck(it.applicationContext) }
     private val appContext = context?.applicationContext
     private val gpuCache = context?.cacheDir
-    private val thread = HandlerThread("am-engine").apply { start() }
+    private val thread = HandlerThread("am-engine", Process.THREAD_PRIORITY_DISPLAY).apply { start() }
     private val handler = Handler(thread.looper)
     private val dispatcher = handler.asCoroutineDispatcher()
     private val mediaScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)

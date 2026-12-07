@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -41,6 +42,7 @@ internal fun GifScreen(initial: Uri? = null, onClose: () -> Unit) {
     val job = remember(picked, choice, range) { picked?.let { planGif(it.source, it.rotation, choice, range) } }
     var measured by remember { mutableStateOf<Long?>(null) }
     var checked by remember { mutableStateOf(false) }
+    val done by remember { derivedStateOf { work.step as? ToolStep.Done } }
     LaunchedEffect(job, work.running) {
         measured = null
         checked = false
@@ -78,8 +80,7 @@ internal fun GifScreen(initial: Uri? = null, onClose: () -> Unit) {
     }) {
         Spacer(Modifier.height(20.dp))
         PickCard(picked, pick.problem != null, !work.running, R.string.tools_choose_video, pick.problem ?: R.string.compress_unreadable) { pick.launch() }
-        val done = work.step as? ToolStep.Done
-        if (done != null) ToolResult(done.result, ExportKind.Gif)
+        if (done != null) ToolResult(done!!.result, ExportKind.Gif)
         if (picked != null && source != null) {
             SectionTitle(stringResource(R.string.tools_part))
             RangePicker(picked.uri, source.durationUs, range, null, false, MAX_GIF_US, !work.running) { next: TrimRange -> work.change { range = next } }

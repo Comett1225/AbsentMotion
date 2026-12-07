@@ -36,7 +36,7 @@ import app.absentmotion.ui.home.DefaultNames
 import app.absentmotion.ui.home.Form
 import app.absentmotion.ui.home.HomeIcons
 import app.absentmotion.ui.home.mediaProject
-import app.absentmotion.ui.home.rememberFileBitmap
+import app.absentmotion.ui.home.rememberHomeThumb
 import app.absentmotion.ui.theme.Am
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -101,7 +101,7 @@ internal suspend fun createSharedProject(context: Context, store: ProjectStore, 
 @Composable
 internal fun SharedMediaDialog(media: List<SharedMedia>, store: ProjectStore, changes: Int, onNew: () -> Unit, onProject: (String) -> Unit, onCancel: () -> Unit) {
     val projects by produceState(emptyList<ProjectInfo>(), store, changes) {
-        value = withContext(Dispatchers.IO) { store.list().filterNot { it.isElement }.sortedByDescending { it.modified } }
+        value = withContext(Dispatchers.IO) { store.list().filterNot { it.isElement }.sortedByDescending { it.modified }.take(20) }
     }
     val count = when (media.first().kind.takeIf { kind -> media.all { it.kind == kind } }) {
         SharedMediaKind.Video -> R.plurals.share_videos
@@ -121,7 +121,7 @@ internal fun SharedMediaDialog(media: List<SharedMedia>, store: ProjectStore, ch
                     LazyColumn(Modifier.fillMaxWidth().heightIn(max = 240.dp)) {
                         items(projects, key = { it.id }) { project ->
                             Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { onProject(project.id) }, horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                                rememberFileBitmap(project.thumbnail, project.modified)?.let { Image(it, null, Modifier.size(36.dp), contentScale = ContentScale.Fit) }
+                                rememberHomeThumb(project.thumbnail, project.modified, 96)?.let { Image(it, null, Modifier.size(36.dp), contentScale = ContentScale.Fit) }
                                 Text(project.title, color = Am.Navy, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             }
                         }

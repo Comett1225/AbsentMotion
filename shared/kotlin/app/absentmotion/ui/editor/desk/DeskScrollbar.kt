@@ -95,10 +95,10 @@ private fun Modifier.bar(state: ScrollableState, color: Color, range: (Float) ->
             while (true) {
                 val event = awaitPointerEvent(PointerEventPass.Initial)
                 val change = event.changes.first()
-                val r = measure(size.height.toFloat())
-                val near = r != null && event.type != PointerEventType.Exit && change.position.x >= size.width - reach && change.position.x <= size.width && change.position.y in 0f..size.height.toFloat()
+                val near = event.type != PointerEventType.Exit && change.position.x >= size.width - reach && change.position.x <= size.width && change.position.y in 0f..size.height.toFloat()
                 if (hover != near) hover = near
-                if (r == null || !near || event.type != PointerEventType.Press || !event.buttons.isPrimaryPressed) continue
+                if (!near || event.type != PointerEventType.Press || !event.buttons.isPrimaryPressed) continue
+                val r = measure(size.height.toFloat()) ?: continue
                 val metrics = thumb(r)
                 val grab = if (change.position.y in metrics[0]..metrics[0] + metrics[1]) change.position.y - metrics[0] else metrics[1] / 2
                 change.consume()

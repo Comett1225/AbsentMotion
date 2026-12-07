@@ -392,8 +392,11 @@ private fun SeekBar(fraction: Float, onSeek: (Float) -> Unit, onDone: () -> Unit
             awaitEachGesture {
                 val down = awaitFirstDown()
                 seek(at(down.position.x))
-                drag(down.id) { seek(at(it.position.x)); it.consume() }
-                done()
+                try {
+                    drag(down.id) { seek(at(it.position.x)); it.consume() }
+                } finally {
+                    done()
+                }
             }
         },
     ) {

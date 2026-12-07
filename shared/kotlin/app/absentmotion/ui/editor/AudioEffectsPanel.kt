@@ -80,6 +80,7 @@ import androidx.compose.ui.res.stringResource
 import app.absentmotion.R
 import app.absentmotion.editor.KeyTarget
 import app.absentmotion.editor.toggleKeyframe
+import app.absentmotion.audio.animated
 import app.absentmotion.audio.at
 import app.absentmotion.audio.keyed
 import app.absentmotion.ui.editor.panels.PanelIcon
@@ -95,7 +96,7 @@ private val SliderHeight = 40.dp
 @Composable
 internal fun AudioEffectsPanel(state: EditorState, modifier: Modifier, onBack: () -> Unit) {
     val layer = state.selectedId?.let { state.scene.layer(it) } ?: return
-    val effects = layer.audioEffects
+    val effects = remember(layer.node) { layer.audioEffects }
     var editing by remember(layer.id) { mutableIntStateOf(state.audioFxFocus ?: -1) }
     LaunchedEffect(state.audioFxFocus) { state.audioFxFocus?.let { editing = it; state.audioFxFocus = null } }
     val shown = effects.getOrNull(editing)
@@ -206,10 +207,15 @@ private fun EffectDetail(state: EditorState, index: Int, fx: AudioFx, cards: Car
             ParamSlider(state, stringResource(R.string.audiofx_mix), fx.mix, 0f, 1f, false, percent(fx.mix), { it * 100 }, { it / 100 }, "%") { v ->
                 state.editSelected("audiofx-$index-mix") { it.updateAudioEffect(index) { e -> e.withMix(v) } }
             }
-            val now = state.selected
+            val animated = remember(fx.node) { fx.animated }
+            val now = if (animated) state.selected else null
+            val keyedParams = remember(fx.node) { kind.params.associate { it.key to fx.keyed(it) } }
+            val staticValues = remember(fx.node) { kind.params.associate { it.key to fx[it] } }
+            val time = now?.t ?: 0f
             for (param in kind.params) {
                 val ref = app.absentmotion.audio.audioFxRef(index, param)
-                val shown = fx.at(param, now?.t ?: 0f)
+                val keyed = keyedParams.getValue(param.key)
+                val shown = if (keyed == null) staticValues.getValue(param.key) else fx.at(param, time)
                 val set = { v: Float, key: Any? ->
                     state.editSelected(key) { l ->
                         if (l.audioEffects.getOrNull(index)?.keyed(param) != null) l.withValue(ref, app.absentmotion.audio.audioFxNumber(v.coerceIn(param.min, param.max)))
@@ -219,7 +225,7 @@ private fun EffectDetail(state: EditorState, index: Int, fx: AudioFx, cards: Car
                 if (param.choices.isNotEmpty()) ChoiceRow(param, shown) { set(it, null) }
                 else {
                     val scale = if (param.unit == "%") 100f else 1f
-                    val keyOn = fx.keyed(param)?.let { now?.onKeyframe(ref) == true }
+                    val keyOn = if (keyed != null) now?.onKeyframe(ref) == true else null
                     ParamSlider(state, stringResource(param.label), shown, param.min, param.max, param.log, display(param, shown),
                         { it * scale }, { it / scale }, param.unit, keyOn, {
                             state.keyTarget = KeyTarget(ref, app.absentmotion.audio.audioFxNumber(shown))

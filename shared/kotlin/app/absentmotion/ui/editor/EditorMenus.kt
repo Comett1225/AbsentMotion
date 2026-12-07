@@ -424,14 +424,16 @@ internal fun toggleProxy(context: android.content.Context, uri: String, proxied:
 @Composable
 private fun LabelColours(state: EditorState, onDismiss: () -> Unit) {
     val chosen = state.selectedLayer?.labelColour
+    val none = stringResource(R.string.none)
+    val colours = remember { listOf<LabelColour?>(null) + LabelColour.entries }
     Row(
         Modifier.fillMaxWidth().height(40.dp).drawBehind { drawRect(MenuLine, size = Size(size.width, 1.dp.toPx())) }
             .horizontalScroll(rememberScrollState()).padding(start = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        for (colour in listOf(null) + LabelColour.entries) {
+        for (colour in colours) {
             Box(
-                Modifier.width(34.dp).fillMaxHeight().buttonLabel(colour?.let { app.absentmotion.ui.editor.panels.colourText(it.start) } ?: stringResource(R.string.none)).clickable {
+                Modifier.width(34.dp).fillMaxHeight().buttonLabel(colour?.let { app.absentmotion.ui.editor.panels.colourText(it.start) } ?: none).clickable {
                     state.editSelected { it.withLabelColour(colour) }
                     onDismiss()
                 },

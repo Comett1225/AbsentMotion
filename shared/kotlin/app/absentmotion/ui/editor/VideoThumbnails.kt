@@ -36,19 +36,61 @@ internal data class FrameKey(val uri: String, val version: String, val timeUs: L
 
 private data class StripRequest(val uri: String, val version: String?, val tiles: List<Pair<Int, Long>>)
 
-private val thumbnails = BoundedCache<FrameKey, ImageBitmap>(256)
+private const val THUMBNAIL_BUDGET = 8L shl 20
+
+private class ThumbnailCache {
+    private class Entry(val image: ImageBitmap, val bytes: Long)
+
+    private val map = LinkedHashMap<FrameKey, Entry>(16, 0.75f, true)
+    private var bytes = 0L
+
+    @Synchronized operator fun get(key: FrameKey): ImageBitmap? = map[key]?.image
+
+    @Synchronized operator fun set(key: FrameKey, image: ImageBitmap) {
+        val entry = Entry(image, image.width.toLong() * image.height * 4)
+        map.put(key, entry)?.let { bytes -= it.bytes }
+        bytes += entry.bytes
+        val iterator = map.entries.iterator()
+        while (bytes > THUMBNAIL_BUDGET && iterator.hasNext()) {
+            bytes -= iterator.next().value.bytes
+            iterator.remove()
+        }
+    }
+
+    @Synchronized fun keepOnlyVersion(uri: String, version: String?) {
+        val iterator = map.entries.iterator()
+        while (iterator.hasNext()) {
+            val entry = iterator.next()
+            if (entry.key.uri == uri && entry.key.version != version) {
+                bytes -= entry.value.bytes
+                iterator.remove()
+            }
+        }
+    }
+
+    @Synchronized fun clear() {
+        map.clear()
+        bytes = 0
+    }
+}
+
+private val thumbnails = ThumbnailCache()
 private val versions = MutableStateFlow(SourceVersions())
 private val retrievers = java.util.concurrent.ConcurrentHashMap<String, Mutex>()
 private fun retrieving(uri: String) = retrievers.getOrPut(uri) { Mutex() }
 
 internal fun dropVideoThumbnails() = thumbnails.clear()
 
-internal fun distrustVideoThumbnails() = versions.update { it.copy(trusted = false) }
+internal fun distrustVideoThumbnails() {
+    versions.update { it.copy(trusted = false) }
+    thumbnails.clear()
+}
 
 internal suspend fun recheckVideoThumbnails(context: Context) {
     val known = versions.value.versions.keys
     val fresh = withContext(Dispatchers.IO) { known.associateWith { thumbnailVersion(context, it) } }
     versions.update { current -> fresh.entries.fold(current) { next, (uri, version) -> next.with(uri, version) }.copy(trusted = true) }
+    fresh.forEach { (uri, version) -> thumbnails.keepOnlyVersion(uri, version) }
 }
 
 private fun thumbnailVersion(context: Context, uri: String): String? = app.absentmotion.media.mediaVersion(context, uri)
@@ -77,7 +119,7 @@ internal fun videoStripPicture(layer: Layer, scene: Scene, fromMs: Float, toMs: 
         if (value != null && spacing[0] != tileMs) kotlinx.coroutines.delay(120)
         spacing[0] = tileMs
         val version = withContext(Dispatchers.IO) { thumbnailVersion(context, uri) }
-        if (version != request.version) { versions.update { it.with(uri, version) }; return@produceState }
+        if (version != request.version) { versions.update { it.with(uri, version) }; thumbnails.keepOnlyVersion(uri, version); return@produceState }
         val known = cachedFrames(uri, version, tiles)
         if (version == null || known.size == tiles.size || value?.key?.uri != uri) value = Stamped(request, known)
         if (version != null && known.size < tiles.size) value = Stamped(request, withContext(Dispatchers.IO) { retrieving(uri).withLock { thumbnailsAt(context, uri, version, tiles) } }.ifEmpty { known })

@@ -149,13 +149,32 @@ class FrameStore(val first: Int, val budget: Long, private val file: java.io.Fil
 
     @Synchronized fun evictFarther(at: Int, frame: Int): Boolean {
         if (records.isEmpty()) return false
-        fun distance(f: Int) = if (f >= at) (f - at).toLong() else 2L * (at - f)
-        val victim = if (distance(records.firstKey()) >= distance(records.lastKey())) records.firstKey() else records.lastKey()
-        if (distance(victim) <= distance(frame)) return false
+        val victim = farthest(at) ?: return false
+        if (distance(victim, at) <= distance(frame, at)) return false
         bytes -= records.remove(victim)!!.size
         count = records.size
         return true
     }
+
+    @Synchronized fun putEvicting(index: Int, frame: ByteArray, at: Int): Boolean {
+        if (closed || index < first) return false
+        while (bytes - (records[index]?.size ?: 0) + frame.size > budget) {
+            val victim = farthest(at) ?: return false
+            if (distance(victim, at) <= distance(index, at)) return false
+            bytes -= records.remove(victim)!!.size
+            count = records.size
+        }
+        return put(index, frame)
+    }
+
+    private fun farthest(at: Int): Int? {
+        if (records.isEmpty()) return null
+        val first = records.firstKey()
+        val last = records.lastKey()
+        return if (distance(first, at) >= distance(last, at)) first else last
+    }
+
+    private fun distance(frame: Int, at: Int): Long = if (frame >= at) (frame - at).toLong() else 2L * (at - frame)
 
     @Synchronized fun runs(): List<IntRange> {
         val out = ArrayList<IntRange>()
@@ -239,7 +258,8 @@ class FramePlayer internal constructor(private val store: FrameStore, val width:
         ahead = playing
         val ready = synchronized(this) { decoded[frame] }
         if (ready != null) show(frame, ready.image, version)
-        if (ready == null || playing) {
+        val aheadMissing = playing && synchronized(this) { (1..AHEAD).any { frame + it !in decoded } }
+        if (ready == null || aheadMissing) {
             handler.removeCallbacks(work)
             handler.post(work)
         }
@@ -441,9 +461,9 @@ object PreviewCache {
                 index++
                 currentCoroutineContext().ensureActive()
                 if (!current()) return
-                val stored = withContext(Dispatchers.Default) { if (encoder == null) pixels.also { flattenOnChecker(it, width, height, cell) } else encoder.encode(pixels, cell, true) } ?: return
+                val stored = withContext(Dispatchers.Default) { if (encoder == null) pixels.also { flattenOnChecker(it, width, height, cell) } else encoder.encode(pixels, cell) } ?: return
                 if (!current()) return
-                while (!built.put(frame, stored)) if (!built.evictFarther(at, frame)) { revise(force = true); return }
+                if (!built.putEvicting(frame, stored, at)) { revise(force = true); return }
                 revise()
                 val elapsed = System.nanoTime() - started
                 if (elapsed > 80_000_000L) {

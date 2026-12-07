@@ -7,6 +7,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.text.TextStyle
@@ -18,6 +20,8 @@ import app.absentmotion.fonts.FontLibrary
 import app.absentmotion.fonts.FontName
 import app.absentmotion.library.AppSettings
 import app.absentmotion.platform.LocalContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.io.File
 
 object UiFonts {
@@ -53,11 +57,20 @@ fun TextStyle.withUiFont(): TextStyle = LocalUiFont.current?.takeIf { fontFamily
 @Composable
 fun UiFontHost(settings: AppSettings, content: @Composable () -> Unit) {
     val context = LocalContext.current
+    val library = remember(context) { mutableStateOf<FontLibrary?>(null) }
     val name = settings.uiFont
-    val family = remember(name) {
-        name?.let { chosen -> val library = FontLibrary(context); UiFonts.family(UiFonts.files(FontName.parse(chosen)) { library.renderFile(it.xml) }) }
+    val family = remember { mutableStateOf<FontFamily?>(null) }
+    LaunchedEffect(name, context) {
+        if (name == null) {
+            family.value = null
+            return@LaunchedEffect
+        }
+        val fonts = library.value ?: withContext(Dispatchers.IO) { FontLibrary(context) }.also { library.value = it }
+        family.value = withContext(Dispatchers.IO) {
+            UiFonts.family(UiFonts.files(FontName.parse(name)) { fonts.renderFile(it.xml) })
+        }
     }
-    UiFontTheme(family, content)
+    UiFontTheme(family.value, content)
 }
 
 @Composable

@@ -81,6 +81,8 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 import app.absentmotion.ui.HoldName
 
+private val HueRing = List(13) { Color(app.absentmotion.platform.Color.HSVToColor(floatArrayOf(it * 30f % 360f, 1f, 1f))) }
+
 @Composable
 internal fun ColorFillPanel(state: EditorState, layer: Layer, mediaTab: Boolean, onMediaTab: (Boolean) -> Unit, modifier: Modifier = Modifier) {
     val type = layer.fillType
@@ -265,7 +267,11 @@ private fun MiniPickerIcon(active: Boolean) {
 private fun PaletteView(state: EditorState, argb: Int, onColor: ((Int, key: String?) -> Unit)?) {
     val saved = state.settings.savedColours
     val palettes = rememberPaletteLibrary()
-    val swatches = palettes.swatches(saved)
+    val chosen = palettes.chosen
+    val swatches = remember(saved, chosen.id, chosen.colors) { palettes.swatches(saved) }
+    val latestArgb by rememberUpdatedState(argb)
+    val latestOnColor by rememberUpdatedState(onColor)
+    val latestState by rememberUpdatedState(state)
     val rgb = argb and 0xFFFFFF
     val rows = (swatches.size + 6) / 7
     var library by remember { mutableStateOf(false) }
@@ -284,14 +290,20 @@ private fun PaletteView(state: EditorState, argb: Int, onColor: ((Int, key: Stri
         Box(Modifier.offset(47.px, 81.px).size(591.px, 270.px).deskVerticalScroll()) {
             Box(Modifier.size(591.px, (rows * 84 + 8).px)) {
                 swatches.forEachIndexed { i, swatch ->
+                    val label = remember(swatch) { colourText(swatch or 0xFF000000.toInt()) }
+                    val pick = remember(swatch) {
+                        {
+                            val alpha = latestArgb and 0xFF000000.toInt()
+                            val onto = latestOnColor
+                            if (onto != null) onto(alpha or swatch, null)
+                            else latestState.editSelected { it.withFill("color", (it.fillColor and 0xFF000000.toInt()) or swatch) }
+                        }
+                    }
                     Box(
                         Modifier.offset((4f + (i % 7) * 84.33f).px, (8 + (i / 7) * 84).px).size(76.px).clip(RoundedCornerShape(5.dp))
                             .background(Color(swatch or 0xFF000000.toInt()))
-                            .buttonLabel(colourText(swatch or 0xFF000000.toInt()))
-                            .clickable {
-                                if (onColor != null) onColor((argb and 0xFF000000.toInt()) or swatch, null)
-                                else state.editSelected { it.withFill("color", (it.fillColor and 0xFF000000.toInt()) or swatch) }
-                            },
+                            .buttonLabel(label)
+                            .clickable(onClick = pick),
                     )
                 }
             }
@@ -382,8 +394,7 @@ private fun DrawScope.drawPicker(hsva: Hsva, colour: Color) {
     knob(Offset(left + hsva.s * SV_WIDTH * u, top + (1f - hsva.v) * BAR_HEIGHT * u), colour)
 
     val centre = Offset(RING_X * u, RING_Y * u)
-    val hues = List(13) { Color(app.absentmotion.platform.Color.HSVToColor(floatArrayOf(it * 30f % 360f, 1f, 1f))) }
-    drawCircle(Brush.sweepGradient(hues, centre), RING_RADIUS * u, centre, style = Stroke(RING_WIDTH * u))
+    drawCircle(Brush.sweepGradient(HueRing, centre), RING_RADIUS * u, centre, style = Stroke(RING_WIDTH * u))
     drawCircle(colour, DISC_RADIUS * u, centre)
     val angle = Math.toRadians(hsva.h.toDouble())
     knob(centre + Offset((RING_RADIUS * u * cos(angle)).toFloat(), (RING_RADIUS * u * sin(angle)).toFloat()), pure)
@@ -419,11 +430,14 @@ internal fun DragArea(modifier: Modifier, onEnd: () -> Unit, accept: (Offset) ->
                 if (!accepted(down.position)) return@awaitEachGesture
                 down.consume()
                 point(down.position)
-                drag(down.id) { change ->
-                    change.consume()
-                    point(change.position)
+                try {
+                    drag(down.id) { change ->
+                        change.consume()
+                        point(change.position)
+                    }
+                } finally {
+                    ended()
                 }
-                ended()
             }
         },
     )

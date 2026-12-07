@@ -1,6 +1,8 @@
 #include <jni.h>
 
+#include <algorithm>
 #include <cstdint>
+#include <cstring>
 #include <memory>
 #include <vector>
 
@@ -28,6 +30,9 @@ int paramCount(int kind) {
 
 struct Unit {
     int kind = 0;
+    int params = 0;
+    bool synced = false;
+    std::vector<float> last;
     std::unique_ptr<dsp::Equalizer> eq;
     std::unique_ptr<dsp::Filters> filters;
     std::unique_ptr<dsp::Reverb> reverb;
@@ -44,7 +49,7 @@ struct Rack {
     std::vector<Unit> units;
     dsp::Chain chain;
     std::size_t values = 0;
-    bool fresh = true;
+    bool resetPending = false;
 };
 
 Rack* rackOf(jlong handle) {
@@ -134,7 +139,7 @@ void apply(Unit& unit, const float* p) {
 }
 
 extern "C" JNIEXPORT jlong JNICALL
-Java_app_absentmotion_audio_NativeFx_nativeCreate(JNIEnv* env, jclass, jintArray kinds, jint rate, jint maxBlock) {
+Java_app_absentmotion_audio_NativeFx_nativeCreate(JNIEnv* env, jclass, jintArray kinds, jfloatArray values, jint rate, jint maxBlock) {
     const jsize count = kinds ? env->GetArrayLength(kinds) : 0;
     if (count <= 0 || static_cast<std::size_t>(count) > dsp::Chain::capacity) return 0;
     std::vector<jint> list(static_cast<std::size_t>(count));
@@ -144,9 +149,27 @@ Java_app_absentmotion_audio_NativeFx_nativeCreate(JNIEnv* env, jclass, jintArray
     for (jsize i = 0; i < count; ++i) {
         Unit& unit = rack->units[static_cast<std::size_t>(i)];
         unit.kind = list[static_cast<std::size_t>(i)];
-        const int params = paramCount(unit.kind);
-        if (params < 0 || !attach(*rack, unit)) return 0;
-        rack->values += 2 + static_cast<std::size_t>(params);
+        unit.params = paramCount(unit.kind);
+        if (unit.params < 0 || !attach(*rack, unit)) return 0;
+        unit.last.assign(static_cast<std::size_t>(2 + unit.params), 0.0f);
+        rack->values += 2 + static_cast<std::size_t>(unit.params);
+    }
+    if (values) {
+        if (static_cast<std::size_t>(env->GetArrayLength(values)) != rack->values) return 0;
+        auto* data = static_cast<float*>(env->GetPrimitiveArrayCritical(values, nullptr));
+        if (!data) return 0;
+        const float* p = data;
+        for (std::size_t i = 0; i < rack->units.size(); ++i) {
+            Unit& unit = rack->units[i];
+            dsp::Chain::Slot* slot = rack->chain.at(i);
+            slot->mix = p[0];
+            slot->bypass = p[1] >= 0.5f;
+            apply(unit, p + 2);
+            std::copy(p, p + 2 + static_cast<std::size_t>(unit.params), unit.last.begin());
+            unit.synced = true;
+            p += 2 + static_cast<std::size_t>(unit.params);
+        }
+        env->ReleasePrimitiveArrayCritical(values, data, JNI_ABORT);
     }
     rack->chain.prepare(rate, maxBlock);
     return reinterpret_cast<intptr_t>(rack.release());
@@ -161,14 +184,22 @@ Java_app_absentmotion_audio_NativeFx_nativeSet(JNIEnv* env, jclass, jlong handle
     const float* p = data;
     for (std::size_t i = 0; i < rack->units.size(); ++i) {
         Unit& unit = rack->units[i];
-        dsp::Chain::Slot* slot = rack->chain.at(i);
-        slot->mix = p[0];
-        slot->bypass = p[1] >= 0.5f;
-        apply(unit, p + 2);
-        p += 2 + paramCount(unit.kind);
+        const std::size_t width = 2 + static_cast<std::size_t>(unit.params);
+        if (!unit.synced || std::memcmp(p, unit.last.data(), width * sizeof(float)) != 0) {
+            dsp::Chain::Slot* slot = rack->chain.at(i);
+            slot->mix = p[0];
+            slot->bypass = p[1] >= 0.5f;
+            apply(unit, p + 2);
+            std::copy(p, p + width, unit.last.begin());
+            unit.synced = true;
+        }
+        p += width;
     }
     env->ReleasePrimitiveArrayCritical(values, data, JNI_ABORT);
-    if (rack->fresh) rack->chain.reset();
+    if (rack->resetPending) {
+        rack->resetPending = false;
+        rack->chain.reset();
+    }
     return JNI_TRUE;
 }
 
@@ -182,14 +213,14 @@ Java_app_absentmotion_audio_NativeFx_nativeProcess(JNIEnv* env, jclass, jlong ha
     if (!samples) return;
     rack->chain.process(samples, count);
     env->ReleasePrimitiveArrayCritical(data, samples, 0);
-    rack->fresh = false;
+    rack->resetPending = false;
 }
 
 extern "C" JNIEXPORT void JNICALL
 Java_app_absentmotion_audio_NativeFx_nativeReset(JNIEnv*, jclass, jlong handle) {
     if (Rack* rack = rackOf(handle)) {
         rack->chain.reset();
-        rack->fresh = true;
+        rack->resetPending = true;
     }
 }
 

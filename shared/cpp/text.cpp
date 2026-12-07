@@ -751,20 +751,24 @@ std::vector<Piece> Pieces(TextLayout& text, const Layer& l, float t, int fps, st
 
 std::vector<Glyph> Collect(const std::vector<Piece>& pieces) {
     std::vector<Glyph> glyphs;
+    static thread_local std::vector<SkRect> bounds;
+    static thread_local std::vector<SkScalar> widths;
     for (const Piece& piece : pieces) {
         piece.paragraph->visit([&](int line, const Paragraph::VisitorInfo* info) {
             if (!info) return;
-            std::vector<SkRect> bounds(info->count);
-            std::vector<SkScalar> widths(info->count);
+            bounds.resize(info->count);
+            widths.resize(info->count);
             info->font.getBounds({info->glyphs, (size_t)info->count}, bounds, nullptr);
             info->font.getWidths({info->glyphs, (size_t)info->count}, widths);
+            SkFont font = info->font;
+            font.setBaselineSnap(false);
+            font.setSubpixel(true);
+            glyphs.reserve(glyphs.size() + info->count);
             for (int i = 0; i < info->count; i++) {
                 const SkPoint at = {piece.x + info->origin.fX + info->positions[i].fX, piece.y + info->origin.fY + info->positions[i].fY};
-                glyphs.push_back({info->font, info->glyphs[i], at, bounds[i].makeOffset(at.fX, at.fY), piece.base + (int)info->utf8Starts[i],
+                glyphs.push_back({font, info->glyphs[i], at, bounds[i].makeOffset(at.fX, at.fY), piece.base + (int)info->utf8Starts[i],
                                   piece.line >= 0 ? piece.line : line});
                 glyphs.back().advance = widths[i];
-                glyphs.back().font.setBaselineSnap(false);
-                glyphs.back().font.setSubpixel(true);
             }
         });
     }
@@ -774,7 +778,7 @@ std::vector<Glyph> Collect(const std::vector<Piece>& pieces) {
 std::vector<int> Units(const std::vector<Glyph>& glyphs, const textanim::Segments& seg, int kind, bool letters, int* count) {
     std::vector<int> unit(glyphs.size(), -1);
     const bool cut = kind == 3 && std::any_of(glyphs.begin(), glyphs.end(), [](const Glyph& g) { return g.part >= 0; });
-    int next = 0, last = -1;
+    int next = 0, last = -1, highest = -1;
     for (size_t i = 0; i < glyphs.size(); i++) {
         const int o = glyphs[i].offset;
         if (kind == 2) unit[i] = glyphs[i].line;
@@ -789,12 +793,21 @@ std::vector<int> Units(const std::vector<Glyph>& glyphs, const textanim::Segment
                 unit[i] = next - 1;
             }
         }
+        highest = std::max(highest, unit[i]);
     }
-    std::vector<int> ids(unit);
-    std::sort(ids.begin(), ids.end());
-    ids.erase(std::unique(ids.begin(), ids.end()), ids.end());
-    if (!ids.empty() && ids.front() < 0) ids.erase(ids.begin());
-    for (int& u : unit) u = u < 0 ? -1 : (int)(std::lower_bound(ids.begin(), ids.end(), u) - ids.begin());
+    std::vector<int> lookup((size_t)highest + 1, -1);
+    std::vector<int> ids;
+    ids.reserve(unit.size());
+    bool ordered = true;
+    for (const int u : unit) {
+        if (u < 0 || lookup[(size_t)u] >= 0) continue;
+        lookup[(size_t)u] = (int)ids.size();
+        if (!ids.empty() && u < ids.back()) ordered = false;
+        ids.push_back(u);
+    }
+    if (!ordered) std::sort(ids.begin(), ids.end());
+    for (size_t i = 0; i < ids.size(); i++) lookup[(size_t)ids[i]] = (int)i;
+    for (int& u : unit) u = u < 0 ? -1 : lookup[(size_t)u];
     *count = (int)ids.size();
     return unit;
 }

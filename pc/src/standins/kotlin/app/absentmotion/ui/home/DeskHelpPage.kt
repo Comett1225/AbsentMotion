@@ -86,6 +86,8 @@ private val NamedEntities = mapOf(
     "hellip" to "…", "ndash" to "–", "mdash" to "—", "deg" to "°", "rsquo" to "’", "lsquo" to "‘", "rdquo" to "”", "ldquo" to "“", "times" to "×",
 )
 private val Entity = Regex("&(#[xX][0-9a-fA-F]+|#[0-9]+|[a-zA-Z]+);")
+private val Whitespace = Regex("\\s+")
+private val MarkupNoise = Regex("<!--.*?-->|<!doctype[^>]*>", setOf(RegexOption.DOT_MATCHES_ALL, RegexOption.IGNORE_CASE))
 
 internal fun entities(text: String): String = Entity.replace(text) { m ->
     val v = m.groupValues[1]
@@ -119,7 +121,7 @@ internal fun helpBlocks(html: String, link: SpanStyle, open: (String) -> Unit, s
     var inFigure = false
     val divs = ArrayList<Boolean>()
     fun text(t: String) {
-        val clean = entities(t).replace(Regex("\\s+"), " ")
+        val clean = entities(t).replace(Whitespace, " ")
         if (!started && clean.isBlank()) return
         buffer.append(if (!started) clean.trimStart() else clean)
         started = true
@@ -140,7 +142,7 @@ internal fun helpBlocks(html: String, link: SpanStyle, open: (String) -> Unit, s
         id = null
     }
     var at = 0
-    val source = html.replace(Regex("<!--.*?-->|<!doctype[^>]*>", setOf(RegexOption.DOT_MATCHES_ALL, RegexOption.IGNORE_CASE)), "")
+    val source = html.replace(MarkupNoise, "")
     for (match in Tag.findAll(source)) {
         val before = source.substring(at, match.range.first)
         at = match.range.last + 1

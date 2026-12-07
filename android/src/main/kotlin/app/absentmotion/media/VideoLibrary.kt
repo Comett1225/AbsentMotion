@@ -226,14 +226,12 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
         const val RETRY_NS = 1_000_000_000L
         const val MAX_RETRIES = 3
         const val SHARP_AFTER_MS = 200L
-        const val SHARP_KEEP_MS = 1500L
     }
 
     private inner class Session(val id: Long, val uri: String) {
         private val decoderLock = Mutex()
         private val queue = Channel<Triple<Request, VideoSample, Boolean>>(Channel.CONFLATED)
         private var sharpJob: Job? = null
-        private var sharpRest: Job? = null
         private var decoder: VideoDecoder? = null
         private var sharp: VideoDecoder? = null
         private var publishedSharp = false
@@ -266,11 +264,6 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
                         catch (e: CancellationException) { throw e }
                         catch (e: Exception) {
                             Log.w("AMVideo", "Cannot show the full-quality frame of $uri layer $id", e)
-                            decoderLock.withLock { sharp?.close(); sharp = null }
-                        }
-                        sharpRest?.cancel()
-                        sharpRest = scope.launch {
-                            delay(SHARP_KEEP_MS)
                             decoderLock.withLock { sharp?.close(); sharp = null }
                         }
                         continue

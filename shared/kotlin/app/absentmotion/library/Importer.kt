@@ -199,8 +199,8 @@ class Importer(
             }
             if (scenes.isEmpty()) throw ImportFailed(txt(R.string.library_err_no_project))
             repeat(scenes.size) { ids += store.newId(ids) }
-            ids.forEach { File(store.mediaDir(it), ImportMarker).apply { parentFile?.mkdirs(); createNewFile() } }
             val copies = HashMap<String, MutableList<File>>()
+            val mediaDirs = HashSet<File>()
             val used = HashSet<String>()
             val moved = scenes.mapIndexed { i, text ->
                 val id = ids[i]
@@ -226,17 +226,19 @@ class Importer(
                     }
                 }
                 target.forEach { (path, file) -> copies.getOrPut(path) { ArrayList() } += file }
+                if (target.isNotEmpty()) mediaDirs += store.mediaDir(id)
                 entries.mapValues { (_, entry) -> target.getValue(entry).toURI().toString() }
             }
             val fontEntries = if (fonts == null) emptyMap() else packedFonts.mapNotNull { (entry, font) -> find(entry, files)?.takeIf { font in used }?.let { it to font } }.toMap()
             val localFonts = HashMap<String, String>()
             if (copies.isNotEmpty() || fontEntries.isNotEmpty()) {
                 copies.values.flatten().forEach { it.parentFile?.mkdirs() }
+                mediaDirs.forEach { dir -> File(dir, ImportMarker).createNewFile() }
                 eachEntry(open, limits) { name, input ->
                     fontEntries[name]?.let { font -> installFont(input, font, fonts!!, fontFiles)?.let { localFonts[font] = it } }
                     val targets = copies[name] ?: return@eachEntry
                     written -= copy(input, targets.first(), written)
-                    for (other in targets.drop(1)) written -= targets.first().inputStream().use { copy(it, other, written) }
+                    for (i in 1 until targets.size) targets.first().copyTo(targets[i], overwrite = true)
                 }
             }
             val renamedFonts = localFonts.filter { (old, new) -> old != new }

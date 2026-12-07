@@ -153,10 +153,13 @@ internal fun readableStrings(bytes: ByteArray, maxChars: Int, shortest: Int = 5)
         run.setLength(0)
     }
     for (byte in bytes) {
+        if (out.length >= maxChars) break
         val c = byte.toInt() and 255
-        if (c in 32..126) run.append(c.toChar()) else flush()
+        if (c in 32..126) {
+            if (run.length < maxOf(shortest, maxChars)) run.append(c.toChar())
+        } else flush()
     }
-    flush()
+    if (out.length < maxChars) flush()
     return out.take(maxChars).toString()
 }
 
@@ -291,9 +294,12 @@ object CrashLogs {
     internal fun snapshot(): String {
         val app = app
         val lines = ArrayList<String>()
+        var memoryInfo: ActivityManager.MemoryInfo? = null
+        var memoryOk = false
         if (app != null) {
             val info = ActivityManager.MemoryInfo()
-            runCatching { activities?.getMemoryInfo(info) }
+            memoryOk = runCatching { activities?.getMemoryInfo(info) }.isSuccess
+            memoryInfo = info
             val storage = runCatching { android.os.StatFs(app.filesDir.path).availableBytes }.getOrNull()?.takeIf { it != Long.MAX_VALUE }
             val screen = display.ifEmpty { runCatching { app.resources.displayMetrics.let { "${it.widthPixels}x${it.heightPixels}" } }.getOrDefault("") }
             lines += listOfNotNull(
@@ -311,8 +317,8 @@ object CrashLogs {
         runCatching { project() }.getOrNull()?.let { scene ->
             val known = summarized
             lines += if (known != null && known.first === scene.node) known.second else projectSummary(scene).also { summarized = scene.node to it }
-            if (app != null) runCatching {
-                val info = ActivityManager.MemoryInfo().also { activities?.getMemoryInfo(it) }
+            val info = memoryInfo
+            if (app != null && memoryOk && info != null) runCatching {
                 likelyCause(layerCount(scene), info.totalMem shr 20, info.availMem shr 20, info.lowMemory)?.let { lines += it }
             }
         }

@@ -1,5 +1,8 @@
 package app.absentmotion.audio
 
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import java.nio.ShortBuffer
 import javax.sound.sampled.AudioFormat
 import javax.sound.sampled.AudioSystem
 import javax.sound.sampled.DataLine
@@ -8,7 +11,9 @@ import javax.sound.sampled.SourceDataLine
 internal class DeskOutput {
     @Volatile private var line: SourceDataLine? = null
     @Volatile private var accepting = false
+    private var shorts = ShortArray(0)
     private var bytes = ByteArray(0)
+    private var pcm: ShortBuffer? = null
     var written = 0L
         private set
 
@@ -28,18 +33,25 @@ internal class DeskOutput {
 
     fun write(block: FloatArray, frames: Int): Boolean {
         val l = line?.takeIf { accepting } ?: return false
-        if (bytes.size < frames * 4) bytes = ByteArray(frames * 4)
+        val count = 2 * frames
+        val size = frames * 4
+        if (shorts.size < count) shorts = ShortArray(count)
+        if (bytes.size < size || pcm == null) {
+            bytes = ByteArray(maxOf(size, 4))
+            pcm = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
+        }
+        val samples = shorts
         val sink = capture
         sink?.invoke(block, frames)
         val quiet = sink != null
-        for (i in 0 until 2 * frames) {
-            val v = if (quiet) 0 else (block[i] * 32767f).toInt().coerceIn(-32768, 32767)
-            bytes[2 * i] = v.toByte()
-            bytes[2 * i + 1] = (v shr 8).toByte()
-        }
+        if (quiet) java.util.Arrays.fill(samples, 0, count, 0.toShort())
+        else for (i in 0 until count) samples[i] = (block[i] * 32767f).toInt().coerceIn(-32768, 32767).toShort()
+        val view = pcm!!
+        view.clear()
+        view.put(samples, 0, count)
         var off = 0
-        while (off < frames * 4 && accepting) {
-            val n = l.write(bytes, off, frames * 4 - off)
+        while (off < size && accepting) {
+            val n = l.write(bytes, off, size - off)
             if (!accepting) return false
             check(n > 0) { "Audio output closed" }
             off += n

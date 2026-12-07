@@ -5,17 +5,16 @@ import android.content.Context
 import android.widget.Toast
 import app.absentmotion.R
 import app.absentmotion.pc.engine.DesktopNative
+import androidx.compose.runtime.withFrameNanos
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import java.io.File
 
 object DeskPreload {
-    private const val IdleMs = 1200L
-
     suspend fun run(app: DeskAppState) {
         if (System.getProperty("am.preload") == "off") return
-        delay(IdleMs)
+        withFrameNanos { }
+        withFrameNanos { }
         withContext(Dispatchers.IO) {
             runCatching { app.migration }
             runCatching { app.engine.startProblem.await() }

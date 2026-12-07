@@ -340,8 +340,11 @@ private fun FontStyleRows(state: EditorState, layer: Layer, library: FontLibrary
                 Text(stringResource(R.string.shape_param_advanced), Modifier.weight(1f), color = if (advanced) Am.Accent else Am.OnDark, fontSize = 14.sp, maxLines = 1)
                 Icon(if (advanced) TextIcons.Up else TextIcons.Down, null, Modifier.padding(horizontal = 6.dp).size(16.dp), tint = if (advanced) Am.Accent else Am.OnDark)
             }
-            if (advanced) others.forEach { axis ->
-                AxisRow(state, layer, axisLabel(axis), fontAxisRef(axis.tag), layer.fontAxes[axis.tag] ?: axis.default, axis.min, axis.max) { l, v -> l.withFontAxis(axis.tag, v) }
+            if (advanced) {
+                val axes = layer.fontAxes
+                others.forEach { axis ->
+                    AxisRow(state, layer, axisLabel(axis), fontAxisRef(axis.tag), axes[axis.tag] ?: axis.default, axis.min, axis.max) { l, v -> l.withFontAxis(axis.tag, v) }
+                }
             }
         }
     }

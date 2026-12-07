@@ -326,13 +326,19 @@ Anim ParseAnim(const XmlNode* node) {
         const float value = strtof(loopPause, nullptr);
         if (std::isfinite(value)) a.loopPause = std::clamp(value, 0.0f, 0.95f);
     }
+    bool ordered = true;
+    float lastTime = 0;
     for (const auto& c : node->children) {
         if (c->name != "kf") continue;
         const char* t = c->attr("t");
         const float time = t ? strtof(t, nullptr) : 0.0f;
-        if (std::isfinite(time)) a.keys.push_back({time, ParseValue(c->attr("v")), ParseEasing(c->attr("e"))});
+        if (std::isfinite(time)) {
+            if (!a.keys.empty() && time < lastTime) ordered = false;
+            lastTime = time;
+            a.keys.push_back({time, ParseValue(c->attr("v")), ParseEasing(c->attr("e"))});
+        }
     }
-    std::stable_sort(a.keys.begin(), a.keys.end(), [](const Keyframe& x, const Keyframe& y) { return x.t < y.t; });
+    if (!ordered) std::stable_sort(a.keys.begin(), a.keys.end(), [](const Keyframe& x, const Keyframe& y) { return x.t < y.t; });
     return a;
 }
 
@@ -499,6 +505,11 @@ void BindLinks(std::vector<Layer>& layers) {
 
 bool ParseLayer(const XmlNode& n, int fps, Layer* out);
 
+bool IsLayerName(const std::string& name) {
+    return name == "shape" || name == "text" || name == "embedScene" || name == "nullobj" || name == "drawing" ||
+           name == "camera" || name == "model" || name == "light";
+}
+
 void ParseCamera(const XmlNode& n, Camera* c) {
     c->orthographic = StrAttr(n, "type") == "orthographic";
     c->fov = ParseAnim(n.child("fov"));
@@ -555,8 +566,7 @@ std::string OutlineMark(const char* d) {
 
 bool ParseLayer(const XmlNode& node, int fps, Layer* out) {
     const XmlNode* n = &node;
-    if (n->name != "shape" && n->name != "text" && n->name != "embedScene" && n->name != "nullobj" && n->name != "drawing" && n->name != "camera" &&
-        n->name != "model" && n->name != "light") return false;
+    if (!IsLayerName(n->name)) return false;
     Layer& l = *out;
     l.kind = n->name;
     if (l.kind == "light") l.lightType = StrAttr(*n, "type");
@@ -714,7 +724,7 @@ static void ReadSceneChild(const XmlNode& node, Scene& scene) {
         scene.mediaOrientation[StrAttr(node, "uri")] = IntAttr(node, "orientation", 0);
     } else if (node.name == "bookmark") {
         scene.beats.push_back(IntAttr(node, "t", 0) / 1000.0);
-    } else {
+    } else if (IsLayerName(node.name)) {
         Layer layer;
         if (ParseLayer(node, scene.fps, &layer)) scene.layers.push_back(std::move(layer));
     }

@@ -44,19 +44,36 @@ data class MenuKey(val key: Key, val command: Boolean = true, val alt: Boolean =
 
 val ModifierKeys = setOf(Key.ShiftLeft, Key.ShiftRight, Key.CtrlLeft, Key.CtrlRight, Key.AltLeft, Key.AltRight, Key.MetaLeft, Key.MetaRight, Key.CapsLock, Key.Function)
 
+private val KeySymbols = mapOf(
+    Key.Comma to ",",
+    Key.Period to ".",
+    Key.Equals to "=",
+    Key.Minus to "-",
+    Key.Plus to "+",
+    Key.LeftBracket to "[",
+    Key.RightBracket to "]",
+    Key.Backslash to "\\",
+    Key.Slash to "/",
+    Key.Apostrophe to "'",
+    Key.Semicolon to ";",
+    Key.Grave to "`",
+    Key.NumPadAdd to "+",
+    Key.NumPadSubtract to "-",
+    Key.NumPadMultiply to "*",
+    Key.NumPadDivide to "/",
+    Key.NumPadDot to ".",
+    Key.NumPadComma to ",",
+    Key.NumPadEquals to "=",
+    Key.NumPadLeftParenthesis to "(",
+    Key.NumPadRightParenthesis to ")",
+    Key.DirectionLeft to "←",
+    Key.DirectionRight to "→",
+    Key.DirectionUp to "↑",
+    Key.DirectionDown to "↓",
+)
+
 internal fun shortcutText(shortcut: MenuKey, mac: Boolean): String {
-    val key = when (shortcut.key) {
-        Key.Comma -> ","
-        Key.Period -> "."
-        Key.Equals -> "="
-        Key.Minus -> "-"
-        Key.Plus -> "+"
-        Key.DirectionLeft -> "←"
-        Key.DirectionRight -> "→"
-        Key.DirectionUp -> "↑"
-        Key.DirectionDown -> "↓"
-        else -> ShortcutPlatform.keyName(shortcut.key)
-    }
+    val key = KeySymbols[shortcut.key] ?: ShortcutPlatform.keyName(shortcut.key)
     return if (mac) (if (shortcut.alt) "⌥" else "") + (if (shortcut.shift) "⇧" else "") + (if (shortcut.command) "⌘" else "") + key
     else (if (shortcut.command) "Ctrl+" else "") + (if (shortcut.alt) "Alt+" else "") + (if (shortcut.shift) "Shift+" else "") + key
 }
@@ -121,6 +138,23 @@ object DeskShortcuts {
     var custom by globalState { mutableStateOf(decode(prefs?.getString(PREF, null))) }
         private set
 
+    private class Lookup(bindings: Map<Shortcut, List<MenuKey>>) {
+        val all = LinkedHashMap<MenuKey, MutableList<Shortcut>>()
+        val local = HashMap<MenuKey, Shortcut>()
+        val global = HashMap<MenuKey, Shortcut>()
+
+        init {
+            Shortcut.entries.forEach { action ->
+                (bindings[action] ?: action.defaults).forEach { chord ->
+                    all.getOrPut(chord) { mutableListOf() }.add(action)
+                    if (action.global) global.getOrPut(chord) { action } else local.getOrPut(chord) { action }
+                }
+            }
+        }
+    }
+
+    private var lookup = Lookup(custom)
+
     var viewer: ((KeyEvent) -> Boolean)? = null
 
     val shown: List<Shortcut> get() = Shortcut.entries.filter { it != Shortcut.Quit || !ShortcutPlatform.mac }
@@ -133,7 +167,11 @@ object DeskShortcuts {
 
     fun bindable(event: KeyEvent): Boolean = ShortcutPlatform.bindable(event)
 
-    fun find(chord: MenuKey, among: (Shortcut) -> Boolean = { true }): Shortcut? = Shortcut.entries.firstOrNull { among(it) && chord in keys(it) }
+    fun find(chord: MenuKey, among: (Shortcut) -> Boolean = { true }): Shortcut? = lookup.all[chord]?.firstOrNull(among)
+
+    fun findLocal(chord: MenuKey): Shortcut? = lookup.local[chord]
+
+    fun findGlobal(chord: MenuKey): Shortcut? = lookup.global[chord]
 
     fun conflict(action: Shortcut, chord: MenuKey): Shortcut? = find(chord) { it != action }
 
@@ -229,6 +267,7 @@ object DeskShortcuts {
     }
 
     fun publish() {
+        lookup = Lookup(custom)
         DeskDrop.keyNames.clear()
         Shortcut.entries.forEach { DeskDrop.keyNames[it.name] = text(it) }
         DeskDrop.panelChord = { event ->

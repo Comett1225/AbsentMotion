@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.sp
 import app.absentmotion.R
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
@@ -78,6 +79,8 @@ import app.absentmotion.ui.adaptive.LocalAdaptiveSpace
 import app.absentmotion.ui.editor.deskScrollbar
 import app.absentmotion.ui.editor.deskVerticalScroll
 import app.absentmotion.ui.theme.Am
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.util.Locale
 
 enum class SettingsPage(val title: Int, val icon: () -> ImageVector) {
@@ -151,10 +154,16 @@ internal fun DeskSettings(settings: AppSettings, initial: SettingsPage, onClose:
                                     SettingsPage.Playback -> {
                                         PlaybackSettings(settings)
                                         if (app.absentmotion.engine.GpuGuard.software) {
-                                            var gpu by remember { mutableStateOf(runCatching { java.io.File(android.content.Desk.dataDir, "gpu-software").readText().trim() != app.absentmotion.desk.DeskInfo.version }.getOrDefault(true)) }
-                                            Divider(10.dp)
-                                            SwitchRow(stringResource(R.string.desk_use_gpu), gpu, enabled = true) { gpu = it; app.absentmotion.engine.GpuGuard.allow(it) }
-                                            Text(stringResource(R.string.desk_system_title_bar_note), Modifier.padding(start = 15.dp, end = 15.dp, bottom = 8.dp), color = Am.HomeMid, fontSize = 12.sp, lineHeight = 16.sp)
+                                            var gpu by remember { mutableStateOf<Boolean?>(null) }
+                                            LaunchedEffect(Unit) {
+                                                gpu = withContext(Dispatchers.IO) { runCatching { java.io.File(android.content.Desk.dataDir, "gpu-software").readText().trim() != app.absentmotion.desk.DeskInfo.version }.getOrDefault(true) }
+                                            }
+                                            val shown = gpu
+                                            if (shown != null) {
+                                                Divider(10.dp)
+                                                SwitchRow(stringResource(R.string.desk_use_gpu), shown, enabled = true) { gpu = it; app.absentmotion.engine.GpuGuard.allow(it) }
+                                                Text(stringResource(R.string.desk_system_title_bar_note), Modifier.padding(start = 15.dp, end = 15.dp, bottom = 8.dp), color = Am.HomeMid, fontSize = 12.sp, lineHeight = 16.sp)
+                                            }
                                         }
                                     }
                                     SettingsPage.Projects -> ProjectsSettings(settings) {}

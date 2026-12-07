@@ -455,13 +455,15 @@ class Speech(context: Context) {
 @androidx.compose.runtime.Composable
 fun DialogStatusBarIcons(darkIcons: Boolean) {
     val view = androidx.compose.ui.platform.LocalView.current
-    androidx.compose.runtime.SideEffect {
-        val window = (view.parent as? androidx.compose.ui.window.DialogWindowProvider)?.window ?: return@SideEffect
+    androidx.compose.runtime.LaunchedEffect(darkIcons) {
+        val window = (view.parent as? androidx.compose.ui.window.DialogWindowProvider)?.window ?: return@LaunchedEffect
         androidx.core.view.WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = darkIcons
     }
 }
 
-fun sheetDialogProperties() = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
+private val SheetDialogProperties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
+
+fun sheetDialogProperties() = SheetDialogProperties
 
 @androidx.compose.runtime.Composable
 fun InstantSheet() {

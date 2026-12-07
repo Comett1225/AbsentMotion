@@ -636,14 +636,9 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
     openPack?.let { pack ->
         val importer = LocalAddedEffectImport.current
         val client = remember(context) { app.absentmotion.library.CommunityClient(context.cacheDir) }
-        val live by androidx.compose.runtime.produceState(pack, pack.name) {
-            value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                runCatching { client.index().items.firstOrNull { it.official && it.kind == pack.kind && it.name == pack.name } }.getOrNull()
-            }?.let { it.copy(cover = it.cover ?: pack.cover) } ?: pack
-        }
         app.absentmotion.ui.home.CommunityItemSheet(
-            item = live, thumb = null, client = client, engine = { state.engine }, count = null, onDismiss = { openPack = null }, onImport = {},
-            onEffect = importer?.let { i -> { file -> scope.launch { i.pickCommunity(file, live) } } }, onPresetBundle = null,
+            item = pack, thumb = null, client = client, engine = { state.engine }, count = null, onDismiss = { openPack = null }, onImport = {},
+            onEffect = importer?.let { i -> { file -> scope.launch { i.pickCommunity(file, pack) } } }, onPresetBundle = null,
         )
     }
     AiVideoDialog(ai, state.scene)

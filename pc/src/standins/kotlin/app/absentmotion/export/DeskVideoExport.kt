@@ -78,9 +78,9 @@ internal suspend fun <T> holdingVideo(hold: () -> Job?, release: () -> Job?, blo
 internal object ExportPriority {
     private var running = 0
 
-    @Synchronized fun enter() { if (running++ == 0) DesktopNative.exportPriority(true) }
+    @Synchronized fun enter() { if (running++ == 0 && !app.absentmotion.desk.DeskOs.windows) DesktopNative.exportPriority(true) }
 
-    @Synchronized fun leave() { if (--running == 0) DesktopNative.exportPriority(false) }
+    @Synchronized fun leave() { if (--running == 0 && !app.absentmotion.desk.DeskOs.windows) DesktopNative.exportPriority(false) }
 
     fun <T> lowered(block: () -> T): T {
         if (app.absentmotion.desk.DeskOs.windows) return block()
@@ -267,6 +267,17 @@ internal suspend fun exportVideo(
     val queue = ArrayBlockingQueue<ByteBuffer>(buffers)
     val free = ArrayBlockingQueue<ByteBuffer>(buffers)
     val end = ByteBuffer.allocate(0)
+    fun drainQueue() {
+        while (true) {
+            val buffer = queue.poll() ?: return
+            if (buffer !== end) free.offer(buffer)
+        }
+    }
+    fun fillFree() {
+        while (free.size < buffers) {
+            if (!free.offer(ByteBuffer.allocateDirect(frameBytes))) return
+        }
+    }
     var lastProgress = -1f
     var lastProgressAt = 0L
     fun report(value: Float) {
@@ -302,8 +313,8 @@ internal suspend fun exportVideo(
             Log.i("AMExport", "encoding ${width}x$height at ${s.fps} fps with $encoder")
             val running = ExportPriority.lowered { MediaEngine.current.videoExport(encoder, s, width, height, pcm, result, log) }.also { sink = it }
             checkExportStorage(force = true)
-            queue.clear()
-            while (free.size < buffers) free.add(ByteBuffer.allocateDirect(frameBytes))
+            drainQueue()
+            fillFree()
             val failure = AtomicReference<Throwable>()
             val written = AtomicInteger()
             val writing = java.util.concurrent.atomic.AtomicLong(0L)
@@ -319,6 +330,7 @@ internal suspend fun exportVideo(
                 return null
             }
             val writer = thread(name = "am-export-write") {
+                var held: ByteBuffer? = null
                 try {
                     DesktopNative.lowerThread()
                     val stdin = running.output
@@ -334,10 +346,11 @@ internal suspend fun exportVideo(
                     while (true) {
                         val pixels = queue.take()
                         if (pixels === end) break
+                        held = pixels
                         writing.set(System.nanoTime())
                         writeFrame(pixels)
                         writing.set(0L)
-                        free.offer(pixels)
+                        if (free.offer(pixels)) held = null
                         written.incrementAndGet()
                     }
                     writing.set(System.nanoTime())
@@ -345,7 +358,9 @@ internal suspend fun exportVideo(
                     writing.set(0L)
                 } catch (t: Throwable) {
                     failure.compareAndSet(null, t)
-                    queue.clear()
+                    drainQueue()
+                } finally {
+                    held?.let { free.offer(it) }
                 }
             }
             var drawnFirst: FloatArray? = null
@@ -353,8 +368,14 @@ internal suspend fun exportVideo(
             val ok = try {
                 try {
                     engine.exportSession(scene, s.smoothing, s.fps) {
-                        suspend fun buffer() = runInterruptible(Dispatchers.IO) { waitFor { free.poll(50, java.util.concurrent.TimeUnit.MILLISECONDS) } }
-                        suspend fun send(pixels: ByteBuffer) { runInterruptible(Dispatchers.IO) { waitFor { pixels.takeIf { queue.offer(it, 50, java.util.concurrent.TimeUnit.MILLISECONDS) } } } }
+                        suspend fun buffer(): ByteBuffer? {
+                            free.poll()?.let { return it }
+                            return runInterruptible(Dispatchers.IO) { waitFor { free.poll(50, java.util.concurrent.TimeUnit.MILLISECONDS) } }
+                        }
+                        suspend fun send(pixels: ByteBuffer) {
+                            if (queue.offer(pixels)) return
+                            runInterruptible(Dispatchers.IO) { waitFor { pixels.takeIf { queue.offer(it, 50, java.util.concurrent.TimeUnit.MILLISECONDS) } } }
+                        }
                         try {
                             val count = sample?.size ?: frames
                             for (i in 0 until count) {
@@ -387,7 +408,7 @@ internal suspend fun exportVideo(
                     runInterruptible(Dispatchers.IO) { waitFor { Unit.takeIf { queue.offer(end, 50, java.util.concurrent.TimeUnit.MILLISECONDS) } } }
                     runInterruptible(Dispatchers.IO) { waitFor { writer.join(50); Unit.takeIf { !writer.isAlive } } }
                 } finally {
-                    if (writer.isAlive) { running.close(); queue.clear(); queue.offer(end); writer.join(WriterGraceMs) }
+                    if (writer.isAlive) { running.close(); drainQueue(); queue.offer(end); writer.join(WriterGraceMs) }
                 }
                 beating(progress, 0.98f) { runInterruptible(Dispatchers.IO) { running.finish() } }
             } catch (t: Throwable) {

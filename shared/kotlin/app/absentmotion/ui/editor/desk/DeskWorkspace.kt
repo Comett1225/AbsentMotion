@@ -131,11 +131,28 @@ private fun DeskWorkspaceBody(state: EditorState, onExit: () -> Unit, library: A
     val focus = LocalFocusManager.current
     val focusRequester = remember { FocusRequester() }
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
+    var savedLibraryWidth by remember { mutableFloatStateOf(libraryWidth) }
+    var savedInspectorWidth by remember { mutableFloatStateOf(inspectorWidth) }
+    var savedTimelineFraction by remember { mutableFloatStateOf(timelineFraction) }
+    var savedLibraryOpen by remember { mutableStateOf(libraryOpen) }
+    var savedInspectorOpen by remember { mutableStateOf(inspectorOpen) }
     LaunchedEffect(libraryWidth, inspectorWidth, timelineFraction, libraryOpen, inspectorOpen) {
         kotlinx.coroutines.delay(300)
+        if (libraryWidth == savedLibraryWidth && inspectorWidth == savedInspectorWidth && timelineFraction == savedTimelineFraction && libraryOpen == savedLibraryOpen && inspectorOpen == savedInspectorOpen) return@LaunchedEffect
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            prefs.edit().putFloat("libraryWidth", libraryWidth).putFloat("inspectorWidth", inspectorWidth).putFloat("timelineFraction", timelineFraction).putBoolean("libraryOpen", libraryOpen).putBoolean("inspectorOpen", inspectorOpen).apply()
+            val edit = prefs.edit()
+            if (libraryWidth != savedLibraryWidth) edit.putFloat("libraryWidth", libraryWidth)
+            if (inspectorWidth != savedInspectorWidth) edit.putFloat("inspectorWidth", inspectorWidth)
+            if (timelineFraction != savedTimelineFraction) edit.putFloat("timelineFraction", timelineFraction)
+            if (libraryOpen != savedLibraryOpen) edit.putBoolean("libraryOpen", libraryOpen)
+            if (inspectorOpen != savedInspectorOpen) edit.putBoolean("inspectorOpen", inspectorOpen)
+            edit.apply()
         }
+        savedLibraryWidth = libraryWidth
+        savedInspectorWidth = inspectorWidth
+        savedTimelineFraction = timelineFraction
+        savedLibraryOpen = libraryOpen
+        savedInspectorOpen = inspectorOpen
     }
     LaunchedEffect(state.selectedId, MultiSelect.active, state.drawing) { if (state.selectedId != null || MultiSelect.active || state.drawing is PointMode) { soloInspector = true; soloLibrary = false } }
     LaunchedEffect(state.addOpen) { if (state.addOpen) state.addOpen = false }
@@ -182,12 +199,12 @@ private fun DeskWorkspaceBody(state: EditorState, onExit: () -> Unit, library: A
                     DeskDivider(true, DividerDrag({ libraryNow }, { LibraryMin }, { minOf(LibraryMax, room - inspectorNow) }, 1, libraryBounce) { libraryWidth = it })
                 } else DeskDivider(true, null)
                 Column(Modifier.weight(1f).fillMaxHeight()) {
-                    Box(Modifier.fillMaxWidth().weight(1f).tutorialTarget("preview").onGloballyPositioned { val p = it.positionInWindow(); previewBounds = Rect(p, androidx.compose.ui.geometry.Size(it.size.width.toFloat(), it.size.height.toFloat())) }
-                        .drawWithContent { drawContent(); if (DeskDrop.outside && previewBounds.contains(DeskDrop.at)) with(DeskDrop) { dropOutline() } }) {
+                    Box(Modifier.fillMaxWidth().weight(1f).tutorialTarget("preview").onGloballyPositioned { val p = it.positionInWindow(); previewBounds = Rect(p, androidx.compose.ui.geometry.Size(it.size.width.toFloat(), it.size.height.toFloat())) }) {
                         Preview(state, Modifier.fillMaxSize())
                         (state.drawing as? PointMode)?.let { PointOverlay(state, it, Modifier.fillMaxSize()) }
                         Presence(state.previewPanelOpen) { PreviewModePanel(state, Modifier.align(Alignment.CenterEnd)) }
                         HistoryNotes(state, Modifier.align(Alignment.BottomCenter))
+                        Box(Modifier.matchParentSize().drawWithContent { if (DeskDrop.outside && previewBounds.contains(DeskDrop.at)) with(DeskDrop) { dropOutline() } })
                     }
                     DeskTransport(state, Modifier.fillMaxWidth().height(40.dp).tutorialTarget("playbar").tutorialGuard(any = true))
                 }

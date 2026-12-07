@@ -71,6 +71,9 @@ object VideoDownloader : VideoFetcher {
     override val revision = changes.asStateFlow()
     @Volatile private var running = false
     @Volatile private var restartNeeded = false
+    private val thumbnailCache = android.util.LruCache<String, ImageBitmap>(16)
+    private val thumbnailMisses = android.util.LruCache<String, Long>(16)
+    private const val ThumbnailRetryMs = 5 * 60 * 1000L
 
     override val downloadBytes: Long get() = python.bytes + ENGINE_ESTIMATE
 
@@ -303,7 +306,21 @@ object VideoDownloader : VideoFetcher {
         return parseLinkInfo(data.toString())
     }
 
-    override suspend fun thumbnail(urls: List<String>): ImageBitmap? = withContext(Dispatchers.IO) { urls.asSequence().take(4).firstNotNullOfOrNull { thumbnail(it, 192) } }
+    override suspend fun thumbnail(urls: List<String>): ImageBitmap? = withContext(Dispatchers.IO) {
+        urls.asSequence().take(4).firstNotNullOfOrNull { url ->
+            thumbnailCache.get(url)?.let { return@firstNotNullOfOrNull it }
+            val failed = thumbnailMisses.get(url)
+            if (failed != null && System.currentTimeMillis() - failed < ThumbnailRetryMs) return@firstNotNullOfOrNull null
+            val picture = thumbnail(url, 192)
+            if (picture != null) {
+                thumbnailCache.put(url, picture)
+                thumbnailMisses.remove(url)
+            } else {
+                thumbnailMisses.put(url, System.currentTimeMillis())
+            }
+            picture
+        }
+    }
 
     private fun thumbnail(url: String, side: Int): ImageBitmap? =
         runCatching {
@@ -691,22 +708,4 @@ private fun paxPath(data: ByteArray): String? {
         position += length
     }
     return found
-}
-
-private class Bounded(private val input: InputStream, private var left: Long) : InputStream() {
-    override fun read(): Int {
-        if (left <= 0) return -1
-        val value = input.read()
-        if (value >= 0) left--
-        return value
-    }
-
-    override fun read(b: ByteArray, off: Int, len: Int): Int {
-        if (left <= 0) return -1
-        val count = input.read(b, off, minOf(len.toLong(), left).toInt())
-        if (count > 0) left -= count
-        return count
-    }
-
-    fun finish() = skipFully(input, left).also { left = 0 }
-}
+}

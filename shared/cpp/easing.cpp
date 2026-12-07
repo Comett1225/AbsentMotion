@@ -17,22 +17,18 @@ double BezierAt(double a, double b, double s) {
     return ((c3 * s + c2) * s + c1) * s;
 }
 
-double BezierSlope(double a, double b, double s) {
-    const double c1 = 3 * a, c2 = 3 * (b - a) - c1, c3 = 1 - c1 - c2;
-    return (3 * c3 * s + 2 * c2) * s + c1;
-}
-
 double CubicBezier(double x1, double y1, double x2, double y2, double u) {
     x1 = std::fmin(std::fmax(x1, 0.0), 1.0);
     x2 = std::fmin(std::fmax(x2, 0.0), 1.0);
     if (u <= 0) return u * (x1 > 0 ? y1 / x1 : y1 == 0 && x2 > 0 ? y2 / x2 : 0);
     if (u >= 1) return 1 + (u - 1) * (x2 < 1 ? (y2 - 1) / (x2 - 1) : y2 == 1 && x1 < 1 ? (y1 - 1) / (x1 - 1) : 0);
+    const double c1 = 3 * x1, c2 = 3 * (x2 - x1) - c1, c3 = 1 - c1 - c2;
     double s = u;
     bool found = false;
     for (int i = 0; i < 8; i++) {
-        const double miss = BezierAt(x1, x2, s) - u;
+        const double miss = ((c3 * s + c2) * s + c1) * s - u;
         if (std::fabs(miss) < 1e-5) { found = s >= 0 && s <= 1; break; }
-        const double slope = BezierSlope(x1, x2, s);
+        const double slope = (3 * c3 * s + 2 * c2) * s + c1;
         if (std::fabs(slope) < 1e-6) break;
         s -= miss / slope;
     }
@@ -40,7 +36,7 @@ double CubicBezier(double x1, double y1, double x2, double y2, double u) {
         double lo = 0, hi = 1;
         for (int i = 0; i < 60; i++) {
             s = (lo + hi) / 2;
-            if (BezierAt(x1, x2, s) < u) lo = s;
+            if (((c3 * s + c2) * s + c1) * s < u) lo = s;
             else hi = s;
         }
     }

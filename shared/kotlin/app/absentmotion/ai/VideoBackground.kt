@@ -392,6 +392,8 @@ internal object VideoBackground {
                         val w = encoder.width
                         val h = encoder.height
                         encoded = w to h
+                        val matteOut = ByteArray(w * h)
+                        val matteScratch = ByteArray(w * h)
                         if (stamps.first() > 0) encoder.write(0L, ByteArray(w * h))
                         val smoother = MatteSmoother()
                         val follower = if (keep.isEmpty()) null else PartFollower(keep)
@@ -402,12 +404,12 @@ internal object VideoBackground {
                                 frame = yuv.width to yuv.height
                                 val alpha = uprightMatte(matte, yuv.argb(w, h, reader.colorStandard, reader.fullRange), w, h, media.orientation)
                                 check(alpha.size == w * h) { AppText.get(R.string.ai_mask_unexpected_size) }
-                                smoother.push(pts, follower?.next(alpha, w, h) ?: alpha)?.let { (p, m) -> encoder.write(p, encodeMatte(m, w, h)) }
+                                smoother.push(pts, follower?.next(alpha, w, h) ?: alpha)?.let { (p, m) -> encoder.write(p, encodeMatteInto(m, matteOut, matteScratch, w, h)) }
                                 done++
                                 progress(0.02f + 0.96f * done / stamps.size, status(done, stamps.size, System.nanoTime() - started))
                             }
                         }
-                        smoother.flush()?.let { (p, m) -> encoder.write(p, encodeMatte(m, w, h)) }
+                        smoother.flush()?.let { (p, m) -> encoder.write(p, encodeMatteInto(m, matteOut, matteScratch, w, h)) }
                         progress(0.99f, AppText.get(R.string.ai_saving_mask_video))
                         encoder.finish()
                     }

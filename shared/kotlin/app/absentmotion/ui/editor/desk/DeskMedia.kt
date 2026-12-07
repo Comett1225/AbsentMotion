@@ -14,7 +14,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.graphics.asImageBitmap
@@ -50,25 +50,28 @@ internal fun DeskMedia(state: EditorState, library: AddLibrary) {
     AskOnce(visual + listOfNotNull(android.Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED.takeIf { partial }), "asked",
         { granted -> !visual.all(granted) && !(partial && granted(android.Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED)) }) { library.mediaRevision++; state.engine.refreshMedia() }
     LaunchedEffect(Unit) { if (!app.absentmotion.platform.PlatformFeatures.desktop) library.mediaRevision++ }
-    Column(Modifier.fillMaxSize().libraryDropZone()) {
-        Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                DeskFileAction(stringResource(R.string.sounds_from_files), Modifier.weight(1f).tutorialTarget("lib_media_files")) { MediaPicks.openFiles() }
-                if (app.absentmotion.platform.PlatformFeatures.linkFolders) DeskFileAction(app.absentmotion.platform.linkFolderLabel(), Modifier.weight(1f).tutorialTarget("lib_media_link")) { app.absentmotion.platform.linkMediaFolder() }
+    Box(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize()) {
+            Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    DeskFileAction(stringResource(R.string.sounds_from_files), Modifier.weight(1f).tutorialTarget("lib_media_files")) { MediaPicks.openFiles() }
+                    if (app.absentmotion.platform.PlatformFeatures.linkFolders) DeskFileAction(app.absentmotion.platform.linkFolderLabel(), Modifier.weight(1f).tutorialTarget("lib_media_link")) { app.absentmotion.platform.linkMediaFolder() }
+                }
+                if (app.absentmotion.platform.PlatformFeatures.camera) DeskFileAction(stringResource(R.string.camera), Modifier.fillMaxWidth()) { state.playing = false; state.cameraOpen = true }
+                SearchField(query, { query = it }, Modifier.fillMaxWidth().height(36.dp).tutorialTarget("lib_media_search").tutorialGuard(), hint = stringResource(R.string.mediatab_search_hint))
             }
-            if (app.absentmotion.platform.PlatformFeatures.camera) DeskFileAction(stringResource(R.string.camera), Modifier.fillMaxWidth()) { state.playing = false; state.cameraOpen = true }
-            SearchField(query, { query = it }, Modifier.fillMaxWidth().height(36.dp).tutorialTarget("lib_media_search").tutorialGuard(), hint = stringResource(R.string.mediatab_search_hint))
+            if (library.media.isEmpty() && query.isEmpty() && app.absentmotion.platform.libraryFolders().isEmpty()) Text(stringResource(R.string.desk_media_empty), Modifier.padding(12.dp), color = Am.OnDarkDim, fontSize = 13.sp)
+            DeskFolderContent(library.media, settled, { query = "" }, library, { File(app.absentmotion.platform.libraryFilePath(it.uri)) }, { arrayOf(it.name, it.album) }, { it.uri.toString() }, "lib_media") { file ->
+                val bitmap by produceState<android.graphics.Bitmap?>(cachedMediaThumbnail(file.uri), file.uri, file.modified, library.mediaRevision) { value = mediaThumbnail(context, file.uri, file.video) }
+                val add = { if (!state.addingMedia) scope.launch { state.addingMedia = true; try { state.addPicked(context, file.uri, video = file.video, svg = file.svg) } finally { state.addingMedia = false } }; Unit }
+                DeskTile(state, file.name, {
+                    bitmap?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
+                        ?: Icon(ChromeIcons.MediaTab, null, Modifier.size(40.dp), tint = Am.OnDarkDim)
+                }, { app.absentmotion.platform.revealDeskFile(file.uri) }, detail = file.album.takeIf { file.name in shared && it.isNotBlank() },
+                    remove = deskRemove(state, file.uri.toString(), library, audio = false) { unlink -> app.absentmotion.platform.removeFromLibrary(file.uri, unlink) }, add = add)
+            }
         }
-        if (library.media.isEmpty() && query.isEmpty() && app.absentmotion.platform.libraryFolders().isEmpty()) Text(stringResource(R.string.desk_media_empty), Modifier.padding(12.dp), color = Am.OnDarkDim, fontSize = 13.sp)
-        DeskFolderContent(library.media, settled, { query = "" }, library, { File(app.absentmotion.platform.libraryFilePath(it.uri)) }, { arrayOf(it.name, it.album) }, { it.uri.toString() }, "lib_media") { file ->
-            val bitmap by produceState<android.graphics.Bitmap?>(cachedMediaThumbnail(file.uri), file.uri, file.modified, library.mediaRevision) { value = mediaThumbnail(context, file.uri, file.video) }
-            val add = { if (!state.addingMedia) scope.launch { state.addingMedia = true; try { state.addPicked(context, file.uri, video = file.video, svg = file.svg) } finally { state.addingMedia = false } }; Unit }
-            DeskTile(state, file.name, {
-                bitmap?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
-                    ?: Icon(ChromeIcons.MediaTab, null, Modifier.size(40.dp), tint = Am.OnDarkDim)
-            }, { app.absentmotion.platform.revealDeskFile(file.uri) }, detail = file.album.takeIf { file.name in shared && it.isNotBlank() },
-                remove = deskRemove(state, file.uri.toString(), library, audio = false) { unlink -> app.absentmotion.platform.removeFromLibrary(file.uri, unlink) }, add = add)
-        }
+        Box(Modifier.matchParentSize().libraryDropOverlay())
     }
 }
 
@@ -86,37 +89,40 @@ internal fun DeskAudio(state: EditorState, library: AddLibrary) {
     val shared = remember(library.audio) {
         library.audio.groupBy { it.title.ifBlank { it.name } }.filterValues { it.size > 1 }.mapValues { (_, group) -> group.map { it.name.substringAfterLast('.', "").uppercase() }.distinct().size > 1 }
     }
-    Column(Modifier.fillMaxSize().libraryDropZone()) {
-        Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                DeskFileAction(stringResource(R.string.sounds_from_files), Modifier.weight(1f).tutorialTarget("lib_audio_files")) { MediaPicks.openSounds() }
-                if (app.absentmotion.platform.PlatformFeatures.linkFolders) DeskFileAction(app.absentmotion.platform.linkFolderLabel(), Modifier.weight(1f).tutorialTarget("lib_audio_link")) { app.absentmotion.platform.linkMediaFolder() }
+    Box(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize()) {
+            Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    DeskFileAction(stringResource(R.string.sounds_from_files), Modifier.weight(1f).tutorialTarget("lib_audio_files")) { MediaPicks.openSounds() }
+                    if (app.absentmotion.platform.PlatformFeatures.linkFolders) DeskFileAction(app.absentmotion.platform.linkFolderLabel(), Modifier.weight(1f).tutorialTarget("lib_audio_link")) { app.absentmotion.platform.linkMediaFolder() }
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    DeskFileAction(stringResource(R.string.view_all), Modifier.weight(1f)) { browsing = true }
+                    DeskFileAction(stringResource(R.string.audio_record), Modifier.weight(1f)) { preview.stop(); state.recordOpen = true }
+                }
+                SearchField(query, { query = it }, Modifier.fillMaxWidth().height(36.dp).tutorialTarget("lib_audio_search").tutorialGuard(), hint = stringResource(R.string.audiotab_search_hint))
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                DeskFileAction(stringResource(R.string.view_all), Modifier.weight(1f)) { browsing = true }
-                DeskFileAction(stringResource(R.string.audio_record), Modifier.weight(1f)) { preview.stop(); state.recordOpen = true }
-            }
-            SearchField(query, { query = it }, Modifier.fillMaxWidth().height(36.dp).tutorialTarget("lib_audio_search").tutorialGuard(), hint = stringResource(R.string.audiotab_search_hint))
-        }
-        if (library.audio.isEmpty() && query.isEmpty() && app.absentmotion.platform.libraryFolders().isEmpty()) Text(stringResource(R.string.sounds_empty), Modifier.padding(12.dp), color = Am.OnDarkDim, fontSize = 13.sp)
-        DeskFolderContent(library.audio, settled, { query = "" }, library, { File(app.absentmotion.platform.libraryFilePath(android.net.Uri.parse(it.uri))) }, { arrayOf(it.title, it.name) }, { it.uri }, "lib_audio") { file ->
-            val label = file.title.ifBlank { file.name }
-            val add = { if (!state.addingMedia) scope.launch { state.addingMedia = true; try { state.addPicked(context, android.net.Uri.parse(file.uri)) } finally { state.addingMedia = false } }; Unit }
-            DeskTile(state, label, {
-                Box(Modifier.fillMaxSize(), Alignment.Center) {
-                    Icon(ChromeIcons.AudioTab, null, Modifier.size(40.dp), tint = Am.OnDark)
-                    val description = stringResource(if (preview.uri == file.uri) R.string.play_pause else R.string.play_play)
-                    Box(Modifier.align(Alignment.BottomEnd)) {
-                        app.absentmotion.platform.Hint(description) {
-                            Box(Modifier.size(32.dp).pointerHoverIcon(PointerIcon.Hand).clickable { preview.toggle(file.uri) }, Alignment.Center) {
-                                Icon(if (preview.uri == file.uri) ChromeIcons.Pause else ChromeIcons.Play, description, Modifier.size(18.dp), tint = Am.Accent)
+            if (library.audio.isEmpty() && query.isEmpty() && app.absentmotion.platform.libraryFolders().isEmpty()) Text(stringResource(R.string.sounds_empty), Modifier.padding(12.dp), color = Am.OnDarkDim, fontSize = 13.sp)
+            DeskFolderContent(library.audio, settled, { query = "" }, library, { File(app.absentmotion.platform.libraryFilePath(android.net.Uri.parse(it.uri))) }, { arrayOf(it.title, it.name) }, { it.uri }, "lib_audio") { file ->
+                val label = file.title.ifBlank { file.name }
+                val add = { if (!state.addingMedia) scope.launch { state.addingMedia = true; try { state.addPicked(context, android.net.Uri.parse(file.uri)) } finally { state.addingMedia = false } }; Unit }
+                DeskTile(state, label, {
+                    Box(Modifier.fillMaxSize(), Alignment.Center) {
+                        Icon(ChromeIcons.AudioTab, null, Modifier.size(40.dp), tint = Am.OnDark)
+                        val description = stringResource(if (preview.uri == file.uri) R.string.play_pause else R.string.play_play)
+                        Box(Modifier.align(Alignment.BottomEnd)) {
+                            app.absentmotion.platform.Hint(description) {
+                                Box(Modifier.size(32.dp).pointerHoverIcon(PointerIcon.Hand).clickable { preview.toggle(file.uri) }, Alignment.Center) {
+                                    Icon(if (preview.uri == file.uri) ChromeIcons.Pause else ChromeIcons.Play, description, Modifier.size(18.dp), tint = Am.Accent)
+                                }
                             }
                         }
                     }
-                }
-            }, { app.absentmotion.platform.revealDeskFile(android.net.Uri.parse(file.uri)) }, detail = shared[label]?.let { byExtension -> (if (byExtension) file.name.substringAfterLast('.', "").uppercase() else file.folder.substringAfterLast('/')).ifBlank { null } },
-                remove = deskRemove(state, file.uri, library, audio = true) { unlink -> app.absentmotion.platform.removeFromLibrary(android.net.Uri.parse(file.uri), unlink) }, add = add)
+                }, { app.absentmotion.platform.revealDeskFile(android.net.Uri.parse(file.uri)) }, detail = shared[label]?.let { byExtension -> (if (byExtension) file.name.substringAfterLast('.', "").uppercase() else file.folder.substringAfterLast('/')).ifBlank { null } },
+                    remove = deskRemove(state, file.uri, library, audio = true) { unlink -> app.absentmotion.platform.removeFromLibrary(android.net.Uri.parse(file.uri), unlink) }, add = add)
+            }
         }
+        Box(Modifier.matchParentSize().libraryDropOverlay())
     }
     if (browsing) DeskSoundBrowser(
         state, library.audio, preview,
@@ -126,11 +132,11 @@ internal fun DeskAudio(state: EditorState, library: AddLibrary) {
 }
 
 @Composable
-private fun Modifier.libraryDropZone(): Modifier {
+private fun Modifier.libraryDropOverlay(): Modifier {
     val mine = remember { arrayOf(androidx.compose.ui.geometry.Rect.Zero) }
     DisposableEffect(Unit) { onDispose { if (DeskDrop.library === mine[0]) DeskDrop.library = androidx.compose.ui.geometry.Rect.Zero } }
     return onGloballyPositioned { mine[0] = it.boundsInWindow(); DeskDrop.library = mine[0] }
-        .drawWithContent { drawContent(); if (DeskDrop.outside && DeskDrop.library.contains(DeskDrop.at)) with(DeskDrop) { dropOutline() } }
+        .drawBehind { if (DeskDrop.outside && DeskDrop.library.contains(DeskDrop.at)) with(DeskDrop) { dropOutline() } }
 }
 
 @Composable

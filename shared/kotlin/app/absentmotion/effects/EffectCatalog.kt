@@ -6,11 +6,10 @@ import app.absentmotion.R
 import app.absentmotion.i18n.currentLanguage
 import app.absentmotion.platform.Context
 import app.absentmotion.ui.editor.foldedSearchText
-import app.absentmotion.ui.editor.matchesSearch
+import app.absentmotion.ui.editor.matchesFoldedSearch
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.InputStream
-import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 
 val EffectCategories: List<Pair<String, String>> = EffectCatalog.Categories.toList() + (if (app.absentmotion.platform.PlatformFeatures.ai) listOf("ai" to "AI") else emptyList()) + listOf("ae" to "After Effects")
@@ -77,20 +76,18 @@ data class EffectCatalog(
 
     fun search(query: String): List<EffectDefinition> {
         val foldedQuery = foldedSearchText(query.trim())
-        val (named, rest) = tiles.partition { e -> matchesSearch(query, e.name) || e.aliases.any { matchesSearch(query, it) } }
+        val (named, rest) = tiles.partition { e -> matchesFoldedSearch(query, e.foldedName) || e.foldedAliases.any { matchesFoldedSearch(query, it) } }
         val ranks = HashMap<EffectDefinition, Int>(named.size)
         for (effect in named) {
             var rank = searchRankFolded(foldedQuery, effect.name)
             for (alias in effect.aliases) if (rank > 0) rank = minOf(rank, searchRankFolded(foldedQuery, alias))
             ranks[effect] = rank
         }
-        val byName = named.map { e -> Triple(e, ranks[e] ?: 3, e.name.lowercase(Locale.ROOT)) }
-            .sortedWith(compareBy({ it.first.category == "ae" }, { it.second }, { it.third }))
+        val byName = named.map { it to (ranks[it] ?: 3) }
+            .sortedWith(compareBy({ it.first.category == "ae" }, { it.second }, { it.first.sortName }))
             .map { it.first }
-        return byName + rest.filter { matchesSearch(query, it.name, it.description, *it.aliases.toTypedArray()) }
-            .map { it to it.name.lowercase(Locale.ROOT) }
-            .sortedWith(compareBy { it.second })
-            .map { it.first }
+        return byName + rest.filter { matchesFoldedSearch(query, it.foldedSearch) }
+            .sortedWith(compareBy { it.sortName })
     }
 
     val categories: List<Pair<String, String>> by lazy {

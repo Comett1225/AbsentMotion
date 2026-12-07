@@ -633,7 +633,10 @@ void Limiter::prepare(double sampleRate, int) {
     sampleRate_ = rate(sampleRate);
     rampSamples_ = rampLength(sampleRate_);
     buffer_.prepare(static_cast<std::size_t>(std::ceil(sampleRate_ * 0.005)) + 3);
-    gains_.assign(static_cast<std::size_t>(std::ceil(sampleRate_ * 0.005)) + 3, 1.0);
+    std::size_t size = static_cast<std::size_t>(std::ceil(sampleRate_ * 0.005)) + 3;
+    while (size & (size - 1)) ++size;
+    gains_.assign(size, 1.0);
+    gainMask_ = size - 1;
     prepared_ = true;
     reset();
 }
@@ -664,6 +667,8 @@ void Limiter::reset() noexcept {
 void Limiter::process(float* data, int frames) noexcept {
     if (!prepared_ || !data || frames <= 0) return;
     configure(rampSamples_);
+    const bool ceilingSettled = controls_[1].remaining == 0;
+    const double settledCeiling = ceilingSettled ? std::nextafter(static_cast<float>(controls_[1].value), 0.0f) : 0.0;
     for (int frame = 0; frame < frames; ++frame) {
         for (auto& control : controls_) control.next();
         const double left = clean(data[2 * frame]), right = clean(data[2 * frame + 1]);
@@ -694,9 +699,9 @@ void Limiter::process(float* data, int frames) noexcept {
             boxWidth_ = width;
             sinceExact_ = 0;
             gainSum_ = 0.0;
-            for (int i = 0; i < width; ++i) gainSum_ += gains_[(gainPosition_ + size - static_cast<std::size_t>(i)) % size];
+            for (int i = 0; i < width; ++i) gainSum_ += gains_[(gainPosition_ + size - static_cast<std::size_t>(i)) & gainMask_];
         } else {
-            gainSum_ += gain_ - gains_[(gainPosition_ + size - static_cast<std::size_t>(width)) % size];
+            gainSum_ += gain_ - gains_[(gainPosition_ + size - static_cast<std::size_t>(width)) & gainMask_];
         }
         if (++gainPosition_ == size) gainPosition_ = 0;
         const double smoothed = std::min(1.0, gainSum_ / width);
@@ -704,7 +709,7 @@ void Limiter::process(float* data, int frames) noexcept {
         const double delayedL = buffer_.read(controls_[0].value, 0);
         const double delayedR = buffer_.read(controls_[0].value, 1);
         buffer_.advance();
-        const double safeCeiling = std::nextafter(static_cast<float>(ceiling), 0.0f);
+        const double safeCeiling = ceilingSettled ? settledCeiling : std::nextafter(static_cast<float>(ceiling), 0.0f);
         data[2 * frame] = output(std::clamp(delayedL * smoothed, -safeCeiling, safeCeiling));
         data[2 * frame + 1] = output(std::clamp(delayedR * smoothed, -safeCeiling, safeCeiling));
     }
@@ -749,13 +754,17 @@ void Chain::process(float* data, int frames) noexcept {
         for (int offset = 0; offset < frames;) {
             const int block = std::min(maxBlock_, frames - offset);
             float* current = data + 2 * offset;
-            std::copy_n(current, 2 * block, dry_.data());
-            slot.processEffect(slot.effect, current, block);
-            for (int frame = 0; frame < block; ++frame) {
-                const double amount = slot.amount.next();
-                for (int channel = 0; channel < 2; ++channel) {
-                    const int index = 2 * frame + channel;
-                    current[index] = output(dry_[static_cast<std::size_t>(index)] + amount * (static_cast<double>(current[index]) - dry_[static_cast<std::size_t>(index)]));
+            if (!slot.bypass && slot.amount.remaining == 0 && slot.amount.value == 1.0) {
+                slot.processEffect(slot.effect, current, block);
+            } else {
+                std::copy_n(current, 2 * block, dry_.data());
+                slot.processEffect(slot.effect, current, block);
+                for (int frame = 0; frame < block; ++frame) {
+                    const double amount = slot.amount.next();
+                    for (int channel = 0; channel < 2; ++channel) {
+                        const int index = 2 * frame + channel;
+                        current[index] = output(dry_[static_cast<std::size_t>(index)] + amount * (static_cast<double>(current[index]) - dry_[static_cast<std::size_t>(index)]));
+                    }
                 }
             }
             offset += block;

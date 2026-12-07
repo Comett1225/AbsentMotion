@@ -125,6 +125,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.isUnspecified
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
@@ -1114,7 +1115,12 @@ internal fun RefMenu(
     Presence(expanded) {
         Popup(popupPositionProvider = MenuPosition, onDismissRequest = onDismiss, properties = PopupProperties(focusable = true)) {
             Surface(Modifier.presence(scaleFrom = 0.94f, origin = TransformOrigin(1f, 0f)), color = color, shape = shape, shadowElevation = 8.dp) {
-                Column(modifier.heightIn(max = maxHeight).verticalScroll(scroll ?: rememberScrollState()), content = content)
+                Column(
+                    modifier.heightIn(max = maxHeight).then(
+                        if (!maxHeight.isUnspecified) Modifier.verticalScroll(scroll ?: rememberScrollState()) else Modifier,
+                    ),
+                    content = content,
+                )
             }
         }
     }

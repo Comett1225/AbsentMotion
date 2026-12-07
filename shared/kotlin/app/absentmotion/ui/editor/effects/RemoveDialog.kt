@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke as Line
 import androidx.compose.ui.input.pointer.pointerInput
@@ -115,9 +116,13 @@ internal fun AiRemoveDialog(tools: AiTools, scene: Scene) {
         if (selection.empty) { value = null; return@produceState }
         value = try {
             withContext(Dispatchers.Default) {
-                val w = shown.width
-                val h = shown.height
-                val pixels = IntArray(w * h).also { shown.readPixels(it) }
+                val full = shown.asAndroidBitmap()
+                val scale = (320f / maxOf(full.width, full.height)).coerceAtMost(1f)
+                val w = (full.width * scale).roundToInt().coerceAtLeast(1)
+                val h = (full.height * scale).roundToInt().coerceAtLeast(1)
+                val scaled = if (w == full.width && h == full.height) full else Bitmap.createScaledBitmap(full, w, h, true)
+                val pixels = IntArray(w * h).also { scaled.getPixels(it, 0, w, 0, 0, w, h) }
+                if (scaled !== full) scaled.recycle()
                 val marked = selection.inView(turn).let { if (BackgroundRemoval.missingBytes(context) > 0) it.copy(taps = emptyList()) else it }
                 val alpha = selectionAlpha(context, pixels, w, h, 0, marked)
                 Bitmap.createBitmap(IntArray(w * h) { ((alpha[it].toInt() and 0xFF) * 3 / 5 shl 24) or 0xFF3B30 }, w, h, Bitmap.Config.ARGB_8888).asImageBitmap()

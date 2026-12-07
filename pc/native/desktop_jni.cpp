@@ -846,6 +846,14 @@ JNIEXPORT jboolean JNICALL JNI(fontOpens)(JNIEnv* e, jobject, jbyteArray data, j
     return am::FontOpens(bytes.data(), bytes.size(), faces);
 }
 JNIEXPORT jfloat JNICALL JNI(ease)(JNIEnv* e, jobject, jstring easing, jfloat u) { return am::Ease(am::ParseEasing(str(e, easing).c_str()), u); }
+JNIEXPORT jfloatArray JNICALL JNI(easeArray)(JNIEnv* e, jobject, jstring easing, jfloatArray us) {
+    const am::Easing curve = am::ParseEasing(str(e, easing).c_str());
+    const jsize n = e->GetArrayLength(us);
+    std::vector<float> values((size_t)n);
+    if (n > 0) e->GetFloatArrayRegion(us, 0, n, values.data());
+    for (float& v : values) v = am::Ease(curve, v);
+    return floats(e, values.data(), n);
+}
 JNIEXPORT jfloatArray JNICALL JNI(blipTimes)(JNIEnv* e, jobject, jstring text, jfloat speed, jfloat pause, jint every) {
     auto times = am::textanim::BlipTimes(str(e, text), speed, pause, every);
     auto result = e->NewFloatArray((jsize)times.size());

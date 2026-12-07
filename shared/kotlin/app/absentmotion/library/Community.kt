@@ -284,20 +284,42 @@ internal class CommunityItemUnavailable : IOException()
 internal class CommunityWriteException(cause: Exception) : IOException(cause)
 
 internal fun CommunityIndex.effectPacks(missing: List<AddedEffectUse>): Map<CommunityItem, List<AddedEffectUse>> {
-    val remaining = missing.toMutableList()
-    val candidates = items.filter { it.kind == CommunityKind.Effect }.associateWith { pack ->
-        missing.filter { use -> pack.contents.any { it.id == use.id.removePrefix(AddedEffectPrefix) && it.version >= use.version } }
-    }.toMutableMap()
-    val chosen = linkedMapOf<CommunityItem, List<AddedEffectUse>>()
-    while (remaining.isNotEmpty()) {
-        val matches = candidates.mapValues { (_, uses) -> uses.filter { it in remaining } }
-        val best = matches.maxWithOrNull(compareBy<Map.Entry<CommunityItem, List<AddedEffectUse>>>(
-            { it.value.size }, { (item, uses) -> uses.count { it.pack == item.name } },
-        )) ?: break
-        if (best.value.isEmpty()) break
-        chosen[best.key] = candidates.getValue(best.key)
-        remaining.removeAll(best.value.toSet())
-        candidates.remove(best.key)
+    if (missing.isEmpty()) return emptyMap()
+    val usesById = HashMap<String, MutableList<AddedEffectUse>>()
+    for (use in missing) usesById.getOrPut(use.id.removePrefix(AddedEffectPrefix)) { ArrayList() }.add(use)
+    class Coverage(val item: CommunityItem, val value: List<AddedEffectUse>, val cover: Set<AddedEffectUse>) {
+        var left = cover.size
+        var own = cover.count { it.pack == item.name }
+    }
+    val states = ArrayList<Coverage>()
+    for (pack in items) {
+        if (pack.kind != CommunityKind.Effect) continue
+        val covered = HashSet<AddedEffectUse>()
+        for (content in pack.contents) for (use in usesById[content.id].orEmpty()) if (content.version >= use.version) covered.add(use)
+        if (covered.isNotEmpty()) states += Coverage(pack, missing.filter { it in covered }, covered)
+    }
+    if (states.isEmpty()) return emptyMap()
+    val coverByUse = HashMap<AddedEffectUse, MutableList<Coverage>>()
+    for (state in states) for (use in state.cover) coverByUse.getOrPut(use) { ArrayList() }.add(state)
+    val remaining = HashSet(missing)
+    val active = states.toMutableList()
+    val chosen = LinkedHashMap<CommunityItem, List<AddedEffectUse>>()
+    while (remaining.isNotEmpty() && active.isNotEmpty()) {
+        var best: Coverage? = null
+        for (state in active) {
+            if (state.left == 0) continue
+            if (best == null || state.left > best.left || (state.left == best.left && state.own > best.own)) best = state
+        }
+        if (best == null) break
+        chosen[best.item] = best.value
+        for (use in best.cover) {
+            if (!remaining.remove(use)) continue
+            for (state in coverByUse[use].orEmpty()) {
+                state.left--
+                if (use.pack == state.item.name) state.own--
+            }
+        }
+        active.remove(best)
     }
     return chosen
 }
@@ -441,13 +463,13 @@ internal class CommunityClient(
         rel?.let { picture(item, it, EFFECT_PICTURE_MAX_BYTES) { bytes -> communityEffectPicture(bytes, hero) } }
 
     fun effectPictures(item: CommunityItem, done: (Int) -> Unit = {}): Map<String, Pair<ByteArray?, ByteArray?>> {
-        fun read(rel: String?, hero: Boolean) = rel?.let { runCatching { pictureBytes(item, it, EFFECT_PICTURE_MAX_BYTES) { bytes -> communityEffectPicture(bytes, hero) } }.getOrNull() }
+        fun read(rel: String?) = rel?.let { runCatching { pictureBytes(item, it, EFFECT_PICTURE_MAX_BYTES) { bytes -> communityEffectPicture(bytes, false) } }.getOrNull() }
         val count = java.util.concurrent.atomic.AtomicInteger()
         var open = true
         try {
             return inParallel(item.contents.size, PICTURE_DOWNLOADS) { i ->
                 val content = item.contents[i]
-                (content.id to (read(content.thumbnail, false) to read(content.hero, true))).also { synchronized(count) { if (open) done(count.incrementAndGet()) } }
+                (content.id to (read(content.thumbnail) to null)).also { synchronized(count) { if (open) done(count.incrementAndGet()) } }
             }.toMap()
         } finally {
             synchronized(count) { open = false }

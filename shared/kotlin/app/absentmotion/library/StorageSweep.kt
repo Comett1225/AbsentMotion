@@ -5,9 +5,41 @@ import app.absentmotion.platform.Context
 import app.absentmotion.platform.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
 import java.io.File
 import java.net.URI
 import java.net.URLDecoder
+
+private const val RefCacheVersion = 1
+private const val RefCacheFile = "storage-refs"
+
+private class RefEntry(val stamp: String, val uris: List<String>)
+
+private fun refStamp(file: File) = "${file.lastModified()}:${file.length()}"
+
+private fun readRefCache(file: File): HashMap<String, RefEntry> = runCatching {
+    val json = JSONObject(file.readText())
+    if (json.optInt("version") != RefCacheVersion) return@runCatching HashMap<String, RefEntry>()
+    val entries = json.optJSONArray("entries") ?: return@runCatching HashMap<String, RefEntry>()
+    HashMap<String, RefEntry>(entries.length()).also { cache ->
+        for (index in 0 until entries.length()) {
+            val entry = entries.optJSONObject(index) ?: continue
+            val path = entry.optString("path").takeIf { it.isNotEmpty() } ?: continue
+            val stamp = entry.optString("stamp").takeIf { it.isNotEmpty() } ?: continue
+            val uris = entry.optJSONArray("uris") ?: JSONArray()
+            cache[path] = RefEntry(stamp, List(uris.length()) { uris.optString(it) }.filter { it.isNotEmpty() })
+        }
+    }
+}.getOrDefault(HashMap<String, RefEntry>())
+
+private fun writeRefCache(file: File, entries: Map<String, RefEntry>) = runCatching {
+    val array = JSONArray()
+    for ((path, entry) in entries) {
+        array.put(JSONObject().put("path", path).put("stamp", entry.stamp).put("uris", JSONArray(entry.uris)))
+    }
+    file.writeText(JSONObject().put("version", RefCacheVersion).put("entries", array).toString())
+}
 
 internal fun sweepStorage(files: File, shared: List<File>, now: Long = System.currentTimeMillis()): Int {
     fun old(f: File) = f.walkTopDown().all { now - it.lastModified() > StaleTempMs }
@@ -27,6 +59,9 @@ internal fun sweepStorage(files: File, shared: List<File>, now: Long = System.cu
     val candidates = (owners.flatMap { it.listFiles().orEmpty().toList() } + shared.flatMap { it.listFiles { f -> f.isFile }.orEmpty().toList() })
         .filter(::old).toMutableList()
     if (candidates.isEmpty()) return removed
+    val refCacheFile = File(files, RefCacheFile)
+    val refCache = readRefCache(refCacheFile)
+    val refreshedRefs = HashMap<String, RefEntry>()
     val paths = HashSet<String>()
     val names = HashSet<String>()
     val canonical = HashMap<String, String?>()
@@ -41,6 +76,14 @@ internal fun sweepStorage(files: File, shared: List<File>, now: Long = System.cu
         File(files, "templates").listFiles { f -> f.isDirectory }.orEmpty().asSequence().map { File(it, "scene.xml") }.filter { it.isFile } +
         File(files, "presets").listFiles { f -> f.extension == "xml" }.orEmpty().asSequence()
     for (source in texts) {
+        val path = source.path
+        val stamp = refStamp(source)
+        val cached = refCache[path]?.takeIf { it.stamp == stamp }
+        if (cached != null) {
+            cached.uris.forEach(::keep)
+            refreshedRefs[path] = cached
+            continue
+        }
         val text = try { source.readText() } catch (e: Exception) { return removed } catch (e: OutOfMemoryError) { return removed }
         val uris = try { XmlNode.parse(text).keptUris() } catch (e: OutOfMemoryError) { return removed } catch (e: Exception) { null }
         if (uris == null) {
@@ -48,7 +91,9 @@ internal fun sweepStorage(files: File, shared: List<File>, now: Long = System.cu
             continue
         }
         uris.forEach(::keep)
+        refreshedRefs[path] = RefEntry(stamp, uris.toList())
     }
+    writeRefCache(refCacheFile, refreshedRefs)
     for (f in candidates) {
         val path = runCatching { f.canonicalPath }.getOrNull() ?: continue
         val used = f.name in names || path in paths || f.isDirectory && paths.any { it.startsWith(path + File.separator) }

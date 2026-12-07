@@ -45,6 +45,7 @@ class MediaStoreExport(context: Context) : ExportStore {
 
     private companion object {
         const val PreferredTtlNs = 60L * 1_000_000_000L
+        const val StorageTtlNs = 5L * 1_000_000_000L
         val Lock = Any()
         val mine = HashSet<String>()
         val moved = ConcurrentHashMap<File, File>()
@@ -74,6 +75,16 @@ class MediaStoreExport(context: Context) : ExportStore {
     internal fun folder(mime: String): File = dir(mime, null)
 
     private fun space(dir: File) = exportSpaceAt(dir, app.absentmotion.platform.homeShort(dir.path), useParent = false)
+
+    private fun checkStorage(dir: File) {
+        val key = dir.path
+        val now = System.nanoTime()
+        storageAt[key]?.takeIf { now - it < StorageTtlNs }?.let { return }
+        space(dir).requireStorage()
+        storageAt[key] = now
+    }
+
+    private val storageAt = ConcurrentHashMap<String, Long>()
 
     override fun storage(mime: String): ExportSpace {
         val dir = dir(mime, null)
@@ -107,7 +118,7 @@ class MediaStoreExport(context: Context) : ExportStore {
             }
         } ?: throw failure!!
         val access = try {
-            space(dir).requireStorage()
+            checkStorage(dir)
             RandomAccessFile(part, "rw")
         } catch (e: IOException) {
             part.delete()

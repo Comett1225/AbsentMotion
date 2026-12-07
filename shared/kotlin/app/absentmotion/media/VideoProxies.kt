@@ -130,6 +130,8 @@ object VideoProxies {
     private val touched = java.util.concurrent.ConcurrentHashMap<String, Long>()
     private val evicted = Collections.synchronizedSet(HashSet<String>())
     private val open = java.util.concurrent.ConcurrentHashMap<Any, Set<String>>()
+    private val keptLock = Any()
+    private var keptCache: Set<String>? = null
     private val making = MutableStateFlow<Map<String, Float>>(emptyMap())
     private val made = MutableStateFlow(0)
     private val changes = MutableStateFlow(0)
@@ -149,21 +151,38 @@ object VideoProxies {
 
     private fun prefs(context: Context) = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
 
-    fun enabled(context: Context): Boolean = prefs(context).getBoolean(SETTING, true)
+    private class CachedSettings(val enabled: Boolean, val used: Boolean, val shortSide: Int)
 
-    fun used(context: Context): Boolean = prefs(context).getBoolean(USE, enabled(context))
+    @Volatile private var cachedSettings: CachedSettings? = null
 
-    fun shortSide(context: Context): Int = prefs(context).getInt(SIZE, ProxyRules.SHORT_SIDE).takeIf { it in ProxyRules.SHORT_SIDES } ?: ProxyRules.SHORT_SIDE
+    private fun proxySettings(context: Context): CachedSettings = cachedSettings ?: run {
+        val source = prefs(context)
+        val enabled = source.getBoolean(SETTING, true)
+        CachedSettings(enabled, source.getBoolean(USE, enabled),
+            source.getInt(SIZE, ProxyRules.SHORT_SIDE).takeIf { it in ProxyRules.SHORT_SIDES } ?: ProxyRules.SHORT_SIDE)
+            .also { cachedSettings = it }
+    }
+
+    fun enabled(context: Context): Boolean = proxySettings(context).enabled
+
+    fun used(context: Context): Boolean = proxySettings(context).used
+
+    fun shortSide(context: Context): Int = proxySettings(context).shortSide
 
     fun limitGb(context: Context): Int = prefs(context).getInt(LIMIT, LIMIT_GB).takeIf { it in LIMITS_GB } ?: LIMIT_GB
 
     private fun budget(context: Context): Long = limitGb(context).toLong() shl 30
 
-    fun inUse(owner: Any, uris: Set<String>) { if (uris.isEmpty()) open.remove(owner) else open[owner] = uris }
+    fun inUse(owner: Any, uris: Set<String>) {
+        if (uris.isEmpty()) open.remove(owner) else open[owner] = uris
+        synchronized(keptLock) { keptCache = null }
+    }
 
-    private fun kept(context: Context): Set<String> = open.values.flatten().toSet().flatMapTo(HashSet()) { uri ->
-        val version = mediaVersion(context, uri)
-        ProxyRules.SHORT_SIDES.mapNotNull { ProxyRules.key(uri, version, it) }
+    private fun kept(context: Context): Set<String> = synchronized(keptLock) {
+        keptCache ?: open.values.flatten().toSet().flatMapTo(HashSet()) { uri ->
+            val version = mediaVersion(context, uri)
+            ProxyRules.SHORT_SIDES.mapNotNull { ProxyRules.key(uri, version, it) }
+        }.also { keptCache = it }
     }
 
     fun limitChanged(context: Context) {
@@ -272,6 +291,8 @@ object VideoProxies {
     }
 
     fun settingChanged() {
+        cachedSettings = null
+        synchronized(keptLock) { keptCache = null }
         settled.clear()
         made.update { it + 1 }
         changes.update { it + 1 }
@@ -293,6 +314,7 @@ object VideoProxies {
         forced.clear()
         interrupted.clear()
         touched.clear()
+        synchronized(keptLock) { keptCache = null }
         clearing = true
         making.value = emptyMap()
         made.update { it + 1 }
@@ -337,7 +359,7 @@ object VideoProxies {
         if (done.isFile) kept(key, uri)
         if (done.isFile || failures >= (if (force) Int.MAX_VALUE else ProxyRules.MAX_TRIES)) { settled += uri; return }
         val resized = ProxyRules.SHORT_SIDES.filter { it != short }.mapNotNull { ProxyRules.key(uri, version, it) }.map { File(folder, "$it.mp4") }.filter { it.isFile }
-        val info = sourceInfo(context, uri)
+        val info = sourceInfo(context, uri, version)
         val sdr by lazy { info.hdr && !PlatformFeatures.desktop && sdrFromHdr(context, uri) }
         val lighter = !force && (!info.hdr || sdr) && min(info.width, info.height) >= ProxyRules.MAX_SHORT_SIDE && AppSettings.lighterPreview(context)
         val always = force || lighter || resized.isNotEmpty()
@@ -412,7 +434,10 @@ object VideoProxies {
         if (removed) made.update { it + 1 }
     }
 
-    private fun kept(key: String, uri: String) { if (uri !in evicted) owners[key] = uri }
+    private fun kept(key: String, uri: String) {
+        if (uri !in evicted) owners[key] = uri
+        if (open.values.any { uri in it }) synchronized(keptLock) { keptCache = keptCache?.plus(key) }
+    }
 }
 
 internal fun mediaVersion(context: Context, uri: String): String? = if (PlatformFeatures.desktop) {
@@ -458,7 +483,13 @@ private fun sdrFromHdr(context: Context, uri: String): Boolean {
 
 private class SourceInfo(val width: Int, val height: Int, val hdr: Boolean, val fps: Int, val durationUs: Long, val rotation: Int)
 
-private fun sourceInfo(context: Context, uri: String): SourceInfo {
+private val sourceInfos = object : LinkedHashMap<String, SourceInfo>(16, 0.75f, true) {
+    override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, SourceInfo>?) = size > 32
+}
+
+private fun sourceInfo(context: Context, uri: String, version: String? = mediaVersion(context, uri)): SourceInfo {
+    val key = version?.let { "$uri\n$it" }
+    if (key != null) synchronized(sourceInfos) { sourceInfos[key] }?.let { return it }
     val extractor = MediaExtractor()
     try {
         extractor.setDataSource(context, Uri.parse(openableUri(uri)), null)
@@ -467,6 +498,7 @@ private fun sourceInfo(context: Context, uri: String): SourceInfo {
         val fps = (format.numberOf(MediaFormat.KEY_FRAME_RATE)?.toFloat() ?: 30f).roundToInt().coerceIn(1, 120)
         val durationUs = if (format.containsKey(MediaFormat.KEY_DURATION)) format.getLong(MediaFormat.KEY_DURATION) else 0L
         return SourceInfo(width, height, isHdrTransfer(format.intOr(MediaFormat.KEY_COLOR_TRANSFER, 0)), fps, durationUs, format.intOr(MediaFormat.KEY_ROTATION, 0))
+            .also { if (key != null) synchronized(sourceInfos) { sourceInfos[key] = it } }
     } finally { extractor.release() }
 }
 

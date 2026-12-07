@@ -59,17 +59,23 @@ fun HelpScreen(page: String = "index.html", onClose: () -> Unit) {
         remember(window) { window.minimumSize = java.awt.Dimension(420, 320) }
         DisposableEffect(window) {
             val listener = object : ComponentAdapter() {
+                private val pending = javax.swing.Timer(400) { save() }.apply { isRepeats = false }
                 private fun save() {
                     if (!window.isShowing) return
                     prefs.putInt("helpWidth", window.width); prefs.putInt("helpHeight", window.height)
                     prefs.putInt("helpX", window.x); prefs.putInt("helpY", window.y)
                 }
-                override fun componentMoved(e: ComponentEvent) = save()
-                override fun componentResized(e: ComponentEvent) = save()
+                private fun later() = pending.restart()
+                fun flush() {
+                    pending.stop()
+                    save()
+                }
+                override fun componentMoved(e: ComponentEvent) = later()
+                override fun componentResized(e: ComponentEvent) = later()
             }
             window.addComponentListener(listener)
             window.toFront()
-            onDispose { window.removeComponentListener(listener) }
+            onDispose { listener.flush(); window.removeComponentListener(listener) }
         }
         DeskHelpReader(clean, { title = it }, onClose)
     }

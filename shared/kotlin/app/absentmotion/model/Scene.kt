@@ -36,7 +36,15 @@ value class Scene(val node: XmlNode) {
             return cache.media ?: node.children.mapNotNull { if (it.name == "media") MediaDeclaration(it) else null }.also { cache.media = it }
         }
 
-    fun media(uri: String): MediaDeclaration? = media.firstOrNull { it.uri == uri }
+    fun media(uri: String): MediaDeclaration? {
+        val cache = node.sceneCache()
+        val index = cache.mediaIndex ?: HashMap<String, MediaDeclaration>().also { map ->
+            for (declaration in media) map.putIfAbsent(declaration.uri, declaration)
+            cache.mediaIndex = map
+        }
+        return index[uri]
+    }
+
     fun isMissing(uri: String): Boolean = media(uri)?.node?.get("missing") == "true"
 
     val bookmarks: List<Int> get() = node.children.filter { it.name == "bookmark" }.mapNotNull { it["t"]?.toIntOrNull() }.sorted()
@@ -105,15 +113,21 @@ value class Scene(val node: XmlNode) {
 
     fun update(id: Long, timeMs: Int? = null, change: (Layer) -> Layer): Scene = withChildren(
         node.children.map {
-            if (it.name !in LAYER_TAGS || Layer(it).id != id) it
-            else change(if (timeMs == null) Layer(it) else Layer(it).at(timeMs, fps)).node
+            if (it.name !in LAYER_TAGS || (it["id"]?.toLongOrNull() ?: 0L) != id) it
+            else {
+                val layer = Layer(it)
+                change(if (timeMs == null) layer else layer.at(timeMs, fps)).node
+            }
         },
     )
 
     fun updateAll(ids: Set<Long>, timeMs: Int? = null, change: (Layer) -> Layer): Scene = withChildren(
         node.children.map {
-            if (it.name !in LAYER_TAGS || Layer(it).id !in ids) it
-            else change(if (timeMs == null) Layer(it) else Layer(it).at(timeMs, fps)).node
+            if (it.name !in LAYER_TAGS || (it["id"]?.toLongOrNull() ?: 0L) !in ids) it
+            else {
+                val layer = Layer(it)
+                change(if (timeMs == null) layer else layer.at(timeMs, fps)).node
+            }
         },
     )
 
@@ -279,12 +293,18 @@ fun Layer.withPinnedClock(): Layer =
 
 data class Layer(val node: XmlNode, val t: Float = 0f, val snap: ClosedFloatingPointRange<Float> = t..t) {
     val mediaFill: MediaFill? get() {
-        if (fillType != "media") return null
-        val uri = node["fillImage"] ?: node["fillVideo"] ?: return null
-        return MediaFill(uri, node["fillImage"] == null,
-            MediaFillMode.entries.firstOrNull { it.xml == node["mediaFillMode"] } ?: MediaFillMode.Fill,
-            node["inTime"]?.toIntOrNull() ?: 0, node["outTime"]?.toIntOrNull() ?: Int.MAX_VALUE,
-            node["speed"]?.finiteFloat() ?: 1f)
+        val cache = node.sceneCache()
+        if (cache.mediaFillComputed) return cache.mediaFill
+        val fill = if (fillType != "media") null else {
+            val uri = node["fillImage"] ?: node["fillVideo"]
+            if (uri == null) null else MediaFill(uri, node["fillImage"] == null,
+                MediaFillMode.entries.firstOrNull { it.xml == node["mediaFillMode"] } ?: MediaFillMode.Fill,
+                node["inTime"]?.toIntOrNull() ?: 0, node["outTime"]?.toIntOrNull() ?: Int.MAX_VALUE,
+                node["speed"]?.finiteFloat() ?: 1f)
+        }
+        cache.mediaFill = fill
+        cache.mediaFillComputed = true
+        return fill
     }
 
     val id: Long get() = node["id"]?.toLongOrNull() ?: 0

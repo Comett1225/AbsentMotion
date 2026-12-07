@@ -31,6 +31,7 @@ import org.json.JSONObject
 import java.io.File
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.ExecutionException
+import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
 import kotlin.concurrent.thread
@@ -343,17 +344,25 @@ class DeviceCapabilities private constructor(context: Context) {
 internal const val ListLimitMs = 5_000L
 internal const val ProbeLimitMs = 30_000L
 
+private val sizeChecks = Executors.newFixedThreadPool(2) { runnable ->
+    Thread(runnable, "am-encoder-size").apply { isDaemon = true }
+}
+
 internal suspend fun <T> finishedWithin(limitMs: Long, name: String, work: () -> T): T? {
     val result = CompletableFuture<T>()
-    thread(name = name, isDaemon = true) {
+    val task = sizeChecks.submit {
         try { result.complete(work()) } catch (t: Throwable) { result.completeExceptionally(t) }
     }
     return try {
         runInterruptible(Dispatchers.IO) { result.get(limitMs, TimeUnit.MILLISECONDS) }
     } catch (e: TimeoutException) {
+        task.cancel(true)
+        android.util.Log.w("AMExport", "$name timed out after $limitMs ms")
         null
     } catch (e: ExecutionException) {
         null
+    } finally {
+        if (!result.isDone) task.cancel(true)
     }
 }
 

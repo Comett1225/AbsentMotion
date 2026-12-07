@@ -130,9 +130,15 @@ private fun CrashList(onClose: () -> Unit, onOpen: (CrashEntry) -> Unit) {
 @Composable
 private fun CrashDetails(log: CrashEntry, onBack: () -> Unit) {
     val context = LocalContext.current
-    val detail by produceState("", log.file) { value = withContext(Dispatchers.IO) { CrashLogs.text(log) } }
     val sentence = stringResource(log.reason.sentence)
     val time = versionLabel(log.time, locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]).text()
+    val content by produceState<Pair<String, String>?>(null, log.file, time, sentence) {
+        value = withContext(Dispatchers.IO) {
+            val detail = CrashLogs.text(log)
+            detail to scrubReport("$time\n$sentence\n\n$detail")
+        }
+    }
+    val detail = content?.first.orEmpty()
     Column(Modifier.fillMaxSize().navigationBarsPadding()) {
         TitleBar(stringResource(R.string.crash_logs), ExportIcons.Back, stringResource(R.string.home_back), onBack)
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp)) {
@@ -144,7 +150,9 @@ private fun CrashDetails(log: CrashEntry, onBack: () -> Unit) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Box(
                     Modifier.height(40.dp).clip(RoundedCornerShape(14.dp)).background(Am.Navy).clickable {
-                        context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("AbsentMotion", scrubReport("$time\n$sentence\n\n$detail")))
+                        context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(
+                            ClipData.newPlainText("AbsentMotion", content?.second ?: scrubReport("$time\n$sentence")),
+                        )
                     }.padding(horizontal = 18.dp),
                     contentAlignment = Alignment.Center,
                 ) { Text(stringResource(R.string.crash_copy), color = Am.OnNavy, fontSize = 15.sp, fontWeight = FontWeight.Medium) }

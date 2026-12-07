@@ -87,8 +87,41 @@ internal fun brushFailureLines(failures: List<Pair<String, BrushProblem>>): Stri
 
 private class Failure(val title: Int, val lines: String)
 
+private const val PREVIEW_BUDGET = 8L shl 20
+
+private class BrushPreviews {
+    private class Entry(val bitmap: android.graphics.Bitmap, val image: ImageBitmap)
+
+    private val map = LinkedHashMap<String, Entry>(16, 0.75f, true)
+    private var bytes = 0L
+
+    @Synchronized operator fun get(key: String): ImageBitmap? = map[key]?.image
+
+    @Synchronized operator fun set(key: String, value: Pair<android.graphics.Bitmap, ImageBitmap>) {
+        val (bitmap, image) = value
+        map.put(key, Entry(bitmap, image))?.let { bytes -= it.bitmap.allocationByteCount }
+        bytes += bitmap.allocationByteCount
+        val iterator = map.entries.iterator()
+        while (bytes > PREVIEW_BUDGET && iterator.hasNext()) {
+            bytes -= iterator.next().value.bitmap.allocationByteCount
+            iterator.remove()
+        }
+    }
+
+    @Synchronized fun removeMatching(prefix: String) {
+        val iterator = map.entries.iterator()
+        while (iterator.hasNext()) {
+            val entry = iterator.next()
+            if (entry.key.startsWith(prefix)) {
+                bytes -= entry.value.bitmap.allocationByteCount
+                iterator.remove()
+            }
+        }
+    }
+}
+
 private val previewLock = Mutex()
-private val previews = HashMap<String, ImageBitmap>()
+private val previews = BrushPreviews()
 
 internal suspend fun brushPreview(engine: EngineThread, key: String, look: BrushLook?, hardness: Float, images: Map<String, String>, color: Int): ImageBitmap? = previewLock.withLock {
     previews["$key:$color"]?.let { return it }
@@ -101,11 +134,14 @@ internal suspend fun brushPreview(engine: EngineThread, key: String, look: Brush
     val scene = XmlNode("scene", mapOf("width" to "1", "height" to "1"), listOf(layer.node))
     val side = 300
     val bitmap = runCatching { engine.shapeIcon(scene.toXml(), side, color) }.getOrNull() ?: return null
-    val cropped = android.graphics.Bitmap.createBitmap(bitmap, 0, side / 3, side, side / 3).asImageBitmap()
-    if (previews.size > 300) previews.clear()
-    previews["$key:$color"] = cropped
-    cropped
+    val cropped = android.graphics.Bitmap.createBitmap(bitmap, 0, side / 3, side, side / 3)
+    if (cropped !== bitmap) bitmap.recycle()
+    val image = cropped.asImageBitmap()
+    previews["$key:$color"] = cropped to image
+    image
 }
+
+internal fun forgetBrushPreviews(key: String) = previews.removeMatching("$key:")
 
 @Composable
 @OptIn(ExperimentalFoundationApi::class)
@@ -250,7 +286,7 @@ internal fun BrushBrowser(engine: EngineThread, mode: FreehandMode, onClose: () 
     }
     deleting?.let { brush ->
         AlertDialog(onDismissRequest = { deleting = null }, title = { Text(stringResource(R.string.brushes_remove_title)) }, text = { Text(brush.name) },
-            confirmButton = { DialogPill(stringResource(R.string.delete)) { library.delete(brush); if (mode.custom?.id == brush.id) mode.choose(BrushPreset.Classic); deleting = null } },
+            confirmButton = { DialogPill(stringResource(R.string.delete)) { forgetBrushPreviews("brush:${brush.id}"); library.delete(brush); if (mode.custom?.id == brush.id) mode.choose(BrushPreset.Classic); deleting = null } },
             dismissButton = { DialogPill(stringResource(R.string.cancel), primary = false, editor = true) { deleting = null } }, containerColor = Am.Field, titleContentColor = Am.OnDark, textContentColor = Am.OnDark)
     }
     failure?.let { f ->

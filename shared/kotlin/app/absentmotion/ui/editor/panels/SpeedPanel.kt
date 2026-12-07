@@ -23,6 +23,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -176,9 +177,17 @@ private fun RemapTime(state: EditorState, layer: Layer, modifier: Modifier) {
 private fun NormalSpeed(state: EditorState, layer: Layer, ai: AiTools, modifier: Modifier) {
     val timed = layer.mediaTimed
     val speed = remember(layer.node) { (if (timed) layer.normalSpeed() else layer.layerSpeed()).coerceIn(SLOWEST_SPEED, FASTEST_SPEED) }
-    val inside = state.sampleMs in (layer.startTime + 1) until layer.endTime
-    val before = state.sampleMs < layer.startTime
-    val past = state.sampleMs > layer.endTime
+    val edges by remember(state, layer.startTime, layer.endTime) {
+        derivedStateOf {
+            val at = state.sampleMs
+            (if (at < layer.startTime) 1 else 0) or
+                (if (at in (layer.startTime + 1) until layer.endTime) 2 else 0) or
+                (if (at > layer.endTime) 4 else 0)
+        }
+    }
+    val inside = (edges and 2) != 0
+    val before = (edges and 1) != 0
+    val past = (edges and 4) != 0
     val usable = listOf(before, inside, inside, past)
     val held = remember { arrayOfNulls<Layer>(1) }
     val speedLabel = stringResource(R.string.a11y_speed)
@@ -288,8 +297,15 @@ private fun RetimeGlyph(index: Int, modifier: Modifier) {
 
 @Composable
 private fun StretchRow(state: EditorState, layer: Layer, modifier: Modifier) {
-    val inside = state.sampleMs > layer.startTime && state.sampleMs < layer.endTime
-    val past = state.sampleMs > layer.endTime
+    val edges by remember(state, layer.startTime, layer.endTime) {
+        derivedStateOf {
+            val at = state.sampleMs
+            (if (at > layer.startTime && at < layer.endTime) 1 else 0) or
+                (if (at > layer.endTime) 2 else 0)
+        }
+    }
+    val inside = (edges and 1) != 0
+    val past = (edges and 2) != 0
     val shrink = stringResource(R.string.a11y_shrink_end_to_playhead)
     val stretch = stringResource(R.string.a11y_stretch_end_to_playhead)
     Row(modifier, Arrangement.spacedBy(1.5.dp)) {

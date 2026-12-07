@@ -178,7 +178,12 @@ object DeskWindow {
     }
 
     internal fun place(saved: Rectangle?, screens: List<Rectangle>, primary: Rectangle, minWidth: Int, minHeight: Int): Rectangle {
-        val screen = saved?.let { s -> screens.firstOrNull { it.contains(s.x + s.width / 2, s.y + BAR / 2) } }
+        fun overlap(a: Rectangle, b: Rectangle): Long {
+            val w = minOf(a.x + a.width, b.x + b.width) - maxOf(a.x, b.x)
+            val h = minOf(a.y + a.height, b.y + b.height) - maxOf(a.y, b.y)
+            return if (w > 0 && h > 0) w.toLong() * h.toLong() else 0L
+        }
+        val screen = saved?.let { s -> screens.maxByOrNull { overlap(s, it) }?.takeIf { overlap(s, it) > 0L } }
         val area = screen ?: primary
         val width = (saved?.width ?: (area.width * 0.9).toInt()).coerceIn(minOf(minWidth, area.width), area.width)
         val height = (saved?.height ?: (area.height * 0.9).toInt()).coerceIn(minOf(minHeight, area.height), area.height)
@@ -233,10 +238,15 @@ private fun Modifier.dragArea(consume: Boolean): Modifier = pointerInput(consume
         while (true) {
             val event = awaitPointerEvent()
             if (consume) event.changes.forEach { it.consume() }
-            if (event.type == PointerEventType.Exit || event.type == PointerEventType.Scroll) continue
-            DeskWindow.hit = false
-            DeskWindow.bar?.let { bar -> runCatching { bar.forceHitTest(false) } }
-            if (event.type == PointerEventType.Release && event.button == PointerButton.Secondary) DeskWindow.systemMenu()
+            if (event.type == PointerEventType.Enter) {
+                DeskWindow.hit = false
+                DeskWindow.bar?.let { bar -> runCatching { bar.forceHitTest(false) } }
+            } else if (event.type == PointerEventType.Press) {
+                DeskWindow.hit = false
+            } else if (event.type == PointerEventType.Release && event.button == PointerButton.Secondary) {
+                DeskWindow.bar?.let { bar -> runCatching { bar.forceHitTest(false) } }
+                DeskWindow.systemMenu()
+            }
         }
     }
 }

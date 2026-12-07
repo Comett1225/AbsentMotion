@@ -148,8 +148,9 @@ internal fun RecordSheet(state: EditorState, onClose: () -> Unit, start: (Contex
         if (live == null) return@LaunchedEffect
         val started = System.nanoTime()
         while (true) {
-            elapsed = (System.nanoTime() - started) / 1_000_000
-            delay(100)
+            val now = (System.nanoTime() - started) / 1_000_000
+            elapsed = now
+            delay(1_000 - now % 1_000)
         }
     }
 

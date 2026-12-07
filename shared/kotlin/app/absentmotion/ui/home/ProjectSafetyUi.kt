@@ -251,7 +251,7 @@ private fun SquareDialog(style: HistoryStyle, wanted: Float, onDismiss: () -> Un
         return
     }
     val dismiss by rememberUpdatedState(onDismiss)
-    Dialog(onDismiss, DialogProperties(usePlatformDefaultWidth = false)) {
+    Dialog({ dismiss() }, DialogProperties(usePlatformDefaultWidth = false)) {
         BoxWithConstraints(Modifier.fillMaxWidth().pointerInput(Unit) { detectTapGestures { dismiss() } }, contentAlignment = Alignment.Center) {
             val width = VersionPanel.width(maxWidth.value, wanted)
             val height = VersionPanel.height(maxHeight.value)

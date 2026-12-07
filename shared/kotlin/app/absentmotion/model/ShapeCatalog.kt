@@ -72,11 +72,19 @@ fun Layer.withFinishedOutline(): Layer {
 }
 
 fun Scene.withOutlinesFollowing(before: Scene): Scene {
-    val earlier = before.node.children.associateBy { it["id"] }
+    if (node === before.node) return this
+    val previous = before.node.children
+    var earlier: Map<String?, XmlNode>? = null
+    fun oldChild(index: Int, child: XmlNode): XmlNode? {
+        val at = previous.getOrNull(index)
+        if (at != null && at["id"] == child["id"]) return at
+        val map = earlier ?: previous.associateBy { it["id"] }.also { earlier = it }
+        return map[child["id"]]
+    }
     var changed = false
-    val children = node.children.map { child ->
-        val old = earlier[child["id"]]
-        if (old === child) return@map child
+    val children = node.children.mapIndexed { index, child ->
+        val old = oldChild(index, child)
+        if (old === child) return@mapIndexed child
         val next = when {
             child.name == "embedScene" -> child.child("scene")?.let { inner ->
                 val followed = Scene(inner).withOutlinesFollowing(Scene(old?.child("scene") ?: XmlNode("scene")))

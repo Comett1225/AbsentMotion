@@ -33,14 +33,19 @@ private class PeakMemory : AutoCloseable {
     private val thread = Thread {
         while (running) {
             peakKb = maxOf(peakKb, rssKb())
-            Thread.sleep(10)
+            Thread.sleep(50)
         }
     }.apply { isDaemon = true; start() }
 
     override fun close() { running = false; thread.join() }
 
     companion object {
-        fun rssKb(): Long = File("/proc/self/status").readLines().firstOrNull { it.startsWith("VmRSS:") }?.split(Regex("\\s+"))?.getOrNull(1)?.toLongOrNull() ?: 0L
+        private val SPACE = Regex("\\s+")
+        fun rssKb(): Long = runCatching {
+            File("/proc/self/status").bufferedReader().useLines { lines ->
+                lines.firstOrNull { it.startsWith("VmRSS:") }?.split(SPACE)?.getOrNull(1)?.toLongOrNull()
+            } ?: 0L
+        }.getOrDefault(0L)
     }
 }
 

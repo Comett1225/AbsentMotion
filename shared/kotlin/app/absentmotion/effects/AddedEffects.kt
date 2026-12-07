@@ -34,6 +34,7 @@ internal const val AddedEffectPrefix = "user."
 private const val MaxPackEffects = 20
 private const val OfficialPackEffects = 500
 private val effectKey = Regex("[a-z0-9-]{1,40}")
+private val CreatorSlugSeparators = Regex("[^a-z0-9]+")
 internal val addedEffectKey = Regex("[a-z0-9](?:[a-z0-9]|-(?!-)){0,31}\\.[a-z0-9-]{1,40}")
 internal const val AddedEffectBundleLimit = 32 * 1024 * 1024
 
@@ -70,7 +71,7 @@ private fun movedCategory(effect: String, category: String?): String? =
 internal fun creatorSlug(author: String): String {
     if (author.isBlank()) return "unknown"
     val lower = author.lowercase(Locale.ROOT)
-    return lower.replace(Regex("[^a-z0-9]+"), "-").trim('-').take(32)
+    return lower.replace(CreatorSlugSeparators, "-").trim('-').take(32)
         .ifEmpty { "u" + sha256String(lower).take(8) }
 }
 

@@ -2,11 +2,12 @@ package app.absentmotion.media
 
 import app.absentmotion.model.LayerTrack
 import app.absentmotion.model.Scene
+import app.absentmotion.model.XmlNode
 import app.absentmotion.model.layerTracks
 
 internal data class PreviewVideoStamp(val scene: Scene, val timeMs: Int, val playing: Boolean, val uri: String? = null) {
     fun matches(scene: Scene, timeMs: Int, playing: Boolean): Boolean =
-        this.scene == scene && if (playing) this.playing || this.timeMs == timeMs else this.timeMs == timeMs
+        (this.scene.node === scene.node || this.scene == scene) && if (playing) this.playing || this.timeMs == timeMs else this.timeMs == timeMs
 }
 
 internal data class VideoSample(val track: LayerTrack, val timeMs: Double) {
@@ -16,8 +17,36 @@ internal data class VideoSample(val track: LayerTrack, val timeMs: Double) {
 
 private const val WARM_MS = 1000
 
+private class VideoSampleCache(
+    val node: XmlNode,
+    val timeMs: Int,
+    val playing: Boolean,
+    val warm: Boolean,
+    val samples: List<VideoSample>,
+)
+
+private class VideoTracksCache(val node: XmlNode, val tracks: List<LayerTrack>)
+
+@Volatile private var videoTracksCache: VideoTracksCache? = null
+@Volatile private var videoSampleCache: VideoSampleCache? = null
+
 internal fun Scene.videoSamples(timeMs: Int, playing: Boolean, warm: Boolean): List<VideoSample> {
-    val tracks = layerTracks().filter { track -> track.layer.mediaFill?.let { it.video && !isMissing(it.uri) } == true }
+    val cached = videoSampleCache
+    if (cached != null && cached.node === node && cached.timeMs == timeMs && cached.playing == playing && cached.warm == warm) return cached.samples
+    val samples = samplesAt(timeMs, playing, warm)
+    videoSampleCache = VideoSampleCache(node, timeMs, playing, warm, samples)
+    return samples
+}
+
+private fun Scene.videoTracks(): List<LayerTrack> {
+    val cached = videoTracksCache
+    if (cached != null && cached.node === node) return cached.tracks
+    return layerTracks().filter { track -> track.layer.mediaFill?.let { it.video && !isMissing(it.uri) } == true }
+        .also { videoTracksCache = VideoTracksCache(node, it) }
+}
+
+private fun Scene.samplesAt(timeMs: Int, playing: Boolean, warm: Boolean): List<VideoSample> {
+    val tracks = videoTracks()
     fun at(ms: Int, among: List<LayerTrack>) = among.mapNotNull { track -> track.timeAt(ms.toDouble(), true)?.let { VideoSample(track, it.ms) } }
     val now = at(timeMs, tracks)
     if (!warm) return now

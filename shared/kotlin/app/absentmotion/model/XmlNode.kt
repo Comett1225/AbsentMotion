@@ -21,6 +21,9 @@ data class XmlNode(
         @Volatile var ids: Map<Long, XmlNode>? = null
         @Volatile var tracks: List<LayerTrack>? = null
         @Volatile var media: List<MediaDeclaration>? = null
+        @Volatile var mediaIndex: Map<String, MediaDeclaration>? = null
+        @Volatile var mediaFill: MediaFill? = null
+        @Volatile var mediaFillComputed: Boolean = false
     }
 
     @Volatile private var sceneCache: SceneCache? = null

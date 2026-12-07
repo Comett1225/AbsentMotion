@@ -2,6 +2,7 @@ package android.content
 
 import android.net.Uri
 import app.absentmotion.desk.Strings
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.InputStream
 import java.io.OutputStream
@@ -143,7 +144,8 @@ fun Desk.mime(name: String): String? = when (name.substringAfterLast('.', "").lo
 }
 
 class SharedPreferences private constructor(private val file: File) {
-    private val props = Properties().apply { if (file.isFile) runCatching { file.inputStream().use(::load) } }
+    private var storedBytes: ByteArray? = if (file.isFile) runCatching { file.readBytes() }.getOrNull() else null
+    private val props = Properties().apply { storedBytes?.let { runCatching { it.inputStream().use(::load) } } }
     private val strings = HashMap<String, String?>()
     private val ints = HashMap<String, Int?>()
     private val longs = HashMap<String, Long?>()
@@ -183,6 +185,34 @@ class SharedPreferences private constructor(private val file: File) {
     fun registerOnSharedPreferenceChangeListener(listener: Any) {}
     fun unregisterOnSharedPreferenceChangeListener(listener: Any) {}
 
+    private fun serializeLocked(): ByteArray {
+        val out = ByteArrayOutputStream()
+        props.store(out, null)
+        return out.toString(Charsets.ISO_8859_1.name()).lineSequence().filterNot { it.startsWith("#") }.joinToString("\n").toByteArray(Charsets.ISO_8859_1)
+    }
+
+    private fun applyLocked(puts: Map<String, String?>, clear: Boolean) {
+        if (clear) props.clear()
+        puts.forEach { (k, v) -> if (v == null) props.remove(k) else props.setProperty(k, v) }
+        strings.clear()
+        ints.clear()
+        longs.clear()
+        floats.clear()
+        booleans.clear()
+        sets.clear()
+    }
+
+    private fun persist(bytes: ByteArray): Boolean {
+        if (file.isFile && file.length() == bytes.size.toLong() && storedBytes?.contentEquals(bytes) == true) return true
+        return runCatching {
+            file.parentFile.mkdirs()
+            val temp = File(file.parentFile, file.name + ".tmp")
+            temp.outputStream().use { it.write(bytes) }
+            java.nio.file.Files.move(temp.toPath(), file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE)
+            storedBytes = bytes
+        }.isSuccess
+    }
+
     inner class Editor {
         private val puts = LinkedHashMap<String, String?>()
         private var clear = false
@@ -195,20 +225,8 @@ class SharedPreferences private constructor(private val file: File) {
         fun remove(key: String) = apply { puts[key] = null }
         fun clear() = apply { clear = true }
         fun commit(): Boolean = synchronized(props) {
-            if (clear) props.clear()
-            puts.forEach { (k, v) -> if (v == null) props.remove(k) else props.setProperty(k, v) }
-            strings.clear()
-            ints.clear()
-            longs.clear()
-            floats.clear()
-            booleans.clear()
-            sets.clear()
-            runCatching {
-                file.parentFile.mkdirs()
-                val temp = File(file.parentFile, file.name + ".tmp")
-                temp.outputStream().use { props.store(it, null) }
-                java.nio.file.Files.move(temp.toPath(), file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE)
-            }.isSuccess
+            applyLocked(puts, clear)
+            persist(serializeLocked())
         }
         fun apply() { commit() }
     }

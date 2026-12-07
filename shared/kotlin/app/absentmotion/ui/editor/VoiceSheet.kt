@@ -81,6 +81,7 @@ internal fun VoiceSheet(state: EditorState, onClose: () -> Unit) {
     val voice = all.firstOrNull { it.id == voiceId }
         ?: all.firstOrNull { it.language == Locale.getDefault().displayName } ?: all.firstOrNull()
     val inLanguage = all.filter { it.language == voice?.language }
+    val inLanguageNames = remember(inLanguage) { inLanguage.map { it.name } }
 
     fun add() {
         val chosen = voice ?: return
@@ -128,7 +129,7 @@ internal fun VoiceSheet(state: EditorState, onClose: () -> Unit) {
                     }
                     Box {
                         Line(stringResource(R.string.voice_voice), Modifier.clickable(enabled = inLanguage.isNotEmpty()) { menu = "voice" }) { Picked(voice?.name) }
-                        Presence(menu == "voice") { ChoiceList(inLanguage.map { it.name }, { menu = null }) { voiceId = inLanguage[it].id } }
+                        Presence(menu == "voice") { ChoiceList(inLanguageNames, { menu = null }) { voiceId = inLanguage[it].id } }
                     }
                     Line(stringResource(R.string.voice_speed)) { Steps(speed, 50..200, 10, "$speed%", "%") { speed = it } }
                     Line(stringResource(R.string.voice_pitch)) { Steps(pitch, 50..200, 10, "$pitch%", "%") { pitch = it } }

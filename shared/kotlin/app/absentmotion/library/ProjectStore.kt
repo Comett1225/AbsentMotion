@@ -171,10 +171,19 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
         return links
     }
 
-    fun linkedBy(id: String): List<String> {
-        val link = "link=\"${linkOf(id)}\""
-        return list().filter { it.id != id && sceneFile(it.id).containsText(link) }.map { it.title }
+    fun linkedBy(ids: Collection<String>): Set<String> {
+        val requested = ids.toSet()
+        if (requested.isEmpty()) return emptySet()
+        val links = requested.associateWith { "link=\"${linkOf(it)}\"" }
+        val found = LinkedHashSet<String>()
+        for (info in list()) {
+            val file = sceneFile(info.id)
+            if (links.any { (target, link) -> target != info.id && file.containsText(link) }) found += info.title
+        }
+        return found
     }
+
+    fun linkedBy(id: String): List<String> = linkedBy(listOf(id)).toList()
 
     @Synchronized
     fun save(id: String, scene: Scene, durable: Boolean = false) {

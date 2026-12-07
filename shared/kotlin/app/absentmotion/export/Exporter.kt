@@ -509,12 +509,12 @@ internal suspend fun writeProjectPackage(
             for (offset in original.indices step 8192) out.write(original, offset, minOf(8192, original.length - offset))
         } else portable.writeXml(out)
     }
-    val byteCount = app.absentmotion.model.XmlByteCount().also { it.writeUtf8(writeXml) }.bytes
-    if (byteCount > Importer.OwnXml || scene.node.nodeCount() > XmlNode.PROJECT_NODES) throw ExportError(txt(R.string.library_err_project_too_large, (Importer.OwnXml shr 20).toString()))
+    val xmlBytes = java.io.ByteArrayOutputStream().also { it.writeUtf8(writeXml) }.toByteArray()
+    if (xmlBytes.size > Importer.OwnXml || scene.node.nodeCount() > XmlNode.PROJECT_NODES) throw ExportError(txt(R.string.library_err_project_too_large, (Importer.OwnXml shr 20).toString()))
     ZipOutputStream(out.buffered()).use { zip ->
         zip.setLevel(0)
         zip.putNextEntry(ZipEntry("project.xml"))
-        zip.writeUtf8(writeXml)
+        zip.write(xmlBytes)
         zip.closeEntry()
         uris.forEachIndexed { i, uri ->
             currentCoroutineContext().ensureActive()

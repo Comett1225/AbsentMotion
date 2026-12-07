@@ -108,7 +108,7 @@ internal fun EasingPanel(state: EditorState, modifier: Modifier = Modifier) {
         Box(modifier)
         return
     }
-    val family = EasingCatalog.familyOf(easing)
+    val family = remember(easing) { EasingCatalog.familyOf(easing) }
     val basic = easing.type == "linear" || easing.type == "cubicBezier"
     var lockOvershoot by remember { mutableStateOf(false) }
     var disableOvershoot by remember(easing.type) { mutableStateOf(false) }
@@ -183,6 +183,7 @@ private fun geoOf(size: IntSize, easing: Easing, overshoot: Boolean): Geo? {
 private fun Graph(state: EditorState, easing: Easing, overshoot: Boolean, modifier: Modifier) {
     val samples = remember(easing) { NativeEngine.ease(easing.toString(), FloatArray(SAMPLES) { it / (SAMPLES - 1f) }) }
     val handles = remember(easing) { easing.handles() }
+    val preset = remember(easing) { EasingCatalog.presetOf(easing) }
     val progress = state.keyTarget?.ref?.let { state.keyLayer?.stretchProgress(it) }
     var size by remember { mutableStateOf(IntSize.Zero) }
     val geo = geoOf(size, easing, overshoot)
@@ -229,7 +230,7 @@ private fun Graph(state: EditorState, easing: Easing, overshoot: Boolean, modifi
         Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(98.px), verticalAlignment = Alignment.CenterVertically) {
             StretchButton(state, -1)
             Box(Modifier.weight(1f), Alignment.Center) {
-                Text(stringResource(EasingCatalog.presetOf(easing).label), color = CaptionColour, fontSize = deskSp(9f), maxLines = 1, softWrap = false)
+                Text(stringResource(preset.label), color = CaptionColour, fontSize = deskSp(9f), maxLines = 1, softWrap = false)
             }
             StretchButton(state, 1)
         }
@@ -307,10 +308,21 @@ private fun DrawScope.drawGraph(g: Geo, samples: FloatArray, handles: List<Easin
 
 @Composable
 private fun Presets(state: EditorState, easing: Easing, family: Int, modifier: Modifier) {
+    val bare = remember(easing) { easing.copy(prefixes = emptyList()) }
+    val highlighted = remember(bare, family) {
+        EasingCatalog.families[family].map { preset ->
+            EasingCatalog.matches(preset.easing, bare) ||
+                (bare.type != "cubicBezier" && preset.easing.type == bare.type)
+        }
+    }
+    val icons = remember(family) {
+        EasingCatalog.families[family].map { preset ->
+            if (preset.easing.type == "linear") Easing("cubicBezier", listOf(0.25f, 0.25f, 0.75f, 0.75f)) else preset.easing
+        }
+    }
     Column(modifier.background(Am.Field)) {
         EasingCatalog.families[family].forEachIndexed { i, preset ->
-            val lit = EasingCatalog.matches(preset.easing, easing.copy(prefixes = emptyList())) ||
-                (easing.type != "cubicBezier" && preset.easing.type == easing.type)
+            val lit = highlighted[i]
             val press = remember { MutableInteractionSource() }
             val name = stringResource(if (family == 0) CurveNames[i] else preset.label)
             Box(
@@ -319,8 +331,7 @@ private fun Presets(state: EditorState, easing: Easing, family: Int, modifier: M
                     .pressShape(press, TileShape).then(if (lit) Modifier.background(PresetTile) else Modifier),
                 Alignment.Center,
             ) {
-                val icon = if (preset.easing.type == "linear") Easing("cubicBezier", listOf(0.25f, 0.25f, 0.75f, 0.75f)) else preset.easing
-                CurveThumb(icon, if (lit) Am.Accent else Am.OnDark)
+                CurveThumb(icons[i], if (lit) Am.Accent else Am.OnDark)
                 HoldName(name)
             }
         }
@@ -329,6 +340,7 @@ private fun Presets(state: EditorState, easing: Easing, family: Int, modifier: M
 
 private val CurveNames = listOf(R.string.easing_linear, R.string.easing_ease_in, R.string.easing_ease_out, R.string.easing_ease_in_out)
 private val FamilyNames = listOf(R.string.easing_family_curves, R.string.easing_family_bounce, R.string.easing_family_steps)
+private val FamilyIcons = List(3) { i -> EasingCatalog.families[i].let { it[if (i == 0) 3 else 0] }.easing }
 
 @Composable
 private fun Families(state: EditorState, family: Int, modifier: Modifier) {
@@ -353,7 +365,7 @@ private fun Families(state: EditorState, family: Int, modifier: Modifier) {
                     .pressShape(press, TileShape).then(if (chosen) Modifier.background(PanelDark) else Modifier),
                 Alignment.Center,
             ) {
-                val icon = EasingCatalog.families[i].let { it[if (i == 0) 3 else 0] }.easing
+                val icon = FamilyIcons[i]
                 CurveThumb(icon, if (chosen) Am.Accent else Am.OnDark)
                 HoldName(name)
             }

@@ -52,6 +52,7 @@ import app.absentmotion.platform.versionName
 import app.absentmotion.ui.theme.Am
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -85,7 +86,10 @@ internal object Updates {
     fun atStart(context: Context, settings: AppSettings) {
         if (checkedAtStart) return
         checkedAtStart = true
-        check(context, settings, manual = false)
+        scope.launch {
+            delay(4_000)
+            check(context, settings, manual = false)
+        }
     }
 
     fun hush() {

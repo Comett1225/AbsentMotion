@@ -341,8 +341,8 @@ internal fun judgePicture(width: Int, height: Int, gif: GifFacts?, expect: Pictu
 suspend fun verifyPicture(context: Context, uri: Uri, expect: PictureExpectation): Verification = withContext(Dispatchers.IO) {
     val start = SystemClock.elapsedRealtime()
     try {
-        val size = decodedSize(context, uri)
         val gif = if (expect.animated) context.contentResolver.openInputStream(uri)?.use(::gifFacts) else null
+        val size = if (gif != null) Size(gif.width, gif.height) else decodedSize(context, uri)
         val problems = if (size == null) listOf(txt(R.string.export_verify_picture)) else judgePicture(size.width, size.height, gif, expect)
         Verification(problems, gif?.durationUs ?: 0, size != null, null, SystemClock.elapsedRealtime() - start)
     } catch (e: Exception) {

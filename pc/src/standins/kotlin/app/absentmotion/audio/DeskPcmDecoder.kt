@@ -100,7 +100,7 @@ internal class PcmDecoder(context: Context, uri: String) : PcmSource {
     override fun close() = stop()
 
     private companion object {
-        const val CHUNK_FRAMES = 1024
+        const val CHUNK_FRAMES = 4096
         const val PREROLL_US = 500_000L
     }
 }

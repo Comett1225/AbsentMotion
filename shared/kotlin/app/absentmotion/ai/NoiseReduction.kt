@@ -21,6 +21,28 @@ import kotlin.math.roundToLong
 
 internal fun wetShare(blend: Double, amount: Double): Double = blend * (1 - (10.0.pow(-2 * amount.coerceIn(0.0, 1.0)) - 0.01) / 0.99)
 
+private class PcmWriter(private val out: DataOutputStream) {
+    private val bytes = ByteBuffer.allocate(PCM_BLOCK * 4).order(ByteOrder.BIG_ENDIAN)
+    private val values = bytes.asFloatBuffer()
+    private val block = FloatArray(PCM_BLOCK)
+    private var count = 0
+
+    fun put(value: Float) {
+        block[count++] = value
+        if (count == block.size) flush()
+    }
+
+    fun flush() {
+        if (count == 0) return
+        values.clear()
+        values.put(block, 0, count)
+        out.write(bytes.array(), 0, count * 4)
+        count = 0
+    }
+}
+
+private const val PCM_BLOCK = 4096
+
 internal object NoiseReduction {
     init { app.absentmotion.platform.loadNoiseLibrary() }
     private external fun nativeCreate(): Long
@@ -53,7 +75,8 @@ internal object NoiseReduction {
             var frames = 0L
             var rumble: Rumble? = null
             PcmDecoder(context, uri).use { decoder ->
-                DataOutputStream(decoded.outputStream().buffered()).use { pcm ->
+                DataOutputStream(decoded.outputStream().buffered()).use { stream ->
+                    val pcm = PcmWriter(stream)
                     var reported = -1
                     while (true) {
                         coroutineContext.ensureActive()
@@ -68,26 +91,28 @@ internal object NoiseReduction {
                         val at = (chunk.ptsUs * rate + 500_000L) / 1_000_000L
                         val gap = at - frames
                         if (gap > 64 && gap <= rate * 600L) {
-                            for (i in 0 until gap) pcm.writeFloat(rumble?.next(0f) ?: 0f)
+                            for (i in 0 until gap) pcm.put(rumble?.next(0f) ?: 0f)
                             frames += gap
                         }
                         val skip = (frames - at).coerceIn(0L, chunk.frames.toLong()).toInt()
                         for (i in skip until chunk.frames) {
                             val sample = (chunk.pcm[2 * i].toInt() + chunk.pcm[2 * i + 1].toInt()) / 65536f
-                            pcm.writeFloat(rumble?.next(sample) ?: sample)
+                            pcm.put(rumble?.next(sample) ?: sample)
                         }
                         frames += chunk.frames - skip
                         check(frames * 2 <= 0xFFFFFFFFL - 36) { AppText.get(R.string.ai_recording_too_large) }
                         val percent = if (decoder.durationUs > 0) ((chunk.ptsUs * 30 / decoder.durationUs).toInt()).coerceIn(0, 30) else 0
                         if (percent != reported) { progress(percent / 100f, AppText.get(R.string.ai_decoding_audio)); reported = percent }
                     }
+                    pcm.flush()
                 }
             }
             check(frames > 0 && rate > 0) { AppText.get(R.string.ai_no_samples_decoded) }
             val noiseFrames = (frames.toDouble() * 48000 / rate).roundToLong().coerceAtLeast(1)
             val engine = engine(model)
             try {
-                DataOutputStream(cleaned.outputStream().buffered()).use { pcm ->
+                DataOutputStream(cleaned.outputStream().buffered()).use { stream ->
+                    val pcm = PcmWriter(stream)
                     var lag = engine.delay
                     var written = 0L
                     var reported = -1
@@ -95,7 +120,7 @@ internal object NoiseReduction {
                         val samples = engine.process(block)
                         if (lag > 0) { lag--; return }
                         val count = minOf(480L, noiseFrames - written).toInt()
-                        for (i in 0 until count) pcm.writeFloat(samples[i])
+                        for (i in 0 until count) pcm.put(samples[i])
                         written += count
                     }
                     resample(decoded, frames, rate, 48000, noiseFrames) { block, _, done ->
@@ -105,6 +130,7 @@ internal object NoiseReduction {
                     }
                     coroutineContext.ensureActive()
                     repeat(engine.delay) { denoise(FloatArray(480)) }
+                    pcm.flush()
                     check(written == noiseFrames)
                 }
             } finally { engine.close() }

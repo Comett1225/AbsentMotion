@@ -81,7 +81,10 @@ class ToolStore internal constructor(private val root: File, private val appVers
             .takeIf { toolKey(manifest) == folder.name }
     }.getOrNull()
 
-    fun find(key: String): InstalledTool? = list().firstOrNull { it.key == key }
+    fun find(key: String): InstalledTool? {
+        if (key.isEmpty() || key.startsWith(".") || key != File(key).name) return null
+        return File(root, key).takeIf { it.isDirectory }?.let(::load)?.takeIf { it.key == key }
+    }
 
     fun seen(): Map<String, Long> = runCatching {
         val json = JSONObject(seenFile.readText())

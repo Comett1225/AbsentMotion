@@ -375,10 +375,16 @@ fun EditorState.copySelected() {
 internal fun Scene.layersToCopy(ids: Set<Long>): List<Layer> {
     val outsideParents = layers.filter { it.id in ids }.mapNotNull { it.node["parent"]?.toLongOrNull() }.filter { it !in ids }.toSet()
     val list = unparentChildrenOf(outsideParents).layers
+    val previousBase = IntArray(list.size) { -1 }
+    var lastBase = -1
+    for (i in list.indices) {
+        previousBase[i] = lastBase
+        if (!list.isMask(i)) lastBase = i
+    }
     return list.indices.filter { list[it].id in ids }.map { i ->
         val layer = pinnedPath(list[i])
-        val base = (i - 1 downTo 0).firstOrNull { !list.isMask(it) }
-        if (layer.node["clippingMask"] == "true" && (base == null || list[base].id !in ids)) layer.copy(node = layer.node.with("clippingMask", null)) else layer
+        val base = previousBase[i]
+        if (layer.node["clippingMask"] == "true" && (base < 0 || list[base].id !in ids)) layer.copy(node = layer.node.with("clippingMask", null)) else layer
     }
 }
 
@@ -414,13 +420,26 @@ internal fun Scene.pastedCopies(layers: List<Layer>, from: Pair<Int, Int>?, time
     val placed = copies.filter { it.node["parent"] == null && it.kind != "audio" }
     if (placed.isEmpty()) return copies
     val (w, h) = from?.takeIf { it.first > 0 && it.second > 0 } ?: (width to height)
-    fun middle(values: List<Float>, size: Int) = values.map { it.coerceIn(0f, size.toFloat()) }.let { (it.min() + it.max()) / 2f }
-    val x = middle(placed.map { it.location[0] }, w)
-    val y = middle(placed.map { it.location[1] }, h)
+    var minX = Float.POSITIVE_INFINITY
+    var maxX = Float.NEGATIVE_INFINITY
+    var minY = Float.POSITIVE_INFINITY
+    var maxY = Float.NEGATIVE_INFINITY
+    for (layer in placed) {
+        val location = layer.location
+        val lx = location[0]
+        val ly = location[1]
+        minX = minOf(minX, lx)
+        maxX = maxOf(maxX, lx)
+        minY = minOf(minY, ly)
+        maxY = maxOf(maxY, ly)
+    }
+    fun middle(min: Float, max: Float, size: Int) = (min.coerceIn(0f, size.toFloat()) + max.coerceIn(0f, size.toFloat())) / 2f
+    val x = middle(minX, maxX, w)
+    val y = middle(minY, maxY, h)
     var dx = x * width / w - x
     var dy = y * height / h - y
-    val cx = (placed.minOf { it.location[0] } + placed.maxOf { it.location[0] }) / 2f + dx
-    val cy = (placed.minOf { it.location[1] } + placed.maxOf { it.location[1] }) / 2f + dy
+    val cx = (minX + maxX) / 2f + dx
+    val cy = (minY + maxY) / 2f + dy
     if (cx !in 0f..width.toFloat() || cy !in 0f..height.toFloat()) { dx += width / 2f - cx; dy += height / 2f - cy }
     if (dx == 0f && dy == 0f) return copies
     val ids = placed.mapTo(HashSet()) { it.id }

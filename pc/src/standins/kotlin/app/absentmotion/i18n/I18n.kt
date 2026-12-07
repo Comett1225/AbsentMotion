@@ -3,12 +3,9 @@ package app.absentmotion.i18n
 import android.content.Context
 import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
-import androidx.compose.material3.LocalTextStyle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.LayoutDirection
 import app.absentmotion.desk.Strings
 
@@ -123,6 +120,5 @@ fun Context.inAppLanguage(): Context = this
 @Composable
 fun Ltr(content: @Composable () -> Unit) = CompositionLocalProvider(
     LocalLayoutDirection provides LayoutDirection.Ltr,
-    LocalTextStyle provides LocalTextStyle.current.copy(textAlign = TextAlign.Left, textDirection = TextDirection.Content),
     content = content,
 )

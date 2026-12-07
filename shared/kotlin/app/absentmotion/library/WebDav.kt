@@ -24,7 +24,7 @@ internal object WebDav {
                 connection.setRequestProperty("Authorization", "Basic $token")
             }
             connection.setFixedLengthStreamingMode(file.length())
-            file.inputStream().use { input -> connection.outputStream.use { output -> input.copyTo(output) } }
+            file.inputStream().use { input -> connection.outputStream.use { output -> input.copyTo(output, 128 * 1024) } }
             val code = connection.responseCode
             if (code !in 200..299) {
                 val message = connection.errorStream?.bufferedReader()?.use { it.readText().take(300) }.orEmpty()

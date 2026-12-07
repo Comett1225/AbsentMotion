@@ -24,22 +24,33 @@ internal fun Yuv.luma(factor: Int): LumaFrame {
     val out = ByteArray(w * h)
     val area = factor * factor
     val row = IntArray(w)
-    for (j in 0 until h) {
-        row.fill(0)
-        for (dy in 0 until factor) {
-            val sy = minOf(height - 1, j * factor + dy) + top
-            val base = sy * yRow + left * yPixel
-            for (i in 0 until w) {
-                var sum = 0
-                var at = base + i * factor * yPixel
-                for (dx in 0 until factor) {
-                    sum += y.get(at).toInt() and 0xFF
-                    at += yPixel
-                }
-                row[i] += sum
-            }
+    val span = (left + w * factor - 1) * yPixel + 1
+    val line = ByteArray(span)
+    val source = y.duplicate()
+    if (factor == 1) {
+        for (j in 0 until h) {
+            source.position((minOf(height - 1, j) + top) * yRow)
+            source.get(line, 0, span)
+            for (i in 0 until w) out[j * w + i] = line[(left + i) * yPixel]
         }
-        for (i in 0 until w) out[j * w + i] = ((row[i] + area / 2) / area).toByte()
+    } else {
+        for (j in 0 until h) {
+            row.fill(0)
+            for (dy in 0 until factor) {
+                source.position((minOf(height - 1, j * factor + dy) + top) * yRow)
+                source.get(line, 0, span)
+                for (i in 0 until w) {
+                    var sum = 0
+                    var at = (left + i * factor) * yPixel
+                    for (dx in 0 until factor) {
+                        sum += line[at].toInt() and 0xFF
+                        at += yPixel
+                    }
+                    row[i] += sum
+                }
+            }
+            for (i in 0 until w) out[j * w + i] = ((row[i] + area / 2) / area).toByte()
+        }
     }
     return LumaFrame(w, h, out, factor, width, height)
 }

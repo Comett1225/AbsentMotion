@@ -445,7 +445,7 @@ class EditorState(
                 return
             }
         }
-        if (changed == before) return
+        if (changed.node === before.node) return
         if (liveRecording != null) {
             endGesture()
             edit(step, pivot, change)
@@ -658,7 +658,7 @@ internal class EditHistory(private val current: () -> Scene, private val show: (
 
     fun edit(key: Any?, next: Scene, @StringRes note: Int? = null) {
         val scene = current()
-        if (next == scene) return
+        if (next.node === scene.node) return
         if (key == null || key != lastEditKey) {
             undoStack.addLast(Entry(scene, note))
             droppedBeforeGesture = if (undoStack.size > MAX_UNDO) undoStack.removeFirst() else null

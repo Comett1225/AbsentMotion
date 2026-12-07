@@ -17,16 +17,21 @@ suspend fun runPhoneCheck(context: Context, engine: EngineThread?, progress: (Fl
     phoneCheckResult(DeviceCapabilities.of(context).runCheckNow(engine, progress), if (Build.VERSION.SDK_INT >= 31) Build.VERSION.MEDIA_PERFORMANCE_CLASS else 0)
 
 private const val RealTime1080p = 1080.0 * 1920 * 30
+private val CheckSides = intArrayOf(2160, 1440, 1080, 720)
 
 internal fun phoneCheckResult(report: DeviceReport, performanceClass: Int): PhoneCheckResult {
     val formats = Codec.entries.map { codec ->
-        val encoders = report.encodersFor(codec.mime)
-        fun fits(side: Int, hardware: Boolean): Boolean {
-            val long = (side * 16 / 9 + 1) and 1.inv()
-            return encoders.any { (it.hardware || !hardware) && (it.fits(side, long, 30) || it.fits(long, side, 30)) }
+        var best = 0
+        var hardwareBest = 0
+        for (encoder in report.encodersFor(codec.mime)) {
+            for (side in CheckSides) {
+                val long = (side * 16 / 9 + 1) and 1.inv()
+                if (!encoder.fits(side, long, 30) && !encoder.fits(long, side, 30)) continue
+                if (side > best) best = side
+                if (encoder.hardware && side > hardwareBest) hardwareBest = side
+            }
         }
-        val best = listOf(2160, 1440, 1080, 720).firstOrNull { fits(it, false) }
-        FormatSupport(codec.label, best ?: 0, best != null && fits(best, true))
+        FormatSupport(codec.label, best, best > 0 && hardwareBest >= best)
     }
     val measured = report.probe?.pixelsPerSecond
     val hardware = formats.filter { it.hardware }.maxOfOrNull { it.maxShortSide } ?: 0

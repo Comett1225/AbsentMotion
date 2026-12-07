@@ -63,6 +63,8 @@ import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -142,6 +144,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -183,6 +186,8 @@ import app.absentmotion.export.NotifyAsk
 import app.absentmotion.export.imageProblem
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import app.absentmotion.export.withSquare
 import app.absentmotion.export.square
 import kotlinx.coroutines.flow.first
@@ -476,7 +481,7 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
         thermal.start()
         onDispose { thermal.stop() }
     }
-    val heat by thermal.state.collectAsState()
+    val heat by thermal.state.map { it.level }.distinctUntilChanged().collectAsState(ThermalLevel.Normal)
     val times = remember { ExportTimes(context) }
     fun ratioKey(k: ExportKind, s: ExportSettings) = timeKey(k, s)?.takeUnless { k == ExportKind.Video && times.learns(s, scene, report?.probe) }
     val video = settings.getValue(ExportKind.Video)
@@ -488,12 +493,12 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
         val gmac = remember(scene, current.interpolationLevel, current.fps, videoSize) { AiSmooth.exportGmac(scene, current.interpolationLevel, current.fps, videoSize.first, videoSize.second) }
         if (gmac > 0) aiSmoothEstimate(gmac, current.interpolationLevel)?.let { (it.seconds * 1000).toLong() } ?: 0L else 0L
     } else 0L
-    val modelMs = remember(kind, current, report, heat.level, estimate, phase is Phase.Idle, gifSample, drawMs, sequenceMs, aiMs) {
+    val modelMs = remember(kind, current, report, heat, estimate, phase is Phase.Idle, gifSample, drawMs, sequenceMs, aiMs) {
         when (kind) {
-            ExportKind.Video -> times.estimateMs(current, scene, report?.probe, heat.level, report, drawMs?.takeUnless(Double::isNaN), aiMs)
+            ExportKind.Video -> times.estimateMs(current, scene, report?.probe, heat, report, drawMs?.takeUnless(Double::isNaN), aiMs)
                 ?: if (drawMs?.isNaN() == true) times.roughMs(current, scene) else null
-            ExportKind.Gif -> gifSample?.let { gifTimeMs(frameCount(scene, current.fps), it, times.estimateMs(current, scene, report?.probe, heat.level)) }
-            ExportKind.Sequence -> times.estimateMs(current, scene, report?.probe, heat.level, null, sequenceMs?.takeUnless(Double::isNaN))
+            ExportKind.Gif -> gifSample?.let { gifTimeMs(frameCount(scene, current.fps), it, times.estimateMs(current, scene, report?.probe, heat)) }
+            ExportKind.Sequence -> times.estimateMs(current, scene, report?.probe, heat, null, sequenceMs?.takeUnless(Double::isNaN))
                 ?: if (sequenceMs?.isNaN() == true) times.roughMs(current, scene) else null
             ExportKind.Package -> estimate.coerceAtLeast(0) / 100_000
             ExportKind.Audio -> scene.totalTime / if (current.audioFormat.lossless) 20L else 14L
@@ -831,7 +836,7 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
         scene, frame, fromProjectList, engine, if (framing) listOf(ExportKind.FrameAs) else kinds, kind, { if (it == ExportKind.FrameAs) { beforeFrame = kind; page = it }; kind = it }, hasAudio, settings, check, hasEncoder, bitrateFits, explain, { help = true }, exportName,
         warning, support is Support.SlowSoftwareOnly, better?.let { suggestionLabel(video, it) }, ::useBetter, { acknowledged = warning },
         free, estimate, timeMs, calculating, storage, blocked, asTemplate, { asTemplate = it }, { templateInfo = true }, { BundleFields(scene, engine, appSettings, community, preset, includeAddedEffects = includeAddedEffects, onIncludeAddedEffects = { includeAddedEffects = it }) { community = it } },
-        phase, heat.level, note, { (phase as? Phase.Running)?.job?.cancel() }, { phase = Phase.Idle }, { (phase as? Phase.Done)?.let { share(context, it) } }, ::start,
+        phase, heat, note, { (phase as? Phase.Running)?.job?.cancel() }, { phase = Phase.Idle }, { (phase as? Phase.Done)?.let { share(context, it) } }, ::start,
         if (framing) closeFrame else onClose, stringResource(if (preset != null) R.string.preset_share else if (framing) R.string.export_kind_frame_as else R.string.export_title),
         preset?.let { { modifier -> PresetStill(scene, engine, modifier) } },
     ) else Box(
@@ -904,7 +909,7 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
             val shown = lastPhase
             val background = animatedColor(if (shown is Phase.Done) Am.DoneBg else Scrim)
             Box(Modifier.fillMaxSize().presenceScrim(background).pointerInput(Unit) {}, contentAlignment = Alignment.Center) {
-                if (shown is Phase.Running) RunningPanel(shown, heat.level, note) { shown.job.cancel() }
+                if (shown is Phase.Running) RunningPanel(shown, heat, note) { shown.job.cancel() }
                 else if (shown is Phase.Done) DoneScreen(shown.kind, shown.result, { phase = Phase.Idle }, staged = shown.staged != null, saving = saving, saved = shown.saved, onSave = { saveStaged(shown) }) { share(context, shown) }
             }
         }
@@ -1056,17 +1061,22 @@ private fun ScrollArea(modifier: Modifier, fade: Color, padding: PaddingValues, 
 
 @Composable
 private fun TemplateToggle(checked: Boolean, onChange: (Boolean) -> Unit, onInfo: () -> Unit) {
-    Row(Modifier.fillMaxWidth().background(Am.Card).height(52.dp).padding(horizontal = 15.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        Modifier.fillMaxWidth().background(Am.Card).height(52.dp)
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onChange).padding(horizontal = 15.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.also_keep_a_copy_as_a), Modifier.weight(1f, fill = false), color = Navy, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(11.sp, 16.sp))
-            Box(Modifier.size(36.dp).clickable(onClick = onInfo), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(48.dp).clickable(onClick = onInfo), contentAlignment = Alignment.Center) {
                 Icon(ExportIcons.Info, stringResource(R.string.export_info), Modifier.size(20.dp), tint = Am.HomeDim)
                 HoldName(stringResource(R.string.export_info))
             }
         }
         Switch(
-            checked, onChange,
+            checked, null,
+            Modifier.clearAndSetSemantics {},
             colors = SwitchDefaults.colors(
                 checkedThumbColor = Am.HomeAccent, checkedTrackColor = Am.HomeAccent.copy(alpha = 0.5f), checkedBorderColor = Color.Transparent,
                 uncheckedThumbColor = Am.Thumb, uncheckedTrackColor = Am.SwitchOff, uncheckedBorderColor = Color.Transparent,
@@ -1100,8 +1110,13 @@ private fun OptionCard(
 ) {
     Column(modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(Am.Card)) {
         Row(Modifier.fillMaxWidth().height(70.dp), verticalAlignment = Alignment.CenterVertically) {
-            Row(Modifier.weight(1f).fillMaxSize().clickable(onClick = onSelect).alpha(if (enabled) 1f else Dimmed), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.width(60.dp), contentAlignment = Alignment.Center) { Radio(selected) }
+            Row(
+                Modifier.weight(1f).fillMaxSize()
+                    .selectable(selected = selected, role = Role.RadioButton, onClick = onSelect)
+                    .alpha(if (enabled) 1f else Dimmed),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(Modifier.width(60.dp).clearAndSetSemantics {}, contentAlignment = Alignment.Center) { Radio(selected) }
                 Box(Modifier.size(22.dp), contentAlignment = Alignment.Center) {
                     if (icon != null) Icon(icon, null, Modifier.size(22.dp), tint = Navy) else GifBadge()
                 }
@@ -1110,7 +1125,7 @@ private fun OptionCard(
                     if (note != null) Text(note, color = NoteGrey, fontSize = 12.sp, lineHeight = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
-            Box(Modifier.width(38.dp).fillMaxSize().then(if (right != null) Modifier.clickable(onClick = onRight) else Modifier), contentAlignment = Alignment.Center) {
+            Box(Modifier.width(48.dp).fillMaxSize().then(if (right != null) Modifier.clickable(role = Role.Button, onClick = onRight) else Modifier), contentAlignment = Alignment.Center) {
                 if (right != null) {
                     Icon(right, stringResource(if (right == ExportIcons.Info) R.string.export_info else R.string.settings), Modifier.size(24.dp).alpha(if (enabled || right == ExportIcons.Info) 1f else Dimmed), tint = Am.HomeDim)
                     HoldName(stringResource(if (right == ExportIcons.Info) R.string.export_info else R.string.settings))

@@ -320,7 +320,7 @@ private fun AddMoreTools(onClick: () -> Unit) {
     ) {
         Icon(HomeIcons.Plus, null, Modifier.size(22.dp), tint = Am.HomeAccent)
         Spacer(Modifier.width(10.dp))
-        Text(stringResource(R.string.tools_add_more), color = Am.HomeAccent, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.tools_add_more), color = Am.HomeInk, fontSize = 17.sp, fontWeight = FontWeight.Bold)
     }
 }
 
@@ -394,7 +394,7 @@ private fun ToolCard(
                 if (missing) Text(
                     if (engine is Engine.Getting) stringResource(R.string.tools_download_progress, engine.percent)
                     else stringResource(R.string.tools_download_addon, (downloader.downloadBytes / (1024f * 1024f)).roundToInt()),
-                    Modifier.matchParentSize(), color = Am.Accent, fontSize = 15.sp, lineHeight = 20.sp,
+                    Modifier.matchParentSize(), color = Am.Navy, fontSize = 15.sp, lineHeight = 20.sp,
                     fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
             }

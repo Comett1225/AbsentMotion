@@ -44,6 +44,8 @@ internal class PcmDecoder(private val context: Context, private val uri: String)
     private var channels = 2
     private var float = false
     private var mix: FloatArray? = null
+    private var shortScratch = ShortArray(0)
+    private var floatScratch = FloatArray(0)
 
     override val durationUs: Long
 
@@ -154,38 +156,75 @@ internal class PcmDecoder(private val context: Context, private val uri: String)
         if (chunk.pcm.size < frames * 2) chunk.pcm = ShortArray(frames * 2)
         val out = chunk.pcm
         val gains = mix
+        val count = frames * channels
         if (gains != null) {
-            val floats = if (float) buffer.asFloatBuffer() else null
-            val shorts = buffer.asShortBuffer()
-            for (f in 0 until frames) {
-                var l = 0f
-                var r = 0f
-                for (c in 0 until channels) {
-                    val i = f * channels + c
-                    val v = if (floats != null) floats.get(i) * 32767f else shorts.get(i).toFloat()
-                    l += gains[2 * c] * v
-                    r += gains[2 * c + 1] * v
+            if (float) {
+                if (floatScratch.size < count) floatScratch = FloatArray(count)
+                val src = floatScratch
+                buffer.asFloatBuffer().get(src, 0, count)
+                for (f in 0 until frames) {
+                    var l = 0f
+                    var r = 0f
+                    for (c in 0 until channels) {
+                        val v = src[f * channels + c] * 32767f
+                        l += gains[2 * c] * v
+                        r += gains[2 * c + 1] * v
+                    }
+                    out[2 * f] = l.toInt().coerceIn(-32768, 32767).toShort()
+                    out[2 * f + 1] = r.toInt().coerceIn(-32768, 32767).toShort()
                 }
-                out[2 * f] = l.toInt().coerceIn(-32768, 32767).toShort()
-                out[2 * f + 1] = r.toInt().coerceIn(-32768, 32767).toShort()
+            } else {
+                if (shortScratch.size < count) shortScratch = ShortArray(count)
+                val src = shortScratch
+                buffer.asShortBuffer().get(src, 0, count)
+                for (f in 0 until frames) {
+                    var l = 0f
+                    var r = 0f
+                    for (c in 0 until channels) {
+                        val v = src[f * channels + c].toFloat()
+                        l += gains[2 * c] * v
+                        r += gains[2 * c + 1] * v
+                    }
+                    out[2 * f] = l.toInt().coerceIn(-32768, 32767).toShort()
+                    out[2 * f + 1] = r.toInt().coerceIn(-32768, 32767).toShort()
+                }
             }
         } else if (float) {
-            val src = buffer.asFloatBuffer()
-            for (f in 0 until frames) {
-                val l = src.get(f * channels)
-                val r = if (channels > 1) src.get(f * channels + 1) else l
-                out[2 * f] = (l * 32767f).toInt().coerceIn(-32768, 32767).toShort()
-                out[2 * f + 1] = (r * 32767f).toInt().coerceIn(-32768, 32767).toShort()
+            if (floatScratch.size < count) floatScratch = FloatArray(count)
+            val src = floatScratch
+            buffer.asFloatBuffer().get(src, 0, count)
+            if (channels == 1) {
+                for (f in 0 until frames) {
+                    val s = (src[f] * 32767f).toInt().coerceIn(-32768, 32767).toShort()
+                    out[2 * f] = s
+                    out[2 * f + 1] = s
+                }
+            } else {
+                for (f in 0 until frames) {
+                    out[2 * f] = (src[f * channels] * 32767f).toInt().coerceIn(-32768, 32767).toShort()
+                    out[2 * f + 1] = (src[f * channels + 1] * 32767f).toInt().coerceIn(-32768, 32767).toShort()
+                }
             }
         } else {
             val src = buffer.asShortBuffer()
             if (channels == 2) {
                 src.get(out, 0, frames * 2)
             } else {
-                for (f in 0 until frames) {
-                    val l = src.get(f * channels)
-                    out[2 * f] = l
-                    out[2 * f + 1] = l
+                if (shortScratch.size < count) shortScratch = ShortArray(count)
+                val scratch = shortScratch
+                src.get(scratch, 0, count)
+                if (channels == 1) {
+                    for (f in 0 until frames) {
+                        val s = scratch[f]
+                        out[2 * f] = s
+                        out[2 * f + 1] = s
+                    }
+                } else {
+                    for (f in 0 until frames) {
+                        val s = scratch[f * channels]
+                        out[2 * f] = s
+                        out[2 * f + 1] = s
+                    }
                 }
             }
         }

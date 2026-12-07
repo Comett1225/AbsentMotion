@@ -68,14 +68,25 @@ struct Mesh {
     void quad(Vertex a, Vertex b, Vertex c, Vertex d) { add(a, b, c); add(a, c, d); }
     void draw(SkCanvas* canvas, SkImage* image, depth::Pass* pass) {
         if (triangles.empty()) return;
-        std::stable_sort(triangles.begin(), triangles.end(), [](const Tri& a, const Tri& b) { return a.z > b.z; });
+        struct Run { float z; uint32_t first, count; };
+        static thread_local std::vector<Run> runs;
+        runs.clear();
+        size_t first = 0;
+        for (size_t i = 1; i <= triangles.size(); i++) {
+            if (i == triangles.size() || triangles[i].z != triangles[first].z) {
+                runs.push_back({triangles[first].z, (uint32_t)first, (uint32_t)(i - first)});
+                first = i;
+            }
+        }
+        std::stable_sort(runs.begin(), runs.end(), [](const Run& a, const Run& b) { return a.z > b.z; });
         if (pass) {
             SkPaint paint;
             paint.setColor(SK_ColorWHITE);
             paint.setAntiAlias(true);
             if (textured && image) paint.setShader(image->makeShader(SkTileMode::kClamp, SkTileMode::kClamp, SkSamplingOptions(SkFilterMode::kLinear)));
             const int source = pass->add(canvas->getTotalMatrix(), pass->styled(paint));
-            for (const Tri& t : triangles) {
+            for (const Run& r : runs) for (uint32_t i = 0; i < r.count; i++) {
+                const Tri& t = triangles[r.first + i];
                 const float depths[3] = {lens ? t.zs[0] : pass->at(t.zs[0]), lens ? t.zs[1] : pass->at(t.zs[1]), lens ? t.zs[2] : pass->at(t.zs[2])};
                 pass->triangle(source, t.p.data(), textured ? t.uv.data() : nullptr, t.color.data(), lens ? t.z : pass->at(t.z), depths);
             }
@@ -84,10 +95,13 @@ struct Mesh {
         SkVertices::Builder builder(SkVertices::kTriangles_VertexMode, (int)triangles.size() * 3, 0,
                                     SkVertices::kHasColors_BuilderFlag | (textured ? SkVertices::kHasTexCoords_BuilderFlag : 0));
         int i = 0;
-        for (const Tri& t : triangles) for (int k = 0; k < 3; k++, i++) {
-            builder.positions()[i] = t.p[k];
-            builder.colors()[i] = t.color[k];
-            if (textured) builder.texCoords()[i] = t.uv[k];
+        for (const Run& r : runs) for (uint32_t j = 0; j < r.count; j++) {
+            const Tri& t = triangles[r.first + j];
+            for (int k = 0; k < 3; k++, i++) {
+                builder.positions()[i] = t.p[k];
+                builder.colors()[i] = t.color[k];
+                if (textured) builder.texCoords()[i] = t.uv[k];
+            }
         }
         SkPaint paint;
         paint.setColor(SK_ColorWHITE);
@@ -298,7 +312,13 @@ void Draw(SkCanvas* canvas, const std::string& id, const SkRect& area, const SkM
     const bool textured = id == "absent.fracture3d";
     const float perspective = textured ? 0.5f : std::clamp(value("perspective", 0, 0.5f), 0.0f, 1.0f);
     const float distance = std::max(1.0f, std::min(area.width(), area.height()) * 0.5f * (2 + 40 * std::pow(1.0f - perspective, 3.0f)));
-    Mesh mesh{{}, area.center(), distance, textured, view.tilted ? &view.lens : nullptr};
+    static thread_local Mesh mesh;
+    mesh.triangles.clear();
+    mesh.center = area.center();
+    mesh.distance = distance;
+    mesh.textured = textured;
+    mesh.lens = view.tilted ? &view.lens : nullptr;
+    mesh.depthKey = 0;
     if (textured) fracture(mesh, area, orientation, value, width, height, lights, view);
     else scatter(mesh, area, orientation, value, pixels, width, height, lights, view);
     mesh.draw(canvas, image, pass);

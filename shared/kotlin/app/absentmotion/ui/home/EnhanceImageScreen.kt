@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -85,7 +86,7 @@ internal fun EnhanceImageScreen(onClose: () -> Unit) {
     val download = if (missing > 0) stringResource(R.string.ai_download_once, formatBytes(missing)) else null
     val note = listOfNotNull(AiEnhance.imageCapText(options), estimate, download).joinToString("\n")
     val barNote = if (source != null && !fits) AiEnhance.imageCapText(options) else listOfNotNull(download, estimate).joinToString("\n")
-    val done = work.step as? ToolStep.Done
+    val done by remember { derivedStateOf { work.step as? ToolStep.Done } }
     fun enhance() {
         val media = picked ?: return
         val chosen = options
@@ -127,9 +128,10 @@ internal fun EnhanceImageScreen(onClose: () -> Unit) {
         Spacer(Modifier.height(20.dp))
         PickCard(picked, unreadable, !work.running, R.string.tools_enhance_pick) { picker.launch() }
         RiskDialog(risk, Am.Navy, Am.Warning, Am.Card) { risk = null; it?.proceed?.invoke() }
-        if (done != null && picked != null) {
+        val result = done
+        if (result != null && picked != null) {
             SectionTitle(stringResource(R.string.ai_compare))
-            EnhanceCompare(CompareImages(picked!!.uri.toString(), android.net.Uri.fromFile(done.result.file).toString(), picked!!.rotation, 0))
+            EnhanceCompare(CompareImages(picked!!.uri.toString(), android.net.Uri.fromFile(result.result.file).toString(), picked!!.rotation, 0))
         }
     }
 }

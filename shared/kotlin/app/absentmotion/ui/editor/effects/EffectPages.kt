@@ -3,9 +3,9 @@ package app.absentmotion.ui.editor.effects
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
@@ -30,6 +30,7 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import app.absentmotion.R
@@ -126,10 +127,10 @@ internal fun PageDots(fav: Boolean, rtl: Boolean, tick: (HapticFeedbackType) -> 
             } finally { held = false }
         }
     }) {
-        Box(Modifier.size(40.dp, 22.dp).clickable { latest(false) }, Alignment.CenterEnd) {
+        Box(Modifier.size(48.dp).selectable(selected = !fav, role = Role.Tab, onClick = { latest(false) }), Alignment.CenterEnd) {
             Icon(EffectIcons.Recent, stringResource(R.string.effectbrowser_recent), Modifier.size(12.dp), tint = if (!fav) Am.Accent else Am.OnDarkDim)
         }
-        Box(Modifier.size(40.dp, 22.dp).clickable { latest(true) }, Alignment.CenterStart) {
+        Box(Modifier.size(48.dp).selectable(selected = fav, role = Role.Tab, onClick = { latest(true) }), Alignment.CenterStart) {
             Icon(PanelIcons.Star, stringResource(R.string.effectbrowser_favorite), Modifier.size(12.dp), tint = if (fav) Am.Accent else Am.OnDarkDim)
         }
     }

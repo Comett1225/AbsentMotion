@@ -151,7 +151,7 @@ class FontLibrary(context: Context) {
         val wanted = FontName.parse(name)
         if (wanted.source != "googlefonts") return null
         val key = familyKey(wanted.family)
-        val here = if (Build.VERSION.SDK_INT >= 33) java.util.Locale.getDefault() else java.util.Locale.forLanguageTag(app.absentmotion.i18n.currentLanguage(context).tag)
+        val here = java.util.Locale.forLanguageTag(app.absentmotion.i18n.currentLanguage(context).tag)
         if (systemFamilies.size > 64) systemFamilies.clear()
         return systemFamilies.getOrPut("$key/${here.toLanguageTag()}") {
             systemFiles[key].orEmpty().flatMap { file ->

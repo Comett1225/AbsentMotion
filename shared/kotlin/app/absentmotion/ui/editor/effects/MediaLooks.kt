@@ -22,12 +22,13 @@ internal fun knownLook(media: MediaFill): MediaLook? = looks[lookKey(media)]
 
 internal suspend fun mediaLookOf(context: Context, media: MediaFill): MediaLook {
     looks[lookKey(media)]?.let { return it }
-    val image = try {
+    val named = screenFromName(media.uri)
+    val image = if (named != null) null else try {
         if (media.video) videoFrameSample(context, media.uri, media.inTime * 1000L + 300_000L)
         else withContext(Dispatchers.IO) { smallPicture(context, media.uri) }
     } catch (e: CancellationException) { throw e } catch (_: Exception) { null }
     val seen = image?.let { val pixels = IntArray(it.width * it.height); it.readPixels(pixels); mediaLook(pixels, it.width, it.height) } ?: MediaLook()
-    val look = if (seen.screen == null) seen.copy(screen = screenFromName(media.uri)) else seen
+    val look = if (seen.screen == null) seen.copy(screen = named) else seen
     if (looks.size > 256) looks.clear()
     looks[lookKey(media)] = look
     return look

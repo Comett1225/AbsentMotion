@@ -186,10 +186,8 @@ private fun spread(alpha: ByteArray, width: Int, height: Int, inside: Boolean, d
 
 private fun level(v: Float): Byte = (v.coerceIn(0f, 1f) * 255 + 0.5f).toInt().toByte()
 
-private inline fun edgeMap(alpha: ByteArray, width: Int, height: Int, value: (Float) -> Float): ByteArray {
+private inline fun edgeMap(alpha: ByteArray, width: Int, height: Int, out: ByteArray, d: ByteArray, value: (Float) -> Float): ByteArray {
     val n = width * height
-    val out = ByteArray(n)
-    val d = ByteArray(n)
     spread(alpha, width, height, false, d)
     for (p in 0 until n) {
         val a = alpha[p].toInt() and 0xFF
@@ -201,7 +199,11 @@ private inline fun edgeMap(alpha: ByteArray, width: Int, height: Int, value: (Fl
     return out
 }
 
-internal fun encodeMatte(alpha: ByteArray, width: Int, height: Int): ByteArray = edgeMap(alpha, width, height, ::matteCode)
+internal fun encodeMatte(alpha: ByteArray, width: Int, height: Int): ByteArray =
+    encodeMatteInto(alpha, ByteArray(width * height), ByteArray(width * height), width, height)
+
+internal fun encodeMatteInto(alpha: ByteArray, out: ByteArray, scratch: ByteArray, width: Int, height: Int): ByteArray =
+    edgeMap(alpha, width, height, out, scratch, ::matteCode)
 
 private fun smoothstep(from: Float, to: Float, v: Float): Float {
     val x = ((v - from) / (to - from)).coerceIn(0f, 1f)
@@ -210,7 +212,7 @@ private fun smoothstep(from: Float, to: Float, v: Float): Float {
 
 internal fun bakeEdge(alpha: ByteArray, width: Int, height: Int, edge: MatteEdge, unit: Float): ByteArray {
     val (from, to) = edge.span(unit)
-    return edgeMap(alpha, width, height) { smoothstep(from, to, it) }
+    return edgeMap(alpha, width, height, ByteArray(width * height), ByteArray(width * height)) { smoothstep(from, to, it) }
 }
 
 internal fun pictureUnit(width: Int, height: Int): Float = (min(width, height) / 540f).coerceIn(1f, 5.5f)

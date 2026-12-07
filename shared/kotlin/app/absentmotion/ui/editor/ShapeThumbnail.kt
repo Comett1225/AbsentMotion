@@ -26,10 +26,13 @@ import kotlinx.coroutines.withContext
 
 @Composable
 fun ShapeThumbnail(def: ShapeDef, engine: EngineThread, modifier: Modifier = Modifier) {
-    val attrs = linkedMapOf("fillType" to def.fillType)
-    if (def.id.isNotEmpty()) attrs["s"] = def.id
-    if (def.outline.isNotEmpty()) attrs["outlineShape"] = def.outline
-    ShapeIcon(XmlNode("shape", attrs, def.children), Am.Caption.toArgb(), def.name, engine, modifier)
+    val shape = remember(def) {
+        val attrs = linkedMapOf("fillType" to def.fillType)
+        if (def.id.isNotEmpty()) attrs["s"] = def.id
+        if (def.outline.isNotEmpty()) attrs["outlineShape"] = def.outline
+        XmlNode("shape", attrs, def.children)
+    }
+    ShapeIcon(shape, Am.Caption.toArgb(), def.name, engine, modifier)
 }
 
 @Composable
@@ -39,18 +42,16 @@ fun LayerThumbnail(layer: Layer, engine: EngineThread, modifier: Modifier = Modi
     if (layer.kind == "model") { androidx.compose.material3.Icon(PanelIcons.TabTilt, layer.label, modifier, tint = Am.OnDark.copy(alpha = 0.8f)); return }
     if (layer.kind == "camera") { androidx.compose.material3.Icon(PanelIcons.Camera, layer.label, modifier, tint = Am.OnDark.copy(alpha = 0.8f)); return }
     if (layer.kind == "light") { androidx.compose.material3.Icon(PanelIcons.Brightness, layer.label, modifier, tint = Am.OnDark.copy(alpha = 0.8f)); return }
-    ShapeIcon(iconShape(layer), layer.fillColor or 0xFF000000.toInt(), layer.label, engine, modifier)
+    val identity = ShapeIdentity(layer.id, layer.node)
+    val shape = remember(identity) { iconShape(layer) }
+    val color = remember(identity, layer.t) { layer.fillColor or 0xFF000000.toInt() }
+    ShapeIcon(shape, color, layer.label, engine, modifier)
 }
 
-private val iconShapes = HashMap<Long, Pair<XmlNode, XmlNode>>()
+private val iconAttrs = setOf("s", "outlineShape", "fillType", "fillImage", "fillVideo", "mediaFillMode", "mediaCrop", "id", "size", "font", "wrapWidth", "align")
 
-private fun iconShape(layer: Layer): XmlNode {
-    val cached = synchronized(iconShapes) { iconShapes[layer.id] }
-    if (cached != null && cached.first === layer.node) return cached.second
-    val shape = XmlNode(layer.kind, layer.node.attrs.filterKeys { it in setOf("s", "outlineShape", "fillType", "fillImage", "fillVideo", "mediaFillMode", "mediaCrop", "id", "size", "font", "wrapWidth", "align") }, layer.node.children.filter { it.name != "transform" && it.name != "fillColor" })
-    synchronized(iconShapes) { if (iconShapes.size >= 256) iconShapes.clear(); iconShapes[layer.id] = layer.node to shape }
-    return shape
-}
+private fun iconShape(layer: Layer): XmlNode =
+    XmlNode(layer.kind, layer.node.attrs.filterKeys { it in iconAttrs }, layer.node.children.filter { it.name != "transform" && it.name != "fillColor" })
 
 @Composable
 private fun ShapeIcon(shape: XmlNode, color: Int, description: String, engine: EngineThread, modifier: Modifier) {
@@ -58,15 +59,23 @@ private fun ShapeIcon(shape: XmlNode, color: Int, description: String, engine: E
     picture?.let { Image(it, contentDescription = description, modifier = modifier) } ?: Box(modifier)
 }
 
-internal data class IconKey(val shape: XmlNode, val color: Int, val sources: String?, val text: String)
+internal class ShapeIdentity(val layerId: Long, val node: XmlNode) {
+    override fun equals(other: Any?) = other is ShapeIdentity && layerId == other.layerId && node === other.node
+    override fun hashCode() = 31 * layerId.hashCode() + System.identityHashCode(node)
+}
+
+internal data class IconKey(val identity: ShapeIdentity, val color: Int, val sources: String?, val text: String)
+
+private val IconKey.shapeId: String? get() = identity.node["id"]
 
 @Composable
 private fun rememberShapePicture(shape: XmlNode, color: Int, engine: EngineThread): ImageBitmap? {
     val installed by engine.sources.collectAsState()
     val fonts by remember(engine) { engine.fonts?.revision ?: MutableStateFlow(0L) }.collectAsState()
-    val uris = remember(shape) { shape.imageUris() }
-    val text = remember(shape) { shape.hasText() }
-    val key = IconKey(shape, color, sourceIdentity(uris, installed), if (text) engine.textIdentity(fonts) else "")
+    val identity = ShapeIdentity(shape["id"]?.toLongOrNull() ?: 0L, shape)
+    val uris = remember(identity) { shape.imageUris() }
+    val text = remember(identity) { shape.hasText() }
+    val key = IconKey(identity, color, sourceIdentity(uris, installed), if (text) engine.textIdentity(fonts) else "")
     val seed = remember(key) { key.takeIf { it.sources != null && engine.sourcesChecked }?.let { icons[it] } }
     val shown by produceState<Stamped<IconKey, ImageBitmap>?>(null, key) {
         if (seed != null) return@produceState
@@ -80,7 +89,7 @@ private fun rememberShapePicture(shape: XmlNode, color: Int, engine: EngineThrea
         if (bitmap != null && key.sources != null && after == key) icons[key] = bitmap
         value = Stamped(key, bitmap)
     }
-    return seed ?: shown.of(key) ?: shown?.takeIf { key.shape["id"] != null && it.key.shape["id"] == key.shape["id"] }?.value
+    return seed ?: shown.of(key) ?: shown?.takeIf { key.shapeId != null && it.key.shapeId == key.shapeId }?.value
 }
 
 internal fun XmlNode.hasText(): Boolean = name == "text" || children.any { it.hasText() }
@@ -94,9 +103,11 @@ internal fun mediaStripPicture(layer: Layer, scene: Scene, engine: EngineThread,
     val record = scene.media(fill.uri)
     val w = record?.width?.takeIf { it > 0 } ?: 1
     val h = record?.height?.takeIf { it > 0 } ?: 1
-    val shape = XmlNode("shape", mapOf("id" to "${layer.id}", "s" to ".rect", "fillType" to "media",
-        "fillImage" to fill.uri, "mediaFillMode" to "stretch"),
-        listOf(XmlNode("property", mapOf("name" to "size", "type" to "vec2", "value" to "${w / 2f},${h / 2f}"))))
+    val shape = remember(layer.id, fill.uri, w, h) {
+        XmlNode("shape", mapOf("id" to "${layer.id}", "s" to ".rect", "fillType" to "media",
+            "fillImage" to fill.uri, "mediaFillMode" to "stretch"),
+            listOf(XmlNode("property", mapOf("name" to "size", "type" to "vec2", "value" to "${w / 2f},${h / 2f}"))))
+    }
     val bitmap = rememberShapePicture(shape, 0, engine) ?: return null
     val turned = record?.orientation == 90 || record?.orientation == 270
     val width = if (turned) h else w

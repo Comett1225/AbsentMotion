@@ -304,11 +304,23 @@ internal fun rememberFileBitmap(file: File?, key: Any?): ImageBitmap? {
 }
 
 internal fun decodeThumbnail(file: File, limit: Int = 512): ImageBitmap? = try {
-    val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
-    BitmapFactory.decodeFile(file.path, bounds)
-    if (bounds.outWidth <= 0 || bounds.outHeight <= 0) null
-    else BitmapFactory.decodeFile(file.path, android.graphics.BitmapFactory.Options().apply { inSampleSize = app.absentmotion.media.pictureSample(maxOf(bounds.outWidth, bounds.outHeight), limit) })?.asImageBitmap()
-} catch (_: Exception) { null } catch (_: OutOfMemoryError) { null }
+    val full = BitmapFactory.decodeFile(file.path)
+    if (full == null) null
+    else {
+        val sample = app.absentmotion.media.pictureSample(maxOf(full.width, full.height), limit)
+        if (sample <= 1) full.asImageBitmap()
+        else {
+            full.recycle()
+            BitmapFactory.decodeFile(file.path, android.graphics.BitmapFactory.Options().apply { inSampleSize = sample })?.asImageBitmap()
+        }
+    }
+} catch (_: Exception) { null } catch (_: OutOfMemoryError) {
+    runCatching {
+        val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(file.path, bounds)
+        BitmapFactory.decodeFile(file.path, android.graphics.BitmapFactory.Options().apply { inSampleSize = app.absentmotion.media.pictureSample(maxOf(bounds.outWidth, bounds.outHeight), limit) })?.asImageBitmap()
+    }.getOrNull()
+}
 
 @Composable
 private fun RenameDialog(title: String, onDone: (String) -> Unit, onDismiss: () -> Unit) {

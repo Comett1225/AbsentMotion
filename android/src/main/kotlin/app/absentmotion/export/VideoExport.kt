@@ -136,6 +136,8 @@ internal fun openVideoEncoder(s: ExportSettings, width: Int, height: Int, hot: B
 
 private data class OpenedEncoder(val codec: MediaCodec, val width: Int, val height: Int)
 
+private data class Candidate(val info: MediaCodecInfo, val caps: MediaCodecInfo.CodecCapabilities, val width: Int, val height: Int)
+
 private object CodecCatalog {
     val infos: Array<MediaCodecInfo> by lazy { MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos }
     private val capabilities = java.util.concurrent.ConcurrentHashMap<String, MediaCodecInfo.CodecCapabilities>()
@@ -146,12 +148,13 @@ private object CodecCatalog {
         }
 }
 
-private fun MediaCodecInfo.encodeSize(mime: String, width: Int, height: Int, pad540p: Boolean): Pair<Int, Int>? {
-    val caps = CodecCatalog.capabilities(this, mime)?.videoCapabilities ?: return null
-    if (caps.isSizeSupported(width, height)) return width to height
+private fun MediaCodecInfo.encodeSize(mime: String, width: Int, height: Int, pad540p: Boolean): Candidate? {
+    val caps = CodecCatalog.capabilities(this, mime) ?: return null
+    val video = caps.videoCapabilities ?: return null
+    if (video.isSizeSupported(width, height)) return Candidate(this, caps, width, height)
     if (!pad540p || mime != Codec.H264.mime || minOf(width, height) != 540) return null
-    val (w, h) = alignedAvc540p(width, height, caps.widthAlignment, caps.heightAlignment)
-    return (w to h).takeIf { caps.isSizeSupported(w, h) }
+    val (w, h) = alignedAvc540p(width, height, video.widthAlignment, video.heightAlignment)
+    return Candidate(this, caps, w, h).takeIf { video.isSizeSupported(w, h) }
 }
 
 internal fun <T> encoderOrder(candidates: List<T>, bad: (T) -> Boolean, hardware: (T) -> Boolean, exact: (T) -> Boolean): List<T> =
@@ -162,19 +165,19 @@ private fun openVideoEncoder(
 ): OpenedEncoder {
     val mime = s.codec.mime
     val all = CodecCatalog.infos.filter { it.isEncoder && !it.alias && mime in it.supportedTypes }
-    val requested = width to height
-    val infos = encoderOrder(all.mapNotNull { info -> info.encodeSize(mime, width, height, pad540p)?.let { info to it } }
-        .ifEmpty { all.map { it to requested } }, { EncoderTrouble.isBad(it.first.name) }, { it.first.hardware }, { it.second == requested })
+    val candidates = all.mapNotNull { info -> info.encodeSize(mime, width, height, pad540p) }
+        .ifEmpty { all.mapNotNull { info -> CodecCatalog.capabilities(info, mime)?.let { Candidate(info, it, width, height) } } }
+    val infos = encoderOrder(candidates,
+        { EncoderTrouble.isBad(it.info.name) }, { it.info.hardware }, { it.width == width && it.height == height })
     if (infos.isEmpty()) throw ExportError(txt(R.string.export_error_cannot_encode, s.codec.label, "${width}x$height"))
     var last: Throwable? = null
-    for ((info, size) in infos) {
-        val (w, h) = size
+    for (candidate in infos) {
+        val (info, caps, w, h) = candidate
         if (ExportDebug.refuseHardware && info.hardware) continue
-        val caps = CodecCatalog.capabilities(info, mime) ?: continue
         val video = caps.videoCapabilities ?: continue
         val rated = runCatching { video.getSupportedFrameRatesFor(w, h).upper }.getOrDefault(0.0)
         val key = "${info.name} ${w}x$h ${s.fps}"
-        val high = mime == MediaFormat.MIMETYPE_VIDEO_AVC && !highRefused(key) && caps.profileLevels.any { it.profile == MediaCodecInfo.CodecProfileLevel.AVCProfileHigh }
+        val level = if (mime == MediaFormat.MIMETYPE_VIDEO_AVC && !highRefused(key)) avcHighLevel(caps, w, h, s.fps) else null
         val codec = try { MediaCodec.createByCodecName(info.name) } catch (e: Exception) {
             last = e
             Log.w("AMExport", "cannot create ${info.name}", e)
@@ -183,12 +186,12 @@ private fun openVideoEncoder(
         var highFailed = false
         val rate = encoderBitrate(bitrate ?: videoBitrate(width, height, s), video.bitrateRange.let { it.lower..it.upper })
         val mode = bitrateMode(bitrate == null && s.bitrate > 0) { caps.encoderCapabilities?.isBitrateModeSupported(it) == true }
-        for (bestEffort in if (hot || rated < 2.0 * s.fps) listOf(true, false) else listOf(false, true)) for (profile in if (high) listOf(true, false) else listOf(false)) for (picked in listOf(mode, null).distinct()) {
+        for (bestEffort in if (hot || rated < 2.0 * s.fps) listOf(true, false) else listOf(false, true)) for (profile in if (level != null) listOf(true, false) else listOf(false)) for (picked in listOf(mode, null).distinct()) {
             try {
-                codec.configure(encoderFormat(info, s, w, h, profile, bestEffort, hot, rate, picked), null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+                codec.configure(encoderFormat(info, s, w, h, profile, level.takeIf { profile }, bestEffort, hot, rate, picked), null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
                 Log.i("AMExport", "encoding with ${info.name}${if (profile) " (High)" else ""}${if (bestEffort) " at best effort" else ""} at $rate bps, mode ${picked ?: "default"}; rated for ${rated.toInt()} fps at ${w}x$h")
                 if (highFailed && !profile) HighRefused[key] = System.nanoTime() + EncoderBadNs
-                if (!info.hardware && infos.any { it.first.hardware }) note(txt(R.string.export_note_software))
+                if (!info.hardware && infos.any { it.info.hardware }) note(txt(R.string.export_note_software))
                 EncoderTrouble.last = info.name
                 EncoderTrouble.good(info.name)
                 return OpenedEncoder(codec, w, h)
@@ -213,8 +216,37 @@ internal fun bitrateMode(exact: Boolean, supported: (Int) -> Boolean): Int? = wh
     else -> null
 }
 
+private fun avcHighLevel(caps: MediaCodecInfo.CodecCapabilities, width: Int, height: Int, fps: Int): Int? {
+    val mbs = ((width + 15) / 16) * ((height + 15) / 16)
+    val rate = mbs.toLong() * fps
+    return caps.profileLevels.asSequence()
+        .filter { it.profile == MediaCodecInfo.CodecProfileLevel.AVCProfileHigh && avcLevelCovers(it.level, mbs, rate) }
+        .maxByOrNull { it.level }?.level
+}
+
+private fun avcLevelCovers(level: Int, mbs: Int, rate: Long): Boolean = when (level) {
+    MediaCodecInfo.CodecProfileLevel.AVCLevel1, MediaCodecInfo.CodecProfileLevel.AVCLevel1b -> mbs <= 99 && rate <= 1_485L
+    MediaCodecInfo.CodecProfileLevel.AVCLevel11 -> mbs <= 396 && rate <= 3_000L
+    MediaCodecInfo.CodecProfileLevel.AVCLevel12 -> mbs <= 396 && rate <= 6_000L
+    MediaCodecInfo.CodecProfileLevel.AVCLevel13, MediaCodecInfo.CodecProfileLevel.AVCLevel2 -> mbs <= 396 && rate <= 11_880L
+    MediaCodecInfo.CodecProfileLevel.AVCLevel21 -> mbs <= 792 && rate <= 19_800L
+    MediaCodecInfo.CodecProfileLevel.AVCLevel22 -> mbs <= 1_620 && rate <= 20_250L
+    MediaCodecInfo.CodecProfileLevel.AVCLevel3 -> mbs <= 1_620 && rate <= 40_500L
+    MediaCodecInfo.CodecProfileLevel.AVCLevel31 -> mbs <= 3_600 && rate <= 108_000L
+    MediaCodecInfo.CodecProfileLevel.AVCLevel32 -> mbs <= 5_120 && rate <= 216_000L
+    MediaCodecInfo.CodecProfileLevel.AVCLevel4, MediaCodecInfo.CodecProfileLevel.AVCLevel41 -> mbs <= 8_192 && rate <= 245_760L
+    MediaCodecInfo.CodecProfileLevel.AVCLevel42 -> mbs <= 8_704 && rate <= 522_240L
+    MediaCodecInfo.CodecProfileLevel.AVCLevel5 -> mbs <= 22_080 && rate <= 589_824L
+    MediaCodecInfo.CodecProfileLevel.AVCLevel51 -> mbs <= 36_864 && rate <= 983_040L
+    MediaCodecInfo.CodecProfileLevel.AVCLevel52 -> mbs <= 36_864 && rate <= 2_073_600L
+    MediaCodecInfo.CodecProfileLevel.AVCLevel6 -> mbs <= 139_264 && rate <= 4_177_920L
+    MediaCodecInfo.CodecProfileLevel.AVCLevel61 -> mbs <= 139_264 && rate <= 8_355_840L
+    MediaCodecInfo.CodecProfileLevel.AVCLevel62 -> mbs <= 139_264 && rate <= 16_711_680L
+    else -> false
+}
+
 private fun encoderFormat(info: MediaCodecInfo, s: ExportSettings, width: Int, height: Int,
-                          profile: Boolean, bestEffort: Boolean, hot: Boolean, bitrate: Int, mode: Int?) = MediaFormat.createVideoFormat(s.codec.mime, width, height).apply {
+                          profile: Boolean, level: Int?, bestEffort: Boolean, hot: Boolean, bitrate: Int, mode: Int?) = MediaFormat.createVideoFormat(s.codec.mime, width, height).apply {
     setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
     setInteger(MediaFormat.KEY_BIT_RATE, bitrate)
     if (mode != null) setInteger(MediaFormat.KEY_BITRATE_MODE, mode)
@@ -223,7 +255,10 @@ private fun encoderFormat(info: MediaCodecInfo, s: ExportSettings, width: Int, h
     setInteger(MediaFormat.KEY_COLOR_STANDARD, if (fixedBt601(info)) MediaFormat.COLOR_STANDARD_BT601_NTSC else MediaFormat.COLOR_STANDARD_BT709)
     setInteger(MediaFormat.KEY_COLOR_RANGE, MediaFormat.COLOR_RANGE_LIMITED)
     setInteger(MediaFormat.KEY_COLOR_TRANSFER, MediaFormat.COLOR_TRANSFER_SDR_VIDEO)
-    if (profile) setInteger(MediaFormat.KEY_PROFILE, MediaCodecInfo.CodecProfileLevel.AVCProfileHigh)
+    if (profile) {
+        setInteger(MediaFormat.KEY_PROFILE, MediaCodecInfo.CodecProfileLevel.AVCProfileHigh)
+        if (level != null) setInteger(MediaFormat.KEY_LEVEL, level)
+    }
     if (bestEffort) setInteger(MediaFormat.KEY_PRIORITY, 1)
     if (hot) setInteger(MediaFormat.KEY_OPERATING_RATE, s.fps)
 }

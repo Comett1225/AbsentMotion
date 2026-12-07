@@ -83,18 +83,30 @@ internal fun sizeRatio(records: List<Pair<Long, Long>>): Double {
 
 class ExportSizes(context: Context) {
     private val prefs = context.applicationContext.getSharedPreferences("export_sizes", Context.MODE_PRIVATE)
+    private val cachedRaw = HashMap<String, String>()
+    private val cachedRecords = HashMap<String, List<Pair<Long, Long>>>()
 
-    private fun records(key: String): List<Pair<Long, Long>> = runCatching {
-        val array = JSONArray(prefs.getString(key, "[]"))
-        (0 until array.length()).map { array.getJSONArray(it).let { p -> p.getLong(0) to p.getLong(1) } }
-    }.getOrDefault(emptyList())
+    @Synchronized private fun records(key: String): List<Pair<Long, Long>> {
+        val raw = prefs.getString(key, "[]") ?: "[]"
+        if (cachedRaw[key] == raw) return cachedRecords[key].orEmpty()
+        val parsed = runCatching {
+            val array = JSONArray(raw)
+            (0 until array.length()).map { array.getJSONArray(it).let { p -> p.getLong(0) to p.getLong(1) } }
+        }.getOrDefault(emptyList())
+        cachedRaw[key] = raw
+        cachedRecords[key] = parsed
+        return parsed
+    }
 
     fun ratio(key: String): Double = sizeRatio(records(key))
 
     @Synchronized fun record(key: String, estimated: Long, actual: Long) {
         if (estimated <= 0 || actual <= 0) return
         val kept = (records(key) + (estimated to actual)).takeLast(10)
-        prefs.edit().putString(key, JSONArray().apply { kept.forEach { put(JSONArray().put(it.first).put(it.second)) } }.toString()).apply()
+        val raw = JSONArray().apply { kept.forEach { put(JSONArray().put(it.first).put(it.second)) } }.toString()
+        prefs.edit().putString(key, raw).apply()
+        cachedRaw[key] = raw
+        cachedRecords[key] = kept
     }
 
     companion object {
@@ -218,13 +230,23 @@ internal fun recordsFromJson(array: JSONArray): List<ExportRecord> = (0 until ar
 class ExportTimes(context: Context) {
     private val app = context.applicationContext
     private val prefs = app.getSharedPreferences("export_history", Context.MODE_PRIVATE)
+    private var cachedRaw: String? = null
+    private var cachedRecords: List<ExportRecord> = emptyList()
 
-    fun history(): List<ExportRecord> =
-        prefs.getString("records", null)?.let { runCatching { recordsFromJson(JSONArray(it)) }.getOrNull() }.orEmpty()
+    @Synchronized fun history(): List<ExportRecord> {
+        val raw = prefs.getString("records", null)
+        if (raw == cachedRaw) return cachedRecords
+        cachedRaw = raw
+        cachedRecords = raw?.let { runCatching { recordsFromJson(JSONArray(it)) }.getOrNull() }.orEmpty()
+        return cachedRecords
+    }
 
     @Synchronized fun record(record: ExportRecord) {
         val kept = (history() + record).takeLast(40)
-        prefs.edit().putString("records", recordsToJson(kept).toString()).apply()
+        val raw = recordsToJson(kept).toString()
+        prefs.edit().putString("records", raw).apply()
+        cachedRaw = raw
+        cachedRecords = kept
     }
 
     fun roughMs(s: ExportSettings, scene: Scene): Long {

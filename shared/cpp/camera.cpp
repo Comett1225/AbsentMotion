@@ -481,10 +481,13 @@ bool SeeLayers(const std::vector<Layer>& layers, int width, int height, bool top
     const View before = camera ? LayerView(layers, *camera, width, height, beforeMs, depthOrder) : now;
     const bool smears = camera && MotionBlurTune(*camera, camera->localTime(timeMs)) > 0;
 
-    std::vector<Layer> copies;
-    std::vector<float> depth;
-    std::vector<bool> dropped;
+    static thread_local std::vector<Layer> copies;
+    static thread_local std::vector<float> depth;
+    static thread_local std::vector<bool> dropped;
     static thread_local std::vector<bool> spatial;
+    copies.clear();
+    depth.clear();
+    dropped.clear();
     spatial.clear();
     copies.reserve(layers.size());
     for (const Layer& l : layers) {
@@ -516,11 +519,13 @@ bool SeeLayers(const std::vector<Layer>& layers, int width, int height, bool top
         if (depthOrder) spatial.push_back(Spatial(l, p, timeMs));
     }
 
-    std::vector<size_t> starts;
+    static thread_local std::vector<size_t> starts;
+    starts.clear();
     for (size_t i = 0; i < copies.size(); i++) {
         if (i == 0 || !copies[i].clippingMask) starts.push_back(i);
     }
-    std::vector<size_t> order(starts.size());
+    static thread_local std::vector<size_t> order;
+    order.resize(starts.size());
     std::iota(order.begin(), order.end(), 0);
     const auto farther = [&](size_t a, size_t b) { return depth[starts[a]] > depth[starts[b]]; };
     const auto mark = [&](size_t k, int run) {

@@ -58,6 +58,7 @@ internal fun DrawScope.drawAudioBar(outline: Path, wave: Path, layer: Layer, lef
         drawLine(AudioWave.copy(alpha = 0.6f), Offset(from, centre), Offset(to, centre), 1.dp.toPx())
         val peaks = layer.node["src"]?.let { Waveforms.peaks(it) } ?: return@clipPath
         val timing = timingOf(layer)
+        val originItem = timing.originItem()
         val loopFrom = layer.loopStart?.toDouble()
         val inMs = loopFrom ?: layer.node["inTime"]?.finiteDouble() ?: 0.0
         val outMs = layer.node["outTime"]?.finiteDouble() ?: Double.MAX_VALUE
@@ -67,9 +68,9 @@ internal fun DrawScope.drawAudioBar(outline: Path, wave: Path, layer: Layer, lef
         wave.rewind()
         var columns = 0
         var x = left + column * kotlin.math.floor((from - left) / column)
-        var raw = timing.mediaMs((x - left) / pxPerMs.toDouble())
+        var raw = timing.mediaMs(originItem, (x - left) / pxPerMs.toDouble())
         while (x < to) {
-            val nextRaw = timing.mediaMs((x + column - left) / pxPerMs.toDouble())
+            val nextRaw = timing.mediaMs(originItem, (x + column - left) / pxPerMs.toDouble())
             val a = span?.let { inMs + ((raw - inMs) % it + it) % it } ?: raw
             val b = a + nextRaw - raw
             if (a >= inMs && a < outMs) {

@@ -59,6 +59,10 @@ class Recovery(private val dir: File) {
 
 internal const val StaleTempMs = 24 * 60 * 60 * 1000L
 internal const val ImportMarker = "importing.part"
+private const val CacheKeepMs = 30L * 24 * 60 * 60 * 1000
+private const val CommunityCacheBytes = 128L shl 20
+private const val PresetCacheBytes = 64L shl 20
+private const val HttpCacheBytes = 128L shl 20
 
 private val TempTargets = setOf(
     "xml", "mp4", "mov", "m4v", "mkv", "webm", "avi", "png", "jpg", "jpeg", "webp", "gif", "svg",
@@ -73,6 +77,30 @@ private fun appTemp(name: String): Boolean {
         else -> return false
     }
     return base.substringAfterLast('.', "").lowercase(java.util.Locale.ROOT) in TempTargets
+}
+
+private fun sweepCache(dir: File, limit: Long, now: Long): Int {
+    if (!dir.isDirectory) return 0
+    val files = dir.walkTopDown().filter { it.isFile }.toList()
+    var removed = 0
+    var total = 0L
+    for (file in files) {
+        if (now - file.lastModified() > CacheKeepMs) {
+            if (file.delete()) removed++ else total += file.length()
+        } else total += file.length()
+    }
+    if (total > limit) {
+        for (file in files.filter { it.exists() }.sortedBy { it.lastModified() }) {
+            if (total <= limit) break
+            val size = file.length()
+            if (file.delete()) {
+                total -= size
+                removed++
+            }
+        }
+    }
+    dir.walkTopDown().sortedByDescending { it.path.length }.filter { it.isDirectory && it != dir }.forEach { it.delete() }
+    return removed
 }
 
 internal fun sweepStaleTemps(files: File, cache: File, now: Long = System.currentTimeMillis()): Int {
@@ -93,6 +121,10 @@ internal fun sweepStaleTemps(files: File, cache: File, now: Long = System.curren
     }
     File(files, "restore-staging").takeIf { it.exists() && old(it) }?.let { if (it.deleteRecursively()) removed++ }
     cache.listFiles { f -> f.isFile && (f.name.startsWith("ai-") || f.name.startsWith("probe-")) && old(f) }.orEmpty().forEach { if (it.delete()) removed++ }
+    for ((name, limit) in mapOf("community/thumbs" to CommunityCacheBytes, "presets" to PresetCacheBytes, "http" to HttpCacheBytes)) {
+        removed += sweepCache(File(cache, name), limit, now)
+    }
+    File(cache, "downloader-work").takeIf { it.isDirectory && old(it) }?.let { if (it.deleteRecursively()) removed++ }
     runCatching { cache.mkdirs(); stamp.writeText(now.toString()) }
     return removed
 }

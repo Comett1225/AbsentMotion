@@ -84,6 +84,9 @@ object Themes {
 object Accents {
     val Presets: List<Int> = listOf(0xFF3B82F6.toInt(), 0xFF22A861.toInt(), 0xFF9B6BFF.toInt(), 0xFFE8508F.toInt())
     private val Dark = Color(0xFF17181B)
+    private val White = Color.White
+    private val DarkLuminance = Dark.luminance()
+    private val WhiteLuminance = White.luminance()
 
     fun contrast(a: Color, b: Color): Float {
         val x = a.luminance()
@@ -91,7 +94,12 @@ object Accents {
         return (maxOf(x, y) + 0.05f) / (minOf(x, y) + 0.05f)
     }
 
-    fun on(colour: Color): Color = if (contrast(colour, Dark) >= contrast(colour, Color.White)) Dark else Color.White
+    private fun contrast(a: Float, b: Float): Float = (maxOf(a, b) + 0.05f) / (minOf(a, b) + 0.05f)
+
+    fun on(colour: Color): Color {
+        val l = colour.luminance()
+        return if (contrast(l, DarkLuminance) >= contrast(l, WhiteLuminance)) Dark else White
+    }
 
     private fun hueAndSaturation(c: Color): Pair<Float, Float> {
         val max = maxOf(c.red, c.green, c.blue)
@@ -118,10 +126,13 @@ object Accents {
     fun apply(palette: Palette, accent: Int?): Palette {
         if (accent == null) return palette
         val c = Color(accent).copy(alpha = 1f)
+        val (h, s) = hueAndSaturation(c)
         return palette.copy(
             Accent = c, HomeAccent = c, OnAccent = on(c),
-            AccentLit = shade(c, palette.AccentLit), AccentGlow = shade(c, palette.AccentGlow), AccentDeep = shade(c, palette.AccentDeep),
-            OnNavyAccent = shade(c, palette.OnNavyAccent),
+            AccentLit = Color.hsl(h, s, lightness(palette.AccentLit), palette.AccentLit.alpha),
+            AccentGlow = Color.hsl(h, s, lightness(palette.AccentGlow), palette.AccentGlow.alpha),
+            AccentDeep = Color.hsl(h, s, lightness(palette.AccentDeep), palette.AccentDeep.alpha),
+            OnNavyAccent = Color.hsl(h, s, lightness(palette.OnNavyAccent), palette.OnNavyAccent.alpha),
         )
     }
 }

@@ -27,7 +27,9 @@ class MediaAccess private constructor(private val filesDir: File?, private val o
         if (filesDir == null) return true
         return when (uri.substringBefore(':', "").lowercase()) {
             "content" -> uri.startsWith("content://", ignoreCase = true) && uri.substring("content://".length).substringBefore('/').isNotEmpty()
-            "file" -> base?.let { inMediaFolder(it, uri) } == true || owns.any { inside(it, uri) } || userFiles && base?.let { !inside(it, uri) } == true
+            "file" -> canonical(uri)?.let { path ->
+                base?.let { inMediaFolder(it, path) } == true || owns.any { inside(it, path) } || userFiles && base?.let { !inside(it, path) } == true
+            } == true
             else -> false
         }
     }
@@ -52,15 +54,15 @@ class MediaAccess private constructor(private val filesDir: File?, private val o
 
         fun forApp(context: Context): MediaAccess = forPhone(context.filesDir)
 
-        private fun inside(dir: Path, uri: String): Boolean = try {
-            val path = File(URI(uri)).canonicalFile.toPath()
-            path.startsWith(dir) && path != dir
+        private fun canonical(uri: String): Path? = try {
+            File(URI(uri)).canonicalFile.toPath()
         } catch (e: Exception) {
-            false
+            null
         }
 
-        private fun inMediaFolder(base: Path, uri: String): Boolean = try {
-            val path = File(URI(uri)).canonicalFile.toPath()
+        private fun inside(dir: Path, path: Path): Boolean = path.startsWith(dir) && path != dir
+
+        private fun inMediaFolder(base: Path, path: Path): Boolean = try {
             val inside = if (path.startsWith(base) && path != base) base.relativize(path) else null
             when (inside?.getName(0)?.toString()) {
                 "media" -> inside.nameCount > 1

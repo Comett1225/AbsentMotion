@@ -48,6 +48,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.pluralStringResource
@@ -485,13 +486,31 @@ private fun factsText(): String = when {
     else -> formatBytes(DeviceSend.size) + "  ·  " + pluralStringResource(R.plurals.send_pictures, DeviceSend.pictures, DeviceSend.pictures)
 }
 
+private val homeThumbCache = object : android.util.LruCache<String, ImageBitmap>((if (PlatformFeatures.desktop) 32 else 16) * 1024 * 1024) {
+    override fun sizeOf(key: String, value: ImageBitmap): Int = value.width * value.height * 4
+}
+
+@Composable
+internal fun rememberHomeThumb(file: File?, stamp: Long?, limit: Int): ImageBitmap? {
+    val key = file?.let { "${it.absolutePath}:${stamp ?: it.lastModified()}:$limit" }
+    val bitmap by produceState(key?.let { homeThumbCache.get(it) }, key) {
+        if (key == null) return@produceState
+        homeThumbCache.get(key)?.let { value = it; return@produceState }
+        val source = file ?: return@produceState
+        val decoded = withContext(Dispatchers.IO) { decodeThumbnail(source, limit) }
+        if (decoded != null) homeThumbCache.put(key, decoded)
+        value = decoded
+    }
+    return bitmap
+}
+
 @Composable
 private fun ProjectLine(title: String, facts: String, thumb: File?, dark: Boolean = false) {
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(if (dark) Am.Field else Am.HomeBg).padding(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        val picture = rememberFileBitmap(thumb, thumb?.lastModified())
+        val picture = rememberHomeThumb(thumb, thumb?.lastModified(), 160)
         Box(Modifier.size(44.dp).clip(RoundedCornerShape(6.dp)).background(if (dark) Am.FieldHi else Am.HomeLine), Alignment.Center) {
             if (picture != null) Image(picture, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
             else Icon(HomeIcons.ProjectsTabOff, null, Modifier.size(20.dp), tint = if (dark) Am.OnDarkDim else Am.HomeMid)
@@ -789,7 +808,7 @@ private fun HelpDialog() {
 internal fun SendScreen(store: ProjectStore, initial: String? = null, onClose: () -> Unit) {
     val context = LocalContext.current
     val desk = PlatformFeatures.desktop
-    val projects by produceState(emptyList<ProjectInfo>(), DeviceSend.view) {
+    val projects by produceState(emptyList<ProjectInfo>(), store) {
         value = withContext(Dispatchers.IO) { store.list().filter { !it.isElement }.sortedByDescending { it.modified } }
     }
     var chosen by remember { mutableStateOf(initial) }
@@ -832,7 +851,7 @@ private fun SendRow(info: ProjectInfo, selected: Boolean, onClick: () -> Unit) {
             .background(if (selected) Am.Navy else Am.Card).clickable(role = Role.RadioButton, onClick = onClick).padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        val picture = rememberFileBitmap(info.thumbnail, info.modified)
+        val picture = rememberHomeThumb(info.thumbnail, info.modified, 160)
         Box(Modifier.size(44.dp).clip(RoundedCornerShape(6.dp)).background(Am.HomeLine), Alignment.Center) {
             if (picture != null) Image(picture, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
         }

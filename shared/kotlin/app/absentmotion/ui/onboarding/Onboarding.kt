@@ -329,7 +329,7 @@ private fun Results(result: PhoneCheckResult?, running: Boolean, progress: () ->
             progress, Modifier.fillMaxWidth().padding(bottom = 8.dp).alpha(if (running) 1f else 0f), color = Am.Navy, trackColor = Am.HomeLine,
         )
         Label(stringResource(R.string.onboarding_check_formats))
-        for (format in result?.formats ?: Codec.entries.map { FormatSupport(it.label, 0, false) }) {
+        for (format in result?.formats ?: UnknownFormats) {
             Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(format.name, Modifier.weight(1f), color = Am.HomeInk, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                 Text(
@@ -357,6 +357,8 @@ private fun Results(result: PhoneCheckResult?, running: Boolean, progress: () ->
     }
 }
 
+private val UnknownFormats = Codec.entries.map { FormatSupport(it.label, 0, false) }
+
 private const val UNKNOWN = "\u2013"
 
 @Composable
@@ -381,6 +383,7 @@ fun LanguageDialog(onClose: () -> Unit) {
 private fun LanguageList(top: AppLanguage, chosen: AppLanguage, modifier: Modifier, onPick: (AppLanguage) -> Unit) {
     val ui = LocalConfiguration.current.locales[0] ?: Locale.ENGLISH
     val order = remember(top) { AppLanguage.suggestedOrder(top) }
+    val rest = remember(order) { order.drop(1) }
     val columns = app.absentmotion.ui.adaptive.LocalAdaptiveSpace.current?.columns ?: 1
     if (columns > 1) {
         androidx.compose.foundation.lazy.grid.LazyVerticalGrid(
@@ -395,7 +398,7 @@ private fun LanguageList(top: AppLanguage, chosen: AppLanguage, modifier: Modifi
                     color = Am.HomeMid, fontSize = 13.sp, fontWeight = FontWeight.Medium,
                 )
             }
-            items(order.drop(1).size, key = { order.drop(1)[it].tag }) { i -> order.drop(1)[i].let { language -> LanguageRow(language, language == chosen, ui) { onPick(language) } } }
+            items(rest.size, key = { rest[it].tag }) { i -> rest[i].let { language -> LanguageRow(language, language == chosen, ui) { onPick(language) } } }
         }
         return
     }
@@ -411,7 +414,7 @@ private fun LanguageList(top: AppLanguage, chosen: AppLanguage, modifier: Modifi
                 color = Am.HomeMid, fontSize = 13.sp, fontWeight = FontWeight.Medium,
             )
         }
-        items(order.drop(1), key = { it.tag }) { language -> LanguageRow(language, language == chosen, ui) { onPick(language) } }
+        items(rest, key = { it.tag }) { language -> LanguageRow(language, language == chosen, ui) { onPick(language) } }
     }
 }
 

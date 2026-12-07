@@ -62,6 +62,24 @@ std::string Format(double v, int decimals, int separator) {
     return negative ? "-" + out : out;
 }
 
+void AppendUtf8(std::string& s, uint32_t c) {
+    if (c < 0x80) {
+        s += (char)c;
+    } else if (c < 0x800) {
+        s += (char)(0xC0 | (c >> 6));
+        s += (char)(0x80 | (c & 0x3F));
+    } else if (c < 0x10000) {
+        s += (char)(0xE0 | (c >> 12));
+        s += (char)(0x80 | ((c >> 6) & 0x3F));
+        s += (char)(0x80 | (c & 0x3F));
+    } else {
+        s += (char)(0xF0 | (c >> 18));
+        s += (char)(0x80 | ((c >> 12) & 0x3F));
+        s += (char)(0x80 | ((c >> 6) & 0x3F));
+        s += (char)(0x80 | (c & 0x3F));
+    }
+}
+
 }
 
 uint64_t Mix(uint64_t x) {
@@ -92,21 +110,7 @@ std::vector<uint32_t> CodePoints(const std::string& s, std::vector<int>* starts)
 
 std::string Utf8(uint32_t c) {
     std::string s;
-    if (c < 0x80) {
-        s += (char)c;
-    } else if (c < 0x800) {
-        s += (char)(0xC0 | (c >> 6));
-        s += (char)(0x80 | (c & 0x3F));
-    } else if (c < 0x10000) {
-        s += (char)(0xE0 | (c >> 12));
-        s += (char)(0x80 | ((c >> 6) & 0x3F));
-        s += (char)(0x80 | (c & 0x3F));
-    } else {
-        s += (char)(0xF0 | (c >> 18));
-        s += (char)(0x80 | ((c >> 12) & 0x3F));
-        s += (char)(0x80 | ((c >> 6) & 0x3F));
-        s += (char)(0x80 | (c & 0x3F));
-    }
+    AppendUtf8(s, c);
     return s;
 }
 
@@ -161,9 +165,11 @@ std::vector<int> Ranks(int count, int direction, uint64_t seed, int* steps) {
         for (int i = 0; i < count; i++) ranks[i] = (int)std::floor(std::fabs(i - (count - 1) * 0.5));
         *steps = *std::max_element(ranks.begin(), ranks.end()) + 1;
     } else if (direction == kRandom) {
+        std::vector<uint64_t> keys(count);
+        for (int i = 0; i < count; i++) keys[i] = Mix(seed ^ Mix((uint64_t)i + 1));
         std::vector<int> order(count);
         std::iota(order.begin(), order.end(), 0);
-        std::stable_sort(order.begin(), order.end(), [&](int a, int b) { return Mix(seed ^ Mix(a + 1)) < Mix(seed ^ Mix(b + 1)); });
+        std::stable_sort(order.begin(), order.end(), [&](int a, int b) { return keys[a] < keys[b]; });
         for (int k = 0; k < count; k++) ranks[order[k]] = k;
     }
     return ranks;
@@ -291,11 +297,14 @@ std::string Scramble(const std::string& text, float progress, int direction, uin
     static const char* const kSets[] = {"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz", "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
                                         "abcdefghijklmnopqrstuvwxyz", "0123456789",
                                         "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789", "!#$%&*+-=?@^~<>/|\\{}[]"};
-    std::vector<uint32_t> pool;
+    static const std::vector<uint32_t> kPools[] = {CodePoints(kSets[0]), CodePoints(kSets[1]), CodePoints(kSets[2]),
+                                                    CodePoints(kSets[3]), CodePoints(kSets[4]), CodePoints(kSets[5])};
+    const std::vector<uint32_t>* pool = &kPools[std::clamp(charset, 0, 5)];
+    std::vector<uint32_t> customPool;
     if (charset == kCustom) {
-        for (uint32_t c : CodePoints(custom)) if (!Space(c)) pool.push_back(c);
+        for (uint32_t c : CodePoints(custom)) if (!Space(c)) customPool.push_back(c);
+        if (!customPool.empty()) pool = &customPool;
     }
-    if (pool.empty()) pool = CodePoints(kSets[std::clamp(charset, 0, 5)]);
     const Segments seg = Split(text);
     std::vector<std::pair<int, int>> clusters;
     for (int b = 0; b < (int)text.size(); b++) {
@@ -311,16 +320,17 @@ std::string Scramble(const std::string& text, float progress, int direction, uin
     int steps = 0;
     const std::vector<int> ranks = Ranks(count, direction, seed, &steps);
     std::string out;
+    out.reserve(text.size());
     for (size_t k = 0; k < clusters.size(); k++) {
         const int e = eligible[k];
         const float selection = (float)(Mix(seed ^ Mix((uint64_t)k + 0xa37ull)) >> 40) / 16777216.0f;
         const float position = ((float)k + 0.5f) / std::max((float)clusters.size(), 1.0f);
         if (e < 0 || Reveal(progress, ranks[e], steps, 0) >= 1 || amount <= selection || position < start || position >= end) {
-            out += text.substr(clusters[k].first, clusters[k].second - clusters[k].first);
+            out.append(text, clusters[k].first, clusters[k].second - clusters[k].first);
             continue;
         }
         const uint64_t h = Mix(seed ^ Mix((uint64_t)k * 0x632be59bd9b4e019ull + 1) ^ Mix((uint64_t)tick + 0x51ed27ull));
-        out += Utf8(pool[h % pool.size()]);
+        AppendUtf8(out, (*pool)[h % pool->size()]);
     }
     return out;
 }

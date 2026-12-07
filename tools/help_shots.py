@@ -32,7 +32,7 @@ BOUNDS = re.compile(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]")
 IMAGE_LINE = re.compile(r"^!\[([^\]]*)\]\(img/([a-z0-9-]+)\.webp\)$")
 PERMISSIONS = ["READ_MEDIA_IMAGES", "READ_MEDIA_VIDEO", "READ_MEDIA_AUDIO", "CAMERA", "RECORD_AUDIO", "POST_NOTIFICATIONS"]
 STYLE = {
-    "tint": 0.5, "feather": 4, "outline": 6, "pad": 8, "radius": 20, "badge": 58, "scale": 2 / 3, "max_width": 720,
+    "tint": 0.5, "feather": 4, "outline": 6, "pad": 8, "radius": 20, "badge": 58, "scale": 2 / 3, "max_width": 640,
     "accent": [255, 143, 102], "ink": [23, 24, 27], "status_bar": 106, "bottom": 2337, "kb": 60, "budget_kb": 3000,
 }
 
@@ -455,7 +455,7 @@ def crop_box(shot, rects, badges, style):
 
 def encode(image, kb):
     chosen = None
-    for quality in range(92, 39, -4):
+    for quality in range(72, 39, -4):
         buffer = io.BytesIO()
         image.save(buffer, "WEBP", quality=quality, method=6)
         chosen = (buffer.getvalue(), quality)
@@ -466,8 +466,9 @@ def encode(image, kb):
 
 def finish(image, box, style, kb):
     cropped = image.crop(box)
-    width = min(style["max_width"], round(cropped.width * style["scale"]))
-    height = round(cropped.height * width / cropped.width)
+    scale = min(style["max_width"] / cropped.width, style["max_width"] / cropped.height, style["scale"])
+    width = round(cropped.width * scale)
+    height = round(cropped.height * scale)
     return encode(cropped.resize((width, height), Image.LANCZOS), kb)
 
 

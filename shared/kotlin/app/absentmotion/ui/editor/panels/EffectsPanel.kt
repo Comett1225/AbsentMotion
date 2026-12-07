@@ -99,6 +99,7 @@ internal fun EffectsPanel(state: EditorState, modifier: Modifier) {
     val index = state.effectIndex
     val instance = layer.effects.getOrNull(index)
     val definition = instance?.let { catalog.find(it["id"] ?: "") }
+    val byId = remember(catalog) { catalog.associateBy { it.id } }
     LaunchedEffect(instance == null) { if (instance == null && index >= 0) state.effectIndex = -1 }
     var active by remember(layer.id, index, definition?.id) { mutableStateOf(definition?.params?.firstOrNull { it.kind != "color" && it.kind != "switch" && it.kind != "choice" && it.kind != "text" && definition.shown(it, instance, layer.t) && EffectSections.isOpen(definition.key, it.section) }) }
     LaunchedEffect(definition) { active = definition?.params?.firstOrNull { it.id == active?.id } }
@@ -179,7 +180,7 @@ internal fun EffectsPanel(state: EditorState, modifier: Modifier) {
                 for (mark in marks) Box(Modifier.cardAway(cards, -1)) { AiMarkRow(state, mark) }
                 key(reorder.generation) {
                     effects.forEachIndexed { i, effect ->
-                        EffectListRow(state, reorder, i, effects.size, effect, catalog.find(effect["id"] ?: ""), cards) { from, to ->
+                        EffectListRow(state, reorder, i, effects.size, effect, byId[effect["id"] ?: ""], cards) { from, to ->
                             state.edit { it.update(id, state.sampleMs) { l -> l.moveEffect(from, to) } }
                         }
                     }
@@ -199,7 +200,7 @@ internal fun EffectsPanel(state: EditorState, modifier: Modifier) {
             if (current) kept[0] = instance
             val shown = kept[0]
             if (shown != null) {
-                val shownDefinition = if (current) definition else catalog.find(shown["id"] ?: "")
+                val shownDefinition = if (current) definition else byId[shown["id"] ?: ""]
                 Column(Modifier.fillMaxSize().padding(6.5.dp).cardBounds(cards, cardKey(at, shown)).clip(RowShape).background(Am.Field)) {
                     EffectHeader(state, at, shown, shownDefinition)
                     val settingsScroll = androidx.compose.foundation.rememberScrollState()

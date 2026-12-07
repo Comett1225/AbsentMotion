@@ -322,14 +322,14 @@ internal fun mixStreams(
     val dt = 1000.0 * speed / rate
     val waitUntil = System.nanoTime() + 4_000_000L
     for (clip in clips) {
-        stream(clip)?.let { clip.resolveDuration(it.durationUs) }
+        val source = stream(clip)
+        source?.let { clip.resolveDuration(it.durationUs) }
         val dst = rack.target(clip, out, frames)
         var rendered = false
         var next = 0
-        while (true) {
+        while (source != null) {
             val span = clip.span(t0, frames, dt, next) ?: break
             next = span.to
-            val source = stream(clip) ?: break
             if (!span.inMedia) { source.restart(); continue }
             if (source.mix(dst, span.from, span.to, span.pos, span.step, span.g0, span.g1, quality, span.clipMs0, dt, span.lengthMs, waitUntil, if (clip.keepPitch) 1000.0 / rate else 0.0)) rendered = true
         }

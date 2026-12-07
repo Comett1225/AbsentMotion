@@ -1,5 +1,7 @@
 package app.absentmotion.model
 
+private val SiblingRefAttrs = arrayOf("noiseId", "pathLayer")
+
 fun copyLayers(
     layers: List<Layer>, startTime: Int? = null, preserveOutsideParents: Boolean = false,
     move: (Layer, Int) -> Layer = { layer, start -> layer.movedTo(start) }, newId: () -> Long = Layer::newId,
@@ -11,14 +13,32 @@ fun copyLayers(
     }
     layers.forEach { collect(it.node) }
     fun remap(node: XmlNode): XmlNode {
-        var result = node
-        if (node.name in Scene.LAYER_TAGS) {
-            node["id"]?.toLongOrNull()?.let { result = result.with("id", ids[it]?.toString()) }
-            node["parent"]?.toLongOrNull()?.let { result = result.with("parent", ids[it]?.toString() ?: node["parent"].takeIf { preserveOutsideParents }) }
-            result = result.withSiblingRefs(ids::get)
+        var attrs: LinkedHashMap<String, String>? = null
+        fun change(name: String, value: String?) {
+            if (value == (attrs ?: node.attrs)[name]) return
+            val map = attrs ?: LinkedHashMap(node.attrs).also { attrs = it }
+            if (value == null) map.remove(name) else map[name] = value
         }
-        if (node.name == "valueLink") node["layer"]?.toLongOrNull()?.let { id -> ids[id]?.let { result = result.with("layer", "$it") } }
-        return result.copy(children = node.children.map(::remap))
+        if (node.name in Scene.LAYER_TAGS) {
+            node["id"]?.toLongOrNull()?.let { change("id", ids[it]?.toString()) }
+            node["parent"]?.toLongOrNull()?.let { change("parent", ids[it]?.toString() ?: node["parent"].takeIf { preserveOutsideParents }) }
+            for (name in SiblingRefAttrs) node[name]?.toLongOrNull()?.let(ids::get)?.let { change(name, it.toString()) }
+            for (slot in MotionSlot.entries) {
+                val record = MotionRecord.parse(node[slot.attr])?.takeIf { it.transition } ?: continue
+                ids[record.partner]?.let { change(slot.attr, record.copy(partner = it).toString()) }
+            }
+        }
+        if (node.name == "valueLink") node["layer"]?.toLongOrNull()?.let { id -> ids[id]?.let { change("layer", "$it") } }
+        val old = node.children
+        var kids: ArrayList<XmlNode>? = null
+        for (i in old.indices) {
+            val child = old[i]
+            val mapped = remap(child)
+            if (mapped !== child && kids == null) kids = ArrayList(old.subList(0, i))
+            kids?.add(mapped)
+        }
+        if (attrs == null && kids == null) return node
+        return node.copy(attrs = attrs ?: node.attrs, children = kids ?: old)
     }
     val shift = if (startTime == null || layers.isEmpty()) 0 else startTime - layers.minOf { it.startTime }
     return layers.map { move(Layer(remap(it.node)), it.startTime + shift) }

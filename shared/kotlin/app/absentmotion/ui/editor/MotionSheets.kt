@@ -78,6 +78,7 @@ import app.absentmotion.model.motion
 import app.absentmotion.model.parseColor
 import app.absentmotion.model.withAnimation
 import app.absentmotion.model.withTransition
+import android.content.Context
 import app.absentmotion.platform.sheetDialogProperties
 import app.absentmotion.ui.editor.panels.ThinSlider
 import app.absentmotion.ui.editor.panels.TypedValue
@@ -330,17 +331,29 @@ private class Pose(var dx: Float = 0f, var dy: Float = 0f, var scale: Float = 1f
 @Composable
 private fun rememberMotionPictures(): List<ImageBitmap> {
     val context = LocalContext.current
-    val pictures by produceState(emptyList<ImageBitmap>(), context) {
-        value = withContext(Dispatchers.IO) {
-            listOf("colorwheels", "huesaturation").mapNotNull { name ->
+    val pictures by produceState(MotionPictures.cached(), context) {
+        if (value.isEmpty()) value = withContext(Dispatchers.IO) { MotionPictures.get(context) }
+    }
+    return pictures
+}
+
+private object MotionPictures {
+    @Volatile private var pictures: List<ImageBitmap>? = null
+
+    fun cached(): List<ImageBitmap> = pictures.orEmpty()
+
+    fun get(context: Context): List<ImageBitmap> {
+        pictures?.let { return it }
+        synchronized(this) {
+            pictures?.let { return it }
+            return listOf("colorwheels", "huesaturation").mapNotNull { name ->
                 context.assets.open("effects/thumb/$name.webp").use { BitmapFactory.decodeStream(it) }?.let { source ->
                     val start = (source.width * 0.43f).roundToInt()
                     android.graphics.Bitmap.createBitmap(source, start, 0, source.width - start, source.height).asImageBitmap()
                 }
-            }
+            }.also { pictures = it }
         }
     }
-    return pictures
 }
 
 private fun Motion.pose(u: Float, inSide: Boolean, w: Float, h: Float): Pose {

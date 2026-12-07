@@ -26,16 +26,16 @@ internal object NativeFx {
 
     fun chain(spec: FxSpec, rate: Int): ClipFx? {
         if (!available) return null
-        val handle = nativeCreate(spec.kinds, rate, MAX_BLOCK)
+        val handle = nativeCreate(spec.kinds, spec.values, rate, MAX_BLOCK)
         return if (handle == 0L) null else NativeChain(spec.kinds.copyOf(), handle)
     }
 
     fun limiter(rate: Int): ClipFx? {
         val spec = FxSpec(intArrayOf(LIMITER), floatArrayOf(1f, 0f, 3f, CEILING_DB, 100f))
-        return chain(spec, rate)?.also { it.set(spec.values) }
+        return chain(spec, rate)
     }
 
-    @JvmStatic external fun nativeCreate(kinds: IntArray, rate: Int, maxBlock: Int): Long
+    @JvmStatic external fun nativeCreate(kinds: IntArray, values: FloatArray, rate: Int, maxBlock: Int): Long
     @JvmStatic external fun nativeSet(handle: Long, values: FloatArray): Boolean
     @JvmStatic external fun nativeProcess(handle: Long, data: FloatArray, frames: Int)
     @JvmStatic external fun nativeReset(handle: Long)
@@ -132,20 +132,26 @@ internal class FxRack(private val rate: Int, private val make: FxMaker = NativeF
         if (rendered) {
             slot.tail = tailFrames
             slot.quiet = 0
+            for (i in 0 until 2 * frames) out[i] += scratch[i]
         } else {
             val left = slot.tail
             var peak = 0f
+            var index = 0
             for (k in 0 until frames) {
                 val fade = if (left - k >= fadeFrames) 1f else ((left - k).toFloat() / fadeFrames).coerceAtLeast(0f)
-                scratch[2 * k] *= fade
-                scratch[2 * k + 1] *= fade
-                peak = maxOf(peak, abs(scratch[2 * k]), abs(scratch[2 * k + 1]))
+                val l = scratch[index] * fade
+                val r = scratch[index + 1] * fade
+                scratch[index] = l
+                scratch[index + 1] = r
+                peak = maxOf(peak, abs(l), abs(r))
+                out[index] += l
+                out[index + 1] += r
+                index += 2
             }
             slot.tail = left - frames
             slot.quiet = if (peak < QUIET_LEVEL) slot.quiet + frames else 0
             if (slot.quiet >= quietFrames) slot.tail = 0
         }
-        for (i in 0 until 2 * frames) out[i] += scratch[i]
     }
 
     fun sweep() {

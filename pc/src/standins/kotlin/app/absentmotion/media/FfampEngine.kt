@@ -319,7 +319,7 @@ class Stills(file: File, val maxSide: Int) : Closeable {
         val index = if (kotlin.math.abs(frames.seconds(key) - frames.seconds(wanted)) * 1000 <= nearMs) key else wanted
         if (!frames.read(index, data)) return null
         ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN).asIntBuffer().get(pixels)
-        return BufferedImage(width, height, BufferedImage.TYPE_INT_RGB).apply { setRGB(0, 0, width, height, pixels, 0, width) }
+        return BufferedImage(width, height, BufferedImage.TYPE_INT_RGB).apply { raster.setDataElements(0, 0, width, height, pixels) }
     }
 
     override fun close() { frames?.close() }

@@ -273,7 +273,7 @@ internal fun RenderPreviewNotes(state: EditorState, cachedPlaying: State<Boolean
 
 private const val STALE_NOTE_MS = 5_000L
 
-private data class PreparationRequest(val key: app.absentmotion.editor.CacheKey, val frame: Int, val eligible: Boolean, val fit: Float, val cell: Float)
+private data class PreparationRequest(val key: app.absentmotion.editor.CacheKey, val eligible: Boolean, val fit: Float, val cell: Float)
 
 @Composable
 private fun AutomaticPreview(state: EditorState) {
@@ -289,7 +289,7 @@ private fun AutomaticPreview(state: EditorState) {
             thermal.start()
             try {
                 snapshotFlow {
-                    PreparationRequest(PreviewCache.keyOf(state), state.frame,
+                    PreparationRequest(PreviewCache.keyOf(state),
                         !state.playing && !state.exportOpen && state.soloMode == 0 && !state.pixelMode && !state.gridMode && state.canvasZoom == 1f && state.canvasPan == Offset.Zero &&
                             state.drawing == null && state.panel != EditorPanel.EditText &&
                             (state.cameraMode || state.scene.layers.none { it.kind == "camera" }), PreviewCache.fit, PreviewCache.checkerCell)
@@ -297,14 +297,16 @@ private fun AutomaticPreview(state: EditorState) {
                     delay(100)
                     PreviewCache.follow(request.key)
                     if (!request.eligible) return@collectLatest
-                    delay(PreviewCache.idleMs - 100)
-                    while (!PreviewCache.idle()) delay(80)
-                    fun current() = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && PreviewCache.idle() && !thermal.hot &&
-                        !state.playing && !state.exportOpen && state.scene == request.key.scene && state.frame == request.frame &&
-                        state.settings.fullMotionBlur == request.key.accurateBlur && state.settings.androidEmoji == request.key.androidEmoji &&
-                        state.settings.previewQuality.divisor == request.key.divisor &&
-                        state.soloMode == 0 && !state.pixelMode && !state.gridMode && state.canvasZoom == 1f && state.canvasPan == Offset.Zero && state.drawing == null && state.panel != EditorPanel.EditText
-                    if (current()) PreviewCache.prepare(state, context, ::current)
+                    snapshotFlow { state.frame }.collectLatest { frame ->
+                        delay(PreviewCache.idleMs - 100)
+                        while (!PreviewCache.idle()) delay(80)
+                        fun current() = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && PreviewCache.idle() && !thermal.hot &&
+                            !state.playing && !state.exportOpen && state.scene == request.key.scene && state.frame == frame &&
+                            state.settings.fullMotionBlur == request.key.accurateBlur && state.settings.androidEmoji == request.key.androidEmoji &&
+                            state.settings.previewQuality.divisor == request.key.divisor &&
+                            state.soloMode == 0 && !state.pixelMode && !state.gridMode && state.canvasZoom == 1f && state.canvasPan == Offset.Zero && state.drawing == null && state.panel != EditorPanel.EditText
+                        if (current()) PreviewCache.prepare(state, context, ::current)
+                    }
                 }
             } finally { thermal.stop() }
         }

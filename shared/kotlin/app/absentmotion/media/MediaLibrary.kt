@@ -37,8 +37,10 @@ class MediaLibrary(context: Context, private val engine: EngineThread) {
     @Volatile var pinned: Scene? = null
 
     suspend fun update(scene: Scene) = lock.withLock {
-        val kept = listOfNotNull(scene, pinned)
-        val wanted = kept.flatMapTo(HashSet()) { it.node.imageUris() }
+        val pictures = scene.node.imageUris()
+        val meshes = scene.node.modelUris()
+        val extra = pinned?.takeIf { it !== scene }
+        val wanted = if (extra == null) pictures else pictures + extra.node.imageUris()
         for (uri in loaded.keys - wanted) {
             withContext(NonCancellable) {
                 engine.setPicture(uri, null)
@@ -46,22 +48,23 @@ class MediaLibrary(context: Context, private val engine: EngineThread) {
                 engine.publishSource(uri, null)
             }
         }
-        for (uri in models.keys - kept.flatMapTo(HashSet()) { it.node.modelUris() }) {
+        val wantedModels = if (extra == null) meshes else meshes + extra.node.modelUris()
+        for (uri in models.keys - wantedModels) {
             withContext(NonCancellable) {
                 engine.setModel(uri, null, List(models.getValue(uri).third) { null })
                 models.remove(uri)
             }
         }
-        prepareLocked(scene)
+        prepareLocked(scene, pictures, meshes)
     }
 
-    suspend fun prepare(scene: Scene) = lock.withLock { prepareLocked(scene) }
+    suspend fun prepare(scene: Scene) = lock.withLock { prepareLocked(scene, scene.node.imageUris(), scene.node.modelUris()) }
 
-    private suspend fun prepareLocked(scene: Scene) {
+    private suspend fun prepareLocked(scene: Scene, pictures: Set<String>, meshes: Set<String>) {
         val limit = pictureLimit(engine.maxPictureSize(), listOfNotNull(scene, pinned).maxOf { maxOf(it.width, it.height) })
         val generation = engine.generation to limit
         val alight = scene.fromAlight
-        loadPictures(scene.node.imageUris(), loaded,
+        loadPictures(pictures, loaded,
             { uri -> Triple(scene.media(uri) ?: loaded[uri]?.first, withContext(Dispatchers.IO) { fileVersion(resolver, Uri.parse(uri)) }?.let { if (alight) "$it#alight" else it }, generation) },
             { uri ->
                 withContext(Dispatchers.IO) { decodePicture(resolver, Uri.parse(uri), limit, alightColours = alight) }
@@ -69,9 +72,9 @@ class MediaLibrary(context: Context, private val engine: EngineThread) {
             },
             forget = { uri -> engine.setPicture(uri, null) },
         ) { uri, bitmap -> try { engine.setPicture(uri, bitmap) } finally { bitmap.recycle() } }
-        for (uri in scene.node.imageUris()) engine.publishSource(uri, pictureIdentity(loaded[uri]?.second, loaded[uri]?.third?.first, engine.instance))
+        for (uri in pictures) engine.publishSource(uri, pictureIdentity(loaded[uri]?.second, loaded[uri]?.third?.first, engine.instance))
         val budget = ModelDetail.budget.value
-        for (uri in scene.node.modelUris()) {
+        for (uri in meshes) {
             val version = withContext(Dispatchers.IO) { fileVersion(resolver, Uri.parse(modelSource(uri))) }
             if (models[uri]?.let { it.first == version && it.second == generation to budget } == true) continue
             val (mesh, textures) = withContext(Dispatchers.IO) { loadModel(resolver, uri, limit, budget) } ?: continue
@@ -146,8 +149,10 @@ internal fun modelFiles(resolver: ContentResolver, uri: String): Pair<ByteArray,
     val file = java.io.File(requireNotNull(parsed.path))
     require(file.length() <= MAX_MODEL_BYTES) { "the model file is too large" }
     val folder = file.parentFile!!.canonicalFile
+    val names = folder.list()?.toList().orEmpty()
+    val resolved = HashMap<String, java.io.File>()
     return file.readBytes() to { name ->
-        companionName(name, folder.list()?.toList().orEmpty())?.let { java.io.File(folder, it).canonicalFile }
+        companionName(name, names)?.let { resolved.getOrPut(it) { java.io.File(folder, it).canonicalFile } }
             ?.takeIf { it.parentFile == folder && it.isFile && it.length() <= MAX_MODEL_BYTES }?.readBytes()
     }
 }

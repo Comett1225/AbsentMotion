@@ -116,6 +116,7 @@ constexpr int kSpringHz = 120;
 constexpr float kSpringStep = 1.f / kSpringHz;
 constexpr double kSpringStepsPerMs = kSpringHz / 1000.0;
 constexpr int kMaxSpringSteps = 180 * kSpringHz;
+constexpr int kMaxSpringCatchUp = 240;
 using Matrix = std::array<float, 16>;
 
 void NormalizeRotation(Matrix& m, const Matrix& target) {
@@ -241,6 +242,22 @@ struct SpringState {
             if (historyIndex[b] >= 0) past(tick, (int)b) = worlds[b];
         }
     }
+
+    void settle(const ModelSkin& s, const Layer& l, int tick, float t) {
+        step = tick;
+        sampleTurns(l, t);
+        for (size_t b = 0; b < worlds.size(); b++) {
+            const SkM44 local = BoneLocal(s, b, turns[b]);
+            const int parent = s.parents[b];
+            worlds[b] = parent >= 0 ? worlds[(size_t)parent] * local : local;
+            const int spring = springIndex[b];
+            if (spring >= 0) {
+                worlds[b].getColMajor(springs[(size_t)spring].value.data());
+                springs[(size_t)spring].velocity = {};
+            }
+            if (historyIndex[b] >= 0) past(tick, (int)b) = worlds[b];
+        }
+    }
 };
 
 std::vector<SkM44> BoneWorlds(const std::shared_ptr<const ModelSkin>& skin, const Layer& l, float t, double timeMs, bool* moved) {
@@ -268,8 +285,12 @@ std::vector<SkM44> BoneWorlds(const std::shared_ptr<const ModelSkin>& skin, cons
 
     const int target = (int)tick;
     if (target < state.step) state.step = -1;
-    for (int step = state.step + 1; step <= target; step++)
-        state.advance(s, l, step, (float)(step / (kSpringStepsPerMs * length)));
+    if (target - state.step > kMaxSpringCatchUp) {
+        state.settle(s, l, target, t);
+    } else {
+        for (int step = state.step + 1; step <= target; step++)
+            state.advance(s, l, step, (float)(step / (kSpringStepsPerMs * length)));
+    }
     if (moved) *moved = true;
     std::vector<SkM44> pose = state.worlds;
     state.sampleTurns(l, t);
@@ -333,11 +354,16 @@ SkM44 Spin(const Layer& l, double timeMs) {
     return SkM44::Rotate({0, 1, 0}, -l.value("spin", 0, l.localTime(timeMs), 0) * seconds * kRadians);
 }
 
+SkM44 Body(const Placement& p, float size, const SkM44& spin) {
+    const float sx = p.scale.fX, sy = p.scale.fY;
+    return p.space * SkM44::Scale(sx, sy, std::sqrt(std::fabs(sx * sy))) * SkM44::Translate(-p.pivot.fX, -p.pivot.fY) * spin *
+           SkM44::Scale(size, size, size);
+}
+
 SkM44 Body(const Layer& l, const Placement& p, double timeMs) {
     const float size = l.value("size", 0, l.localTime(timeMs), 200);
-    const float sx = p.scale.fX, sy = p.scale.fY;
-    return p.space * SkM44::Scale(sx, sy, std::sqrt(std::fabs(sx * sy))) * SkM44::Translate(-p.pivot.fX, -p.pivot.fY) * Spin(l, timeMs) *
-           SkM44::Scale(size, size, size);
+    const SkM44 spin = Spin(l, timeMs);
+    return Body(p, size, spin);
 }
 
 }
@@ -397,15 +423,19 @@ void DrawModel(SkCanvas* canvas, const Layer& l, double timeMs, float alpha, con
     const float t = l.localTime(timeMs);
     const float size = l.value("size", 0, t, 200);
     const SkM44 spin = Spin(l, timeMs);
+    const SkM44 body = Body(p, size, spin);
     const float sx = p.scale.fX, sy = p.scale.fY;
-    const SkM44 full = canvas->getLocalToDevice() * Body(l, p, timeMs);
+    const SkM44 full = canvas->getLocalToDevice() * body;
     const float sz = std::sqrt(std::fabs(sx * sy));
     const SkM44 unscale = SkM44::Scale(sx != 0 ? 1 / sx : 0, sy != 0 ? 1 / sy : 0, sz != 0 ? 1 / sz : 0);
     const SkM44 turn = p.turn * unscale * spin;
-    const SkM44 worldTurn = SkM44::Rotate({0, 0, 1}, p.rotation * kRadians) * p.tilt * unscale * spin;
-    const SkM44 worldPlace = SkM44::Rotate({0, 0, 1}, p.rotation * kRadians) * p.tilt * SkM44::Scale(sx, sy, sz) *
-                             SkM44::Translate(-p.pivot.fX, -p.pivot.fY) * spin * SkM44::Scale(size, size, size);
     const LightSet lights = l.sight.layers ? SceneLights(*l.sight.layers, timeMs) : LightSet{};
+    SkM44 worldTurn, worldPlace;
+    if (lights.count) {
+        worldTurn = SkM44::Rotate({0, 0, 1}, p.rotation * kRadians) * p.tilt * unscale * spin;
+        worldPlace = SkM44::Rotate({0, 0, 1}, p.rotation * kRadians) * p.tilt * SkM44::Scale(sx, sy, sz) *
+                    SkM44::Translate(-p.pivot.fX, -p.pivot.fY) * spin * SkM44::Scale(size, size, size);
+    }
     const float mirror = sx * sy < 0 ? -1.0f : 1.0f;
     const float angle = l.value("lightAngle", 0, t, 135) * kRadians;
     const SkV3 light = SkV3{std::cos(angle), -std::sin(angle), -1.2f}.normalize();
@@ -418,6 +448,7 @@ void DrawModel(SkCanvas* canvas, const Layer& l, double timeMs, float alpha, con
     static thread_local std::vector<SkV4> clip;
     static thread_local std::vector<SkPoint> screenPos;
     static thread_local std::vector<Face> faces;
+    static thread_local std::map<SkImage*, sk_sp<SkShader>> shaders;
     tints.clear();
     if (!l.tints.empty() && !m.parts.empty()) {
         const int most = *std::max_element(m.parts.begin(), m.parts.end());
@@ -447,12 +478,18 @@ void DrawModel(SkCanvas* canvas, const Layer& l, double timeMs, float alpha, con
     }
     std::sort(faces.begin(), faces.end(), [](const Face& x, const Face& y) { return x.depth > y.depth; });
 
-    std::map<int, sk_sp<SkImage>> images;
-    auto imageOf = [&](const Face& f) {
+    int maxSlot = -1;
+    for (const Face& f : faces) maxSlot = std::max(maxSlot, m.slots[f.index]);
+    std::vector<sk_sp<SkImage>> images(maxSlot >= 0 ? (size_t)maxSlot + 1 : 0);
+    std::vector<uint8_t> resolved(images.size(), 0);
+    auto imageOf = [&](const Face& f) -> SkImage* {
         const int slot = m.slots[f.index];
-        auto [at, fresh] = images.try_emplace(slot);
-        if (fresh && slot >= 0) at->second = pictures(l.mediaUri + "#" + std::to_string(slot), 0);
-        return at->second.get();
+        if (slot < 0 || (size_t)slot >= images.size()) return nullptr;
+        if (!resolved[(size_t)slot]) {
+            resolved[(size_t)slot] = 1;
+            images[(size_t)slot] = pictures(l.mediaUri + "#" + std::to_string(slot), 0);
+        }
+        return images[(size_t)slot].get();
     };
 
     depth::Pass* const pass = depth::Active() && depth::Active()->target == &l ? depth::Active() : nullptr;
@@ -493,7 +530,15 @@ void DrawModel(SkCanvas* canvas, const Layer& l, double timeMs, float alpha, con
         }
         SkPaint paint;
         paint.setColor4f({1, 1, 1, std::clamp(alpha, 0.0f, 1.0f)});
-        if (image) paint.setShader(image->makeShader(SkTileMode::kRepeat, SkTileMode::kRepeat, SkSamplingOptions(SkFilterMode::kLinear)));
+        if (image) {
+            auto shader = shaders.find(image);
+            if (shader == shaders.end()) {
+                if (shaders.size() >= 64) shaders.clear();
+                shader = shaders.emplace(image, image->makeShader(SkTileMode::kRepeat, SkTileMode::kRepeat,
+                                                                   SkSamplingOptions(SkFilterMode::kLinear))).first;
+            }
+            paint.setShader(shader->second);
+        }
         if (pass) {
             auto [at, fresh] = sources.try_emplace(image);
             if (fresh) at->second = pass->add(SkMatrix::I(), pass->styled(paint));

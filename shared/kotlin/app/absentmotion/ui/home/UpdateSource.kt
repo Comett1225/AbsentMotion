@@ -106,10 +106,13 @@ internal class TrustedHttp(private val source: UpdateSource, private val connect
 internal fun parseDigest(value: String?): String? =
     value?.trim()?.takeIf { it.startsWith("sha256:", ignoreCase = true) }?.substring(7)?.lowercase(Locale.ROOT)?.takeIf(::isSha256)
 
+private val SumsLine = Regex("^([0-9a-fA-F]{64}) [ *]?(.+)$")
+
 internal fun parseSums(text: String, name: String): String? {
     val found = text.lineSequence().mapNotNull { line ->
-        val match = Regex("^([0-9a-fA-F]{64}) [ *]?(.+)$").find(line.trimEnd('\r', ' ')) ?: return@mapNotNull null
-        match.groupValues[1].lowercase(Locale.ROOT).takeIf { match.groupValues[2] == name }
+        val match = SumsLine.find(line.trimEnd('\r', ' ')) ?: return@mapNotNull null
+        val groups = match.groupValues
+        groups[1].lowercase(Locale.ROOT).takeIf { groups[2] == name }
     }.toSet()
     return found.singleOrNull()
 }

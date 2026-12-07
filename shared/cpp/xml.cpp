@@ -54,13 +54,28 @@ void XMLCALL OnStart(void* user, const XML_Char* name, const XML_Char** attrs) {
     b->stack.push_back(raw);
 }
 
+bool OnlySpace(const char* text, int length) {
+    for (int i = 0; i < length; i++) {
+        const char c = text[i];
+        if (c != ' ' && c != '\t' && c != '\r' && c != '\n') return false;
+    }
+    return true;
+}
+
 void XMLCALL OnText(void* user, const XML_Char* text, int length) {
     auto* b = static_cast<Builder*>(user);
-    if (!b->stack.empty() && (!b->onChild || b->stack.size() > 1)) b->stack.back()->text.append(text, length);
+    if (b->stack.empty() || (b->onChild && b->stack.size() <= 1)) return;
+    XmlNode& node = *b->stack.back();
+    if (!node.children.empty() && OnlySpace(text, length)) return;
+    node.text.append(text, length);
 }
 
 void XMLCALL OnEnd(void* user, const XML_Char*) {
     auto* b = static_cast<Builder*>(user);
+    if (!b->stack.empty()) {
+        XmlNode& node = *b->stack.back();
+        if (!node.children.empty() && !node.text.empty() && OnlySpace(node.text.data(), (int)node.text.size())) node.text.clear();
+    }
     if (b->stack.size() == 2 && b->onChild) {
         (*b->onChild)(*b->root, *b->stack.back());
         b->root->children.pop_back();

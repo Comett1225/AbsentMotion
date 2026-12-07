@@ -117,6 +117,7 @@ internal class AddedEffectImport(private val context: Context, private val getEn
     var loading by mutableStateOf<PackLoading?>(null)
         private set
     private var loadingJob: kotlinx.coroutines.Job? = null
+    private val communityHeroes = mutableMapOf<String, Pair<CommunityItem, String>>()
     var error by mutableStateOf<UiText?>(null)
         private set
     var removing by mutableStateOf<EffectDefinition?>(null)
@@ -149,6 +150,7 @@ internal class AddedEffectImport(private val context: Context, private val getEn
             val rejected = entries.filter { it.second.isFailure }.map { it.first }
             val wanted = entries.mapNotNullTo(hashSetOf()) { it.second.getOrNull()?.definition?.key }
             val pictured = item.copy(contents = item.contents.filter { it.id in wanted })
+            rememberCommunityHeroes(item)
             loading = PackLoading(title, pictured.contents.size, 0)
             val pictures = communityPictures(pictured) { done -> loading = PackLoading(title, pictured.contents.size, done) }
             present(entries.map { (_, effect) -> effect.map { listOf(it.from(source)) } }, skipped(rejected), pictures)
@@ -160,6 +162,10 @@ internal class AddedEffectImport(private val context: Context, private val getEn
 
     fun cancelLoading() {
         loadingJob?.cancel()
+    }
+
+    private fun rememberCommunityHeroes(item: CommunityItem) {
+        for (content in item.contents) content.hero?.let { rel -> communityHeroes[content.id] = item to rel }
     }
 
     private suspend fun communityPictures(item: CommunityItem, done: (Int) -> Unit = {}) = try {
@@ -187,6 +193,7 @@ internal class AddedEffectImport(private val context: Context, private val getEn
 
     fun dismissPreview() {
         previews = emptyList()
+        communityHeroes.clear()
         error = null
     }
 
@@ -205,6 +212,7 @@ internal class AddedEffectImport(private val context: Context, private val getEn
                     if (pack.isNotEmpty() && sha.isNotEmpty()) app.absentmotion.library.PackUpdates.remember(context, pack, sha)
                 }
                 previews = emptyList()
+                communityHeroes.clear()
                 val missing = projectPrompt as? ProjectEffectPrompt.Missing
                 if (missing != null) {
                     val remaining = missing.effects.filter(::isMissing)
@@ -340,6 +348,7 @@ internal class AddedEffectImport(private val context: Context, private val getEn
                 ask(ProjectEffectPrompt.Notice(listOf(packMessage(label, R.string.added_effect_community_unavailable))))
                 continue
             }
+            rememberCommunityHeroes(item)
             val pictures = communityPictures(item)
             while (true) {
                 val failures = saveEntries(entries, pictures)
@@ -429,8 +438,22 @@ internal class AddedEffectImport(private val context: Context, private val getEn
         effects.map { AddedEffectPreview(it, false, null) }
     }
 
+    private suspend fun withCommunityHeroes(previews: List<AddedEffectPreview>): List<AddedEffectPreview> {
+        val wanted = previews.filter { it.hero == null && it.effect.definition.key in communityHeroes }
+        if (wanted.isEmpty()) return previews
+        val loaded = withContext(Dispatchers.IO) {
+            val client = CommunityClient(context.cacheDir)
+            wanted.mapNotNull { preview ->
+                val (item, rel) = communityHeroes[preview.effect.definition.key] ?: return@mapNotNull null
+                runCatching { preview.effect.definition.key to client.effectPicture(item, rel, hero = true)?.readBytes() }.getOrNull()
+            }.toMap()
+        }
+        return previews.map { preview -> loaded[preview.effect.definition.key]?.let { preview.copy(hero = it) } ?: preview }
+    }
+
     private suspend fun installWorking(working: List<AddedEffectPreview>, newerOnly: Boolean = false): Boolean = try {
-        working.isEmpty() || engine.updateAddedEffects(store, add = working, newerOnly = newerOnly)
+        val pictured = withCommunityHeroes(working)
+        pictured.isEmpty() || engine.updateAddedEffects(store, add = pictured, newerOnly = newerOnly)
     } catch (e: CancellationException) {
         throw e
     } catch (_: Exception) {

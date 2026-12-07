@@ -479,8 +479,10 @@ internal object Updater {
             else -> return
         }
         runCatching {
-            writeAtomically(notice(app), result.joinToString("\n"))
-            writeFlow(files(app), System.currentTimeMillis(), release)
+            writeAtomically(notice(app), result.joinToString("\n"), sync = false)
+            val store = files(app)
+            val now = System.currentTimeMillis()
+            if (readFlow(store, now) != release) writeFlow(store, now, release)
         }
     }
 
@@ -495,7 +497,8 @@ internal object Updater {
     }
 
     private fun clearNotice(app: Context) {
-        notice(app).delete()
+        val notice = notice(app)
+        if (notice.exists()) notice.delete()
         UpdateService.clearResult(app)
     }
 

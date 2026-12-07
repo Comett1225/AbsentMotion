@@ -301,11 +301,18 @@ JNIEXPORT jfloatArray JNICALL JNI_FN(nativeEase)(JNIEnv* env, jclass, jstring ea
     const am::Easing e = am::ParseEasing(text);
     env->ReleaseStringUTFChars(easing, text);
     const jsize n = env->GetArrayLength(us);
-    std::vector<float> values((size_t)n);
-    env->GetFloatArrayRegion(us, 0, n, values.data());
-    for (float& v : values) v = am::Ease(e, v);
     jfloatArray out = env->NewFloatArray(n);
-    if (out) env->SetFloatArrayRegion(out, 0, n, values.data());
+    if (!out) return nullptr;
+    jfloat* src = env->GetFloatArrayElements(us, nullptr);
+    if (!src) return out;
+    jfloat* dst = env->GetFloatArrayElements(out, nullptr);
+    if (!dst) {
+        env->ReleaseFloatArrayElements(us, src, JNI_ABORT);
+        return out;
+    }
+    for (jsize i = 0; i < n; ++i) dst[i] = am::Ease(e, src[i]);
+    env->ReleaseFloatArrayElements(out, dst, 0);
+    env->ReleaseFloatArrayElements(us, src, JNI_ABORT);
     return out;
 }
 

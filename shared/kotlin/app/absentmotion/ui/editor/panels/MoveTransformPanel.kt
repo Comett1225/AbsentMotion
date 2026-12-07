@@ -110,11 +110,12 @@ private fun PositionTab(state: EditorState, layer: Layer, onFlip: (() -> Unit)?)
         state.keypad = KeypadRequest(fields, active) { v -> state.editSelected { it.withTransform("location", v[0], v[1], v[2]) } }
     }
     var others by remember { mutableStateOf(emptyList<SnapOther>()) }
-    LaunchedEffect(layer.id, state.scene.node) {
-        snapshotFlow { state.timeMs.takeUnless { state.playing } }.collectLatest { timeMs ->
+    val layerId = layer.id
+    LaunchedEffect(layerId) {
+        snapshotFlow { state.scene.node to state.timeMs.takeUnless { state.playing } }.collectLatest { (_, timeMs) ->
             if (timeMs == null) return@collectLatest
             kotlinx.coroutines.delay(120)
-            val active = state.scene.layers.filter { it.id != layer.id && it.kind != "audio" && it.activeAt(state.sampleMs) }
+            val active = state.scene.layers.filter { it.id != layerId && it.kind != "audio" && it.activeAt(state.sampleMs) }
             val bounds = state.engine.layerBounds(active.map { it.id }.toLongArray(), timeMs)
             others = active.mapIndexed { i, o ->
                 val at = state.scene.place(o, state.sampleMs)
@@ -123,7 +124,7 @@ private fun PositionTab(state: EditorState, layer: Layer, onFlip: (() -> Unit)?)
         }
     }
     var box by remember { mutableStateOf<FloatArray?>(null) }
-    LaunchedEffect(layer.node) { snapshotFlow { state.timeMs.takeUnless { state.playing } }.collectLatest { timeMs -> if (timeMs != null) box = state.engine.layerBounds(layer.id, timeMs) } }
+    LaunchedEffect(layerId) { snapshotFlow { state.scene.node to state.timeMs.takeUnless { state.playing } }.collectLatest { (_, timeMs) -> if (timeMs != null) box = state.engine.layerBounds(layerId, timeMs) } }
     val start by rememberUpdatedState { state.scene.snapAxesFor(layer, state.sampleMs, box, others) }
     val now by rememberUpdatedState(layer)
     val tick = rememberHaptic(state)
