@@ -1,0 +1,57 @@
+{
+ "id": "cclightburst",
+ "name": "CC Light Burst 2.5",
+ "category": "ae",
+ "group": "aeglow",
+ "since": "5.5.5",
+ "description": "Radial light burst from the bright pixels around Center: Intensity, Ray Length and Halo shape the burst, Threshold picks the highlights.",
+ "params": [
+  {
+   "id": "center",
+   "label": "Center",
+   "type": "point",
+   "default": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": "intensity",
+   "label": "Intensity",
+   "type": "float",
+   "default": 1.5,
+   "min": 0,
+   "max": 5,
+   "step": 0.01
+  },
+  {
+   "id": "rayLength",
+   "label": "Ray Length",
+   "type": "float",
+   "default": 120,
+   "min": 0,
+   "max": 500,
+   "step": 0.1,
+   "unit": "px"
+  },
+  {
+   "id": "halo",
+   "label": "Halo",
+   "type": "float",
+   "default": 0.4,
+   "min": 0,
+   "max": 2,
+   "step": 0.01
+  },
+  {
+   "id": "threshold",
+   "label": "Threshold",
+   "type": "float",
+   "default": 0.55,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float2 center;\nuniform float intensity;\nuniform float rayLength;\nuniform float halo;\nuniform float threshold;\nfloat luma(float3 c) { return dot(c, float3(0.2126, 0.7152, 0.0722)); }\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float3 base = src.a > 0.0 ? float3(src.rgb) / float(src.a) : float3(0.0);\n    float2 c = center * size;\n    float2 d = coord - c;\n    float dist = length(d);\n    float2 dir = dist > 1.0e-6 ? d / dist : float2(0.0);\n    float2 lo = screen.xy + 0.5;\n    float2 hi = screen.xy + screen.zw - 0.5;\n    float3 sum = float3(0.0);\n    for (int i = 0; i < 16; i++) {\n        float t = (float(i) + 0.5) / 16.0;\n        half4 s = image.eval(clamp(coord - dir * t * rayLength, lo, hi));\n        float l = s.a > 0.0 ? luma(float3(s.rgb) / float(s.a)) : 0.0;\n        sum += float3(max(l - threshold, 0.0)) * exp(-2.2 * t);\n    }\n    float haloGlow = halo * exp(-dist / max(min(size.x, size.y) * 0.18, 1.0));\n    float3 added = sum * intensity + float3(haloGlow);\n    float peak = max(added.r, max(added.g, added.b));\n    half a = max(src.a, half(clamp(peak, 0.0, 1.0)));\n    return half4(half3(base + added) * a, a);\n}\n"
+}

@@ -10745,6 +10745,72 @@
      "label": "ปริมาณ"
     }
    }
+  },
+  "cclightburst": {
+   "name": "CC Light Burst 2.5",
+   "description": "การระเบิดแสงแบบรัศมีจากพิกเซลสว่างรอบศูนย์กลาง: ความเข้ม ความยาวรังสี และรัศมีสร้างการระเบิด ขีดเริ่มเลือกแสง",
+   "params": {
+    "center": {
+     "label": "ศูนย์กลาง"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "rayLength": {
+     "label": "ความยาวรังสี"
+    },
+    "halo": {
+     "label": "รัศมี"
+    },
+    "threshold": {
+     "label": "ขีดเริ่ม"
+    }
+   }
+  },
+  "srays": {
+   "name": "S_Rays",
+   "description": "แสง volumetric ในพื้นที่หน้าจอจากแหล่งแสง: ตำแหน่งแสง ความยาวรังสี ความสว่าง ขีดเริ่ม การลดลง และสีสร้างการกระเจิง",
+   "params": {
+    "light": {
+     "label": "ตำแหน่งแสง"
+    },
+    "rayLength": {
+     "label": "ความยาวรังสี"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "threshold": {
+     "label": "ขีดเริ่ม"
+    },
+    "decay": {
+     "label": "การลดลง"
+    },
+    "colorAmount": {
+     "label": "สี"
+    },
+    "rayColor": {
+     "label": "สีรังสี"
+    }
+   }
+  },
+  "sbleachbypass": {
+   "name": "S_BleachBypass",
+   "description": "bleach bypass แบบภาพยนตร์: ความเข้มผสมโอเวอร์เลย์สีเงิน ความอิ่มตัว คอนทราสต์ และความสว่างปรับเกรดผลลัพธ์",
+   "params": {
+    "severity": {
+     "label": "ความเข้ม"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "contrast": {
+     "label": "คอนทราสต์"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    }
+   }
   }
  }
 }

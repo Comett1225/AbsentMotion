@@ -10745,6 +10745,72 @@
      "label": "مقدار"
     }
    }
+  },
+  "cclightburst": {
+   "name": "CC Light Burst 2.5",
+   "description": "انفجار نور شعاعی از پیکسل‌های روشن حول مرکز: شدت، طول پرتو و هاله انفجار را می‌سازند و آستانه نورها را انتخاب می‌کند.",
+   "params": {
+    "center": {
+     "label": "مرکز"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "rayLength": {
+     "label": "طول پرتو"
+    },
+    "halo": {
+     "label": "هاله"
+    },
+    "threshold": {
+     "label": "آستانه"
+    }
+   }
+  },
+  "srays": {
+   "name": "S_Rays",
+   "description": "پرتوهای حجمی در فضای صفحه از یک منبع نور: موقعیت نور، طول پرتو، روشنایی، آستانه، افت و رنگ پراکندگی را می‌سازند.",
+   "params": {
+    "light": {
+     "label": "موقعیت نور"
+    },
+    "rayLength": {
+     "label": "طول پرتو"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "decay": {
+     "label": "افت"
+    },
+    "colorAmount": {
+     "label": "رنگ"
+    },
+    "rayColor": {
+     "label": "رنگ پرتو"
+    }
+   }
+  },
+  "sbleachbypass": {
+   "name": "S_BleachBypass",
+   "description": "بلیچ بایپس سینمایی: شدت لایه نقره‌ای را ترکیب می‌کند، اشباع، کنتراست و روشنایی نتیجه را درجه‌بندی می‌کنند.",
+   "params": {
+    "severity": {
+     "label": "شدت"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "contrast": {
+     "label": "کنتراست"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    }
+   }
   }
  }
 }

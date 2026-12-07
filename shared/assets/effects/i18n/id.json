@@ -10745,6 +10745,72 @@
      "label": "Jumlah"
     }
    }
+  },
+  "cclightburst": {
+   "name": "CC Light Burst 2.5",
+   "description": "Ledakan cahaya radial dari piksel terang di sekitar pusat: Intensitas, Panjang sinar dan Halo membentuk ledakan, Ambang memilih cahaya.",
+   "params": {
+    "center": {
+     "label": "Pusat"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "rayLength": {
+     "label": "Panjang sinar"
+    },
+    "halo": {
+     "label": "Halo"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "srays": {
+   "name": "S_Rays",
+   "description": "Sinar volumetrik ruang layar dari sumber cahaya: Posisi cahaya, Panjang sinar, Kecerahan, Ambang, Peluruhan dan Warna membentuk hamburan.",
+   "params": {
+    "light": {
+     "label": "Posisi cahaya"
+    },
+    "rayLength": {
+     "label": "Panjang sinar"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "decay": {
+     "label": "Peluruhan"
+    },
+    "colorAmount": {
+     "label": "Warna"
+    },
+    "rayColor": {
+     "label": "Warna sinar"
+    }
+   }
+  },
+  "sbleachbypass": {
+   "name": "S_BleachBypass",
+   "description": "Bleach bypass sinematik: Intensitas mencampur overlay keperakan, Saturasi, Kontras dan Kecerahan menggradasi hasil.",
+   "params": {
+    "severity": {
+     "label": "Intensitas"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "contrast": {
+     "label": "Kontras"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    }
+   }
   }
  }
 }

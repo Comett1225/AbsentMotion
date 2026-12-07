@@ -10745,6 +10745,72 @@
      "label": "Quantidade"
     }
    }
+  },
+  "cclightburst": {
+   "name": "CC Light Burst 2.5",
+   "description": "Explosão radial de luz dos pixels brilhantes ao redor do centro: Intensidade, Comprimento do raio e Halo formam a explosão, Limiar escolhe as luzes.",
+   "params": {
+    "center": {
+     "label": "Centro"
+    },
+    "intensity": {
+     "label": "Intensidade"
+    },
+    "rayLength": {
+     "label": "Comprimento do raio"
+    },
+    "halo": {
+     "label": "Halo"
+    },
+    "threshold": {
+     "label": "Limiar"
+    }
+   }
+  },
+  "srays": {
+   "name": "S_Rays",
+   "description": "Raios volumétricos em espaço de tela de uma fonte de luz: Posição da luz, Comprimento do raio, Brilho, Limiar, Decaimento e Cor formam a dispersão.",
+   "params": {
+    "light": {
+     "label": "Posição da luz"
+    },
+    "rayLength": {
+     "label": "Comprimento do raio"
+    },
+    "brightness": {
+     "label": "Brilho"
+    },
+    "threshold": {
+     "label": "Limiar"
+    },
+    "decay": {
+     "label": "Decaimento"
+    },
+    "colorAmount": {
+     "label": "Cor"
+    },
+    "rayColor": {
+     "label": "Cor do raio"
+    }
+   }
+  },
+  "sbleachbypass": {
+   "name": "S_BleachBypass",
+   "description": "Bleach bypass cinematográfico: Intensidade mistura o overlay prateado, Saturação, Contraste e Brilho graduam o resultado.",
+   "params": {
+    "severity": {
+     "label": "Intensidade"
+    },
+    "saturation": {
+     "label": "Saturação"
+    },
+    "contrast": {
+     "label": "Contraste"
+    },
+    "brightness": {
+     "label": "Brilho"
+    }
+   }
   }
  }
 }

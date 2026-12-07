@@ -10745,6 +10745,72 @@
      "label": "Anteil"
     }
    }
+  },
+  "cclightburst": {
+   "name": "CC Light Burst 2.5",
+   "description": "Radialer Lichtausbruch von hellen Pixeln um die Mitte: Intensität, Strahlenlänge und Halo formen den Ausbruch, Schwellenwert wählt die Lichter.",
+   "params": {
+    "center": {
+     "label": "Mitte"
+    },
+    "intensity": {
+     "label": "Intensität"
+    },
+    "rayLength": {
+     "label": "Strahlenlänge"
+    },
+    "halo": {
+     "label": "Halo"
+    },
+    "threshold": {
+     "label": "Schwellenwert"
+    }
+   }
+  },
+  "srays": {
+   "name": "S_Rays",
+   "description": "Bildschirmraum-God-Rays von einer Lichtquelle: Lichtposition, Strahlenlänge, Helligkeit, Schwellenwert, Abfall und Farbe formen die Streuung.",
+   "params": {
+    "light": {
+     "label": "Lichtposition"
+    },
+    "rayLength": {
+     "label": "Strahlenlänge"
+    },
+    "brightness": {
+     "label": "Helligkeit"
+    },
+    "threshold": {
+     "label": "Schwellenwert"
+    },
+    "decay": {
+     "label": "Abfall"
+    },
+    "colorAmount": {
+     "label": "Farbe"
+    },
+    "rayColor": {
+     "label": "Strahlenfarbe"
+    }
+   }
+  },
+  "sbleachbypass": {
+   "name": "S_BleachBypass",
+   "description": "Film-Bleach-Bypass: Stärke mischt das silbrige Overlay ein, Sättigung, Kontrast und Helligkeit graden das Ergebnis.",
+   "params": {
+    "severity": {
+     "label": "Stärke"
+    },
+    "saturation": {
+     "label": "Sättigung"
+    },
+    "contrast": {
+     "label": "Kontrast"
+    },
+    "brightness": {
+     "label": "Helligkeit"
+    }
+   }
   }
  }
 }

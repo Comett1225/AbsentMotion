@@ -10745,6 +10745,72 @@
      "label": "數量"
     }
    }
+  },
+  "cclightburst": {
+   "name": "CC Light Burst 2.5",
+   "description": "中心周圍亮像素形成徑向光爆：強度、光線長度和光暈塑造爆發，閾值選擇光源。",
+   "params": {
+    "center": {
+     "label": "中心"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "rayLength": {
+     "label": "光線長度"
+    },
+    "halo": {
+     "label": "光暈"
+    },
+    "threshold": {
+     "label": "閾值"
+    }
+   }
+  },
+  "srays": {
+   "name": "S_Rays",
+   "description": "光源在螢幕空間形成體積光：光源位置、光線長度、亮度、閾值、衰減和顏色塑造散射。",
+   "params": {
+    "light": {
+     "label": "光源位置"
+    },
+    "rayLength": {
+     "label": "光線長度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "decay": {
+     "label": "衰減"
+    },
+    "colorAmount": {
+     "label": "顏色"
+    },
+    "rayColor": {
+     "label": "光線顏色"
+    }
+   }
+  },
+  "sbleachbypass": {
+   "name": "S_BleachBypass",
+   "description": "電影漂白旁路：強度混入銀色疊加，飽和度、對比度和亮度對結果調色。",
+   "params": {
+    "severity": {
+     "label": "強度"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "contrast": {
+     "label": "對比"
+    },
+    "brightness": {
+     "label": "亮度"
+    }
+   }
   }
  }
 }

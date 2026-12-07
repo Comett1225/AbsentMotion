@@ -10745,6 +10745,72 @@
      "label": "المقدار"
     }
    }
+  },
+  "cclightburst": {
+   "name": "CC Light Burst 2.5",
+   "description": "انفجار ضوء شعاعي من البكسلات الساطعة حول المركز: الشدة وطول الشعاع والهالة تشكل الانفجار، والعتبة تختار الإضاءات.",
+   "params": {
+    "center": {
+     "label": "المركز"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "rayLength": {
+     "label": "طول الشعاع"
+    },
+    "halo": {
+     "label": "هالة"
+    },
+    "threshold": {
+     "label": "العتبة"
+    }
+   }
+  },
+  "srays": {
+   "name": "S_Rays",
+   "description": "أشعة حجمية في فضاء الشاشة من مصدر ضوء: موضع الضوء وطول الشعاع والسطوع والعتبة والتلاشي واللون تشكل التشتت.",
+   "params": {
+    "light": {
+     "label": "موضع الضوء"
+    },
+    "rayLength": {
+     "label": "طول الشعاع"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "decay": {
+     "label": "التلاشي"
+    },
+    "colorAmount": {
+     "label": "اللون"
+    },
+    "rayColor": {
+     "label": "لون الشعاع"
+    }
+   }
+  },
+  "sbleachbypass": {
+   "name": "S_BleachBypass",
+   "description": "تأثير التبييض السينمائي: الشدة تمزج طبقة فضية، والتشبع والتباين والسطوع تدرج النتيجة.",
+   "params": {
+    "severity": {
+     "label": "الشدة"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "contrast": {
+     "label": "التباين"
+    },
+    "brightness": {
+     "label": "السطوع"
+    }
+   }
   }
  }
 }

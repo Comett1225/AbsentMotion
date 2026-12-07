@@ -10745,6 +10745,72 @@
      "label": "مقدار"
     }
    }
+  },
+  "cclightburst": {
+   "name": "CC Light Burst 2.5",
+   "description": "مرکز کے گرد روشن پکسلز سے شعاعی روشنی کا دھماکہ: شدت، شعاع لمبائی اور ہالہ دھماکہ بناتے ہیں، حد روشنیاں چنتی ہے۔",
+   "params": {
+    "center": {
+     "label": "مرکز"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "rayLength": {
+     "label": "شعاع لمبائی"
+    },
+    "halo": {
+     "label": "ہالہ"
+    },
+    "threshold": {
+     "label": "حد"
+    }
+   }
+  },
+  "srays": {
+   "name": "S_Rays",
+   "description": "روشنی کے منبع سے اسکرین اسپیس والیومیٹرک شعاعیں: روشنی کی پوزیشن، شعاع لمبائی، چمک، حد، کمی اور رنگ بکھرنے کو بناتے ہیں۔",
+   "params": {
+    "light": {
+     "label": "روشنی کی پوزیشن"
+    },
+    "rayLength": {
+     "label": "شعاع لمبائی"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "threshold": {
+     "label": "حد"
+    },
+    "decay": {
+     "label": "کمی"
+    },
+    "colorAmount": {
+     "label": "رنگ"
+    },
+    "rayColor": {
+     "label": "شعاع رنگ"
+    }
+   }
+  },
+  "sbleachbypass": {
+   "name": "S_BleachBypass",
+   "description": "سینمائی بلیچ بائ پاس: شدت چاندی جیسی اوورلے ملاتی ہے، سنترپتی، کنٹراسٹ اور چمک نتیجہ گریڈ کرتے ہیں۔",
+   "params": {
+    "severity": {
+     "label": "شدت"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "contrast": {
+     "label": "کانٹراسٹ"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    }
+   }
   }
  }
 }

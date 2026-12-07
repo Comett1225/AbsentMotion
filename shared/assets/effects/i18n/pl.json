@@ -10745,6 +10745,72 @@
      "label": "Ilość"
     }
    }
+  },
+  "cclightburst": {
+   "name": "CC Light Burst 2.5",
+   "description": "Radialny wybuch światła z jasnych pikseli wokół środka: Intensywność, Długość promienia i Halo tworzą wybuch, Próg wybiera światła.",
+   "params": {
+    "center": {
+     "label": "Środek"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "rayLength": {
+     "label": "Długość promienia"
+    },
+    "halo": {
+     "label": "Halo"
+    },
+    "threshold": {
+     "label": "Próg"
+    }
+   }
+  },
+  "srays": {
+   "name": "S_Rays",
+   "description": "Promienie objętościowe w przestrzeni ekranu od źródła światła: Pozycja światła, Długość promienia, Jasność, Próg, Zanik i Kolor tworzą rozproszenie.",
+   "params": {
+    "light": {
+     "label": "Pozycja światła"
+    },
+    "rayLength": {
+     "label": "Długość promienia"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "decay": {
+     "label": "Zanik"
+    },
+    "colorAmount": {
+     "label": "Kolor"
+    },
+    "rayColor": {
+     "label": "Kolor promienia"
+    }
+   }
+  },
+  "sbleachbypass": {
+   "name": "S_BleachBypass",
+   "description": "Kinowy bleach bypass: Siła miesza srebrzysty overlay, Nasycenie, Kontrast i Jasność gradacyjnie zmieniają wynik.",
+   "params": {
+    "severity": {
+     "label": "Siła"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "contrast": {
+     "label": "Kontrast"
+    },
+    "brightness": {
+     "label": "Jasność"
+    }
+   }
   }
  }
 }

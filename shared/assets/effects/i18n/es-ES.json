@@ -10745,6 +10745,72 @@
      "label": "Cantidad"
     }
    }
+  },
+  "cclightburst": {
+   "name": "CC Light Burst 2.5",
+   "description": "Estallido radial de luz de los píxeles brillantes alrededor del centro: Intensidad, Longitud del rayo y Halo forman el estallido, Umbral elige las luces.",
+   "params": {
+    "center": {
+     "label": "Centro"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "rayLength": {
+     "label": "Longitud del rayo"
+    },
+    "halo": {
+     "label": "Halo"
+    },
+    "threshold": {
+     "label": "Umbral"
+    }
+   }
+  },
+  "srays": {
+   "name": "S_Rays",
+   "description": "Rayos volumétricos en espacio de pantalla desde una fuente de luz: Posición de la luz, Longitud del rayo, Brillo, Umbral, Decaimiento y Color forman la dispersión.",
+   "params": {
+    "light": {
+     "label": "Posición de la luz"
+    },
+    "rayLength": {
+     "label": "Longitud del rayo"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "decay": {
+     "label": "Decaimiento"
+    },
+    "colorAmount": {
+     "label": "Color"
+    },
+    "rayColor": {
+     "label": "Color del rayo"
+    }
+   }
+  },
+  "sbleachbypass": {
+   "name": "S_BleachBypass",
+   "description": "Bleach bypass cinematográfico: Intensidad mezcla el overlay plateado, Saturación, Contraste y Brillo gradúan el resultado.",
+   "params": {
+    "severity": {
+     "label": "Intensidad"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "contrast": {
+     "label": "Contraste"
+    },
+    "brightness": {
+     "label": "Brillo"
+    }
+   }
   }
  }
 }

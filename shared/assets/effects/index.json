@@ -258,5 +258,8 @@
  "swarppolar",
  "opticscompensation",
  "sglint",
- "tritone"
+ "tritone",
+ "cclightburst",
+ "srays",
+ "sbleachbypass"
 ]

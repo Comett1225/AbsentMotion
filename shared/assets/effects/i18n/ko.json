@@ -10745,6 +10745,72 @@
      "label": "양"
     }
    }
+  },
+  "cclightburst": {
+   "name": "CC Light Burst 2.5",
+   "description": "중심 주변의 밝은 픽셀에서 방사형 빛 폭발: 강도, 광선 길이, 후광이 폭발을 만들고 임계값이 빛을 고릅니다.",
+   "params": {
+    "center": {
+     "label": "중심"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "rayLength": {
+     "label": "광선 길이"
+    },
+    "halo": {
+     "label": "후광"
+    },
+    "threshold": {
+     "label": "임계값"
+    }
+   }
+  },
+  "srays": {
+   "name": "S_Rays",
+   "description": "광원에서 화면 공간 볼류메트릭 광선: 조명 위치, 광선 길이, 밝기, 임계값, 감쇠, 색상이 산란을 만듭니다.",
+   "params": {
+    "light": {
+     "label": "조명 위치"
+    },
+    "rayLength": {
+     "label": "광선 길이"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "decay": {
+     "label": "감쇠"
+    },
+    "colorAmount": {
+     "label": "색상"
+    },
+    "rayColor": {
+     "label": "광선 색상"
+    }
+   }
+  },
+  "sbleachbypass": {
+   "name": "S_BleachBypass",
+   "description": "시네마틱 블리치 바이패스: 강도가 은빛 오버레이를 섞고 채도, 대비, 밝기가 결과를 그레이딩합니다.",
+   "params": {
+    "severity": {
+     "label": "강도"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "contrast": {
+     "label": "대비"
+    },
+    "brightness": {
+     "label": "밝기"
+    }
+   }
   }
  }
 }

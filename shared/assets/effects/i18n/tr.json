@@ -10745,6 +10745,72 @@
      "label": "Miktar"
     }
    }
+  },
+  "cclightburst": {
+   "name": "CC Light Burst 2.5",
+   "description": "Merkez çevresindeki parlak piksellerden radyal ışık patlaması: Yoğunluk, Işın uzunluğu ve Hale patlamayı oluşturur, Eşik ışıkları seçer.",
+   "params": {
+    "center": {
+     "label": "Merkez"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "rayLength": {
+     "label": "Işın uzunluğu"
+    },
+    "halo": {
+     "label": "Hale"
+    },
+    "threshold": {
+     "label": "Eşik"
+    }
+   }
+  },
+  "srays": {
+   "name": "S_Rays",
+   "description": "Bir ışık kaynağından ekran uzayında hacimsel ışınlar: Işık konumu, Işın uzunluğu, Parlaklık, Eşik, Azalma ve Renk saçılmayı oluşturur.",
+   "params": {
+    "light": {
+     "label": "Işık konumu"
+    },
+    "rayLength": {
+     "label": "Işın uzunluğu"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "decay": {
+     "label": "Azalma"
+    },
+    "colorAmount": {
+     "label": "Renk"
+    },
+    "rayColor": {
+     "label": "Işın rengi"
+    }
+   }
+  },
+  "sbleachbypass": {
+   "name": "S_BleachBypass",
+   "description": "Sinematik bleach bypass: Şiddet gümüşi overlay'i karıştırır, Doygunluk, Kontrast ve Parlaklık sonucu derecelendirir.",
+   "params": {
+    "severity": {
+     "label": "Şiddet"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "contrast": {
+     "label": "Kontrast"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    }
+   }
   }
  }
 }

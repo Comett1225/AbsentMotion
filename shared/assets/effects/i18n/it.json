@@ -10745,6 +10745,72 @@
      "label": "Quantità"
     }
    }
+  },
+  "cclightburst": {
+   "name": "CC Light Burst 2.5",
+   "description": "Esplosione radiale di luce dai pixel brillanti attorno al centro: Intensità, Lunghezza raggio e Alone formano l'esplosione, Soglia sceglie le luci.",
+   "params": {
+    "center": {
+     "label": "Centro"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "rayLength": {
+     "label": "Lunghezza raggio"
+    },
+    "halo": {
+     "label": "Alone"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "srays": {
+   "name": "S_Rays",
+   "description": "Raggi volumetrici in spazio schermo da una sorgente di luce: Posizione luce, Lunghezza raggio, Luminosità, Soglia, Decadimento e Colore formano la diffusione.",
+   "params": {
+    "light": {
+     "label": "Posizione luce"
+    },
+    "rayLength": {
+     "label": "Lunghezza raggio"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "decay": {
+     "label": "Decadimento"
+    },
+    "colorAmount": {
+     "label": "Colore"
+    },
+    "rayColor": {
+     "label": "Colore raggio"
+    }
+   }
+  },
+  "sbleachbypass": {
+   "name": "S_BleachBypass",
+   "description": "Bleach bypass cinematografico: Intensità miscela l'overlay argentato, Saturazione, Contrasto e Luminosità graden il risultato.",
+   "params": {
+    "severity": {
+     "label": "Intensità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "contrast": {
+     "label": "Contrasto"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    }
+   }
   }
  }
 }

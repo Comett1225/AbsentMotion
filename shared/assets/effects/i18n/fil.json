@@ -10745,6 +10745,72 @@
      "label": "Dami"
     }
    }
+  },
+  "cclightburst": {
+   "name": "CC Light Burst 2.5",
+   "description": "Radial na pagsabog ng ilaw mula sa maliwanag na pixel sa paligid ng sentro: Tindi, Haba ng sinag at Halo ang bumubuo, Hangganan ang pumipili ng ilaw.",
+   "params": {
+    "center": {
+     "label": "Sentro"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "rayLength": {
+     "label": "Haba ng sinag"
+    },
+    "halo": {
+     "label": "Halo"
+    },
+    "threshold": {
+     "label": "Hangganan"
+    }
+   }
+  },
+  "srays": {
+   "name": "S_Rays",
+   "description": "Volumetric na sinag sa screen space mula sa ilaw: Posisyon ng ilaw, Haba ng sinag, Liwanag, Hangganan, Paghina at Kulay ang bumubuo ng scatter.",
+   "params": {
+    "light": {
+     "label": "Posisyon ng ilaw"
+    },
+    "rayLength": {
+     "label": "Haba ng sinag"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "threshold": {
+     "label": "Hangganan"
+    },
+    "decay": {
+     "label": "Paghina"
+    },
+    "colorAmount": {
+     "label": "Kulay"
+    },
+    "rayColor": {
+     "label": "Kulay ng sinag"
+    }
+   }
+  },
+  "sbleachbypass": {
+   "name": "S_BleachBypass",
+   "description": "Cinematic bleach bypass: pinaghahalo ng Tindi ang pilak na overlay, ginagraduhan ng Saturasyon, Contrast at Liwanag ang resulta.",
+   "params": {
+    "severity": {
+     "label": "Tindi"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "contrast": {
+     "label": "Kontrast"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    }
+   }
   }
  }
 }

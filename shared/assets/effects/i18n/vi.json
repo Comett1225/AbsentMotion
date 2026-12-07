@@ -10745,6 +10745,72 @@
      "label": "Mức"
     }
    }
+  },
+  "cclightburst": {
+   "name": "CC Light Burst 2.5",
+   "description": "Bùng nổ ánh sáng tỏa tròn từ pixel sáng quanh tâm: Cường độ, Độ dài tia và Quầng sáng tạo bùng nổ, Ngưỡng chọn ánh sáng.",
+   "params": {
+    "center": {
+     "label": "Tâm"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "rayLength": {
+     "label": "Độ dài tia"
+    },
+    "halo": {
+     "label": "Quầng sáng"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    }
+   }
+  },
+  "srays": {
+   "name": "S_Rays",
+   "description": "Tia thể tích trong không gian màn hình từ nguồn sáng: Vị trí sáng, Độ dài tia, Độ sáng, Ngưỡng, Suy giảm và Màu tạo tán xạ.",
+   "params": {
+    "light": {
+     "label": "Vị trí sáng"
+    },
+    "rayLength": {
+     "label": "Độ dài tia"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "decay": {
+     "label": "Suy giảm"
+    },
+    "colorAmount": {
+     "label": "Màu"
+    },
+    "rayColor": {
+     "label": "Màu tia"
+    }
+   }
+  },
+  "sbleachbypass": {
+   "name": "S_BleachBypass",
+   "description": "Bleach bypass điện ảnh: Cường độ trộn lớp phủ bạc, Độ bão hòa, Tương phản và Độ sáng chỉnh màu kết quả.",
+   "params": {
+    "severity": {
+     "label": "Cường độ"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "contrast": {
+     "label": "Độ tương phản"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    }
+   }
   }
  }
 }

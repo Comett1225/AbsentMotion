@@ -10745,6 +10745,72 @@
      "label": "量"
     }
    }
+  },
+  "cclightburst": {
+   "name": "CC Light Burst 2.5",
+   "description": "中心周辺の明るいピクセルから放射状の光の爆発：強さ、光線の長さ、ハローが爆発を作り、しきい値が光を選びます。",
+   "params": {
+    "center": {
+     "label": "中心"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "rayLength": {
+     "label": "光線の長さ"
+    },
+    "halo": {
+     "label": "ハロー"
+    },
+    "threshold": {
+     "label": "しきい値"
+    }
+   }
+  },
+  "srays": {
+   "name": "S_Rays",
+   "description": "光源からのスクリーン空間ボリューム光線：ライト位置、光線の長さ、明るさ、しきい値、減衰、色が散乱を作ります。",
+   "params": {
+    "light": {
+     "label": "ライト位置"
+    },
+    "rayLength": {
+     "label": "光線の長さ"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "decay": {
+     "label": "減衰"
+    },
+    "colorAmount": {
+     "label": "色"
+    },
+    "rayColor": {
+     "label": "光線の色"
+    }
+   }
+  },
+  "sbleachbypass": {
+   "name": "S_BleachBypass",
+   "description": "シネマティック・ブリーチバイパス：強さが銀色のオーバーレイを混ぜ、彩度・コントラスト・明るさが結果をグレーディングします。",
+   "params": {
+    "severity": {
+     "label": "強さ"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "contrast": {
+     "label": "コントラスト"
+    },
+    "brightness": {
+     "label": "明るさ"
+    }
+   }
   }
  }
 }

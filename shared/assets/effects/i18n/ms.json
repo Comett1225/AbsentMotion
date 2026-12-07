@@ -10745,6 +10745,72 @@
      "label": "Jumlah"
     }
    }
+  },
+  "cclightburst": {
+   "name": "CC Light Burst 2.5",
+   "description": "Letupan cahaya radial daripada piksel terang di sekitar pusat: Keamatan, Panjang sinar dan Halo membentuk letupan, Ambang memilih cahaya.",
+   "params": {
+    "center": {
+     "label": "Pusat"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "rayLength": {
+     "label": "Panjang sinar"
+    },
+    "halo": {
+     "label": "Halo"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "srays": {
+   "name": "S_Rays",
+   "description": "Sinar volumetrik ruang skrin daripada sumber cahaya: Kedudukan cahaya, Panjang sinar, Kecerahan, Ambang, Pereputan dan Warna membentuk serakan.",
+   "params": {
+    "light": {
+     "label": "Kedudukan cahaya"
+    },
+    "rayLength": {
+     "label": "Panjang sinar"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "decay": {
+     "label": "Pereputan"
+    },
+    "colorAmount": {
+     "label": "Warna"
+    },
+    "rayColor": {
+     "label": "Warna sinar"
+    }
+   }
+  },
+  "sbleachbypass": {
+   "name": "S_BleachBypass",
+   "description": "Bleach bypass sinematik: Keamatan mencampur overlay keperakan, Ketepuan, Kontras dan Kecerahan menggradasikan hasil.",
+   "params": {
+    "severity": {
+     "label": "Keamatan"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "contrast": {
+     "label": "Kontras"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    }
+   }
   }
  }
 }

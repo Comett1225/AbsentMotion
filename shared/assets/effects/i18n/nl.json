@@ -10745,6 +10745,72 @@
      "label": "Hoeveelheid"
     }
    }
+  },
+  "cclightburst": {
+   "name": "CC Light Burst 2.5",
+   "description": "Radiale lichtuitbarsting van heldere pixels rond het midden: Intensiteit, Straallengte en Halo vormen de uitbarsting, Drempel kiest de lichten.",
+   "params": {
+    "center": {
+     "label": "Midden"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "rayLength": {
+     "label": "Straallengte"
+    },
+    "halo": {
+     "label": "Halo"
+    },
+    "threshold": {
+     "label": "Drempel"
+    }
+   }
+  },
+  "srays": {
+   "name": "S_Rays",
+   "description": "Volumetrische stralen in schermruimte vanaf een lichtbron: Lichtpositie, Straallengte, Helderheid, Drempel, Verval en Kleur vormen de verstrooiing.",
+   "params": {
+    "light": {
+     "label": "Lichtpositie"
+    },
+    "rayLength": {
+     "label": "Straallengte"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "decay": {
+     "label": "Verval"
+    },
+    "colorAmount": {
+     "label": "Kleur"
+    },
+    "rayColor": {
+     "label": "Straalkleur"
+    }
+   }
+  },
+  "sbleachbypass": {
+   "name": "S_BleachBypass",
+   "description": "Filmische bleach bypass: Sterkte mengt de zilverachtige overlay, Verzadiging, Contrast en Helderheid graden het resultaat.",
+   "params": {
+    "severity": {
+     "label": "Sterkte"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "contrast": {
+     "label": "Contrast"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    }
+   }
   }
  }
 }

@@ -10745,6 +10745,72 @@
      "label": "数量"
     }
    }
+  },
+  "cclightburst": {
+   "name": "CC Light Burst 2.5",
+   "description": "中心周围亮像素形成径向光爆：强度、光线长度和光晕塑造爆发，阈值选择光源。",
+   "params": {
+    "center": {
+     "label": "中心"
+    },
+    "intensity": {
+     "label": "强度"
+    },
+    "rayLength": {
+     "label": "光线长度"
+    },
+    "halo": {
+     "label": "光晕"
+    },
+    "threshold": {
+     "label": "阈值"
+    }
+   }
+  },
+  "srays": {
+   "name": "S_Rays",
+   "description": "光源在屏幕空间形成体积光：光源位置、光线长度、亮度、阈值、衰减和颜色塑造散射。",
+   "params": {
+    "light": {
+     "label": "光源位置"
+    },
+    "rayLength": {
+     "label": "光线长度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "threshold": {
+     "label": "阈值"
+    },
+    "decay": {
+     "label": "衰减"
+    },
+    "colorAmount": {
+     "label": "颜色"
+    },
+    "rayColor": {
+     "label": "光线颜色"
+    }
+   }
+  },
+  "sbleachbypass": {
+   "name": "S_BleachBypass",
+   "description": "电影漂白旁路：强度混入银色叠加，饱和度、对比度和亮度对结果调色。",
+   "params": {
+    "severity": {
+     "label": "强度"
+    },
+    "saturation": {
+     "label": "饱和度"
+    },
+    "contrast": {
+     "label": "对比度"
+    },
+    "brightness": {
+     "label": "亮度"
+    }
+   }
   }
  }
 }
