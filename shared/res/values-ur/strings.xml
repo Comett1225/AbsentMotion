@@ -2348,6 +2348,8 @@
     <string name="model_bones">ہڈیاں</string>
     <string name="model_bone_number">ہڈی %1$s</string>
     <string name="bone_dynamics">ہڈیوں کی حرکیات</string>
+    <string name="bone_bake">بیک</string>
+    <string name="bone_live">لائیو</string>
     <string name="bone_stiffness">سختی</string>
     <string name="bone_damping">ڈیمپنگ</string>
     <string name="bone_delay">تاخیر</string>

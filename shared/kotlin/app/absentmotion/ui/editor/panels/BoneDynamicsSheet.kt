@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -44,6 +45,7 @@ internal fun BoneDynamicsSheet(state: EditorState, layer: Layer, ref: PropRef, o
     var stiffness by remember(ref) { mutableIntStateOf(1) }
     var damping by remember(ref) { mutableIntStateOf(1) }
     var delay by remember(ref) { mutableIntStateOf(1) }
+    var live by remember(ref) { mutableStateOf(false) }
     val stiffnessValues = listOf(40f, 80f, 120f, 160f)
     val dampingValues = listOf(4f, 8f, 12f, 20f)
     val delayValues = listOf(0, 50, 100, 200)
@@ -53,6 +55,9 @@ internal fun BoneDynamicsSheet(state: EditorState, layer: Layer, ref: PropRef, o
     val delayLabel = stringResource(R.string.bone_delay)
     val applyLabel = stringResource(R.string.apply)
     val cancelLabel = stringResource(R.string.cancel)
+    val bakeLabel = stringResource(R.string.bone_bake)
+    val liveLabel = stringResource(R.string.bone_live)
+    val offLabel = stringResource(R.string.audio_choice_off)
     Dialog(onClose, sheetDialogProperties()) {
         PhoneScreen(onDismiss = onClose, sheet = true) {
             Box(
@@ -74,9 +79,29 @@ internal fun BoneDynamicsSheet(state: EditorState, layer: Layer, ref: PropRef, o
                     Row(Modifier.fillMaxWidth().height(34.dp).padding(top = 4.dp), Arrangement.spacedBy(6.dp)) {
                         for (index in delayValues.indices) RampChip(if (delayValues[index] == 0) "0" else "${delayValues[index]} ms", true, index == delay) { delay = index }
                     }
+                    Row(Modifier.fillMaxWidth().height(34.dp).padding(top = 10.dp), Arrangement.spacedBy(6.dp)) {
+                        RampChip(bakeLabel, true, !live) { live = false }
+                        RampChip(liveLabel, true, live) { live = true }
+                        RampChip(offLabel, true, false) {
+                            state.edit { scene -> scene.update(layer.id) { current -> current.withProp("model.dynamics", "float", "0") } }
+                            onClose()
+                        }
+                    }
                     Row(Modifier.fillMaxWidth().padding(top = 16.dp), Arrangement.spacedBy(10.dp)) {
                         Action(cancelLabel, Modifier.weight(1f), onClick = onClose)
                         Action(applyLabel, Modifier.weight(1f), primary = true) {
+                            if (live) {
+                                state.edit { scene ->
+                                    scene.update(layer.id) { current ->
+                                        current.withProp("model.dynamics", "float", "1")
+                                            .withProp("model.dynamics.stiffness", "float", stiffnessValues[stiffness].toString())
+                                            .withProp("model.dynamics.damping", "float", dampingValues[damping].toString())
+                                            .withProp("model.dynamics.delay", "float", delayValues[delay].toString())
+                                    }
+                                }
+                                onClose()
+                                return@Action
+                            }
                             state.edit {
                                 it.update(layer.id) { current ->
                                     current.withBoneDynamics(ref, BoneDynamicsSettings(

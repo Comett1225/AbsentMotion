@@ -2375,6 +2375,8 @@
     <string name="model_bones">Huesos</string>
     <string name="model_bone_number">Hueso %1$s</string>
     <string name="bone_dynamics">Dinámica de huesos</string>
+    <string name="bone_bake">Hornear</string>
+    <string name="bone_live">En vivo</string>
     <string name="bone_stiffness">Rigidez</string>
     <string name="bone_damping">Amortiguación</string>
     <string name="bone_delay">Retardo</string>

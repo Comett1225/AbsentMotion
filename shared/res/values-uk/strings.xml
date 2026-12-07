@@ -2402,6 +2402,8 @@
     <string name="model_bones">Кістки</string>
     <string name="model_bone_number">Кістка %1$s</string>
     <string name="bone_dynamics">Динаміка кісток</string>
+    <string name="bone_bake">Запекти</string>
+    <string name="bone_live">Жива</string>
     <string name="bone_stiffness">Жорсткість</string>
     <string name="bone_damping">Демпфер</string>
     <string name="bone_delay">Затримка</string>

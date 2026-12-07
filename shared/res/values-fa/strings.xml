@@ -2348,6 +2348,8 @@
     <string name="model_bones">استخوان‌ها</string>
     <string name="model_bone_number">استخوان %1$s</string>
     <string name="bone_dynamics">دینامیک استخوان</string>
+    <string name="bone_bake">پخت</string>
+    <string name="bone_live">زنده</string>
     <string name="bone_stiffness">سختی</string>
     <string name="bone_damping">میرایی</string>
     <string name="bone_delay">تأخیر</string>

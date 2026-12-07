@@ -2321,6 +2321,8 @@
     <string name="model_bones">Tulang</string>
     <string name="model_bone_number">Tulang %1$s</string>
     <string name="bone_dynamics">Dinamik Tulang</string>
+    <string name="bone_bake">Bakar</string>
+    <string name="bone_live">Langsung</string>
     <string name="bone_stiffness">Kekerasan</string>
     <string name="bone_damping">Peredaman</string>
     <string name="bone_delay">Lengah</string>

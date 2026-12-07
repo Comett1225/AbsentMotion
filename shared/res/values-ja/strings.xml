@@ -2321,6 +2321,8 @@
     <string name="model_bones">ボーン</string>
     <string name="model_bone_number">ボーン %1$s</string>
     <string name="bone_dynamics">ボーンダイナミクス</string>
+    <string name="bone_bake">ベイク</string>
+    <string name="bone_live">ライブ</string>
     <string name="bone_stiffness">剛性</string>
     <string name="bone_damping">減衰</string>
     <string name="bone_delay">遅延</string>

@@ -2321,6 +2321,8 @@
     <string name="model_bones">กระดูก</string>
     <string name="model_bone_number">กระดูก %1$s</string>
     <string name="bone_dynamics">พลวัตกระดูก</string>
+    <string name="bone_bake">อบ</string>
+    <string name="bone_live">สด</string>
     <string name="bone_stiffness">ความแข็ง</string>
     <string name="bone_damping">การหน่วง</string>
     <string name="bone_delay">ความหน่วงเวลา</string>

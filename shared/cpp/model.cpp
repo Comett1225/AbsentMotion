@@ -69,9 +69,10 @@ bool SetModelParts(Model* model, std::vector<int> parts, std::vector<int> ints, 
 
 namespace {
 
-std::vector<SkM44> BoneWorlds(const ModelSkin& s, const Layer& l, float t, bool* moved) {
+std::vector<SkM44> BoneWorldsAt(const ModelSkin& s, const Layer& l, float t, bool* moved, std::vector<char>* keyedOut) {
     const size_t count = s.parents.size();
     std::vector<SkV3> turn(count, SkV3{0, 0, 0});
+    std::vector<char> keyed(count, 0);
     for (const Property& p : l.props) {
         if (p.name.size() < 8 || p.name.compare(0, 5, "bone.") != 0) continue;
         const size_t dot = p.name.size() - 2;
@@ -82,12 +83,15 @@ std::vector<SkM44> BoneWorlds(const ModelSkin& s, const Layer& l, float t, bool*
         if (end != p.name.c_str() + dot) continue;
         const auto at = std::find(s.ids.begin(), s.ids.end(), (int)id);
         if (at == s.ids.end()) continue;
+        const size_t index = (size_t)(at - s.ids.begin());
+        if (!p.anim.keys.empty()) keyed[index] = 1;
         const float degrees = p.anim.get(0, t, 0);
         if (!std::isfinite(degrees) || degrees == 0) continue;
-        SkV3& r = turn[(size_t)(at - s.ids.begin())];
+        SkV3& r = turn[index];
         (axis == 'x' ? r.x : axis == 'y' ? r.y : r.z) = degrees;
         if (moved) *moved = true;
     }
+    if (keyedOut) *keyedOut = keyed;
     std::vector<SkM44> worlds(count);
     for (size_t b = 0; b < count; b++) {
         SkM44 local = SkM44::ColMajor(&s.locals[b * 16]);
@@ -96,6 +100,55 @@ std::vector<SkM44> BoneWorlds(const ModelSkin& s, const Layer& l, float t, bool*
             local = local * SkM44::Rotate({0, 0, 1}, r.z * kRadians) * SkM44::Rotate({0, 1, 0}, r.y * kRadians) * SkM44::Rotate({1, 0, 0}, r.x * kRadians);
         worlds[b] = s.parents[b] >= 0 ? worlds[(size_t)s.parents[b]] * local : local;
     }
+    return worlds;
+}
+
+struct LiveDynamics {
+    bool enabled = false;
+    float stiffness = 0.5f;
+    float damping = 0.5f;
+    float delay = 0.08f;
+};
+
+LiveDynamics liveDynamics(const Layer& l) {
+    LiveDynamics d;
+    const Property* on = l.prop("model.dynamics");
+    if (!on || on->anim.get(0, 0, 0) <= 0.5f) return d;
+    d.enabled = true;
+    if (const Property* p = l.prop("model.dynamics.stiffness")) d.stiffness = std::clamp(p->anim.get(0, 0, 0.5f), 0.f, 1.f);
+    if (const Property* p = l.prop("model.dynamics.damping")) d.damping = std::clamp(p->anim.get(0, 0, 0.5f), 0.f, 1.f);
+    if (const Property* p = l.prop("model.dynamics.delay")) d.delay = std::clamp(p->anim.get(0, 0, 80.f), 0.f, 500.f) / 1000.f;
+    return d;
+}
+
+std::vector<SkM44> BoneWorlds(const ModelSkin& s, const Layer& l, float t, bool* moved) {
+    bool movedNow = false;
+    std::vector<char> keyed;
+    std::vector<SkM44> worlds = BoneWorldsAt(s, l, t, &movedNow, &keyed);
+    const LiveDynamics dynamics = liveDynamics(l);
+    if (!dynamics.enabled || dynamics.delay <= 0.f) {
+        if (moved) *moved = movedNow;
+        return worlds;
+    }
+    bool ignored = false;
+    const std::vector<SkM44> delayed = BoneWorldsAt(s, l, t - dynamics.delay, &ignored, nullptr);
+    const std::vector<SkM44> older = BoneWorldsAt(s, l, t - 2 * dynamics.delay, &ignored, nullptr);
+    bool changed = false;
+    const float overshoot = 1.f - dynamics.damping * 0.5f;
+    for (size_t b = 1; b < worlds.size(); b++) {
+        if (keyed[b]) continue;
+        float now[16], lag[16], before[16], out[16];
+        worlds[b].getColMajor(now);
+        delayed[b].getColMajor(lag);
+        older[b].getColMajor(before);
+        for (int i = 0; i < 16; i++) {
+            const float sprung = lag[i] + (lag[i] - before[i]) * overshoot;
+            out[i] = now[i] + (sprung - now[i]) * dynamics.stiffness;
+        }
+        worlds[b] = SkM44::ColMajor(out);
+        changed = true;
+    }
+    if (moved) *moved = movedNow || changed;
     return worlds;
 }
 

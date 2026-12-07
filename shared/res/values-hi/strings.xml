@@ -2348,6 +2348,8 @@
     <string name="model_bones">बोन</string>
     <string name="model_bone_number">बोन %1$s</string>
     <string name="bone_dynamics">बोन डायनामिक्स</string>
+    <string name="bone_bake">बेक</string>
+    <string name="bone_live">लाइव</string>
     <string name="bone_stiffness">कठोरता</string>
     <string name="bone_damping">डंपिंग</string>
     <string name="bone_delay">देरी</string>

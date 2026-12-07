@@ -2374,6 +2374,8 @@
     <string name="model_bones">Bones</string>
     <string name="model_bone_number">Bone %1$s</string>
     <string name="bone_dynamics">Bone Dynamics</string>
+    <string name="bone_bake">Bake</string>
+    <string name="bone_live">Live</string>
     <string name="bone_stiffness">Stiffness</string>
     <string name="bone_damping">Damping</string>
     <string name="bone_delay">Delay</string>

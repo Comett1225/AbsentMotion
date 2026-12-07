@@ -2321,6 +2321,8 @@
     <string name="model_bones">본</string>
     <string name="model_bone_number">본 %1$s</string>
     <string name="bone_dynamics">본 다이내믹스</string>
+    <string name="bone_bake">베이크</string>
+    <string name="bone_live">라이브</string>
     <string name="bone_stiffness">강성</string>
     <string name="bone_damping">감쇠</string>
     <string name="bone_delay">지연</string>
