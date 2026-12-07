@@ -11118,6 +11118,54 @@
      "label": "Ilość"
     }
    }
+  },
+  "shuesatbright": {
+   "name": "S_HueSatBright",
+   "description": "Obraca «Odcień» po kole barw, skaluje «Nasycenie» od szarości do żywości i podnosi «Jasność» w jednym przejściu.",
+   "params": {
+    "hue": {
+     "label": "Barwa"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "brightness": {
+     "label": "Jasność"
+    }
+   }
+  },
+  "cctoner": {
+   "name": "CC Toner",
+   "description": "Barwi «Cienie», «Półcienie» i «Światła» osobnymi kolorami, a «Siła» miesza wynik z oryginałem.",
+   "params": {
+    "shadows": {
+     "label": "Cienie"
+    },
+    "midtones": {
+     "label": "Półtony"
+    },
+    "highlights": {
+     "label": "Światła"
+    },
+    "strength": {
+     "label": "Siła"
+    }
+   }
+  },
+  "scontrast": {
+   "name": "S_Contrast",
+   "description": "Odsuwa wartości od średniej szarości «Kontrastem», przesuwa obraz «Jasnością», a «Ilość» miesza wynik z oryginałem.",
+   "params": {
+    "contrast": {
+     "label": "Kontrast"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "amount": {
+     "label": "Ilość"
+    }
+   }
   }
  }
 }

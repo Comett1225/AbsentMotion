@@ -11118,6 +11118,54 @@
      "label": "Jumlah"
     }
    }
+  },
+  "shuesatbright": {
+   "name": "S_HueSatBright",
+   "description": "Memutar «Rona» pada roda warna, menskalakan «Ketepuan» daripada kelabu ke terang dan menaikkan «Kecerahan» dalam satu laluan.",
+   "params": {
+    "hue": {
+     "label": "Rona"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    }
+   }
+  },
+  "cctoner": {
+   "name": "CC Toner",
+   "description": "Mewarnakan «Bayang», «Nada tengah» dan «Sorotan» dengan warna berasingan, kemudian «Kekuatan» mencampur imej berwarna dengan asal.",
+   "params": {
+    "shadows": {
+     "label": "Bayang"
+    },
+    "midtones": {
+     "label": "Nada pertengahan"
+    },
+    "highlights": {
+     "label": "Sorotan"
+    },
+    "strength": {
+     "label": "Kekuatan"
+    }
+   }
+  },
+  "scontrast": {
+   "name": "S_Contrast",
+   "description": "Menjauhkan nilai daripada kelabu tengah dengan «Kontras», menggeser imej dengan «Kecerahan», dan «Jumlah» mencampurnya dengan asal.",
+   "params": {
+    "contrast": {
+     "label": "Kontras"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
   }
  }
 }

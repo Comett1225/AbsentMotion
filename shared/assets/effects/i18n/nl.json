@@ -11118,6 +11118,54 @@
      "label": "Hoeveelheid"
     }
    }
+  },
+  "shuesatbright": {
+   "name": "S_HueSatBright",
+   "description": "Draait ‘Tint’ rond het kleurenwiel, schaalt ‘Verzadiging’ van grijs naar levendig en verhoogt ‘Helderheid’ in één pas.",
+   "params": {
+    "hue": {
+     "label": "Kleurtoon"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    }
+   }
+  },
+  "cctoner": {
+   "name": "CC Toner",
+   "description": "Kleurt ‘Schaduwen’, ‘Middentonen’ en ‘Hooglichten’ met aparte kleuren; ‘Sterkte’ mengt het getinte beeld over het origineel.",
+   "params": {
+    "shadows": {
+     "label": "Schaduwen"
+    },
+    "midtones": {
+     "label": "Middentonen"
+    },
+    "highlights": {
+     "label": "Hooglichten"
+    },
+    "strength": {
+     "label": "Sterkte"
+    }
+   }
+  },
+  "scontrast": {
+   "name": "S_Contrast",
+   "description": "Duwt waarden weg van middengrijs met ‘Contrast’, verschuift het beeld met ‘Helderheid’ en ‘Hoeveelheid’ mengt met het origineel.",
+   "params": {
+    "contrast": {
+     "label": "Contrast"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "amount": {
+     "label": "Hoeveelheid"
+    }
+   }
   }
  }
 }

@@ -11118,6 +11118,54 @@
      "label": "Halaga"
     }
    }
+  },
+  "shuesatbright": {
+   "name": "S_HueSatBright",
+   "description": "Iniikot ang «Kulay» sa gulong ng kulay, inaayos ang «Saturasyon» mula abo hanggang matinding at itinataas ang «Liwanag» sa isang pasada.",
+   "params": {
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    }
+   }
+  },
+  "cctoner": {
+   "name": "CC Toner",
+   "description": "Kinukulayan ang «Anino», «Gitnang tono» at «Highlight» ng magkakahiwalay na kulay, pagkatapos hinahalo ng «Lakas» ang may kulay na larawan sa orihinal.",
+   "params": {
+    "shadows": {
+     "label": "Mga anino"
+    },
+    "midtones": {
+     "label": "Mga midtone"
+    },
+    "highlights": {
+     "label": "Mga highlight"
+    },
+    "strength": {
+     "label": "Lakas"
+    }
+   }
+  },
+  "scontrast": {
+   "name": "S_Contrast",
+   "description": "Itinataboy ang mga halaga palayo sa gitnang abo gamit ang «Kontrast», inililipat ang larawan gamit ang «Liwanag», at hinahalo ng «Dami» ang resulta sa orihinal.",
+   "params": {
+    "contrast": {
+     "label": "Kontrast"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
   }
  }
 }

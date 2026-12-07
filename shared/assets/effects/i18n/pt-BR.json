@@ -11118,6 +11118,54 @@
      "label": "Quantidade"
     }
    }
+  },
+  "shuesatbright": {
+   "name": "S_HueSatBright",
+   "description": "Gira «Matiz» na roda de cores, escala «Saturação» do cinza ao vivo e eleva «Brilho» em uma passagem.",
+   "params": {
+    "hue": {
+     "label": "Matiz"
+    },
+    "saturation": {
+     "label": "Saturação"
+    },
+    "brightness": {
+     "label": "Brilho"
+    }
+   }
+  },
+  "cctoner": {
+   "name": "CC Toner",
+   "description": "Colore «Sombras», «Meios-tons» e «Luzes» com cores separadas; «Intensidade» mistura a imagem colorida com a original.",
+   "params": {
+    "shadows": {
+     "label": "Sombras"
+    },
+    "midtones": {
+     "label": "Tons médios"
+    },
+    "highlights": {
+     "label": "Realces"
+    },
+    "strength": {
+     "label": "Intensidade"
+    }
+   }
+  },
+  "scontrast": {
+   "name": "S_Contrast",
+   "description": "Afasta os valores do cinza médio com «Contraste», desloca a imagem com «Brilho» e «Quantidade» mistura o resultado com o original.",
+   "params": {
+    "contrast": {
+     "label": "Contraste"
+    },
+    "brightness": {
+     "label": "Brilho"
+    },
+    "amount": {
+     "label": "Quantidade"
+    }
+   }
   }
  }
 }

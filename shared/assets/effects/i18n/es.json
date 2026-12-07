@@ -11118,6 +11118,54 @@
      "label": "Cantidad"
     }
    }
+  },
+  "shuesatbright": {
+   "name": "S_HueSatBright",
+   "description": "Gira «Tono» por la rueda de color, escala «Saturación» de gris a vivo y sube «Brillo» en una sola pasada.",
+   "params": {
+    "hue": {
+     "label": "Matiz"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "brightness": {
+     "label": "Brillo"
+    }
+   }
+  },
+  "cctoner": {
+   "name": "CC Toner",
+   "description": "Tiñe «Sombras», «Medios tonos» y «Altas luces» con colores separados; «Intensidad» mezcla la imagen teñida con el original.",
+   "params": {
+    "shadows": {
+     "label": "Sombras"
+    },
+    "midtones": {
+     "label": "Medios tonos"
+    },
+    "highlights": {
+     "label": "Luces"
+    },
+    "strength": {
+     "label": "Intensidad"
+    }
+   }
+  },
+  "scontrast": {
+   "name": "S_Contrast",
+   "description": "Aleja los valores del gris medio con «Contraste», desplaza la imagen con «Brillo» y «Cantidad» mezcla el resultado con el original.",
+   "params": {
+    "contrast": {
+     "label": "Contraste"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "amount": {
+     "label": "Cantidad"
+    }
+   }
   }
  }
 }

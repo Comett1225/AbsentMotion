@@ -1,0 +1,39 @@
+{
+ "id": "scontrast",
+ "name": "S_Contrast",
+ "category": "ae",
+ "group": "aetone",
+ "since": "5.5.5",
+ "description": "Pushes values away from middle grey with Contrast, shifts the whole image with Brightness, and Amount mixes the result with the original.",
+ "params": [
+  {
+   "id": "contrast",
+   "label": "Contrast",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 4,
+   "step": 0.01
+  },
+  {
+   "id": "brightness",
+   "label": "Brightness",
+   "type": "float",
+   "default": 0,
+   "min": -1,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "amount",
+   "label": "Amount",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float contrast;\nuniform float brightness;\nuniform float amount;\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    if (src.a <= 0.0) return src;\n    float a = max(float(src.a), 0.0001);\n    float3 c = float3(src.rgb) / a;\n    float3 graded = (c - 0.5) * max(contrast, 0.0) + 0.5 + brightness;\n    float3 rgb = mix(c, clamp(graded, 0.0, 1.0), clamp(amount, 0.0, 1.0));\n    return half4(half3(clamp(rgb, 0.0, 1.0) * a), src.a);\n}\n"
+}

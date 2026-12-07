@@ -11118,6 +11118,54 @@
      "label": "Jumlah"
     }
    }
+  },
+  "shuesatbright": {
+   "name": "S_HueSatBright",
+   "description": "Memutar «Rona» pada roda warna, menskalakan «Saturasi» dari abu-abu ke cerah dan menaikkan «Kecerahan» dalam satu proses.",
+   "params": {
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    }
+   }
+  },
+  "cctoner": {
+   "name": "CC Toner",
+   "description": "Mewarnai «Bayangan», «Nada tengah» dan «Sorotan» dengan warna terpisah, lalu «Kekuatan» mencampur gambar berwarna dengan aslinya.",
+   "params": {
+    "shadows": {
+     "label": "Bayangan"
+    },
+    "midtones": {
+     "label": "Midtone"
+    },
+    "highlights": {
+     "label": "Highlight"
+    },
+    "strength": {
+     "label": "Kekuatan"
+    }
+   }
+  },
+  "scontrast": {
+   "name": "S_Contrast",
+   "description": "Menjauhkan nilai dari abu-abu tengah dengan «Kontras», menggeser gambar dengan «Kecerahan», dan «Jumlah» mencampurnya dengan aslinya.",
+   "params": {
+    "contrast": {
+     "label": "Kontras"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
   }
  }
 }

@@ -11118,6 +11118,54 @@
      "label": "Miktar"
     }
    }
+  },
+  "shuesatbright": {
+   "name": "S_HueSatBright",
+   "description": "«Ton»u renk çarkında döndürür, «Doygunluk»u griden canlıya ölçekler ve «Parlaklık»ı tek geçişte yükseltir.",
+   "params": {
+    "hue": {
+     "label": "Renk tonu"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    }
+   }
+  },
+  "cctoner": {
+   "name": "CC Toner",
+   "description": "«Gölgeler», «Orta tonlar» ve «Işıklar»ı ayrı renklerle tonlar; «Yoğunluk» tonlanmış görüntüyü orijinalle karıştırır.",
+   "params": {
+    "shadows": {
+     "label": "Gölgeler"
+    },
+    "midtones": {
+     "label": "Orta Tonlar"
+    },
+    "highlights": {
+     "label": "Vurgular"
+    },
+    "strength": {
+     "label": "Güç"
+    }
+   }
+  },
+  "scontrast": {
+   "name": "S_Contrast",
+   "description": "Değerleri «Kontrast» ile orta griden uzaklaştırır, görüntüyü «Parlaklık» ile kaydırır ve «Miktar» sonucu orijinalle karıştırır.",
+   "params": {
+    "contrast": {
+     "label": "Kontrast"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "amount": {
+     "label": "Miktar"
+    }
+   }
   }
  }
 }

@@ -11118,6 +11118,54 @@
      "label": "Quantité"
     }
    }
+  },
+  "shuesatbright": {
+   "name": "S_HueSatBright",
+   "description": "Fait tourner « Teinte » sur le cercle chromatique, règle « Saturation » du gris au vif et relève « Luminosité » en une passe.",
+   "params": {
+    "hue": {
+     "label": "Teinte"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Luminosité"
+    }
+   }
+  },
+  "cctoner": {
+   "name": "CC Toner",
+   "description": "Teinte « Ombres », « Tons moyens » et « Hautes lumières » avec des couleurs distinctes, puis « Force » mélange l'image teintée à l'originale.",
+   "params": {
+    "shadows": {
+     "label": "Ombres"
+    },
+    "midtones": {
+     "label": "Tons moyens"
+    },
+    "highlights": {
+     "label": "Hautes lumières"
+    },
+    "strength": {
+     "label": "Intensité"
+    }
+   }
+  },
+  "scontrast": {
+   "name": "S_Contrast",
+   "description": "Éloigne les valeurs du gris moyen avec « Contraste », décale l'image avec « Luminosité » et « Quantité » mélange le résultat à l'original.",
+   "params": {
+    "contrast": {
+     "label": "Contraste"
+    },
+    "brightness": {
+     "label": "Luminosité"
+    },
+    "amount": {
+     "label": "Quantité"
+    }
+   }
   }
  }
 }

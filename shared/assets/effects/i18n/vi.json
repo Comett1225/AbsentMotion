@@ -11118,6 +11118,54 @@
      "label": "Lượng"
     }
    }
+  },
+  "shuesatbright": {
+   "name": "S_HueSatBright",
+   "description": "Xoay «Sắc độ» quanh vòng màu, chỉnh «Độ bão hòa» từ xám đến rực rỡ và nâng «Độ sáng» trong một lượt.",
+   "params": {
+    "hue": {
+     "label": "Tông màu"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    }
+   }
+  },
+  "cctoner": {
+   "name": "CC Toner",
+   "description": "Nhuộm «Vùng tối», «Tông trung» và «Vùng sáng» bằng màu riêng, rồi «Cường độ» trộn ảnh đã nhuộm với bản gốc.",
+   "params": {
+    "shadows": {
+     "label": "Vùng tối"
+    },
+    "midtones": {
+     "label": "Vùng trung gian"
+    },
+    "highlights": {
+     "label": "Vùng sáng"
+    },
+    "strength": {
+     "label": "Cường độ"
+    }
+   }
+  },
+  "scontrast": {
+   "name": "S_Contrast",
+   "description": "Đẩy giá trị ra khỏi xám trung tính bằng «Tương phản», dịch ảnh bằng «Độ sáng» và «Lượng» trộn kết quả với bản gốc.",
+   "params": {
+    "contrast": {
+     "label": "Độ tương phản"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "amount": {
+     "label": "Lượng"
+    }
+   }
   }
  }
 }

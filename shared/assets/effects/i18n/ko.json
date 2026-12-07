@@ -11118,6 +11118,54 @@
      "label": "양"
     }
    }
+  },
+  "shuesatbright": {
+   "name": "S_HueSatBright",
+   "description": "«색조»를 색상환에서 회전하고, «채도»를 회색에서 선명하게 조절하며, «밝기»를 한 번에 올립니다.",
+   "params": {
+    "hue": {
+     "label": "색조"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "brightness": {
+     "label": "밝기"
+    }
+   }
+  },
+  "cctoner": {
+   "name": "CC Toner",
+   "description": "«그림자», «중간 톤», «하이라이트»를 각각의 색으로 물들이고, «강도»가 착색된 이미지를 원본과 섞습니다.",
+   "params": {
+    "shadows": {
+     "label": "어두운 영역"
+    },
+    "midtones": {
+     "label": "중간 영역"
+    },
+    "highlights": {
+     "label": "밝은 영역"
+    },
+    "strength": {
+     "label": "강도"
+    }
+   }
+  },
+  "scontrast": {
+   "name": "S_Contrast",
+   "description": "«대비»로 값을 중간 회색에서 밀어내고, «밝기»로 이미지를 이동하며, «양»이 결과를 원본과 섞습니다.",
+   "params": {
+    "contrast": {
+     "label": "대비"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "amount": {
+     "label": "양"
+    }
+   }
   }
  }
 }

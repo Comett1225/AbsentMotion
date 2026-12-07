@@ -11118,6 +11118,54 @@
      "label": "數量"
     }
    }
+  },
+  "shuesatbright": {
+   "name": "S_HueSatBright",
+   "description": "在色環上旋轉「色相」，將「飽和度」從灰階調到鮮豔，並一次提升「亮度」。",
+   "params": {
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    }
+   }
+  },
+  "cctoner": {
+   "name": "CC Toner",
+   "description": "以獨立色彩為「陰影」、「中間調」與「亮部」上色，再由「強度」將著色影像混回原圖。",
+   "params": {
+    "shadows": {
+     "label": "暗部"
+    },
+    "midtones": {
+     "label": "中間調"
+    },
+    "highlights": {
+     "label": "亮部"
+    },
+    "strength": {
+     "label": "強度"
+    }
+   }
+  },
+  "scontrast": {
+   "name": "S_Contrast",
+   "description": "以「對比」將數值推離中灰，以「亮度」位移整張影像，「量」再將結果與原圖混合。",
+   "params": {
+    "contrast": {
+     "label": "對比"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
   }
  }
 }

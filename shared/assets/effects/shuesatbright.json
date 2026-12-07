@@ -1,0 +1,38 @@
+{
+ "id": "shuesatbright",
+ "name": "S_HueSatBright",
+ "category": "ae",
+ "group": "aecolor",
+ "since": "5.5.5",
+ "description": "Rotates Hue around the colour wheel, scales Saturation from grey to vivid and lifts Brightness, all in one pass.",
+ "params": [
+  {
+   "id": "hue",
+   "label": "Hue",
+   "type": "angle",
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 0.5
+  },
+  {
+   "id": "saturation",
+   "label": "Saturation",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 3,
+   "step": 0.01
+  },
+  {
+   "id": "brightness",
+   "label": "Brightness",
+   "type": "float",
+   "default": 0,
+   "min": -1,
+   "max": 1,
+   "step": 0.01
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float hue;\nuniform float saturation;\nuniform float brightness;\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float3 rgb = float3(src.rgb);\n    float a = max(float(src.a), 0.0001);\n    float3 c = rgb / a;\n    float angle = radians(hue);\n    float cs = cos(angle);\n    float sn = sin(angle);\n    float3 rotated = float3(\n        (0.299 + 0.701 * cs + 0.168 * sn) * c.r + (0.587 - 0.587 * cs + 0.330 * sn) * c.g + (0.114 - 0.114 * cs - 0.497 * sn) * c.b,\n        (0.299 - 0.299 * cs - 0.328 * sn) * c.r + (0.587 + 0.413 * cs + 0.035 * sn) * c.g + (0.114 - 0.114 * cs + 0.292 * sn) * c.b,\n        (0.299 - 0.299 * cs + 1.250 * sn) * c.r + (0.587 - 0.587 * cs - 1.050 * sn) * c.g + (0.114 + 0.886 * cs - 0.203 * sn) * c.b);\n    float luma = dot(rotated, float3(0.2126, 0.7152, 0.0722));\n    rotated = mix(float3(luma), rotated, max(saturation, 0.0));\n    rotated = clamp(rotated + brightness, 0.0, 1.0);\n    return half4(half3(rotated * a), src.a);\n}\n"
+}

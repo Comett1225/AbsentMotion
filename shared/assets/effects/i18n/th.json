@@ -11118,6 +11118,54 @@
      "label": "ปริมาณ"
     }
    }
+  },
+  "shuesatbright": {
+   "name": "S_HueSatBright",
+   "description": "หมุน «เฉดสี» รอบวงล้อสี ปรับ «ความอิ่มตัว» จากเทาเป็นสดใส และเพิ่ม «ความสว่าง» ในครั้งเดียว",
+   "params": {
+    "hue": {
+     "label": "เฉดสี"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    }
+   }
+  },
+  "cctoner": {
+   "name": "CC Toner",
+   "description": "ย้อม «เงา» «โทนกลาง» และ «ไฮไลต์» ด้วยสีแยกกัน แล้ว «ความแรง» ผสานภาพที่ย้อมกับต้นฉบับ",
+   "params": {
+    "shadows": {
+     "label": "เงา"
+    },
+    "midtones": {
+     "label": "โทนกลาง"
+    },
+    "highlights": {
+     "label": "ไฮไลต์"
+    },
+    "strength": {
+     "label": "ความแรง"
+    }
+   }
+  },
+  "scontrast": {
+   "name": "S_Contrast",
+   "description": "ดันค่าให้ห่างจากเทากลางด้วย «คอนทราสต์» เลื่อนภาพด้วย «ความสว่าง» และ «ปริมาณ» ผสานผลกับต้นฉบับ",
+   "params": {
+    "contrast": {
+     "label": "คอนทราสต์"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
   }
  }
 }

@@ -11118,6 +11118,54 @@
      "label": "Menge"
     }
    }
+  },
+  "shuesatbright": {
+   "name": "S_HueSatBright",
+   "description": "Dreht „Farbton“ am Farbkreis, skaliert „Sättigung“ von Grau bis kräftig und hebt „Helligkeit“ in einem Durchgang an.",
+   "params": {
+    "hue": {
+     "label": "Farbton"
+    },
+    "saturation": {
+     "label": "Sättigung"
+    },
+    "brightness": {
+     "label": "Helligkeit"
+    }
+   }
+  },
+  "cctoner": {
+   "name": "CC Toner",
+   "description": "Tönt „Schatten“, „Mitteltöne“ und „Lichter“ mit eigenen Farben; „Stärke“ mischt das getönte Bild über das Original.",
+   "params": {
+    "shadows": {
+     "label": "Schatten"
+    },
+    "midtones": {
+     "label": "Mitteltöne"
+    },
+    "highlights": {
+     "label": "Lichter"
+    },
+    "strength": {
+     "label": "Stärke"
+    }
+   }
+  },
+  "scontrast": {
+   "name": "S_Contrast",
+   "description": "Schiebt Werte mit „Kontrast“ vom Mittelgrau weg, verschiebt das Bild mit „Helligkeit“ und „Stärke“ mischt das Ergebnis mit dem Original.",
+   "params": {
+    "contrast": {
+     "label": "Kontrast"
+    },
+    "brightness": {
+     "label": "Helligkeit"
+    },
+    "amount": {
+     "label": "Menge"
+    }
+   }
   }
  }
 }

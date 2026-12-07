@@ -11118,6 +11118,54 @@
      "label": "数量"
     }
    }
+  },
+  "shuesatbright": {
+   "name": "S_HueSatBright",
+   "description": "在色环上旋转「色相」，将「饱和度」从灰阶调到鲜艳，并一次提升「亮度」。",
+   "params": {
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "饱和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    }
+   }
+  },
+  "cctoner": {
+   "name": "CC Toner",
+   "description": "以独立色彩为「阴影」、「中间调」与「高光」上色，再由「强度」将着色图像混回原图。",
+   "params": {
+    "shadows": {
+     "label": "阴影"
+    },
+    "midtones": {
+     "label": "中间调"
+    },
+    "highlights": {
+     "label": "高光"
+    },
+    "strength": {
+     "label": "强度"
+    }
+   }
+  },
+  "scontrast": {
+   "name": "S_Contrast",
+   "description": "以「对比」将数值推离中灰，以「亮度」位移整张图像，「量」再将结果与原图混合。",
+   "params": {
+    "contrast": {
+     "label": "对比度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "amount": {
+     "label": "数量"
+    }
+   }
   }
  }
 }

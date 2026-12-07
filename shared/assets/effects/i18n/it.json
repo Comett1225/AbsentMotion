@@ -11118,6 +11118,54 @@
      "label": "Quantità"
     }
    }
+  },
+  "shuesatbright": {
+   "name": "S_HueSatBright",
+   "description": "Ruota «Tonalità» sulla ruota dei colori, scala «Saturazione» dal grigio al vivo e alza «Luminosità» in un solo passaggio.",
+   "params": {
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    }
+   }
+  },
+  "cctoner": {
+   "name": "CC Toner",
+   "description": "Colora «Ombre», «Mezzitoni» e «Luci» con colori separati, poi «Intensità» fonde l'immagine colorata con l'originale.",
+   "params": {
+    "shadows": {
+     "label": "Ombre"
+    },
+    "midtones": {
+     "label": "Mezzitoni"
+    },
+    "highlights": {
+     "label": "Luci"
+    },
+    "strength": {
+     "label": "Intensità"
+    }
+   }
+  },
+  "scontrast": {
+   "name": "S_Contrast",
+   "description": "Allontana i valori dal grigio medio con «Contrasto», sposta l'immagine con «Luminosità» e «Quantità» mescola il risultato con l'originale.",
+   "params": {
+    "contrast": {
+     "label": "Contrasto"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "amount": {
+     "label": "Quantità"
+    }
+   }
   }
  }
 }

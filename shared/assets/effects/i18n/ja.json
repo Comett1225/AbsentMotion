@@ -11118,6 +11118,54 @@
      "label": "量"
     }
    }
+  },
+  "shuesatbright": {
+   "name": "S_HueSatBright",
+   "description": "「色相」を色相環で回し、「彩度」を灰色から鮮やかまで変え、「明るさ」を一度に持ち上げます。",
+   "params": {
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "brightness": {
+     "label": "明るさ"
+    }
+   }
+  },
+  "cctoner": {
+   "name": "CC Toner",
+   "description": "「シャドウ」「中間調」「ハイライト」を別々の色で着色し、「強さ」で着色画像を元の画像に混ぜます。",
+   "params": {
+    "shadows": {
+     "label": "シャドウ"
+    },
+    "midtones": {
+     "label": "ミッドトーン"
+    },
+    "highlights": {
+     "label": "ハイライト"
+    },
+    "strength": {
+     "label": "強さ"
+    }
+   }
+  },
+  "scontrast": {
+   "name": "S_Contrast",
+   "description": "「コントラスト」で中間グレーから値を広げ、「明るさ」で画像を動かし、「量」で結果を元の画像と混ぜます。",
+   "params": {
+    "contrast": {
+     "label": "コントラスト"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
   }
  }
 }
