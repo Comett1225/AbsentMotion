@@ -1,0 +1,44 @@
+{
+ "id": "ccrepetile",
+ "name": "CC RepeTile",
+ "category": "ae",
+ "group": "aedistort",
+ "since": "5.5.5",
+ "description": "Tiles the layer across the frame with mirrored repeats and adjustable Tile X and Tile Y.",
+ "params": [
+  {
+   "id": "tileX",
+   "label": "Tile X",
+   "type": "float",
+   "default": 2,
+   "min": 1,
+   "max": 12,
+   "step": 1
+  },
+  {
+   "id": "tileY",
+   "label": "Tile Y",
+   "type": "float",
+   "default": 2,
+   "min": 1,
+   "max": 12,
+   "step": 1
+  },
+  {
+   "id": "mirror",
+   "label": "Mirror",
+   "type": "switch",
+   "default": 1
+  },
+  {
+   "id": "scale",
+   "label": "Size",
+   "type": "float",
+   "default": 1,
+   "min": 0.1,
+   "max": 3,
+   "step": 0.01
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float tileX;\nuniform float tileY;\nuniform float mirror;\nuniform float scale;\nhalf4 main(float2 coord) {\n    float2 q = (coord - screen.xy) / max(screen.zw, float2(1.0));\n    q = (q - 0.5) / max(scale, 0.01) + 0.5;\n    q *= float2(tileX, tileY);\n    if (mirror > 0.5) q = 1.0 - abs(1.0 - mod(q, 2.0));\n    else q = fract(q);\n    float2 p = screen.xy + q * screen.zw;\n    return image.eval(clamp(p, screen.xy + 0.5, screen.xy + screen.zw - 0.5));\n}\n"
+}

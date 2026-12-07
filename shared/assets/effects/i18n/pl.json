@@ -23,7 +23,8 @@
   "aeglow": "Poświata i światło",
   "aetone": "Kolor i ton",
   "aetime": "Czas i ruch",
-  "aenoise": "Generowanie i szum"
+  "aenoise": "Generowanie i szum",
+  "aekey": "Matte/Maska/Kluczowanie"
  },
  "effects": {
   "advancedchromakey": {
@@ -10361,7 +10362,7 @@
    }
   },
   "sduotone": {
-   "name": "S_DuoTone",
+   "name": "Duotone AE",
    "description": "Barwi jasność warstwy dwoma kolorami: ciemnym w cieniach, jasnym w światłach; Ilość miesza z oryginałem.",
    "params": {
     "dark": {
@@ -10376,7 +10377,7 @@
    }
   },
   "sglow": {
-   "name": "S_Glow",
+   "name": "Glow AE",
    "description": "Poświata w stylu Sapphire: zostawia światła powyżej Progu, zmiękcza je Rozmyciem, barwi i skaluje Intensywnością i Kolorem, a potem dodaje poświatę na warstwę.",
    "params": {
     "threshold": {
@@ -10397,7 +10398,7 @@
    }
   },
   "semboss": {
-   "name": "S_Emboss",
+   "name": "Emboss AE",
    "description": "Relief w stylu Sapphire: oświetla warstwę pod Kątem z Wysokością i Połyskiem, zamieniając krawędzie w wypukły relief; Ilość miesza z oryginałem.",
    "params": {
     "angle": {
@@ -10415,7 +10416,7 @@
    }
   },
   "sblur": {
-   "name": "S_Blur",
+   "name": "Blur AE",
    "description": "Rozmycie Gaussa w stylu Sapphire: osobne promienie poziome i pionowe, krawędzie Przycinaj, Odbij lub Kafelki na każdej osi i Mieszanie z oryginałem.",
    "params": {
     "blurx": {
@@ -10630,7 +10631,7 @@
    }
   },
   "sturbulentdisplace": {
-   "name": "S_TurbulentDisplace",
+   "name": "Turbulent Displace AE",
    "description": "Przemieszczenie turbulentne: szum fraktalny przesuwa piksele o Ilość w skali Rozmiaru z oktawami Złożoności i fazą Ewolucji; style Turbulencja, Wypukłość lub Skręcenie, z opcjonalnym przypinaniem krawędzi.",
    "params": {
     "amount": {
@@ -10770,7 +10771,7 @@
    }
   },
   "srays": {
-   "name": "S_Rays",
+   "name": "Rays AE",
    "description": "Promienie objętościowe w przestrzeni ekranu od źródła światła: Pozycja światła, Długość promienia, Jasność, Próg, Zanik i Kolor tworzą rozproszenie.",
    "params": {
     "light": {
@@ -10815,7 +10816,7 @@
    }
   },
   "sflicker": {
-   "name": "S_Flicker",
+   "name": "Flicker AE",
    "description": "Migotanie filmu: Amplituda i Częstotliwość modulują jasność szumem, Ziarno zmienia wzór, a Migotanie koloru rusza kanałami RGB osobno.",
    "params": {
     "amplitude": {
@@ -10862,7 +10863,7 @@
    }
   },
   "svignette": {
-   "name": "S_Vignette",
+   "name": "Vignette AE",
    "description": "Winieta superelipsy: Promień i Miękkość ustalają jasny obszar i spadek, Okrągłość zmienia kształt z koła na zaokrąglony prostokąt, Kolor i Krycie przyciemniają rogi.",
    "params": {
     "radius": {
@@ -10943,7 +10944,7 @@
    }
   },
   "sgrid": {
-   "name": "S_Grid",
+   "name": "Grid AE",
    "description": "Proceduralna siatka: Szerokość komórki i Wysokość komórki ustalają odstęp, Grubość linie, Kolor i Krycie rysują je na warstwie.",
    "params": {
     "cellWidth": {
@@ -11051,7 +11052,7 @@
    }
   },
   "ssharpen": {
-   "name": "S_Sharpen",
+   "name": "Sharpen AE",
    "description": "Maska wyostrzająca: «Promień» zmiękcza kopię warstwy, «Próg» pomija detale o niskim kontraście, a «Ilość» przywraca ostry wynik.",
    "params": {
     "amount": {
@@ -11168,7 +11169,7 @@
    }
   },
   "scolorize": {
-   "name": "S_Colorize",
+   "name": "Colorize AE",
    "description": "Mapuje luminancję poprzez kolor, a ilość miesza ją z oryginałem.",
    "params": {
     "color": {
@@ -11204,7 +11205,7 @@
    }
   },
   "slevels": {
-   "name": "S_Levels",
+   "name": "Levels AE",
    "description": "Przypisuje punkt czerni i punkt bieli do pełnego zakresu i zagina środek za pomocą gammy.",
    "params": {
     "black": {
@@ -11234,7 +11235,7 @@
    }
   },
   "sdirectionalblur": {
-   "name": "S_DirectionalBlur",
+   "name": "Directional Blur AE",
    "description": "Rozmazuje warstwę wzdłuż kąta po długości za pomocą linii dwunastu dotknięć.",
    "params": {
     "angle": {
@@ -11246,7 +11247,7 @@
    }
   },
   "sradialblur": {
-   "name": "S_RadialBlur",
+   "name": "Radial Blur AE",
    "description": "Obraca dwanaście dotknięć wokół środka, przy czym wartość ustawia promień.",
    "params": {
     "center": {
@@ -11375,7 +11376,7 @@
    }
   },
   "linearwipe": {
-   "name": "Linear Wipe",
+   "name": "Linear Wipe AE",
    "description": "Przesuwa się między warstwą a tłem pod kątem, z miękką, pierzastą krawędzią.",
    "params": {
     "progress": {
@@ -11390,7 +11391,7 @@
    }
   },
   "sradialwipe": {
-   "name": "S_RadialWipe",
+   "name": "Radial Wipe AE",
    "description": "Chusteczka promieniowa w kształcie zegara z miękką krawędzią i regulowanym kątem startu.",
    "params": {
     "progress": {
@@ -11458,6 +11459,249 @@
     },
     "stagger": {
      "label": "Przesunięcie naprzemienne"
+    }
+   }
+  },
+  "ccdropshadow": {
+   "name": "Drop Shadow AE",
+   "description": "Rysuje miękki, przesunięty cień pod warstwą, określając kolor, krycie, kierunek i odległość.",
+   "params": {
+    "color": {
+     "label": "Kolor cienia"
+    },
+    "opacity": {
+     "label": "Nieprzezroczystość"
+    },
+    "direction": {
+     "label": "Kierunek"
+    },
+    "travel": {
+     "label": "Odległość"
+    },
+    "softness": {
+     "label": "Miękkość"
+    }
+   }
+  },
+  "bevelalpha": {
+   "name": "Bevel Alpha",
+   "description": "Tworzy fazę od krawędzi alfa i oświetla ją pod kątem, zamieniając płaski tekst lub logo w wypukłe kształty.",
+   "params": {
+    "thickness": {
+     "label": "Grubość krawędzi"
+    },
+    "direction": {
+     "label": "Kąt światła"
+    },
+    "light": {
+     "label": "Jasny kolor"
+    },
+    "intensity": {
+     "label": "Natężenie światła"
+    }
+   }
+  },
+  "sdeepshadow": {
+   "name": "S_DropShadow3D",
+   "description": "Rzuca cień perspektywiczny na podłogę pod warstwą, z miękkim zanikiem od podstawy.",
+   "params": {
+    "color": {
+     "label": "Kolor cienia"
+    },
+    "opacity": {
+     "label": "Nieprzezroczystość"
+    },
+    "travel": {
+     "label": "Odległość"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "angle": {
+     "label": "Kąt podłogi"
+    }
+   }
+  },
+  "basic3d": {
+   "name": "Basic 3D",
+   "description": "Obraca warstwę w perspektywie za pomocą funkcji obrotu i pochylenia oraz dodaje miękki, lustrzany połysk, gdy jest skierowana w stronę światła.",
+   "params": {
+    "swivel": {
+     "label": "Obrotowe"
+    },
+    "tilt": {
+     "label": "Przechyl"
+    },
+    "perspective": {
+     "label": "Odległość do obrazu"
+    },
+    "highlight": {
+     "label": "Odblaskowe wyróżnienie"
+    }
+   }
+  },
+  "sextract": {
+   "name": "Extract",
+   "description": "Zatrzymuje tylko piksele w oknie luminancji, z delikatnym zanikiem czerni i bieli.",
+   "params": {
+    "black": {
+     "label": "Czarny Punkt"
+    },
+    "white": {
+     "label": "Biały Punkt"
+    },
+    "blackSoft": {
+     "label": "Czarna miękkość"
+    },
+    "whiteSoft": {
+     "label": "Biała miękkość"
+    }
+   }
+  },
+  "sfilmeffect": {
+   "name": "S_FilmEffect",
+   "description": "Emulacja filmu z ekspozycją, halacją czerwieni, organicznym ziarnem i miękką winietą.",
+   "params": {
+    "exposure": {
+     "label": "Ekspozycja"
+    },
+    "halation": {
+     "label": "Halacja"
+    },
+    "grain": {
+     "label": "Ilość ziarna"
+    },
+    "vignette": {
+     "label": "Winieta"
+    }
+   }
+  },
+  "sscanlines": {
+   "name": "Scanlines AE",
+   "description": "Toczące się linie skanowania CRT z regulowaną częstotliwością, szerokością, nieprzezroczystością, kątem i kolorem.",
+   "params": {
+    "frequency": {
+     "label": "Częstotliwość linii"
+    },
+    "lineWidth": {
+     "label": "Szerokość linii"
+    },
+    "opacity": {
+     "label": "Nieprzezroczystość"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "speed": {
+     "label": "Szybkość obrotu"
+    },
+    "color": {
+     "label": "Kolor linii"
+    }
+   }
+  },
+  "szebra": {
+   "name": "S_Zebra",
+   "description": "Zamienia gładką luminancję w topograficzne pasma zebry z częstotliwością, fazą i dwoma kolorami.",
+   "params": {
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "phase": {
+     "label": "Faza"
+    },
+    "sharpness": {
+     "label": "Ostrość"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    }
+   }
+  },
+  "cckaleida": {
+   "name": "CC Kaleida",
+   "description": "Odbija warstwę w kalejdoskopie sektorów, korzystając z opcji Obrót i Rozmiar.",
+   "params": {
+    "center": {
+     "label": "Centrum"
+    },
+    "sides": {
+     "label": "Odbicie lustrzane"
+    },
+    "rotation": {
+     "label": "Obrót"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    }
+   }
+  },
+  "sedecolorize": {
+   "name": "S_EdgeColorize",
+   "description": "Znajduje kontury warstw i maluje je odcieniem z kierunku gradientu na przyciemnionym oryginale.",
+   "params": {
+    "width": {
+     "label": "Szerokość krawędzi"
+    },
+    "threshold": {
+     "label": "Próg krawędziowy"
+    },
+    "hue": {
+     "label": "Zmiana odcienia"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "background": {
+     "label": "Mieszanka tła"
+    }
+   }
+  },
+  "ccrepetile": {
+   "name": "CC RepeTile",
+   "description": "Rozkłada warstwę wzdłuż ramki za pomocą lustrzanych powtórzeń i regulowanych płytek X i Y.",
+   "params": {
+    "tileX": {
+     "label": "Płytka X"
+    },
+    "tileY": {
+     "label": "Płytka Y"
+    },
+    "mirror": {
+     "label": "Lustro"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    }
+   }
+  },
+  "ccspotlight": {
+   "name": "CC Spotlight",
+   "description": "Stożek światła od do do, z kątem stożka, miękkością krawędzi, intensywnością, kolorem i otoczeniem.",
+   "params": {
+    "from": {
+     "label": "Od"
+    },
+    "to": {
+     "label": "Do"
+    },
+    "cone": {
+     "label": "Kąt stożka"
+    },
+    "edge": {
+     "label": "Miękkość krawędzi"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "ambient": {
+     "label": "Otoczenia"
     }
    }
   }

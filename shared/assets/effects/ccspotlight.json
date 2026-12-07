@@ -1,0 +1,71 @@
+{
+ "id": "ccspotlight",
+ "name": "CC Spotlight",
+ "category": "ae",
+ "group": "aeglow",
+ "since": "5.5.5",
+ "description": "A cone of light from From to To, with Cone Angle, Edge Softness, Intensity, Color and Ambient.",
+ "params": [
+  {
+   "id": "from",
+   "label": "From",
+   "type": "point",
+   "default": [
+    0.35,
+    0.1
+   ]
+  },
+  {
+   "id": "to",
+   "label": "To",
+   "type": "point",
+   "default": [
+    0.6,
+    0.75
+   ]
+  },
+  {
+   "id": "cone",
+   "label": "Cone Angle",
+   "type": "float",
+   "default": 0.35,
+   "min": 0.01,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "edge",
+   "label": "Edge Softness",
+   "type": "float",
+   "default": 0.15,
+   "min": 0.001,
+   "max": 0.8,
+   "step": 0.001
+  },
+  {
+   "id": "intensity",
+   "label": "Intensity",
+   "type": "float",
+   "default": 2,
+   "min": 0,
+   "max": 5,
+   "step": 0.01
+  },
+  {
+   "id": "color",
+   "label": "Color",
+   "type": "color",
+   "default": "#ffffe6b0"
+  },
+  {
+   "id": "ambient",
+   "label": "Ambient",
+   "type": "float",
+   "default": 0.2,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float2 from;\nuniform float2 to;\nuniform float cone;\nuniform float edge;\nuniform float intensity;\nlayout(color) uniform half4 color;\nuniform float ambient;\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float2 q = (coord - screen.xy) / max(screen.zw, float2(1.0));\n    float2 a = from;\n    float2 b = to;\n    float2 ab = b - a;\n    float t = clamp(dot(q - a, ab) / max(dot(ab, ab), 0.0001), 0.0, 1.0);\n    float2 axis = a + ab * t;\n    float d = length(q - axis);\n    float radius = max(cone, 0.001) * (0.2 + 0.8 * t);\n    float spot = 1.0 - smoothstep(radius - edge, radius + edge, d);\n    float light = ambient + spot * intensity;\n    float3 rgb = float3(src.rgb) * light;\n    rgb += float3(color.rgb) * float(color.a) * spot * intensity * 0.25;\n    return half4(half3(clamp(rgb, 0.0, 1.0)), src.a);\n}\n"
+}

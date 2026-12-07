@@ -1,0 +1,63 @@
+{
+ "id": "sscanlines",
+ "name": "Scanlines AE",
+ "category": "ae",
+ "group": "aestylize",
+ "since": "5.5.5",
+ "description": "Rolling CRT scan lines with adjustable frequency, width, opacity, angle and colour.",
+ "params": [
+  {
+   "id": "frequency",
+   "label": "Lines Frequency",
+   "type": "float",
+   "default": 120,
+   "min": 1,
+   "max": 800,
+   "step": 0.5
+  },
+  {
+   "id": "lineWidth",
+   "label": "Line Width",
+   "type": "float",
+   "default": 0.35,
+   "min": 0.01,
+   "max": 0.95,
+   "step": 0.01
+  },
+  {
+   "id": "opacity",
+   "label": "Opacity",
+   "type": "float",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 0,
+   "min": -360,
+   "max": 360,
+   "step": 0.5
+  },
+  {
+   "id": "speed",
+   "label": "Roll Speed",
+   "type": "float",
+   "default": 0,
+   "min": -20,
+   "max": 20,
+   "step": 0.01
+  },
+  {
+   "id": "color",
+   "label": "Line Color",
+   "type": "color",
+   "default": "#ff000000"
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float frequency;\nuniform float lineWidth;\nuniform float opacity;\nuniform float angle;\nuniform float speed;\nlayout(color) uniform half4 color;\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float2 d = coord - screen.xy;\n    float a = radians(angle);\n    float p = d.x * sin(a) + d.y * cos(a);\n    float wave = abs(fract(p * frequency / 100.0 + time * speed) - 0.5) * 2.0;\n    float line = smoothstep(lineWidth, 1.0, wave);\n    float k = clamp(opacity, 0.0, 1.0) * line;\n    float3 rgb = mix(float3(src.rgb), float3(color.rgb) * float(color.a), k);\n    return half4(half3(clamp(rgb, 0.0, 1.0)), src.a);\n}\n"
+}

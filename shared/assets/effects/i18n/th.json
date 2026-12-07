@@ -23,7 +23,8 @@
   "aeglow": "เรืองแสงและแสง",
   "aetone": "สีและโทน",
   "aetime": "เวลาและการเคลื่อนไหว",
-  "aenoise": "การสร้างและนอยซ์"
+  "aenoise": "การสร้างและนอยซ์",
+  "aekey": "แมตต์/มาสก์/คีย์"
  },
  "effects": {
   "advancedchromakey": {
@@ -10361,7 +10362,7 @@
    }
   },
   "sduotone": {
-   "name": "S_DuoTone",
+   "name": "Duotone AE",
    "description": "จับคู่ความสว่างของเลเยอร์กับสองสี: เงามืดเป็นสีเข้ม ไฮไลต์เป็นสีอ่อน ปริมาณใช้ผสมกับต้นฉบับ",
    "params": {
     "dark": {
@@ -10376,7 +10377,7 @@
    }
   },
   "sglow": {
-   "name": "S_Glow",
+   "name": "Glow AE",
    "description": "การเรืองแสงสไตล์ Sapphire: เก็บไฮไลต์ที่สูงกว่าขีดเริ่ม ทำให้เบลอด้วยเบลอ ปรับสีและขนาดด้วยความเข้มและสี แล้วเพิ่มแสงทับเลเยอร์",
    "params": {
     "threshold": {
@@ -10397,7 +10398,7 @@
    }
   },
   "semboss": {
-   "name": "S_Emboss",
+   "name": "Emboss AE",
    "description": "นูนสไตล์ Sapphire: ส่องเลเยอร์จากมุมด้วยความสูงและความมัน เปลี่ยนขอบเป็นลายนูน ปริมาณใช้ผสมกับต้นฉบับ",
    "params": {
     "angle": {
@@ -10415,7 +10416,7 @@
    }
   },
   "sblur": {
-   "name": "S_Blur",
+   "name": "Blur AE",
    "description": "เบลอเกาส์เซียนสไตล์ Sapphire: รัศมีแนวนอนและแนวตั้งแยกกัน ขอบแบบจำกัด สะท้อน หรือปูกระเบื้องในแต่ละแกน และผสมกับต้นฉบับ",
    "params": {
     "blurx": {
@@ -10630,7 +10631,7 @@
    }
   },
   "sturbulentdisplace": {
-   "name": "S_TurbulentDisplace",
+   "name": "Turbulent Displace AE",
    "description": "การแทนที่แบบปั่นป่วน: นอยซ์แฟรกทัลเลื่อนพิกเซลตามปริมาณในสเกลขนาด ด้วยอ็อกเทฟความซับซ้อนและเฟสวิวัฒน์ สไตล์ปั่นป่วน นูน หรือบิด พร้อมปักหมุดขอบเสริม",
    "params": {
     "amount": {
@@ -10770,7 +10771,7 @@
    }
   },
   "srays": {
-   "name": "S_Rays",
+   "name": "Rays AE",
    "description": "แสง volumetric ในพื้นที่หน้าจอจากแหล่งแสง: ตำแหน่งแสง ความยาวรังสี ความสว่าง ขีดเริ่ม การลดลง และสีสร้างการกระเจิง",
    "params": {
     "light": {
@@ -10815,7 +10816,7 @@
    }
   },
   "sflicker": {
-   "name": "S_Flicker",
+   "name": "Flicker AE",
    "description": "การกระพริบแบบฟิล์ม: แอมพลิจูดและความถี่ปรับความสว่างด้วยนอยซ์สุ่ม ซีดเปลี่ยนรูปแบบ และสีกระพริบขยับช่อง RGB แยกกัน",
    "params": {
     "amplitude": {
@@ -10862,7 +10863,7 @@
    }
   },
   "svignette": {
-   "name": "S_Vignette",
+   "name": "Vignette AE",
    "description": "ขอบมืดซูเปอร์เอลลิปส์: รัศมีและความนุ่มกำหนดพื้นที่สว่างและการลดลง ความกลมเปลี่ยนรูปจากวงกลมเป็นสี่เหลี่ยมมุมมน สีและความทึบทำให้มุมมืด",
    "params": {
     "radius": {
@@ -10943,7 +10944,7 @@
    }
   },
   "sgrid": {
-   "name": "S_Grid",
+   "name": "Grid AE",
    "description": "กริดโพรซีเยอร์: ความกว้างเซลล์และความสูงเซลล์กำหนดระยะ ความหนากำหนดเส้น สีและความทึบวาดบนเลเยอร์",
    "params": {
     "cellWidth": {
@@ -11051,7 +11052,7 @@
    }
   },
   "ssharpen": {
-   "name": "S_Sharpen",
+   "name": "Sharpen AE",
    "description": "มาสก์เพิ่มความคม: «รัศมี» ทำให้สำเนาเลเยอร์นุ่มลง «เกณฑ์» ข้ามรายละเอียดคอนทราสต์ต่ำ และ «ปริมาณ» ผสานผลลัพธ์ที่คมกลับมา",
    "params": {
     "amount": {
@@ -11168,7 +11169,7 @@
    }
   },
   "scolorize": {
-   "name": "S_Colorize",
+   "name": "Colorize AE",
    "description": "แผนที่ความสว่างผ่านสี โดยมี Amount ผสมกันมากกว่าต้นฉบับ",
    "params": {
     "color": {
@@ -11204,7 +11205,7 @@
    }
   },
   "slevels": {
-   "name": "S_Levels",
+   "name": "Levels AE",
    "description": "ทำการแมปจุดดำและจุดขาวใหม่ให้เต็มช่วง และโค้งงอตรงกลางด้วยแกมมา",
    "params": {
     "black": {
@@ -11234,7 +11235,7 @@
    }
   },
   "sdirectionalblur": {
-   "name": "S_DirectionalBlur",
+   "name": "Directional Blur AE",
    "description": "ทาเลเยอร์ตามมุมต่อความยาวด้วยเส้นแตะสิบสองเส้น",
    "params": {
     "angle": {
@@ -11246,7 +11247,7 @@
    }
   },
   "sradialblur": {
-   "name": "S_RadialBlur",
+   "name": "Radial Blur AE",
    "description": "หมุนสิบสองครั้งก๊อกไปรอบ ๆ ศูนย์กลาง โดยมี Amount เป็นตัวกำหนดรัศมี",
    "params": {
     "center": {
@@ -11375,7 +11376,7 @@
    }
   },
   "linearwipe": {
-   "name": "Linear Wipe",
+   "name": "Linear Wipe AE",
    "description": "เช็ดระหว่างเลเยอร์และฉากหลังตามมุม โดยมีขอบขนนกที่อ่อนนุ่ม",
    "params": {
     "progress": {
@@ -11390,7 +11391,7 @@
    }
   },
   "sradialwipe": {
-   "name": "S_RadialWipe",
+   "name": "Radial Wipe AE",
    "description": "การเช็ดแบบรัศมีแบบนาฬิกาพร้อมขอบที่นุ่มนวลและมุมเริ่มต้นที่ปรับได้",
    "params": {
     "progress": {
@@ -11458,6 +11459,249 @@
     },
     "stagger": {
      "label": "เหลื่อม"
+    }
+   }
+  },
+  "ccdropshadow": {
+   "name": "Drop Shadow AE",
+   "description": "Draws a soft offset shadow under the layer, with colour, opacity, direction and distance.",
+   "params": {
+    "color": {
+     "label": "สีเงา"
+    },
+    "opacity": {
+     "label": "ความทึบ"
+    },
+    "direction": {
+     "label": "ทิศทาง"
+    },
+    "travel": {
+     "label": "ระยะทาง"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    }
+   }
+  },
+  "bevelalpha": {
+   "name": "Bevel Alpha",
+   "description": "Builds a bevel from the alpha edge and lights it from an angle, turning flat text or logos into raised shapes.",
+   "params": {
+    "thickness": {
+     "label": "ความหนาของขอบ"
+    },
+    "direction": {
+     "label": "มุมแสง"
+    },
+    "light": {
+     "label": "สีอ่อน"
+    },
+    "intensity": {
+     "label": "ความเข้มของแสง"
+    }
+   }
+  },
+  "sdeepshadow": {
+   "name": "S_DropShadow3D",
+   "description": "Projects a perspective shadow onto the floor beneath the layer, with a soft falloff away from the base.",
+   "params": {
+    "color": {
+     "label": "สีเงา"
+    },
+    "opacity": {
+     "label": "ความทึบ"
+    },
+    "travel": {
+     "label": "ระยะทาง"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "angle": {
+     "label": "มุมพื้น"
+    }
+   }
+  },
+  "basic3d": {
+   "name": "Basic 3D",
+   "description": "Turns the layer in perspective with Swivel and Tilt, and adds a soft specular sheen as it faces the light.",
+   "params": {
+    "swivel": {
+     "label": "หมุน"
+    },
+    "tilt": {
+     "label": "เอียง"
+    },
+    "perspective": {
+     "label": "ระยะทางถึงภาพ"
+    },
+    "highlight": {
+     "label": "ไฮไลท์พิเศษ"
+    }
+   }
+  },
+  "sextract": {
+   "name": "Extract",
+   "description": "Keeps only the pixels inside a luminance window, with soft Black and White falloff.",
+   "params": {
+    "black": {
+     "label": "จุดดำ"
+    },
+    "white": {
+     "label": "จุดขาว"
+    },
+    "blackSoft": {
+     "label": "ความนุ่มนวลสีดำ"
+    },
+    "whiteSoft": {
+     "label": "ความนุ่มนวลสีขาว"
+    }
+   }
+  },
+  "sfilmeffect": {
+   "name": "S_FilmEffect",
+   "description": "Film emulation with exposure, red halation, organic grain and a soft vignette.",
+   "params": {
+    "exposure": {
+     "label": "การเปิดรับ"
+    },
+    "halation": {
+     "label": "การระงับ"
+    },
+    "grain": {
+     "label": "จำนวนเมล็ดข้าว"
+    },
+    "vignette": {
+     "label": "บทความสั้น"
+    }
+   }
+  },
+  "sscanlines": {
+   "name": "Scanlines AE",
+   "description": "Rolling CRT scan lines with adjustable frequency, width, opacity, angle and colour.",
+   "params": {
+    "frequency": {
+     "label": "ความถี่ของเส้น"
+    },
+    "lineWidth": {
+     "label": "ความกว้างของเส้น"
+    },
+    "opacity": {
+     "label": "ความทึบ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "speed": {
+     "label": "ความเร็วม้วน"
+    },
+    "color": {
+     "label": "สีของเส้น"
+    }
+   }
+  },
+  "szebra": {
+   "name": "S_Zebra",
+   "description": "Turns smooth luminance into topographic zebra bands, with Frequency, Phase and two colours.",
+   "params": {
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "phase": {
+     "label": "เฟส"
+    },
+    "sharpness": {
+     "label": "ความคม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    }
+   }
+  },
+  "cckaleida": {
+   "name": "CC Kaleida",
+   "description": "Mirrors the layer into a kaleidoscope of sectors, with Rotation and Size.",
+   "params": {
+    "center": {
+     "label": "ศูนย์"
+    },
+    "sides": {
+     "label": "มิเรอร์"
+    },
+    "rotation": {
+     "label": "การหมุน"
+    },
+    "scale": {
+     "label": "ขนาด"
+    }
+   }
+  },
+  "sedecolorize": {
+   "name": "S_EdgeColorize",
+   "description": "Finds the layer contours and paints them with a hue from the gradient direction, over a dimmed original.",
+   "params": {
+    "width": {
+     "label": "ความกว้างของขอบ"
+    },
+    "threshold": {
+     "label": "เกณฑ์ขอบ"
+    },
+    "hue": {
+     "label": "เว้กะ"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "background": {
+     "label": "ผสมพื้นหลัง"
+    }
+   }
+  },
+  "ccrepetile": {
+   "name": "CC RepeTile",
+   "description": "Tiles the layer across the frame with mirrored repeats and adjustable Tile X and Tile Y.",
+   "params": {
+    "tileX": {
+     "label": "ไทล์ X"
+    },
+    "tileY": {
+     "label": "ไทล์ Y"
+    },
+    "mirror": {
+     "label": "กระจก"
+    },
+    "scale": {
+     "label": "ขนาด"
+    }
+   }
+  },
+  "ccspotlight": {
+   "name": "CC Spotlight",
+   "description": "A cone of light from From to To, with Cone Angle, Edge Softness, Intensity, Color and Ambient.",
+   "params": {
+    "from": {
+     "label": "จาก"
+    },
+    "to": {
+     "label": "ถึง"
+    },
+    "cone": {
+     "label": "มุมกรวย"
+    },
+    "edge": {
+     "label": "ความนุ่มนวลของขอบ"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "ambient": {
+     "label": "สิ่งแวดล้อม"
     }
    }
   }

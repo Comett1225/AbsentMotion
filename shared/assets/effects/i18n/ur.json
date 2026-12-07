@@ -23,7 +23,8 @@
   "aeglow": "چمک اور روشنی",
   "aetone": "رنگ اور ٹون",
   "aetime": "وقت اور حرکت",
-  "aenoise": "تخلیق اور شور"
+  "aenoise": "تخلیق اور شور",
+  "aekey": "میٹ/ماسک/کی"
  },
  "effects": {
   "advancedchromakey": {
@@ -10361,7 +10362,7 @@
    }
   },
   "sduotone": {
-   "name": "S_DuoTone",
+   "name": "Duotone AE",
    "description": "تہہ کی روشنی کو دو رنگوں پر منتقل کرتا ہے: سائے میں گہرا، روشنی میں ہلکا؛ مقدار اصل کے ساتھ ملاتی ہے۔",
    "params": {
     "dark": {
@@ -10376,7 +10377,7 @@
    }
   },
   "sglow": {
-   "name": "S_Glow",
+   "name": "Glow AE",
    "description": "Sapphire طرز کی چمک: حد سے اوپر کی روشنی رکھتی ہے، دھندلاہٹ سے نرم کرتی ہے، شدت اور رنگ سے رنگتی ہے اور چمک تہہ پر شامل کرتی ہے۔",
    "params": {
     "threshold": {
@@ -10397,7 +10398,7 @@
    }
   },
   "semboss": {
-   "name": "S_Emboss",
+   "name": "Emboss AE",
    "description": "Sapphire طرز کا ابھار: زاویہ سے اونچائی اور چمک کے ساتھ تہہ کو روشن کرتا ہے اور کناروں کو ابھرا ہوا بناتا ہے؛ مقدار اصل کے ساتھ ملاتی ہے۔",
    "params": {
     "angle": {
@@ -10415,7 +10416,7 @@
    }
   },
   "sblur": {
-   "name": "S_Blur",
+   "name": "Blur AE",
    "description": "Sapphire طرز کی گاؤسی بلر: افقی اور عمودی رداس الگ، ہر محور پر حد بندی، انعکاس یا ٹائل کنارے اور اصل کے ساتھ امتزاج۔",
    "params": {
     "blurx": {
@@ -10630,7 +10631,7 @@
    }
   },
   "sturbulentdisplace": {
-   "name": "S_TurbulentDisplace",
+   "name": "Turbulent Displace AE",
    "description": "ہنگامہ خیز ہٹاؤ: فریکٹل شور پکسلز کو سائز کے پیمانے پر مقدار سے ہلاتا ہے، پیچیدگی اوکٹیو اور ارتقا فیز کے ساتھ؛ انداز ہنگامہ، ابھار یا مروڑ، اختیاری کنارہ پننگ کے ساتھ۔",
    "params": {
     "amount": {
@@ -10770,7 +10771,7 @@
    }
   },
   "srays": {
-   "name": "S_Rays",
+   "name": "Rays AE",
    "description": "روشنی کے منبع سے اسکرین اسپیس والیومیٹرک شعاعیں: روشنی کی پوزیشن، شعاع لمبائی، چمک، حد، کمی اور رنگ بکھرنے کو بناتے ہیں۔",
    "params": {
     "light": {
@@ -10815,7 +10816,7 @@
    }
   },
   "sflicker": {
-   "name": "S_Flicker",
+   "name": "Flicker AE",
    "description": "فلمی جھلملاہٹ: طول اور تعدد بے ترتیب شور سے چمک بدلتے ہیں، بیج پیٹرن بدلتا ہے اور رنگ جھلملاہٹ RGB چینل الگ ہلاتی ہے۔",
    "params": {
     "amplitude": {
@@ -10862,7 +10863,7 @@
    }
   },
   "svignette": {
-   "name": "S_Vignette",
+   "name": "Vignette AE",
    "description": "سپر بیضوی ونیٹ: رداس اور نرمی روشن علاقہ اور کمی طے کرتے ہیں، گولائی شکل کو دائرے سے گول مستطیل میں بدلتی ہے، رنگ اور دھندلاہٹ کونوں کو گہرا کرتے ہیں۔",
    "params": {
     "radius": {
@@ -10943,7 +10944,7 @@
    }
   },
   "sgrid": {
-   "name": "S_Grid",
+   "name": "Grid AE",
    "description": "پروسیجرل گرڈ: سیل چوڑائی اور سیل اونچائی فاصلہ طے کرتی ہیں، موٹائی لکیریں، رنگ اور دھندلاہٹ تہہ پر کھینچتے ہیں۔",
    "params": {
     "cellWidth": {
@@ -11051,7 +11052,7 @@
    }
   },
   "ssharpen": {
-   "name": "S_Sharpen",
+   "name": "Sharpen AE",
    "description": "ان شارپ ماسک: «رداس» لیئر کی نقل کو نرم کرتا ہے، «حد» کم کنٹراسٹ کی تفصیل چھوڑ دیتی ہے اور «مقدار» تیز نتیجہ واپس ملاتی ہے۔",
    "params": {
     "amount": {
@@ -11168,7 +11169,7 @@
    }
   },
   "scolorize": {
-   "name": "S_Colorize",
+   "name": "Colorize AE",
    "description": "رنگ کے ذریعے نقشہ جات کی روشنی، رقم کو اصل پر ملا کر۔",
    "params": {
     "color": {
@@ -11204,7 +11205,7 @@
    }
   },
   "slevels": {
-   "name": "S_Levels",
+   "name": "Levels AE",
    "description": "بلیک پوائنٹ اور وائٹ پوائنٹ کو مکمل رینج کی طرف ریمپ کرتا ہے اور بیچ کو گاما کے ساتھ موڑتا ہے۔",
    "params": {
     "black": {
@@ -11234,7 +11235,7 @@
    }
   },
   "sdirectionalblur": {
-   "name": "S_DirectionalBlur",
+   "name": "Directional Blur AE",
    "description": "بارہ ٹیپ لائن کے ساتھ زاویہ کی لمبائی کے ساتھ پرت کو سمیر کرتا ہے۔",
    "params": {
     "angle": {
@@ -11246,7 +11247,7 @@
    }
   },
   "sradialblur": {
-   "name": "S_RadialBlur",
+   "name": "Radial Blur AE",
    "description": "رقم کے رداس کو ترتیب دینے کے ساتھ، مرکز کے ارد گرد بارہ ٹیپس گھماتا ہے۔",
    "params": {
     "center": {
@@ -11375,7 +11376,7 @@
    }
   },
   "linearwipe": {
-   "name": "Linear Wipe",
+   "name": "Linear Wipe AE",
    "description": "پرت اور پس منظر کے درمیان ایک زاویہ کے ساتھ، ایک نرم پروں والے کنارے کے ساتھ مسح کرتا ہے۔",
    "params": {
     "progress": {
@@ -11390,7 +11391,7 @@
    }
   },
   "sradialwipe": {
-   "name": "S_RadialWipe",
+   "name": "Radial Wipe AE",
    "description": "نرم کنارے اور ایڈجسٹ اسٹارٹ اینگل کے ساتھ گھڑی کی طرز کا ریڈیل وائپ۔",
    "params": {
     "progress": {
@@ -11458,6 +11459,249 @@
     },
     "stagger": {
      "label": "اسٹیگر"
+    }
+   }
+  },
+  "ccdropshadow": {
+   "name": "Drop Shadow AE",
+   "description": "رنگ، دھندلاپن، سمت اور فاصلے کے ساتھ تہہ کے نیچے ایک نرم آفسیٹ شیڈو کھینچتا ہے۔",
+   "params": {
+    "color": {
+     "label": "شیڈو رنگ"
+    },
+    "opacity": {
+     "label": "اوپیسٹی"
+    },
+    "direction": {
+     "label": "ڈائریکشن"
+    },
+    "travel": {
+     "label": "فاصلہ"
+    },
+    "softness": {
+     "label": "نرمی"
+    }
+   }
+  },
+  "bevelalpha": {
+   "name": "Bevel Alpha",
+   "description": "الفا کنارے سے ایک بیول بناتا ہے اور اسے زاویہ سے روشن کرتا ہے، فلیٹ متن یا لوگو کو ابھری ہوئی شکلوں میں بدل دیتا ہے۔",
+   "params": {
+    "thickness": {
+     "label": "Edge Thickness"
+    },
+    "direction": {
+     "label": "روشنی کا زاویہ"
+    },
+    "light": {
+     "label": "روشنی کا رنگ"
+    },
+    "intensity": {
+     "label": "لائٹ کی شدت"
+    }
+   }
+  },
+  "sdeepshadow": {
+   "name": "S_DropShadow3D",
+   "description": "تہہ کے نیچے فرش پر ایک نقطہ نظر کا سایہ پیش کرتا ہے، جس میں بیس سے دور ایک نرم فال آف ہوتا ہے۔",
+   "params": {
+    "color": {
+     "label": "شیڈو رنگ"
+    },
+    "opacity": {
+     "label": "اوپیسٹی"
+    },
+    "travel": {
+     "label": "فاصلہ"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "angle": {
+     "label": "Floor Angle"
+    }
+   }
+  },
+  "basic3d": {
+   "name": "Basic 3D",
+   "description": "کنڈا اور جھکاؤ کے ساتھ پرت کو تناظر میں موڑتا ہے، اور روشنی کا سامنا کرتے ہوئے ایک نرم مخصوص چمک کا اضافہ کرتا ہے۔",
+   "params": {
+    "swivel": {
+     "label": "Swivel"
+    },
+    "tilt": {
+     "label": "جھکاؤ"
+    },
+    "perspective": {
+     "label": "Distance to Image"
+    },
+    "highlight": {
+     "label": "Specular Highlight"
+    }
+   }
+  },
+  "sextract": {
+   "name": "Extract",
+   "description": "نرم بلیک اینڈ وائٹ فال آف کے ساتھ صرف پکسلز کو چمکیلی کھڑکی کے اندر رکھتا ہے۔",
+   "params": {
+    "black": {
+     "label": "Black Point"
+    },
+    "white": {
+     "label": "White Point"
+    },
+    "blackSoft": {
+     "label": "Black Softness"
+    },
+    "whiteSoft": {
+     "label": "White Softness"
+    }
+   }
+  },
+  "sfilmeffect": {
+   "name": "S_FilmEffect",
+   "description": "نمائش کے ساتھ فلم ایمولیشن، ریڈ ہیلیشن، نامیاتی اناج اور ایک نرم وگنیٹ۔",
+   "params": {
+    "exposure": {
+     "label": "ایکسپوژر"
+    },
+    "halation": {
+     "label": "Halation"
+    },
+    "grain": {
+     "label": "Grain Amount"
+    },
+    "vignette": {
+     "label": "ویگنیٹ"
+    }
+   }
+  },
+  "sscanlines": {
+   "name": "Scanlines AE",
+   "description": "ایڈجسٹ فریکوئنسی، چوڑائی، دھندلاپن، زاویہ اور رنگ کے ساتھ رولنگ CRT اسکین لائنز۔",
+   "params": {
+    "frequency": {
+     "label": "Lines Frequency"
+    },
+    "lineWidth": {
+     "label": "لائن چوڑائی"
+    },
+    "opacity": {
+     "label": "اوپیسٹی"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "speed": {
+     "label": "رول اسپیڈ"
+    },
+    "color": {
+     "label": "لائن رنگ"
+    }
+   }
+  },
+  "szebra": {
+   "name": "S_Zebra",
+   "description": "فریکوئنسی، فیز اور دو رنگوں کے ساتھ ہموار روشنی کو ٹوپوگرافک زیبرا بینڈز میں بدل دیتا ہے۔",
+   "params": {
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "phase": {
+     "label": "فیز"
+    },
+    "sharpness": {
+     "label": "Sharpness"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    }
+   }
+  },
+  "cckaleida": {
+   "name": "CC Kaleida",
+   "description": "گردش اور سائز کے ساتھ پرت کو سیکٹرز کے کلیڈوسکوپ میں آئینہ دیتا ہے۔",
+   "params": {
+    "center": {
+     "label": "سینٹر"
+    },
+    "sides": {
+     "label": "Mirroring"
+    },
+    "rotation": {
+     "label": "روٹیشن"
+    },
+    "scale": {
+     "label": "سائز"
+    }
+   }
+  },
+  "sedecolorize": {
+   "name": "S_EdgeColorize",
+   "description": "پرت کی شکلیں تلاش کرتا ہے اور اسے مدھم اصل پر، تدریجی سمت سے رنگت سے پینٹ کرتا ہے۔",
+   "params": {
+    "width": {
+     "label": "Edge Width"
+    },
+    "threshold": {
+     "label": "Edge Threshold"
+    },
+    "hue": {
+     "label": "ہیو شفٹ"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "background": {
+     "label": "Background Mix"
+    }
+   }
+  },
+  "ccrepetile": {
+   "name": "CC RepeTile",
+   "description": "فریم میں پرت کو آئینہ دار دہرانے اور ایڈجسٹ ٹائل X اور ٹائل Y کے ساتھ ٹائل کرتا ہے۔",
+   "params": {
+    "tileX": {
+     "label": "Tile X"
+    },
+    "tileY": {
+     "label": "Tile Y"
+    },
+    "mirror": {
+     "label": "مرر"
+    },
+    "scale": {
+     "label": "سائز"
+    }
+   }
+  },
+  "ccspotlight": {
+   "name": "CC Spotlight",
+   "description": "مخروطی زاویہ، کنارے کی نرمی، شدت، رنگ اور محیط کے ساتھ، سے تا تک روشنی کا ایک شنک۔",
+   "params": {
+    "from": {
+     "label": "From"
+    },
+    "to": {
+     "label": "To"
+    },
+    "cone": {
+     "label": "Cone Angle"
+    },
+    "edge": {
+     "label": "Edge Softness"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "ambient": {
+     "label": "ایمبیئنٹ"
     }
    }
   }

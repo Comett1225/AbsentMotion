@@ -298,5 +298,17 @@
  "sradialwipe",
  "venetianblinds",
  "sdissolveflash",
- "cardwipe"
+ "cardwipe",
+ "ccdropshadow",
+ "bevelalpha",
+ "sdeepshadow",
+ "basic3d",
+ "sextract",
+ "sfilmeffect",
+ "sscanlines",
+ "szebra",
+ "cckaleida",
+ "sedecolorize",
+ "ccrepetile",
+ "ccspotlight"
 ]

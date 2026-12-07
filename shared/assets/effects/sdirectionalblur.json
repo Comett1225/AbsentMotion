@@ -1,6 +1,6 @@
 {
  "id": "sdirectionalblur",
- "name": "S_DirectionalBlur",
+ "name": "Directional Blur AE",
  "category": "ae",
  "group": "aeblur",
  "since": "5.5.5",

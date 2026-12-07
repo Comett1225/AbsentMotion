@@ -23,7 +23,8 @@
   "aeglow": "درخشش و نور",
   "aetone": "رنگ و تُن",
   "aetime": "زمان و حرکت",
-  "aenoise": "تولید و نویز"
+  "aenoise": "تولید و نویز",
+  "aekey": "ماسک/کی"
  },
  "effects": {
   "advancedchromakey": {
@@ -10361,7 +10362,7 @@
    }
   },
   "sduotone": {
-   "name": "S_DuoTone",
+   "name": "Duotone AE",
    "description": "روشنایی لایه را با دو رنگ نگاشت می‌کند: تیره در سایه‌ها، روشن در نورها؛ مقدار با اصلی ترکیب می‌کند.",
    "params": {
     "dark": {
@@ -10376,7 +10377,7 @@
    }
   },
   "sglow": {
-   "name": "S_Glow",
+   "name": "Glow AE",
    "description": "درخشش به سبک Sapphire: نورهای بالای آستانه را نگه می‌دارد، با تاری نرم‌شان می‌کند، با شدت و رنگ رنگ‌آمیزی و مقیاس می‌کند و درخشش را روی لایه می‌افزاید.",
    "params": {
     "threshold": {
@@ -10397,7 +10398,7 @@
    }
   },
   "semboss": {
-   "name": "S_Emboss",
+   "name": "Emboss AE",
    "description": "برجستگی به سبک Sapphire: لایه را از زاویه با ارتفاع و درخشش روشن می‌کند و لبه‌ها را به برجستگی تبدیل می‌کند؛ مقدار با اصلی ترکیب می‌کند.",
    "params": {
     "angle": {
@@ -10415,7 +10416,7 @@
    }
   },
   "sblur": {
-   "name": "S_Blur",
+   "name": "Blur AE",
    "description": "تاری گاوسی به سبک Sapphire: شعاع افقی و عمودی جداگانه، لبه‌های برش، بازتاب یا کاشی روی هر محور و ترکیب با اصلی.",
    "params": {
     "blurx": {
@@ -10630,7 +10631,7 @@
    }
   },
   "sturbulentdisplace": {
-   "name": "S_TurbulentDisplace",
+   "name": "Turbulent Displace AE",
    "description": "جابجایی آشفته: نویز فراکتالی پیکسل‌ها را به اندازه مقدار در مقیاس اندازه با اکتاوهای پیچیدگی و فاز تحول جابجا می‌کند؛ سبک‌های آشفتگی، برآمدگی یا پیچش با سنجاق اختیاری لبه‌ها.",
    "params": {
     "amount": {
@@ -10770,7 +10771,7 @@
    }
   },
   "srays": {
-   "name": "S_Rays",
+   "name": "Rays AE",
    "description": "پرتوهای حجمی در فضای صفحه از یک منبع نور: موقعیت نور، طول پرتو، روشنایی، آستانه، افت و رنگ پراکندگی را می‌سازند.",
    "params": {
     "light": {
@@ -10815,7 +10816,7 @@
    }
   },
   "sflicker": {
-   "name": "S_Flicker",
+   "name": "Flicker AE",
    "description": "سوسوی فیلم: دامنه و فرکانس روشنایی را با نویز تصادفی مدوله می‌کنند، دانه الگو را عوض می‌کند و سوسوی رنگی کانال‌های RGB را جدا حرکت می‌دهد.",
    "params": {
     "amplitude": {
@@ -10862,7 +10863,7 @@
    }
   },
   "svignette": {
-   "name": "S_Vignette",
+   "name": "Vignette AE",
    "description": "وینیت سوپر بیضی: شعاع و نرمی ناحیه روشن و افت را تعیین می‌کنند، گردی شکل را از دایره به مستطیل گرد تغییر می‌دهد و رنگ و شفافیت گوشه‌ها را تیره می‌کنند.",
    "params": {
     "radius": {
@@ -10943,7 +10944,7 @@
    }
   },
   "sgrid": {
-   "name": "S_Grid",
+   "name": "Grid AE",
    "description": "شبکه رویه‌ای: پهنای خانه و ارتفاع خانه فاصله را تعیین می‌کنند، ضخامت خطوط را، و رنگ و شفافیت آن‌ها را روی لایه می‌کشند.",
    "params": {
     "cellWidth": {
@@ -11051,7 +11052,7 @@
    }
   },
   "ssharpen": {
-   "name": "S_Sharpen",
+   "name": "Sharpen AE",
    "description": "ماسک وضوح: «شعاع» نسخه‌ای از لایه را نرم می‌کند، «آستانه» جزئیات کم‌کنتراست را نادیده می‌گیرد و «مقدار» نتیجه تیز را برمی‌گرداند.",
    "params": {
     "amount": {
@@ -11168,7 +11169,7 @@
    }
   },
   "scolorize": {
-   "name": "S_Colorize",
+   "name": "Colorize AE",
    "description": "درخشندگی نقشه ها از طریق رنگ، با ترکیب مقدار آن با نسخه اصلی.",
    "params": {
     "color": {
@@ -11204,7 +11205,7 @@
    }
   },
   "slevels": {
-   "name": "S_Levels",
+   "name": "Levels AE",
    "description": "نقطه سیاه و نقطه سفید را در محدوده کامل باز می کند و وسط را با گاما خم می کند.",
    "params": {
     "black": {
@@ -11234,7 +11235,7 @@
    }
   },
   "sdirectionalblur": {
-   "name": "S_DirectionalBlur",
+   "name": "Directional Blur AE",
    "description": "لایه را در امتداد Angle by Length با یک خط دوازده ضربه ای آغشته کنید.",
    "params": {
     "angle": {
@@ -11246,7 +11247,7 @@
    }
   },
   "sradialblur": {
-   "name": "S_RadialBlur",
+   "name": "Radial Blur AE",
    "description": "دوازده ضربه در اطراف مرکز می‌چرخد و مقدار شعاع را تنظیم می‌کند.",
    "params": {
     "center": {
@@ -11375,7 +11376,7 @@
    }
   },
   "linearwipe": {
-   "name": "Linear Wipe",
+   "name": "Linear Wipe AE",
    "description": "بین لایه و پس زمینه در امتداد یک زاویه، با یک لبه پر نرم پاک کنید.",
    "params": {
     "progress": {
@@ -11390,7 +11391,7 @@
    }
   },
   "sradialwipe": {
-   "name": "S_RadialWipe",
+   "name": "Radial Wipe AE",
    "description": "دستمال مرطوب شعاعی به سبک ساعت با لبه نرم و زاویه شروع قابل تنظیم.",
    "params": {
     "progress": {
@@ -11458,6 +11459,249 @@
     },
     "stagger": {
      "label": "پله‌ای"
+    }
+   }
+  },
+  "ccdropshadow": {
+   "name": "Drop Shadow AE",
+   "description": "سایه افست نرمی را در زیر لایه با رنگ، تیرگی، جهت و فاصله ترسیم می کند.",
+   "params": {
+    "color": {
+     "label": "رنگ سایه"
+    },
+    "opacity": {
+     "label": "کدورت"
+    },
+    "direction": {
+     "label": "جهت"
+    },
+    "travel": {
+     "label": "فاصله"
+    },
+    "softness": {
+     "label": "نرمی"
+    }
+   }
+  },
+  "bevelalpha": {
+   "name": "Bevel Alpha",
+   "description": "یک اریب از لبه آلفا ایجاد می کند و آن را از یک زاویه روشن می کند و متن یا لوگوهای صاف را به اشکال برجسته تبدیل می کند.",
+   "params": {
+    "thickness": {
+     "label": "ضخامت لبه"
+    },
+    "direction": {
+     "label": "زاویه نور"
+    },
+    "light": {
+     "label": "رنگ روشن"
+    },
+    "intensity": {
+     "label": "شدت نور"
+    }
+   }
+  },
+  "sdeepshadow": {
+   "name": "S_DropShadow3D",
+   "description": "یک سایه پرسپکتیو روی کف زیر لایه، با یک ریزش نرم و دور از پایه ایجاد می کند.",
+   "params": {
+    "color": {
+     "label": "رنگ سایه"
+    },
+    "opacity": {
+     "label": "کدورت"
+    },
+    "travel": {
+     "label": "فاصله"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "angle": {
+     "label": "زاویه کف"
+    }
+   }
+  },
+  "basic3d": {
+   "name": "Basic 3D",
+   "description": "با چرخاندن و شیب لایه را در حالت پرسپکتیو می‌چرخاند و درخشندگی چشمگیر ملایمی به آن اضافه می‌کند.",
+   "params": {
+    "swivel": {
+     "label": "چرخشی"
+    },
+    "tilt": {
+     "label": "شیب"
+    },
+    "perspective": {
+     "label": "فاصله تا تصویر"
+    },
+    "highlight": {
+     "label": "برجسته تماشایی"
+    }
+   }
+  },
+  "sextract": {
+   "name": "Extract",
+   "description": "تنها پیکسل‌ها را در یک پنجره روشنایی با ریزش ملایم سیاه و سفید نگه می‌دارد.",
+   "params": {
+    "black": {
+     "label": "نقطه سیاه"
+    },
+    "white": {
+     "label": "نقطه سفید"
+    },
+    "blackSoft": {
+     "label": "نرمی سیاه"
+    },
+    "whiteSoft": {
+     "label": "نرمی سفید"
+    }
+   }
+  },
+  "sfilmeffect": {
+   "name": "S_FilmEffect",
+   "description": "شبیه‌سازی فیلم با نوردهی، هالاسیون قرمز، دانه‌های آلی و رنگ‌بندی نرم.",
+   "params": {
+    "exposure": {
+     "label": "قرار گرفتن در معرض"
+    },
+    "halation": {
+     "label": "هالاسیون"
+    },
+    "grain": {
+     "label": "مقدار دانه"
+    },
+    "vignette": {
+     "label": "وینیت"
+    }
+   }
+  },
+  "sscanlines": {
+   "name": "Scanlines AE",
+   "description": "رولینگ خطوط اسکن CRT با فرکانس، عرض، کدورت، زاویه و رنگ قابل تنظیم.",
+   "params": {
+    "frequency": {
+     "label": "فرکانس خطوط"
+    },
+    "lineWidth": {
+     "label": "عرض خط"
+    },
+    "opacity": {
+     "label": "کدورت"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "speed": {
+     "label": "سرعت رول"
+    },
+    "color": {
+     "label": "رنگ خط"
+    }
+   }
+  },
+  "szebra": {
+   "name": "S_Zebra",
+   "description": "روشنایی صاف را به نوارهای گورخر توپوگرافی با فرکانس، فاز و دو رنگ تبدیل می کند.",
+   "params": {
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "phase": {
+     "label": "فاز"
+    },
+    "sharpness": {
+     "label": "وضوح"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    }
+   }
+  },
+  "cckaleida": {
+   "name": "CC Kaleida",
+   "description": "لایه را با چرخش و اندازه به شکل کالیدوسکوپی از بخش ها منعکس می کند.",
+   "params": {
+    "center": {
+     "label": "مرکز"
+    },
+    "sides": {
+     "label": "آینه کاری"
+    },
+    "rotation": {
+     "label": "چرخش"
+    },
+    "scale": {
+     "label": "سایز"
+    }
+   }
+  },
+  "sedecolorize": {
+   "name": "S_EdgeColorize",
+   "description": "خطوط خطوط را پیدا می کند و آنها را با رنگی از جهت گرادیان، روی یک نسخه اصلی کم نور رنگ می کند.",
+   "params": {
+    "width": {
+     "label": "عرض لبه"
+    },
+    "threshold": {
+     "label": "آستانه لبه"
+    },
+    "hue": {
+     "label": "تغییر رنگ"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "background": {
+     "label": "میکس پس زمینه"
+    }
+   }
+  },
+  "ccrepetile": {
+   "name": "CC RepeTile",
+   "description": "لایه را در سراسر قاب با تکرارهای آینه ای و قابل تنظیم کاشی X و کاشی Y کاشی می کند.",
+   "params": {
+    "tileX": {
+     "label": "کاشی X"
+    },
+    "tileY": {
+     "label": "کاشی Y"
+    },
+    "mirror": {
+     "label": "آینه"
+    },
+    "scale": {
+     "label": "سایز"
+    }
+   }
+  },
+  "ccspotlight": {
+   "name": "CC Spotlight",
+   "description": "مخروطی نور از از به به، با زاویه مخروط، نرمی لبه، شدت، رنگ و محیط.",
+   "params": {
+    "from": {
+     "label": "از"
+    },
+    "to": {
+     "label": "به"
+    },
+    "cone": {
+     "label": "زاویه مخروطی"
+    },
+    "edge": {
+     "label": "نرمی لبه"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "ambient": {
+     "label": "محیط"
     }
    }
   }

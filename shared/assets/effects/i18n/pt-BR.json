@@ -23,7 +23,8 @@
   "aeglow": "Brilho e luz",
   "aetone": "Cor e tom",
   "aetime": "Tempo e movimento",
-  "aenoise": "Geração e ruído"
+  "aenoise": "Geração e ruído",
+  "aekey": "Matte/Máscara/Chave"
  },
  "effects": {
   "advancedchromakey": {
@@ -10361,7 +10362,7 @@
    }
   },
   "sduotone": {
-   "name": "S_DuoTone",
+   "name": "Duotone AE",
    "description": "Colore o brilho da camada com duas cores: escura nas sombras, clara nas luzes; Quantidade mistura com o original.",
    "params": {
     "dark": {
@@ -10376,7 +10377,7 @@
    }
   },
   "sglow": {
-   "name": "S_Glow",
+   "name": "Glow AE",
    "description": "Brilho no estilo Sapphire: mantém as luzes acima do Limiar, suaviza com Desfoque, colore e escala com Intensidade e Cor, e adiciona o brilho sobre a camada.",
    "params": {
     "threshold": {
@@ -10397,7 +10398,7 @@
    }
   },
   "semboss": {
-   "name": "S_Emboss",
+   "name": "Emboss AE",
    "description": "Relevo no estilo Sapphire: ilumina a camada a partir do Ângulo com Altura e Brilho, transformando as bordas em relevo; Quantidade mistura com o original.",
    "params": {
     "angle": {
@@ -10415,7 +10416,7 @@
    }
   },
   "sblur": {
-   "name": "S_Blur",
+   "name": "Blur AE",
    "description": "Desfoque gaussiano no estilo Sapphire: raios horizontais e verticais separados, bordas Limitar, Refletir ou Mosaico em cada eixo e Mistura com o original.",
    "params": {
     "blurx": {
@@ -10630,7 +10631,7 @@
    }
   },
   "sturbulentdisplace": {
-   "name": "S_TurbulentDisplace",
+   "name": "Turbulent Displace AE",
    "description": "Deslocamento turbulento: ruído fractal move os pixels por Quantidade na escala de Tamanho com oitavas de Complexidade e fase de Evolução; estilos Turbulência, Inchaço ou Torção, com fixação de bordas opcional.",
    "params": {
     "amount": {
@@ -10770,7 +10771,7 @@
    }
   },
   "srays": {
-   "name": "S_Rays",
+   "name": "Rays AE",
    "description": "Raios volumétricos em espaço de tela de uma fonte de luz: Posição da luz, Comprimento do raio, Brilho, Limiar, Decaimento e Cor formam a dispersão.",
    "params": {
     "light": {
@@ -10815,7 +10816,7 @@
    }
   },
   "sflicker": {
-   "name": "S_Flicker",
+   "name": "Flicker AE",
    "description": "Cintilação de filme: Amplitude e Frequência modulam o brilho com ruído aleatório, Semente muda o padrão e Cintilação de cor move os canais RGB separadamente.",
    "params": {
     "amplitude": {
@@ -10862,7 +10863,7 @@
    }
   },
   "svignette": {
-   "name": "S_Vignette",
+   "name": "Vignette AE",
    "description": "Vinheta de superelipse: Raio e Suavidade definem a área clara e a queda, Arredondamento muda a forma de círculo para retângulo arredondado, Cor e Opacidade escurecem os cantos.",
    "params": {
     "radius": {
@@ -10943,7 +10944,7 @@
    }
   },
   "sgrid": {
-   "name": "S_Grid",
+   "name": "Grid AE",
    "description": "Grade procedural: Largura da célula e Altura da célula definem o espaçamento, Espessura as linhas, Cor e Opacidade as desenham sobre a camada.",
    "params": {
     "cellWidth": {
@@ -11051,7 +11052,7 @@
    }
   },
   "ssharpen": {
-   "name": "S_Sharpen",
+   "name": "Sharpen AE",
    "description": "Máscara de nitidez: «Raio» suaviza uma cópia da camada, «Limiar» ignora detalhes de baixo contraste e «Quantidade» traz o resultado nítido de volta.",
    "params": {
     "amount": {
@@ -11168,7 +11169,7 @@
    }
   },
   "scolorize": {
-   "name": "S_Colorize",
+   "name": "Colorize AE",
    "description": "Mapeia a luminância por meio da cor, com a quantidade misturando-a sobre o original.",
    "params": {
     "color": {
@@ -11204,7 +11205,7 @@
    }
   },
   "slevels": {
-   "name": "S_Levels",
+   "name": "Levels AE",
    "description": "Remapeia o ponto preto e o ponto branco para toda a faixa e dobra o meio com Gama.",
    "params": {
     "black": {
@@ -11234,7 +11235,7 @@
    }
   },
   "sdirectionalblur": {
-   "name": "S_DirectionalBlur",
+   "name": "Directional Blur AE",
    "description": "Mancha a camada ao longo de Ângulo por Comprimento com uma linha de doze toques.",
    "params": {
     "angle": {
@@ -11246,7 +11247,7 @@
    }
   },
   "sradialblur": {
-   "name": "S_RadialBlur",
+   "name": "Radial Blur AE",
    "description": "Gira doze toques em torno do Centro, com Quantidade definindo o raio.",
    "params": {
     "center": {
@@ -11375,7 +11376,7 @@
    }
   },
   "linearwipe": {
-   "name": "Linear Wipe",
+   "name": "Linear Wipe AE",
    "description": "Limpa entre a camada e o fundo ao longo de um ângulo, com uma borda suave e enevoada.",
    "params": {
     "progress": {
@@ -11390,7 +11391,7 @@
    }
   },
   "sradialwipe": {
-   "name": "S_RadialWipe",
+   "name": "Radial Wipe AE",
    "description": "Uma limpeza radial tipo relógio com borda suave e ângulo inicial ajustável.",
    "params": {
     "progress": {
@@ -11458,6 +11459,249 @@
     },
     "stagger": {
      "label": "Escalonamento"
+    }
+   }
+  },
+  "ccdropshadow": {
+   "name": "Drop Shadow AE",
+   "description": "Desenha uma sombra suave deslocada sob a camada, com cor, opacidade, direção e distância.",
+   "params": {
+    "color": {
+     "label": "Cor da Sombra"
+    },
+    "opacity": {
+     "label": "Opacidade"
+    },
+    "direction": {
+     "label": "Direção"
+    },
+    "travel": {
+     "label": "Distância"
+    },
+    "softness": {
+     "label": "Suavidade"
+    }
+   }
+  },
+  "bevelalpha": {
+   "name": "Bevel Alpha",
+   "description": "Cria um chanfro a partir da borda alfa e ilumina-o a partir de um ângulo, transformando texto plano ou logotipos em formas em relevo.",
+   "params": {
+    "thickness": {
+     "label": "Espessura da borda"
+    },
+    "direction": {
+     "label": "Ângulo de Luz"
+    },
+    "light": {
+     "label": "Cor clara"
+    },
+    "intensity": {
+     "label": "Intensidade da Luz"
+    }
+   }
+  },
+  "sdeepshadow": {
+   "name": "S_DropShadow3D",
+   "description": "Projeta uma sombra de perspectiva no chão abaixo da camada, com uma queda suave longe da base.",
+   "params": {
+    "color": {
+     "label": "Cor da Sombra"
+    },
+    "opacity": {
+     "label": "Opacidade"
+    },
+    "travel": {
+     "label": "Distância"
+    },
+    "softness": {
+     "label": "Suavidade"
+    },
+    "angle": {
+     "label": "Ângulo do Piso"
+    }
+   }
+  },
+  "basic3d": {
+   "name": "Basic 3D",
+   "description": "Transforma a camada em perspectiva com Girar e Inclinar e adiciona um brilho especular suave conforme ela fica voltada para a luz.",
+   "params": {
+    "swivel": {
+     "label": "Girar"
+    },
+    "tilt": {
+     "label": "Inclinar"
+    },
+    "perspective": {
+     "label": "Distância até a imagem"
+    },
+    "highlight": {
+     "label": "Destaque Especular"
+    }
+   }
+  },
+  "sextract": {
+   "name": "Extract",
+   "description": "Mantém apenas os pixels dentro de uma janela de luminância, com queda suave em preto e branco.",
+   "params": {
+    "black": {
+     "label": "Ponto Negro"
+    },
+    "white": {
+     "label": "Ponto Branco"
+    },
+    "blackSoft": {
+     "label": "Suavidade Negra"
+    },
+    "whiteSoft": {
+     "label": "Suavidade Branca"
+    }
+   }
+  },
+  "sfilmeffect": {
+   "name": "S_FilmEffect",
+   "description": "Emulação de filme com exposição, halo vermelho, granulação orgânica e vinheta suave.",
+   "params": {
+    "exposure": {
+     "label": "Exposição"
+    },
+    "halation": {
+     "label": "Halação"
+    },
+    "grain": {
+     "label": "Quantidade de grãos"
+    },
+    "vignette": {
+     "label": "Vinheta"
+    }
+   }
+  },
+  "sscanlines": {
+   "name": "Scanlines AE",
+   "description": "Linhas de varredura CRT rolantes com frequência, largura, opacidade, ângulo e cor ajustáveis.",
+   "params": {
+    "frequency": {
+     "label": "Frequência das Linhas"
+    },
+    "lineWidth": {
+     "label": "Largura da linha"
+    },
+    "opacity": {
+     "label": "Opacidade"
+    },
+    "angle": {
+     "label": "Ângulo"
+    },
+    "speed": {
+     "label": "Velocidade de rolagem"
+    },
+    "color": {
+     "label": "Cor da linha"
+    }
+   }
+  },
+  "szebra": {
+   "name": "S_Zebra",
+   "description": "Transforma a luminância suave em bandas zebradas topográficas, com frequência, fase e duas cores.",
+   "params": {
+    "frequency": {
+     "label": "Frequência"
+    },
+    "phase": {
+     "label": "Fase"
+    },
+    "sharpness": {
+     "label": "Nitidez"
+    },
+    "color1": {
+     "label": "Cor 1"
+    },
+    "color2": {
+     "label": "Cor 2"
+    }
+   }
+  },
+  "cckaleida": {
+   "name": "CC Kaleida",
+   "description": "Espelha a camada em um caleidoscópio de setores, com Rotação e Tamanho.",
+   "params": {
+    "center": {
+     "label": "Centro"
+    },
+    "sides": {
+     "label": "Espelhamento"
+    },
+    "rotation": {
+     "label": "Rotação"
+    },
+    "scale": {
+     "label": "Tamanho"
+    }
+   }
+  },
+  "sedecolorize": {
+   "name": "S_EdgeColorize",
+   "description": "Encontra os contornos da camada e pinta-os com uma tonalidade da direção do gradiente, sobre um original esmaecido.",
+   "params": {
+    "width": {
+     "label": "Largura da borda"
+    },
+    "threshold": {
+     "label": "Limite de borda"
+    },
+    "hue": {
+     "label": "Mudança de matiz"
+    },
+    "saturation": {
+     "label": "Saturação"
+    },
+    "background": {
+     "label": "Mistura de fundo"
+    }
+   }
+  },
+  "ccrepetile": {
+   "name": "CC RepeTile",
+   "description": "Coloca a camada lado a lado no quadro com repetições espelhadas e blocos X e blocos Y ajustáveis.",
+   "params": {
+    "tileX": {
+     "label": "Bloco X"
+    },
+    "tileY": {
+     "label": "Bloco Y"
+    },
+    "mirror": {
+     "label": "Espelho"
+    },
+    "scale": {
+     "label": "Tamanho"
+    }
+   }
+  },
+  "ccspotlight": {
+   "name": "CC Spotlight",
+   "description": "Um cone de luz de De para Para, com Ângulo de Cone, Suavidade de Borda, Intensidade, Cor e Ambiente.",
+   "params": {
+    "from": {
+     "label": "De"
+    },
+    "to": {
+     "label": "Para"
+    },
+    "cone": {
+     "label": "Ângulo do Cone"
+    },
+    "edge": {
+     "label": "Suavidade nas bordas"
+    },
+    "intensity": {
+     "label": "Intensidade"
+    },
+    "color": {
+     "label": "Cor"
+    },
+    "ambient": {
+     "label": "Ambiente"
     }
    }
   }

@@ -1,0 +1,50 @@
+{
+ "id": "szebra",
+ "name": "S_Zebra",
+ "category": "ae",
+ "group": "aestylize",
+ "since": "5.5.5",
+ "description": "Turns smooth luminance into topographic zebra bands, with Frequency, Phase and two colours.",
+ "params": [
+  {
+   "id": "frequency",
+   "label": "Frequency",
+   "type": "float",
+   "default": 12,
+   "min": 1,
+   "max": 80,
+   "step": 0.1
+  },
+  {
+   "id": "phase",
+   "label": "Phase",
+   "type": "float",
+   "default": 0,
+   "min": -10,
+   "max": 10,
+   "step": 0.01
+  },
+  {
+   "id": "sharpness",
+   "label": "Sharpness",
+   "type": "float",
+   "default": 0.5,
+   "min": 0.01,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "color1",
+   "label": "Color 1",
+   "type": "color",
+   "default": "#ff151515"
+  },
+  {
+   "id": "color2",
+   "label": "Color 2",
+   "type": "color",
+   "default": "#fff2e6c8"
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float frequency;\nuniform float phase;\nuniform float sharpness;\nlayout(color) uniform half4 color1;\nlayout(color) uniform half4 color2;\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float a = max(float(src.a), 0.0001);\n    float l = dot(float3(src.rgb) / a, float3(0.2126, 0.7152, 0.0722));\n    float wave = 0.5 + 0.5 * sin(l * frequency * 6.2831853 + phase * 6.2831853);\n    float band = smoothstep(0.5 - sharpness * 0.5, 0.5 + sharpness * 0.5, wave);\n    float3 rgb = mix(float3(color1.rgb), float3(color2.rgb), band);\n    return half4(half3(rgb), src.a);\n}\n"
+}

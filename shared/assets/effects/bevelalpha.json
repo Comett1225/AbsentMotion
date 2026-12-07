@@ -1,0 +1,45 @@
+{
+ "id": "bevelalpha",
+ "name": "Bevel Alpha",
+ "category": "ae",
+ "group": "aestylize",
+ "since": "5.5.5",
+ "description": "Builds a bevel from the alpha edge and lights it from an angle, turning flat text or logos into raised shapes.",
+ "params": [
+  {
+   "id": "thickness",
+   "label": "Edge Thickness",
+   "type": "float",
+   "default": 4,
+   "min": 0.5,
+   "max": 30,
+   "step": 0.1,
+   "unit": "px"
+  },
+  {
+   "id": "direction",
+   "label": "Light Angle",
+   "type": "angle",
+   "default": -45,
+   "min": -360,
+   "max": 360,
+   "step": 0.5
+  },
+  {
+   "id": "light",
+   "label": "Light Color",
+   "type": "color",
+   "default": "#ffffffff"
+  },
+  {
+   "id": "intensity",
+   "label": "Light Intensity",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 4,
+   "step": 0.01
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float thickness;\nuniform float direction;\nlayout(color) uniform half4 light;\nuniform float intensity;\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float2 lo = screen.xy + 0.5;\n    float2 hi = screen.xy + screen.zw - 0.5;\n    float e = max(thickness, 0.5);\n    float l = float(image.eval(clamp(coord + float2(-e, 0.0), lo, hi)).a);\n    float r = float(image.eval(clamp(coord + float2(e, 0.0), lo, hi)).a);\n    float t = float(image.eval(clamp(coord + float2(0.0, -e), lo, hi)).a);\n    float b = float(image.eval(clamp(coord + float2(0.0, e), lo, hi)).a);\n    float a = radians(direction);\n    float2 n = float2(cos(a), sin(a));\n    float slope = ((r - l) * n.x + (b - t) * n.y) / max(e * 2.0, 1.0);\n    float shade = clamp(0.5 + slope * intensity, 0.0, 1.0);\n    float3 lit = mix(float3(src.rgb) * (0.55 + 0.9 * shade), float3(light.rgb) * shade, 0.35);\n    return half4(half3(clamp(lit, 0.0, 1.0)), src.a);\n}\n"
+}

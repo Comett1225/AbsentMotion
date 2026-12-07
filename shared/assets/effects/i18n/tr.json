@@ -23,7 +23,8 @@
   "aeglow": "Parlaklık ve ışık",
   "aetone": "Renk ve ton",
   "aetime": "Zaman ve hareket",
-  "aenoise": "Üretim ve gürültü"
+  "aenoise": "Üretim ve gürültü",
+  "aekey": "Mat/Maske/Anahtar"
  },
  "effects": {
   "advancedchromakey": {
@@ -10361,7 +10362,7 @@
    }
   },
   "sduotone": {
-   "name": "S_DuoTone",
+   "name": "Duotone AE",
    "description": "Katmanın parlaklığını iki renge eşler: gölgelerde koyu, ışıklarda açık; Miktar orijinalle karıştırır.",
    "params": {
     "dark": {
@@ -10376,7 +10377,7 @@
    }
   },
   "sglow": {
-   "name": "S_Glow",
+   "name": "Glow AE",
    "description": "Sapphire tarzı parlaklık: Eşiğin üzerindeki ışıkları korur, Bulanıklıkla yumuşatır, Yoğunluk ve Renkle ölçekler, sonra parlaklığı katmanın üzerine ekler.",
    "params": {
     "threshold": {
@@ -10397,7 +10398,7 @@
    }
   },
   "semboss": {
-   "name": "S_Emboss",
+   "name": "Emboss AE",
    "description": "Sapphire tarzı kabartma: katmanı Açıdan Yükseklik ve Parlaklıkla aydınlatır, kenarları kabartmaya çevirir; Miktar orijinalle karıştırır.",
    "params": {
     "angle": {
@@ -10415,7 +10416,7 @@
    }
   },
   "sblur": {
-   "name": "S_Blur",
+   "name": "Blur AE",
    "description": "Sapphire tarzı Gauss bulanıklığı: ayrı yatay ve dikey yarıçaplar, her eksende Sınırla, Yansıt veya Döşe kenarları ve orijinalle Karışım.",
    "params": {
     "blurx": {
@@ -10630,7 +10631,7 @@
    }
   },
   "sturbulentdisplace": {
-   "name": "S_TurbulentDisplace",
+   "name": "Turbulent Displace AE",
    "description": "Türbülanslı yer değiştirme: fraktal gürültü pikselleri Boyut ölçeğinde Miktar kadar kaydırır; Karmaşıklık oktavları ve Evrim fazı ile Türbülans, Şişkinlik veya Burulma stilleri ve isteğe bağlı kenar sabitleme.",
    "params": {
     "amount": {
@@ -10770,7 +10771,7 @@
    }
   },
   "srays": {
-   "name": "S_Rays",
+   "name": "Rays AE",
    "description": "Bir ışık kaynağından ekran uzayında hacimsel ışınlar: Işık konumu, Işın uzunluğu, Parlaklık, Eşik, Azalma ve Renk saçılmayı oluşturur.",
    "params": {
     "light": {
@@ -10815,7 +10816,7 @@
    }
   },
   "sflicker": {
-   "name": "S_Flicker",
+   "name": "Flicker AE",
    "description": "Film titremesi: Genlik ve Frekans parlaklığı rastgele gürültüyle değiştirir, Tohum deseni değiştirir ve Renk titremesi RGB kanallarını ayrı ayrı oynatır.",
    "params": {
     "amplitude": {
@@ -10862,7 +10863,7 @@
    }
   },
   "svignette": {
-   "name": "S_Vignette",
+   "name": "Vignette AE",
    "description": "Süperelips vinyet: Yarıçap ve Yumuşaklık açık alanı ve düşüşü belirler, Yuvarlaklık şekli daireden yuvarlak dikdörtgene çevirir, Renk ve Opaklık köşeleri karartır.",
    "params": {
     "radius": {
@@ -10943,7 +10944,7 @@
    }
   },
   "sgrid": {
-   "name": "S_Grid",
+   "name": "Grid AE",
    "description": "Prosedürel ızgara: Hücre genişliği ve Hücre yüksekliği aralığı, Kalınlık çizgileri belirler, Renk ve Opaklık katmanın üzerine çizer.",
    "params": {
     "cellWidth": {
@@ -11051,7 +11052,7 @@
    }
   },
   "ssharpen": {
-   "name": "S_Sharpen",
+   "name": "Sharpen AE",
    "description": "Netlik maskesi: «Yarıçap» katmanın kopyasını yumuşatır, «Eşik» düşük kontrastlı ayrıntıları atlar, «Miktar» keskin sonucu geri karıştırır.",
    "params": {
     "amount": {
@@ -11168,7 +11169,7 @@
    }
   },
   "scolorize": {
-   "name": "S_Colorize",
+   "name": "Colorize AE",
    "description": "Tutarın orijinalin üzerine karıştırılmasıyla parlaklığı Renk aracılığıyla eşler.",
    "params": {
     "color": {
@@ -11204,7 +11205,7 @@
    }
   },
   "slevels": {
-   "name": "S_Levels",
+   "name": "Levels AE",
    "description": "Siyah noktayı ve Beyaz noktayı tam aralığa yeniden eşler ve ortayı Gama ile büker.",
    "params": {
     "black": {
@@ -11234,7 +11235,7 @@
    }
   },
   "sdirectionalblur": {
-   "name": "S_DirectionalBlur",
+   "name": "Directional Blur AE",
    "description": "Katmanı on iki vuruşlu bir çizgiyle Açı ve Uzunluk boyunca sürdürür.",
    "params": {
     "angle": {
@@ -11246,7 +11247,7 @@
    }
   },
   "sradialblur": {
-   "name": "S_RadialBlur",
+   "name": "Radial Blur AE",
    "description": "Tutar yarıçapı ayarlayarak Merkezin etrafında on iki dokunuş döndürür.",
    "params": {
     "center": {
@@ -11375,7 +11376,7 @@
    }
   },
   "linearwipe": {
-   "name": "Linear Wipe",
+   "name": "Linear Wipe AE",
    "description": "Katman ile zemin arasında, yumuşak tüylü kenarlı, açılı bir şekilde silinir.",
    "params": {
     "progress": {
@@ -11390,7 +11391,7 @@
    }
   },
   "sradialwipe": {
-   "name": "S_RadialWipe",
+   "name": "Radial Wipe AE",
    "description": "Yumuşak kenarlı ve ayarlanabilir başlangıç ​​açısına sahip saat tarzı radyal silme.",
    "params": {
     "progress": {
@@ -11458,6 +11459,249 @@
     },
     "stagger": {
      "label": "Kademelendirme"
+    }
+   }
+  },
+  "ccdropshadow": {
+   "name": "Drop Shadow AE",
+   "description": "Katmanın altına renk, opaklık, yön ve mesafeyle yumuşak bir gölge çizer.",
+   "params": {
+    "color": {
+     "label": "Gölge Rengi"
+    },
+    "opacity": {
+     "label": "Opaklık"
+    },
+    "direction": {
+     "label": "Yön"
+    },
+    "travel": {
+     "label": "Mesafe"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    }
+   }
+  },
+  "bevelalpha": {
+   "name": "Bevel Alpha",
+   "description": "Alfa kenarından bir eğim oluşturur ve onu belirli bir açıdan aydınlatarak düz metni veya logoları yükseltilmiş şekillere dönüştürür.",
+   "params": {
+    "thickness": {
+     "label": "Kenar Kalınlığı"
+    },
+    "direction": {
+     "label": "Işık Açısı"
+    },
+    "light": {
+     "label": "Açık Renk"
+    },
+    "intensity": {
+     "label": "Işık Yoğunluğu"
+    }
+   }
+  },
+  "sdeepshadow": {
+   "name": "S_DropShadow3D",
+   "description": "Tabandan uzağa doğru yumuşak bir düşüşle, katmanın altındaki zemine perspektif bir gölge yansıtır.",
+   "params": {
+    "color": {
+     "label": "Gölge Rengi"
+    },
+    "opacity": {
+     "label": "Opaklık"
+    },
+    "travel": {
+     "label": "Mesafe"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "angle": {
+     "label": "Zemin Açısı"
+    }
+   }
+  },
+  "basic3d": {
+   "name": "Basic 3D",
+   "description": "Döndürme ve Eğme ile katmanı perspektif içinde döndürür ve ışığa bakarken yumuşak, aynasal bir parlaklık katar.",
+   "params": {
+    "swivel": {
+     "label": "Döner"
+    },
+    "tilt": {
+     "label": "Eğim"
+    },
+    "perspective": {
+     "label": "Görüntüye Uzaklık"
+    },
+    "highlight": {
+     "label": "Aynasal Vurgu"
+    }
+   }
+  },
+  "sextract": {
+   "name": "Extract",
+   "description": "Yumuşak Siyah Beyaz düşüşle yalnızca pikselleri bir parlaklık penceresi içinde tutar.",
+   "params": {
+    "black": {
+     "label": "Siyah Nokta"
+    },
+    "white": {
+     "label": "Beyaz Nokta"
+    },
+    "blackSoft": {
+     "label": "Siyah Yumuşaklığı"
+    },
+    "whiteSoft": {
+     "label": "Beyaz Yumuşaklık"
+    }
+   }
+  },
+  "sfilmeffect": {
+   "name": "S_FilmEffect",
+   "description": "Pozlama, kırmızı halasyon, organik gren ve yumuşak bir skeç içeren film emülasyonu.",
+   "params": {
+    "exposure": {
+     "label": "Pozlama"
+    },
+    "halation": {
+     "label": "Halasyon"
+    },
+    "grain": {
+     "label": "Tane Miktarı"
+    },
+    "vignette": {
+     "label": "Skeç"
+    }
+   }
+  },
+  "sscanlines": {
+   "name": "Scanlines AE",
+   "description": "Ayarlanabilir frekans, genişlik, opaklık, açı ve renk ile yuvarlanan CRT tarama çizgileri.",
+   "params": {
+    "frequency": {
+     "label": "Hat Frekansı"
+    },
+    "lineWidth": {
+     "label": "Çizgi Genişliği"
+    },
+    "opacity": {
+     "label": "Opaklık"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "speed": {
+     "label": "Dönme Hızı"
+    },
+    "color": {
+     "label": "Çizgi Rengi"
+    }
+   }
+  },
+  "szebra": {
+   "name": "S_Zebra",
+   "description": "Pürüzsüz parlaklığı Frekans, Faz ve iki renkle topografik zebra bantlarına dönüştürür.",
+   "params": {
+    "frequency": {
+     "label": "Frekans"
+    },
+    "phase": {
+     "label": "Aşama"
+    },
+    "sharpness": {
+     "label": "Keskinlik"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    }
+   }
+  },
+  "cckaleida": {
+   "name": "CC Kaleida",
+   "description": "Döndürme ve Boyut ile katmanı sektörlerin kaleydoskopuna yansıtır.",
+   "params": {
+    "center": {
+     "label": "Merkez"
+    },
+    "sides": {
+     "label": "Yansıtma"
+    },
+    "rotation": {
+     "label": "Döndürme"
+    },
+    "scale": {
+     "label": "Boyut"
+    }
+   }
+  },
+  "sedecolorize": {
+   "name": "S_EdgeColorize",
+   "description": "Katman konturlarını bulur ve soluk orijinalin üzerine degrade yönünden bir renk tonuyla boyar.",
+   "params": {
+    "width": {
+     "label": "Kenar Genişliği"
+    },
+    "threshold": {
+     "label": "Kenar Eşiği"
+    },
+    "hue": {
+     "label": "Renk Tonu Değiştirme"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "background": {
+     "label": "Arka Plan Karışımı"
+    }
+   }
+  },
+  "ccrepetile": {
+   "name": "CC RepeTile",
+   "description": "Katmanı, yansıtılmış tekrarlar ve ayarlanabilir Döşeme X ve Döşeme Y ile çerçeve boyunca döşer.",
+   "params": {
+    "tileX": {
+     "label": "Döşeme X"
+    },
+    "tileY": {
+     "label": "Döşeme Y"
+    },
+    "mirror": {
+     "label": "Ayna"
+    },
+    "scale": {
+     "label": "Boyut"
+    }
+   }
+  },
+  "ccspotlight": {
+   "name": "CC Spotlight",
+   "description": "Koni Açısı, Kenar Yumuşaklığı, Yoğunluk, Renk ve Ortam ile Baştan Sona bir ışık konisi.",
+   "params": {
+    "from": {
+     "label": "Kaynak"
+    },
+    "to": {
+     "label": "'dan"
+    },
+    "cone": {
+     "label": "Koni Açısı"
+    },
+    "edge": {
+     "label": "Kenar Yumuşaklığı"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "ambient": {
+     "label": "Ortam"
     }
    }
   }

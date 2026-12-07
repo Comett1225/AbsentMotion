@@ -1,0 +1,47 @@
+{
+ "id": "cckaleida",
+ "name": "CC Kaleida",
+ "category": "ae",
+ "group": "aedistort",
+ "since": "5.5.5",
+ "description": "Mirrors the layer into a kaleidoscope of sectors, with Rotation and Size.",
+ "params": [
+  {
+   "id": "center",
+   "label": "Center",
+   "type": "point",
+   "default": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": "sides",
+   "label": "Mirroring",
+   "type": "float",
+   "default": 8,
+   "min": 3,
+   "max": 32,
+   "step": 1
+  },
+  {
+   "id": "rotation",
+   "label": "Rotation",
+   "type": "angle",
+   "default": 0,
+   "min": -360,
+   "max": 360,
+   "step": 0.5
+  },
+  {
+   "id": "scale",
+   "label": "Size",
+   "type": "float",
+   "default": 1,
+   "min": 0.2,
+   "max": 3,
+   "step": 0.01
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float2 center;\nuniform float sides;\nuniform float rotation;\nuniform float scale;\nhalf4 main(float2 coord) {\n    float2 lo = screen.xy + 0.5;\n    float2 hi = screen.xy + screen.zw - 0.5;\n    float2 d = (coord - screen.xy) / max(screen.zw, float2(1.0)) - center;\n    float r = length(d);\n    float a = atan(d.y, d.x) + radians(rotation);\n    float n = max(sides, 3.0);\n    float sector = 6.2831853 / n;\n    a = abs(mod(a, sector) - sector * 0.5);\n    float2 q = center + float2(cos(a), sin(a)) * r / max(scale, 0.01);\n    float2 p = screen.xy + clamp(q, 0.0, 1.0) * screen.zw;\n    return image.eval(clamp(p, lo, hi));\n}\n"
+}

@@ -23,7 +23,8 @@
   "aeglow": "Gloed en licht",
   "aetone": "Kleur en toon",
   "aetime": "Tijd en beweging",
-  "aenoise": "Genereren en ruis"
+  "aenoise": "Genereren en ruis",
+  "aekey": "Matte/Masker/Keying"
  },
  "effects": {
   "advancedchromakey": {
@@ -10361,7 +10362,7 @@
    }
   },
   "sduotone": {
-   "name": "S_DuoTone",
+   "name": "Duotone AE",
    "description": "Kleurt de helderheid van de laag met twee kleuren: donker in de schaduwen, licht in de hooglichten; Hoeveelheid mengt terug naar het origineel.",
    "params": {
     "dark": {
@@ -10376,7 +10377,7 @@
    }
   },
   "sglow": {
-   "name": "S_Glow",
+   "name": "Glow AE",
    "description": "Gloed in Sapphire-stijl: houdt hooglichten boven de Drempel, verzacht ze met Vervagen, kleurt en schaalt ze met Intensiteit en Kleur, en legt de gloed over de laag.",
    "params": {
     "threshold": {
@@ -10397,7 +10398,7 @@
    }
   },
   "semboss": {
-   "name": "S_Emboss",
+   "name": "Emboss AE",
    "description": "Reliëf in Sapphire-stijl: belicht de laag vanuit de Hoek met Hoogte en Glans, waardoor randen een verhoogd reliëf krijgen; Hoeveelheid mengt terug naar het origineel.",
    "params": {
     "angle": {
@@ -10415,7 +10416,7 @@
    }
   },
   "sblur": {
-   "name": "S_Blur",
+   "name": "Blur AE",
    "description": "Gaussiaanse vervaging in Sapphire-stijl: aparte horizontale en verticale stralen, randen Beperken, Spiegelen of Tegels per as en Mengen met het origineel.",
    "params": {
     "blurx": {
@@ -10630,7 +10631,7 @@
    }
   },
   "sturbulentdisplace": {
-   "name": "S_TurbulentDisplace",
+   "name": "Turbulent Displace AE",
    "description": "Turbulente verplaatsing: fractaalruis verschuift pixels met Hoeveelheid op Grootte-schaal met Complexiteit-octaven en Evolutiefase; stijlen Turbulentie, Bolling of Verdraaiing, met optionele randvastzetting.",
    "params": {
     "amount": {
@@ -10770,7 +10771,7 @@
    }
   },
   "srays": {
-   "name": "S_Rays",
+   "name": "Rays AE",
    "description": "Volumetrische stralen in schermruimte vanaf een lichtbron: Lichtpositie, Straallengte, Helderheid, Drempel, Verval en Kleur vormen de verstrooiing.",
    "params": {
     "light": {
@@ -10815,7 +10816,7 @@
    }
   },
   "sflicker": {
-   "name": "S_Flicker",
+   "name": "Flicker AE",
    "description": "Filmflikkering: Amplitude en Frequentie moduleren de helderheid met ruis, Zaad verandert het patroon en Kleurflikkering beweegt de RGB-kanalen apart.",
    "params": {
     "amplitude": {
@@ -10862,7 +10863,7 @@
    }
   },
   "svignette": {
-   "name": "S_Vignette",
+   "name": "Vignette AE",
    "description": "Superellips-vignette: Straal en Zachtheid bepalen het heldere gebied en de afval, Rondheid verandert de vorm van cirkel naar afgeronde rechthoek, Kleur en Doorzichtigheid maken de hoeken donker.",
    "params": {
     "radius": {
@@ -10943,7 +10944,7 @@
    }
   },
   "sgrid": {
-   "name": "S_Grid",
+   "name": "Grid AE",
    "description": "Procedureel raster: Celbreedte en Celhoogte bepalen de afstand, Dikte de lijnen, Kleur en Doorzichtigheid tekenen ze over de laag.",
    "params": {
     "cellWidth": {
@@ -11051,7 +11052,7 @@
    }
   },
   "ssharpen": {
-   "name": "S_Sharpen",
+   "name": "Sharpen AE",
    "description": "Onscherpemasker: ‘Straal’ verzacht een kopie van de laag, ‘Drempel’ negeert laag contrast en ‘Hoeveelheid’ mengt het scherpe resultaat terug.",
    "params": {
     "amount": {
@@ -11168,7 +11169,7 @@
    }
   },
   "scolorize": {
-   "name": "S_Colorize",
+   "name": "Colorize AE",
    "description": "Brengt de luminantie in kaart via kleur, waarbij Hoeveelheid deze over het origineel mengt.",
    "params": {
     "color": {
@@ -11204,7 +11205,7 @@
    }
   },
   "slevels": {
-   "name": "S_Levels",
+   "name": "Levels AE",
    "description": "Wijst het zwarte punt en het witte punt opnieuw toe aan het volledige bereik en buigt het midden met Gamma.",
    "params": {
     "black": {
@@ -11234,7 +11235,7 @@
    }
   },
   "sdirectionalblur": {
-   "name": "S_DirectionalBlur",
+   "name": "Directional Blur AE",
    "description": "Smeert de laag uit langs hoek per lengte met een lijn van twaalf tikken.",
    "params": {
     "angle": {
@@ -11246,7 +11247,7 @@
    }
   },
   "sradialblur": {
-   "name": "S_RadialBlur",
+   "name": "Radial Blur AE",
    "description": "Draait twaalf tikken rond het midden, waarbij Bedrag de straal bepaalt.",
    "params": {
     "center": {
@@ -11375,7 +11376,7 @@
    }
   },
   "linearwipe": {
-   "name": "Linear Wipe",
+   "name": "Linear Wipe AE",
    "description": "Veegt tussen de laag en de achtergrond langs een hoek, met een zachte, geveerde rand.",
    "params": {
     "progress": {
@@ -11390,7 +11391,7 @@
    }
   },
   "sradialwipe": {
-   "name": "S_RadialWipe",
+   "name": "Radial Wipe AE",
    "description": "Een radiale wipe in klokstijl met een zachte rand en verstelbare starthoek.",
    "params": {
     "progress": {
@@ -11458,6 +11459,249 @@
     },
     "stagger": {
      "label": "Verspringen"
+    }
+   }
+  },
+  "ccdropshadow": {
+   "name": "Drop Shadow AE",
+   "description": "Tekent een zachte schaduw onder de laag, met kleur, dekking, richting en afstand.",
+   "params": {
+    "color": {
+     "label": "Schaduwkleur"
+    },
+    "opacity": {
+     "label": "Dekking"
+    },
+    "direction": {
+     "label": "Richting"
+    },
+    "travel": {
+     "label": "Afstand"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    }
+   }
+  },
+  "bevelalpha": {
+   "name": "Bevel Alpha",
+   "description": "Creëert een schuine kant vanaf de alfarand en verlicht deze vanuit een hoek, waardoor platte tekst of logo's worden omgezet in verhoogde vormen.",
+   "params": {
+    "thickness": {
+     "label": "Randdikte"
+    },
+    "direction": {
+     "label": "Lichthoek"
+    },
+    "light": {
+     "label": "Lichte kleur"
+    },
+    "intensity": {
+     "label": "Lichtintensiteit"
+    }
+   }
+  },
+  "sdeepshadow": {
+   "name": "S_DropShadow3D",
+   "description": "Projecteert een perspectiefschaduw op de vloer onder de laag, met een zachte schaduw weg van de basis.",
+   "params": {
+    "color": {
+     "label": "Schaduwkleur"
+    },
+    "opacity": {
+     "label": "Dekking"
+    },
+    "travel": {
+     "label": "Afstand"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "angle": {
+     "label": "Vloerhoek"
+    }
+   }
+  },
+  "basic3d": {
+   "name": "Basic 3D",
+   "description": "Draait de laag in perspectief met Draaien en Kantelen, en voegt een zachte spiegelglans toe als deze naar het licht is gericht.",
+   "params": {
+    "swivel": {
+     "label": "Draaien"
+    },
+    "tilt": {
+     "label": "Kantelen"
+    },
+    "perspective": {
+     "label": "Afstand tot afbeelding"
+    },
+    "highlight": {
+     "label": "Spiegelend hoogtepunt"
+    }
+   }
+  },
+  "sextract": {
+   "name": "Extract",
+   "description": "Houdt alleen de pixels binnen een luminantievenster, met zachte zwart-witafname.",
+   "params": {
+    "black": {
+     "label": "Zwart punt"
+    },
+    "white": {
+     "label": "Witpunt"
+    },
+    "blackSoft": {
+     "label": "Zwarte zachtheid"
+    },
+    "whiteSoft": {
+     "label": "Witte zachtheid"
+    }
+   }
+  },
+  "sfilmeffect": {
+   "name": "S_FilmEffect",
+   "description": "Filmemulatie met belichting, rode halatie, organische korrel en een zacht vignet.",
+   "params": {
+    "exposure": {
+     "label": "Blootstelling"
+    },
+    "halation": {
+     "label": "Halatie"
+    },
+    "grain": {
+     "label": "Graanhoeveelheid"
+    },
+    "vignette": {
+     "label": "Vignet"
+    }
+   }
+  },
+  "sscanlines": {
+   "name": "Scanlines AE",
+   "description": "Rollende CRT-scanlijnen met instelbare frequentie, breedte, dekking, hoek en kleur.",
+   "params": {
+    "frequency": {
+     "label": "Lijnfrequentie"
+    },
+    "lineWidth": {
+     "label": "Lijndikte"
+    },
+    "opacity": {
+     "label": "Dekking"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "speed": {
+     "label": "Rolsnelheid"
+    },
+    "color": {
+     "label": "Lijnkleur"
+    }
+   }
+  },
+  "szebra": {
+   "name": "S_Zebra",
+   "description": "Zet vloeiende luminantie om in topografische zebrabanden, met frequentie, fase en twee kleuren.",
+   "params": {
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "phase": {
+     "label": "Fase"
+    },
+    "sharpness": {
+     "label": "Scherpte"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    }
+   }
+  },
+  "cckaleida": {
+   "name": "CC Kaleida",
+   "description": "Spiegelt de laag in een caleidoscoop van sectoren, met Rotatie en Grootte.",
+   "params": {
+    "center": {
+     "label": "Midden"
+    },
+    "sides": {
+     "label": "Spiegelen"
+    },
+    "rotation": {
+     "label": "Rotatie"
+    },
+    "scale": {
+     "label": "Grootte"
+    }
+   }
+  },
+  "sedecolorize": {
+   "name": "S_EdgeColorize",
+   "description": "Zoekt de laagcontouren en schildert deze met een tint vanuit de verlooprichting, over een gedimd origineel.",
+   "params": {
+    "width": {
+     "label": "Randbreedte"
+    },
+    "threshold": {
+     "label": "Randdrempel"
+    },
+    "hue": {
+     "label": "Tintverschuiving"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "background": {
+     "label": "Achtergrondmix"
+    }
+   }
+  },
+  "ccrepetile": {
+   "name": "CC RepeTile",
+   "description": "Betegelt de laag over het frame met gespiegelde herhalingen en aanpasbare Tile X en Tile Y.",
+   "params": {
+    "tileX": {
+     "label": "Tegel X"
+    },
+    "tileY": {
+     "label": "Tegel Y"
+    },
+    "mirror": {
+     "label": "Spiegel"
+    },
+    "scale": {
+     "label": "Grootte"
+    }
+   }
+  },
+  "ccspotlight": {
+   "name": "CC Spotlight",
+   "description": "Een lichtkegel van Van tot Tot, met kegelhoek, randzachtheid, intensiteit, kleur en sfeer.",
+   "params": {
+    "from": {
+     "label": "Van"
+    },
+    "to": {
+     "label": "Naar"
+    },
+    "cone": {
+     "label": "Kegelhoek"
+    },
+    "edge": {
+     "label": "Randzachtheid"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "ambient": {
+     "label": "Omgeving"
     }
    }
   }

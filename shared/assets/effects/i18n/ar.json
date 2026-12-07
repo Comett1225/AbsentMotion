@@ -23,7 +23,8 @@
   "aeglow": "توهج وإضاءة",
   "aetone": "لون ودرجة",
   "aetime": "وقت وحركة",
-  "aenoise": "توليد وضجيج"
+  "aenoise": "توليد وضجيج",
+  "aekey": "القناع/المفتاح"
  },
  "effects": {
   "advancedchromakey": {
@@ -10361,7 +10362,7 @@
    }
   },
   "sduotone": {
-   "name": "S_DuoTone",
+   "name": "Duotone AE",
    "description": "يضفي لونين على سطوع الطبقة: داكن في الظلال وفاتح في الإضاءات؛ المقدار يمزج مع الأصل.",
    "params": {
     "dark": {
@@ -10376,7 +10377,7 @@
    }
   },
   "sglow": {
-   "name": "S_Glow",
+   "name": "Glow AE",
    "description": "توهج بأسلوب Sapphire: يحتفظ بالإضاءات فوق العتبة، وينعمها بالضبابية، ويلونها ويضبطها بالشدة واللون، ثم يضيف التوهج فوق الطبقة.",
    "params": {
     "threshold": {
@@ -10397,7 +10398,7 @@
    }
   },
   "semboss": {
-   "name": "S_Emboss",
+   "name": "Emboss AE",
    "description": "نقش بارز بأسلوب Sapphire: يضيء الطبقة من الزاوية بالارتفاع واللمعان، ويحول الحواف إلى نقش بارز؛ المقدار يمزج مع الأصل.",
    "params": {
     "angle": {
@@ -10415,7 +10416,7 @@
    }
   },
   "sblur": {
-   "name": "S_Blur",
+   "name": "Blur AE",
    "description": "ضبابية غاوسية بأسلوب Sapphire: نصفا قطر أفقي ورأسي منفصلان، وحواف اقتصاص أو انعكاس أو تبليط على كل محور، ومزج مع الأصل.",
    "params": {
     "blurx": {
@@ -10630,7 +10631,7 @@
    }
   },
   "sturbulentdisplace": {
-   "name": "S_TurbulentDisplace",
+   "name": "Turbulent Displace AE",
    "description": "إزاحة مضطربة: ضجيج كسوري يحرك البكسلات بمقدار المقدار على مقياس الحجم مع أوكتافات التعقيد وطور التطور؛ أنماط اضطراب أو انتفاخ أو التواء مع تثبيت الحواف اختياريًا.",
    "params": {
     "amount": {
@@ -10770,7 +10771,7 @@
    }
   },
   "srays": {
-   "name": "S_Rays",
+   "name": "Rays AE",
    "description": "أشعة حجمية في فضاء الشاشة من مصدر ضوء: موضع الضوء وطول الشعاع والسطوع والعتبة والتلاشي واللون تشكل التشتت.",
    "params": {
     "light": {
@@ -10815,7 +10816,7 @@
    }
   },
   "sflicker": {
-   "name": "S_Flicker",
+   "name": "Flicker AE",
    "description": "وميض فيلم: السعة والتردد يعدلان السطوع بضجيج عشوائي، والبذرة تغير النمط، والوميض اللوني يحرك قنوات RGB بشكل مستقل.",
    "params": {
     "amplitude": {
@@ -10862,7 +10863,7 @@
    }
   },
   "svignette": {
-   "name": "S_Vignette",
+   "name": "Vignette AE",
    "description": "تظليل قطع ناقص فائق: نصف القطر والنعومة يحددان المنطقة الواضحة والانحدار، والاستدارة تغير الشكل من دائرة إلى مستطيل مستدير، واللون والعتامة يظلمان الزوايا.",
    "params": {
     "radius": {
@@ -10943,7 +10944,7 @@
    }
   },
   "sgrid": {
-   "name": "S_Grid",
+   "name": "Grid AE",
    "description": "شبكة إجرائية: عرض الخلية وارتفاع الخلية يحددان التباعد، والسماكة الخطوط، واللون والعتامة يرسمانها فوق الطبقة.",
    "params": {
     "cellWidth": {
@@ -11051,7 +11052,7 @@
    }
   },
   "ssharpen": {
-   "name": "S_Sharpen",
+   "name": "Sharpen AE",
    "description": "قناع حدة: «نصف القطر» يلطّف نسخة من الطبقة، و«الحد» يتجاهل التفاصيل منخفضة التباين، و«المقدار» يعيد النتيجة الحادة.",
    "params": {
     "amount": {
@@ -11168,7 +11169,7 @@
    }
   },
   "scolorize": {
-   "name": "S_Colorize",
+   "name": "Colorize AE",
    "description": "يعيّن النصوع من خلال اللون، مع مزج الكمية على النص الأصلي.",
    "params": {
     "color": {
@@ -11204,7 +11205,7 @@
    }
   },
   "slevels": {
-   "name": "S_Levels",
+   "name": "Levels AE",
    "description": "يعيد تعيين النقطة السوداء والنقطة البيضاء إلى النطاق الكامل ويثني المنتصف باستخدام جاما.",
    "params": {
     "black": {
@@ -11234,7 +11235,7 @@
    }
   },
   "sdirectionalblur": {
-   "name": "S_DirectionalBlur",
+   "name": "Directional Blur AE",
    "description": "قم بتلطيخ الطبقة بطول الزاوية حسب الطول باستخدام خط من اثنتي عشرة نقرة.",
    "params": {
     "angle": {
@@ -11246,7 +11247,7 @@
    }
   },
   "sradialblur": {
-   "name": "S_RadialBlur",
+   "name": "Radial Blur AE",
    "description": "يدور اثنتي عشرة نقرة حول المركز، مع تحديد المبلغ لنصف القطر.",
    "params": {
     "center": {
@@ -11375,7 +11376,7 @@
    }
   },
   "linearwipe": {
-   "name": "Linear Wipe",
+   "name": "Linear Wipe AE",
    "description": "يتم المسح بين الطبقة والخلفية بزاوية، مع حافة ناعمة ذات ريش.",
    "params": {
     "progress": {
@@ -11390,7 +11391,7 @@
    }
   },
   "sradialwipe": {
-   "name": "S_RadialWipe",
+   "name": "Radial Wipe AE",
    "description": "مسحة نصف قطرية على شكل الساعة مع حافة ناعمة وزاوية بداية قابلة للتعديل.",
    "params": {
     "progress": {
@@ -11458,6 +11459,249 @@
     },
     "stagger": {
      "label": "التعاقب"
+    }
+   }
+  },
+  "ccdropshadow": {
+   "name": "Drop Shadow AE",
+   "description": "يرسم ظلًا ناعمًا تحت الطبقة، مع اللون والعتامة والاتجاه والمسافة.",
+   "params": {
+    "color": {
+     "label": "لون الظل"
+    },
+    "opacity": {
+     "label": "العتامة"
+    },
+    "direction": {
+     "label": "الاتجاه"
+    },
+    "travel": {
+     "label": "المسافة"
+    },
+    "softness": {
+     "label": "نعومة"
+    }
+   }
+  },
+  "bevelalpha": {
+   "name": "Bevel Alpha",
+   "description": "ينشئ شطبًا من حافة ألفا ويضيءها من زاوية، مما يحول النص المسطح أو الشعارات إلى أشكال بارزة.",
+   "params": {
+    "thickness": {
+     "label": "سمك الحافة"
+    },
+    "direction": {
+     "label": "زاوية الضوء"
+    },
+    "light": {
+     "label": "لون فاتح"
+    },
+    "intensity": {
+     "label": "شدة الضوء"
+    }
+   }
+  },
+  "sdeepshadow": {
+   "name": "S_DropShadow3D",
+   "description": "يُسقط ظل منظور على الأرضية أسفل الطبقة، مع تساقط ناعم بعيدًا عن القاعدة.",
+   "params": {
+    "color": {
+     "label": "لون الظل"
+    },
+    "opacity": {
+     "label": "العتامة"
+    },
+    "travel": {
+     "label": "المسافة"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "angle": {
+     "label": "زاوية الأرضية"
+    }
+   }
+  },
+  "basic3d": {
+   "name": "Basic 3D",
+   "description": "يقلب الطبقة في المنظور باستخدام Swivel وTilt، ويضيف لمعانًا براقًا ناعمًا عندما تواجه الضوء.",
+   "params": {
+    "swivel": {
+     "label": "دوارة"
+    },
+    "tilt": {
+     "label": "إمالة"
+    },
+    "perspective": {
+     "label": "المسافة إلى الصورة"
+    },
+    "highlight": {
+     "label": "تسليط الضوء على براق"
+    }
+   }
+  },
+  "sextract": {
+   "name": "Extract",
+   "description": "يحافظ فقط على وحدات البكسل الموجودة داخل نافذة النصوع، مع تراجع ناعم باللونين الأبيض والأسود.",
+   "params": {
+    "black": {
+     "label": "بلاك بوينت"
+    },
+    "white": {
+     "label": "وايت بوينت"
+    },
+    "blackSoft": {
+     "label": "نعومة سوداء"
+    },
+    "whiteSoft": {
+     "label": "نعومة بيضاء"
+    }
+   }
+  },
+  "sfilmeffect": {
+   "name": "S_FilmEffect",
+   "description": "محاكاة الفيلم مع التعريض والهالة الحمراء والحبوب العضوية والمقالة القصيرة الناعمة.",
+   "params": {
+    "exposure": {
+     "label": "التعرض"
+    },
+    "halation": {
+     "label": "هالة"
+    },
+    "grain": {
+     "label": "كمية الحبوب"
+    },
+    "vignette": {
+     "label": "المقالة القصيرة"
+    }
+   }
+  },
+  "sscanlines": {
+   "name": "Scanlines AE",
+   "description": "خطوط مسح CRT متدحرجة مع تردد وعرض وعتامة وزاوية ولون قابل للتعديل.",
+   "params": {
+    "frequency": {
+     "label": "تردد الخطوط"
+    },
+    "lineWidth": {
+     "label": "عرض الخط"
+    },
+    "opacity": {
+     "label": "العتامة"
+    },
+    "angle": {
+     "label": "زاوية"
+    },
+    "speed": {
+     "label": "سرعة اللفة"
+    },
+    "color": {
+     "label": "لون الخط"
+    }
+   }
+  },
+  "szebra": {
+   "name": "S_Zebra",
+   "description": "يحول النصوع السلس إلى نطاقات حمار وحشي طبوغرافية، مع التردد والمرحلة ولونين.",
+   "params": {
+    "frequency": {
+     "label": "التردد"
+    },
+    "phase": {
+     "label": "المرحلة"
+    },
+    "sharpness": {
+     "label": "الحدة"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    }
+   }
+  },
+  "cckaleida": {
+   "name": "CC Kaleida",
+   "description": "يعكس الطبقة في مشهد من القطاعات، مع التدوير والحجم.",
+   "params": {
+    "center": {
+     "label": "المركز"
+    },
+    "sides": {
+     "label": "النسخ المتطابق"
+    },
+    "rotation": {
+     "label": "دوران"
+    },
+    "scale": {
+     "label": "الحجم"
+    }
+   }
+  },
+  "sedecolorize": {
+   "name": "S_EdgeColorize",
+   "description": "يبحث عن حدود الطبقة ويرسمها بصبغة من اتجاه التدرج، فوق نسخة أصلية باهتة.",
+   "params": {
+    "width": {
+     "label": "عرض الحافة"
+    },
+    "threshold": {
+     "label": "عتبة الحافة"
+    },
+    "hue": {
+     "label": "تحول هوى"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "background": {
+     "label": "مزيج الخلفية"
+    }
+   }
+  },
+  "ccrepetile": {
+   "name": "CC RepeTile",
+   "description": "قم بتجانب الطبقة عبر الإطار بتكرارات معكوسة وTile X وTile Y قابلين للتعديل.",
+   "params": {
+    "tileX": {
+     "label": "بلاطة X"
+    },
+    "tileY": {
+     "label": "بلاط ص"
+    },
+    "mirror": {
+     "label": "مرآة"
+    },
+    "scale": {
+     "label": "الحجم"
+    }
+   }
+  },
+  "ccspotlight": {
+   "name": "CC Spotlight",
+   "description": "مخروط من الضوء من إلى إلى، مع زاوية المخروط ونعومة الحواف والكثافة واللون والبيئة المحيطة.",
+   "params": {
+    "from": {
+     "label": "من"
+    },
+    "to": {
+     "label": "إلى"
+    },
+    "cone": {
+     "label": "الزاوية المخروطية"
+    },
+    "edge": {
+     "label": "نعومة الحواف"
+    },
+    "intensity": {
+     "label": "شدة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "ambient": {
+     "label": "المحيطة"
     }
    }
   }

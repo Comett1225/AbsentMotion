@@ -23,7 +23,8 @@
   "aeglow": "发光与光照",
   "aetone": "色彩与色调",
   "aetime": "时间与运动",
-  "aenoise": "生成与噪声"
+  "aenoise": "生成与噪声",
+  "aekey": "蒙版/抠像"
  },
  "effects": {
   "advancedchromakey": {
@@ -10361,7 +10362,7 @@
    }
   },
   "sduotone": {
-   "name": "S_DuoTone",
+   "name": "Duotone AE",
    "description": "把图层的亮度映射到两种颜色：阴影用暗色、高光用亮色；数量控制与原图的混合。",
    "params": {
     "dark": {
@@ -10376,7 +10377,7 @@
    }
   },
   "sglow": {
-   "name": "S_Glow",
+   "name": "Glow AE",
    "description": "Sapphire 风格的发光：保留阈值以上的高光，用模糊柔化，再用强度和颜色调整，然后把光晕叠加到图层上。",
    "params": {
     "threshold": {
@@ -10397,7 +10398,7 @@
    }
   },
   "semboss": {
-   "name": "S_Emboss",
+   "name": "Emboss AE",
    "description": "Sapphire 风格的浮雕：从角度方向用高度和光泽照亮图层，把边缘变成凸起的浮雕；数量控制与原图的混合。",
    "params": {
     "angle": {
@@ -10415,7 +10416,7 @@
    }
   },
   "sblur": {
-   "name": "S_Blur",
+   "name": "Blur AE",
    "description": "Sapphire 风格的高斯模糊：水平和垂直半径分开设置，每个轴可选择截断、反射或平铺边缘，并与原图混合。",
    "params": {
     "blurx": {
@@ -10630,7 +10631,7 @@
    }
   },
   "sturbulentdisplace": {
-   "name": "S_TurbulentDisplace",
+   "name": "Turbulent Displace AE",
    "description": "湍流置换：分形噪声按大小尺度以数量推动像素，使用复杂度倍频和演化相位；湍流、凸起或扭曲样式，可选边缘固定。",
    "params": {
     "amount": {
@@ -10770,7 +10771,7 @@
    }
   },
   "srays": {
-   "name": "S_Rays",
+   "name": "Rays AE",
    "description": "光源在屏幕空间形成体积光：光源位置、光线长度、亮度、阈值、衰减和颜色塑造散射。",
    "params": {
     "light": {
@@ -10815,7 +10816,7 @@
    }
   },
   "sflicker": {
-   "name": "S_Flicker",
+   "name": "Flicker AE",
    "description": "胶片闪烁：振幅和频率用随机噪声调制亮度，种子改变图案，颜色闪烁分别移动 RGB 通道。",
    "params": {
     "amplitude": {
@@ -10862,7 +10863,7 @@
    }
   },
   "svignette": {
-   "name": "S_Vignette",
+   "name": "Vignette AE",
    "description": "超椭圆暗角：半径和柔和度决定明亮区域与衰减，圆度把形状从圆形变为圆角矩形，颜色和不透明度压暗角落。",
    "params": {
     "radius": {
@@ -10943,7 +10944,7 @@
    }
   },
   "sgrid": {
-   "name": "S_Grid",
+   "name": "Grid AE",
    "description": "程序化网格：单元格宽度和单元格高度决定间距，粗细决定线条，颜色和不透明度把网格画在图层上。",
    "params": {
     "cellWidth": {
@@ -11051,7 +11052,7 @@
    }
   },
   "ssharpen": {
-   "name": "S_Sharpen",
+   "name": "Sharpen AE",
    "description": "遮罩锐化：「半径」柔化图层副本，「阈值」忽略低对比细节，「量」将清晰结果混回。",
    "params": {
     "amount": {
@@ -11168,7 +11169,7 @@
    }
   },
   "scolorize": {
-   "name": "S_Colorize",
+   "name": "Colorize AE",
    "description": "通过颜色映射亮度，并使用量将其混合在原始图像上。",
    "params": {
     "color": {
@@ -11204,7 +11205,7 @@
    }
   },
   "slevels": {
-   "name": "S_Levels",
+   "name": "Levels AE",
    "description": "将黑点和白点重新映射到整个范围，并使用伽玛弯曲中间。",
    "params": {
     "black": {
@@ -11234,7 +11235,7 @@
    }
   },
   "sdirectionalblur": {
-   "name": "S_DirectionalBlur",
+   "name": "Directional Blur AE",
    "description": "使用十二抽头线沿角度按长度涂抹图层。",
    "params": {
     "angle": {
@@ -11246,7 +11247,7 @@
    }
   },
   "sradialblur": {
-   "name": "S_RadialBlur",
+   "name": "Radial Blur AE",
    "description": "绕中心旋转十二次，使用“数量”设置半径。",
    "params": {
     "center": {
@@ -11375,7 +11376,7 @@
    }
   },
   "linearwipe": {
-   "name": "Linear Wipe",
+   "name": "Linear Wipe AE",
    "description": "沿一定角度在图层和背景之间擦拭，并具有柔软的羽状边缘。",
    "params": {
     "progress": {
@@ -11390,7 +11391,7 @@
    }
   },
   "sradialwipe": {
-   "name": "S_RadialWipe",
+   "name": "Radial Wipe AE",
    "description": "时钟式径向擦拭，具有柔软的边缘和可调节的起始角度。",
    "params": {
     "progress": {
@@ -11458,6 +11459,249 @@
     },
     "stagger": {
      "label": "交错"
+    }
+   }
+  },
+  "ccdropshadow": {
+   "name": "Drop Shadow AE",
+   "description": "在图层下绘制柔和的偏移阴影，包括颜色、不透明度、方向和距离。",
+   "params": {
+    "color": {
+     "label": "阴影颜色"
+    },
+    "opacity": {
+     "label": "不透明度"
+    },
+    "direction": {
+     "label": "方向"
+    },
+    "travel": {
+     "label": "距离"
+    },
+    "softness": {
+     "label": "柔软度"
+    }
+   }
+  },
+  "bevelalpha": {
+   "name": "Bevel Alpha",
+   "description": "从 Alpha 边缘构建斜角并从某个角度照亮它，将平面文本或徽标变成凸起的形状。",
+   "params": {
+    "thickness": {
+     "label": "边缘厚度"
+    },
+    "direction": {
+     "label": "光线角度"
+    },
+    "light": {
+     "label": "浅色"
+    },
+    "intensity": {
+     "label": "光强度"
+    }
+   }
+  },
+  "sdeepshadow": {
+   "name": "S_DropShadow3D",
+   "description": "将透视阴影投射到图层下方的地板上，并远离底部进行柔和的衰减。",
+   "params": {
+    "color": {
+     "label": "阴影颜色"
+    },
+    "opacity": {
+     "label": "不透明度"
+    },
+    "travel": {
+     "label": "距离"
+    },
+    "softness": {
+     "label": "柔软度"
+    },
+    "angle": {
+     "label": "地板角"
+    }
+   }
+  },
+  "basic3d": {
+   "name": "Basic 3D",
+   "description": "使用“旋转”和“倾斜”来透视图层，并在面对光线时添加柔和的镜面光泽。",
+   "params": {
+    "swivel": {
+     "label": "旋转"
+    },
+    "tilt": {
+     "label": "倾斜"
+    },
+    "perspective": {
+     "label": "到图像的距离"
+    },
+    "highlight": {
+     "label": "镜面高光"
+    }
+   }
+  },
+  "sextract": {
+   "name": "Extract",
+   "description": "仅保留亮度窗口内的像素，并具有柔和的黑白衰减。",
+   "params": {
+    "black": {
+     "label": "黑点"
+    },
+    "white": {
+     "label": "白点"
+    },
+    "blackSoft": {
+     "label": "黑色柔软"
+    },
+    "whiteSoft": {
+     "label": "白色柔软"
+    }
+   }
+  },
+  "sfilmeffect": {
+   "name": "S_FilmEffect",
+   "description": "具有曝光、红晕、有机颗粒和柔和晕影的胶片模拟。",
+   "params": {
+    "exposure": {
+     "label": "曝光"
+    },
+    "halation": {
+     "label": "光晕"
+    },
+    "grain": {
+     "label": "颗粒数量"
+    },
+    "vignette": {
+     "label": "小插图"
+    }
+   }
+  },
+  "sscanlines": {
+   "name": "Scanlines AE",
+   "description": "滚动 CRT 扫描线，频率、宽度、不透明度、角度和颜色均可调节。",
+   "params": {
+    "frequency": {
+     "label": "线路频率"
+    },
+    "lineWidth": {
+     "label": "线宽"
+    },
+    "opacity": {
+     "label": "不透明度"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "speed": {
+     "label": "滚动速度"
+    },
+    "color": {
+     "label": "线条颜色"
+    }
+   }
+  },
+  "szebra": {
+   "name": "S_Zebra",
+   "description": "将平滑的亮度转换为地形斑马带，具有频率、相位和两种颜色。",
+   "params": {
+    "frequency": {
+     "label": "频率"
+    },
+    "phase": {
+     "label": "相"
+    },
+    "sharpness": {
+     "label": "清晰度"
+    },
+    "color1": {
+     "label": "颜色 1"
+    },
+    "color2": {
+     "label": "颜色 2"
+    }
+   }
+  },
+  "cckaleida": {
+   "name": "CC Kaleida",
+   "description": "将图层镜像为扇区的万花筒，具有旋转和大小。",
+   "params": {
+    "center": {
+     "label": "中心"
+    },
+    "sides": {
+     "label": "镜像"
+    },
+    "rotation": {
+     "label": "旋转"
+    },
+    "scale": {
+     "label": "尺寸"
+    }
+   }
+  },
+  "sedecolorize": {
+   "name": "S_EdgeColorize",
+   "description": "找到图层轮廓，并在变暗的原稿上使用渐变方向的色调来绘制它们。",
+   "params": {
+    "width": {
+     "label": "边缘宽度"
+    },
+    "threshold": {
+     "label": "边缘阈值"
+    },
+    "hue": {
+     "label": "色调偏移"
+    },
+    "saturation": {
+     "label": "饱和度"
+    },
+    "background": {
+     "label": "背景混音"
+    }
+   }
+  },
+  "ccrepetile": {
+   "name": "CC RepeTile",
+   "description": "使用镜像重复和可调整的 Tile X 和 Tile Y 将图层平铺到整个框架上。",
+   "params": {
+    "tileX": {
+     "label": "平铺 X"
+    },
+    "tileY": {
+     "label": "平铺 Y"
+    },
+    "mirror": {
+     "label": "镜子"
+    },
+    "scale": {
+     "label": "尺寸"
+    }
+   }
+  },
+  "ccspotlight": {
+   "name": "CC Spotlight",
+   "description": "从“从”到“到”的锥形光，具有锥角、边缘柔和度、强度、颜色和环境。",
+   "params": {
+    "from": {
+     "label": "来自"
+    },
+    "to": {
+     "label": "至"
+    },
+    "cone": {
+     "label": "锥角"
+    },
+    "edge": {
+     "label": "边缘柔软度"
+    },
+    "intensity": {
+     "label": "强度"
+    },
+    "color": {
+     "label": "颜色"
+    },
+    "ambient": {
+     "label": "周围的"
     }
    }
   }

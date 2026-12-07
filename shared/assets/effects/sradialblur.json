@@ -1,6 +1,6 @@
 {
  "id": "sradialblur",
- "name": "S_RadialBlur",
+ "name": "Radial Blur AE",
  "category": "ae",
  "group": "aeblur",
  "since": "5.5.5",

@@ -23,7 +23,8 @@
   "aeglow": "글로우와 조명",
   "aetone": "색상과 톤",
   "aetime": "시간과 모션",
-  "aenoise": "생성과 노이즈"
+  "aenoise": "생성과 노이즈",
+  "aekey": "매트/마스크/키"
  },
  "effects": {
   "advancedchromakey": {
@@ -10361,7 +10362,7 @@
    }
   },
   "sduotone": {
-   "name": "S_DuoTone",
+   "name": "Duotone AE",
    "description": "레이어의 밝기를 두 색으로 매핑합니다. 그림자는 어두운 색, 하이라이트는 밝은 색이며, 양으로 원본과 섞습니다.",
    "params": {
     "dark": {
@@ -10376,7 +10377,7 @@
    }
   },
   "sglow": {
-   "name": "S_Glow",
+   "name": "Glow AE",
    "description": "Sapphire 스타일 글로우: 임계값 이상의 하이라이트를 유지하고 흐림으로 부드럽게 한 뒤 강도와 색상으로 조정해 레이어 위에 빛을 더합니다.",
    "params": {
     "threshold": {
@@ -10397,7 +10398,7 @@
    }
   },
   "semboss": {
-   "name": "S_Emboss",
+   "name": "Emboss AE",
    "description": "Sapphire 스타일 엠보스: 각도에서 높이와 광택으로 레이어를 비추어 가장자리를 돋을새김으로 만듭니다. 양으로 원본과 섞습니다.",
    "params": {
     "angle": {
@@ -10415,7 +10416,7 @@
    }
   },
   "sblur": {
-   "name": "S_Blur",
+   "name": "Blur AE",
    "description": "Sapphire 스타일 가우시안 흐림: 가로와 세로 반경을 따로 설정하고 각 축의 가장자리를 자르기, 반사, 타일 중에서 고르며 원본과 혼합합니다.",
    "params": {
     "blurx": {
@@ -10630,7 +10631,7 @@
    }
   },
   "sturbulentdisplace": {
-   "name": "S_TurbulentDisplace",
+   "name": "Turbulent Displace AE",
    "description": "난류 변위: 프랙털 노이즈가 크기 스케일에서 양만큼 픽셀을 움직이며 복잡도 옥타브와 진화 위상을 사용합니다. 난류, 볼록, 비틀기 스타일과 선택적 가장자리 고정.",
    "params": {
     "amount": {
@@ -10770,7 +10771,7 @@
    }
   },
   "srays": {
-   "name": "S_Rays",
+   "name": "Rays AE",
    "description": "광원에서 화면 공간 볼류메트릭 광선: 조명 위치, 광선 길이, 밝기, 임계값, 감쇠, 색상이 산란을 만듭니다.",
    "params": {
     "light": {
@@ -10815,7 +10816,7 @@
    }
   },
   "sflicker": {
-   "name": "S_Flicker",
+   "name": "Flicker AE",
    "description": "필름 깜박임: 진폭과 주파수가 무작위 노이즈로 밝기를 변조하고, 시드가 패턴을 바꾸며, 색상 깜박임이 RGB 채널을 따로 움직입니다.",
    "params": {
     "amplitude": {
@@ -10862,7 +10863,7 @@
    }
   },
   "svignette": {
-   "name": "S_Vignette",
+   "name": "Vignette AE",
    "description": "초타원 비네트: 반지름과 부드러움이 밝은 영역과 감쇠를 정하고, 둥글기가 원에서 둥근 사각형으로 모양을 바꾸며, 색상과 불투명도가 모서리를 어둡게 합니다.",
    "params": {
     "radius": {
@@ -10943,7 +10944,7 @@
    }
   },
   "sgrid": {
-   "name": "S_Grid",
+   "name": "Grid AE",
    "description": "절차적 그리드: 셀 너비와 셀 높이가 간격을 정하고, 두께가 선을, 색상과 불투명도가 레이어 위에 그립니다.",
    "params": {
     "cellWidth": {
@@ -11051,7 +11052,7 @@
    }
   },
   "ssharpen": {
-   "name": "S_Sharpen",
+   "name": "Sharpen AE",
    "description": "언샤프 마스크: «반경»은 레이어 복사본을 부드럽게 하고, «임계값»은 저대비 세부를 무시하며, «양»은 선명한 결과를 되섞습니다.",
    "params": {
     "amount": {
@@ -11168,7 +11169,7 @@
    }
   },
   "scolorize": {
-   "name": "S_Colorize",
+   "name": "Colorize AE",
    "description": "색상을 통해 광도를 매핑하고 양을 원본 위에 혼합합니다.",
    "params": {
     "color": {
@@ -11204,7 +11205,7 @@
    }
   },
   "slevels": {
-   "name": "S_Levels",
+   "name": "Levels AE",
    "description": "검은 점과 흰 점을 전체 범위로 다시 매핑하고 감마를 사용하여 가운데를 구부립니다.",
    "params": {
     "black": {
@@ -11234,7 +11235,7 @@
    }
   },
   "sdirectionalblur": {
-   "name": "S_DirectionalBlur",
+   "name": "Directional Blur AE",
    "description": "12개의 탭 선을 사용하여 길이별로 각도를 따라 레이어를 문지릅니다.",
    "params": {
     "angle": {
@@ -11246,7 +11247,7 @@
    }
   },
   "sradialblur": {
-   "name": "S_RadialBlur",
+   "name": "Radial Blur AE",
    "description": "반경을 설정하는 양으로 중앙을 중심으로 12개의 탭을 회전합니다.",
    "params": {
     "center": {
@@ -11375,7 +11376,7 @@
    }
   },
   "linearwipe": {
-   "name": "Linear Wipe",
+   "name": "Linear Wipe AE",
    "description": "부드러운 깃털 모양의 가장자리를 사용하여 각도를 따라 레이어와 배경 사이를 닦습니다.",
    "params": {
     "progress": {
@@ -11390,7 +11391,7 @@
    }
   },
   "sradialwipe": {
-   "name": "S_RadialWipe",
+   "name": "Radial Wipe AE",
    "description": "부드러운 가장자리와 조정 가능한 시작 각도를 갖춘 시계 스타일 방사형 와이프입니다.",
    "params": {
     "progress": {
@@ -11458,6 +11459,249 @@
     },
     "stagger": {
      "label": "엇갈림"
+    }
+   }
+  },
+  "ccdropshadow": {
+   "name": "Drop Shadow AE",
+   "description": "색상, 불투명도, 방향 및 거리를 사용하여 레이어 아래에 부드러운 오프셋 그림자를 그립니다.",
+   "params": {
+    "color": {
+     "label": "그림자 색상"
+    },
+    "opacity": {
+     "label": "불투명도"
+    },
+    "direction": {
+     "label": "방향"
+    },
+    "travel": {
+     "label": "거리"
+    },
+    "softness": {
+     "label": "부드러움"
+    }
+   }
+  },
+  "bevelalpha": {
+   "name": "Bevel Alpha",
+   "description": "알파 가장자리에서 경사를 만들고 각도에서 조명을 비춰 평평한 텍스트나 로고를 볼록한 모양으로 바꿉니다.",
+   "params": {
+    "thickness": {
+     "label": "가장자리 두께"
+    },
+    "direction": {
+     "label": "빛의 각도"
+    },
+    "light": {
+     "label": "밝은 색상"
+    },
+    "intensity": {
+     "label": "빛의 강도"
+    }
+   }
+  },
+  "sdeepshadow": {
+   "name": "S_DropShadow3D",
+   "description": "베이스에서 멀어지는 부드러운 폴오프를 사용하여 레이어 아래 바닥에 원근감 있는 그림자를 투영합니다.",
+   "params": {
+    "color": {
+     "label": "그림자 색상"
+    },
+    "opacity": {
+     "label": "불투명도"
+    },
+    "travel": {
+     "label": "거리"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "angle": {
+     "label": "바닥 각도"
+    }
+   }
+  },
+  "basic3d": {
+   "name": "Basic 3D",
+   "description": "회전 및 기울기를 사용하여 레이어의 원근감을 바꾸고 빛을 향할 때 부드러운 반사 광택을 추가합니다.",
+   "params": {
+    "swivel": {
+     "label": "회전"
+    },
+    "tilt": {
+     "label": "기울이기"
+    },
+    "perspective": {
+     "label": "이미지까지의 거리"
+    },
+    "highlight": {
+     "label": "반사 하이라이트"
+    }
+   }
+  },
+  "sextract": {
+   "name": "Extract",
+   "description": "부드러운 흑백 폴오프를 사용하여 휘도 창 내부의 픽셀만 유지합니다.",
+   "params": {
+    "black": {
+     "label": "블랙 포인트"
+    },
+    "white": {
+     "label": "화이트 포인트"
+    },
+    "blackSoft": {
+     "label": "검은 부드러움"
+    },
+    "whiteSoft": {
+     "label": "하얀 부드러움"
+    }
+   }
+  },
+  "sfilmeffect": {
+   "name": "S_FilmEffect",
+   "description": "노출, 적색 헐레이션, 유기적 그레인 및 부드러운 비네트를 사용한 필름 에뮬레이션입니다.",
+   "params": {
+    "exposure": {
+     "label": "노출"
+    },
+    "halation": {
+     "label": "헐레이션"
+    },
+    "grain": {
+     "label": "곡물량"
+    },
+    "vignette": {
+     "label": "비네트"
+    }
+   }
+  },
+  "sscanlines": {
+   "name": "Scanlines AE",
+   "description": "주파수, 폭, 불투명도, 각도 및 색상을 조정할 수 있는 롤링 CRT 스캔 라인.",
+   "params": {
+    "frequency": {
+     "label": "라인 주파수"
+    },
+    "lineWidth": {
+     "label": "선 너비"
+    },
+    "opacity": {
+     "label": "불투명도"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "speed": {
+     "label": "롤 속도"
+    },
+    "color": {
+     "label": "선 색상"
+    }
+   }
+  },
+  "szebra": {
+   "name": "S_Zebra",
+   "description": "주파수, 위상 및 두 가지 색상을 사용하여 부드러운 휘도를 지형학적 얼룩말 밴드로 변환합니다.",
+   "params": {
+    "frequency": {
+     "label": "빈도"
+    },
+    "phase": {
+     "label": "단계"
+    },
+    "sharpness": {
+     "label": "선명도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    }
+   }
+  },
+  "cckaleida": {
+   "name": "CC Kaleida",
+   "description": "회전 및 크기를 사용하여 레이어를 섹터의 만화경으로 미러링합니다.",
+   "params": {
+    "center": {
+     "label": "센터"
+    },
+    "sides": {
+     "label": "미러링"
+    },
+    "rotation": {
+     "label": "회전"
+    },
+    "scale": {
+     "label": "크기"
+    }
+   }
+  },
+  "sedecolorize": {
+   "name": "S_EdgeColorize",
+   "description": "레이어 윤곽선을 찾아서 흐린 원본 위에 그라데이션 방향의 색조로 칠합니다.",
+   "params": {
+    "width": {
+     "label": "가장자리 폭"
+    },
+    "threshold": {
+     "label": "에지 임계값"
+    },
+    "hue": {
+     "label": "색조 변화"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "background": {
+     "label": "배경 믹스"
+    }
+   }
+  },
+  "ccrepetile": {
+   "name": "CC RepeTile",
+   "description": "미러링된 반복과 조정 가능한 타일 X 및 타일 Y를 사용하여 프레임 전체에 걸쳐 레이어를 타일링합니다.",
+   "params": {
+    "tileX": {
+     "label": "타일 ​​X"
+    },
+    "tileY": {
+     "label": "타일 ​​Y"
+    },
+    "mirror": {
+     "label": "거울"
+    },
+    "scale": {
+     "label": "크기"
+    }
+   }
+  },
+  "ccspotlight": {
+   "name": "CC Spotlight",
+   "description": "원뿔 각도, 가장자리 부드러움, 강도, 색상 및 주변을 사용하여 시작부터 끝까지 빛의 원뿔입니다.",
+   "params": {
+    "from": {
+     "label": "시작점"
+    },
+    "to": {
+     "label": "에서"
+    },
+    "cone": {
+     "label": "원뿔 각도"
+    },
+    "edge": {
+     "label": "가장자리 부드러움"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "ambient": {
+     "label": "주변"
     }
    }
   }

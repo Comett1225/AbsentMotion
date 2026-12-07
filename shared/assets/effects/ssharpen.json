@@ -1,6 +1,6 @@
 {
  "id": "ssharpen",
- "name": "S_Sharpen",
+ "name": "Sharpen AE",
  "category": "ae",
  "group": "aeblur",
  "since": "5.5.5",

@@ -23,7 +23,8 @@
   "aeglow": "Leuchten & Licht",
   "aetone": "Farbe & Ton",
   "aetime": "Zeit & Bewegung",
-  "aenoise": "Erzeugen & Rauschen"
+  "aenoise": "Erzeugen & Rauschen",
+  "aekey": "Matte/Maske/Key"
  },
  "effects": {
   "advancedchromakey": {
@@ -10361,7 +10362,7 @@
    }
   },
   "sduotone": {
-   "name": "S_DuoTone",
+   "name": "Duotone AE",
    "description": "Färbt die Helligkeit der Ebene mit zwei Farben: dunkel in den Schatten, hell in den Lichtern; Menge mischt zum Original zurück.",
    "params": {
     "dark": {
@@ -10376,7 +10377,7 @@
    }
   },
   "sglow": {
-   "name": "S_Glow",
+   "name": "Glow AE",
    "description": "Leuchten im Sapphire-Stil: behält Lichter über dem Schwellenwert, weichzeichnet sie, färbt und skaliert sie mit Intensität und Farbe und legt das Leuchten über die Ebene.",
    "params": {
     "threshold": {
@@ -10397,7 +10398,7 @@
    }
   },
   "semboss": {
-   "name": "S_Emboss",
+   "name": "Emboss AE",
    "description": "Relief im Sapphire-Stil: beleuchtet die Ebene aus dem Winkel mit Höhe und Glanz und macht Kanten zu einem erhabenen Relief; Menge mischt zum Original zurück.",
    "params": {
     "angle": {
@@ -10415,7 +10416,7 @@
    }
   },
   "sblur": {
-   "name": "S_Blur",
+   "name": "Blur AE",
    "description": "Gaußscher Weichzeichner im Sapphire-Stil: getrennte Radien für X und Y, Ränder als Begrenzen, Spiegeln oder Kacheln pro Achse und Mischung mit dem Original.",
    "params": {
     "blurx": {
@@ -10630,7 +10631,7 @@
    }
   },
   "sturbulentdisplace": {
-   "name": "S_TurbulentDisplace",
+   "name": "Turbulent Displace AE",
    "description": "Turbulente Verschiebung: fraktales Rauschen verschiebt Pixel um Menge im Größe-Maßstab mit Komplexität-Oktaven und Evolutionsphase; Stile Turbulenz, Wölbung oder Verdrehung, optional mit Randfixierung.",
    "params": {
     "amount": {
@@ -10770,7 +10771,7 @@
    }
   },
   "srays": {
-   "name": "S_Rays",
+   "name": "Rays AE",
    "description": "Bildschirmraum-God-Rays von einer Lichtquelle: Lichtposition, Strahlenlänge, Helligkeit, Schwellenwert, Abfall und Farbe formen die Streuung.",
    "params": {
     "light": {
@@ -10815,7 +10816,7 @@
    }
   },
   "sflicker": {
-   "name": "S_Flicker",
+   "name": "Flicker AE",
    "description": "Filmflackern: Amplitude und Frequenz modulieren die Helligkeit mit Zufallsrauschen, Startwert ändert das Muster, Farbflackern bewegt die RGB-Kanäle unabhängig.",
    "params": {
     "amplitude": {
@@ -10862,7 +10863,7 @@
    }
   },
   "svignette": {
-   "name": "S_Vignette",
+   "name": "Vignette AE",
    "description": "Superellipsen-Vignette: Radius und Weichheit bestimmen die klare Zone und den Abfall, Rundung ändert die Form vom Kreis zum abgerundeten Rechteck, Farbe und Deckkraft dunkeln die Ecken ab.",
    "params": {
     "radius": {
@@ -10943,7 +10944,7 @@
    }
   },
   "sgrid": {
-   "name": "S_Grid",
+   "name": "Grid AE",
    "description": "Prozedurales Gitter: Zellbreite und Zellhöhe bestimmen den Abstand, Dicke die Linien, Farbe und Deckkraft zeichnen sie über die Ebene.",
    "params": {
     "cellWidth": {
@@ -11051,7 +11052,7 @@
    }
   },
   "ssharpen": {
-   "name": "S_Sharpen",
+   "name": "Sharpen AE",
    "description": "Unscharfmaskierung: „Radius“ weicht eine Kopie der Ebene auf, „Schwelle“ ignoriert kontrastarme Details, „Stärke“ mischt das scharfe Ergebnis zurück.",
    "params": {
     "amount": {
@@ -11168,7 +11169,7 @@
    }
   },
   "scolorize": {
-   "name": "S_Colorize",
+   "name": "Colorize AE",
    "description": "Ordnet die Luminanz durch Farbe zu, wobei die Menge sie über das Original mischt.",
    "params": {
     "color": {
@@ -11204,7 +11205,7 @@
    }
   },
   "slevels": {
-   "name": "S_Levels",
+   "name": "Levels AE",
    "description": "Ordnet Schwarzpunkt und Weißpunkt dem gesamten Bereich zu und beugt die Mitte mit Gamma.",
    "params": {
     "black": {
@@ -11234,7 +11235,7 @@
    }
   },
   "sdirectionalblur": {
-   "name": "S_DirectionalBlur",
+   "name": "Directional Blur AE",
    "description": "Verschmiert die Ebene entlang des Winkels nach der Länge mit einer Linie mit zwölf Fingertipps.",
    "params": {
     "angle": {
@@ -11246,7 +11247,7 @@
    }
   },
   "sradialblur": {
-   "name": "S_RadialBlur",
+   "name": "Radial Blur AE",
    "description": "Dreht zwölf Mal um die Mitte herum, wobei der Betrag den Radius festlegt.",
    "params": {
     "center": {
@@ -11375,7 +11376,7 @@
    }
   },
   "linearwipe": {
-   "name": "Linear Wipe",
+   "name": "Linear Wipe AE",
    "description": "Wischt zwischen der Ebene und dem Hintergrund in einem Winkel mit einer weichen, gefiederten Kante.",
    "params": {
     "progress": {
@@ -11390,7 +11391,7 @@
    }
   },
   "sradialwipe": {
-   "name": "S_RadialWipe",
+   "name": "Radial Wipe AE",
    "description": "Ein radiales Wischtuch im Uhrstil mit weicher Kante und einstellbarem Startwinkel.",
    "params": {
     "progress": {
@@ -11458,6 +11459,249 @@
     },
     "stagger": {
      "label": "Versatz"
+    }
+   }
+  },
+  "ccdropshadow": {
+   "name": "Drop Shadow AE",
+   "description": "Zeichnet einen weichen, versetzten Schatten unter der Ebene mit Farbe, Deckkraft, Richtung und Abstand.",
+   "params": {
+    "color": {
+     "label": "Schattenfarbe"
+    },
+    "opacity": {
+     "label": "Deckkraft"
+    },
+    "direction": {
+     "label": "Richtung"
+    },
+    "travel": {
+     "label": "Entfernung"
+    },
+    "softness": {
+     "label": "Weichheit"
+    }
+   }
+  },
+  "bevelalpha": {
+   "name": "Bevel Alpha",
+   "description": "Erstellt eine Abschrägung von der Alpha-Kante und beleuchtet sie aus einem Winkel, wodurch flacher Text oder Logos in erhabene Formen umgewandelt werden.",
+   "params": {
+    "thickness": {
+     "label": "Kantenstärke"
+    },
+    "direction": {
+     "label": "Lichtwinkel"
+    },
+    "light": {
+     "label": "Helle Farbe"
+    },
+    "intensity": {
+     "label": "Lichtintensität"
+    }
+   }
+  },
+  "sdeepshadow": {
+   "name": "S_DropShadow3D",
+   "description": "Projiziert einen perspektivischen Schatten auf den Boden unter der Ebene, mit einem sanften Abfall von der Basis weg.",
+   "params": {
+    "color": {
+     "label": "Schattenfarbe"
+    },
+    "opacity": {
+     "label": "Deckkraft"
+    },
+    "travel": {
+     "label": "Entfernung"
+    },
+    "softness": {
+     "label": "Weichheit"
+    },
+    "angle": {
+     "label": "Bodenwinkel"
+    }
+   }
+  },
+  "basic3d": {
+   "name": "Basic 3D",
+   "description": "Dreht die Ebene mit „Schwenken“ und „Neigen“ in die Perspektive und verleiht ihr einen sanften Spiegelglanz, wenn sie dem Licht zugewandt ist.",
+   "params": {
+    "swivel": {
+     "label": "Schwenk"
+    },
+    "tilt": {
+     "label": "Neigung"
+    },
+    "perspective": {
+     "label": "Abstand zum Bild"
+    },
+    "highlight": {
+     "label": "Spiegelndes Highlight"
+    }
+   }
+  },
+  "sextract": {
+   "name": "Extract",
+   "description": "Behält nur die Pixel innerhalb eines Luminanzfensters mit sanftem Schwarz-Weiß-Abfall.",
+   "params": {
+    "black": {
+     "label": "Schwarzer Punkt"
+    },
+    "white": {
+     "label": "Weißpunkt"
+    },
+    "blackSoft": {
+     "label": "Schwarze Weichheit"
+    },
+    "whiteSoft": {
+     "label": "Weiße Weichheit"
+    }
+   }
+  },
+  "sfilmeffect": {
+   "name": "S_FilmEffect",
+   "description": "Filmemulation mit Belichtung, rotem Lichthof, organischer Körnung und einer weichen Vignette.",
+   "params": {
+    "exposure": {
+     "label": "Belichtung"
+    },
+    "halation": {
+     "label": "Lichthof"
+    },
+    "grain": {
+     "label": "Getreidemenge"
+    },
+    "vignette": {
+     "label": "Vignette"
+    }
+   }
+  },
+  "sscanlines": {
+   "name": "Scanlines AE",
+   "description": "Rollende CRT-Scanlinien mit einstellbarer Frequenz, Breite, Opazität, Winkel und Farbe.",
+   "params": {
+    "frequency": {
+     "label": "Linienfrequenz"
+    },
+    "lineWidth": {
+     "label": "Linienbreite"
+    },
+    "opacity": {
+     "label": "Deckkraft"
+    },
+    "angle": {
+     "label": "Winkel"
+    },
+    "speed": {
+     "label": "Rollgeschwindigkeit"
+    },
+    "color": {
+     "label": "Linienfarbe"
+    }
+   }
+  },
+  "szebra": {
+   "name": "S_Zebra",
+   "description": "Wandelt sanfte Leuchtdichte in topografische Zebrastreifen um, mit Frequenz, Phase und zwei Farben.",
+   "params": {
+    "frequency": {
+     "label": "Häufigkeit"
+    },
+    "phase": {
+     "label": "Phase"
+    },
+    "sharpness": {
+     "label": "Schärfe"
+    },
+    "color1": {
+     "label": "Farbe 1"
+    },
+    "color2": {
+     "label": "Farbe 2"
+    }
+   }
+  },
+  "cckaleida": {
+   "name": "CC Kaleida",
+   "description": "Spiegelt die Ebene in ein Kaleidoskop aus Sektoren mit Drehung und Größe.",
+   "params": {
+    "center": {
+     "label": "Zentrum"
+    },
+    "sides": {
+     "label": "Spiegelung"
+    },
+    "rotation": {
+     "label": "Drehung"
+    },
+    "scale": {
+     "label": "Größe"
+    }
+   }
+  },
+  "sedecolorize": {
+   "name": "S_EdgeColorize",
+   "description": "Findet die Ebenenkonturen und malt sie mit einem Farbton aus der Verlaufsrichtung über ein abgeblendetes Original.",
+   "params": {
+    "width": {
+     "label": "Kantenbreite"
+    },
+    "threshold": {
+     "label": "Kantenschwelle"
+    },
+    "hue": {
+     "label": "Farbtonverschiebung"
+    },
+    "saturation": {
+     "label": "Sättigung"
+    },
+    "background": {
+     "label": "Hintergrundmischung"
+    }
+   }
+  },
+  "ccrepetile": {
+   "name": "CC RepeTile",
+   "description": "Ordnet die Ebene über den Rahmen hinweg mit gespiegelten Wiederholungen und anpassbaren Kachel-X- und Kachel-Y-Kacheln an.",
+   "params": {
+    "tileX": {
+     "label": "Kachel X"
+    },
+    "tileY": {
+     "label": "Kachel Y"
+    },
+    "mirror": {
+     "label": "Spiegel"
+    },
+    "scale": {
+     "label": "Größe"
+    }
+   }
+  },
+  "ccspotlight": {
+   "name": "CC Spotlight",
+   "description": "Ein Lichtkegel von „Von“ nach „To“, mit Kegelwinkel, Kantenweichheit, Intensität, Farbe und Umgebung.",
+   "params": {
+    "from": {
+     "label": "Von"
+    },
+    "to": {
+     "label": "Zu"
+    },
+    "cone": {
+     "label": "Kegelwinkel"
+    },
+    "edge": {
+     "label": "Kantenweichheit"
+    },
+    "intensity": {
+     "label": "Intensität"
+    },
+    "color": {
+     "label": "Farbe"
+    },
+    "ambient": {
+     "label": "Ambiente"
     }
    }
   }

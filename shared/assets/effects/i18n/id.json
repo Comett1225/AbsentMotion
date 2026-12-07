@@ -23,7 +23,8 @@
   "aeglow": "Cahaya dan penerangan",
   "aetone": "Warna dan nada",
   "aetime": "Waktu dan gerakan",
-  "aenoise": "Pembuatan dan noise"
+  "aenoise": "Pembuatan dan noise",
+  "aekey": "Matte/Mask/Key"
  },
  "effects": {
   "advancedchromakey": {
@@ -10361,7 +10362,7 @@
    }
   },
   "sduotone": {
-   "name": "S_DuoTone",
+   "name": "Duotone AE",
    "description": "Mewarnai kecerahan lapisan dengan dua warna: gelap di bayangan, terang di sorotan; Jumlah mencampur dengan aslinya.",
    "params": {
     "dark": {
@@ -10376,7 +10377,7 @@
    }
   },
   "sglow": {
-   "name": "S_Glow",
+   "name": "Glow AE",
    "description": "Cahaya bergaya Sapphire: mempertahankan sorotan di atas Ambang, melembutkannya dengan Blur, mewarnai dan menskalakannya dengan Intensitas dan Warna, lalu menambahkan cahaya di atas lapisan.",
    "params": {
     "threshold": {
@@ -10397,7 +10398,7 @@
    }
   },
   "semboss": {
-   "name": "S_Emboss",
+   "name": "Emboss AE",
    "description": "Relief bergaya Sapphire: menyinari lapisan dari Sudut dengan Tinggi dan Kilau, mengubah tepi menjadi relief timbul; Jumlah mencampur dengan aslinya.",
    "params": {
     "angle": {
@@ -10415,7 +10416,7 @@
    }
   },
   "sblur": {
-   "name": "S_Blur",
+   "name": "Blur AE",
    "description": "Blur Gaussian bergaya Sapphire: radius horizontal dan vertikal terpisah, tepi Batasi, Pantul atau Ubin di setiap sumbu dan Campuran dengan aslinya.",
    "params": {
     "blurx": {
@@ -10630,7 +10631,7 @@
    }
   },
   "sturbulentdisplace": {
-   "name": "S_TurbulentDisplace",
+   "name": "Turbulent Displace AE",
    "description": "Perpindahan turbulen: noise fraktal menggeser piksel sebesar Jumlah pada skala Ukuran dengan oktaf Kompleksitas dan fase Evolusi; gaya Turbulensi, Benjolan atau Puntiran, dengan penyematan tepi opsional.",
    "params": {
     "amount": {
@@ -10770,7 +10771,7 @@
    }
   },
   "srays": {
-   "name": "S_Rays",
+   "name": "Rays AE",
    "description": "Sinar volumetrik ruang layar dari sumber cahaya: Posisi cahaya, Panjang sinar, Kecerahan, Ambang, Peluruhan dan Warna membentuk hamburan.",
    "params": {
     "light": {
@@ -10815,7 +10816,7 @@
    }
   },
   "sflicker": {
-   "name": "S_Flicker",
+   "name": "Flicker AE",
    "description": "Kedip film: Amplitudo dan Frekuensi memodulasi kecerahan dengan noise acak, Benih mengubah pola dan Kedip warna menggerakkan kanal RGB terpisah.",
    "params": {
     "amplitude": {
@@ -10862,7 +10863,7 @@
    }
   },
   "svignette": {
-   "name": "S_Vignette",
+   "name": "Vignette AE",
    "description": "Vignette superelips: Radius dan Kelembutan mengatur area terang dan penurunan, Kebulatan mengubah bentuk dari lingkaran ke persegi panjang membulat, Warna dan Opasitas menggelapkan sudut.",
    "params": {
     "radius": {
@@ -10943,7 +10944,7 @@
    }
   },
   "sgrid": {
-   "name": "S_Grid",
+   "name": "Grid AE",
    "description": "Grid prosedural: Lebar sel dan Tinggi sel mengatur jarak, Ketebalan garis, Warna dan Opasitas menggambarnya di atas lapisan.",
    "params": {
     "cellWidth": {
@@ -11051,7 +11052,7 @@
    }
   },
   "ssharpen": {
-   "name": "S_Sharpen",
+   "name": "Sharpen AE",
    "description": "Masker tak tajam: «Radius» melembutkan salinan lapisan, «Ambang» mengabaikan detail kontras rendah, dan «Jumlah» mengembalikan hasil tajam.",
    "params": {
     "amount": {
@@ -11168,7 +11169,7 @@
    }
   },
   "scolorize": {
-   "name": "S_Colorize",
+   "name": "Colorize AE",
    "description": "Memetakan pencahayaan melalui Warna, dengan Jumlah mencampurkannya dengan aslinya.",
    "params": {
     "color": {
@@ -11204,7 +11205,7 @@
    }
   },
   "slevels": {
-   "name": "S_Levels",
+   "name": "Levels AE",
    "description": "Memetakan ulang titik Hitam dan Titik Putih ke jangkauan penuh dan membengkokkan bagian tengahnya dengan Gamma.",
    "params": {
     "black": {
@@ -11234,7 +11235,7 @@
    }
   },
   "sdirectionalblur": {
-   "name": "S_DirectionalBlur",
+   "name": "Directional Blur AE",
    "description": "Oleskan lapisan sepanjang Sudut demi Panjang dengan garis dua belas ketukan.",
    "params": {
     "angle": {
@@ -11246,7 +11247,7 @@
    }
   },
   "sradialblur": {
-   "name": "S_RadialBlur",
+   "name": "Radial Blur AE",
    "description": "Memutar dua belas ketukan di sekitar Pusat, dengan Jumlah yang mengatur radius.",
    "params": {
     "center": {
@@ -11375,7 +11376,7 @@
    }
   },
   "linearwipe": {
-   "name": "Linear Wipe",
+   "name": "Linear Wipe AE",
    "description": "Menyeka antara lapisan dan latar belakang secara miring, dengan tepi berbulu lembut.",
    "params": {
     "progress": {
@@ -11390,7 +11391,7 @@
    }
   },
   "sradialwipe": {
-   "name": "S_RadialWipe",
+   "name": "Radial Wipe AE",
    "description": "Penghapusan radial bergaya jam dengan tepi lembut dan sudut awal yang dapat disesuaikan.",
    "params": {
     "progress": {
@@ -11458,6 +11459,249 @@
     },
     "stagger": {
      "label": "Jeda"
+    }
+   }
+  },
+  "ccdropshadow": {
+   "name": "Drop Shadow AE",
+   "description": "Menggambar bayangan offset lembut di bawah lapisan, dengan warna, opacity, arah dan jarak.",
+   "params": {
+    "color": {
+     "label": "Warna Bayangan"
+    },
+    "opacity": {
+     "label": "Opasitas"
+    },
+    "direction": {
+     "label": "Arah"
+    },
+    "travel": {
+     "label": "Jarak"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    }
+   }
+  },
+  "bevelalpha": {
+   "name": "Bevel Alpha",
+   "description": "Membuat kemiringan dari tepi alfa dan menyalakannya dari suatu sudut, mengubah teks atau logo datar menjadi bentuk yang menonjol.",
+   "params": {
+    "thickness": {
+     "label": "Ketebalan Tepi"
+    },
+    "direction": {
+     "label": "Sudut Cahaya"
+    },
+    "light": {
+     "label": "Warna Terang"
+    },
+    "intensity": {
+     "label": "Intensitas Cahaya"
+    }
+   }
+  },
+  "sdeepshadow": {
+   "name": "S_DropShadow3D",
+   "description": "Memproyeksikan bayangan perspektif ke lantai di bawah lapisan, dengan penurunan lembut menjauhi dasar.",
+   "params": {
+    "color": {
+     "label": "Warna Bayangan"
+    },
+    "opacity": {
+     "label": "Opasitas"
+    },
+    "travel": {
+     "label": "Jarak"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "angle": {
+     "label": "Sudut Lantai"
+    }
+   }
+  },
+  "basic3d": {
+   "name": "Basic 3D",
+   "description": "Mengubah lapisan dalam perspektif dengan Swivel dan Tilt, dan menambahkan kilau specular lembut saat menghadap cahaya.",
+   "params": {
+    "swivel": {
+     "label": "Putar"
+    },
+    "tilt": {
+     "label": "Miringkan"
+    },
+    "perspective": {
+     "label": "Jarak ke Gambar"
+    },
+    "highlight": {
+     "label": "Sorotan Khusus"
+    }
+   }
+  },
+  "sextract": {
+   "name": "Extract",
+   "description": "Hanya menyimpan piksel di dalam jendela luminansi, dengan falloff Hitam dan Putih yang lembut.",
+   "params": {
+    "black": {
+     "label": "Titik Hitam"
+    },
+    "white": {
+     "label": "Titik Putih"
+    },
+    "blackSoft": {
+     "label": "Kelembutan Hitam"
+    },
+    "whiteSoft": {
+     "label": "Kelembutan Putih"
+    }
+   }
+  },
+  "sfilmeffect": {
+   "name": "S_FilmEffect",
+   "description": "Emulasi film dengan eksposur, halasi merah, butiran organik, dan sketsa lembut.",
+   "params": {
+    "exposure": {
+     "label": "Paparan"
+    },
+    "halation": {
+     "label": "Halasi"
+    },
+    "grain": {
+     "label": "Jumlah Butir"
+    },
+    "vignette": {
+     "label": "sketsa"
+    }
+   }
+  },
+  "sscanlines": {
+   "name": "Scanlines AE",
+   "description": "Garis pemindaian CRT bergulir dengan frekuensi, lebar, opacity, sudut dan warna yang dapat disesuaikan.",
+   "params": {
+    "frequency": {
+     "label": "Frekuensi Garis"
+    },
+    "lineWidth": {
+     "label": "Lebar Garis"
+    },
+    "opacity": {
+     "label": "Opasitas"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "speed": {
+     "label": "Kecepatan Gulung"
+    },
+    "color": {
+     "label": "Warna Garis"
+    }
+   }
+  },
+  "szebra": {
+   "name": "S_Zebra",
+   "description": "Mengubah pencahayaan halus menjadi pita zebra topografi, dengan Frekuensi, Fase, dan dua warna.",
+   "params": {
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "phase": {
+     "label": "Fase"
+    },
+    "sharpness": {
+     "label": "Ketajaman"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    }
+   }
+  },
+  "cckaleida": {
+   "name": "CC Kaleida",
+   "description": "Mencerminkan lapisan menjadi kaleidoskop sektor, dengan Rotasi dan Ukuran.",
+   "params": {
+    "center": {
+     "label": "Pusat"
+    },
+    "sides": {
+     "label": "Mencerminkan"
+    },
+    "rotation": {
+     "label": "Rotasi"
+    },
+    "scale": {
+     "label": "Ukuran"
+    }
+   }
+  },
+  "sedecolorize": {
+   "name": "S_EdgeColorize",
+   "description": "Temukan kontur lapisan dan warnai dengan rona dari arah gradien, di atas lapisan asli yang redup.",
+   "params": {
+    "width": {
+     "label": "Lebar Tepi"
+    },
+    "threshold": {
+     "label": "Ambang Batas"
+    },
+    "hue": {
+     "label": "Pergeseran Warna"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "background": {
+     "label": "Campuran Latar Belakang"
+    }
+   }
+  },
+  "ccrepetile": {
+   "name": "CC RepeTile",
+   "description": "Susun lapisan di seluruh bingkai dengan pengulangan cermin dan Ubin X dan Ubin Y yang dapat disesuaikan.",
+   "params": {
+    "tileX": {
+     "label": "Ubin X"
+    },
+    "tileY": {
+     "label": "Ubin Y"
+    },
+    "mirror": {
+     "label": "Cermin"
+    },
+    "scale": {
+     "label": "Ukuran"
+    }
+   }
+  },
+  "ccspotlight": {
+   "name": "CC Spotlight",
+   "description": "Kerucut cahaya dari Dari ke Ke, dengan Sudut Kerucut, Kelembutan Tepi, Intensitas, Warna dan Ambien.",
+   "params": {
+    "from": {
+     "label": "Dari"
+    },
+    "to": {
+     "label": "Ke"
+    },
+    "cone": {
+     "label": "Sudut Kerucut"
+    },
+    "edge": {
+     "label": "Kelembutan Tepi"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "ambient": {
+     "label": "Ambien"
     }
    }
   }

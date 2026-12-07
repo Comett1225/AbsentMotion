@@ -23,7 +23,8 @@
   "aeglow": "Kinang at ilaw",
   "aetone": "Kulay at tono",
   "aetime": "Oras at galaw",
-  "aenoise": "Pagbuo at ingay"
+  "aenoise": "Pagbuo at ingay",
+  "aekey": "Matte/Mask/Key"
  },
  "effects": {
   "advancedchromakey": {
@@ -10361,7 +10362,7 @@
    }
   },
   "sduotone": {
-   "name": "S_DuoTone",
+   "name": "Duotone AE",
    "description": "Kinukulayan ang liwanag ng layer gamit ang dalawang kulay: madilim sa anino, maliwanag sa ilaw; ang Halaga ay humahalo pabalik sa orihinal.",
    "params": {
     "dark": {
@@ -10376,7 +10377,7 @@
    }
   },
   "sglow": {
-   "name": "S_Glow",
+   "name": "Glow AE",
    "description": "Kinang na istilong Sapphire: pinapanatili ang mga ilaw sa itaas ng Hangganan, pinapalambot ng Blur, kinukulayan at sinusukat ng Tindi at Kulay, at idinadagdag ang kinang sa layer.",
    "params": {
     "threshold": {
@@ -10397,7 +10398,7 @@
    }
   },
   "semboss": {
-   "name": "S_Emboss",
+   "name": "Emboss AE",
    "description": "Relief na istilong Sapphire: tinatamaan ang layer mula sa Anggulo gamit ang Taas at Kinang, ginagawang umbok ang mga gilid; ang Halaga ay humahalo pabalik sa orihinal.",
    "params": {
     "angle": {
@@ -10415,7 +10416,7 @@
    }
   },
   "sblur": {
-   "name": "S_Blur",
+   "name": "Blur AE",
    "description": "Gaussian blur na istilong Sapphire: hiwalay na pahalang at patayong radius, Limitahan, Ipakita o Tile na gilid sa bawat axis at Paghahalo sa orihinal.",
    "params": {
     "blurx": {
@@ -10630,7 +10631,7 @@
    }
   },
   "sturbulentdisplace": {
-   "name": "S_TurbulentDisplace",
+   "name": "Turbulent Displace AE",
    "description": "Turbulent displacement: ginagalaw ng fractal noise ang mga pixel ayon sa Halaga sa Sukat na scale na may Complexity octaves at Evolution phase; Turbulence, Umbo o Twist na estilo, may opsyonal na edge pinning.",
    "params": {
     "amount": {
@@ -10770,7 +10771,7 @@
    }
   },
   "srays": {
-   "name": "S_Rays",
+   "name": "Rays AE",
    "description": "Volumetric na sinag sa screen space mula sa ilaw: Posisyon ng ilaw, Haba ng sinag, Liwanag, Hangganan, Paghina at Kulay ang bumubuo ng scatter.",
    "params": {
     "light": {
@@ -10815,7 +10816,7 @@
    }
   },
   "sflicker": {
-   "name": "S_Flicker",
+   "name": "Flicker AE",
    "description": "Film flicker: binabago ng Amplitudo at Dalas ang liwanag gamit ang random na ingay, binabago ng Binhi ang pattern at ginagalaw ng Kulay na kislap ang RGB channels nang hiwalay.",
    "params": {
     "amplitude": {
@@ -10862,7 +10863,7 @@
    }
   },
   "svignette": {
-   "name": "S_Vignette",
+   "name": "Vignette AE",
    "description": "Superellipse vignette: itinatakda ng Radius at Kalambutan ang malinaw na bahagi at paghina, binabago ng Pagkabilog ang hugis mula bilog patungong bilugang parihaba, pinapadilim ng Kulay at Opacity ang mga sulok.",
    "params": {
     "radius": {
@@ -10943,7 +10944,7 @@
    }
   },
   "sgrid": {
-   "name": "S_Grid",
+   "name": "Grid AE",
    "description": "Procedural na grid: itinatakda ng Lapad ng cell at Taas ng cell ang espasyo, Kapal ang mga linya, at iginuguhit ng Kulay at Opacity sa layer.",
    "params": {
     "cellWidth": {
@@ -11051,7 +11052,7 @@
    }
   },
   "ssharpen": {
-   "name": "S_Sharpen",
+   "name": "Sharpen AE",
    "description": "Unsharp mask: pinapalambot ng «Radius» ang kopya ng layer, binabalewala ng «Hangganan» ang mababang kontrast at ibinabalik ng «Dami» ang matalim na resulta.",
    "params": {
     "amount": {
@@ -11168,7 +11169,7 @@
    }
   },
   "scolorize": {
-   "name": "S_Colorize",
+   "name": "Colorize AE",
    "description": "Luminance ang mga mapa sa pamamagitan ng Kulay, na hinahalo ito ng Halaga sa orihinal.",
    "params": {
     "color": {
@@ -11204,7 +11205,7 @@
    }
   },
   "slevels": {
-   "name": "S_Levels",
+   "name": "Levels AE",
    "description": "Remaps Black point at White point sa buong hanay at ibaluktot ang gitna gamit ang Gamma.",
    "params": {
     "black": {
@@ -11234,7 +11235,7 @@
    }
   },
   "sdirectionalblur": {
-   "name": "S_DirectionalBlur",
+   "name": "Directional Blur AE",
    "description": "Pinapahid ang layer sa kahabaan ng Anggulo ayon sa Haba gamit ang labindalawang-tap na linya.",
    "params": {
     "angle": {
@@ -11246,7 +11247,7 @@
    }
   },
   "sradialblur": {
-   "name": "S_RadialBlur",
+   "name": "Radial Blur AE",
    "description": "Umiikot ng labindalawang pag-tap sa Gitna, kung saan ang Halaga ay nagtatakda ng radius.",
    "params": {
     "center": {
@@ -11375,7 +11376,7 @@
    }
   },
   "linearwipe": {
-   "name": "Linear Wipe",
+   "name": "Linear Wipe AE",
    "description": "Nagpupunas sa pagitan ng layer at ng backdrop sa isang anggulo, na may malambot na feathered na gilid.",
    "params": {
     "progress": {
@@ -11390,7 +11391,7 @@
    }
   },
   "sradialwipe": {
-   "name": "S_RadialWipe",
+   "name": "Radial Wipe AE",
    "description": "Isang radial na pamunas sa istilo ng orasan na may malambot na gilid at adjustable na anggulo ng pagsisimula.",
    "params": {
     "progress": {
@@ -11458,6 +11459,249 @@
     },
     "stagger": {
      "label": "Stagger"
+    }
+   }
+  },
+  "ccdropshadow": {
+   "name": "Drop Shadow AE",
+   "description": "Gumuhit ng malambot na offset shadow sa ilalim ng layer, na may kulay, opacity, direksyon at distansya.",
+   "params": {
+    "color": {
+     "label": "Kulay ng anino"
+    },
+    "opacity": {
+     "label": "Opacity"
+    },
+    "direction": {
+     "label": "Direksyon"
+    },
+    "travel": {
+     "label": "Distansya"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    }
+   }
+  },
+  "bevelalpha": {
+   "name": "Bevel Alpha",
+   "description": "Bumubuo ng isang tapyas mula sa gilid ng alpha at iilawan ito mula sa isang anggulo, na ginagawang mga nakataas na hugis ang flat text o mga logo.",
+   "params": {
+    "thickness": {
+     "label": "Kapal ng Gilid"
+    },
+    "direction": {
+     "label": "Banayad na Anggulo"
+    },
+    "light": {
+     "label": "Banayad na Kulay"
+    },
+    "intensity": {
+     "label": "Light Intensity"
+    }
+   }
+  },
+  "sdeepshadow": {
+   "name": "S_DropShadow3D",
+   "description": "Nagpapalabas ng perspective shadow sa sahig sa ilalim ng layer, na may malambot na falloff palayo sa base.",
+   "params": {
+    "color": {
+     "label": "Kulay ng anino"
+    },
+    "opacity": {
+     "label": "Opacity"
+    },
+    "travel": {
+     "label": "Distansya"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "angle": {
+     "label": "Anggulo sa sahig"
+    }
+   }
+  },
+  "basic3d": {
+   "name": "Basic 3D",
+   "description": "Pinapaikot ang layer sa perspektibo gamit ang Swivel at Tilt, at nagdaragdag ng malambot na specular na ningning habang nakaharap ito sa liwanag.",
+   "params": {
+    "swivel": {
+     "label": "Umikot"
+    },
+    "tilt": {
+     "label": "Ikiling"
+    },
+    "perspective": {
+     "label": "Distansya sa Imahe"
+    },
+    "highlight": {
+     "label": "Specular Highlight"
+    }
+   }
+  },
+  "sextract": {
+   "name": "Extract",
+   "description": "Pinapanatili lamang ang mga pixel sa loob ng luminance window, na may malambot na Black at White falloff.",
+   "params": {
+    "black": {
+     "label": "Black Point"
+    },
+    "white": {
+     "label": "White Point"
+    },
+    "blackSoft": {
+     "label": "Black Softness"
+    },
+    "whiteSoft": {
+     "label": "Puting Lambing"
+    }
+   }
+  },
+  "sfilmeffect": {
+   "name": "S_FilmEffect",
+   "description": "Film emulation na may exposure, red halation, organic grain at soft vignette.",
+   "params": {
+    "exposure": {
+     "label": "Exposure"
+    },
+    "halation": {
+     "label": "Halation"
+    },
+    "grain": {
+     "label": "Dami ng Butil"
+    },
+    "vignette": {
+     "label": "Vignette"
+    }
+   }
+  },
+  "sscanlines": {
+   "name": "Scanlines AE",
+   "description": "Rolling CRT scan lines na may adjustable frequency, width, opacity, angle at color.",
+   "params": {
+    "frequency": {
+     "label": "Dalas ng mga Linya"
+    },
+    "lineWidth": {
+     "label": "Lapad ng Linya"
+    },
+    "opacity": {
+     "label": "Opacity"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "speed": {
+     "label": "Bilis ng Roll"
+    },
+    "color": {
+     "label": "Kulay ng Linya"
+    }
+   }
+  },
+  "szebra": {
+   "name": "S_Zebra",
+   "description": "Ginagawang topographic zebra bands ang makinis na liwanag, na may dalas, Phase at dalawang kulay.",
+   "params": {
+    "frequency": {
+     "label": "Dalas"
+    },
+    "phase": {
+     "label": "Phase"
+    },
+    "sharpness": {
+     "label": "Ang talas"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    }
+   }
+  },
+  "cckaleida": {
+   "name": "CC Kaleida",
+   "description": "Sinasalamin ang layer sa isang kaleidoscope ng mga sektor, na may Pag-ikot at Sukat.",
+   "params": {
+    "center": {
+     "label": "Gitna"
+    },
+    "sides": {
+     "label": "Nagsasalamin"
+    },
+    "rotation": {
+     "label": "Pag-ikot"
+    },
+    "scale": {
+     "label": "Sukat"
+    }
+   }
+  },
+  "sedecolorize": {
+   "name": "S_EdgeColorize",
+   "description": "Hinahanap ang mga contour ng layer at pinipinta ang mga ito ng kulay mula sa direksyon ng gradient, sa ibabaw ng dimmed na orihinal.",
+   "params": {
+    "width": {
+     "label": "Lapad ng Gilid"
+    },
+    "threshold": {
+     "label": "Edge Threshold"
+    },
+    "hue": {
+     "label": "Hue Shift"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "background": {
+     "label": "Mix sa Background"
+    }
+   }
+  },
+  "ccrepetile": {
+   "name": "CC RepeTile",
+   "description": "I-tile ang layer sa buong frame na may mga naka-mirror na pag-uulit at adjustable na Tile X at Tile Y.",
+   "params": {
+    "tileX": {
+     "label": "Tile X"
+    },
+    "tileY": {
+     "label": "Tile Y"
+    },
+    "mirror": {
+     "label": "Salamin"
+    },
+    "scale": {
+     "label": "Sukat"
+    }
+   }
+  },
+  "ccspotlight": {
+   "name": "CC Spotlight",
+   "description": "Isang kono ng liwanag mula Mula hanggang Sa, na may Anggulo ng Kono, Lambot ng Gilid, Intensity, Kulay at Ambient.",
+   "params": {
+    "from": {
+     "label": "Mula sa"
+    },
+    "to": {
+     "label": "Sa"
+    },
+    "cone": {
+     "label": "Cone Angle"
+    },
+    "edge": {
+     "label": "Lambot ng gilid"
+    },
+    "intensity": {
+     "label": "Intensity"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "ambient": {
+     "label": "Ambient"
     }
    }
   }

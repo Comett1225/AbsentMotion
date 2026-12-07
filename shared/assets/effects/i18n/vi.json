@@ -23,7 +23,8 @@
   "aeglow": "Phát sáng và ánh sáng",
   "aetone": "Màu và tông",
   "aetime": "Thời gian và chuyển động",
-  "aenoise": "Tạo và nhiễu"
+  "aenoise": "Tạo và nhiễu",
+  "aekey": "Matte/Mặt nạ/Key"
  },
  "effects": {
   "advancedchromakey": {
@@ -10361,7 +10362,7 @@
    }
   },
   "sduotone": {
-   "name": "S_DuoTone",
+   "name": "Duotone AE",
    "description": "Ánh xạ độ sáng của lớp sang hai màu: tối ở vùng bóng, sáng ở vùng sáng; Lượng pha lại với bản gốc.",
    "params": {
     "dark": {
@@ -10376,7 +10377,7 @@
    }
   },
   "sglow": {
-   "name": "S_Glow",
+   "name": "Glow AE",
    "description": "Phát sáng kiểu Sapphire: giữ các vùng sáng trên Ngưỡng, làm mềm bằng Làm mờ, tô màu và chỉnh bằng Cường độ và Màu, rồi cộng ánh sáng lên lớp.",
    "params": {
     "threshold": {
@@ -10397,7 +10398,7 @@
    }
   },
   "semboss": {
-   "name": "S_Emboss",
+   "name": "Emboss AE",
    "description": "Phù điêu kiểu Sapphire: chiếu sáng lớp từ Góc bằng Chiều cao và Độ bóng, biến viền thành phù điêu nổi; Lượng pha lại với bản gốc.",
    "params": {
     "angle": {
@@ -10415,7 +10416,7 @@
    }
   },
   "sblur": {
-   "name": "S_Blur",
+   "name": "Blur AE",
    "description": "Làm mờ Gaussian kiểu Sapphire: bán kính ngang và dọc riêng, viền Giới hạn, Phản chiếu hoặc Lát trên mỗi trục và Trộn với bản gốc.",
    "params": {
     "blurx": {
@@ -10630,7 +10631,7 @@
    }
   },
   "sturbulentdisplace": {
-   "name": "S_TurbulentDisplace",
+   "name": "Turbulent Displace AE",
    "description": "Dịch chuyển nhiễu loạn: nhiễu fractal đẩy pixel theo Lượng ở tỉ lệ Kích thước với bậc Độ phức tạp và pha Tiến hóa; kiểu Nhiễu loạn, Phồng hoặc Xoắn, tùy chọn ghim viền.",
    "params": {
     "amount": {
@@ -10770,7 +10771,7 @@
    }
   },
   "srays": {
-   "name": "S_Rays",
+   "name": "Rays AE",
    "description": "Tia thể tích trong không gian màn hình từ nguồn sáng: Vị trí sáng, Độ dài tia, Độ sáng, Ngưỡng, Suy giảm và Màu tạo tán xạ.",
    "params": {
     "light": {
@@ -10815,7 +10816,7 @@
    }
   },
   "sflicker": {
-   "name": "S_Flicker",
+   "name": "Flicker AE",
    "description": "Nhấp nháy phim: Biên độ và Tần suất điều chế độ sáng bằng nhiễu ngẫu nhiên, Hạt giống đổi hoa văn và Nhấp nháy màu di chuyển kênh RGB riêng.",
    "params": {
     "amplitude": {
@@ -10862,7 +10863,7 @@
    }
   },
   "svignette": {
-   "name": "S_Vignette",
+   "name": "Vignette AE",
    "description": "Vignette siêu elip: Bán kính và Độ mềm đặt vùng sáng và độ giảm, Độ tròn đổi hình từ tròn sang chữ nhật bo góc, Màu và Độ mờ làm tối góc.",
    "params": {
     "radius": {
@@ -10943,7 +10944,7 @@
    }
   },
   "sgrid": {
-   "name": "S_Grid",
+   "name": "Grid AE",
    "description": "Lưới thủ tục: Độ rộng ô và Chiều cao ô đặt khoảng cách, Độ dày các đường, Màu và Độ mờ vẽ lên lớp.",
    "params": {
     "cellWidth": {
@@ -11051,7 +11052,7 @@
    }
   },
   "ssharpen": {
-   "name": "S_Sharpen",
+   "name": "Sharpen AE",
    "description": "Mặt nạ làm nét: «Bán kính» làm mềm bản sao của lớp, «Ngưỡng» bỏ qua chi tiết tương phản thấp và «Lượng» trộn kết quả sắc nét trở lại.",
    "params": {
     "amount": {
@@ -11168,7 +11169,7 @@
    }
   },
   "scolorize": {
-   "name": "S_Colorize",
+   "name": "Colorize AE",
    "description": "Ánh xạ độ sáng thông qua Màu sắc, với Số lượng trộn nó với bản gốc.",
    "params": {
     "color": {
@@ -11204,7 +11205,7 @@
    }
   },
   "slevels": {
-   "name": "S_Levels",
+   "name": "Levels AE",
    "description": "Ánh xạ lại Điểm đen và Điểm trắng trên toàn bộ phạm vi và uốn cong phần giữa bằng Gamma.",
    "params": {
     "black": {
@@ -11234,7 +11235,7 @@
    }
   },
   "sdirectionalblur": {
-   "name": "S_DirectionalBlur",
+   "name": "Directional Blur AE",
    "description": "Làm mờ lớp dọc theo Góc theo Chiều dài bằng đường mười hai lần nhấn.",
    "params": {
     "angle": {
@@ -11246,7 +11247,7 @@
    }
   },
   "sradialblur": {
-   "name": "S_RadialBlur",
+   "name": "Radial Blur AE",
    "description": "Xoay mười hai lần nhấn xung quanh Trung tâm, với Số lượng đặt bán kính.",
    "params": {
     "center": {
@@ -11375,7 +11376,7 @@
    }
   },
   "linearwipe": {
-   "name": "Linear Wipe",
+   "name": "Linear Wipe AE",
    "description": "Lau giữa lớp và phông nền dọc theo một góc, có cạnh lông mềm.",
    "params": {
     "progress": {
@@ -11390,7 +11391,7 @@
    }
   },
   "sradialwipe": {
-   "name": "S_RadialWipe",
+   "name": "Radial Wipe AE",
    "description": "Lau xuyên tâm kiểu đồng hồ với cạnh mềm và góc bắt đầu có thể điều chỉnh.",
    "params": {
     "progress": {
@@ -11458,6 +11459,249 @@
     },
     "stagger": {
      "label": "So le"
+    }
+   }
+  },
+  "ccdropshadow": {
+   "name": "Drop Shadow AE",
+   "description": "Vẽ một bóng bù đắp mềm bên dưới lớp, với màu sắc, độ mờ, hướng và khoảng cách.",
+   "params": {
+    "color": {
+     "label": "Màu bóng"
+    },
+    "opacity": {
+     "label": "Độ mờ"
+    },
+    "direction": {
+     "label": "Hướng"
+    },
+    "travel": {
+     "label": "Khoảng cách"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    }
+   }
+  },
+  "bevelalpha": {
+   "name": "Bevel Alpha",
+   "description": "Tạo một góc xiên từ cạnh alpha và chiếu sáng nó từ một góc, biến văn bản hoặc biểu trưng phẳng thành các hình dạng nổi lên.",
+   "params": {
+    "thickness": {
+     "label": "Độ dày cạnh"
+    },
+    "direction": {
+     "label": "Góc sáng"
+    },
+    "light": {
+     "label": "Màu sáng"
+    },
+    "intensity": {
+     "label": "Cường độ ánh sáng"
+    }
+   }
+  },
+  "sdeepshadow": {
+   "name": "S_DropShadow3D",
+   "description": "Chiếu bóng phối cảnh lên sàn bên dưới lớp, với phần đổ bóng nhẹ ra khỏi lớp nền.",
+   "params": {
+    "color": {
+     "label": "Màu bóng"
+    },
+    "opacity": {
+     "label": "Độ mờ"
+    },
+    "travel": {
+     "label": "Khoảng cách"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "angle": {
+     "label": "Góc sàn"
+    }
+   }
+  },
+  "basic3d": {
+   "name": "Basic 3D",
+   "description": "Xoay lớp theo phối cảnh bằng Xoay và Nghiêng, đồng thời thêm ánh sáng phản chiếu mềm mại khi nó hướng về phía ánh sáng.",
+   "params": {
+    "swivel": {
+     "label": "Xoay"
+    },
+    "tilt": {
+     "label": "Nghiêng"
+    },
+    "perspective": {
+     "label": "Khoảng cách đến hình ảnh"
+    },
+    "highlight": {
+     "label": "Điểm nổi bật đặc biệt"
+    }
+   }
+  },
+  "sextract": {
+   "name": "Extract",
+   "description": "Chỉ giữ lại các pixel bên trong cửa sổ độ chói, với lớp mờ đen trắng mềm mại.",
+   "params": {
+    "black": {
+     "label": "Điểm đen"
+    },
+    "white": {
+     "label": "Điểm trắng"
+    },
+    "blackSoft": {
+     "label": "Độ mềm màu đen"
+    },
+    "whiteSoft": {
+     "label": "Độ mềm trắng"
+    }
+   }
+  },
+  "sfilmeffect": {
+   "name": "S_FilmEffect",
+   "description": "Mô phỏng phim với độ phơi sáng, quầng sáng màu đỏ, hạt hữu cơ và họa tiết mềm.",
+   "params": {
+    "exposure": {
+     "label": "Tiếp xúc"
+    },
+    "halation": {
+     "label": "Quầng sáng"
+    },
+    "grain": {
+     "label": "Lượng ngũ cốc"
+    },
+    "vignette": {
+     "label": "Họa tiết"
+    }
+   }
+  },
+  "sscanlines": {
+   "name": "Scanlines AE",
+   "description": "Các đường quét CRT cuộn có thể điều chỉnh tần số, chiều rộng, độ mờ, góc và màu sắc.",
+   "params": {
+    "frequency": {
+     "label": "Tần số dòng"
+    },
+    "lineWidth": {
+     "label": "Độ rộng dòng"
+    },
+    "opacity": {
+     "label": "Độ mờ"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "speed": {
+     "label": "Tốc độ cuộn"
+    },
+    "color": {
+     "label": "Màu đường"
+    }
+   }
+  },
+  "szebra": {
+   "name": "S_Zebra",
+   "description": "Biến độ chói mượt mà thành các dải ngựa vằn địa hình, với Tần số, Pha và hai màu.",
+   "params": {
+    "frequency": {
+     "label": "Tần số"
+    },
+    "phase": {
+     "label": "Giai đoạn"
+    },
+    "sharpness": {
+     "label": "Độ sắc nét"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    }
+   }
+  },
+  "cckaleida": {
+   "name": "CC Kaleida",
+   "description": "Phản chiếu lớp thành kính vạn hoa của các cung, với Xoay và Kích thước.",
+   "params": {
+    "center": {
+     "label": "Trung tâm"
+    },
+    "sides": {
+     "label": "Phản chiếu"
+    },
+    "rotation": {
+     "label": "Xoay"
+    },
+    "scale": {
+     "label": "Kích thước"
+    }
+   }
+  },
+  "sedecolorize": {
+   "name": "S_EdgeColorize",
+   "description": "Tìm các đường viền của lớp và tô chúng bằng màu sắc từ hướng chuyển màu, trên bản gốc bị mờ.",
+   "params": {
+    "width": {
+     "label": "Chiều rộng cạnh"
+    },
+    "threshold": {
+     "label": "Ngưỡng cạnh"
+    },
+    "hue": {
+     "label": "Ca Huế"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "background": {
+     "label": "Trộn nền"
+    }
+   }
+  },
+  "ccrepetile": {
+   "name": "CC RepeTile",
+   "description": "Xếp lớp trên khung với các phần lặp lại được phản chiếu và Ngói X và Ngói Y có thể điều chỉnh.",
+   "params": {
+    "tileX": {
+     "label": "Ngói X"
+    },
+    "tileY": {
+     "label": "Ngói Y"
+    },
+    "mirror": {
+     "label": "Gương"
+    },
+    "scale": {
+     "label": "Kích thước"
+    }
+   }
+  },
+  "ccspotlight": {
+   "name": "CC Spotlight",
+   "description": "Một hình nón ánh sáng từ Từ đến Đến, với Góc hình nón, Độ mềm của cạnh, Cường độ, Màu sắc và Môi trường xung quanh.",
+   "params": {
+    "from": {
+     "label": "Từ"
+    },
+    "to": {
+     "label": "Đến"
+    },
+    "cone": {
+     "label": "Góc hình nón"
+    },
+    "edge": {
+     "label": "Độ mềm của cạnh"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "color": {
+     "label": "Màu sắc"
+    },
+    "ambient": {
+     "label": "Môi trường xung quanh"
     }
    }
   }

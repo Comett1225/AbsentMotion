@@ -23,7 +23,8 @@
   "aeglow": "Éclat et lumière",
   "aetone": "Couleur et tonalité",
   "aetime": "Temps et mouvement",
-  "aenoise": "Génération et bruit"
+  "aenoise": "Génération et bruit",
+  "aekey": "Matte/Masque/Incrustation"
  },
  "effects": {
   "advancedchromakey": {
@@ -10361,7 +10362,7 @@
    }
   },
   "sduotone": {
-   "name": "S_DuoTone",
+   "name": "Duotone AE",
    "description": "Colore la luminosité du calque avec deux couleurs : sombre dans les ombres, claire dans les hautes lumières ; Quantité ramène vers l'original.",
    "params": {
     "dark": {
@@ -10376,7 +10377,7 @@
    }
   },
   "sglow": {
-   "name": "S_Glow",
+   "name": "Glow AE",
    "description": "Éclat façon Sapphire : garde les hautes lumières au-dessus du Seuil, les adoucit avec Flou, les teinte et les dose avec Intensité et Couleur, puis ajoute l'éclat sur le calque.",
    "params": {
     "threshold": {
@@ -10397,7 +10398,7 @@
    }
   },
   "semboss": {
-   "name": "S_Emboss",
+   "name": "Emboss AE",
    "description": "Relief façon Sapphire : éclaire le calque depuis l'Angle avec Hauteur et Éclat, transformant les bords en relief ; Quantité ramène vers l'original.",
    "params": {
     "angle": {
@@ -10415,7 +10416,7 @@
    }
   },
   "sblur": {
-   "name": "S_Blur",
+   "name": "Blur AE",
    "description": "Flou gaussien façon Sapphire : rayons horizontaux et verticaux séparés, bords Limiter, Réfléchir ou Mosaïque sur chaque axe, et Mélange avec l'original.",
    "params": {
     "blurx": {
@@ -10630,7 +10631,7 @@
    }
   },
   "sturbulentdisplace": {
-   "name": "S_TurbulentDisplace",
+   "name": "Turbulent Displace AE",
    "description": "Déplacement turbulent : un bruit fractal décale les pixels de Quantité à l'échelle de Taille avec les octaves de Complexité et la phase d'Évolution ; styles Turbulence, Bombement ou Torsion, avec épinglage des bords en option.",
    "params": {
     "amount": {
@@ -10770,7 +10771,7 @@
    }
   },
   "srays": {
-   "name": "S_Rays",
+   "name": "Rays AE",
    "description": "Rayons volumétriques en espace écran depuis une source de lumière : Position de la lumière, Longueur du rayon, Luminosité, Seuil, Affaiblissement et Couleur forment la diffusion.",
    "params": {
     "light": {
@@ -10815,7 +10816,7 @@
    }
   },
   "sflicker": {
-   "name": "S_Flicker",
+   "name": "Flicker AE",
    "description": "Scintillement de film : Amplitude et Fréquence modulent la luminosité avec un bruit aléatoire, Graine change le motif et Scintillement couleur bouge les canaux RVB séparément.",
    "params": {
     "amplitude": {
@@ -10862,7 +10863,7 @@
    }
   },
   "svignette": {
-   "name": "S_Vignette",
+   "name": "Vignette AE",
    "description": "Vignette en superellipse : Rayon et Douceur règlent la zone claire et la chute, Rondeur change la forme du cercle au rectangle arrondi, Couleur et Opacité assombrissent les coins.",
    "params": {
     "radius": {
@@ -10943,7 +10944,7 @@
    }
   },
   "sgrid": {
-   "name": "S_Grid",
+   "name": "Grid AE",
    "description": "Grille procédurale : Largeur de cellule et Hauteur de cellule règlent l'espacement, Épaisseur les lignes, Couleur et Opacité les dessinent sur le calque.",
    "params": {
     "cellWidth": {
@@ -11051,7 +11052,7 @@
    }
   },
   "ssharpen": {
-   "name": "S_Sharpen",
+   "name": "Sharpen AE",
    "description": "Masque flou : « Rayon » adoucit une copie du calque, « Seuil » ignore les détails à faible contraste et « Quantité » ramène le résultat net.",
    "params": {
     "amount": {
@@ -11168,7 +11169,7 @@
    }
   },
   "scolorize": {
-   "name": "S_Colorize",
+   "name": "Colorize AE",
    "description": "Cartographie la luminance à travers la couleur, avec Amount la mélangeant par rapport à l'original.",
    "params": {
     "color": {
@@ -11204,7 +11205,7 @@
    }
   },
   "slevels": {
-   "name": "S_Levels",
+   "name": "Levels AE",
    "description": "Remappe le point noir et le point blanc sur toute la plage et plie le milieu avec Gamma.",
    "params": {
     "black": {
@@ -11234,7 +11235,7 @@
    }
   },
   "sdirectionalblur": {
-   "name": "S_DirectionalBlur",
+   "name": "Directional Blur AE",
    "description": "Étale le calque le long de l'angle par longueur avec une ligne à douze clics.",
    "params": {
     "angle": {
@@ -11246,7 +11247,7 @@
    }
   },
   "sradialblur": {
-   "name": "S_RadialBlur",
+   "name": "Radial Blur AE",
    "description": "Fait tourner douze tapotements autour du centre, avec Amount définissant le rayon.",
    "params": {
     "center": {
@@ -11375,7 +11376,7 @@
    }
   },
   "linearwipe": {
-   "name": "Linear Wipe",
+   "name": "Linear Wipe AE",
    "description": "S'efface entre le calque et la toile de fond selon un angle, avec un bord en plumes douces.",
    "params": {
     "progress": {
@@ -11390,7 +11391,7 @@
    }
   },
   "sradialwipe": {
-   "name": "S_RadialWipe",
+   "name": "Radial Wipe AE",
    "description": "Un chiffon radial de style horloge avec un bord doux et un angle de départ réglable.",
    "params": {
     "progress": {
@@ -11458,6 +11459,249 @@
     },
     "stagger": {
      "label": "Décalage alterné"
+    }
+   }
+  },
+  "ccdropshadow": {
+   "name": "Drop Shadow AE",
+   "description": "Dessine une ombre décalée douce sous le calque, avec couleur, opacité, direction et distance.",
+   "params": {
+    "color": {
+     "label": "Couleur de l’ombre"
+    },
+    "opacity": {
+     "label": "Opacité"
+    },
+    "direction": {
+     "label": "Itinéraire"
+    },
+    "travel": {
+     "label": "Distance"
+    },
+    "softness": {
+     "label": "Douceur"
+    }
+   }
+  },
+  "bevelalpha": {
+   "name": "Bevel Alpha",
+   "description": "Crée un biseau à partir du bord alpha et l'éclaire sous un angle, transformant le texte plat ou les logos en formes en relief.",
+   "params": {
+    "thickness": {
+     "label": "Épaisseur du bord"
+    },
+    "direction": {
+     "label": "Angle de lumière"
+    },
+    "light": {
+     "label": "Couleur claire"
+    },
+    "intensity": {
+     "label": "Intensité lumineuse"
+    }
+   }
+  },
+  "sdeepshadow": {
+   "name": "S_DropShadow3D",
+   "description": "Projette une ombre en perspective sur le sol sous le calque, avec une légère atténuation par rapport à la base.",
+   "params": {
+    "color": {
+     "label": "Couleur de l’ombre"
+    },
+    "opacity": {
+     "label": "Opacité"
+    },
+    "travel": {
+     "label": "Distance"
+    },
+    "softness": {
+     "label": "Douceur"
+    },
+    "angle": {
+     "label": "Angle de sol"
+    }
+   }
+  },
+  "basic3d": {
+   "name": "Basic 3D",
+   "description": "Transforme le calque en perspective avec Pivotement et Inclinaison et ajoute un léger éclat spéculaire lorsqu'il fait face à la lumière.",
+   "params": {
+    "swivel": {
+     "label": "Pivotant"
+    },
+    "tilt": {
+     "label": "Inclinaison"
+    },
+    "perspective": {
+     "label": "Distance à l'image"
+    },
+    "highlight": {
+     "label": "Highlight spéculaire"
+    }
+   }
+  },
+  "sextract": {
+   "name": "Extract",
+   "description": "Conserve uniquement les pixels à l’intérieur d’une fenêtre de luminance, avec une légère atténuation du noir et du blanc.",
+   "params": {
+    "black": {
+     "label": "Point Noir"
+    },
+    "white": {
+     "label": "Pointe Blanche"
+    },
+    "blackSoft": {
+     "label": "Douceur noire"
+    },
+    "whiteSoft": {
+     "label": "Douceur blanche"
+    }
+   }
+  },
+  "sfilmeffect": {
+   "name": "S_FilmEffect",
+   "description": "Émulation de film avec exposition, halo rouge, grain organique et vignette douce.",
+   "params": {
+    "exposure": {
+     "label": "Exposition"
+    },
+    "halation": {
+     "label": "Halation"
+    },
+    "grain": {
+     "label": "Quantité de céréales"
+    },
+    "vignette": {
+     "label": "Vignettes"
+    }
+   }
+  },
+  "sscanlines": {
+   "name": "Scanlines AE",
+   "description": "Lignes de balayage CRT roulantes avec fréquence, largeur, opacité, angle et couleur réglables.",
+   "params": {
+    "frequency": {
+     "label": "Fréquence des lignes"
+    },
+    "lineWidth": {
+     "label": "Largeur de ligne"
+    },
+    "opacity": {
+     "label": "Opacité"
+    },
+    "angle": {
+     "label": "Angle"
+    },
+    "speed": {
+     "label": "Vitesse de rouleau"
+    },
+    "color": {
+     "label": "Couleur de ligne"
+    }
+   }
+  },
+  "szebra": {
+   "name": "S_Zebra",
+   "description": "Transforme une luminance douce en bandes zébrées topographiques, avec fréquence, phase et deux couleurs.",
+   "params": {
+    "frequency": {
+     "label": "Fréquence"
+    },
+    "phase": {
+     "label": "Phases"
+    },
+    "sharpness": {
+     "label": "Netteté"
+    },
+    "color1": {
+     "label": "Couleur 1"
+    },
+    "color2": {
+     "label": "Couleur 2"
+    }
+   }
+  },
+  "cckaleida": {
+   "name": "CC Kaleida",
+   "description": "Représente le calque dans un kaléidoscope de secteurs, avec Rotation et Taille.",
+   "params": {
+    "center": {
+     "label": "Centre"
+    },
+    "sides": {
+     "label": "Mise en miroir"
+    },
+    "rotation": {
+     "label": "Rotation"
+    },
+    "scale": {
+     "label": "Taille"
+    }
+   }
+  },
+  "sedecolorize": {
+   "name": "S_EdgeColorize",
+   "description": "Recherche les contours du calque et les peint avec une teinte dans la direction du dégradé, sur un original grisé.",
+   "params": {
+    "width": {
+     "label": "Largeur du bord"
+    },
+    "threshold": {
+     "label": "Seuil de bord"
+    },
+    "hue": {
+     "label": "Changement de teinte"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "background": {
+     "label": "Mélange de fond"
+    }
+   }
+  },
+  "ccrepetile": {
+   "name": "CC RepeTile",
+   "description": "Dispose le calque sur le cadre avec des répétitions en miroir et des tuiles X et Y réglables.",
+   "params": {
+    "tileX": {
+     "label": "Tuile X"
+    },
+    "tileY": {
+     "label": "Tuile Y"
+    },
+    "mirror": {
+     "label": "Miroir"
+    },
+    "scale": {
+     "label": "Taille"
+    }
+   }
+  },
+  "ccspotlight": {
+   "name": "CC Spotlight",
+   "description": "Un cône de lumière de De à To, avec l'angle du cône, la douceur des bords, l'intensité, la couleur et l'ambiance.",
+   "params": {
+    "from": {
+     "label": "De"
+    },
+    "to": {
+     "label": "À"
+    },
+    "cone": {
+     "label": "Angle du cône"
+    },
+    "edge": {
+     "label": "Douceur des bords"
+    },
+    "intensity": {
+     "label": "Intensité"
+    },
+    "color": {
+     "label": "Couleur"
+    },
+    "ambient": {
+     "label": "Ambiant"
     }
    }
   }

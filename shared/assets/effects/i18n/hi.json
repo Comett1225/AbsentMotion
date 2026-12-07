@@ -23,7 +23,8 @@
   "aeglow": "चमक और प्रकाश",
   "aetone": "रंग और टोन",
   "aetime": "समय और गति",
-  "aenoise": "जनरेशन और शोर"
+  "aenoise": "जनरेशन और शोर",
+  "aekey": "मैट/मास्क/की"
  },
  "effects": {
   "advancedchromakey": {
@@ -10361,7 +10362,7 @@
    }
   },
   "sduotone": {
-   "name": "S_DuoTone",
+   "name": "Duotone AE",
    "description": "परत की चमक को दो रंगों में बदलता है: छाया में गहरा, रोशनी में हल्का; मात्रा मूल के साथ मिलाती है।",
    "params": {
     "dark": {
@@ -10376,7 +10377,7 @@
    }
   },
   "sglow": {
-   "name": "S_Glow",
+   "name": "Glow AE",
    "description": "Sapphire शैली की चमक: थ्रेशोल्ड से ऊपर की रोशनी रखती है, ब्लर से नरम करती है, तीव्रता और रंग से रंगती है और चमक को परत पर जोड़ती है।",
    "params": {
     "threshold": {
@@ -10397,7 +10398,7 @@
    }
   },
   "semboss": {
-   "name": "S_Emboss",
+   "name": "Emboss AE",
    "description": "Sapphire शैली का उभार: कोण से ऊँचाई और चमक के साथ परत को रोशन करता है और किनारों को उभरा हुआ बनाता है; मात्रा मूल के साथ मिलाती है।",
    "params": {
     "angle": {
@@ -10415,7 +10416,7 @@
    }
   },
   "sblur": {
-   "name": "S_Blur",
+   "name": "Blur AE",
    "description": "Sapphire शैली का गाउसियन ब्लर: अलग क्षैतिज और ऊर्ध्वाधर त्रिज्या, हर अक्ष पर सीमित, प्रतिबिंब या टाइल किनारे और मूल के साथ मिश्रण।",
    "params": {
     "blurx": {
@@ -10630,7 +10631,7 @@
    }
   },
   "sturbulentdisplace": {
-   "name": "S_TurbulentDisplace",
+   "name": "Turbulent Displace AE",
    "description": "अशांत विस्थापन: फ्रैक्टल शोर पिक्सल को आकार के पैमाने पर मात्रा से खिसकाता है, जटिलता ऑक्टेव और विकास फ़ेज़ के साथ; शैलियाँ अशांति, उभार या मरोड़, वैकल्पिक किनारे पिनिंग के साथ।",
    "params": {
     "amount": {
@@ -10770,7 +10771,7 @@
    }
   },
   "srays": {
-   "name": "S_Rays",
+   "name": "Rays AE",
    "description": "प्रकाश स्रोत से स्क्रीन-स्पेस वॉल्यूमेट्रिक किरणें: प्रकाश स्थिति, किरण लंबाई, चमक, थ्रेशोल्ड, क्षय और रंग प्रकीर्णन बनाते हैं।",
    "params": {
     "light": {
@@ -10815,7 +10816,7 @@
    }
   },
   "sflicker": {
-   "name": "S_Flicker",
+   "name": "Flicker AE",
    "description": "फ़िल्म टिमटिमाहट: आयाम और आवृत्ति यादृच्छिक शोर से चमक बदलते हैं, बीज पैटर्न बदलता है और रंग टिमटिमाहट RGB चैनल अलग हिलाती है।",
    "params": {
     "amplitude": {
@@ -10862,7 +10863,7 @@
    }
   },
   "svignette": {
-   "name": "S_Vignette",
+   "name": "Vignette AE",
    "description": "सुपरएलिप्स विनेट: त्रिज्या और कोमलता स्पष्ट क्षेत्र और गिरावट तय करते हैं, गोलाई आकार को वृत्त से गोल आयत में बदलती है, रंग और अपारदर्शिता कोनों को गहरा करते हैं।",
    "params": {
     "radius": {
@@ -10943,7 +10944,7 @@
    }
   },
   "sgrid": {
-   "name": "S_Grid",
+   "name": "Grid AE",
    "description": "प्रोसीजरल ग्रिड: सेल चौड़ाई और सेल ऊँचाई दूरी तय करते हैं, मोटाई रेखाएँ, रंग और अपारदर्शिता परत पर खींचते हैं।",
    "params": {
     "cellWidth": {
@@ -11051,7 +11052,7 @@
    }
   },
   "ssharpen": {
-   "name": "S_Sharpen",
+   "name": "Sharpen AE",
    "description": "अनशार्प मास्क: «त्रिज्या» परत की प्रतिलिपि को मुलायम करती है, «सीमा» कम कंट्रास्ट की बारीकी छोड़ती है और «मात्रा» तेज़ नतीजा वापस मिलाती है।",
    "params": {
     "amount": {
@@ -11168,7 +11169,7 @@
    }
   },
   "scolorize": {
-   "name": "S_Colorize",
+   "name": "Colorize AE",
    "description": "मानचित्र रंग के माध्यम से चमकते हैं, मात्रा के साथ इसे मूल पर मिलाते हैं।",
    "params": {
     "color": {
@@ -11204,7 +11205,7 @@
    }
   },
   "slevels": {
-   "name": "S_Levels",
+   "name": "Levels AE",
    "description": "ब्लैक पॉइंट और व्हाइट पॉइंट को पूरी रेंज में रीमैप करता है और गामा के साथ मध्य को मोड़ता है।",
    "params": {
     "black": {
@@ -11234,7 +11235,7 @@
    }
   },
   "sdirectionalblur": {
-   "name": "S_DirectionalBlur",
+   "name": "Directional Blur AE",
    "description": "बारह-टैप लाइन के साथ परत को लंबाई के अनुसार कोण पर चिकना करता है।",
    "params": {
     "angle": {
@@ -11246,7 +11247,7 @@
    }
   },
   "sradialblur": {
-   "name": "S_RadialBlur",
+   "name": "Radial Blur AE",
    "description": "केंद्र के चारों ओर बारह नल घूमता है, राशि त्रिज्या निर्धारित करने के साथ।",
    "params": {
     "center": {
@@ -11375,7 +11376,7 @@
    }
   },
   "linearwipe": {
-   "name": "Linear Wipe",
+   "name": "Linear Wipe AE",
    "description": "मुलायम पंखदार किनारे के साथ परत और पृष्ठभूमि के बीच एक कोण पर पोंछें।",
    "params": {
     "progress": {
@@ -11390,7 +11391,7 @@
    }
   },
   "sradialwipe": {
-   "name": "S_RadialWipe",
+   "name": "Radial Wipe AE",
    "description": "नरम किनारे और समायोज्य प्रारंभ कोण के साथ एक घड़ी-शैली रेडियल वाइप।",
    "params": {
     "progress": {
@@ -11458,6 +11459,249 @@
     },
     "stagger": {
      "label": "स्टैगर"
+    }
+   }
+  },
+  "ccdropshadow": {
+   "name": "Drop Shadow AE",
+   "description": "रंग, अस्पष्टता, दिशा और दूरी के साथ परत के नीचे एक नरम ऑफसेट छाया खींचता है।",
+   "params": {
+    "color": {
+     "label": "छाया रंग"
+    },
+    "opacity": {
+     "label": "अपारदर्शिता"
+    },
+    "direction": {
+     "label": "दिशा"
+    },
+    "travel": {
+     "label": "दूरी"
+    },
+    "softness": {
+     "label": "कोमलता"
+    }
+   }
+  },
+  "bevelalpha": {
+   "name": "Bevel Alpha",
+   "description": "अल्फ़ा किनारे से एक बेवल बनाता है और इसे एक कोण से रोशन करता है, जिससे सपाट पाठ या लोगो उभरे हुए आकार में बदल जाते हैं।",
+   "params": {
+    "thickness": {
+     "label": "किनारे की मोटाई"
+    },
+    "direction": {
+     "label": "प्रकाश कोण"
+    },
+    "light": {
+     "label": "हल्का रंग"
+    },
+    "intensity": {
+     "label": "प्रकाश की तीव्रता"
+    }
+   }
+  },
+  "sdeepshadow": {
+   "name": "S_DropShadow3D",
+   "description": "आधार से दूर एक नरम फ़ॉलऑफ़ के साथ, परत के नीचे फर्श पर एक परिप्रेक्ष्य छाया प्रोजेक्ट करता है।",
+   "params": {
+    "color": {
+     "label": "छाया रंग"
+    },
+    "opacity": {
+     "label": "अपारदर्शिता"
+    },
+    "travel": {
+     "label": "दूरी"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "angle": {
+     "label": "फर्श का कोण"
+    }
+   }
+  },
+  "basic3d": {
+   "name": "Basic 3D",
+   "description": "कुंडा और झुकाव के साथ परत को परिप्रेक्ष्य में बदल देता है, और प्रकाश का सामना करते समय एक नरम स्पेक्युलर चमक जोड़ता है।",
+   "params": {
+    "swivel": {
+     "label": "कुंडा"
+    },
+    "tilt": {
+     "label": "झुकाव"
+    },
+    "perspective": {
+     "label": "छवि से दूरी"
+    },
+    "highlight": {
+     "label": "स्पेक्युलर हाइलाइट"
+    }
+   }
+  },
+  "sextract": {
+   "name": "Extract",
+   "description": "सॉफ्ट ब्लैक और व्हाइट फ़ॉलऑफ़ के साथ, केवल पिक्सेल को ल्यूमिनेंस विंडो के अंदर रखता है।",
+   "params": {
+    "black": {
+     "label": "ब्लैक प्वाइंट"
+    },
+    "white": {
+     "label": "सफ़ेद बिंदु"
+    },
+    "blackSoft": {
+     "label": "काली कोमलता"
+    },
+    "whiteSoft": {
+     "label": "सफ़ेद कोमलता"
+    }
+   }
+  },
+  "sfilmeffect": {
+   "name": "S_FilmEffect",
+   "description": "एक्सपोज़र, लाल हालेशन, जैविक अनाज और एक नरम विग्नेट के साथ फिल्म अनुकरण।",
+   "params": {
+    "exposure": {
+     "label": "एक्सपोजर"
+    },
+    "halation": {
+     "label": "हलेशन"
+    },
+    "grain": {
+     "label": "अनाज की मात्रा"
+    },
+    "vignette": {
+     "label": "विग्नेट"
+    }
+   }
+  },
+  "sscanlines": {
+   "name": "Scanlines AE",
+   "description": "समायोज्य आवृत्ति, चौड़ाई, अस्पष्टता, कोण और रंग के साथ रोलिंग सीआरटी स्कैन लाइनें।",
+   "params": {
+    "frequency": {
+     "label": "लाइनों की आवृत्ति"
+    },
+    "lineWidth": {
+     "label": "लाइन की चौड़ाई"
+    },
+    "opacity": {
+     "label": "अपारदर्शिता"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "speed": {
+     "label": "रोल स्पीड"
+    },
+    "color": {
+     "label": "रेखा का रंग"
+    }
+   }
+  },
+  "szebra": {
+   "name": "S_Zebra",
+   "description": "आवृत्ति, चरण और दो रंगों के साथ चिकनी चमक को स्थलाकृतिक ज़ेबरा बैंड में बदल देता है।",
+   "params": {
+    "frequency": {
+     "label": "आवृत्ति"
+    },
+    "phase": {
+     "label": "चरण"
+    },
+    "sharpness": {
+     "label": "कुशाग्रता"
+    },
+    "color1": {
+     "label": "रंग 1"
+    },
+    "color2": {
+     "label": "रंग 2"
+    }
+   }
+  },
+  "cckaleida": {
+   "name": "CC Kaleida",
+   "description": "रोटेशन और आकार के साथ परत को सेक्टरों के बहुरूपदर्शक में प्रतिबिंबित करता है।",
+   "params": {
+    "center": {
+     "label": "केंद्र"
+    },
+    "sides": {
+     "label": "प्रतिबिम्ब"
+    },
+    "rotation": {
+     "label": "घूर्णन"
+    },
+    "scale": {
+     "label": "आकार"
+    }
+   }
+  },
+  "sedecolorize": {
+   "name": "S_EdgeColorize",
+   "description": "परत की रूपरेखा ढूंढता है और उन्हें मंद मूल के ऊपर, ढाल दिशा से एक रंग के साथ पेंट करता है।",
+   "params": {
+    "width": {
+     "label": "किनारे की चौड़ाई"
+    },
+    "threshold": {
+     "label": "एज थ्रेशोल्ड"
+    },
+    "hue": {
+     "label": "रंग परिवर्तन"
+    },
+    "saturation": {
+     "label": "संतृप्ति"
+    },
+    "background": {
+     "label": "पृष्ठभूमि मिश्रण"
+    }
+   }
+  },
+  "ccrepetile": {
+   "name": "CC RepeTile",
+   "description": "मिरर किए गए दोहराव और समायोज्य टाइल एक्स और टाइल वाई के साथ फ्रेम में परत को टाइल करें।",
+   "params": {
+    "tileX": {
+     "label": "टाइल एक्स"
+    },
+    "tileY": {
+     "label": "टाइल वाई"
+    },
+    "mirror": {
+     "label": "दर्पण"
+    },
+    "scale": {
+     "label": "आकार"
+    }
+   }
+  },
+  "ccspotlight": {
+   "name": "CC Spotlight",
+   "description": "शंकु कोण, किनारे की कोमलता, तीव्रता, रंग और परिवेश के साथ, से लेकर तक प्रकाश का एक शंकु।",
+   "params": {
+    "from": {
+     "label": "से"
+    },
+    "to": {
+     "label": "को"
+    },
+    "cone": {
+     "label": "शंकु कोण"
+    },
+    "edge": {
+     "label": "किनारे की कोमलता"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "color": {
+     "label": "रंग"
+    },
+    "ambient": {
+     "label": "व्यापक"
     }
    }
   }

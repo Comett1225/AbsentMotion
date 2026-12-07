@@ -23,7 +23,8 @@
   "aeglow": "グローとライト",
   "aetone": "カラーとトーン",
   "aetime": "時間とモーション",
-  "aenoise": "生成とノイズ"
+  "aenoise": "生成とノイズ",
+  "aekey": "マット/マスク/キー"
  },
  "effects": {
   "advancedchromakey": {
@@ -10361,7 +10362,7 @@
    }
   },
   "sduotone": {
-   "name": "S_DuoTone",
+   "name": "Duotone AE",
    "description": "レイヤーの明るさを2色にマッピングします。影は暗い色、ハイライトは明るい色になり、量で元の映像と混ぜられます。",
    "params": {
     "dark": {
@@ -10376,7 +10377,7 @@
    }
   },
   "sglow": {
-   "name": "S_Glow",
+   "name": "Glow AE",
    "description": "Sapphire 風のグロー：しきい値を超えたハイライトを残し、ぼかしで柔らかくし、強さと色で色付け・調整して、レイヤーの上に光を加えます。",
    "params": {
     "threshold": {
@@ -10397,7 +10398,7 @@
    }
   },
   "semboss": {
-   "name": "S_Emboss",
+   "name": "Emboss AE",
    "description": "Sapphire 風のレリーフ：角度から高さと光沢でレイヤーを照らし、エッジを浮き彫りにします。量で元の映像と混ぜられます。",
    "params": {
     "angle": {
@@ -10415,7 +10416,7 @@
    }
   },
   "sblur": {
-   "name": "S_Blur",
+   "name": "Blur AE",
    "description": "Sapphire 風のガウスぼかし：水平と垂直の半径を個別に設定し、各軸の端を切り詰め・反射・タイルから選び、元の映像と混合します。",
    "params": {
     "blurx": {
@@ -10630,7 +10631,7 @@
    }
   },
   "sturbulentdisplace": {
-   "name": "S_TurbulentDisplace",
+   "name": "Turbulent Displace AE",
    "description": "乱流変位：フラクタルノイズがサイズのスケールで量だけピクセルを動かし、複雑さのオクターブと進化の位相を使います。乱流・膨らみ・ねじれのスタイルと、任意の端固定付き。",
    "params": {
     "amount": {
@@ -10770,7 +10771,7 @@
    }
   },
   "srays": {
-   "name": "S_Rays",
+   "name": "Rays AE",
    "description": "光源からのスクリーン空間ボリューム光線：ライト位置、光線の長さ、明るさ、しきい値、減衰、色が散乱を作ります。",
    "params": {
     "light": {
@@ -10815,7 +10816,7 @@
    }
   },
   "sflicker": {
-   "name": "S_Flicker",
+   "name": "Flicker AE",
    "description": "フィルムフリッカー：振幅と周波数がランダムノイズで明るさを変調し、シードが模様を変え、カラーフリッカーが RGB チャンネルを個別に動かします。",
    "params": {
     "amplitude": {
@@ -10862,7 +10863,7 @@
    }
   },
   "svignette": {
-   "name": "S_Vignette",
+   "name": "Vignette AE",
    "description": "スーパー楕円ビネット：半径と柔らかさが明るい領域と減衰を決め、丸みが円から角丸長方形へ形を変え、色と不透明度が角を暗くします。",
    "params": {
     "radius": {
@@ -10943,7 +10944,7 @@
    }
   },
   "sgrid": {
-   "name": "S_Grid",
+   "name": "Grid AE",
    "description": "プロシージャルグリッド：セル幅とセル高さが間隔を決め、太さが線を、色と不透明度がレイヤー上に描きます。",
    "params": {
     "cellWidth": {
@@ -11051,7 +11052,7 @@
    }
   },
   "ssharpen": {
-   "name": "S_Sharpen",
+   "name": "Sharpen AE",
    "description": "アンシャープマスク：「半径」でレイヤーのコピーをぼかし、「しきい値」で低コントラストの細部を無視し、「量」で鮮明な結果を戻します。",
    "params": {
     "amount": {
@@ -11168,7 +11169,7 @@
    }
   },
   "scolorize": {
-   "name": "S_Colorize",
+   "name": "Colorize AE",
    "description": "Color を通じて輝度をマッピングし、Amount で元の輝度と混合します。",
    "params": {
     "color": {
@@ -11204,7 +11205,7 @@
    }
   },
   "slevels": {
-   "name": "S_Levels",
+   "name": "Levels AE",
    "description": "黒点と白点を全範囲に再マップし、ガンマで中央を曲げます。",
    "params": {
     "black": {
@@ -11234,7 +11235,7 @@
    }
   },
   "sdirectionalblur": {
-   "name": "S_DirectionalBlur",
+   "name": "Directional Blur AE",
    "description": "12 回タップした線で、長さによる角度に沿ってレイヤーを塗りつぶします。",
    "params": {
     "angle": {
@@ -11246,7 +11247,7 @@
    }
   },
   "sradialblur": {
-   "name": "S_RadialBlur",
+   "name": "Radial Blur AE",
    "description": "量で半径を設定し、中心の周りに 12 タップを回転させます。",
    "params": {
     "center": {
@@ -11375,7 +11376,7 @@
    }
   },
   "linearwipe": {
-   "name": "Linear Wipe",
+   "name": "Linear Wipe AE",
    "description": "柔らかいフェザーエッジを使用して、レイヤーと背景の間を角度に沿ってワイプします。",
    "params": {
     "progress": {
@@ -11390,7 +11391,7 @@
    }
   },
   "sradialwipe": {
-   "name": "S_RadialWipe",
+   "name": "Radial Wipe AE",
    "description": "ソフトエッジと調整可能な開始角度を備えた時計スタイルのラジアルワイプ。",
    "params": {
     "progress": {
@@ -11458,6 +11459,249 @@
     },
     "stagger": {
      "label": "スタッガー"
+    }
+   }
+  },
+  "ccdropshadow": {
+   "name": "Drop Shadow AE",
+   "description": "色、不透明度、方向、距離を指定して、レイヤーの下にソフト オフセット シャドウを描画します。",
+   "params": {
+    "color": {
+     "label": "影の色"
+    },
+    "opacity": {
+     "label": "不透明度"
+    },
+    "direction": {
+     "label": "方向"
+    },
+    "travel": {
+     "label": "距離"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    }
+   }
+  },
+  "bevelalpha": {
+   "name": "Bevel Alpha",
+   "description": "アルファ エッジからベベルを構築し、斜めから照明して、平らなテキストやロゴを盛り上がった形状に変換します。",
+   "params": {
+    "thickness": {
+     "label": "エッジの厚さ"
+    },
+    "direction": {
+     "label": "光の角度"
+    },
+    "light": {
+     "label": "明るい色"
+    },
+    "intensity": {
+     "label": "光の強度"
+    }
+   }
+  },
+  "sdeepshadow": {
+   "name": "S_DropShadow3D",
+   "description": "ベースから離れる方向にソフトな減衰を加えて、レイヤーの下の床に遠近シャドウを投影します。",
+   "params": {
+    "color": {
+     "label": "影の色"
+    },
+    "opacity": {
+     "label": "不透明度"
+    },
+    "travel": {
+     "label": "距離"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "angle": {
+     "label": "床の角度"
+    }
+   }
+  },
+  "basic3d": {
+   "name": "Basic 3D",
+   "description": "Swivel と Tilt を使用してレイヤーを遠近法で回転し、光に面するときに柔らかい鏡面光沢を追加します。",
+   "params": {
+    "swivel": {
+     "label": "スイベル"
+    },
+    "tilt": {
+     "label": "傾ける"
+    },
+    "perspective": {
+     "label": "画像までの距離"
+    },
+    "highlight": {
+     "label": "鏡面ハイライト"
+    }
+   }
+  },
+  "sextract": {
+   "name": "Extract",
+   "description": "輝度ウィンドウ内のピクセルのみを保持し、白黒をソフトに減衰させます。",
+   "params": {
+    "black": {
+     "label": "ブラックポイント"
+    },
+    "white": {
+     "label": "白色点"
+    },
+    "blackSoft": {
+     "label": "黒の柔らかさ"
+    },
+    "whiteSoft": {
+     "label": "白い柔らかさ"
+    }
+   }
+  },
+  "sfilmeffect": {
+   "name": "S_FilmEffect",
+   "description": "露出、赤いハレーション、有機的な粒子、ソフトなビネットを備えたフィルムエミュレーション。",
+   "params": {
+    "exposure": {
+     "label": "露出"
+    },
+    "halation": {
+     "label": "ハレーション"
+    },
+    "grain": {
+     "label": "粒量"
+    },
+    "vignette": {
+     "label": "ビネット"
+    }
+   }
+  },
+  "sscanlines": {
+   "name": "Scanlines AE",
+   "description": "周波数、幅、不透明度、角度、色を調整できるローリング CRT スキャン ライン。",
+   "params": {
+    "frequency": {
+     "label": "ラインの頻度"
+    },
+    "lineWidth": {
+     "label": "線幅"
+    },
+    "opacity": {
+     "label": "不透明度"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "speed": {
+     "label": "ロール速度"
+    },
+    "color": {
+     "label": "線の色"
+    }
+   }
+  },
+  "szebra": {
+   "name": "S_Zebra",
+   "description": "周波数、位相、2 つの色を使用して、滑らかな輝度を地形的なゼブラ バンドに変換します。",
+   "params": {
+    "frequency": {
+     "label": "周波数"
+    },
+    "phase": {
+     "label": "位相"
+    },
+    "sharpness": {
+     "label": "シャープネス"
+    },
+    "color1": {
+     "label": "カラー 1"
+    },
+    "color2": {
+     "label": "カラー 2"
+    }
+   }
+  },
+  "cckaleida": {
+   "name": "CC Kaleida",
+   "description": "回転とサイズを使用して、レイヤーをセクターの万華鏡にミラーリングします。",
+   "params": {
+    "center": {
+     "label": "中央"
+    },
+    "sides": {
+     "label": "ミラーリング"
+    },
+    "rotation": {
+     "label": "回転"
+    },
+    "scale": {
+     "label": "サイズ"
+    }
+   }
+  },
+  "sedecolorize": {
+   "name": "S_EdgeColorize",
+   "description": "レイヤーの輪郭を見つけて、薄暗いオリジナルの上に、グラデーション方向からの色相でペイントします。",
+   "params": {
+    "width": {
+     "label": "エッジの幅"
+    },
+    "threshold": {
+     "label": "エッジしきい値"
+    },
+    "hue": {
+     "label": "色相シフト"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "background": {
+     "label": "背景ミックス"
+    }
+   }
+  },
+  "ccrepetile": {
+   "name": "CC RepeTile",
+   "description": "Tiles the layer across the frame with mirrored repeats and adjustable Tile X and Tile Y.",
+   "params": {
+    "tileX": {
+     "label": "タイル X"
+    },
+    "tileY": {
+     "label": "タイル Y"
+    },
+    "mirror": {
+     "label": "鏡"
+    },
+    "scale": {
+     "label": "サイズ"
+    }
+   }
+  },
+  "ccspotlight": {
+   "name": "CC Spotlight",
+   "description": "ミラー化されたリピートと調整可能なタイル X とタイル Y を使用して、フレーム全体にレイヤーをタイル表示します。 From から To までの光の円錐。円錐の角度、エッジの柔らかさ、強度、色、アンビエントが設定されます。",
+   "params": {
+    "from": {
+     "label": "開始点"
+    },
+    "to": {
+     "label": "から"
+    },
+    "cone": {
+     "label": "へ円錐角"
+    },
+    "edge": {
+     "label": "エッジの柔らかさ"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "ambient": {
+     "label": "アンビエント"
     }
    }
   }

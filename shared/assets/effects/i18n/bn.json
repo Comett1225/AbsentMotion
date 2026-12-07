@@ -23,7 +23,8 @@
   "aeglow": "আভা ও আলো",
   "aetone": "রং ও টোন",
   "aetime": "সময় ও গতি",
-  "aenoise": "জেনারেশন ও নয়েজ"
+  "aenoise": "জেনারেশন ও নয়েজ",
+  "aekey": "ম্যাট/মাস্ক/কী"
  },
  "effects": {
   "advancedchromakey": {
@@ -10361,7 +10362,7 @@
    }
   },
   "sduotone": {
-   "name": "S_DuoTone",
+   "name": "Duotone AE",
    "description": "লেয়ারের উজ্জ্বলতা দুটি রঙে মেলে: ছায়ায় গাঢ়, আলোয় হালকা; পরিমাণ মূলের সঙ্গে মেশায়।",
    "params": {
     "dark": {
@@ -10376,7 +10377,7 @@
    }
   },
   "sglow": {
-   "name": "S_Glow",
+   "name": "Glow AE",
    "description": "Sapphire ঘরানার আভা: থ্রেশহোল্ডের উপরের আলো রাখে, ব্লার দিয়ে নরম করে, তীব্রতা ও রং দিয়ে রাঙায় এবং আভা লেয়ারের উপর যোগ করে।",
    "params": {
     "threshold": {
@@ -10397,7 +10398,7 @@
    }
   },
   "semboss": {
-   "name": "S_Emboss",
+   "name": "Emboss AE",
    "description": "Sapphire ঘরানার উত্থিত নকশা: কোণ থেকে উচ্চতা ও চকচক দিয়ে লেয়ারকে আলোকিত করে এবং প্রান্তকে উত্থিত করে; পরিমাণ মূলের সঙ্গে মেশায়।",
    "params": {
     "angle": {
@@ -10415,7 +10416,7 @@
    }
   },
   "sblur": {
-   "name": "S_Blur",
+   "name": "Blur AE",
    "description": "Sapphire ঘরানার গাউসিয়ান ব্লার: আলাদা অনুভূমিক ও উল্লম্ব ব্যাসার্ধ, প্রতিটি অক্ষে সীমিত, প্রতিফলন বা টাইল প্রান্ত এবং মূলের সঙ্গে মিশ্রণ।",
    "params": {
     "blurx": {
@@ -10630,7 +10631,7 @@
    }
   },
   "sturbulentdisplace": {
-   "name": "S_TurbulentDisplace",
+   "name": "Turbulent Displace AE",
    "description": "অশান্ত স্থানচ্যুতি: ফ্র্যাক্টাল নয়েজ পিক্সেলকে আকারের স্কেলে পরিমাণ দিয়ে সরায়, জটিলতার অক্টেভ ও বিবর্তন ফেজসহ; শৈলী অশান্তি, স্ফীতি বা মোচড়, ঐচ্ছিক প্রান্ত পিনিং সহ।",
    "params": {
     "amount": {
@@ -10770,7 +10771,7 @@
    }
   },
   "srays": {
-   "name": "S_Rays",
+   "name": "Rays AE",
    "description": "আলোর উৎস থেকে স্ক্রিন-স্পেস ভলিউমেট্রিক রশ্মি: আলোর অবস্থান, রশ্মি দৈর্ঘ্য, উজ্জ্বলতা, থ্রেশহোল্ড, ক্ষয় ও রং বিচ্ছুরণ গড়ে।",
    "params": {
     "light": {
@@ -10815,7 +10816,7 @@
    }
   },
   "sflicker": {
-   "name": "S_Flicker",
+   "name": "Flicker AE",
    "description": "ফিল্ম ঝিকিমিকি: প্রশস্ততা ও কম্পাঙ্ক এলোমেলো নয়েজে উজ্জ্বলতা বদলায়, বীজ প্যাটার্ন বদলায় এবং রঙ ঝিকিমিকি RGB চ্যানেল আলাদা নড়ায়।",
    "params": {
     "amplitude": {
@@ -10862,7 +10863,7 @@
    }
   },
   "svignette": {
-   "name": "S_Vignette",
+   "name": "Vignette AE",
    "description": "সুপারএলিপ্স ভিনেট: ব্যাসার্ধ ও কোমলতা পরিষ্কার এলাকা ও পতন ঠিক করে, গোলত্ব আকৃতিকে বৃত্ত থেকে গোলাকার আয়তক্ষেত্রে বদলায়, রং ও অস্বচ্ছতা কোণগুলিকে গাঢ় করে।",
    "params": {
     "radius": {
@@ -10943,7 +10944,7 @@
    }
   },
   "sgrid": {
-   "name": "S_Grid",
+   "name": "Grid AE",
    "description": "প্রসিডিউরাল গ্রিড: সেল প্রস্থ ও সেল উচ্চতা ব্যবধান ঠিক করে, বেধ রেখা, রং ও অস্বচ্ছতা লেয়ারের উপর আঁকে।",
    "params": {
     "cellWidth": {
@@ -11051,7 +11052,7 @@
    }
   },
   "ssharpen": {
-   "name": "S_Sharpen",
+   "name": "Sharpen AE",
    "description": "আনশার্প মাস্ক: «ব্যাসার্ধ» স্তরের একটি অনুলিপি নরম করে, «থ্রেশহোল্ড» কম কনট্রাস্টের খুঁটিনাটি এড়িয়ে যায় এবং «পরিমাণ» তীক্ষ্ণ ফল ফিরিয়ে আনে।",
    "params": {
     "amount": {
@@ -11168,7 +11169,7 @@
    }
   },
   "scolorize": {
-   "name": "S_Colorize",
+   "name": "Colorize AE",
    "description": "রঙের মাধ্যমে মানচিত্রের উজ্জ্বলতা, পরিমাণের সাথে এটি মূলের সাথে মিশ্রিত হয়।",
    "params": {
     "color": {
@@ -11204,7 +11205,7 @@
    }
   },
   "slevels": {
-   "name": "S_Levels",
+   "name": "Levels AE",
    "description": "রিম্যাপ করে ব্ল্যাক পয়েন্ট এবং হোয়াইটকে সম্পূর্ণ রেঞ্জের দিকে নির্দেশ করে এবং গামার সাথে মাঝখানে বাঁকিয়ে দেয়।",
    "params": {
     "black": {
@@ -11234,7 +11235,7 @@
    }
   },
   "sdirectionalblur": {
-   "name": "S_DirectionalBlur",
+   "name": "Directional Blur AE",
    "description": "একটি বারো-ট্যাপ লাইন দিয়ে দৈর্ঘ্য দ্বারা কোণ বরাবর স্তরটি স্মিয়ার করুন।",
    "params": {
     "angle": {
@@ -11246,7 +11247,7 @@
    }
   },
   "sradialblur": {
-   "name": "S_RadialBlur",
+   "name": "Radial Blur AE",
    "description": "পরিমাণ ব্যাসার্ধ সেট করে কেন্দ্রের চারপাশে বারোটি ট্যাপ ঘোরান।",
    "params": {
     "center": {
@@ -11375,7 +11376,7 @@
    }
   },
   "linearwipe": {
-   "name": "Linear Wipe",
+   "name": "Linear Wipe AE",
    "description": "একটি কোণ বরাবর স্তর এবং পটভূমির মধ্যে মোছা, একটি নরম পালকযুক্ত প্রান্ত দিয়ে।",
    "params": {
     "progress": {
@@ -11390,7 +11391,7 @@
    }
   },
   "sradialwipe": {
-   "name": "S_RadialWipe",
+   "name": "Radial Wipe AE",
    "description": "একটি নরম প্রান্ত এবং সামঞ্জস্যযোগ্য শুরু কোণ সহ একটি ঘড়ি-শৈলী রেডিয়াল মুছা।",
    "params": {
     "progress": {
@@ -11458,6 +11459,249 @@
     },
     "stagger": {
      "label": "স্ট্যাগার"
+    }
+   }
+  },
+  "ccdropshadow": {
+   "name": "Drop Shadow AE",
+   "description": "Draws a soft offset shadow under the layer, with colour, opacity, direction and distance.",
+   "params": {
+    "color": {
+     "label": "ছায়ার রঙ"
+    },
+    "opacity": {
+     "label": "অস্বচ্ছতা"
+    },
+    "direction": {
+     "label": "নির্দেশনা"
+    },
+    "travel": {
+     "label": "দূরত্ব"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    }
+   }
+  },
+  "bevelalpha": {
+   "name": "Bevel Alpha",
+   "description": "Builds a bevel from the alpha edge and lights it from an angle, turning flat text or logos into raised shapes.",
+   "params": {
+    "thickness": {
+     "label": "প্রান্তের পুরুত্ব"
+    },
+    "direction": {
+     "label": "হালকা কোণ"
+    },
+    "light": {
+     "label": "হালকা রঙ"
+    },
+    "intensity": {
+     "label": "আলোর তীব্রতা"
+    }
+   }
+  },
+  "sdeepshadow": {
+   "name": "S_DropShadow3D",
+   "description": "Projects a perspective shadow onto the floor beneath the layer, with a soft falloff away from the base.",
+   "params": {
+    "color": {
+     "label": "ছায়ার রঙ"
+    },
+    "opacity": {
+     "label": "অস্বচ্ছতা"
+    },
+    "travel": {
+     "label": "দূরত্ব"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "angle": {
+     "label": "ফ্লোর এঙ্গেল"
+    }
+   }
+  },
+  "basic3d": {
+   "name": "Basic 3D",
+   "description": "Turns the layer in perspective with Swivel and Tilt, and adds a soft specular sheen as it faces the light.",
+   "params": {
+    "swivel": {
+     "label": "সুইভেল"
+    },
+    "tilt": {
+     "label": "কাত"
+    },
+    "perspective": {
+     "label": "ছবির দূরত্ব"
+    },
+    "highlight": {
+     "label": "স্পেকুলার হাইলাইট"
+    }
+   }
+  },
+  "sextract": {
+   "name": "Extract",
+   "description": "Keeps only the pixels inside a luminance window, with soft Black and White falloff.",
+   "params": {
+    "black": {
+     "label": "ব্ল্যাক পয়েন্ট"
+    },
+    "white": {
+     "label": "হোয়াইট পয়েন্ট"
+    },
+    "blackSoft": {
+     "label": "কালো কোমলতা"
+    },
+    "whiteSoft": {
+     "label": "সাদা কোমলতা"
+    }
+   }
+  },
+  "sfilmeffect": {
+   "name": "S_FilmEffect",
+   "description": "Film emulation with exposure, red halation, organic grain and a soft vignette.",
+   "params": {
+    "exposure": {
+     "label": "এক্সপোজার"
+    },
+    "halation": {
+     "label": "হলেশন"
+    },
+    "grain": {
+     "label": "শস্যের পরিমাণ"
+    },
+    "vignette": {
+     "label": "ভিগনেট"
+    }
+   }
+  },
+  "sscanlines": {
+   "name": "Scanlines AE",
+   "description": "Rolling CRT scan lines with adjustable frequency, width, opacity, angle and colour.",
+   "params": {
+    "frequency": {
+     "label": "লাইন ফ্রিকোয়েন্সি"
+    },
+    "lineWidth": {
+     "label": "লাইন প্রস্থ"
+    },
+    "opacity": {
+     "label": "অস্বচ্ছতা"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "speed": {
+     "label": "রোল স্পিড"
+    },
+    "color": {
+     "label": "রেখার রঙ"
+    }
+   }
+  },
+  "szebra": {
+   "name": "S_Zebra",
+   "description": "Turns smooth luminance into topographic zebra bands, with Frequency, Phase and two colours.",
+   "params": {
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "phase": {
+     "label": "পর্যায়"
+    },
+    "sharpness": {
+     "label": "তীক্ষ্ণতা"
+    },
+    "color1": {
+     "label": "রঙ 1"
+    },
+    "color2": {
+     "label": "রঙ 2"
+    }
+   }
+  },
+  "cckaleida": {
+   "name": "CC Kaleida",
+   "description": "Mirrors the layer into a kaleidoscope of sectors, with Rotation and Size.",
+   "params": {
+    "center": {
+     "label": "কেন্দ্র"
+    },
+    "sides": {
+     "label": "মিররিং"
+    },
+    "rotation": {
+     "label": "ঘূর্ণন"
+    },
+    "scale": {
+     "label": "আকার"
+    }
+   }
+  },
+  "sedecolorize": {
+   "name": "S_EdgeColorize",
+   "description": "Finds the layer contours and paints them with a hue from the gradient direction, over a dimmed original.",
+   "params": {
+    "width": {
+     "label": "প্রান্ত প্রস্থ"
+    },
+    "threshold": {
+     "label": "এজ থ্রেশহোল্ড"
+    },
+    "hue": {
+     "label": "হিউ শিফট"
+    },
+    "saturation": {
+     "label": "স্যাচুরেশন"
+    },
+    "background": {
+     "label": "ব্যাকগ্রাউন্ড মিক্স"
+    }
+   }
+  },
+  "ccrepetile": {
+   "name": "CC RepeTile",
+   "description": "Tiles the layer across the frame with mirrored repeats and adjustable Tile X and Tile Y.",
+   "params": {
+    "tileX": {
+     "label": "টাইল এক্স"
+    },
+    "tileY": {
+     "label": "টাইল Y"
+    },
+    "mirror": {
+     "label": "আয়না"
+    },
+    "scale": {
+     "label": "আকার"
+    }
+   }
+  },
+  "ccspotlight": {
+   "name": "CC Spotlight",
+   "description": "A cone of light from From to To, with Cone Angle, Edge Softness, Intensity, Color and Ambient.",
+   "params": {
+    "from": {
+     "label": "থেকে"
+    },
+    "to": {
+     "label": "প্রতি"
+    },
+    "cone": {
+     "label": "শঙ্কু কোণ"
+    },
+    "edge": {
+     "label": "প্রান্ত কোমলতা"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "color": {
+     "label": "রঙ"
+    },
+    "ambient": {
+     "label": "পরিবেষ্টিত"
     }
    }
   }
