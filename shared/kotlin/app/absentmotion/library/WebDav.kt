@@ -17,7 +17,7 @@ internal object WebDav {
             connection.requestMethod = "PUT"
             connection.doOutput = true
             connection.connectTimeout = 20_000
-            connection.readTimeout = 120_000
+            connection.readTimeout = (120_000L + file.length() / 5_000L).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
             connection.setRequestProperty("Content-Type", "application/octet-stream")
             if (user.isNotEmpty()) {
                 val token = Base64.getEncoder().encodeToString("$user:$password".toByteArray(Charsets.UTF_8))

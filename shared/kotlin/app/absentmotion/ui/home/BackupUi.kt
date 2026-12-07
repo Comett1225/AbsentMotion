@@ -35,6 +35,8 @@ import app.absentmotion.library.ProjectStore
 import app.absentmotion.library.WebDav
 import java.io.File
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import app.absentmotion.platform.ActivityResultContracts
 import app.absentmotion.platform.Context
@@ -105,15 +107,21 @@ internal fun BackupRows(settings: AppSettings, onRestored: () -> Unit) {
     }
     fun uploadWebDav() {
         val folder = webdavUrl.trim()
+        val user = webdavUser
+        val password = webdavPassword
+        webdavPassword = ""
         if (folder.isBlank()) return
         run(txt(R.string.backup_backing_up_title), txt(R.string.backup_webdav_done, folder), txt(R.string.backup_stopped)) { current ->
+            val ai = context.getExternalFilesDir(null)?.resolve("ai")
+            val needed = Backup.files(context.filesDir, includeMedia = true, ai).sumOf { it.second.length() }
+            if (needed + (50L shl 20) > context.cacheDir.usableSpace) return@run listOf(txt(R.string.backup_no_space, formatBytes(needed)))
             val name = "AbsentMotion-backup-${stamp()}.${Backup.EXTENSION}"
             val temp = File.createTempFile("absentmotion-backup-", ".zip", context.cacheDir)
             try {
                 temp.outputStream().use { output ->
-                    Backup.write(context.filesDir, output, includeMedia = true, context.getExternalFilesDir(null)?.resolve("ai")) { done, total -> current.report(done.toFloat() / total) }
+                    Backup.write(context.filesDir, output, includeMedia = true, ai) { done, total -> current.report(done.toFloat() / total) }
                 }
-                listOf(txt(R.string.backup_webdav_done, WebDav.upload(folder, webdavUser, webdavPassword, temp, name)))
+                listOf(txt(R.string.backup_webdav_done, WebDav.upload(folder, user, password, temp, name)))
             } finally {
                 temp.delete()
             }
@@ -153,16 +161,17 @@ internal fun BackupRows(settings: AppSettings, onRestored: () -> Unit) {
         )
     }
     if (webdav) AlertDialog(
-        onDismissRequest = { webdav = false },
+        onDismissRequest = { webdav = false; webdavPassword = "" },
         title = { Text(stringResource(R.string.backup_webdav), color = Am.Navy) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 OutlinedTextField(webdavUrl, { webdavUrl = it }, Modifier.fillMaxWidth(), singleLine = true,
-                    label = { Text(stringResource(R.string.backup_webdav_url)) })
+                    label = { Text(stringResource(R.string.backup_webdav_url)) }, keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Uri))
                 OutlinedTextField(webdavUser, { webdavUser = it }, Modifier.fillMaxWidth().padding(top = 8.dp), singleLine = true,
-                    label = { Text(stringResource(R.string.backup_webdav_user)) })
+                    label = { Text(stringResource(R.string.backup_webdav_user)) }, keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Email))
                 OutlinedTextField(webdavPassword, { webdavPassword = it }, Modifier.fillMaxWidth().padding(top = 8.dp), singleLine = true,
-                    label = { Text(stringResource(R.string.backup_webdav_password)) }, visualTransformation = PasswordVisualTransformation())
+                    label = { Text(stringResource(R.string.backup_webdav_password)) }, visualTransformation = PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Password))
             }
         },
         confirmButton = {
@@ -173,7 +182,7 @@ internal fun BackupRows(settings: AppSettings, onRestored: () -> Unit) {
                 }
             }
         },
-        dismissButton = { DialogPill(stringResource(R.string.cancel), primary = false) { webdav = false } },
+        dismissButton = { DialogPill(stringResource(R.string.cancel), primary = false) { webdav = false; webdavPassword = "" } },
         containerColor = Am.Card,
     )
 }
