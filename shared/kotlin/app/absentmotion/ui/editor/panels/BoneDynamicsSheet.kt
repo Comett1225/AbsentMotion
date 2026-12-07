@@ -30,6 +30,8 @@ import app.absentmotion.R
 import app.absentmotion.editor.BoneDynamicsSettings
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.withBoneDynamics
+import app.absentmotion.editor.withLiveBoneDynamics
+import app.absentmotion.editor.withoutLiveBoneDynamics
 import app.absentmotion.model.Layer
 import app.absentmotion.model.PropRef
 import app.absentmotion.model.shownName
@@ -83,7 +85,7 @@ internal fun BoneDynamicsSheet(state: EditorState, layer: Layer, ref: PropRef, o
                         RampChip(bakeLabel, true, !live) { live = false }
                         RampChip(liveLabel, true, live) { live = true }
                         RampChip(offLabel, true, false) {
-                            state.edit { scene -> scene.update(layer.id) { current -> current.withProp("model.dynamics", "float", "0") } }
+                            state.edit { scene -> scene.update(layer.id) { current -> current.withoutLiveBoneDynamics() } }
                             onClose()
                         }
                     }
@@ -91,14 +93,7 @@ internal fun BoneDynamicsSheet(state: EditorState, layer: Layer, ref: PropRef, o
                         Action(cancelLabel, Modifier.weight(1f), onClick = onClose)
                         Action(applyLabel, Modifier.weight(1f), primary = true) {
                             if (live) {
-                                state.edit { scene ->
-                                    scene.update(layer.id) { current ->
-                                        current.withProp("model.dynamics", "float", "1")
-                                            .withProp("model.dynamics.stiffness", "float", stiffnessValues[stiffness].toString())
-                                            .withProp("model.dynamics.damping", "float", dampingValues[damping].toString())
-                                            .withProp("model.dynamics.delay", "float", delayValues[delay].toString())
-                                    }
-                                }
+                                state.edit { scene -> scene.update(layer.id) { current -> current.withLiveBoneDynamics(BoneDynamicsSettings(stiffnessValues[stiffness], dampingValues[damping], delayValues[delay])) } }
                                 onClose()
                                 return@Action
                             }

@@ -16,6 +16,14 @@ internal data class BoneDynamicsSettings(
     val delayMs: Int = 80,
 )
 
+internal fun Layer.withLiveBoneDynamics(settings: BoneDynamicsSettings): Layer =
+    withProp("model.dynamics", "float", "1")
+        .withProp("model.dynamics.stiffness", "float", settings.stiffness.coerceIn(5f, 300f).toString())
+        .withProp("model.dynamics.damping", "float", settings.damping.coerceIn(1f, 40f).toString())
+        .withProp("model.dynamics.delay", "float", settings.delayMs.coerceIn(0, 500).toString())
+
+internal fun Layer.withoutLiveBoneDynamics(): Layer = withProp("model.dynamics", "float", "0")
+
 internal fun Layer.withBoneDynamics(ref: PropRef, settings: BoneDynamicsSettings): Layer? {
     val element = element(ref) ?: return null
     val keys = element.keyframes

@@ -2,6 +2,8 @@ package app.absentmotion
 
 import app.absentmotion.editor.BoneDynamicsSettings
 import app.absentmotion.editor.withBoneDynamics
+import app.absentmotion.editor.withLiveBoneDynamics
+import app.absentmotion.editor.withoutLiveBoneDynamics
 import app.absentmotion.model.Layer
 import app.absentmotion.model.PropRef
 import app.absentmotion.model.XmlNode
@@ -35,5 +37,14 @@ class BoneDynamicsTest {
             """<model id="1" startTime="0" endTime="2000"><property name="bone.1.x" type="float"><kf t="0" v="10"/></property></model>"""
         ))
         assertNull(single.withBoneDynamics(bone, BoneDynamicsSettings()))
+    }
+
+    @Test fun liveSettingsAreStoredOnTheModel() {
+        val live = layer().withLiveBoneDynamics(BoneDynamicsSettings(stiffness = 120f, damping = 6f, delayMs = 100))
+        assertEquals("1", live.propText("model.dynamics"))
+        assertEquals("120.0", live.propText("model.dynamics.stiffness"))
+        assertEquals("6.0", live.propText("model.dynamics.damping"))
+        assertEquals("100", live.propText("model.dynamics.delay"))
+        assertEquals("0", live.withoutLiveBoneDynamics().propText("model.dynamics"))
     }
 }
