@@ -31,6 +31,7 @@ FOLDERS = {'en': 'values', 'id': 'values-in', 'hi': 'values-hi', 'pt-BR': 'value
            'vi': 'values-vi', 'th': 'values-th', 'ms': 'values-ms', 'ar': 'values-ar', 'fa': 'values-fa', 'tr': 'values-tr', 'ru': 'values-ru', 'bn': 'values-bn',
            'es-ES': 'values-es-rES', 'ur': 'values-ur', 'ja': 'values-ja', 'ko': 'values-ko', 'zh-TW': 'values-zh-rTW', 'zh-CN': 'values-zh-rCN',
            'fr': 'values-fr', 'de': 'values-de', 'it': 'values-it', 'pl': 'values-pl', 'nl': 'values-nl', 'uk': 'values-uk'}
+LOCALE_FALLBACKS = {'values-es-rES': 'values-es'}
 JAVA_WORDS = {'new', 'default', 'switch', 'case', 'do', 'final', 'private', 'public', 'static', 'void', 'int', 'char', 'this', 'super', 'throw', 'goto', 'const', 'package', 'native', 'long', 'short', 'byte', 'float', 'double', 'boolean', 'catch', 'enum', 'extends', 'implements', 'interface', 'instanceof', 'protected', 'synchronized', 'throws', 'transient', 'volatile', 'abstract', 'strictfp', 'null', 'true', 'false'}
 PLACEHOLDER = re.compile(r'%%|%(\d+\$)?[sdf]')
 SEVERAL = {'values-fil': {'one'}, 'values-hi': {'one'}, 'values-pt-rBR': {'one'}, 'values-ru': {'one', 'few', 'many'}, 'values-fa': {'one'}, 'values-ar': {'few', 'many'}, 'values-bn': {'one'}, 'values-fr': {'one'}, 'values-pl': {'few', 'many'}, 'values-uk': {'one', 'few', 'many'}}
@@ -373,7 +374,9 @@ def check():
             problems.append(f'{folder}: strings.xml is missing or empty')
             continue
         names, local_names = {k.split('#')[0] for k in english}, {k.split('#')[0] for k in local}
-        missing = sorted(names - local_names)
+        fallback = LOCALE_FALLBACKS.get(folder)
+        inherited = {k.split('#')[0] for k in read_strings(strings_file(fallback))} if fallback else set()
+        missing = sorted(names - local_names - inherited)
         extra = sorted(local_names - names)
         if missing:
             problems.append(f'{folder}: {len(missing)} missing translations: ' + ', '.join(missing))

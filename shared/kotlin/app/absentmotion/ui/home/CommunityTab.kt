@@ -137,7 +137,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.sync.Semaphore
-import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.withPermit
 
 internal var sessionIndex: CommunityIndex? = null
 private val communityImageLoads = Semaphore(4)
@@ -708,7 +708,7 @@ private fun CommunityItemsPage(
                 }
                 LaunchedEffect(key) {
                     if (!thumbs.containsKey(key)) {
-                        val loaded = communityImageLoads.withLock {
+                        val loaded = communityImageLoads.withPermit {
                             withRetries(3, 2000) { withContext(Dispatchers.IO) {
                                 try {
                                     val first = item.coverContent()
