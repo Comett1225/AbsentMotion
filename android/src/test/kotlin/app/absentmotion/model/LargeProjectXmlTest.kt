@@ -31,6 +31,15 @@ class LargeProjectXmlTest {
         assertEquals(32, key.length)
     }
 
+    @Test fun parsingALargeProjectDoesNotKeepIndentationInTheTree() {
+        val layers = List(4000) { index -> XmlNode("shape", mapOf("id" to "$index", "startTime" to "0", "endTime" to "999")) }
+        val xml = XmlNode("scene", mapOf("width" to "1920", "height" to "1080", "fps" to "30"), layers).toXml()
+        val parsed = XmlNode.parse(xml)
+        assertEquals(4000, parsed.children.size)
+        assertTrue(parsed.text.isEmpty())
+        assertTrue(parsed.children.all { it.text.isEmpty() })
+    }
+
     @Test fun streamingPreservesEscapesAndUnicodeAtTheBufferBoundary() {
         val value = "x".repeat(8191) + "🎨<&>\"\t\n\r" + "y".repeat(8192)
         val node = XmlNode("scene", mapOf("title" to value), listOf(XmlNode("content", text = value)))
