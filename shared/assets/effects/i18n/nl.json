@@ -10860,6 +10860,54 @@
      ]
     }
    }
+  },
+  "svignette": {
+   "name": "S_Vignette",
+   "description": "Superellips-vignette: Straal en Zachtheid bepalen het heldere gebied en de afval, Rondheid verandert de vorm van cirkel naar afgeronde rechthoek, Kleur en Doorzichtigheid maken de hoeken donker.",
+   "params": {
+    "radius": {
+     "label": "Straal"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "roundness": {
+     "label": "Rondheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "opacity": {
+     "label": "Alfa"
+    }
+   }
+  },
+  "szap": {
+   "name": "S_Zap",
+   "description": "Procedurele bliksem tussen twee punten: Karteligheid buigt de bliksem, Kernbreedte en Gloedbreedte bepalen de witte kern en de gekleurde halo, Zaad verandert de vorm.",
+   "params": {
+    "start": {
+     "label": "Start"
+    },
+    "end": {
+     "label": "Einde"
+    },
+    "jaggedness": {
+     "label": "Karteligheid"
+    },
+    "coreWidth": {
+     "label": "Kernbreedte"
+    },
+    "glowWidth": {
+     "label": "Gloedbreedte"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "seed": {
+     "label": "Zaad"
+    }
+   }
   }
  }
 }

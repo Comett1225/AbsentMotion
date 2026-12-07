@@ -10860,6 +10860,54 @@
      ]
     }
    }
+  },
+  "svignette": {
+   "name": "S_Vignette",
+   "description": "초타원 비네트: 반지름과 부드러움이 밝은 영역과 감쇠를 정하고, 둥글기가 원에서 둥근 사각형으로 모양을 바꾸며, 색상과 불투명도가 모서리를 어둡게 합니다.",
+   "params": {
+    "radius": {
+     "label": "반지름"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "roundness": {
+     "label": "둥글기"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "opacity": {
+     "label": "알파"
+    }
+   }
+  },
+  "szap": {
+   "name": "S_Zap",
+   "description": "두 점 사이의 절차적 번개: 들쭉날쭉이 번개를 휘게 하고, 코어 너비와 글로우 너비가 흰 코어와 색 halo를 정하며, 시드가 모양을 바꿉니다.",
+   "params": {
+    "start": {
+     "label": "시작"
+    },
+    "end": {
+     "label": "끝"
+    },
+    "jaggedness": {
+     "label": "들쭉날쭉"
+    },
+    "coreWidth": {
+     "label": "코어 너비"
+    },
+    "glowWidth": {
+     "label": "글로우 너비"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "seed": {
+     "label": "시드"
+    }
+   }
   }
  }
 }

@@ -10860,6 +10860,54 @@
      ]
     }
    }
+  },
+  "svignette": {
+   "name": "S_Vignette",
+   "description": "Süperelips vinyet: Yarıçap ve Yumuşaklık açık alanı ve düşüşü belirler, Yuvarlaklık şekli daireden yuvarlak dikdörtgene çevirir, Renk ve Opaklık köşeleri karartır.",
+   "params": {
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "roundness": {
+     "label": "Yuvarlaklık"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "opacity": {
+     "label": "Alfa"
+    }
+   }
+  },
+  "szap": {
+   "name": "S_Zap",
+   "description": "İki nokta arasında prosedürel şimşek: Pürüzlülük şimşeği büker, Çekirdek genişliği ve Parlama genişliği beyaz çekirdeği ve renkli haleyi belirler, Tohum şekli değiştirir.",
+   "params": {
+    "start": {
+     "label": "Başlangıç"
+    },
+    "end": {
+     "label": "Bitiş"
+    },
+    "jaggedness": {
+     "label": "Pürüzlülük"
+    },
+    "coreWidth": {
+     "label": "Çekirdek genişliği"
+    },
+    "glowWidth": {
+     "label": "Parlama genişliği"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "seed": {
+     "label": "Tohum"
+    }
+   }
   }
  }
 }

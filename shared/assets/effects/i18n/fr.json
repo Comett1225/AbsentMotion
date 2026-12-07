@@ -10860,6 +10860,54 @@
      ]
     }
    }
+  },
+  "svignette": {
+   "name": "S_Vignette",
+   "description": "Vignette en superellipse : Rayon et Douceur règlent la zone claire et la chute, Rondeur change la forme du cercle au rectangle arrondi, Couleur et Opacité assombrissent les coins.",
+   "params": {
+    "radius": {
+     "label": "Rayon"
+    },
+    "softness": {
+     "label": "Douceur"
+    },
+    "roundness": {
+     "label": "Rondeur"
+    },
+    "color": {
+     "label": "Couleur"
+    },
+    "opacity": {
+     "label": "Alpha"
+    }
+   }
+  },
+  "szap": {
+   "name": "S_Zap",
+   "description": "Éclair procédural entre deux points : Déchiquetage courbe l'éclair, Largeur du cœur et Largeur de l'éclat règlent le cœur blanc et le halo coloré, Graine change la forme.",
+   "params": {
+    "start": {
+     "label": "Début"
+    },
+    "end": {
+     "label": "Fin"
+    },
+    "jaggedness": {
+     "label": "Déchiquetage"
+    },
+    "coreWidth": {
+     "label": "Largeur du cœur"
+    },
+    "glowWidth": {
+     "label": "Largeur de l'éclat"
+    },
+    "color": {
+     "label": "Couleur"
+    },
+    "seed": {
+     "label": "Graine"
+    }
+   }
   }
  }
 }

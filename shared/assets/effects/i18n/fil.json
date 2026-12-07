@@ -10860,6 +10860,54 @@
      ]
     }
    }
+  },
+  "svignette": {
+   "name": "S_Vignette",
+   "description": "Superellipse vignette: itinatakda ng Radius at Kalambutan ang malinaw na bahagi at paghina, binabago ng Pagkabilog ang hugis mula bilog patungong bilugang parihaba, pinapadilim ng Kulay at Opacity ang mga sulok.",
+   "params": {
+    "radius": {
+     "label": "Radius"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "roundness": {
+     "label": "Pagkabilog"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "opacity": {
+     "label": "Alpha"
+    }
+   }
+  },
+  "szap": {
+   "name": "S_Zap",
+   "description": "Procedural na kidlat sa pagitan ng dalawang punto: binabaluktot ng Pagkakikibot ang kidlat, itinatakda ng Lapad ng core at Lapad ng glow ang puting core at kulay na halo, binabago ng Binhi ang hugis.",
+   "params": {
+    "start": {
+     "label": "Simula"
+    },
+    "end": {
+     "label": "Wakas"
+    },
+    "jaggedness": {
+     "label": "Pagkakikibot"
+    },
+    "coreWidth": {
+     "label": "Lapad ng core"
+    },
+    "glowWidth": {
+     "label": "Lapad ng glow"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "seed": {
+     "label": "Binhi"
+    }
+   }
   }
  }
 }

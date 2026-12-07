@@ -10860,6 +10860,54 @@
      ]
     }
    }
+  },
+  "svignette": {
+   "name": "S_Vignette",
+   "description": "Vigneta de superelipse: Radio y Suavidad fijan la zona clara y la caída, Redondez cambia la forma de círculo a rectángulo redondeado, Color y Opacidad oscurecen las esquinas.",
+   "params": {
+    "radius": {
+     "label": "Radio"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "roundness": {
+     "label": "Redondez"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "opacity": {
+     "label": "Alfa"
+    }
+   }
+  },
+  "szap": {
+   "name": "S_Zap",
+   "description": "Rayo procedural entre dos puntos: Irregularidad curva el rayo, Ancho del núcleo y Ancho del resplandor fijan el núcleo blanco y el halo de color, Semilla cambia la forma.",
+   "params": {
+    "start": {
+     "label": "Inicio"
+    },
+    "end": {
+     "label": "Fin"
+    },
+    "jaggedness": {
+     "label": "Irregularidad"
+    },
+    "coreWidth": {
+     "label": "Ancho del núcleo"
+    },
+    "glowWidth": {
+     "label": "Ancho del resplandor"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "seed": {
+     "label": "Semilla"
+    }
+   }
   }
  }
 }

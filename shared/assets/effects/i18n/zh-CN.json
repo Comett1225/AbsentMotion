@@ -10860,6 +10860,54 @@
      ]
     }
    }
+  },
+  "svignette": {
+   "name": "S_Vignette",
+   "description": "超椭圆暗角：半径和柔和度决定明亮区域与衰减，圆度把形状从圆形变为圆角矩形，颜色和不透明度压暗角落。",
+   "params": {
+    "radius": {
+     "label": "半径"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "roundness": {
+     "label": "圆度"
+    },
+    "color": {
+     "label": "颜色"
+    },
+    "opacity": {
+     "label": "透明度"
+    }
+   }
+  },
+  "szap": {
+   "name": "S_Zap",
+   "description": "两点之间的程序化闪电：锯齿让闪电弯曲，核心宽度和辉光宽度决定白色核心与彩色光晕，种子改变形状。",
+   "params": {
+    "start": {
+     "label": "起点"
+    },
+    "end": {
+     "label": "终点"
+    },
+    "jaggedness": {
+     "label": "锯齿"
+    },
+    "coreWidth": {
+     "label": "核心宽度"
+    },
+    "glowWidth": {
+     "label": "辉光宽度"
+    },
+    "color": {
+     "label": "颜色"
+    },
+    "seed": {
+     "label": "种子"
+    }
+   }
   }
  }
 }

@@ -10860,6 +10860,54 @@
      ]
     }
    }
+  },
+  "svignette": {
+   "name": "S_Vignette",
+   "description": "Winieta superelipsy: Promień i Miękkość ustalają jasny obszar i spadek, Okrągłość zmienia kształt z koła na zaokrąglony prostokąt, Kolor i Krycie przyciemniają rogi.",
+   "params": {
+    "radius": {
+     "label": "Promień"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "roundness": {
+     "label": "Okrągłość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "opacity": {
+     "label": "Alfa"
+    }
+   }
+  },
+  "szap": {
+   "name": "S_Zap",
+   "description": "Proceduralna błyskawica między dwoma punktami: Postrzępienie wygina błyskawicę, Szerokość rdzenia i Szerokość poświaty ustalają białe jądro i kolorową aureolę, Ziarno zmienia kształt.",
+   "params": {
+    "start": {
+     "label": "Początek"
+    },
+    "end": {
+     "label": "Koniec"
+    },
+    "jaggedness": {
+     "label": "Postrzępienie"
+    },
+    "coreWidth": {
+     "label": "Szerokość rdzenia"
+    },
+    "glowWidth": {
+     "label": "Szerokość poświaty"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "seed": {
+     "label": "Ziarno"
+    }
+   }
   }
  }
 }

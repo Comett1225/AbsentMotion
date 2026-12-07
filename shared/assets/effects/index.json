@@ -263,5 +263,7 @@
  "srays",
  "sbleachbypass",
  "sflicker",
- "fractalnoise"
+ "fractalnoise",
+ "svignette",
+ "szap"
 ]

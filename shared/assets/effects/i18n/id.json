@@ -10860,6 +10860,54 @@
      ]
     }
    }
+  },
+  "svignette": {
+   "name": "S_Vignette",
+   "description": "Vignette superelips: Radius dan Kelembutan mengatur area terang dan penurunan, Kebulatan mengubah bentuk dari lingkaran ke persegi panjang membulat, Warna dan Opasitas menggelapkan sudut.",
+   "params": {
+    "radius": {
+     "label": "Radius"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "roundness": {
+     "label": "Kebulatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "opacity": {
+     "label": "Alpha"
+    }
+   }
+  },
+  "szap": {
+   "name": "S_Zap",
+   "description": "Petir prosedural antara dua titik: Gerigi membengkokkan petir, Lebar inti dan Lebar cahaya mengatur inti putih dan halo berwarna, Benih mengubah bentuk.",
+   "params": {
+    "start": {
+     "label": "Awal"
+    },
+    "end": {
+     "label": "Akhir"
+    },
+    "jaggedness": {
+     "label": "Gerigi"
+    },
+    "coreWidth": {
+     "label": "Lebar inti"
+    },
+    "glowWidth": {
+     "label": "Lebar cahaya"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "seed": {
+     "label": "Benih"
+    }
+   }
   }
  }
 }

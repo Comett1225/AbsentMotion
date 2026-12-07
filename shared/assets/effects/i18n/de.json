@@ -10860,6 +10860,54 @@
      ]
     }
    }
+  },
+  "svignette": {
+   "name": "S_Vignette",
+   "description": "Superellipsen-Vignette: Radius und Weichheit bestimmen die klare Zone und den Abfall, Rundung ändert die Form vom Kreis zum abgerundeten Rechteck, Farbe und Deckkraft dunkeln die Ecken ab.",
+   "params": {
+    "radius": {
+     "label": "Radius"
+    },
+    "softness": {
+     "label": "Weichheit"
+    },
+    "roundness": {
+     "label": "Rundung"
+    },
+    "color": {
+     "label": "Farbe"
+    },
+    "opacity": {
+     "label": "Alpha"
+    }
+   }
+  },
+  "szap": {
+   "name": "S_Zap",
+   "description": "Prozeduraler Blitz zwischen zwei Punkten: Zackigkeit biegt den Blitz, Kernbreite und Leuchtenbreite setzen den weißen Kern und den farbigen Hof, Startwert ändert die Form.",
+   "params": {
+    "start": {
+     "label": "Start"
+    },
+    "end": {
+     "label": "Ende"
+    },
+    "jaggedness": {
+     "label": "Zackigkeit"
+    },
+    "coreWidth": {
+     "label": "Kernbreite"
+    },
+    "glowWidth": {
+     "label": "Leuchtenbreite"
+    },
+    "color": {
+     "label": "Farbe"
+    },
+    "seed": {
+     "label": "Startwert"
+    }
+   }
   }
  }
 }

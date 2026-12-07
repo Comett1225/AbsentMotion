@@ -10860,6 +10860,54 @@
      ]
     }
    }
+  },
+  "svignette": {
+   "name": "S_Vignette",
+   "description": "スーパー楕円ビネット：半径と柔らかさが明るい領域と減衰を決め、丸みが円から角丸長方形へ形を変え、色と不透明度が角を暗くします。",
+   "params": {
+    "radius": {
+     "label": "半径"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "roundness": {
+     "label": "丸み"
+    },
+    "color": {
+     "label": "色"
+    },
+    "opacity": {
+     "label": "アルファ"
+    }
+   }
+  },
+  "szap": {
+   "name": "S_Zap",
+   "description": "2点間のプロシージャル稲妻：ギザギザが稲妻を曲げ、コア幅とグロー幅が白いコアと色付きの halo を決め、シードが形を変えます。",
+   "params": {
+    "start": {
+     "label": "開始"
+    },
+    "end": {
+     "label": "終点"
+    },
+    "jaggedness": {
+     "label": "ギザギザ"
+    },
+    "coreWidth": {
+     "label": "コア幅"
+    },
+    "glowWidth": {
+     "label": "グロー幅"
+    },
+    "color": {
+     "label": "色"
+    },
+    "seed": {
+     "label": "シード"
+    }
+   }
   }
  }
 }

@@ -10860,6 +10860,54 @@
      ]
     }
    }
+  },
+  "svignette": {
+   "name": "S_Vignette",
+   "description": "Vignet superelips: Jejari dan Kelembutan menetapkan kawasan terang dan penurunan, Kebulatan mengubah bentuk daripada bulatan kepada segi empat bulat, Warna dan Kelegapan menggelapkan sudut.",
+   "params": {
+    "radius": {
+     "label": "Jejari"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "roundness": {
+     "label": "Kebulatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "opacity": {
+     "label": "Alfa"
+    }
+   }
+  },
+  "szap": {
+   "name": "S_Zap",
+   "description": "Kilat prosedur antara dua titik: Gerigi membengkokkan kilat, Lebar teras dan Lebar cahaya menetapkan teras putih dan halo berwarna, Benih mengubah bentuk.",
+   "params": {
+    "start": {
+     "label": "Mula"
+    },
+    "end": {
+     "label": "Tamat"
+    },
+    "jaggedness": {
+     "label": "Gerigi"
+    },
+    "coreWidth": {
+     "label": "Lebar teras"
+    },
+    "glowWidth": {
+     "label": "Lebar cahaya"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "seed": {
+     "label": "Benih"
+    }
+   }
   }
  }
 }

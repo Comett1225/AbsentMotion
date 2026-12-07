@@ -10860,6 +10860,54 @@
      ]
     }
    }
+  },
+  "svignette": {
+   "name": "S_Vignette",
+   "description": "Vignettatura a superellisse: Raggio e Morbidezza impostano la zona chiara e la caduta, Rotondità cambia la forma da cerchio a rettangolo arrotondato, Colore e Opacità scuriscono gli angoli.",
+   "params": {
+    "radius": {
+     "label": "Raggio"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "roundness": {
+     "label": "Rotondità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "opacity": {
+     "label": "Alfa"
+    }
+   }
+  },
+  "szap": {
+   "name": "S_Zap",
+   "description": "Fulmine procedurale tra due punti: Dentellatura piega il fulmine, Larghezza nucleo e Larghezza bagliore impostano il nucleo bianco e l'alone colorato, Seme cambia la forma.",
+   "params": {
+    "start": {
+     "label": "Inizio"
+    },
+    "end": {
+     "label": "Fine"
+    },
+    "jaggedness": {
+     "label": "Dentellatura"
+    },
+    "coreWidth": {
+     "label": "Larghezza nucleo"
+    },
+    "glowWidth": {
+     "label": "Larghezza bagliore"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "seed": {
+     "label": "Seme"
+    }
+   }
   }
  }
 }

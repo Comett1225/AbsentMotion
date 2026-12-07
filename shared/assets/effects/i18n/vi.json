@@ -10860,6 +10860,54 @@
      ]
     }
    }
+  },
+  "svignette": {
+   "name": "S_Vignette",
+   "description": "Vignette siêu elip: Bán kính và Độ mềm đặt vùng sáng và độ giảm, Độ tròn đổi hình từ tròn sang chữ nhật bo góc, Màu và Độ mờ làm tối góc.",
+   "params": {
+    "radius": {
+     "label": "Bán kính"
+    },
+    "softness": {
+     "label": "Độ mềm"
+    },
+    "roundness": {
+     "label": "Độ tròn"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "opacity": {
+     "label": "Alpha"
+    }
+   }
+  },
+  "szap": {
+   "name": "S_Zap",
+   "description": "Tia sét thủ tục giữa hai điểm: Độ gai góc uốn tia sét, Độ rộng lõi và Độ rộng phát sáng đặt lõi trắng và quầng màu, Hạt giống đổi hình.",
+   "params": {
+    "start": {
+     "label": "Bắt đầu"
+    },
+    "end": {
+     "label": "Kết thúc"
+    },
+    "jaggedness": {
+     "label": "Độ gai góc"
+    },
+    "coreWidth": {
+     "label": "Độ rộng lõi"
+    },
+    "glowWidth": {
+     "label": "Độ rộng phát sáng"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "seed": {
+     "label": "Hạt giống"
+    }
+   }
   }
  }
 }

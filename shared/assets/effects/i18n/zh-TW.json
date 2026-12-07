@@ -10860,6 +10860,54 @@
      ]
     }
    }
+  },
+  "svignette": {
+   "name": "S_Vignette",
+   "description": "超橢圓暗角：半徑和柔和度決定明亮區域與衰減，圓度把形狀從圓形變為圓角矩形，顏色和不透明度壓暗角落。",
+   "params": {
+    "radius": {
+     "label": "半徑"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "roundness": {
+     "label": "圓度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "opacity": {
+     "label": "Alpha"
+    }
+   }
+  },
+  "szap": {
+   "name": "S_Zap",
+   "description": "兩點之間的程式化閃電：鋸齒讓閃電彎曲，核心寬度和輝光寬度決定白色核心與彩色光暈，種子改變形狀。",
+   "params": {
+    "start": {
+     "label": "起點"
+    },
+    "end": {
+     "label": "終點"
+    },
+    "jaggedness": {
+     "label": "鋸齒"
+    },
+    "coreWidth": {
+     "label": "核心寬度"
+    },
+    "glowWidth": {
+     "label": "輝光寬度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "seed": {
+     "label": "種子"
+    }
+   }
   }
  }
 }

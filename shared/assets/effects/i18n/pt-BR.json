@@ -10860,6 +10860,54 @@
      ]
     }
    }
+  },
+  "svignette": {
+   "name": "S_Vignette",
+   "description": "Vinheta de superelipse: Raio e Suavidade definem a área clara e a queda, Arredondamento muda a forma de círculo para retângulo arredondado, Cor e Opacidade escurecem os cantos.",
+   "params": {
+    "radius": {
+     "label": "Raio"
+    },
+    "softness": {
+     "label": "Suavidade"
+    },
+    "roundness": {
+     "label": "Arredondamento"
+    },
+    "color": {
+     "label": "Cor"
+    },
+    "opacity": {
+     "label": "Alfa"
+    }
+   }
+  },
+  "szap": {
+   "name": "S_Zap",
+   "description": "Raio procedural entre dois pontos: Irregularidade curva o raio, Largura do núcleo e Largura do brilho definem o núcleo branco e o halo colorido, Semente muda a forma.",
+   "params": {
+    "start": {
+     "label": "Início"
+    },
+    "end": {
+     "label": "Fim"
+    },
+    "jaggedness": {
+     "label": "Irregularidade"
+    },
+    "coreWidth": {
+     "label": "Largura do núcleo"
+    },
+    "glowWidth": {
+     "label": "Largura do brilho"
+    },
+    "color": {
+     "label": "Cor"
+    },
+    "seed": {
+     "label": "Semente"
+    }
+   }
   }
  }
 }

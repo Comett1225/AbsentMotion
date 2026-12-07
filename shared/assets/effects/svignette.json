@@ -1,0 +1,54 @@
+{
+ "id": "svignette",
+ "name": "S_Vignette",
+ "category": "ae",
+ "group": "aenoise",
+ "since": "5.5.5",
+ "description": "Superellipse vignette: Radius and Softness set the clear area and falloff, Roundness bends the shape from a circle to a rounded rectangle, Color and Opacity darken the corners.",
+ "params": [
+  {
+   "id": "radius",
+   "label": "Radius",
+   "type": "float",
+   "default": 0.65,
+   "min": 0,
+   "max": 2,
+   "step": 0.01
+  },
+  {
+   "id": "softness",
+   "label": "Softness",
+   "type": "float",
+   "default": 0.35,
+   "min": 0.001,
+   "max": 2,
+   "step": 0.01
+  },
+  {
+   "id": "roundness",
+   "label": "Roundness",
+   "type": "float",
+   "default": 3,
+   "min": 2,
+   "max": 8,
+   "step": 0.1
+  },
+  {
+   "id": "color",
+   "label": "Color",
+   "type": "color",
+   "default": "#ff000000"
+  },
+  {
+   "id": "opacity",
+   "label": "Opacity",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float radius;\nuniform float softness;\nuniform float roundness;\nlayout(color) uniform half4 color;\nuniform float opacity;\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    if (src.a <= 0.0) return src;\n    float2 p = (coord - size * 0.5) / max(size * 0.5, float2(1.0));\n    float power = max(roundness, 1.0);\n    float d = pow(pow(abs(p.x), power) + pow(abs(p.y), power), 1.0 / power);\n    float mask = smoothstep(max(radius, 0.0), max(radius + softness, 0.001), d);\n    float3 rgb = float3(src.rgb) / float(src.a);\n    rgb = mix(rgb, float3(color.rgb), clamp(mask * opacity, 0.0, 1.0));\n    return half4(half3(clamp(rgb, 0.0, 1.0)) * src.a, src.a);\n}\n"
+}
