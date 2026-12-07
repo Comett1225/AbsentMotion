@@ -864,6 +864,88 @@
     }
    }
   },
+  "bumpmap2": {
+   "description": "Katmanı hareket ettirilebilir bir parlamayla ve altı yüzey dokusundan birini seçerek aydınlatır.",
+   "name": "Kabartma haritası 2",
+   "params": {
+    "ambient": {
+     "label": "Ortam"
+    },
+    "coloring": {
+     "label": "Renklendirme",
+     "options": [
+      "Siyah",
+      "Katman Rengi",
+      "Doku Rengi"
+     ]
+    },
+    "height": {
+     "label": "Yükseklik"
+    },
+    "lightColor": {
+     "label": "Işık Rengi"
+    },
+    "lightDepth": {
+     "label": "Işık Derinliği"
+    },
+    "lightDirection": {
+     "label": "Işık Yönü"
+    },
+    "lightIntensity": {
+     "label": "Işık Yoğunluğu"
+    },
+    "mirror": {
+     "label": "Ayna"
+    },
+    "shadingType": {
+     "label": "Gölgelendirme Türü",
+     "options": [
+      "Yayılımlı",
+      "Yayılımlı ve Parlak"
+     ]
+    },
+    "shine": {
+     "label": "Parlama"
+    },
+    "shineColor": {
+     "label": "Parlama Rengi"
+    },
+    "smoothing": {
+     "label": "Yumuşatma"
+    },
+    "spec": {
+     "label": "Parlaklık"
+    },
+    "texture": {
+     "label": "Doku",
+     "options": [
+      "Yok",
+      "Tuval Dokusu",
+      "Buruşuk Deri",
+      "Çatlak Toprak",
+      "Kaba Sıva",
+      "Ahşap Tahta",
+      "Panelli Stüko",
+      "Katman Parlaklığı"
+     ]
+    },
+    "textureAngle": {
+     "label": "Doku Açısı"
+    },
+    "textureColor": {
+     "label": "Doku Rengi"
+    },
+    "textureCrop": {
+     "label": "Doku Kırpma"
+    },
+    "textureScale": {
+     "label": "Doku Ölçeği"
+    },
+    "textureStretch": {
+     "label": "Doku Gerdirme"
+    }
+   }
+  },
   "cartoon": {
    "description": "Renkleri birkaç kademeye indirir ve görüntünün keskin değiştiği yerlere ana hat çizer. Güç, kaç kenarın ana hat alacağını belirler.",
    "name": "Karikatür",
@@ -1066,6 +1148,9 @@
       "Klasik",
       "Standart"
      ]
+    },
+    "neutralLuma": {
+     "label": "Nötr Luminans"
     }
    }
   },
@@ -2378,6 +2463,9 @@
       "Klasik",
       "Standart"
      ]
+    },
+    "hardEdges": {
+     "label": "Sert Kenar Karışımı"
     }
    }
   },
@@ -2958,6 +3046,9 @@
     },
     "alZ": {
      "label": "Konum Z"
+    },
+    "depthTravel": {
+     "label": "Derinlik Geçişi"
     }
    }
   },
@@ -3040,6 +3131,9 @@
       "Klasik",
       "Standart"
      ]
+    },
+    "wideBlend": {
+     "label": "Geniş Karışım"
     }
    }
   },
@@ -3413,6 +3507,9 @@
     },
     "squeeze": {
      "label": "Sıkıştırma"
+    },
+    "useStopAlpha": {
+     "label": "Durak Alfasını Kullan"
     }
    }
   },
@@ -5955,6 +6052,9 @@
     },
     "saturation": {
      "label": "Doygunluk"
+    },
+    "centerCell": {
+     "label": "Merkez Hücre"
     }
    }
   },
@@ -6576,6 +6676,9 @@
       "Tam",
       "Hassas"
      ]
+    },
+    "symmetricFeather": {
+     "label": "Simetrik Yumuşatma"
     }
    }
   },
@@ -7487,6 +7590,13 @@
     },
     "starSize": {
      "label": "Boyut"
+    },
+    "style": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Blok"
+     ]
     }
    }
   },
@@ -7613,6 +7723,9 @@
       "Klasik",
       "Standart"
      ]
+    },
+    "highlightRolloff": {
+     "label": "Işıklarda Azalma"
     }
    }
   },
@@ -9089,6 +9202,9 @@
     },
     "zoom": {
      "label": "Kırp"
+    },
+    "sampleInset": {
+     "label": "Örnekleme Girintisi"
     }
    }
   },

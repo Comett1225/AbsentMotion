@@ -10,6 +10,15 @@ import org.junit.Test
 class TimelineSnapTest {
     private val fps = 30
 
+    @Test fun theBottomScrollbarMapsTheFingerToTheWholeTimeline() {
+        assertEquals(0f, TimelineMath.panFraction(100f, 100f, 400f, 120f, 0f))
+        assertEquals(0.5f, TimelineMath.panFraction(240f, 100f, 400f, 120f, 0f))
+        assertEquals(1f, TimelineMath.panFraction(380f, 100f, 400f, 120f, 0f))
+        assertEquals(0f, TimelineMath.panFraction(0f, 100f, 400f, 120f, 0f))
+        assertEquals(1f, TimelineMath.panFraction(1000f, 100f, 400f, 120f, 0f))
+        assertEquals(0f, TimelineMath.panFraction(160f, 100f, 400f, 120f, 60f))
+    }
+
     @Test fun snapsToTheNearestTargetInsideTheZone() {
         val targets = setOf(30, 45, 90)
         assertEquals(30, TimelineMath.snapFrame(1010f, targets, fps, 20f))

@@ -8,12 +8,38 @@ Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stan
 
 ## [Unreleased]
 
+## [5.5.4] - 2026-12-07
+
 ### Added
 - Beat Link: select an audio clip and link its beats (All, Bass, Mids or Treble) to another layer's Size, Rotation or Position, with optional bookmarks on the beats; the link is kept with the project, Unlink removes only its keyframes and bookmarks and brings the old value back, and Unmark beats removes every link of the clip. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#66).
 - Loop: a layer's keyframed property repeats its animation 2 to 8 times as Repeat or Ping-Pong, with an optional pause between cycles and an elastic settle; one Undo brings the original keys back. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#67).
 - Shapes: Star 4, 6, 8 and 12, Pentagon, Octagon, Decagon, a polygon triangle and Multifoil 3, 6 and 12 in the shape library. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#70).
+- Windows: Hardware interpolation on NVIDIA RTX cards (20 series or newer) with NVIDIA's NvOFFRUC library installed: the GPU adds a frame between each pair, so a 30 fps project becomes a 60 fps file without rendering twice as many frames. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#77, FFamp #1).
+- Light Sweep effect (Drawing): a soft band of light sweeps across the layer over and over, with Angle, Width, Softness and Intensity. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#78).
+- Bone Dynamics for rigged models in the Pose panel: Bake writes a damped spring (stiffness, damping, delay) on a bone axis, and Live makes unkeyed bones such as hair and tails trail their parents, giving the same pose for the same time whether the project is played, scrubbed or exported. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#71).
+- Live loop: a keyframed property can repeat or ping-pong while it plays (Live and Off in the Loop sheet), without copying keyframes; Motion Blur and the shown value follow the loop. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#80).
+- The Loop sheet also loops keyframed effect settings (mesh, physics, 3D and others). Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#75).
+- Cyclic easing has Repeat and Ping-Pong buttons on the graph. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#74).
+- Backup to WebDAV: Settings > Backup can upload the full backup to a WebDAV folder (Nextcloud, ownCloud, Box and others); the password is never stored. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#76).
+- Bump Map 2: six built-in surfaces (canvas, crumpled leather, cracked earth, rough plaster, wood planks, stucco wall), colouring (black, the layer's colour or a chosen colour), texture scale, stretch, angle, crop and mirror, and full lighting (direction, depth, intensity, shine, specular, ambient, light and shine colours). It can also take its bumps from the layer's own brightness. Alight Motion's Bump Map imports with every setting. The textures are AbsentMotion's own.
+
+### Fixed
+- Computers: the timeline's bottom scrollbar can be dragged with the mouse. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (from #73).
+- Big projects with hundreds of layers, pictures and SVGs open again (they could close the app since 5.5.1).
+- iPhone and iPad: the app no longer freezes when the + menu opens or when the photo library changes, frees memory when iOS warns that it is low, and no longer closes on phones set to languages that write decimals with a comma.
+- Ease opens when the playhead is outside the keyframes, and says which tab holds them when they are on another one.
+- Export page: measuring the file size no longer makes the page stutter.
+- Motion Blur blurs only the layer's own movement (position, scale, rotation, parents and moving effects such as Auto Shake), like Alight Motion: movement inside a group, a moving Transform effect and other animated settings are no longer blurred. Groups and layers that do not move are drawn once instead of once per blur sample, so heavy projects render much faster (an imported Alight project with many blurred groups exports about 2.7 times faster).
+- Alight import: Radial Wipe with an offset of 90 or 270 degrees showed the opposite part of the layer.
+- Big projects with many effects inside groups (for example Edge Glow on shapes in large Alight groups) no longer run out of memory while playing or exporting: the engine sends its GPU work in smaller parts and waits for the GPU now and then, also inside groups, and effects in a group work only on the part of the group you can see. Edge Glow is also faster.
+- Export page: on very heavy projects it no longer encodes a long sample in the background to guess the file size (which made scrolling lag and could run out of memory); it estimates the size from the settings instead when sampling would take too long.
+- Alight import: a font the creator imported in Alight (such as cinzel_bold.ttf) is taken from Google Fonts when it has the same name, instead of being reported as not installed.
+- Alight import looks closer to Alight Motion for many effect settings (measured against Alight's own exports, average match up from 34.2 to 36.7 dB over 109 settings): Edge Glow with Blend above 1 draws clean thick outlines, Glow Scan keeps its white outline, Soft Glow's boosted highlights wash out instead of turning saturated, Pixelate in screen space lines its cells up with the frame, Gradient Overlay without a saved opacity uses Alight's 75%, two-way Radial Wipe feathers both edges, Four Color Gradient blends like Alight at high Blend, Chroma Key on black keeps the right parts, Tiles with Mirror, Flip moving in depth, Gradient Map with see-through colour stops and Smooth Bevel's light direction. Simple Starfield from Alight draws Alight's sparse, blocky stars of mixed size and brightness (new Blocky style) instead of a dense field of round dots. The settings these need sit under Advanced and keep AbsentMotion's own look by default.
+- Edge Glow imported with Blend above 1 skips a glow pass it does not use, so such projects play and export faster.
+- Export page: the export time is measured on frames that are already set up, so the first visit no longer shows minutes for a project that exports in well under a minute, and the file size of short projects is measured again in that case.
 
 ### Changed
+- Windows: Media Foundation video encoders count as hardware encoders (FFamp lists them only when the computer has a GPU encoder). Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#72).
 - Phones can turn to landscape without a keyboard and mouse. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#69).
 - The easing graph handles and the text insertion dot are smaller, so they cover less of small content. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#68).
 

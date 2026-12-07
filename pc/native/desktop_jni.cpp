@@ -76,6 +76,10 @@ struct Desktop {
         if (gpu && gpu->context()) gpu->context()->setResourceCacheLimit(std::clamp(gpu->budget ? gpu->budget / 4 : size_t(512) << 20, size_t(128) << 20, size_t(512) << 20));
         trails.layerBudget = size_t(128) << 20;
         trails.budget = size_t(384) << 20;
+        if (gpu && gpu->budget) {
+            trails.budget = std::min(trails.budget, gpu->budget / 4);
+            trails.layerBudget = std::min(trails.layerBudget, trails.budget / 3);
+        }
     }
     ~Desktop() { exportPending.reset(); exportSurface.reset(); previewSurface.reset(); trails.clear(); mosh.clear(); layerPictures.clear(); masks.clear(); pictures.clear(); }
     am::MediaPictures maskLookup() {
@@ -213,7 +217,9 @@ void DesktopInstallLayer(jlong h, const std::string& uri, int64_t layer, sk_sp<S
 static std::atomic<int64_t> Worked{0};
 void DesktopWorked(int64_t amount) { Worked.fetch_add(amount, std::memory_order_relaxed); }
 static void DrawCounted(SkCanvas* c, Desktop* d, double time, const am::LayerEffects& fx) {
-    static const std::function<void()> step = [] { DesktopWorked(1); };
+    GrDirectContext* context = d->gpu ? d->gpu->context() : nullptr;
+    int breaks = 0;
+    const std::function<void()> step = [context, &breaks] { DesktopWorked(1); if (context && ++breaks % 4 == 0) context->flushAndSubmit(GrSyncCpu::kYes); };
     am::SetLayerBreak(&step);
     am::DrawScene(c, d->scene, time, d->media(), &fx);
     am::SetLayerBreak(nullptr);
@@ -475,7 +481,7 @@ JNIEXPORT jboolean JNICALL JNI(render)(JNIEnv* e, jobject, jlong h, jdouble time
     canvas->scale((float)w / d->scene.width, (float)height / d->scene.height);
     am::SetCameraView(d->cameraView);
     am::SetFastShutterBlur(!d->accurateBlur);
-    am::DrawScene(canvas, d->scene, time, d->media(), &fx);
+    DrawCounted(canvas, d, time, fx);
     am::SetFastShutterBlur(false);
     return surface->readPixels(info, e->GetDirectBufferAddress(buffer), (size_t)w * 4, 0, 0);
 }

@@ -43,16 +43,13 @@ internal fun gifTimeMs(frames: Int, sample: GifSample, renderMs: Long?): Long {
     return maxOf(renderMs ?: 0L, sampled) + (frames * median(sample.encodeMs) / sample.lanes.coerceAtLeast(1)).roundToLong()
 }
 
-internal fun drawSamples(frames: Int, interpolation: FrameInterpolation): List<Int> {
+internal fun drawSamples(frames: Int): List<Int> {
     val last = (frames - 1).coerceAtLeast(0)
-    val picks = if (interpolation == FrameInterpolation.Off && !PlatformFeatures.desktop) listOf(0, 0, frames / 3, frames * 2 / 3)
-        else listOf(0, 1, frames / 3, frames / 3 + 1, frames * 2 / 3, frames * 2 / 3 + 1)
-    return picks.map { it.coerceIn(0, last) }
+    return listOf(0, 1, frames / 3, frames / 3 + 1, frames * 2 / 3, frames * 2 / 3 + 1).map { it.coerceIn(0, last) }
 }
 
 internal fun drawingMs(times: List<Double>, interpolation: FrameInterpolation): Double = when {
-    PlatformFeatures.desktop -> times.filterIndexed { i, _ -> i % 2 == 1 }.sorted()[1]
-    interpolation == FrameInterpolation.Off -> times.drop(1).sorted()[1]
+    PlatformFeatures.desktop || interpolation == FrameInterpolation.Off -> times.filterIndexed { i, _ -> i % 2 == 1 }.sorted()[1]
     else -> times.drop(2).average()
 }
 
@@ -63,7 +60,7 @@ internal suspend fun measureVideoDraw(engine: EngineThread, scene: Scene, settin
     try {
         return engine.exportSession(scene, settings.smoothing, settings.fps) {
             try {
-                val times = drawSamples(frames, settings.interpolation).map { index ->
+                val times = drawSamples(frames).map { index ->
                     val started = System.nanoTime()
                     check(renderInto(buffer, frameTimeMs(scene, settings.fps, index))) { "Cannot sample the drawing time" }
                     (System.nanoTime() - started) / 1e6
@@ -86,7 +83,7 @@ internal suspend fun measureSequence(engine: EngineThread, scene: Scene, setting
             val pixels = still(frameTimeMs(scene, settings.fps, index), width, height) ?: error("Cannot sample the drawing time")
             return withContext(Dispatchers.Default) { ByteCounter().also { app.absentmotion.platform.encodeRgba(pixels, width, height, settings, null, it) }.bytes }
         }
-        val times = drawSamples(frames, settings.interpolation).map { index ->
+        val times = drawSamples(frames).map { index ->
             val started = System.nanoTime()
             encoded(index)
             (System.nanoTime() - started) / 1e6

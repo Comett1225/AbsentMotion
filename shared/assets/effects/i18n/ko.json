@@ -864,6 +864,88 @@
     }
    }
   },
+  "bumpmap2": {
+   "description": "움직일 수 있는 하이라이트와 여섯 가지 표면 질감 중 하나로 레이어에 빛을 비춥니다.",
+   "name": "범프 맵 2",
+   "params": {
+    "ambient": {
+     "label": "주변광"
+    },
+    "coloring": {
+     "label": "색상",
+     "options": [
+      "검정",
+      "레이어 색상",
+      "질감 색상"
+     ]
+    },
+    "height": {
+     "label": "높이"
+    },
+    "lightColor": {
+     "label": "조명 색상"
+    },
+    "lightDepth": {
+     "label": "조명 깊이"
+    },
+    "lightDirection": {
+     "label": "조명 방향"
+    },
+    "lightIntensity": {
+     "label": "조명 세기"
+    },
+    "mirror": {
+     "label": "미러"
+    },
+    "shadingType": {
+     "label": "음영 유형",
+     "options": [
+      "확산",
+      "확산 및 반사"
+     ]
+    },
+    "shine": {
+     "label": "광택"
+    },
+    "shineColor": {
+     "label": "광택 색상"
+    },
+    "smoothing": {
+     "label": "부드럽게"
+    },
+    "spec": {
+     "label": "반사광"
+    },
+    "texture": {
+     "label": "질감",
+     "options": [
+      "없음",
+      "캔버스 짜임",
+      "구겨진 가죽",
+      "갈라진 땅",
+      "거친 회반죽",
+      "나무 판자",
+      "패널 스투코",
+      "레이어 밝기"
+     ]
+    },
+    "textureAngle": {
+     "label": "질감 각도"
+    },
+    "textureColor": {
+     "label": "질감 색상"
+    },
+    "textureCrop": {
+     "label": "질감 자르기"
+    },
+    "textureScale": {
+     "label": "질감 배율"
+    },
+    "textureStretch": {
+     "label": "질감 늘이기"
+    }
+   }
+  },
   "cartoon": {
    "description": "색을 몇 단계로 단순화하고 그림이 급격히 바뀌는 곳에 윤곽선을 그립니다. 강도는 윤곽선이 생기는 가장자리 수를 정합니다.",
    "name": "카툰",
@@ -1066,6 +1148,9 @@
       "클래식",
       "표준"
      ]
+    },
+    "neutralLuma": {
+     "label": "중립 휘도"
     }
    }
   },
@@ -2378,6 +2463,9 @@
       "클래식",
       "표준"
      ]
+    },
+    "hardEdges": {
+     "label": "하드 가장자리 혼합"
     }
    }
   },
@@ -2958,6 +3046,9 @@
     },
     "alZ": {
      "label": "위치 Z"
+    },
+    "depthTravel": {
+     "label": "깊이 이동"
     }
    }
   },
@@ -3040,6 +3131,9 @@
       "클래식",
       "표준"
      ]
+    },
+    "wideBlend": {
+     "label": "와이드 블렌딩"
     }
    }
   },
@@ -3413,6 +3507,9 @@
     },
     "squeeze": {
      "label": "조임"
+    },
+    "useStopAlpha": {
+     "label": "스톱 알파 사용"
     }
    }
   },
@@ -5955,6 +6052,9 @@
     },
     "saturation": {
      "label": "채도"
+    },
+    "centerCell": {
+     "label": "중앙 셀"
     }
    }
   },
@@ -6576,6 +6676,9 @@
       "정수",
       "정확한 값"
      ]
+    },
+    "symmetricFeather": {
+     "label": "대칭 페더"
     }
    }
   },
@@ -7487,6 +7590,13 @@
     },
     "starSize": {
      "label": "별 크기"
+    },
+    "style": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "블록"
+     ]
     }
    }
   },
@@ -7613,6 +7723,9 @@
       "클래식",
       "표준"
      ]
+    },
+    "highlightRolloff": {
+     "label": "하이라이트 롤오프"
     }
    }
   },
@@ -9089,6 +9202,9 @@
     },
     "zoom": {
      "label": "자르기"
+    },
+    "sampleInset": {
+     "label": "샘플링 인셋"
     }
    }
   },

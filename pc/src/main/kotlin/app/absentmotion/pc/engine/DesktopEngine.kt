@@ -31,7 +31,7 @@ class DesktopEngine(val assets: File, private val repo: File?, private val bundl
         val keys = JSONArray(effects.resolve("index.json").readText())
         definitions = (0 until keys.length()).mapNotNull { index ->
             val key = keys.getString(index)
-            runCatching { EffectDefinition.parse(JSONObject(effects.resolve("$key.json").readText())) }
+            runCatching { EffectDefinition.parse(JSONObject(effects.resolve("$key.json").readText())) { effects.resolve(it).inputStream() } }
                 .onFailure { loadErrors[key] = it.message ?: "Invalid definition" }.getOrNull()
         }
         definitions.forEach { def ->

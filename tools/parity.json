@@ -1581,6 +1581,16 @@
       "note": "Smooth Clip renders blend or flow frames for desktop preview."
     },
     {
+      "id": "fx.bumpmap2",
+      "name": "Bump Map 2 with bundled textures, layer brightness, and Alight project import",
+      "where": "shared/assets/effects/bumpmap2.json, shared/cpp/effects.cpp, shared/assets/effects/foreign.json",
+      "android": "untested",
+      "macos": "works",
+      "windows": "untested",
+      "linux": "untested",
+      "note": "Shared SkSL renders all textures on macOS. Alight import is covered by JVM tests."
+    },
+    {
       "id": "fx.blur_and_particles",
       "name": "Native effects: blur, glow, particles, 3D pieces, warp, text animation",
       "where": "effects/, shared/cpp",

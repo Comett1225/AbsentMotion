@@ -864,6 +864,88 @@
     }
    }
   },
+  "bumpmap2": {
+   "description": "Verlicht de laag met een verplaatsbare glans en een keuze uit zes oppervlaktestructuren.",
+   "name": "Bumpmap 2",
+   "params": {
+    "ambient": {
+     "label": "Omgevingslicht"
+    },
+    "coloring": {
+     "label": "Kleuring",
+     "options": [
+      "Zwart",
+      "Laagkleur",
+      "Structuurkleur"
+     ]
+    },
+    "height": {
+     "label": "Hoogte"
+    },
+    "lightColor": {
+     "label": "Lichtkleur"
+    },
+    "lightDepth": {
+     "label": "Lichtdiepte"
+    },
+    "lightDirection": {
+     "label": "Lichtrichting"
+    },
+    "lightIntensity": {
+     "label": "Lichtintensiteit"
+    },
+    "mirror": {
+     "label": "Spiegelen"
+    },
+    "shadingType": {
+     "label": "Schaduwtype",
+     "options": [
+      "Diffuus",
+      "Diffuus en speculair"
+     ]
+    },
+    "shine": {
+     "label": "Glans"
+    },
+    "shineColor": {
+     "label": "Glanskleur"
+    },
+    "smoothing": {
+     "label": "Gladheid"
+    },
+    "spec": {
+     "label": "Speculair"
+    },
+    "texture": {
+     "label": "Structuur",
+     "options": [
+      "Geen",
+      "Canvasweefsel",
+      "Gekreukt leer",
+      "Gebarsten aarde",
+      "Ruw pleisterwerk",
+      "Houten planken",
+      "Gepaneeld stucwerk",
+      "Helderheid van laag"
+     ]
+    },
+    "textureAngle": {
+     "label": "Structuurhoek"
+    },
+    "textureColor": {
+     "label": "Structuurkleur"
+    },
+    "textureCrop": {
+     "label": "Structuurbijsnijding"
+    },
+    "textureScale": {
+     "label": "Structuurschaal"
+    },
+    "textureStretch": {
+     "label": "Structuurrek"
+    }
+   }
+  },
   "cartoon": {
    "description": "Brengt de kleuren terug tot een paar banden en tekent contouren waar het beeld scherp verandert. Sterkte bepaalt hoeveel randen een contour krijgen.",
    "name": "Cartoon",
@@ -1066,6 +1148,9 @@
     },
     "tolerance": {
      "label": "Tolerantie"
+    },
+    "neutralLuma": {
+     "label": "Neutrale luminantie"
     }
    }
   },
@@ -2378,6 +2463,9 @@
     },
     "tintColor": {
      "label": "Tintkleur"
+    },
+    "hardEdges": {
+     "label": "Mix harde randen"
     }
    }
   },
@@ -2958,6 +3046,9 @@
     },
     "alZ": {
      "label": "Positie Z"
+    },
+    "depthTravel": {
+     "label": "Dieptebeweging"
     }
    }
   },
@@ -3040,6 +3131,9 @@
       "Klassiek",
       "Standaard"
      ]
+    },
+    "wideBlend": {
+     "label": "Brede menging"
     }
    }
   },
@@ -3413,6 +3507,9 @@
     },
     "squeeze": {
      "label": "Samendrukken"
+    },
+    "useStopAlpha": {
+     "label": "Stop-alfa gebruiken"
     }
    }
   },
@@ -5955,6 +6052,9 @@
     },
     "saturation": {
      "label": "Verzadiging"
+    },
+    "centerCell": {
+     "label": "Middelste cel"
     }
    }
   },
@@ -6576,6 +6676,9 @@
       "Heel",
       "Exact"
      ]
+    },
+    "symmetricFeather": {
+     "label": "Symmetrische zachte rand"
     }
    }
   },
@@ -7487,6 +7590,13 @@
     },
     "starSize": {
      "label": "Grootte"
+    },
+    "style": {
+     "label": "Stijl",
+     "options": [
+      "Klassiek",
+      "Blokkig"
+     ]
     }
    }
   },
@@ -7613,6 +7723,9 @@
       "Klassiek",
       "Standaard"
      ]
+    },
+    "highlightRolloff": {
+     "label": "Uitloop hooglichten"
     }
    }
   },
@@ -9089,6 +9202,9 @@
     },
     "zoom": {
      "label": "Uitsnijden"
+    },
+    "sampleInset": {
+     "label": "Sample-inset"
     }
    }
   },

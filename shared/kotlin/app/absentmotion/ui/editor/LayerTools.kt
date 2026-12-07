@@ -1,5 +1,6 @@
 package app.absentmotion.ui.editor
 
+import app.absentmotion.editor.openEasing
 import app.absentmotion.ui.theme.pressShape
 import app.absentmotion.ui.adaptive.deskLayout
 import app.absentmotion.ui.tutorial.tutorialTarget
@@ -529,7 +530,10 @@ fun LayerPanel(state: EditorState, modifier: Modifier = Modifier) {
                 PanelIcon(if (onKeyframe) PanelIcons.KeyframeRemove else PanelIcons.Keyframe, Am.OnDark, description = description)
                 HoldName(description)
             }
-            FrameButton(PanelIcons.Easing, stringResource(R.string.a11y_easing), cell.tutorialTarget("easing")) { if (layer.easing(target.ref) != null) state.easingOpen = true else state.hintEasing(layer.keyframes(target.ref).size) }
+            FrameButton(PanelIcons.Easing, stringResource(R.string.a11y_easing), cell.tutorialTarget("easing")) {
+                val elsewhere = if (move && layer.keyframes(target.ref).size < 2) TransformTargets.indexOfFirst { layer.keyframes(it.ref).size >= 2 }.takeIf { it >= 0 }?.let { TransformTabNames[it] } else null
+                state.openEasing(layer, target.ref, elsewhere)
+            }
         }
         if (move) {
             Box(cell) {
@@ -570,7 +574,7 @@ fun LayerPanel(state: EditorState, modifier: Modifier = Modifier) {
         if (move) Box(Modifier.align(Alignment.CenterEnd).width(2.px).fillMaxHeight().background(PanelDark))
     }
     val tabs: @Composable (Modifier) -> Unit = { cell ->
-        val names = listOf(R.string.a11y_tab_move, R.string.a11y_tab_rotate, R.string.panel_size, R.string.a11y_tab_tilt, R.string.a11y_tab_skew, R.string.a11y_tab_pivot)
+        val names = TransformTabNames
         val icons = listOf(PanelIcons.TabMove, PanelIcons.TabRotate, PanelIcons.TabSize, PanelIcons.TabTilt, PanelIcons.TabSkew, PanelIcons.TabPivot)
         transformTabs(state.settings.basicTransform, desk).forEach { i ->
             val icon = if (i == 0 && shown == PIVOT_TAB) icons[PIVOT_TAB] else icons[i]
@@ -635,6 +639,8 @@ fun LayerPanel(state: EditorState, modifier: Modifier = Modifier) {
         if (move) Column(Modifier.width(168.px).then(if (deskLayout) Modifier.height(PanelHeight) else Modifier.fillMaxHeight()).tutorialGuard()) { tabs(Modifier.weight(1f).fillMaxWidth()) }
     }
 }
+
+internal val TransformTabNames = listOf(R.string.a11y_tab_move, R.string.a11y_tab_rotate, R.string.panel_size, R.string.a11y_tab_tilt, R.string.a11y_tab_skew, R.string.a11y_tab_pivot)
 
 internal val TransformTargets = listOf(
     KeyTarget(PropRef.Location, "0.000000,0.000000,0.000000"),

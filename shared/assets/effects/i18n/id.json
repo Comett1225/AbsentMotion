@@ -864,6 +864,88 @@
     }
    }
   },
+  "bumpmap2": {
+   "description": "Menerangi layer dengan sorotan yang bisa dipindahkan dan pilihan enam tekstur permukaan.",
+   "name": "Peta Bump 2",
+   "params": {
+    "ambient": {
+     "label": "Ambient"
+    },
+    "coloring": {
+     "label": "Pewarnaan",
+     "options": [
+      "Hitam",
+      "Warna Layer",
+      "Warna Tekstur"
+     ]
+    },
+    "height": {
+     "label": "Tinggi"
+    },
+    "lightColor": {
+     "label": "Warna Cahaya"
+    },
+    "lightDepth": {
+     "label": "Kedalaman Cahaya"
+    },
+    "lightDirection": {
+     "label": "Arah Cahaya"
+    },
+    "lightIntensity": {
+     "label": "Intensitas Cahaya"
+    },
+    "mirror": {
+     "label": "Cermin"
+    },
+    "shadingType": {
+     "label": "Jenis Shading",
+     "options": [
+      "Difus",
+      "Difus dan Spekular"
+     ]
+    },
+    "shine": {
+     "label": "Kilau"
+    },
+    "shineColor": {
+     "label": "Warna Kilau"
+    },
+    "smoothing": {
+     "label": "Pelembutan"
+    },
+    "spec": {
+     "label": "Spekular"
+    },
+    "texture": {
+     "label": "Tekstur",
+     "options": [
+      "Tidak ada",
+      "Anyaman Kanvas",
+      "Kulit Kusut",
+      "Tanah Retak",
+      "Plester Kasar",
+      "Papan Kayu",
+      "Stucco Berpanel",
+      "Kecerahan Layer"
+     ]
+    },
+    "textureAngle": {
+     "label": "Sudut Tekstur"
+    },
+    "textureColor": {
+     "label": "Warna Tekstur"
+    },
+    "textureCrop": {
+     "label": "Pangkas Tekstur"
+    },
+    "textureScale": {
+     "label": "Skala Tekstur"
+    },
+    "textureStretch": {
+     "label": "Regangan Tekstur"
+    }
+   }
+  },
   "cartoon": {
    "description": "Meratakan warna menjadi beberapa tingkat dan menggambar garis luar di tempat gambar berubah tajam. Kekuatan menentukan berapa banyak tepi yang mendapat garis luar.",
    "name": "Kartun",
@@ -1066,6 +1148,9 @@
       "Klasik",
       "Standar"
      ]
+    },
+    "neutralLuma": {
+     "label": "Luminansi Netral"
     }
    }
   },
@@ -2378,6 +2463,9 @@
       "Klasik",
       "Standar"
      ]
+    },
+    "hardEdges": {
+     "label": "Campuran Tepi Keras"
     }
    }
   },
@@ -2958,6 +3046,9 @@
     },
     "alZ": {
      "label": "Posisi Z"
+    },
+    "depthTravel": {
+     "label": "Jelajah Kedalaman"
     }
    }
   },
@@ -3040,6 +3131,9 @@
       "Klasik",
       "Standar"
      ]
+    },
+    "wideBlend": {
+     "label": "Blending Lebar"
     }
    }
   },
@@ -3413,6 +3507,9 @@
     },
     "squeeze": {
      "label": "Himpit"
+    },
+    "useStopAlpha": {
+     "label": "Gunakan Alpha Stop"
     }
    }
   },
@@ -5955,6 +6052,9 @@
     },
     "saturation": {
      "label": "Saturasi"
+    },
+    "centerCell": {
+     "label": "Sel Tengah"
     }
    }
   },
@@ -6576,6 +6676,9 @@
       "Utuh",
       "Tepat"
      ]
+    },
+    "symmetricFeather": {
+     "label": "Feather Simetris"
     }
    }
   },
@@ -7487,6 +7590,13 @@
     },
     "starSize": {
      "label": "Ukuran"
+    },
+    "style": {
+     "label": "Gaya",
+     "options": [
+      "Klasik",
+      "Blok"
+     ]
     }
    }
   },
@@ -7613,6 +7723,9 @@
       "Klasik",
       "Standar"
      ]
+    },
+    "highlightRolloff": {
+     "label": "Rolloff Sorotan"
     }
    }
   },
@@ -9089,6 +9202,9 @@
     },
     "zoom": {
      "label": "Pangkas"
+    },
+    "sampleInset": {
+     "label": "Inset Sampling"
     }
    }
   },

@@ -104,6 +104,7 @@
  "emboss",
  "smoothbevel",
  "bumpmap",
+ "bumpmap2",
  "roughenedges",
  "halftone",
  "halftonelines",

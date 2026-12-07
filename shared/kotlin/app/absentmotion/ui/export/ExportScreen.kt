@@ -382,23 +382,25 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
     val caps = remember { DeviceCapabilities.of(context) }
     val report by caps.report.collectAsState()
     val videoSettings = settings.getValue(ExportKind.Video)
-    var videoSizeFailed by remember { mutableStateOf(false) }
-    val videoBytes by produceState<Long?>(null, kind, scene, videoSettings, hasAudio, phase is Phase.Idle, report) {
-        value = null
-        videoSizeFailed = false
-        if (kind == ExportKind.Video && phase is Phase.Idle) {
-            if (caps.check(videoSettings, scene, hasAudio) is Support.Unsupported) { videoSizeFailed = true; return@produceState }
-            try { delay(MeasureDelayMs * 2); value = app.absentmotion.export.measureVideoBytes(engine, scene, videoSettings, context.cacheDir, hasAudio) }
-            catch (e: CancellationException) { throw e }
-            catch (e: Exception) { Log.w("AMExport", "Cannot sample the video size", e); videoSizeFailed = true }
-        }
-    }
     val drawMs by produceState<Double?>(null, kind, scene, videoSettings.shortSide, videoSettings.smoothing, videoSettings.fps, phase is Phase.Idle) {
         value = null
         if (kind == ExportKind.Video && phase is Phase.Idle) {
             try { delay(MeasureDelayMs); value = measureVideoDraw(engine, scene, videoSettings) }
             catch (e: CancellationException) { throw e }
             catch (e: Exception) { Log.w("AMExport", "Cannot sample the drawing time", e); value = Double.NaN }
+        }
+    }
+    var videoSizeFailed by remember { mutableStateOf(false) }
+    val videoBytes by produceState<Long?>(null, kind, scene, videoSettings, hasAudio, phase is Phase.Idle, report, drawMs == null) {
+        value = null
+        videoSizeFailed = false
+        if (kind == ExportKind.Video && phase is Phase.Idle) {
+            if (caps.check(videoSettings, scene, hasAudio) is Support.Unsupported) { videoSizeFailed = true; return@produceState }
+            val draw = drawMs ?: return@produceState
+            if (tooSlowToSample(draw, scene, videoSettings)) { videoSizeFailed = true; return@produceState }
+            try { delay(MeasureDelayMs * 2); value = withContext(Dispatchers.Default) { app.absentmotion.export.measureVideoBytes(engine, scene, videoSettings, context.cacheDir, hasAudio) } }
+            catch (e: CancellationException) { throw e }
+            catch (e: Exception) { Log.w("AMExport", "Cannot sample the video size", e); videoSizeFailed = true }
         }
     }
     val sequenceSettings = settings.getValue(ExportKind.Sequence)
@@ -616,7 +618,7 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
         note = null
         val background = chosen in BackgroundKinds
         Log.i("AMExport", "start ${chosen.name.lowercase()} estimated ${timeMs ?: -1} ms, drawing ${drawMs ?: -1.0} ms per frame")
-        val report: (Float) -> Unit = { done -> (phase as? Phase.Running)?.let { it.clock.add(done); it.progress = done }; ExportRun.progress = done }
+        val report: (Float) -> Unit = { done -> (phase as? Phase.Running)?.let { it.clock.add(done); it.progress = (done * 100).toInt() / 100f }; ExportRun.progress = done }
         val job = app.absentmotion.platform.exportScope(scope).launch {
             var outcome: Boolean? = null
             var gifBytes: Long? = null
@@ -1595,6 +1597,15 @@ private fun timeKey(kind: ExportKind, s: ExportSettings): String? = when (kind) 
 
 private const val SaveDelayMs = 400L
 private const val MeasureDelayMs = 300L
+private const val SizeSampleBudgetMs = 15_000.0
+
+internal fun tooSlowToSample(drawMs: Double, scene: app.absentmotion.model.Scene, settings: app.absentmotion.export.ExportSettings): Boolean {
+    if (drawMs.isNaN()) return false
+    val frames = app.absentmotion.export.frameCount(scene, settings.fps)
+    val (width, height) = app.absentmotion.export.exportSize(scene, settings.shortSide, even = true)
+    val sampled = app.absentmotion.export.videoSizeSample(frames, settings.fps, width.toLong() * height)?.size ?: frames
+    return drawMs * sampled > SizeSampleBudgetMs
+}
 private val MeasuredKinds = setOf(ExportKind.Frame, ExportKind.FrameAs, ExportKind.Audio, ExportKind.Package, ExportKind.Xml)
 
 @Composable

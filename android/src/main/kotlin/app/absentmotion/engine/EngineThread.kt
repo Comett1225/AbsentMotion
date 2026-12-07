@@ -886,6 +886,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
             videos?.suspendPreview()
             withContext(dispatcher) {
                 check(!closed) { "engine closed" }
+                capturing = false
                 applyPending()
                 shown = scene
                 capturing = true

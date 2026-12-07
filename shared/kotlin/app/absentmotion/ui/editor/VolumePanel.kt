@@ -1,5 +1,6 @@
 package app.absentmotion.ui.editor
 
+import app.absentmotion.editor.openEasing
 import app.absentmotion.ui.editor.panels.typeOnDoubleTap
 import app.absentmotion.platform.BackHandler
 import androidx.compose.foundation.Canvas
@@ -114,7 +115,7 @@ private fun VolumeMain(state: EditorState, layer: Layer, modifier: Modifier, ope
                     PanelIcon(if (layer.onKeyframe(GainRef)) PanelIcons.KeyframeRemove else PanelIcons.Keyframe, Am.OnDark, description = stringResource(if (layer.onKeyframe(GainRef)) R.string.a11y_remove_keyframe else R.string.a11y_add_keyframe))
                     HoldName(stringResource(if (layer.onKeyframe(GainRef)) R.string.a11y_remove_keyframe else R.string.a11y_add_keyframe))
                 }
-                Box(Modifier.fillMaxWidth().height(118.px).clickable { if (layer.easing(GainRef) != null) state.easingOpen = true else state.hintEasing(layer.keyframes(GainRef).size) }, Alignment.Center) {
+                Box(Modifier.fillMaxWidth().height(118.px).clickable { state.openEasing(layer, GainRef) }, Alignment.Center) {
                     PanelIcon(PanelIcons.Easing, Am.OnDark, description = stringResource(R.string.a11y_easing))
                     HoldName(stringResource(R.string.a11y_easing))
                 }

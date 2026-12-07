@@ -407,8 +407,11 @@ class EditorState(
     var easingHint by mutableStateOf(false)
     var easingBetween by mutableStateOf(false)
 
-    fun hintEasing(keys: Int) {
+    var easingElsewhere by mutableStateOf<Int?>(null)
+
+    fun hintEasing(keys: Int, elsewhere: Int? = null) {
         easingBetween = keys >= 2
+        easingElsewhere = elsewhere
         easingHint = true
     }
 

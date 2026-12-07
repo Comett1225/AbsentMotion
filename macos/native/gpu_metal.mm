@@ -3,6 +3,8 @@
 #include "include/gpu/ganesh/mtl/GrMtlBackendContext.h"
 #include "include/gpu/ganesh/mtl/GrMtlDirectContext.h"
 #import <Metal/Metal.h>
+#import <Foundation/Foundation.h>
+#include <TargetConditionals.h>
 
 struct MetalGpu : DesktopGpu {
     sk_sp<GrDirectContext> gpu;
@@ -19,5 +21,8 @@ std::unique_ptr<DesktopGpu> CreateDesktopGpu() {
     auto result = std::make_unique<MetalGpu>();
     result->name = device.name ? device.name.UTF8String : "";
     result->gpu = GrDirectContexts::MakeMetal(backend);
+#if TARGET_OS_IPHONE
+    result->budget = (size_t)[NSProcessInfo processInfo].physicalMemory / 4;
+#endif
     return result;
 }

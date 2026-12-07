@@ -144,7 +144,7 @@ private fun EditorBody(state: EditorState, onExit: () -> Unit) {
     }
     if (state.easingHint) AlertDialog(
         onDismissRequest = { state.easingHint = false }, title = { Text(stringResource(if (state.easingBetween) R.string.easing_between_title else R.string.add_keyframes_first)) },
-        text = { Text(stringResource(if (state.easingBetween) R.string.easing_between_text else R.string.easing_needs_at_least_two_keyframes)) },
+        text = { Text(state.easingElsewhere?.let { stringResource(R.string.easing_keys_elsewhere, stringResource(it)) } ?: stringResource(if (state.easingBetween) R.string.easing_between_text else R.string.easing_needs_at_least_two_keyframes)) },
         confirmButton = { DialogPill(stringResource(R.string.ok)) { state.easingHint = false } },
         containerColor = Am.Field, titleContentColor = Am.OnDark, textContentColor = Am.OnDark,
     )

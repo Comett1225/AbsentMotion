@@ -864,6 +864,88 @@
     }
    }
   },
+  "bumpmap2": {
+   "description": "Pinapailawan ang layer ng gumagalaw na highlight at pagpili ng anim na surface texture.",
+   "name": "Bump Map 2",
+   "params": {
+    "ambient": {
+     "label": "Ambient"
+    },
+    "coloring": {
+     "label": "Coloring",
+     "options": [
+      "Itim",
+      "Kulay ng Layer",
+      "Kulay ng Texture"
+     ]
+    },
+    "height": {
+     "label": "Taas"
+    },
+    "lightColor": {
+     "label": "Kulay ng ilaw"
+    },
+    "lightDepth": {
+     "label": "Lalim ng ilaw"
+    },
+    "lightDirection": {
+     "label": "Direksyon ng ilaw"
+    },
+    "lightIntensity": {
+     "label": "Intensity ng Ilaw"
+    },
+    "mirror": {
+     "label": "Mirror"
+    },
+    "shadingType": {
+     "label": "Uri ng Shading",
+     "options": [
+      "Diffuse",
+      "Diffuse at Specular"
+     ]
+    },
+    "shine": {
+     "label": "Shine"
+    },
+    "shineColor": {
+     "label": "Kulay ng shine"
+    },
+    "smoothing": {
+     "label": "Pagpapakinis"
+    },
+    "spec": {
+     "label": "Specular"
+    },
+    "texture": {
+     "label": "Texture",
+     "options": [
+      "Wala",
+      "Canvas Weave",
+      "Lukot na Balat",
+      "Bitak na Lupa",
+      "Magaspang na Plaster",
+      "Mga Tabla ng Kahoy",
+      "Paneled Stucco",
+      "Liwanag ng Layer"
+     ]
+    },
+    "textureAngle": {
+     "label": "Anggulo ng Texture"
+    },
+    "textureColor": {
+     "label": "Kulay ng Texture"
+    },
+    "textureCrop": {
+     "label": "Crop ng Texture"
+    },
+    "textureScale": {
+     "label": "Sukat ng Texture"
+    },
+    "textureStretch": {
+     "label": "Pag-unat ng Texture"
+    }
+   }
+  },
   "cartoon": {
    "description": "Pinapatag ang mga kulay sa ilang banda at gumuguhit ng balangkas kung saan biglang nagbabago ang larawan. Itinatakda ng Lakas kung ilang gilid ang magkakaroon ng balangkas.",
    "name": "Cartoon",
@@ -1066,6 +1148,9 @@
       "Klasiko",
       "Karaniwan"
      ]
+    },
+    "neutralLuma": {
+     "label": "Neutral na Luminance"
     }
    }
   },
@@ -2378,6 +2463,9 @@
       "Klasiko",
       "Karaniwan"
      ]
+    },
+    "hardEdges": {
+     "label": "Hard Edge Mix"
     }
    }
   },
@@ -2958,6 +3046,9 @@
     },
     "alZ": {
      "label": "Posisyon Z"
+    },
+    "depthTravel": {
+     "label": "Depth Travel"
     }
    }
   },
@@ -3040,6 +3131,9 @@
       "Klasiko",
       "Karaniwan"
      ]
+    },
+    "wideBlend": {
+     "label": "Wide Blend"
     }
    }
   },
@@ -3413,6 +3507,9 @@
     },
     "squeeze": {
      "label": "Squeeze"
+    },
+    "useStopAlpha": {
+     "label": "Gamitin ang Stop Alpha"
     }
    }
   },
@@ -5955,6 +6052,9 @@
     },
     "saturation": {
      "label": "Saturation"
+    },
+    "centerCell": {
+     "label": "Center Cell"
     }
    }
   },
@@ -6576,6 +6676,9 @@
       "Buo",
       "Eksakto"
      ]
+    },
+    "symmetricFeather": {
+     "label": "Symmetric na Feather"
     }
    }
   },
@@ -7487,6 +7590,13 @@
     },
     "starSize": {
      "label": "Laki"
+    },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Blocky"
+     ]
     }
    }
   },
@@ -7613,6 +7723,9 @@
       "Klasiko",
       "Karaniwan"
      ]
+    },
+    "highlightRolloff": {
+     "label": "Highlight Rolloff"
     }
    }
   },
@@ -9089,6 +9202,9 @@
     },
     "zoom": {
      "label": "Crop"
+    },
+    "sampleInset": {
+     "label": "Sampling Inset"
     }
    }
   },

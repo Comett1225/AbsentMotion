@@ -5,6 +5,7 @@ import app.absentmotion.effects.EffectDefinition
 import app.absentmotion.effects.EffectParam
 import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
+import app.absentmotion.model.keyframes
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -33,8 +34,6 @@ class AlightCounterpartsTest {
     private fun XmlNode.value(name: String) = children.single { it.name == "property" && it["name"] == name }["value"]!!
 
     private fun XmlNode.number(name: String) = value(name).toFloat()
-
-    private fun XmlNode.has(name: String) = children.any { it.name == "property" && it["name"] == name }
 
     @Test fun halftoneDotsBecomeTheTwoColorStyleWithOneCellPerAmountAcrossTheScreen() {
         val e = convert("com.alightcreative.effects.halftonedots", f("amount", 60f) + f("angle", 45f) +
@@ -131,15 +130,58 @@ class AlightCounterpartsTest {
         }
     }
 
-    @Test fun bumpMapKeepsLightingSettings() {
+    @Test fun bumpMapImportsAllTextureAndLightingSettings() {
+        val common = """
+            <property name="imgNo" type="int" value="6" />
+            <property name="texNo" type="int" value="3" />
+            <property name="texColor" type="color" value="#ff88aacc" />
+            <property name="mirror" type="bool" value="true" />
+            <property name="texScale" type="float"><kf t="0" v="0" /><kf t="1" v="2.5" /></property>
+            <property name="texAngle" type="float" value="-43" />
+            <property name="texCrop" type="float" value="1.45" />
+            <property name="shadingType" type="int" value="0" />
+            <property name="lightIntensity" type="float" value="1.5" />
+            <property name="shine" type="float" value="0.85" />
+            <property name="spec" type="float" value="37" />
+            <property name="ambient" type="float" value="0.7" />
+            <property name="lightColor" type="color" value="#ff3366cc" />
+            <property name="shineColor" type="color" value="#ffddeeff" />
+            <property name="lightDir" type="vec2" value="-55,145" />
+            <property name="lightDepth" type="float" value="232" />
+            <property name="height" type="float" value="0.325" />
+            <property name="smoothing" type="float" value="1.4" />
+        """
         for (id in listOf("com.alightcreative.effects.bumpmap", "com.alightcreative.effects.bumpmap2")) {
-            val e = convert(id, f("ambient", 0.7f) + f("shine", 0.85f) + """<property name="lightColor" type="color" value="#FF3366CC" />""" + f("height", 0.325f))
-            assertEquals("absent.bumpmap", e["id"])
-            assertEquals(0.7f, e.number("ambient"), 1e-3f)
-            assertEquals(0.85f, e.number("shine"), 1e-3f)
-            assertEquals("#FF3366CC", e.value("light"))
-            assertTrue(!e.has("height"))
+            val legacy = id.endsWith(".bumpmap")
+            val stretch = if (legacy) f("texStretch", 0.25f) else """<property name="texStretch" type="vec2" value="1.25,0.75" />"""
+            val xml = """<scene width="1080" height="1080"><shape id="1" s=".rect"><effect id="$id">$common$stretch</effect></shape></scene>"""
+            val result = migration.migrate(Scene.parse(xml))
+            assertTrue(result.dropped.toString(), result.dropped.isEmpty())
+            val e = effects(result.scene.node).single()
+            assertEquals("absent.bumpmap2", e["id"])
+            val definition = catalog.find("absent.bumpmap2")!!
+            assertEquals(definition.params.map { it.id to it.type }, e.children.map { it["name"] to it["type"] })
+            assertEquals(listOf(5f, 2f, -43f, 1.45f, 0f, 1.5f, 0.85f, 37f, 0.7f, 232f, 0.325f, 1.4f),
+                listOf("texture", "coloring", "textureAngle", "textureCrop", "shadingType", "lightIntensity", "shine", "spec", "ambient", "lightDepth", "height", "smoothing").map { e.number(it) })
+            assertEquals(listOf(1.25f, if (legacy) 1f else 0.75f), e.value("textureStretch").split(',').map(String::toFloat))
+            assertEquals(listOf(-55f, 145f), e.value("lightDirection").split(',').map(String::toFloat))
+            assertEquals(listOf("#ff88aacc", "true", "#ff3366cc", "#ffddeeff"),
+                listOf("textureColor", "mirror", "lightColor", "shineColor").map { e.value(it) })
+            assertEquals(listOf(0f to 0f, 1f to 2.5f), e.children.single { it["name"] == "textureScale" }.keyframes.map { it.t to it.v.toFloat() })
         }
+    }
+
+    @Test fun bumpMapTextureAndColoringIndicesImportTheirSupportedModes() {
+        val id = "com.alightcreative.effects.bumpmap2"
+        val inputTextures = listOf(-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 143)
+        assertEquals(listOf(0f, 7f, 0f, 1f, 2f, 3f, 4f, 5f, 6f, 0f, 0f),
+            inputTextures.map { convert(id, f("imgNo", it.toFloat())).number("texture") })
+        assertEquals(listOf(0f, 1f, 2f, 2f), (0..3).map { convert(id, f("texNo", it.toFloat())).number("coloring") })
+        val animated = convert(id, """<property name="imgNo" type="int"><kf t="0" v="7" /><kf t="1" v="99" /></property>""")
+        assertEquals(listOf(6f, 0f), animated.children.single { it["name"] == "texture" }.keyframes.map { it.v.toFloat() })
+        val saved = convert("absent.bumpmap", f("height", 6f))
+        assertEquals("absent.bumpmap", saved["id"])
+        assertEquals(6f, saved.number("height"), 0f)
     }
 
     @Test fun tilesCropInAlightShrinksThePictureInsideEachTile() {

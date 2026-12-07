@@ -262,8 +262,8 @@ private suspend fun encode(
                 flush()
                 encoder.signalEndOfInputStream()
                 spent[2] = System.nanoTime() - started
-                fun perFrame(ns: Long) = "%.1f".format(java.util.Locale.ROOT, ns / 1e6 / frames.coerceAtLeast(1))
-                Log.i("AMExport", "$frames frames in ${spent[2] / 1_000_000} ms; per frame: ${perFrame(spent[2])} ms, drawing ${perFrame(spent[0] - spent[1])} ms, waiting for copies ${perFrame(spent[1])} ms")
+                fun perFrame(ns: Long) = "%.1f".format(java.util.Locale.ROOT, ns / 1e6 / count.coerceAtLeast(1))
+                Log.i("AMExport", "$count frames in ${spent[2] / 1_000_000} ms; per frame: ${perFrame(spent[2])} ms, drawing ${perFrame(spent[0] - spent[1])} ms, waiting for copies ${perFrame(spent[1])} ms")
             }
             val copies = turn || crop != null || ExportDebug.forceBuffers || (Build.VERSION.SDK_INT < 33 && !openGl()) || !stampsPresentTime()
             var fellBack = false
@@ -278,7 +278,7 @@ private suspend fun encode(
                 if (!fellBack || e is kotlinx.coroutines.CancellationException) throw e
                 throw ExportError(txt(R.string.export_error_codec_busy), e)
             }
-            Log.i("AMExport", "rendering $frames frames at ${width}x$height through ${if (buffers) "encoder buffers" else "the swapchain"}")
+            Log.i("AMExport", "rendering ${sample?.size ?: frames} frames at ${width}x$height through ${if (buffers) "encoder buffers" else "the swapchain"}")
             if (buffers && !turn && crop == null && Build.VERSION.SDK_INT >= 33) {
                 val writer = settingUp { ImageWriter.Builder(input).setMaxImages(2).setHardwareBufferFormat(HardwareBuffer.RGBA_8888)
                     .setUsage(HardwareBuffer.USAGE_GPU_COLOR_OUTPUT or HardwareBuffer.USAGE_GPU_SAMPLED_IMAGE).build() }

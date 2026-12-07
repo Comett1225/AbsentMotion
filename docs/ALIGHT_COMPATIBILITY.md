@@ -221,8 +221,8 @@ Something imports wrong? [Send the project as an Import problem](https://github.
 | Block Dissolve | Block Dissolve | Similar, not identical |
 | Block Noise | Block Noise | Similar, not identical |
 | blocknoise | Block Noise | Similar, not identical |
-| Bump Map | Bump Map | Similar, not identical |
-| bumpmap | Bump Map | Similar, not identical |
+| Bump Map | Bump Map 2 | Similar, not identical |
+| bumpmap | Bump Map 2 | Similar, not identical |
 | checkerdissolve | Block Dissolve | Similar, not identical |
 | Clouds | Clouds | Similar, not identical |
 | clouds | Clouds | Similar, not identical |

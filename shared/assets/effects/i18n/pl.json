@@ -864,6 +864,88 @@
     }
    }
   },
+  "bumpmap2": {
+   "description": "Oświetla warstwę ruchomym błyskiem i wyborem sześciu tekstur powierzchni.",
+   "name": "Mapa wypukłości 2",
+   "params": {
+    "ambient": {
+     "label": "Światło otoczenia"
+    },
+    "coloring": {
+     "label": "Kolorowanie",
+     "options": [
+      "Czarny",
+      "Kolor warstwy",
+      "Kolor tekstury"
+     ]
+    },
+    "height": {
+     "label": "Wysokość"
+    },
+    "lightColor": {
+     "label": "Kolor światła"
+    },
+    "lightDepth": {
+     "label": "Głębokość światła"
+    },
+    "lightDirection": {
+     "label": "Kierunek światła"
+    },
+    "lightIntensity": {
+     "label": "Intensywność światła"
+    },
+    "mirror": {
+     "label": "Lustro"
+    },
+    "shadingType": {
+     "label": "Typ cieniowania",
+     "options": [
+      "Rozproszone",
+      "Rozproszone i odbicie"
+     ]
+    },
+    "shine": {
+     "label": "Połysk"
+    },
+    "shineColor": {
+     "label": "Kolor połysku"
+    },
+    "smoothing": {
+     "label": "Wygładzenie"
+    },
+    "spec": {
+     "label": "Odbicie"
+    },
+    "texture": {
+     "label": "Tekstura",
+     "options": [
+      "Brak",
+      "Splot płótna",
+      "Pomarszczona skóra",
+      "Spękana ziemia",
+      "Szorstki tynk",
+      "Deski drewniane",
+      "Stiuk z panelami",
+      "Jasność warstwy"
+     ]
+    },
+    "textureAngle": {
+     "label": "Kąt tekstury"
+    },
+    "textureColor": {
+     "label": "Kolor tekstury"
+    },
+    "textureCrop": {
+     "label": "Kadrowanie tekstury"
+    },
+    "textureScale": {
+     "label": "Skala tekstury"
+    },
+    "textureStretch": {
+     "label": "Rozciągnięcie tekstury"
+    }
+   }
+  },
   "cartoon": {
    "description": "Spłaszcza kolory do kilku poziomów i rysuje kontury tam, gdzie obraz gwałtownie się zmienia. Siła określa, ile krawędzi dostaje kontur.",
    "name": "Kreskówka",
@@ -1066,6 +1148,9 @@
       "Klasyczny",
       "Standardowy"
      ]
+    },
+    "neutralLuma": {
+     "label": "Neutralna luminancja"
     }
    }
   },
@@ -2378,6 +2463,9 @@
       "Klasyczny",
       "Standardowy"
      ]
+    },
+    "hardEdges": {
+     "label": "Mieszanie twardych krawędzi"
     }
    }
   },
@@ -2958,6 +3046,9 @@
     },
     "alZ": {
      "label": "Pozycja Z"
+    },
+    "depthTravel": {
+     "label": "Przejście głębi"
     }
    }
   },
@@ -3040,6 +3131,9 @@
       "Klasyczny",
       "Standardowy"
      ]
+    },
+    "wideBlend": {
+     "label": "Szerokie mieszanie"
     }
    }
   },
@@ -3413,6 +3507,9 @@
     },
     "squeeze": {
      "label": "Ściśnięcie"
+    },
+    "useStopAlpha": {
+     "label": "Użyj alfy stopów"
     }
    }
   },
@@ -5955,6 +6052,9 @@
     },
     "saturation": {
      "label": "Nasycenie"
+    },
+    "centerCell": {
+     "label": "Środkowa komórka"
     }
    }
   },
@@ -6576,6 +6676,9 @@
       "Całe",
       "Dokładne"
      ]
+    },
+    "symmetricFeather": {
+     "label": "Symetryczne zmiękczenie"
     }
    }
   },
@@ -7487,6 +7590,13 @@
     },
     "starSize": {
      "label": "Rozmiar"
+    },
+    "style": {
+     "label": "Styl",
+     "options": [
+      "Klasyczny",
+      "Blokowy"
+     ]
     }
    }
   },
@@ -7613,6 +7723,9 @@
       "Klasyczny",
       "Standardowy"
      ]
+    },
+    "highlightRolloff": {
+     "label": "Wygaszanie świateł"
     }
    }
   },
@@ -9089,6 +9202,9 @@
     },
     "zoom": {
      "label": "Kadrowanie"
+    },
+    "sampleInset": {
+     "label": "Wcięcie próbkowania"
     }
    }
   },

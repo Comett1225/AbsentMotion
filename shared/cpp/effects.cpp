@@ -849,6 +849,8 @@ const int kDiffuse = 12, kMethods = 23, kExact = 4, kMaxColors = 512;
 
 thread_local Upload tUpload;
 thread_local float tPixel = 1, tOuter = 0, tEffectScale = 1;
+thread_local SkRect tVisible = SkRect::MakeEmpty();
+thread_local bool tNearFrame = false;
 
 sk_sp<SkImage> OnGpu(const sk_sp<SkImage>& image) {
     return image && tUpload ? tUpload(image) : image;
@@ -1213,26 +1215,27 @@ std::string EffectRuntime::load(const std::string& xml) {
             }
             return true;
         };
+        const auto fresh = [&](const char* s) {
+            return s && std::isalpha((unsigned char)*s) && std::strlen(s) <= 32 &&
+                   std::all_of(s, s + std::strlen(s), [](char c) { return std::isalnum((unsigned char)c) || c == '_'; }) &&
+                   !d.images.count(s) && std::find(inputs.begin(), inputs.end(), s) == inputs.end();
+        };
+        for (const auto& c : root->children) {
+            if (c->name != "image") continue;
+            const char* name = c->attr("name");
+            const char* png = c->attr("png");
+            if (!fresh(name) || !png || d.images.size() >= 8) return "shader error: bad image";
+            size_t size = 0;
+            if (SkBase64::Decode(png, std::strlen(png), nullptr, &size) != SkBase64::kNoError) return "shader error: bad image " + std::string(name);
+            sk_sp<SkData> data = SkData::MakeUninitialized(size);
+            if (SkBase64::Decode(png, std::strlen(png), data->writable_data(), &size) != SkBase64::kNoError) return "shader error: bad image " + std::string(name);
+            sk_sp<SkImage> image = SkImages::DeferredFromEncodedData(SkData::MakeSubset(data.get(), 0, size));
+            if (!image || image->width() > 1024 || image->height() > 1024) return "shader error: bad image " + std::string(name);
+            image = image->makeRasterImage();
+            if (!image) return "shader error: bad image " + std::string(name);
+            d.images[name] = std::move(image);
+        }
         if (added) {
-            const auto word = [](const char* s) {
-                return s && std::isalpha((unsigned char)*s) && std::strlen(s) <= 32 && std::all_of(s, s + std::strlen(s), [](char c) { return std::isalnum((unsigned char)c) || c == '_'; });
-            };
-            const auto fresh = [&](const char* s) { return word(s) && !d.images.count(s) && std::find(inputs.begin(), inputs.end(), s) == inputs.end(); };
-            for (const auto& c : root->children) {
-                if (c->name != "image") continue;
-                const char* name = c->attr("name");
-                const char* png = c->attr("png");
-                if (!fresh(name) || !png || d.images.size() >= 8) return "shader error: bad image";
-                size_t size = 0;
-                if (SkBase64::Decode(png, std::strlen(png), nullptr, &size) != SkBase64::kNoError) return "shader error: bad image " + std::string(name);
-                sk_sp<SkData> data = SkData::MakeUninitialized(size);
-                if (SkBase64::Decode(png, std::strlen(png), data->writable_data(), &size) != SkBase64::kNoError) return "shader error: bad image " + std::string(name);
-                sk_sp<SkImage> image = SkImages::DeferredFromEncodedData(SkData::MakeSubset(data.get(), 0, size));
-                if (!image || image->width() > 1024 || image->height() > 1024) return "shader error: bad image " + std::string(name);
-                image = image->makeRasterImage();
-                if (!image) return "shader error: bad image " + std::string(name);
-                d.images[name] = std::move(image);
-            }
             for (const auto& c : root->children) {
                 if (c->name != "pass") continue;
                 Pass p;
@@ -1259,7 +1262,7 @@ std::string EffectRuntime::load(const std::string& xml) {
         const std::string error = compile(sksl, &shader);
         if (!shader) return error;
         if (!shader->findChild("image")) return "shader error: no 'uniform shader image'";
-        if (added && !reads(*shader)) return "shader error: added effects can only read 'uniform shader image'";
+        if ((added || !d.images.empty()) && !reads(*shader)) return "shader error: unknown shader input";
         d.brightPass = shader->findChild("bright") != nullptr;
         d.plainBlur = shader->findChild("blurred") != nullptr;
         d.wide = shader->findChild("wide") != nullptr && shader->findChild("wider") != nullptr;
@@ -1471,13 +1474,14 @@ bool EffectRuntime::turnCorners(const Layer& layer, double timeMs, SkPoint corne
     const SkM44 m = Orientation(layer, timeMs) * (card ? SpinOf(value("axis", 0, 0)) * turn * SpinOf(-value("axis", 0, 0)) : turn);
     const SkPoint center = {area.centerX() + value("position", 0, 0), area.centerY() + value("position", 1, 0)};
     const SkV3 pv = card ? SkV3{value("pivot", 0, 0) / unit, value("pivot", 1, 0) / unit, value("pivotDepth", 0, 0)} : SkV3{0, 0, 0};
+    const float travel = card && value("style", 0, 0) <= 0.5f ? value("depthTravel", 0, 0) * (1.0f - m.rc(2, 2)) : 0.0f;
     SkPoint out[4];
     for (int i = 0; i < 4; i++) {
         SkV4 w = m.map((corners[i].fX - area.centerX()) / (side * 0.5f) - pv.x, (corners[i].fY - area.centerY()) / (side * 0.5f) - pv.y, -depth - pv.z, 0);
         w.x += pv.x;
         w.y += pv.y;
         w.z += pv.z;
-        const float z = w.z + dist;
+        const float z = w.z + dist + travel;
         if (!(z > 0.01f)) return false;
         out[i] = {center.fX + unit * dist * w.x / z, center.fY + unit * dist * w.y / z};
         if (!out[i].isFinite()) return false;
@@ -1539,7 +1543,7 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
                                           const SkRect& drawn, const SkMatrix& placed, sk_sp<SkImageFilter> content,
                                           sk_sp<SkImageFilter> below, int before, int from, const SkRect* window, float sourceInset) const {
     const float t = layer.localTime(timeMs), seconds = (float)((layer.steppedMs(timeMs) - layer.startTime) / 1000.0);
-    const float reach = std::max({(float)scene.width, (float)scene.height, seen.width(), seen.height()});
+    const float reach = tNearFrame ? std::max(seen.width(), seen.height()) : std::max({(float)scene.width, (float)scene.height, seen.width(), seen.height()});
     const SkRect copied = seen.makeOffset(-area.left(), -area.top());
     const SkRect bounds = before >= 0 ? copied.makeOutset(reach, reach) : copied;
     const int lift = liftAt(layer);
@@ -1792,8 +1796,13 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
                         const float feather = 2 * radius * Value(e, defaults, "softness", 0, t, 0);
                         auto eroded = SkImageFilters::Erode(radius, radius, f);
                         inputs.push_back(feather > 0 ? SkImageFilters::Blur(feather, feather, SkTileMode::kDecal, eroded) : eroded);
+                    } else if (edgeLook && Value(e, defaults, "hardEdges", 0, t, 0) >= 1) {
+                        inputs.push_back(SkImageFilters::Empty());
                     } else if (edgeLook) {
-                        const SkRect frame = SkRect::MakeXYWH(-area.left(), -area.top(), (float)scene.width, (float)scene.height);
+                        SkRect frame = SkRect::MakeXYWH(-area.left(), -area.top(), (float)scene.width, (float)scene.height);
+                        const float edgeReach = std::max(Value(e, defaults, "smoothing", 0, t, 5), 0.0f) * 1.5f + 3 * sigma + 8;
+                        const SkRect visible = tVisible.makeOffset(-area.left(), -area.top()).makeOutset(edgeReach, edgeReach);
+                        if (visible.isFinite() && !visible.isEmpty() && !frame.intersect(visible)) frame = SkRect::MakeXYWH(visible.left(), visible.top(), 1, 1);
                         const sk_sp<SkImageFilter> lit = EdgeGlowEdges(Value(e, defaults, "smoothing", 0, t, 5), Value(e, defaults, "threshold", 0, t, 0.7f),
                                                                        Value(e, defaults, "invert", 0, t, 0) > 0.5f, frame, f);
                         inputs.push_back(blurOf(SkImageFilters::Arithmetic(0, 0.5f, 0.5f, 0, true, SkImageFilters::Crop(frame, SkTileMode::kClamp, lit),
@@ -1910,6 +1919,23 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
         SkRect plane = canvas->getLocalClipBounds();
         if (plane.intersect(frame.makeOutset(frame.width() / 2, frame.height() / 2))) frame.join(plane);
     }
+    tVisible = canvas->getLocalClipBounds();
+    tNearFrame = false;
+    if (InsideGroup() && !WorldView() && !layer.projected && tVisible.isFinite() && !tVisible.isEmpty()) {
+        const float margin = std::max(tVisible.width(), tVisible.height());
+        SkRect near = tVisible.makeOutset(margin, margin);
+        if (frame.width() * frame.height() > near.width() * near.height() && near.intersect(frame)) {
+            frame = near;
+            tNearFrame = true;
+        }
+    }
+    const SkRect visibleHere = tVisible;
+    const bool nearHere = tNearFrame;
+    const auto chained = [&](auto&&... args) {
+        tVisible = visibleHere;
+        tNearFrame = nearHere;
+        return this->chain(std::forward<decltype(args)>(args)...);
+    };
     const SkRect bounds = WorldView() ? canvas->getLocalClipBounds() : frame;
     const int lift = liftAt(layer);
     const float t = layer.localTime(timeMs);
@@ -1946,7 +1972,7 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
                 while ((int64_t)std::max(1, (int)std::ceil(at.width() / step)) * std::max(1, (int)std::ceil(at.height() / step)) * depth > 20000) step *= 1.05f;
             }
             const int width = std::max(1, (int)std::ceil(at.width() / step)), height = std::max(1, (int)std::ceil(at.height() / step));
-            sk_sp<SkImageFilter> before = chain(scene, layer, timeMs, at, bounds, local, placed, nullptr, nullptr, k, from);
+            sk_sp<SkImageFilter> before = chained(scene, layer, timeMs, at, bounds, local, placed, nullptr, nullptr, k, from);
             std::vector<uint8_t> pixels;
             const auto capture = [&](SkCanvas* c) {
                 c->scale((float)width / at.width(), (float)height / at.height());
@@ -2000,7 +2026,7 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
         SkPictureRecorder recorder;
         SkCanvas* out = pass ? recorder.beginRecording(bounds) : canvas;
         SkPaint paint;
-        paint.setImageFilter(chain(scene, layer, timeMs, at, bounds, local, placed, nullptr, nullptr, -1, from));
+        paint.setImageFilter(chained(scene, layer, timeMs, at, bounds, local, placed, nullptr, nullptr, -1, from));
         out->saveLayer(&bounds, &paint);
         current(out);
         out->restore();
@@ -2029,7 +2055,7 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
     sk_sp<SkImageFilter> early;
     if (lift > 0) {
         const float margin = std::max({(float)scene.width, (float)scene.height, bounds.width(), bounds.height()});
-        early = this->chain(scene, layer, timeMs, at, bounds, local, placed, record(source, nullptr, margin), nullptr, lift);
+        early = chained(scene, layer, timeMs, at, bounds, local, placed, record(source, nullptr, margin), nullptr, lift);
     }
     const auto shaped = [&](SkCanvas* c) {
         if (!early) return source(c);
@@ -2099,7 +2125,7 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
             std::vector<uint8_t> pixels;
             failed = gw <= 0 || gh <= 0 || (int64_t)gw * gh > 4096 * 4096 || (lift >= 0 && !image && !backdrop);
             if (failed) break;
-            sk_sp<SkImageFilter> before = this->chain(scene, layer, timeMs, at, bounds, local, placed, nullptr, under, k, done + 1);
+            sk_sp<SkImageFilter> before = chained(scene, layer, timeMs, at, bounds, local, placed, nullptr, under, k, done + 1);
             const bool read = grab(gw, gh, [&](SkCanvas* c) {
                 c->scale(1 / cell, 1 / cell);
                 c->translate(-grid.left(), -grid.top());
@@ -2133,7 +2159,7 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
         }
         if (image && !failed) {
             SkPaint paint;
-            paint.setImageFilter(this->chain(scene, layer, timeMs, at, bounds, local, placed, nullptr, under, -1, done + 1));
+            paint.setImageFilter(chained(scene, layer, timeMs, at, bounds, local, placed, nullptr, under, -1, done + 1));
             if (lift >= 0 && punch) hole(canvas);
             if (lift >= 0) paint.setBlendMode(masked ? SkBlendMode::kSrcOver : SkBlendMode::kSrc);
             if (lift >= 0 && masked && spill) paint.setBlender(CopyBlender(punch));

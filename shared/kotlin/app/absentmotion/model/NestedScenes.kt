@@ -122,8 +122,10 @@ internal class LayerTrack(val layer: Layer, val scene: Scene, val parents: List<
     }
 }
 
-@Suppress("UNCHECKED_CAST")
-internal fun Scene.layerTracks(): List<LayerTrack> = node.trackCache as? List<LayerTrack> ?: buildLayerTracks().also { node.trackCache = it }
+internal fun Scene.layerTracks(): List<LayerTrack> {
+    val cache = node.sceneCache()
+    return cache.tracks ?: buildLayerTracks().also { cache.tracks = it }
+}
 
 private fun Scene.buildLayerTracks(): List<LayerTrack> = buildList {
     fun walk(scene: Scene, parents: List<Pair<Layer, Int>>) {

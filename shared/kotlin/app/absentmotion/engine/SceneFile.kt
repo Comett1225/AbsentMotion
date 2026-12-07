@@ -21,8 +21,19 @@ internal class CappedBytes(private val cap: Int) : ByteArrayOutputStream() {
     }
 }
 
-internal fun XmlNode.smallSceneBytes(cap: Int = SceneInMemoryBytes): ByteArray? =
-    try { CappedBytes(cap).also { it.writeUtf8(::writeXml) }.toByteArray() } catch (e: SceneTooBig) { null }
+internal fun XmlNode.smallSceneBytes(cap: Int = SceneInMemoryBytes): ByteArray? {
+    val heap = Runtime.getRuntime()
+    val available = heap.maxMemory() - (heap.totalMemory() - heap.freeMemory())
+    val budget = minOf(cap.toLong(), available / 4).toInt()
+    if (budget <= 0) return null
+    return try {
+        CappedBytes(budget).also { it.writeUtf8(::writeXml) }.toByteArray()
+    } catch (_: SceneTooBig) {
+        null
+    } catch (_: OutOfMemoryError) {
+        null
+    }
+}
 
 internal inline fun <T> XmlNode.withSceneFile(cache: File?, read: (File) -> T): T {
     val file = File.createTempFile("scene-", ".xml", cache)

@@ -30,7 +30,11 @@ value class Scene(val node: XmlNode) {
 
     val layers: List<Layer> get() = node.layerList()
 
-    val media: List<MediaDeclaration> get() = node.mediaCache ?: node.children.filter { it.name == "media" }.map(::MediaDeclaration).also { node.mediaCache = it }
+    val media: List<MediaDeclaration>
+        get() {
+            val cache = node.sceneCache()
+            return cache.media ?: node.children.mapNotNull { if (it.name == "media") MediaDeclaration(it) else null }.also { cache.media = it }
+        }
 
     fun media(uri: String): MediaDeclaration? = media.firstOrNull { it.uri == uri }
     fun isMissing(uri: String): Boolean = media(uri)?.node?.get("missing") == "true"
@@ -402,6 +406,13 @@ data class Layer(val node: XmlNode, val t: Float = 0f, val snap: ClosedFloatingP
         val element = element(ref) ?: return null
         val index = element.stretchAt(snap)
         return if (index < 0) null else Easing.parse(element.keyframes[index].e)
+    }
+
+    fun nearestStretchMiddle(ref: PropRef): Float? {
+        val keys = keyframes(ref)
+        if (keys.size < 2) return null
+        val end = if (t < keys.first().t) 1 else keys.lastIndex
+        return (keys[end - 1].t + keys[end].t) / 2
     }
 
     fun stretchProgress(ref: PropRef): Float? {

@@ -12,11 +12,26 @@ class WipeMigrationTest {
     private val catalog = EffectCatalog.parse { File(pack, it).inputStream() }
     private val migration = EffectMigration.parse(File(pack, "foreign.json").readText(), catalog)
 
-    private fun migrate(id: String, layer: String = """fillType="color"""", media: String = "", vararg props: Pair<String, String>): XmlNode {
+    private fun migrate(id: String, layer: String = """fillType="color"""", media: String = "", vararg props: Pair<String, String>, importer: EffectMigration = migration): XmlNode {
         val effect = """<effect id="com.alightcreative.effects.$id">${props.joinToString("") { (k, v) -> """<property name="$k" value="$v" />""" }}</effect>"""
         val scene = Scene.parse("""<scene title="p" width="1080" height="1080" fps="30" totalTime="1000">$media<shape id="1" startTime="0" endTime="1000" $layer s=".rect">
             $effect<property name="size" type="vec2" value="110,82.5" /></shape></scene>""")
-        return migration.migrate(scene).scene.node.children.single { it.name == "shape" }.children.single { it.name == "effect" }
+        return importer.migrate(scene).scene.node.children.single { it.name == "shape" }.children.single { it.name == "effect" }
+    }
+
+    @Test fun radialWipeReadsThePictureSizeWhenTheDeclarationOmitsIt() {
+        val importer = EffectMigration.parse(File(pack, "foreign.json").readText(), catalog) { uri ->
+            assertEquals("content://pic", uri)
+            1600 to 1200
+        }
+        val picture = migrate(
+            "radialwipe", """fillType="media" fillImage="content://pic" mediaFillMode="fill"""",
+            """<media uri="content://pic" />""", "centerPoint" to "40,-25", "direction" to "2",
+            importer = importer,
+        )
+        assertEquals(0.5f + 40f * 0.1375f / 220, picture.numbers("center")[0], 1e-5f)
+        assertEquals(0.5f - 25f * 0.1375f / 165, picture.numbers("center")[1], 1e-5f)
+        assertEquals("true", picture.children.single { it["name"] == "symmetricFeather" }["value"])
     }
 
     private fun XmlNode.numbers(name: String): List<Float> = children.first { it["name"] == name }["value"]!!.split(',').map { it.trim().toFloat() }

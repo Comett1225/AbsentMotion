@@ -100,10 +100,13 @@ class AlightEffectCoverageTest {
         assertEquals(listOf(10f, 20f), stars.floats("position"))
         assertEquals(30f, stars.floats("depth")[0], 1e-6f)
         assertEquals(31.25f, stars.floats("amount")[0], 1e-5f)
+        assertEquals(1f, stars.floats("style")[0], 0f)
         val older = migrate("""<effect id="com.alightcreative.effects.simplestars"><property name="starParallax" type="vec2" value="40.000000,-25.000000" /><property name="starDepth" type="float" value="249.75" /></effect>""")
         assertEquals("absent.simplestarfield", older["id"])
         assertEquals(listOf(40f, -25f), older.floats("position"))
         assertEquals(249.75f, older.floats("depth")[0], 1e-4f)
+        assertTrue(older.children.none { it["name"] == "style" })
+        assertEquals(0f, catalog.find("absent.simplestarfield")!!.params.single { it.id == "style" }.missingDefault.toFloat(), 0f)
     }
 
     @Test fun warpBlurImportsEverySetting() {

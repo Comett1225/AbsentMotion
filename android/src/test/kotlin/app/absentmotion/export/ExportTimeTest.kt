@@ -77,11 +77,9 @@ class ExportTimeTest {
     }
 
     @Test fun smoothedFramesAreSampledWhenTheDrawingTimeIsMeasured() {
-        assertEquals(listOf(0, 0, 100, 200), drawSamples(300, FrameInterpolation.Off))
-        assertEquals(listOf(0, 1, 100, 101, 200, 201), drawSamples(300, FrameInterpolation.Ai))
-        assertEquals(listOf(0, 0, 0, 0), drawSamples(1, FrameInterpolation.Off))
-        assertEquals(listOf(0, 0, 0, 0, 0, 0), drawSamples(1, FrameInterpolation.Flow))
-        assertEquals(63.0, drawingMs(listOf(400.0, 14.0, 63.0, 66.0), FrameInterpolation.Off), 0.0)
+        assertEquals(listOf(0, 1, 100, 101, 200, 201), drawSamples(300))
+        assertEquals(listOf(0, 0, 0, 0, 0, 0), drawSamples(1))
+        assertEquals(63.0, drawingMs(listOf(400.0, 14.0, 300.0, 63.0, 280.0, 66.0), FrameInterpolation.Off), 0.0)
         assertEquals(57.75, drawingMs(listOf(400.0, 40.0, 70.0, 45.0, 66.0, 50.0), FrameInterpolation.Flow), 1e-9)
     }
 

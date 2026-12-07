@@ -1,0 +1,233 @@
+{
+ "id": "bumpmap2",
+ "name": "Bump Map 2",
+ "category": "color",
+ "since": "5.5.4",
+ "description": "Lights the layer with a movable highlight and a choice of six surface textures.",
+ "params": [
+  {
+   "id": "texture",
+   "label": "Texture",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    "None",
+    "Canvas Weave",
+    "Crumpled Leather",
+    "Cracked Earth",
+    "Rough Plaster",
+    "Wood Planks",
+    "Paneled Stucco",
+    "Layer Brightness"
+   ]
+  },
+  {
+   "id": "textureScale",
+   "label": "Texture Scale",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 20,
+   "step": 0.01,
+   "section": "texture",
+   "slider": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "textureStretch",
+   "label": "Texture Stretch",
+   "type": "point",
+   "default": [
+    1,
+    1
+   ],
+   "min": 0.01,
+   "max": 20,
+   "step": 0.01,
+   "section": "texture"
+  },
+  {
+   "id": "textureAngle",
+   "label": "Texture Angle",
+   "type": "angle",
+   "default": 0,
+   "min": -3600,
+   "max": 3600,
+   "step": 0.5,
+   "section": "texture"
+  },
+  {
+   "id": "textureCrop",
+   "label": "Texture Crop",
+   "type": "float",
+   "default": 1,
+   "min": 0.01,
+   "max": 20,
+   "step": 0.01,
+   "section": "texture",
+   "slider": [
+    0.1,
+    4
+   ]
+  },
+  {
+   "id": "mirror",
+   "label": "Mirror",
+   "type": "switch",
+   "default": false,
+   "section": "texture"
+  },
+  {
+   "id": "coloring",
+   "label": "Coloring",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    "Black",
+    "Layer Color",
+    "Texture Color"
+   ]
+  },
+  {
+   "id": "textureColor",
+   "label": "Texture Color",
+   "type": "color",
+   "default": "#ff88ccee",
+   "when": {
+    "coloring": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "shadingType",
+   "label": "Shading Type",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    "Diffuse",
+    "Diffuse and Specular"
+   ]
+  },
+  {
+   "id": "lightIntensity",
+   "label": "Light Intensity",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 4,
+   "step": 0.01,
+   "slider": true
+  },
+  {
+   "id": "shine",
+   "label": "Shine",
+   "type": "float",
+   "default": 0.8,
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "slider": true
+  },
+  {
+   "id": "spec",
+   "label": "Specular",
+   "type": "float",
+   "default": 30,
+   "min": 0.01,
+   "max": 250,
+   "step": 0.5,
+   "slider": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "ambient",
+   "label": "Ambient",
+   "type": "float",
+   "default": 0.6,
+   "min": 0,
+   "max": 2,
+   "step": 0.001,
+   "slider": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "lightColor",
+   "label": "Light Color",
+   "type": "color",
+   "default": "#ffffffff"
+  },
+  {
+   "id": "shineColor",
+   "label": "Shine Color",
+   "type": "color",
+   "default": "#ffffffff"
+  },
+  {
+   "id": "lightDirection",
+   "label": "Light Direction",
+   "type": "point",
+   "default": [
+    75,
+    -75
+   ],
+   "min": -4000,
+   "max": 4000,
+   "step": 1
+  },
+  {
+   "id": "lightDepth",
+   "label": "Light Depth",
+   "type": "float",
+   "default": 600,
+   "min": 0,
+   "max": 4000,
+   "step": 1,
+   "slider": [
+    0,
+    1600
+   ]
+  },
+  {
+   "id": "height",
+   "label": "Height",
+   "type": "float",
+   "default": 0.1,
+   "min": -2,
+   "max": 2,
+   "step": 0.001,
+   "slider": [
+    -0.3,
+    0.5
+   ]
+  },
+  {
+   "id": "smoothing",
+   "label": "Smoothing",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 20,
+   "step": 0.01,
+   "slider": [
+    0,
+    8
+   ]
+  }
+ ],
+ "images": {
+  "canvasMap": "bumpmap2-canvas.png",
+  "leatherMap": "bumpmap2-leather.png",
+  "earthMap": "bumpmap2-earth.png",
+  "plasterMap": "bumpmap2-plaster.png",
+  "woodMap": "bumpmap2-wood.png",
+  "stuccoMap": "bumpmap2-stucco.png"
+ },
+ "sksl": "uniform shader image;\nuniform shader canvasMap;\nuniform shader leatherMap;\nuniform shader earthMap;\nuniform shader plasterMap;\nuniform shader woodMap;\nuniform shader stuccoMap;\nuniform float2 size;\nuniform float time;\nuniform float4 screen;\nuniform float pixel;\nuniform float texture;\nuniform float coloring;\nlayout(color) uniform half4 textureColor;\nuniform float mirror;\nuniform float textureScale;\nuniform float2 textureStretch;\nuniform float textureAngle;\nuniform float textureCrop;\nuniform float shadingType;\nuniform float lightIntensity;\nuniform float shine;\nuniform float spec;\nuniform float ambient;\nlayout(color) uniform half4 lightColor;\nlayout(color) uniform half4 shineColor;\nuniform float2 lightDirection;\nuniform float lightDepth;\nuniform float height;\nuniform float smoothing;\n\nfloat surface(float2 uv) {\n    if (mirror > 0.5) uv = 1.0 - abs(1.0 - mod(uv, 2.0));\n    if (texture < 1.5) return canvasMap.eval(uv).r;\n    if (texture < 2.5) return leatherMap.eval(uv).r;\n    if (texture < 3.5) return earthMap.eval(uv).r;\n    if (texture < 4.5) return plasterMap.eval(uv).r;\n    if (texture < 5.5) return woodMap.eval(uv).r;\n    return stuccoMap.eval(uv).r;\n}\n\nfloat imageHeight(float2 point, float center) {\n    half4 color = image.eval(point);\n    return color.a > 0.0 ? dot(float3(unpremul(color).rgb), float3(0.2126, 0.7152, 0.0722)) : center;\n}\n\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    if (src.a <= 0.0) return src;\n    float span = max(min(screen.z, screen.w), 1.0);\n    float2 position = (coord - screen.xy - 0.5 * screen.zw) / span;\n    float3 normal = float3(0.0, 0.0, 1.0);\n    if (texture >= 0.5 && texture < 6.5 && textureScale > 0.0 && height != 0.0) {\n        float a = radians(textureAngle);\n        float c = cos(a), s = sin(a);\n        float2x2 rotation = float2x2(c, -s, s, c);\n        float2 stretch = max(abs(textureStretch), float2(0.01));\n        float repeats = max(textureCrop, 0.01) / max(textureScale, 0.01);\n        float2 uv = (rotation * position) * repeats / stretch + 0.5;\n        float footprint = (1024.0 * pixel * repeats) / (span * min(stretch.x, stretch.y));\n        float radius = clamp(max(0.75 + smoothing * 0.75, footprint * 0.5), 0.75, 16.0);\n        float2 tap = float2(radius / 1024.0, 0.0);\n        float dx = surface(uv + tap.xy) - surface(uv - tap.xy);\n        float dy = surface(uv + tap.yx) - surface(uv - tap.yx);\n        float2 slope = (float2(dx, dy) / stretch) * rotation;\n        normal = normalize(float3(-slope * (height * 18.0 / radius), 1.0));\n    }\n    if (texture > 6.5 && height != 0.0) {\n        float radius = max(smoothing, 0.5);\n        float2 tap = float2(radius, 0.0);\n        float center = dot(float3(unpremul(src).rgb), float3(0.2126, 0.7152, 0.0722));\n        float dx = imageHeight(coord + tap.xy, center) - imageHeight(coord - tap.xy, center);\n        float dy = imageHeight(coord + tap.yx, center) - imageHeight(coord - tap.yx, center);\n        normal = normalize(float3(-float2(dx, dy) * (14.0 * height / radius), 1.0));\n    }\n    float3 light = normalize(float3(lightDirection * 0.0005 - position, max(lightDepth * 0.00198, 0.0001)));\n    float diffuse = max(dot(normal, light), 0.0);\n    float intensity = max(lightIntensity, 0.0);\n    float glint = max(reflect(-light, normal).z, 0.0);\n    float highlight = shadingType < 0.5 ? 0.0 : clamp(pow(glint, max(spec, 0.01)) * shine * 0.99 * intensity * float(shineColor.a), 0.0, 1.0);\n    float3 base = coloring < 0.5 ? float3(0.0) : coloring < 1.5 ? float3(src.rgb) / float(src.a) : float3(textureColor.rgb);\n    float3 lit = base * (ambient + 0.3 * diffuse * intensity * float3(lightColor.rgb) * float(lightColor.a));\n    lit = mix(lit, float3(shineColor.rgb), highlight);\n    return half4(half3(clamp(lit, 0.0, 1.0)) * src.a, src.a);\n}\n"
+}

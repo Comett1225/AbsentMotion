@@ -19,6 +19,35 @@ enum class FontSource { All, Imported, App, Device, Google }
 
 class FontResults(val local: List<FontEntry>, val google: List<GoogleFamily>)
 
+private val StyleWeights = mapOf(
+    "thin" to 100, "hairline" to 100, "extralight" to 200, "ultralight" to 200, "light" to 300, "regular" to 400, "normal" to 400,
+    "book" to 400, "medium" to 500, "semibold" to 600, "demibold" to 600, "bold" to 700, "extrabold" to 800, "ultrabold" to 800,
+    "black" to 900, "heavy" to 900,
+)
+
+fun googleFontFor(fileName: String, families: List<GoogleFamily>): FontName? {
+    val words = fileName.substringAfterLast('/').substringBeforeLast('.').replace(Regex("(?<=[a-z])(?=[A-Z])"), " ")
+        .split(Regex("[^A-Za-z0-9]+")).filter { it.isNotEmpty() }.map { it.lowercase() }.toMutableList()
+    var weight = 400
+    var italic = false
+    while (words.size > 1) {
+        val last = words.last()
+        val pair = words[words.size - 2] + last
+        when {
+            last == "italic" || last == "oblique" -> italic = true
+            pair in StyleWeights -> { weight = StyleWeights.getValue(pair); words.removeAt(words.size - 1) }
+            pair == "variablefont" -> words.removeAt(words.size - 1)
+            last in StyleWeights -> weight = StyleWeights.getValue(last)
+            last in setOf("variablefont", "wght", "vf", "static") -> Unit
+            else -> break
+        }
+        words.removeAt(words.size - 1)
+    }
+    val key = GoogleFonts.key(words.joinToString(""))
+    if (key.isEmpty()) return null
+    return families.firstOrNull { GoogleFonts.key(it.family) == key }?.let { it.nearest(weight, italic) ?: it.regular }
+}
+
 object GoogleFonts {
     const val MAX_AGE = 7L * 24 * 60 * 60 * 1000
     const val URL = "https://fonts.google.com/metadata/fonts"

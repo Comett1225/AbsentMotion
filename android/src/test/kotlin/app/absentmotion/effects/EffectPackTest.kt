@@ -1,11 +1,14 @@
 package app.absentmotion.effects
 
 import org.json.JSONArray
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
+import java.util.Base64
+import javax.imageio.ImageIO
 
 class EffectPackTest {
     private val pack = File("../shared/assets/effects")
@@ -47,6 +50,7 @@ class EffectPackTest {
                 (if ("layer" in uniforms) mapOf("layer" to ("float2" to false)) else emptyMap()) +
                 listOf("toLayer", "fromLayer", "orient").filter { it in uniforms }.associateWith { "float3x3" to false } +
                 listOf("palette", "thresholds", "glyphs").filter { it in uniforms }.associateWith { "shader" to false } +
+                effect.images.keys.associateWith { "shader" to false } +
                 listOf("glyphCount", "glyphColumns").filter { it in uniforms }.associateWith { "float" to false } +
                 (if ("glyphCell" in uniforms) mapOf("glyphCell" to ("float2" to false)) else emptyMap()) +
                 listOf("paletteSize", "paletteSpread").filter { it in uniforms }.associateWith { "float" to false } +
@@ -60,6 +64,28 @@ class EffectPackTest {
             assertTrue(effect.key, Regex("""half4\s+main\s*\(\s*float2\s+\w+\s*\)""").containsMatchIn(effect.sksl))
             assertTrue("${effect.key} declares 'pos', the name the GPU backend gives main's argument",
                 !Regex("""\b(float2|half2|float|half)\s+pos\b""").containsMatchIn(effect.sksl))
+        }
+    }
+
+    @Test fun bumpMap2UsesBundledGrayscaleTexturesAndAlightDefaults() {
+        val effect = catalog.find("absent.bumpmap2")!!
+        assertEquals(listOf("None", "Canvas Weave", "Crumpled Leather", "Cracked Earth", "Rough Plaster", "Wood Planks", "Paneled Stucco", "Layer Brightness"),
+            effect.params.single { it.id == "texture" }.options)
+        assertEquals(listOf("Black", "Layer Color", "Texture Color"), effect.params.single { it.id == "coloring" }.options)
+        assertEquals(listOf("1.000000", "1.000000", "1.000000,1.000000", "0.000000", "1.000000", "false", "1.000000",
+            "#ff88ccee", "1.000000", "1.000000", "0.800000", "30.000000", "0.600000", "#ffffffff", "#ffffffff",
+            "75.000000,-75.000000", "600.000000", "0.100000", "1.000000"), effect.params.map { it.default })
+        val images = JSONObject(File(pack, "bumpmap2.json").readText()).getJSONObject("images")
+        assertEquals(setOf("canvasMap", "leatherMap", "earthMap", "plasterMap", "woodMap", "stuccoMap"), effect.images.keys)
+        val runtime = effect.runtimeXml()
+        for ((name, encoded) in effect.images) {
+            val bytes = Base64.getDecoder().decode(encoded)
+            assertTrue(bytes.contentEquals(File(pack, images.getString(name)).readBytes()))
+            val png = ImageIO.read(bytes.inputStream())
+            assertEquals(1024, png.width)
+            assertEquals(1024, png.height)
+            assertEquals(1, png.raster.numBands)
+            assertTrue(runtime.contains(encoded))
         }
     }
 

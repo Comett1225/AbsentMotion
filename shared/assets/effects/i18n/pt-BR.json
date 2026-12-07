@@ -864,6 +864,88 @@
     }
    }
   },
+  "bumpmap2": {
+   "description": "Ilumina a camada com um realce móvel e uma escolha de seis texturas de superfície.",
+   "name": "Mapa de relevo 2",
+   "params": {
+    "ambient": {
+     "label": "Ambiente"
+    },
+    "coloring": {
+     "label": "Coloração",
+     "options": [
+      "Preto",
+      "Cor da camada",
+      "Cor da textura"
+     ]
+    },
+    "height": {
+     "label": "Altura"
+    },
+    "lightColor": {
+     "label": "Cor da luz"
+    },
+    "lightDepth": {
+     "label": "Profundidade da luz"
+    },
+    "lightDirection": {
+     "label": "Direção da luz"
+    },
+    "lightIntensity": {
+     "label": "Intensidade da luz"
+    },
+    "mirror": {
+     "label": "Espelho"
+    },
+    "shadingType": {
+     "label": "Tipo de sombreamento",
+     "options": [
+      "Difuso",
+      "Difuso e especular"
+     ]
+    },
+    "shine": {
+     "label": "Brilho"
+    },
+    "shineColor": {
+     "label": "Cor do brilho"
+    },
+    "smoothing": {
+     "label": "Suavização"
+    },
+    "spec": {
+     "label": "Especular"
+    },
+    "texture": {
+     "label": "Textura",
+     "options": [
+      "Nenhuma",
+      "Trama de tela",
+      "Couro amassado",
+      "Terra rachada",
+      "Reboco rústico",
+      "Tábuas de madeira",
+      "Estuque com painéis",
+      "Brilho da camada"
+     ]
+    },
+    "textureAngle": {
+     "label": "Ângulo da textura"
+    },
+    "textureColor": {
+     "label": "Cor da textura"
+    },
+    "textureCrop": {
+     "label": "Recorte da textura"
+    },
+    "textureScale": {
+     "label": "Escala da textura"
+    },
+    "textureStretch": {
+     "label": "Esticamento da textura"
+    }
+   }
+  },
   "cartoon": {
    "description": "Achata as cores em poucas faixas e desenha contornos onde a imagem muda bruscamente. Intensidade define quantas bordas recebem contorno.",
    "name": "Desenho animado",
@@ -1066,6 +1148,9 @@
       "Clássico",
       "Padrão"
      ]
+    },
+    "neutralLuma": {
+     "label": "Luminância neutra"
     }
    }
   },
@@ -2378,6 +2463,9 @@
       "Clássico",
       "Padrão"
      ]
+    },
+    "hardEdges": {
+     "label": "Mescla de bordas duras"
     }
    }
   },
@@ -2958,6 +3046,9 @@
     },
     "alZ": {
      "label": "Posição Z"
+    },
+    "depthTravel": {
+     "label": "Trajeto de profundidade"
     }
    }
   },
@@ -3040,6 +3131,9 @@
       "Clássico",
       "Padrão"
      ]
+    },
+    "wideBlend": {
+     "label": "Mesclagem ampla"
     }
    }
   },
@@ -3413,6 +3507,9 @@
     },
     "squeeze": {
      "label": "Compressão"
+    },
+    "useStopAlpha": {
+     "label": "Usar alfa de paradas"
     }
    }
   },
@@ -5955,6 +6052,9 @@
     },
     "saturation": {
      "label": "Saturação"
+    },
+    "centerCell": {
+     "label": "Célula central"
     }
    }
   },
@@ -6576,6 +6676,9 @@
       "Inteiras",
       "Exatas"
      ]
+    },
+    "symmetricFeather": {
+     "label": "Suavização simétrica das bordas"
     }
    }
   },
@@ -7487,6 +7590,13 @@
     },
     "starSize": {
      "label": "Tamanho"
+    },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Clássico",
+      "Blocos"
+     ]
     }
    }
   },
@@ -7613,6 +7723,9 @@
       "Clássico",
       "Padrão"
      ]
+    },
+    "highlightRolloff": {
+     "label": "Queda dos realces"
     }
    }
   },
@@ -9089,6 +9202,9 @@
     },
     "zoom": {
      "label": "Corte"
+    },
+    "sampleInset": {
+     "label": "Recuo de amostragem"
     }
    }
   },

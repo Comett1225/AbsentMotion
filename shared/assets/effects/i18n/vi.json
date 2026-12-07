@@ -864,6 +864,88 @@
     }
    }
   },
+  "bumpmap2": {
+   "description": "Chiếu sáng lớp với điểm sáng di chuyển được và chọn một trong sáu kết cấu bề mặt.",
+   "name": "Bản đồ lồi 2",
+   "params": {
+    "ambient": {
+     "label": "Ánh sáng môi trường"
+    },
+    "coloring": {
+     "label": "Tô màu",
+     "options": [
+      "Đen",
+      "Màu lớp",
+      "Màu kết cấu"
+     ]
+    },
+    "height": {
+     "label": "Chiều cao"
+    },
+    "lightColor": {
+     "label": "Màu ánh sáng"
+    },
+    "lightDepth": {
+     "label": "Độ sâu sáng"
+    },
+    "lightDirection": {
+     "label": "Hướng sáng"
+    },
+    "lightIntensity": {
+     "label": "Cường độ sáng"
+    },
+    "mirror": {
+     "label": "Gương"
+    },
+    "shadingType": {
+     "label": "Kiểu đổ bóng",
+     "options": [
+      "Khuếch tán",
+      "Khuếch tán và phản chiếu"
+     ]
+    },
+    "shine": {
+     "label": "Độ bóng"
+    },
+    "shineColor": {
+     "label": "Màu độ bóng"
+    },
+    "smoothing": {
+     "label": "Làm mịn"
+    },
+    "spec": {
+     "label": "Phản chiếu"
+    },
+    "texture": {
+     "label": "Kết cấu",
+     "options": [
+      "Không",
+      "Vân vải canvas",
+      "Da nhăn",
+      "Đất nứt nẻ",
+      "Vữa thô",
+      "Ván gỗ",
+      "Stucco có ô",
+      "Độ sáng lớp"
+     ]
+    },
+    "textureAngle": {
+     "label": "Góc kết cấu"
+    },
+    "textureColor": {
+     "label": "Màu kết cấu"
+    },
+    "textureCrop": {
+     "label": "Cắt kết cấu"
+    },
+    "textureScale": {
+     "label": "Tỷ lệ kết cấu"
+    },
+    "textureStretch": {
+     "label": "Kéo giãn kết cấu"
+    }
+   }
+  },
   "cartoon": {
    "description": "Gộp màu thành vài dải và vẽ đường viền ở nơi hình ảnh thay đổi đột ngột. Cường độ quyết định bao nhiêu cạnh có đường viền.",
    "name": "Hoạt hình",
@@ -1066,6 +1148,9 @@
       "Cổ điển",
       "Tiêu chuẩn"
      ]
+    },
+    "neutralLuma": {
+     "label": "Độ sáng trung tính"
     }
    }
   },
@@ -2378,6 +2463,9 @@
       "Cổ điển",
       "Tiêu chuẩn"
      ]
+    },
+    "hardEdges": {
+     "label": "Trộn cạnh cứng"
     }
    }
   },
@@ -2958,6 +3046,9 @@
     },
     "alZ": {
      "label": "Vị trí Z"
+    },
+    "depthTravel": {
+     "label": "Di chuyển chiều sâu"
     }
    }
   },
@@ -3040,6 +3131,9 @@
       "Cổ điển",
       "Tiêu chuẩn"
      ]
+    },
+    "wideBlend": {
+     "label": "Hòa trộn rộng"
     }
    }
   },
@@ -3413,6 +3507,9 @@
     },
     "squeeze": {
      "label": "Siết"
+    },
+    "useStopAlpha": {
+     "label": "Dùng alpha điểm dừng"
     }
    }
   },
@@ -5955,6 +6052,9 @@
     },
     "saturation": {
      "label": "Độ bão hòa"
+    },
+    "centerCell": {
+     "label": "Ô trung tâm"
     }
    }
   },
@@ -6576,6 +6676,9 @@
       "Nguyên vẹn",
       "Chính xác"
      ]
+    },
+    "symmetricFeather": {
+     "label": "Làm mềm viền đối xứng"
     }
    }
   },
@@ -7487,6 +7590,13 @@
     },
     "starSize": {
      "label": "Kích thước"
+    },
+    "style": {
+     "label": "Kiểu",
+     "options": [
+      "Cổ điển",
+      "Khối"
+     ]
     }
    }
   },
@@ -7613,6 +7723,9 @@
       "Cổ điển",
       "Tiêu chuẩn"
      ]
+    },
+    "highlightRolloff": {
+     "label": "Suy giảm vùng sáng"
     }
    }
   },
@@ -9089,6 +9202,9 @@
     },
     "zoom": {
      "label": "Xén"
+    },
+    "sampleInset": {
+     "label": "Lề lấy mẫu"
     }
    }
   },

@@ -864,6 +864,88 @@
     }
    }
   },
+  "bumpmap2": {
+   "description": "用可移动的高光照亮图层，并可从六种表面纹理中选择。",
+   "name": "凹凸贴图 2",
+   "params": {
+    "ambient": {
+     "label": "环境光"
+    },
+    "coloring": {
+     "label": "着色",
+     "options": [
+      "黑色",
+      "图层颜色",
+      "纹理颜色"
+     ]
+    },
+    "height": {
+     "label": "高度"
+    },
+    "lightColor": {
+     "label": "光照颜色"
+    },
+    "lightDepth": {
+     "label": "光照深度"
+    },
+    "lightDirection": {
+     "label": "光照方向"
+    },
+    "lightIntensity": {
+     "label": "光照强度"
+    },
+    "mirror": {
+     "label": "镜像"
+    },
+    "shadingType": {
+     "label": "着色类型",
+     "options": [
+      "漫反射",
+      "漫反射和镜面反射"
+     ]
+    },
+    "shine": {
+     "label": "光泽"
+    },
+    "shineColor": {
+     "label": "光泽颜色"
+    },
+    "smoothing": {
+     "label": "平滑"
+    },
+    "spec": {
+     "label": "镜面"
+    },
+    "texture": {
+     "label": "纹理",
+     "options": [
+      "无",
+      "帆布纹理",
+      "皱褶皮革",
+      "龟裂大地",
+      "粗糙灰泥",
+      "木板",
+      "嵌板灰泥",
+      "图层亮度"
+     ]
+    },
+    "textureAngle": {
+     "label": "纹理角度"
+    },
+    "textureColor": {
+     "label": "纹理颜色"
+    },
+    "textureCrop": {
+     "label": "纹理裁剪"
+    },
+    "textureScale": {
+     "label": "纹理缩放"
+    },
+    "textureStretch": {
+     "label": "纹理拉伸"
+    }
+   }
+  },
   "cartoon": {
    "description": "把颜色压成少数几档，并在画面急剧变化处描出轮廓。强度决定有多少边缘会被描上轮廓。",
    "name": "卡通",
@@ -1066,6 +1148,9 @@
       "经典",
       "标准"
      ]
+    },
+    "neutralLuma": {
+     "label": "中性亮度"
     }
    }
   },
@@ -2378,6 +2463,9 @@
       "经典",
       "标准"
      ]
+    },
+    "hardEdges": {
+     "label": "硬边混合"
     }
    }
   },
@@ -2958,6 +3046,9 @@
     },
     "alZ": {
      "label": "位置 Z"
+    },
+    "depthTravel": {
+     "label": "深度位移"
     }
    }
   },
@@ -3040,6 +3131,9 @@
       "经典",
       "标准"
      ]
+    },
+    "wideBlend": {
+     "label": "宽混合"
     }
    }
   },
@@ -3413,6 +3507,9 @@
     },
     "squeeze": {
      "label": "挤压"
+    },
+    "useStopAlpha": {
+     "label": "使用停止点透明度"
     }
    }
   },
@@ -5955,6 +6052,9 @@
     },
     "saturation": {
      "label": "饱和度"
+    },
+    "centerCell": {
+     "label": "中心格"
     }
    }
   },
@@ -6576,6 +6676,9 @@
       "完整",
       "精确"
      ]
+    },
+    "symmetricFeather": {
+     "label": "对称羽化"
     }
    }
   },
@@ -7487,6 +7590,13 @@
     },
     "starSize": {
      "label": "大小"
+    },
+    "style": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "方块"
+     ]
     }
    }
   },
@@ -7613,6 +7723,9 @@
       "经典",
       "标准"
      ]
+    },
+    "highlightRolloff": {
+     "label": "高光衰减"
     }
    }
   },
@@ -9089,6 +9202,9 @@
     },
     "zoom": {
      "label": "裁剪"
+    },
+    "sampleInset": {
+     "label": "采样内缩"
     }
    }
   },

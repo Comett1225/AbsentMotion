@@ -261,6 +261,14 @@ fun EditorState.setEasing(easing: Easing, key: Any? = null) {
     editKeyValue(key) { it.withEasing(ref, curve) }
 }
 
+fun EditorState.openEasing(layer: Layer, ref: PropRef, elsewhere: Int? = null) {
+    if (layer.easing(ref) != null) { easingOpen = true; return }
+    val middle = layer.nearestStretchMiddle(ref)
+    if (middle == null || ref == SpeedRef) { hintEasing(layer.keyframes(ref).size, elsewhere); return }
+    frame = scene.frameAt(layer.timeOf(middle))
+    easingOpen = true
+}
+
 fun EditorState.gotoStretch(direction: Int) {
     val target = stretchFrame(direction) ?: return
     frame = target

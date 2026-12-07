@@ -74,3 +74,27 @@ class ThemeFollowTest {
         assertEquals(Palette.AbsentMotion, Am.palette)
     }
 }
+
+@OptIn(ExperimentalTestApi::class)
+class ThemeChosenDarkTest {
+    @org.junit.After fun restore() {
+        System.setProperty("am.systemDark", "false")
+        Am.palette = Palette.AbsentMotion
+    }
+
+    @Test fun darkChosenInSettingsAppliesNowAndAfterARestartWhateverTheDeviceSays() = runComposeUiTest {
+        System.setProperty("am.data", File("build/theme-dark-data").also { it.deleteRecursively(); it.mkdirs() }.absolutePath)
+        System.setProperty("am.systemDark", "false")
+        val desk = DeskAppState()
+        val settings = desk.settings
+        setContent { ThemeFadeHost { FollowSystemTheme(settings) } }
+        waitForIdle()
+        app.absentmotion.ui.theme.ThemeFade.change { settings.theme = "Dark" }
+        mainClock.advanceTimeBy(2000)
+        waitForIdle()
+        assertEquals(Palette.Dark, Am.palette)
+        Am.palette = Palette.AbsentMotion
+        assertEquals("Dark", app.absentmotion.library.AppSettings(desk.context).theme)
+        assertEquals(Palette.Dark, Am.palette)
+    }
+}

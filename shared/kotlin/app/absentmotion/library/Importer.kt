@@ -104,6 +104,7 @@ class Importer(
     private val exists: (String) -> Boolean = { true },
     private val canRun: (String) -> Boolean = { true },
     private val hasFont: (String) -> Boolean = { true },
+    private val googleFont: (String) -> String? = { null },
     private val relink: (Scene) -> Scene = { it },
     private val migration: EffectMigration? = null,
     private val access: MediaAccess = MediaAccess.Unlimited,
@@ -332,6 +333,8 @@ class Importer(
             var scene = relink(Scene(target.mapMediaUris { moved[it] ?: access.imported(it) }.withUniqueLayerIds()))
             val migrated = migration?.migrate(scene)
             if (migrated != null) scene = migrated.scene
+            val swaps = fontsOf(scene.node).filterNot(hasFont).mapNotNull { font -> googleFont(font)?.let { font to it } }.toMap()
+            if (swaps.isNotEmpty()) scene = Scene(scene.node.mapFonts(swaps))
             if (scene.title.isBlank()) scene = scene.withTitle(AppText.get(R.string.library_imported_project))
             val missing = scene.node.mediaUris().filterNot { access.allows(it) && exists(it) }
             for (uri in missing) scene = scene.withMedia(MediaDeclaration(XmlNode("media", mapOf("uri" to uri))))
@@ -494,6 +497,7 @@ class Importer(
                 exists = { uri -> runCatching { context.contentResolver.openAssetFileDescriptor(Uri.parse(uri), "r")?.use { true } }.getOrNull() == true },
                 canRun = { catalog.find(it) != null || it.endsWith(".textspacing") },
                 hasFont = { fonts.localFile(it) != null },
+                googleFont = { font -> app.absentmotion.fonts.googleFontFor(FontName.parse(font).family, kotlinx.coroutines.runBlocking { fonts.googleFonts() })?.xml },
                 relink = { MediaRelink.relink(context, it) },
                 migration = EffectMigration.read(context, catalog),
                 fonts = File(context.filesDir, "fonts/imported"),

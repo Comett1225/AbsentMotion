@@ -234,6 +234,7 @@ public:
     void trim() override;
     void syncPipelines();
     void flushPartial();
+    int fPartialFlushes = 0;
     bool layerQuad(int64_t layerId, double timeMs, float xy[8]) override;
     bool propertyNumbers(int64_t layerId, int effect, const std::string& name, double timeMs, float values[3]) override;
     bool layerMatrix(int64_t layerId, double timeMs, float m[18]) override;
@@ -1425,10 +1426,16 @@ void EngineImpl::releaseBuffers() {
 }
 
 void EngineImpl::flushPartial() {
-    if (!fGraphite || fGpuFailed) return;
+    if (fGpuFailed) return;
+    const bool wait = ++fPartialFlushes % 4 == 0;
+    if (fGanesh) {
+        if (wait) fGanesh->flushAndSubmit(GrSyncCpu::kYes);
+        return;
+    }
+    if (!fGraphite) return;
     std::unique_ptr<skgpu::graphite::Recording> recording = fRecorder->snap();
     if (!recording) return;
-    if (!fGraphite->insertRecording({recording.get()}) || !fGraphite->submit(skgpu::graphite::SyncToCpu::kNo)) {
+    if (!fGraphite->insertRecording({recording.get()}) || !fGraphite->submit(wait ? skgpu::graphite::SyncToCpu::kYes : skgpu::graphite::SyncToCpu::kNo)) {
         LOGE("partial submit failed");
         this->failGpu(nullptr);
     }
@@ -1605,7 +1612,7 @@ bool EngineImpl::offscreen(int width, int height, bool premultiplied,
     SkCanvas* canvas = surface->getCanvas();
     canvas->clear(SK_ColorTRANSPARENT);
     const std::function<void()> flush = [this] { this->flushPartial(); };
-    SetLayerBreak(fGraphite ? &flush : nullptr);
+    SetLayerBreak(&flush);
     paint(canvas);
     SetLayerBreak(nullptr);
     return this->readSurface(surface.get(), out, true, rgba);

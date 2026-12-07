@@ -1586,6 +1586,21 @@ bool SteadyPlacement(const std::vector<Layer>& siblings, const Layer& l, double 
     return true;
 }
 
+static bool StillGroup(const std::vector<Layer>& siblings, const Layer& l, double from, double to) {
+    if (l.placed || std::any_of(l.effects.begin(), l.effects.end(), [](const LayerEffect& e) {
+            return !e.hidden && MotionEffect(e.id) && e.id != "absent.motionblur" && e.id != "absent.shutterblur" && e.id != "absent.pulseopacity";
+        })) return false;
+    const float a = l.localTime(from), b = l.localTime(to);
+    for (const Anim* anim : {&l.location, &l.pivot, &l.scale, &l.rotation, &l.tilt}) {
+        if (!anim->steady(a, b)) return false;
+    }
+    if (l.parent == 0) return true;
+    for (const Layer& s : siblings) {
+        if (s.id == l.parent && &s != &l) return SteadyPlacement(siblings, s, from, to, 1);
+    }
+    return true;
+}
+
 bool Steady(const std::vector<Layer>& siblings, const Layer& l, double from, double to) {
     if ((l.kind != "shape" && l.kind != "text") || l.keyedPoints || TextAnimated(l)) return false;
     if (!SteadyPlacement(siblings, l, from, to, 0)) return false;
@@ -1668,7 +1683,8 @@ void DrawShuttered(SkCanvas* canvas, const std::vector<Layer>& siblings, const L
         explicit AnyTimeScope(bool on) : was(ShutterAnyTime()) { SetShutterAnyTime(on || was); }
         ~AnyTimeScope() { SetShutterAnyTime(was); }
     } anyTimeScope(shutter.anyTime);
-    const bool steady = Steady(siblings, l, at(0), at(1));
+    const bool steady = (l.kind == "embedScene" || (!l.keyedPoints && !TextAnimated(l) && l.steps.empty())) && StillGroup(siblings, l, at(0), at(1))
+                        ? true : Steady(siblings, l, at(0), at(1));
     int samples = shutter.samples;
     if (shutter.adaptive && !steady) samples = std::clamp((int)std::ceil(Reach(siblings, l, timeMs + lead - open / 2, open) / 2), samples, 64);
     const SkPoint middle = ShapePath(l, l.localTime(timeMs)).getBounds().center();
@@ -2497,7 +2513,7 @@ void DrawList(SkCanvas* canvas, const std::vector<Layer>& listed, int width, int
         const Layer& base = layers[i];
         if (end == i + 1) {
             DrawOne(canvas, layers, base, timeMs, pictures, Override());
-            if (top && EffectsApply(layers, base)) Pulse();
+            if (EffectsApply(layers, base)) Pulse();
             return;
         }
         if (!base.activeAt(timeMs)) return;

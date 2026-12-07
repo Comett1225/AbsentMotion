@@ -229,10 +229,11 @@ class ThreeDLookImportTest {
         assertEquals(inverted, listOf("rotX", "rotY", "rotZ").map { real.floats(it)[0] })
     }
 
-    @Test fun flipShowsItsMirroredBackFarBehindItsPivot() {
+    @Test fun flipShowsItsMirroredBackWithDepthTravel() {
         val r = result(alight("flip3", p("angle", "float", "900") + p("crop", "float", "1.25") + p("zdist", "float", "2.5") + p("pivot", "vec2", "40,-25") + p("solid", "bool", "true")))
         val e = r.scene.node.children.single { it.name == "shape" }.children.single { it.name == "effect" }
-        near(listOf(-900f, 0f, 2f, 1.25f, 1.25f, 2.5f, 0.633f), listOf("rotY", "back", "texMode", "texRepeatX", "texRepeatY", "pivotDepth", "perspective").map { e.floats(it)[0] })
+        near(listOf(-900f, 0f, 2f, 1.25f, 1.25f, 2.5f, 0.633f), listOf("rotY", "back", "texMode", "texRepeatX", "texRepeatY", "depthTravel", "perspective").map { e.floats(it)[0] })
+        assertTrue(e.children.none { it["name"] == "pivotDepth" })
         near(listOf(40f, 25f), e.floats("pivot"))
         assertTrue(r.dropped.toString(), r.dropped.any { it.endsWith("solid") })
         val plain = migrate(alight("flip"))
