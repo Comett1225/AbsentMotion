@@ -11322,6 +11322,144 @@
      "label": "Размер"
     }
    }
+  },
+  "sdissolveblur": {
+   "name": "S_DissolveBlur",
+   "description": "Размывает обе стороны в середине перехода, затем плавно плавно переходит в S-образную кривую.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "maxBlur": {
+     "label": "Макс. размытие"
+    },
+    "angle": {
+     "label": "Угол"
+    }
+   }
+  },
+  "sdissolveshake": {
+   "name": "S_DissolveShake",
+   "description": "Встряхивает обе стороны в разрезе, достигая пика при коротком увеличении в середине перехода.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "amplitude": {
+     "label": "Амплитуда"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "zoom": {
+     "label": "Масштаб"
+    }
+   }
+  },
+  "sswish3d": {
+   "name": "S_Swish3D",
+   "description": "Панорамирование в перспективе: обе стороны выдвигаются из кадра с направленным размытием и коротким 3D-нажатием.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "direction": {
+     "label": "Направление"
+    },
+    "travel": {
+     "label": "Дистанция"
+    },
+    "samples": {
+     "label": "Сэмплы"
+    }
+   }
+  },
+  "linearwipe": {
+   "name": "Linear Wipe",
+   "description": "Протирается между слоем и фоном под углом, с мягким растушеванным краем.",
+   "params": {
+    "progress": {
+     "label": "Завершение перехода"
+    },
+    "angle": {
+     "label": "Угол вытеснения"
+    },
+    "feather": {
+     "label": "Растушёвка"
+    }
+   }
+  },
+  "sradialwipe": {
+   "name": "S_RadialWipe",
+   "description": "Радиальная протирка в виде часов с мягкими краями и регулируемым начальным углом.",
+   "params": {
+    "progress": {
+     "label": "Завершение перехода"
+    },
+    "start": {
+     "label": "Начальный угол"
+    },
+    "center": {
+     "label": "Центр очистки"
+    },
+    "feather": {
+     "label": "Растушёвка"
+    }
+   }
+  },
+  "venetianblinds": {
+   "name": "Venetian Blinds",
+   "description": "Протирается через вращающиеся ламели с управлением жалюзи «Направление», «Ширина» и «Растушевка».",
+   "params": {
+    "progress": {
+     "label": "Завершение перехода"
+    },
+    "direction": {
+     "label": "Направление"
+    },
+    "width": {
+     "label": "Ширина"
+    },
+    "feather": {
+     "label": "Растушёвка"
+    }
+   }
+  },
+  "sdissolveflash": {
+   "name": "S_DissolveFlash",
+   "description": "Плавное затухание через вспышку мягкого света с настройками яркости вспышки, цвета и резкости кривой.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "brightness": {
+     "label": "Яркость вспышки"
+    },
+    "color": {
+     "label": "Вспышка цвета"
+    },
+    "sigma": {
+     "label": "Резкость кривой"
+    }
+   }
+  },
+  "cardwipe": {
+   "name": "Card Wipe",
+   "description": "Переворачивает сетку карточек со слоя на фон с помощью строк, столбцов и по-ячейкового смещения.",
+   "params": {
+    "progress": {
+     "label": "Завершение перехода"
+    },
+    "rows": {
+     "label": "Строки"
+    },
+    "columns": {
+     "label": "Столбцы"
+    },
+    "stagger": {
+     "label": "Задержка"
+    }
+   }
   }
  }
 }

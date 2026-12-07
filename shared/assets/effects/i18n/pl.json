@@ -11322,6 +11322,144 @@
      "label": "Rozmiar"
     }
    }
+  },
+  "sdissolveblur": {
+   "name": "S_DissolveBlur",
+   "description": "Rozmywa obie strony przez środek przejścia, a następnie przechodzi w płynną krzywą S.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "maxBlur": {
+     "label": "Maks. rozmycie"
+    },
+    "angle": {
+     "label": "Kąt"
+    }
+   }
+  },
+  "sdissolveshake": {
+   "name": "S_DissolveShake",
+   "description": "Wrzuca obie strony w cięcie, osiągając maksimum przy krótkim przybliżeniu w środku przejścia.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "amplitude": {
+     "label": "Amplituda"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "zoom": {
+     "label": "Zoom"
+    }
+   }
+  },
+  "sswish3d": {
+   "name": "S_Swish3D",
+   "description": "Widok z perspektywy bicza: obie strony wysuwają się z kadru z rozmyciem kierunkowym i krótkim naciśnięciem 3D.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "direction": {
+     "label": "Kierunek"
+    },
+    "travel": {
+     "label": "Odległość"
+    },
+    "samples": {
+     "label": "Próbki"
+    }
+   }
+  },
+  "linearwipe": {
+   "name": "Linear Wipe",
+   "description": "Przesuwa się między warstwą a tłem pod kątem, z miękką, pierzastą krawędzią.",
+   "params": {
+    "progress": {
+     "label": "Zakończenie przejścia"
+    },
+    "angle": {
+     "label": "Kąt wycierania"
+    },
+    "feather": {
+     "label": "Wtapianie"
+    }
+   }
+  },
+  "sradialwipe": {
+   "name": "S_RadialWipe",
+   "description": "Chusteczka promieniowa w kształcie zegara z miękką krawędzią i regulowanym kątem startu.",
+   "params": {
+    "progress": {
+     "label": "Zakończenie przejścia"
+    },
+    "start": {
+     "label": "Kąt początkowy"
+    },
+    "center": {
+     "label": "Wyczyść środek"
+    },
+    "feather": {
+     "label": "Wtapianie"
+    }
+   }
+  },
+  "venetianblinds": {
+   "name": "Venetian Blinds",
+   "description": "Przeciera obracające się listwy, a kierunek, szerokość i pióro kontrolują żaluzje.",
+   "params": {
+    "progress": {
+     "label": "Zakończenie przejścia"
+    },
+    "direction": {
+     "label": "Kierunek"
+    },
+    "width": {
+     "label": "Szerokość"
+    },
+    "feather": {
+     "label": "Wtapianie"
+    }
+   }
+  },
+  "sdissolveflash": {
+   "name": "S_DissolveFlash",
+   "description": "Przenika się poprzez delikatny błysk światła, z jasnością błysku, kolorem i ostrością krzywej.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "brightness": {
+     "label": "Jasność błysku"
+    },
+    "color": {
+     "label": "Kolor błysku"
+    },
+    "sigma": {
+     "label": "Ostrość krzywej"
+    }
+   }
+  },
+  "cardwipe": {
+   "name": "Card Wipe",
+   "description": "Odwraca siatkę kart z warstwy na tło, korzystając z opcji Wiersze, Kolumny i Naprzemienność poszczególnych komórek.",
+   "params": {
+    "progress": {
+     "label": "Zakończenie przejścia"
+    },
+    "rows": {
+     "label": "Rzędy"
+    },
+    "columns": {
+     "label": "Kolumny"
+    },
+    "stagger": {
+     "label": "Przesunięcie naprzemienne"
+    }
+   }
   }
  }
 }

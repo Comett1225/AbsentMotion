@@ -1,0 +1,45 @@
+{
+ "id": "sdissolveflash",
+ "name": "S_DissolveFlash",
+ "category": "ae",
+ "group": "aetime",
+ "since": "5.5.5",
+ "description": "Crossfades through a soft light flash, with Flash Brightness, Color and Curve Sharpness.",
+ "params": [
+  {
+   "id": "progress",
+   "label": "Progress",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "brightness",
+   "label": "Flash Brightness",
+   "type": "float",
+   "default": 1.5,
+   "min": 0,
+   "max": 8,
+   "step": 0.01
+  },
+  {
+   "id": "color",
+   "label": "Flash Color",
+   "type": "color",
+   "default": "#fffff2d8"
+  },
+  {
+   "id": "sigma",
+   "label": "Curve Sharpness",
+   "type": "float",
+   "default": 0.18,
+   "min": 0.03,
+   "max": 0.6,
+   "step": 0.001
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform shader backdrop;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float progress;\nuniform float brightness;\nlayout(color) uniform half4 color;\nuniform float sigma;\nhalf4 main(float2 coord) {\n    float t = clamp(progress, 0.0, 1.0);\n    half4 base = mix(image.eval(coord), backdrop.eval(coord), half(smoothstep(0.15, 0.85, t)));\n    float d = (t - 0.5) / max(sigma, 0.001);\n    float flash = exp(-d * d) * brightness;\n    float3 rgb = float3(base.rgb) + float3(color.rgb) * float(color.a) * flash;\n    float a = min(1.0, float(base.a) + float(color.a) * flash);\n    return half4(half3(clamp(rgb, 0.0, 1.0)), half(a));\n}\n"
+}

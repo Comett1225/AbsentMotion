@@ -11322,6 +11322,144 @@
      "label": "Grootte"
     }
    }
+  },
+  "sdissolveblur": {
+   "name": "S_DissolveBlur",
+   "description": "Vervaagt beide zijden door het midden van de overgang en vervaagt vervolgens volgens een vloeiende S-curve.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "maxBlur": {
+     "label": "Max. vervaging"
+    },
+    "angle": {
+     "label": "Hoek"
+    }
+   }
+  },
+  "sdissolveshake": {
+   "name": "S_DissolveShake",
+   "description": "Schudt beide zijden in de snede, met een piek met een korte zoom in het midden van de overgang.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "amplitude": {
+     "label": "Amplitude"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "zoom": {
+     "label": "Zoom"
+    }
+   }
+  },
+  "sswish3d": {
+   "name": "S_Swish3D",
+   "description": "Een zweeppan in perspectief: beide zijden glijden uit beeld met richtingsonscherpte en een korte 3D-duw.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "direction": {
+     "label": "Richting"
+    },
+    "travel": {
+     "label": "Afstand"
+    },
+    "samples": {
+     "label": "Monsters"
+    }
+   }
+  },
+  "linearwipe": {
+   "name": "Linear Wipe",
+   "description": "Veegt tussen de laag en de achtergrond langs een hoek, met een zachte, geveerde rand.",
+   "params": {
+    "progress": {
+     "label": "Voltooiing van de transitie"
+    },
+    "angle": {
+     "label": "Veeghoek"
+    },
+    "feather": {
+     "label": "Zachte rand"
+    }
+   }
+  },
+  "sradialwipe": {
+   "name": "S_RadialWipe",
+   "description": "Een radiale wipe in klokstijl met een zachte rand en verstelbare starthoek.",
+   "params": {
+    "progress": {
+     "label": "Voltooiing van de transitie"
+    },
+    "start": {
+     "label": "Starthoek"
+    },
+    "center": {
+     "label": "Wis centrum"
+    },
+    "feather": {
+     "label": "Zachte rand"
+    }
+   }
+  },
+  "venetianblinds": {
+   "name": "Venetian Blinds",
+   "description": "Veegt door roterende lamellen, waarbij Richting, Breedte en Veer de jaloezieën bedienen.",
+   "params": {
+    "progress": {
+     "label": "Voltooiing van de transitie"
+    },
+    "direction": {
+     "label": "Richting"
+    },
+    "width": {
+     "label": "Breedte"
+    },
+    "feather": {
+     "label": "Zachte rand"
+    }
+   }
+  },
+  "sdissolveflash": {
+   "name": "S_DissolveFlash",
+   "description": "Crossfades via een zachte lichtflits, met flitshelderheid, kleur en curvescherpte.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "brightness": {
+     "label": "Flitshelderheid"
+    },
+    "color": {
+     "label": "Flitskleur"
+    },
+    "sigma": {
+     "label": "Curvescherpte"
+    }
+   }
+  },
+  "cardwipe": {
+   "name": "Card Wipe",
+   "description": "Draait een raster met kaarten om van de laag naar de achtergrond, met rijen, kolommen en een spreiding per cel.",
+   "params": {
+    "progress": {
+     "label": "Voltooiing van de transitie"
+    },
+    "rows": {
+     "label": "Rijen"
+    },
+    "columns": {
+     "label": "Kolommen"
+    },
+    "stagger": {
+     "label": "Verspringen"
+    }
+   }
   }
  }
 }

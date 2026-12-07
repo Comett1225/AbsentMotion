@@ -1,0 +1,39 @@
+{
+ "id": "linearwipe",
+ "name": "Linear Wipe",
+ "category": "ae",
+ "group": "aetime",
+ "since": "5.5.5",
+ "description": "Wipes between the layer and the backdrop along an angle, with a soft feathered edge.",
+ "params": [
+  {
+   "id": "progress",
+   "label": "Transition Completion",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "angle",
+   "label": "Wipe Angle",
+   "type": "angle",
+   "default": 0,
+   "min": -360,
+   "max": 360,
+   "step": 0.5
+  },
+  {
+   "id": "feather",
+   "label": "Feather",
+   "type": "float",
+   "default": 0.02,
+   "min": 0.001,
+   "max": 0.3,
+   "step": 0.001
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform shader backdrop;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float progress;\nuniform float angle;\nuniform float feather;\nhalf4 main(float2 coord) {\n    float2 q = (coord - screen.xy) / max(screen.zw, float2(1.0));\n    float a = radians(angle);\n    float2 dir = float2(cos(a), sin(a));\n    float p = dot(q - 0.5, dir) / max(abs(dir.x) + abs(dir.y), 0.001) + 0.5;\n    float t = clamp(progress, 0.0, 1.0);\n    float f = max(feather, 0.0001);\n    float mask = smoothstep(t - f, t + f, p);\n    return half4(mix(backdrop.eval(coord), image.eval(coord), half(mask)));\n}\n"
+}

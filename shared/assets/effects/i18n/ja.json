@@ -11322,6 +11322,144 @@
      "label": "サイズ"
     }
    }
+  },
+  "sdissolveblur": {
+   "name": "S_DissolveBlur",
+   "description": "トランジションの中央まで両側をぼかし、滑らかな S カーブでクロスフェードします。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "maxBlur": {
+     "label": "最大ぼかし"
+    },
+    "angle": {
+     "label": "角度"
+    }
+   }
+  },
+  "sdissolveshake": {
+   "name": "S_DissolveShake",
+   "description": "両側をシェイクしてカットし、トランジションの中央で短いズームをピークにします。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "amplitude": {
+     "label": "振幅"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "zoom": {
+     "label": "ズーム"
+    }
+   }
+  },
+  "sswish3d": {
+   "name": "S_Swish3D",
+   "description": "遠近感のあるホイップパン: 方向性のブラーと短い 3D プッシュにより、両側がフレームからスライドします。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "direction": {
+     "label": "方向"
+    },
+    "travel": {
+     "label": "距離"
+    },
+    "samples": {
+     "label": "サンプル"
+    }
+   }
+  },
+  "linearwipe": {
+   "name": "Linear Wipe",
+   "description": "柔らかいフェザーエッジを使用して、レイヤーと背景の間を角度に沿ってワイプします。",
+   "params": {
+    "progress": {
+     "label": "移行の完了"
+    },
+    "angle": {
+     "label": "ワイプ角度"
+    },
+    "feather": {
+     "label": "フェザー"
+    }
+   }
+  },
+  "sradialwipe": {
+   "name": "S_RadialWipe",
+   "description": "ソフトエッジと調整可能な開始角度を備えた時計スタイルのラジアルワイプ。",
+   "params": {
+    "progress": {
+     "label": "移行の完了"
+    },
+    "start": {
+     "label": "開始角度"
+    },
+    "center": {
+     "label": "ワイプセンター"
+    },
+    "feather": {
+     "label": "フェザー"
+    }
+   }
+  },
+  "venetianblinds": {
+   "name": "Venetian Blinds",
+   "description": "方向、幅、羽根でブラインドを制御し、回転するスラットを通して拭きます。",
+   "params": {
+    "progress": {
+     "label": "移行の完了"
+    },
+    "direction": {
+     "label": "方向"
+    },
+    "width": {
+     "label": "幅"
+    },
+    "feather": {
+     "label": "フェザー"
+    }
+   }
+  },
+  "sdissolveflash": {
+   "name": "S_DissolveFlash",
+   "description": "フラッシュの明るさ、色、曲線のシャープネスを使用して、柔らかい光のフラッシュを通してクロスフェードします。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "brightness": {
+     "label": "フラッシュの明るさ"
+    },
+    "color": {
+     "label": "フラッシュカラー"
+    },
+    "sigma": {
+     "label": "曲線の鋭さ"
+    }
+   }
+  },
+  "cardwipe": {
+   "name": "Card Wipe",
+   "description": "行、列、およびセルごとのずらしを使用して、カードのグリッドをレイヤーから背景に反転します。",
+   "params": {
+    "progress": {
+     "label": "移行の完了"
+    },
+    "rows": {
+     "label": "行"
+    },
+    "columns": {
+     "label": "列"
+    },
+    "stagger": {
+     "label": "スタッガー"
+    }
+   }
   }
  }
 }

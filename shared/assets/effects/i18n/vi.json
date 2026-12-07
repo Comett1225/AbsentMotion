@@ -11322,6 +11322,144 @@
      "label": "Kích thước"
     }
    }
+  },
+  "sdissolveblur": {
+   "name": "S_DissolveBlur",
+   "description": "Làm mờ cả hai bên trong phần giữa của quá trình chuyển đổi, sau đó làm mờ dần trên đường cong chữ S mượt mà.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "maxBlur": {
+     "label": "Nhòe tối đa"
+    },
+    "angle": {
+     "label": "Góc"
+    }
+   }
+  },
+  "sdissolveshake": {
+   "name": "S_DissolveShake",
+   "description": "Lắc cả hai bên vào vết cắt, đạt cực đại bằng một khoảng thu phóng ngắn ở giữa quá trình chuyển đổi.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "amplitude": {
+     "label": "Biên độ"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "zoom": {
+     "label": "Thu phóng"
+    }
+   }
+  },
+  "sswish3d": {
+   "name": "S_Swish3D",
+   "description": "Phối cảnh xoay tròn: cả hai bên trượt ra khỏi khung hình với hiện tượng mờ theo hướng và lực đẩy 3D ngắn.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "direction": {
+     "label": "Hướng"
+    },
+    "travel": {
+     "label": "Khoảng cách"
+    },
+    "samples": {
+     "label": "Mẫu"
+    }
+   }
+  },
+  "linearwipe": {
+   "name": "Linear Wipe",
+   "description": "Lau giữa lớp và phông nền dọc theo một góc, có cạnh lông mềm.",
+   "params": {
+    "progress": {
+     "label": "Hoàn tất chuyển đổi"
+    },
+    "angle": {
+     "label": "Lau Góc"
+    },
+    "feather": {
+     "label": "Làm mềm"
+    }
+   }
+  },
+  "sradialwipe": {
+   "name": "S_RadialWipe",
+   "description": "Lau xuyên tâm kiểu đồng hồ với cạnh mềm và góc bắt đầu có thể điều chỉnh.",
+   "params": {
+    "progress": {
+     "label": "Hoàn tất chuyển đổi"
+    },
+    "start": {
+     "label": "Góc bắt đầu"
+    },
+    "center": {
+     "label": "Lau trung tâm"
+    },
+    "feather": {
+     "label": "Làm mềm"
+    }
+   }
+  },
+  "venetianblinds": {
+   "name": "Venetian Blinds",
+   "description": "Lau qua các thanh xoay, với Hướng, Chiều rộng và Lông điều khiển rèm.",
+   "params": {
+    "progress": {
+     "label": "Hoàn tất chuyển đổi"
+    },
+    "direction": {
+     "label": "Hướng"
+    },
+    "width": {
+     "label": "Chiều rộng"
+    },
+    "feather": {
+     "label": "Làm mềm"
+    }
+   }
+  },
+  "sdissolveflash": {
+   "name": "S_DissolveFlash",
+   "description": "Làm mờ dần thông qua đèn flash nhẹ, với Độ sáng đèn flash, Màu sắc và Độ sắc nét đường cong.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "brightness": {
+     "label": "Độ sáng đèn flash"
+    },
+    "color": {
+     "label": "Màu Flash"
+    },
+    "sigma": {
+     "label": "Độ sắc nét của đường cong"
+    }
+   }
+  },
+  "cardwipe": {
+   "name": "Card Wipe",
+   "description": "Lật một lưới các thẻ từ lớp sang nền, với Hàng, Cột và Stagger trên mỗi ô.",
+   "params": {
+    "progress": {
+     "label": "Hoàn tất chuyển đổi"
+    },
+    "rows": {
+     "label": "Hàng"
+    },
+    "columns": {
+     "label": "Cột"
+    },
+    "stagger": {
+     "label": "So le"
+    }
+   }
   }
  }
 }

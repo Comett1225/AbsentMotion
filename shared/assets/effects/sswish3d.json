@@ -1,0 +1,48 @@
+{
+ "id": "sswish3d",
+ "name": "S_Swish3D",
+ "category": "ae",
+ "group": "aetime",
+ "since": "5.5.5",
+ "description": "A whip-pan in perspective: both sides slide out of frame with directional blur and a short 3D push.",
+ "params": [
+  {
+   "id": "progress",
+   "label": "Progress",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "direction",
+   "label": "Direction",
+   "type": "angle",
+   "default": 0,
+   "min": -360,
+   "max": 360,
+   "step": 0.5
+  },
+  {
+   "id": "travel",
+   "label": "Distance",
+   "type": "float",
+   "default": 1.2,
+   "min": 0.1,
+   "max": 4,
+   "step": 0.01
+  },
+  {
+   "id": "samples",
+   "label": "Samples",
+   "type": "float",
+   "default": 12,
+   "min": 4,
+   "max": 32,
+   "step": 1
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform shader backdrop;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float progress;\nuniform float direction;\nuniform float travel;\nuniform float samples;\nhalf4 main(float2 coord) {\n    float2 lo = screen.xy + 0.5;\n    float2 hi = screen.xy + screen.zw - 0.5;\n    float t = clamp(progress, 0.0, 1.0);\n    float a = radians(direction);\n    float2 axis = float2(cos(a), sin(a));\n    float2 c = (lo + hi) * 0.5;\n    float2 span = hi - lo;\n    float push = 0.25 * sin(3.1415926 * t);\n    float2 aOff = axis * span * travel * smoothstep(0.0, 1.0, t);\n    float2 bOff = -axis * span * travel * (1.0 - smoothstep(0.0, 1.0, t));\n    float n = clamp(samples, 4.0, 32.0);\n    float4 sumA = float4(0.0);\n    float4 sumB = float4(0.0);\n    for (int i = 0; i < 32; i++) {\n        if (float(i) >= n) break;\n        float k = (float(i) / max(n - 1.0, 1.0) - 0.5) * span.x * 0.08;\n        float2 p = coord + axis * k;\n        float2 qa = c + (p - c) * (1.0 + push) - aOff;\n        float2 qb = c + (p - c) * (1.0 + push) - bOff;\n        sumA += float4(image.eval(clamp(qa, lo, hi)));\n        sumB += float4(backdrop.eval(clamp(qb, lo, hi)));\n    }\n    return half4(mix(sumA / n, sumB / n, half(smoothstep(0.35, 0.65, t))));\n}\n"
+}

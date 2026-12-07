@@ -11322,6 +11322,144 @@
      "label": "الحجم"
     }
    }
+  },
+  "sdissolveblur": {
+   "name": "S_DissolveBlur",
+   "description": "يطمس كلا الجانبين خلال منتصف الانتقال، ثم يتلاشى بشكل متقاطع على منحنى S سلس.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "maxBlur": {
+     "label": "أقصى ضبابية"
+    },
+    "angle": {
+     "label": "الزاوية"
+    }
+   }
+  },
+  "sdissolveshake": {
+   "name": "S_DissolveShake",
+   "description": "يهز كلا الجانبين في القطع، ويبلغ ذروته بتكبير قصير في منتصف الانتقال.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "amplitude": {
+     "label": "السعة"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "zoom": {
+     "label": "التكبير"
+    }
+   }
+  },
+  "sswish3d": {
+   "name": "S_Swish3D",
+   "description": "مقلاة سوط في المنظور: ينزلق كلا الجانبين خارج الإطار مع ضبابية اتجاهية ودفعة قصيرة ثلاثية الأبعاد.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "direction": {
+     "label": "الاتجاه"
+    },
+    "travel": {
+     "label": "المسافة"
+    },
+    "samples": {
+     "label": "العينات"
+    }
+   }
+  },
+  "linearwipe": {
+   "name": "Linear Wipe",
+   "description": "يتم المسح بين الطبقة والخلفية بزاوية، مع حافة ناعمة ذات ريش.",
+   "params": {
+    "progress": {
+     "label": "اكتمال الانتقال"
+    },
+    "angle": {
+     "label": "زاوية المسح"
+    },
+    "feather": {
+     "label": "التنعيم"
+    }
+   }
+  },
+  "sradialwipe": {
+   "name": "S_RadialWipe",
+   "description": "مسحة نصف قطرية على شكل الساعة مع حافة ناعمة وزاوية بداية قابلة للتعديل.",
+   "params": {
+    "progress": {
+     "label": "اكتمال الانتقال"
+    },
+    "start": {
+     "label": "زاوية البداية"
+    },
+    "center": {
+     "label": "مركز المسح"
+    },
+    "feather": {
+     "label": "التنعيم"
+    }
+   }
+  },
+  "venetianblinds": {
+   "name": "Venetian Blinds",
+   "description": "يتم المسح من خلال شرائح دوارة، مع التحكم في الاتجاه والعرض والريشة في الستائر.",
+   "params": {
+    "progress": {
+     "label": "اكتمال الانتقال"
+    },
+    "direction": {
+     "label": "الاتجاه"
+    },
+    "width": {
+     "label": "العرض"
+    },
+    "feather": {
+     "label": "التنعيم"
+    }
+   }
+  },
+  "sdissolveflash": {
+   "name": "S_DissolveFlash",
+   "description": "يتلاشى بشكل متداخل من خلال وميض الضوء الناعم، مع سطوع الفلاش ووضوح اللون والمنحنى.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "brightness": {
+     "label": "سطوع الفلاش"
+    },
+    "color": {
+     "label": "لون الفلاش"
+    },
+    "sigma": {
+     "label": "حدة المنحنى"
+    }
+   }
+  },
+  "cardwipe": {
+   "name": "Card Wipe",
+   "description": "يقلب شبكة من البطاقات من الطبقة إلى الخلفية، مع الصفوف والأعمدة وStagger لكل خلية.",
+   "params": {
+    "progress": {
+     "label": "اكتمال الانتقال"
+    },
+    "rows": {
+     "label": "صفوف"
+    },
+    "columns": {
+     "label": "أعمدة"
+    },
+    "stagger": {
+     "label": "التعاقب"
+    }
+   }
   }
  }
 }

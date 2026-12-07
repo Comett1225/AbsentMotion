@@ -11322,6 +11322,144 @@
      "label": "크기"
     }
    }
+  },
+  "sdissolveblur": {
+   "name": "S_DissolveBlur",
+   "description": "전환 중간을 통해 양쪽을 흐리게 한 다음 부드러운 S 곡선에서 크로스페이드합니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "maxBlur": {
+     "label": "최대 흐림"
+    },
+    "angle": {
+     "label": "각도"
+    }
+   }
+  },
+  "sdissolveshake": {
+   "name": "S_DissolveShake",
+   "description": "전환 중간에 짧은 확대/축소를 사용하여 정점에 도달하면서 양쪽을 흔들어 줍니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "amplitude": {
+     "label": "진폭"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "zoom": {
+     "label": "줌"
+    }
+   }
+  },
+  "sswish3d": {
+   "name": "S_Swish3D",
+   "description": "원근감 있는 휩팬: 방향성 블러와 짧은 3D 푸시를 통해 양쪽이 프레임 밖으로 미끄러져 나옵니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "direction": {
+     "label": "방향"
+    },
+    "travel": {
+     "label": "거리"
+    },
+    "samples": {
+     "label": "샘플"
+    }
+   }
+  },
+  "linearwipe": {
+   "name": "Linear Wipe",
+   "description": "부드러운 깃털 모양의 가장자리를 사용하여 각도를 따라 레이어와 배경 사이를 닦습니다.",
+   "params": {
+    "progress": {
+     "label": "전환 완료"
+    },
+    "angle": {
+     "label": "닦는 각도"
+    },
+    "feather": {
+     "label": "페더"
+    }
+   }
+  },
+  "sradialwipe": {
+   "name": "S_RadialWipe",
+   "description": "부드러운 가장자리와 조정 가능한 시작 각도를 갖춘 시계 스타일 방사형 와이프입니다.",
+   "params": {
+    "progress": {
+     "label": "전환 완료"
+    },
+    "start": {
+     "label": "시작 각도"
+    },
+    "center": {
+     "label": "와이프 센터"
+    },
+    "feather": {
+     "label": "페더"
+    }
+   }
+  },
+  "venetianblinds": {
+   "name": "Venetian Blinds",
+   "description": "방향, 너비 및 페더가 블라인드를 제어하여 회전하는 칸막이를 통해 닦습니다.",
+   "params": {
+    "progress": {
+     "label": "전환 완료"
+    },
+    "direction": {
+     "label": "방향"
+    },
+    "width": {
+     "label": "너비"
+    },
+    "feather": {
+     "label": "페더"
+    }
+   }
+  },
+  "sdissolveflash": {
+   "name": "S_DissolveFlash",
+   "description": "플래시 밝기, 색상 및 곡선 선명도를 사용하여 부드러운 조명 플래시를 통해 크로스페이드합니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "brightness": {
+     "label": "플래시 밝기"
+    },
+    "color": {
+     "label": "플래시 색상"
+    },
+    "sigma": {
+     "label": "곡선 선명도"
+    }
+   }
+  },
+  "cardwipe": {
+   "name": "Card Wipe",
+   "description": "행, 열 및 셀별 스태거를 사용하여 레이어에서 배경으로 카드 그리드를 뒤집습니다.",
+   "params": {
+    "progress": {
+     "label": "전환 완료"
+    },
+    "rows": {
+     "label": "행"
+    },
+    "columns": {
+     "label": "열"
+    },
+    "stagger": {
+     "label": "엇갈림"
+    }
+   }
   }
  }
 }

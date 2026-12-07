@@ -11322,6 +11322,144 @@
      "label": "Tamaño"
     }
    }
+  },
+  "sdissolveblur": {
+   "name": "S_DissolveBlur",
+   "description": "Desenfoca ambos lados hasta el medio de la transición y luego realiza un fundido cruzado en una suave curva en forma de S.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "maxBlur": {
+     "label": "Desenfoque máx."
+    },
+    "angle": {
+     "label": "Ángulo"
+    }
+   }
+  },
+  "sdissolveshake": {
+   "name": "S_DissolveShake",
+   "description": "Sacude ambos lados en el corte, alcanzando su punto máximo con un breve zoom en el medio de la transición.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "amplitude": {
+     "label": "Amplitud"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "zoom": {
+     "label": "Zoom"
+    }
+   }
+  },
+  "sswish3d": {
+   "name": "S_Swish3D",
+   "description": "Un látigo en perspectiva: ambos lados se deslizan fuera del encuadre con desenfoque direccional y un breve empujón 3D.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "direction": {
+     "label": "Dirección"
+    },
+    "travel": {
+     "label": "Distancia"
+    },
+    "samples": {
+     "label": "Muestras"
+    }
+   }
+  },
+  "linearwipe": {
+   "name": "Linear Wipe",
+   "description": "Limpia entre la capa y el fondo en ángulo, con un borde suave y emplumado.",
+   "params": {
+    "progress": {
+     "label": "Finalización de la transición"
+    },
+    "angle": {
+     "label": "Ángulo de limpieza"
+    },
+    "feather": {
+     "label": "Difuminado"
+    }
+   }
+  },
+  "sradialwipe": {
+   "name": "S_RadialWipe",
+   "description": "Un paño radial estilo reloj con un borde suave y un ángulo de inicio ajustable.",
+   "params": {
+    "progress": {
+     "label": "Finalización de la transición"
+    },
+    "start": {
+     "label": "Ángulo inicial"
+    },
+    "center": {
+     "label": "Centro de limpieza"
+    },
+    "feather": {
+     "label": "Difuminado"
+    }
+   }
+  },
+  "venetianblinds": {
+   "name": "Venetian Blinds",
+   "description": "Pasa a través de lamas giratorias, con Dirección, Ancho y Pluma controlando las persianas.",
+   "params": {
+    "progress": {
+     "label": "Finalización de la transición"
+    },
+    "direction": {
+     "label": "Dirección"
+    },
+    "width": {
+     "label": "Anchura"
+    },
+    "feather": {
+     "label": "Difuminado"
+    }
+   }
+  },
+  "sdissolveflash": {
+   "name": "S_DissolveFlash",
+   "description": "Fundidos cruzados a través de un flash de luz suave, con brillo del flash, color y nitidez de curvas.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "brightness": {
+     "label": "Brillo del flash"
+    },
+    "color": {
+     "label": "Color de destello"
+    },
+    "sigma": {
+     "label": "Nitidez de la curva"
+    }
+   }
+  },
+  "cardwipe": {
+   "name": "Card Wipe",
+   "description": "Voltea una cuadrícula de cartas desde la capa al fondo, con filas, columnas y un escalonado por celda.",
+   "params": {
+    "progress": {
+     "label": "Finalización de la transición"
+    },
+    "rows": {
+     "label": "Filas"
+    },
+    "columns": {
+     "label": "Columnas"
+    },
+    "stagger": {
+     "label": "Escalonado"
+    }
+   }
   }
  }
 }

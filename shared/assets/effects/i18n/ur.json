@@ -11322,6 +11322,144 @@
      "label": "سائز"
     }
    }
+  },
+  "sdissolveblur": {
+   "name": "S_DissolveBlur",
+   "description": "منتقلی کے وسط میں دونوں اطراف کو دھندلا کرتا ہے، پھر ایک ہموار S-کرو پر کراس فیڈ کرتا ہے۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "maxBlur": {
+     "label": "زیادہ سے زیادہ بلر"
+    },
+    "angle": {
+     "label": "اینگل"
+    }
+   }
+  },
+  "sdissolveshake": {
+   "name": "S_DissolveShake",
+   "description": "منتقلی کے وسط میں ایک مختصر زوم کے ساتھ چوٹی کرتے ہوئے کٹ میں دونوں اطراف کو ہلاتا ہے۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "amplitude": {
+     "label": "ایمپلیٹیوڈ"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "zoom": {
+     "label": "زوم"
+    }
+   }
+  },
+  "sswish3d": {
+   "name": "S_Swish3D",
+   "description": "نقطہ نظر میں ایک وہپ پین: دونوں اطراف دشاتمک دھندلا پن اور ایک مختصر 3D پش کے ساتھ فریم سے باہر پھسلتے ہیں۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "direction": {
+     "label": "ڈائریکشن"
+    },
+    "travel": {
+     "label": "فاصلہ"
+    },
+    "samples": {
+     "label": "نمونے"
+    }
+   }
+  },
+  "linearwipe": {
+   "name": "Linear Wipe",
+   "description": "پرت اور پس منظر کے درمیان ایک زاویہ کے ساتھ، ایک نرم پروں والے کنارے کے ساتھ مسح کرتا ہے۔",
+   "params": {
+    "progress": {
+     "label": "منتقلی کی تکمیل"
+    },
+    "angle": {
+     "label": "زاویہ صاف کریں"
+    },
+    "feather": {
+     "label": "فیدر"
+    }
+   }
+  },
+  "sradialwipe": {
+   "name": "S_RadialWipe",
+   "description": "نرم کنارے اور ایڈجسٹ اسٹارٹ اینگل کے ساتھ گھڑی کی طرز کا ریڈیل وائپ۔",
+   "params": {
+    "progress": {
+     "label": "منتقلی کی تکمیل"
+    },
+    "start": {
+     "label": "اسٹارٹ اینگل"
+    },
+    "center": {
+     "label": "مرکز کا صفایا کریں۔"
+    },
+    "feather": {
+     "label": "فیدر"
+    }
+   }
+  },
+  "venetianblinds": {
+   "name": "Venetian Blinds",
+   "description": "گھومنے والی سلیٹس کے ذریعے مسح کرتا ہے، جس میں سمت، چوڑائی اور پنکھ بلائنڈز کو کنٹرول کرتے ہیں۔",
+   "params": {
+    "progress": {
+     "label": "منتقلی کی تکمیل"
+    },
+    "direction": {
+     "label": "ڈائریکشن"
+    },
+    "width": {
+     "label": "چوڑائی"
+    },
+    "feather": {
+     "label": "فیدر"
+    }
+   }
+  },
+  "sdissolveflash": {
+   "name": "S_DissolveFlash",
+   "description": "ایک نرم روشنی کے فلیش کے ذریعے کراس فیڈ، فلیش کی چمک، رنگ اور منحنی نفاست کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "brightness": {
+     "label": "فلیش کی چمک"
+    },
+    "color": {
+     "label": "فلیش کا رنگ"
+    },
+    "sigma": {
+     "label": "منحنی نفاست"
+    }
+   }
+  },
+  "cardwipe": {
+   "name": "Card Wipe",
+   "description": "قطاروں، کالموں اور فی سیل اسٹگر کے ساتھ، پرت سے پس منظر تک کارڈز کے گرڈ کو پلٹتا ہے۔",
+   "params": {
+    "progress": {
+     "label": "منتقلی کی تکمیل"
+    },
+    "rows": {
+     "label": "قطاریں"
+    },
+    "columns": {
+     "label": "کالم"
+    },
+    "stagger": {
+     "label": "اسٹیگر"
+    }
+   }
   }
  }
 }

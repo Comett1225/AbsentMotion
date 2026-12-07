@@ -11322,6 +11322,144 @@
      "label": "Laki"
     }
    }
+  },
+  "sdissolveblur": {
+   "name": "S_DissolveBlur",
+   "description": "I-blurs ang magkabilang panig sa gitna ng transition, pagkatapos ay mag-crossfade sa isang makinis na S-curve.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "maxBlur": {
+     "label": "Max na blur"
+    },
+    "angle": {
+     "label": "Anggulo"
+    }
+   }
+  },
+  "sdissolveshake": {
+   "name": "S_DissolveShake",
+   "description": "Inalog ang magkabilang panig sa hiwa, na may maikling pag-zoom sa gitna ng paglipat.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "amplitude": {
+     "label": "Amplitude"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "zoom": {
+     "label": "Zoom"
+    }
+   }
+  },
+  "sswish3d": {
+   "name": "S_Swish3D",
+   "description": "Isang whip-pan sa perspektibo: ang magkabilang gilid ay dumudulas sa labas ng frame na may directional blur at isang maikling 3D push.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "direction": {
+     "label": "Direksyon"
+    },
+    "travel": {
+     "label": "Distansya"
+    },
+    "samples": {
+     "label": "Mga sample"
+    }
+   }
+  },
+  "linearwipe": {
+   "name": "Linear Wipe",
+   "description": "Nagpupunas sa pagitan ng layer at ng backdrop sa isang anggulo, na may malambot na feathered na gilid.",
+   "params": {
+    "progress": {
+     "label": "Pagkumpleto ng Transition"
+    },
+    "angle": {
+     "label": "Wipe Angle"
+    },
+    "feather": {
+     "label": "Feather"
+    }
+   }
+  },
+  "sradialwipe": {
+   "name": "S_RadialWipe",
+   "description": "Isang radial na pamunas sa istilo ng orasan na may malambot na gilid at adjustable na anggulo ng pagsisimula.",
+   "params": {
+    "progress": {
+     "label": "Pagkumpleto ng Transition"
+    },
+    "start": {
+     "label": "Panimulang Anggulo"
+    },
+    "center": {
+     "label": "Punasan Center"
+    },
+    "feather": {
+     "label": "Feather"
+    }
+   }
+  },
+  "venetianblinds": {
+   "name": "Venetian Blinds",
+   "description": "Pinunasan ang mga umiikot na slat, na may Direksyon, Lapad at Balahibo na kumokontrol sa mga blind.",
+   "params": {
+    "progress": {
+     "label": "Pagkumpleto ng Transition"
+    },
+    "direction": {
+     "label": "Direksyon"
+    },
+    "width": {
+     "label": "Lapad"
+    },
+    "feather": {
+     "label": "Feather"
+    }
+   }
+  },
+  "sdissolveflash": {
+   "name": "S_DissolveFlash",
+   "description": "Nag-crossfades sa pamamagitan ng malambot na liwanag na flash, na may Flash Brightness, Color at Curve Sharpness.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "brightness": {
+     "label": "Liwanag ng Flash"
+    },
+    "color": {
+     "label": "Kulay ng Flash"
+    },
+    "sigma": {
+     "label": "Curve Sharpness"
+    }
+   }
+  },
+  "cardwipe": {
+   "name": "Card Wipe",
+   "description": "Bina-flip ang isang grid ng mga card mula sa layer patungo sa backdrop, na may mga Rows, Column at isang per-cell Stagger.",
+   "params": {
+    "progress": {
+     "label": "Pagkumpleto ng Transition"
+    },
+    "rows": {
+     "label": "Mga hilera"
+    },
+    "columns": {
+     "label": "Mga Column"
+    },
+    "stagger": {
+     "label": "Stagger"
+    }
+   }
   }
  }
 }

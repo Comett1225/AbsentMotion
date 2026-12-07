@@ -290,5 +290,13 @@
  "sstrobe",
  "sdust",
  "sscratches",
- "srgbnoise"
+ "srgbnoise",
+ "sdissolveblur",
+ "sdissolveshake",
+ "sswish3d",
+ "linearwipe",
+ "sradialwipe",
+ "venetianblinds",
+ "sdissolveflash",
+ "cardwipe"
 ]

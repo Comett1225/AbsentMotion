@@ -11322,6 +11322,144 @@
      "label": "Größe"
     }
    }
+  },
+  "sdissolveblur": {
+   "name": "S_DissolveBlur",
+   "description": "Verwischt beide Seiten in der Mitte des Übergangs und überblendet dann auf einer sanften S-Kurve.",
+   "params": {
+    "progress": {
+     "label": "Fortschritt"
+    },
+    "maxBlur": {
+     "label": "Max. Unschärfe"
+    },
+    "angle": {
+     "label": "Winkel"
+    }
+   }
+  },
+  "sdissolveshake": {
+   "name": "S_DissolveShake",
+   "description": "Schüttelt beide Seiten in den Schnitt hinein und erreicht mit einem kurzen Zoom in der Mitte des Übergangs den Höhepunkt.",
+   "params": {
+    "progress": {
+     "label": "Fortschritt"
+    },
+    "amplitude": {
+     "label": "Amplitude"
+    },
+    "frequency": {
+     "label": "Frequenz"
+    },
+    "zoom": {
+     "label": "Zoom"
+    }
+   }
+  },
+  "sswish3d": {
+   "name": "S_Swish3D",
+   "description": "Ein Whip-Pan in der Perspektive: Beide Seiten gleiten mit Richtungsunschärfe und einem kurzen 3D-Schub aus dem Bild.",
+   "params": {
+    "progress": {
+     "label": "Fortschritt"
+    },
+    "direction": {
+     "label": "Richtung"
+    },
+    "travel": {
+     "label": "Abstand"
+    },
+    "samples": {
+     "label": "Abtastungen"
+    }
+   }
+  },
+  "linearwipe": {
+   "name": "Linear Wipe",
+   "description": "Wischt zwischen der Ebene und dem Hintergrund in einem Winkel mit einer weichen, gefiederten Kante.",
+   "params": {
+    "progress": {
+     "label": "Übergangsabschluss"
+    },
+    "angle": {
+     "label": "Wischwinkel"
+    },
+    "feather": {
+     "label": "Weiche Kante"
+    }
+   }
+  },
+  "sradialwipe": {
+   "name": "S_RadialWipe",
+   "description": "Ein radiales Wischtuch im Uhrstil mit weicher Kante und einstellbarem Startwinkel.",
+   "params": {
+    "progress": {
+     "label": "Übergangsabschluss"
+    },
+    "start": {
+     "label": "Startwinkel"
+    },
+    "center": {
+     "label": "Wipe Center"
+    },
+    "feather": {
+     "label": "Weiche Kante"
+    }
+   }
+  },
+  "venetianblinds": {
+   "name": "Venetian Blinds",
+   "description": "Wischt durch rotierende Lamellen, wobei Richtung, Breite und Feder die Jalousien steuern.",
+   "params": {
+    "progress": {
+     "label": "Übergangsabschluss"
+    },
+    "direction": {
+     "label": "Richtung"
+    },
+    "width": {
+     "label": "Breite"
+    },
+    "feather": {
+     "label": "Weiche Kante"
+    }
+   }
+  },
+  "sdissolveflash": {
+   "name": "S_DissolveFlash",
+   "description": "Überblendet durch einen weichen Lichtblitz mit Blitzhelligkeit, Farbe und Kurvenschärfe.",
+   "params": {
+    "progress": {
+     "label": "Fortschritt"
+    },
+    "brightness": {
+     "label": "Blitzhelligkeit"
+    },
+    "color": {
+     "label": "Blitzfarbe"
+    },
+    "sigma": {
+     "label": "Kurvenschärfe"
+    }
+   }
+  },
+  "cardwipe": {
+   "name": "Card Wipe",
+   "description": "Dreht ein Kartenraster von der Ebene zum Hintergrund um, mit Zeilen, Spalten und einer Staffelung pro Zelle.",
+   "params": {
+    "progress": {
+     "label": "Übergangsabschluss"
+    },
+    "rows": {
+     "label": "Zeilen"
+    },
+    "columns": {
+     "label": "Spalten"
+    },
+    "stagger": {
+     "label": "Versatz"
+    }
+   }
   }
  }
 }

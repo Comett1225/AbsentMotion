@@ -1,0 +1,49 @@
+{
+ "id": "venetianblinds",
+ "name": "Venetian Blinds",
+ "category": "ae",
+ "group": "aetime",
+ "since": "5.5.5",
+ "description": "Wipes through rotating slats, with Direction, Width and Feather controlling the blinds.",
+ "params": [
+  {
+   "id": "progress",
+   "label": "Transition Completion",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "direction",
+   "label": "Direction",
+   "type": "angle",
+   "default": 0,
+   "min": -360,
+   "max": 360,
+   "step": 0.5
+  },
+  {
+   "id": "width",
+   "label": "Width",
+   "type": "float",
+   "default": 40,
+   "min": 4,
+   "max": 300,
+   "step": 0.5,
+   "unit": "px"
+  },
+  {
+   "id": "feather",
+   "label": "Feather",
+   "type": "float",
+   "default": 0.05,
+   "min": 0.001,
+   "max": 0.5,
+   "step": 0.001
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform shader backdrop;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float progress;\nuniform float direction;\nuniform float width;\nuniform float feather;\nhalf4 main(float2 coord) {\n    float2 d = coord - screen.xy;\n    float a = radians(direction);\n    float x = d.x * cos(a) + d.y * sin(a);\n    float s = fract(x / max(width, 1.0));\n    float band = abs(s - 0.5) * 2.0;\n    float t = clamp(progress, 0.0, 1.0);\n    float f = max(feather, 0.001);\n    float mask = smoothstep(t - f, t + f, band);\n    return half4(mix(backdrop.eval(coord), image.eval(coord), half(mask)));\n}\n"
+}

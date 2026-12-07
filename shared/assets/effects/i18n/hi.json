@@ -11322,6 +11322,144 @@
      "label": "साइज़"
     }
    }
+  },
+  "sdissolveblur": {
+   "name": "S_DissolveBlur",
+   "description": "संक्रमण के मध्य से दोनों तरफ धुंधला हो जाता है, फिर एक चिकने एस-वक्र पर क्रॉसफेड ​​हो जाता है।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "maxBlur": {
+     "label": "अधिकतम ब्लर"
+    },
+    "angle": {
+     "label": "कोण"
+    }
+   }
+  },
+  "sdissolveshake": {
+   "name": "S_DissolveShake",
+   "description": "कट में दोनों पक्षों को हिलाता है, संक्रमण के मध्य में एक छोटे ज़ूम के साथ चरम पर पहुँचता है।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "amplitude": {
+     "label": "आयाम"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "zoom": {
+     "label": "ज़ूम"
+    }
+   }
+  },
+  "sswish3d": {
+   "name": "S_Swish3D",
+   "description": "परिप्रेक्ष्य में एक व्हिप-पैन: दोनों पक्ष दिशात्मक धुंधलेपन और एक छोटे 3डी पुश के साथ फ्रेम से बाहर खिसकते हैं।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "direction": {
+     "label": "दिशा"
+    },
+    "travel": {
+     "label": "दूरी"
+    },
+    "samples": {
+     "label": "नमूने"
+    }
+   }
+  },
+  "linearwipe": {
+   "name": "Linear Wipe",
+   "description": "मुलायम पंखदार किनारे के साथ परत और पृष्ठभूमि के बीच एक कोण पर पोंछें।",
+   "params": {
+    "progress": {
+     "label": "संक्रमण समापन"
+    },
+    "angle": {
+     "label": "वाइप एंगल"
+    },
+    "feather": {
+     "label": "फ़ेदर"
+    }
+   }
+  },
+  "sradialwipe": {
+   "name": "S_RadialWipe",
+   "description": "नरम किनारे और समायोज्य प्रारंभ कोण के साथ एक घड़ी-शैली रेडियल वाइप।",
+   "params": {
+    "progress": {
+     "label": "संक्रमण समापन"
+    },
+    "start": {
+     "label": "स्टार्ट एंगल"
+    },
+    "center": {
+     "label": "वाइप सेंटर"
+    },
+    "feather": {
+     "label": "फ़ेदर"
+    }
+   }
+  },
+  "venetianblinds": {
+   "name": "Venetian Blinds",
+   "description": "दिशा, चौड़ाई और पंख द्वारा ब्लाइंड्स को नियंत्रित करने के साथ, घूमने वाली स्लैट्स के माध्यम से पोंछता है।",
+   "params": {
+    "progress": {
+     "label": "संक्रमण समापन"
+    },
+    "direction": {
+     "label": "दिशा"
+    },
+    "width": {
+     "label": "चौड़ाई"
+    },
+    "feather": {
+     "label": "फ़ेदर"
+    }
+   }
+  },
+  "sdissolveflash": {
+   "name": "S_DissolveFlash",
+   "description": "फ्लैश ब्राइटनेस, कलर और कर्व शार्पनेस के साथ सॉफ्ट लाइट फ्लैश के माध्यम से क्रॉसफेड ​​होता है।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "brightness": {
+     "label": "फ़्लैश चमक"
+    },
+    "color": {
+     "label": "फ़्लैश रंग"
+    },
+    "sigma": {
+     "label": "वक्र तीक्ष्णता"
+    }
+   }
+  },
+  "cardwipe": {
+   "name": "Card Wipe",
+   "description": "पंक्तियों, स्तंभों और एक प्रति-सेल स्टैगर के साथ, कार्ड के ग्रिड को परत से पृष्ठभूमि तक फ़्लिप करता है।",
+   "params": {
+    "progress": {
+     "label": "संक्रमण समापन"
+    },
+    "rows": {
+     "label": "पंक्तियाँ"
+    },
+    "columns": {
+     "label": "कॉलम"
+    },
+    "stagger": {
+     "label": "स्टैगर"
+    }
+   }
   }
  }
 }

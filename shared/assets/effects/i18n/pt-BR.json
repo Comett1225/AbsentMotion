@@ -11322,6 +11322,144 @@
      "label": "Tamanho"
     }
    }
+  },
+  "sdissolveblur": {
+   "name": "S_DissolveBlur",
+   "description": "Desfoca ambos os lados no meio da transição e, em seguida, faz crossfade em uma curva S suave.",
+   "params": {
+    "progress": {
+     "label": "Progresso"
+    },
+    "maxBlur": {
+     "label": "Desfoque máx."
+    },
+    "angle": {
+     "label": "Ângulo"
+    }
+   }
+  },
+  "sdissolveshake": {
+   "name": "S_DissolveShake",
+   "description": "Agita ambos os lados no corte, atingindo o pico com um zoom curto no meio da transição.",
+   "params": {
+    "progress": {
+     "label": "Progresso"
+    },
+    "amplitude": {
+     "label": "Amplitude"
+    },
+    "frequency": {
+     "label": "Frequência"
+    },
+    "zoom": {
+     "label": "Zoom"
+    }
+   }
+  },
+  "sswish3d": {
+   "name": "S_Swish3D",
+   "description": "Uma panorâmica em perspectiva: ambos os lados deslizam para fora do quadro com desfoque direcional e um breve empurrão 3D.",
+   "params": {
+    "progress": {
+     "label": "Progresso"
+    },
+    "direction": {
+     "label": "Direção"
+    },
+    "travel": {
+     "label": "Distância"
+    },
+    "samples": {
+     "label": "Amostras"
+    }
+   }
+  },
+  "linearwipe": {
+   "name": "Linear Wipe",
+   "description": "Limpa entre a camada e o fundo ao longo de um ângulo, com uma borda suave e enevoada.",
+   "params": {
+    "progress": {
+     "label": "Conclusão da transição"
+    },
+    "angle": {
+     "label": "Ângulo de limpeza"
+    },
+    "feather": {
+     "label": "Suavidade"
+    }
+   }
+  },
+  "sradialwipe": {
+   "name": "S_RadialWipe",
+   "description": "Uma limpeza radial tipo relógio com borda suave e ângulo inicial ajustável.",
+   "params": {
+    "progress": {
+     "label": "Conclusão da transição"
+    },
+    "start": {
+     "label": "Ângulo inicial"
+    },
+    "center": {
+     "label": "Limpar Centro"
+    },
+    "feather": {
+     "label": "Suavidade"
+    }
+   }
+  },
+  "venetianblinds": {
+   "name": "Venetian Blinds",
+   "description": "Limpa através de ripas giratórias, com Direção, Largura e Pena controlando as persianas.",
+   "params": {
+    "progress": {
+     "label": "Conclusão da transição"
+    },
+    "direction": {
+     "label": "Direção"
+    },
+    "width": {
+     "label": "Largura"
+    },
+    "feather": {
+     "label": "Suavidade"
+    }
+   }
+  },
+  "sdissolveflash": {
+   "name": "S_DissolveFlash",
+   "description": "Crossfades através de um flash de luz suave, com brilho do flash, cor e nitidez das curvas.",
+   "params": {
+    "progress": {
+     "label": "Progresso"
+    },
+    "brightness": {
+     "label": "Brilho do Flash"
+    },
+    "color": {
+     "label": "Cor Flash"
+    },
+    "sigma": {
+     "label": "Nitidez da curva"
+    }
+   }
+  },
+  "cardwipe": {
+   "name": "Card Wipe",
+   "description": "Inverte uma grade de cartões da camada para o fundo, com linhas, colunas e um escalonamento por célula.",
+   "params": {
+    "progress": {
+     "label": "Conclusão da transição"
+    },
+    "rows": {
+     "label": "Linhas"
+    },
+    "columns": {
+     "label": "Colunas"
+    },
+    "stagger": {
+     "label": "Escalonamento"
+    }
+   }
   }
  }
 }

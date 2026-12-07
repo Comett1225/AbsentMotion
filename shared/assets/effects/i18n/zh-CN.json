@@ -11322,6 +11322,144 @@
      "label": "大小"
     }
    }
+  },
+  "sdissolveblur": {
+   "name": "S_DissolveBlur",
+   "description": "通过过渡的中间模糊两侧，然后在平滑的 S 曲线上交叉淡入淡出。",
+   "params": {
+    "progress": {
+     "label": "进度"
+    },
+    "maxBlur": {
+     "label": "最大模糊"
+    },
+    "angle": {
+     "label": "角度"
+    }
+   }
+  },
+  "sdissolveshake": {
+   "name": "S_DissolveShake",
+   "description": "将两侧摇动到剪辑中，在过渡中间用短变焦达到峰值。",
+   "params": {
+    "progress": {
+     "label": "进度"
+    },
+    "amplitude": {
+     "label": "振幅"
+    },
+    "frequency": {
+     "label": "频率"
+    },
+    "zoom": {
+     "label": "缩放"
+    }
+   }
+  },
+  "sswish3d": {
+   "name": "S_Swish3D",
+   "description": "透视中的快速平移：两侧滑出画面，并伴有方向模糊和短暂的 3D 推动。",
+   "params": {
+    "progress": {
+     "label": "进度"
+    },
+    "direction": {
+     "label": "方向"
+    },
+    "travel": {
+     "label": "距离"
+    },
+    "samples": {
+     "label": "采样"
+    }
+   }
+  },
+  "linearwipe": {
+   "name": "Linear Wipe",
+   "description": "沿一定角度在图层和背景之间擦拭，并具有柔软的羽状边缘。",
+   "params": {
+    "progress": {
+     "label": "过渡完成"
+    },
+    "angle": {
+     "label": "擦拭角度"
+    },
+    "feather": {
+     "label": "羽化"
+    }
+   }
+  },
+  "sradialwipe": {
+   "name": "S_RadialWipe",
+   "description": "时钟式径向擦拭，具有柔软的边缘和可调节的起始角度。",
+   "params": {
+    "progress": {
+     "label": "过渡完成"
+    },
+    "start": {
+     "label": "起始角度"
+    },
+    "center": {
+     "label": "擦拭中心"
+    },
+    "feather": {
+     "label": "羽化"
+    }
+   }
+  },
+  "venetianblinds": {
+   "name": "Venetian Blinds",
+   "description": "通过旋转板条擦拭，用“方向”、“宽度”和“羽化”控制百叶窗。",
+   "params": {
+    "progress": {
+     "label": "过渡完成"
+    },
+    "direction": {
+     "label": "方向"
+    },
+    "width": {
+     "label": "宽度"
+    },
+    "feather": {
+     "label": "羽化"
+    }
+   }
+  },
+  "sdissolveflash": {
+   "name": "S_DissolveFlash",
+   "description": "通过柔和的闪光进行交叉淡入淡出，具有闪光亮度、颜色和曲线清晰度。",
+   "params": {
+    "progress": {
+     "label": "进度"
+    },
+    "brightness": {
+     "label": "闪光灯亮度"
+    },
+    "color": {
+     "label": "闪光颜色"
+    },
+    "sigma": {
+     "label": "曲线锐度"
+    }
+   }
+  },
+  "cardwipe": {
+   "name": "Card Wipe",
+   "description": "将卡片网格从图层翻转到背景，具有行、列和每个单元格交错。",
+   "params": {
+    "progress": {
+     "label": "过渡完成"
+    },
+    "rows": {
+     "label": "行"
+    },
+    "columns": {
+     "label": "专栏"
+    },
+    "stagger": {
+     "label": "交错"
+    }
+   }
   }
  }
 }

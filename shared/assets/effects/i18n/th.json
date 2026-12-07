@@ -11322,6 +11322,144 @@
      "label": "ขนาด"
     }
    }
+  },
+  "sdissolveblur": {
+   "name": "S_DissolveBlur",
+   "description": "เบลอทั้งสองด้านผ่านช่วงกึ่งกลางของการเปลี่ยนภาพ จากนั้นจึงครอสเฟดบนเส้นโค้ง S ที่ราบรื่น",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "maxBlur": {
+     "label": "เบลอสูงสุด"
+    },
+    "angle": {
+     "label": "มุม"
+    }
+   }
+  },
+  "sdissolveshake": {
+   "name": "S_DissolveShake",
+   "description": "เขย่าทั้งสองด้านเข้าไปในการตัด โดยซูมเข้าช่วงสั้นๆ ที่กึ่งกลางของการเปลี่ยนภาพ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "amplitude": {
+     "label": "แอมพลิจูด"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "zoom": {
+     "label": "ซูม"
+    }
+   }
+  },
+  "sswish3d": {
+   "name": "S_Swish3D",
+   "description": "มุมมองแบบแส้ในเปอร์สเปคทีฟ: ทั้งสองฝ่ายเลื่อนออกจากเฟรมพร้อมการเบลอทิศทางและการกด 3D สั้นๆ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "direction": {
+     "label": "ทิศทาง"
+    },
+    "travel": {
+     "label": "ระยะห่าง"
+    },
+    "samples": {
+     "label": "ตัวอย่าง"
+    }
+   }
+  },
+  "linearwipe": {
+   "name": "Linear Wipe",
+   "description": "เช็ดระหว่างเลเยอร์และฉากหลังตามมุม โดยมีขอบขนนกที่อ่อนนุ่ม",
+   "params": {
+    "progress": {
+     "label": "การเปลี่ยนแปลงเสร็จสมบูรณ์"
+    },
+    "angle": {
+     "label": "เช็ดมุม"
+    },
+    "feather": {
+     "label": "ความฟุ้ง"
+    }
+   }
+  },
+  "sradialwipe": {
+   "name": "S_RadialWipe",
+   "description": "การเช็ดแบบรัศมีแบบนาฬิกาพร้อมขอบที่นุ่มนวลและมุมเริ่มต้นที่ปรับได้",
+   "params": {
+    "progress": {
+     "label": "การเปลี่ยนแปลงเสร็จสมบูรณ์"
+    },
+    "start": {
+     "label": "มุมเริ่ม"
+    },
+    "center": {
+     "label": "เช็ดศูนย์"
+    },
+    "feather": {
+     "label": "ความฟุ้ง"
+    }
+   }
+  },
+  "venetianblinds": {
+   "name": "Venetian Blinds",
+   "description": "เช็ดผ่านแผ่นระแนงหมุน โดยมีทิศทาง ความกว้าง และขนนกควบคุมมู่ลี่",
+   "params": {
+    "progress": {
+     "label": "การเปลี่ยนแปลงเสร็จสมบูรณ์"
+    },
+    "direction": {
+     "label": "ทิศทาง"
+    },
+    "width": {
+     "label": "ความกว้าง"
+    },
+    "feather": {
+     "label": "ความฟุ้ง"
+    }
+   }
+  },
+  "sdissolveflash": {
+   "name": "S_DissolveFlash",
+   "description": "สลับแสงแฟลชด้วยแสงแฟลชที่นุ่มนวล พร้อมด้วยความสว่างของแฟลช สี และความคมชัดของเส้นโค้ง",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "brightness": {
+     "label": "ความสว่างแฟลช"
+    },
+    "color": {
+     "label": "สีแฟลช"
+    },
+    "sigma": {
+     "label": "ความคมชัดของเส้นโค้ง"
+    }
+   }
+  },
+  "cardwipe": {
+   "name": "Card Wipe",
+   "description": "พลิกตารางการ์ดจากเลเยอร์ไปยังฉากหลัง โดยมีแถว คอลัมน์ และ Stagger ต่อเซลล์",
+   "params": {
+    "progress": {
+     "label": "การเปลี่ยนแปลงเสร็จสมบูรณ์"
+    },
+    "rows": {
+     "label": "แถว"
+    },
+    "columns": {
+     "label": "คอลัมน์"
+    },
+    "stagger": {
+     "label": "เหลื่อม"
+    }
+   }
   }
  }
 }

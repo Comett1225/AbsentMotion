@@ -1,0 +1,51 @@
+{
+ "id": "sdissolveshake",
+ "name": "S_DissolveShake",
+ "category": "ae",
+ "group": "aetime",
+ "since": "5.5.5",
+ "description": "Shakes both sides into the cut, peaking with a short zoom at the middle of the transition.",
+ "params": [
+  {
+   "id": "progress",
+   "label": "Progress",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "amplitude",
+   "label": "Amplitude",
+   "type": "float",
+   "default": 24,
+   "min": 0,
+   "max": 200,
+   "step": 0.1,
+   "unit": "px"
+  },
+  {
+   "id": "frequency",
+   "label": "Frequency",
+   "type": "float",
+   "default": 8,
+   "min": 0.1,
+   "max": 60,
+   "step": 0.1,
+   "unit": "Hz"
+  },
+  {
+   "id": "zoom",
+   "label": "Zoom",
+   "type": "float",
+   "default": 0.15,
+   "min": 0,
+   "max": 0.6,
+   "step": 0.01,
+   "percent": true
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform shader backdrop;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float progress;\nuniform float amplitude;\nuniform float frequency;\nuniform float zoom;\nfloat2 edge(float2 p, float2 lo, float2 hi) {\n    float2 span = hi - lo;\n    p = abs(p - lo);\n    p = mod(p, 2.0 * span);\n    p = span - abs(p - span);\n    return p + lo;\n}\nhalf4 main(float2 coord) {\n    float2 lo = screen.xy + 0.5;\n    float2 hi = screen.xy + screen.zw - 0.5;\n    float t = clamp(progress, 0.0, 1.0);\n    float peak = sin(3.1415926 * t);\n    float2 c = (lo + hi) * 0.5;\n    float2 shake = float2(sin(time * frequency * 6.2831853), cos(time * frequency * 4.712389)) * amplitude * peak;\n    float scale = 1.0 + zoom * peak;\n    float2 aCoord = c + (coord - c) / scale + shake;\n    float2 bCoord = c + (coord - c) / scale - shake;\n    half4 a = image.eval(edge(aCoord, lo, hi));\n    half4 b = backdrop.eval(edge(bCoord, lo, hi));\n    return half4(mix(a, b, half(smoothstep(0.15, 0.85, t))));\n}\n"
+}

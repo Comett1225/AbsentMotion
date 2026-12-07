@@ -11322,6 +11322,144 @@
      "label": "সাইজ"
     }
    }
+  },
+  "sdissolveblur": {
+   "name": "S_DissolveBlur",
+   "description": "ট্রানজিশনের মাঝখান দিয়ে উভয় দিক ঝাপসা করে, তারপর একটি মসৃণ S-বক্ররেখায় ক্রসফেড করে।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "maxBlur": {
+     "label": "সর্বোচ্চ ব্লার"
+    },
+    "angle": {
+     "label": "কোণ"
+    }
+   }
+  },
+  "sdissolveshake": {
+   "name": "S_DissolveShake",
+   "description": "ট্রানজিশনের মাঝখানে একটি ছোট জুম দিয়ে পিকিং করে কাটার মধ্যে উভয় পক্ষকে ঝাঁকান।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "amplitude": {
+     "label": "অ্যামপ্লিচিউড"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "zoom": {
+     "label": "জুম"
+    }
+   }
+  },
+  "sswish3d": {
+   "name": "S_Swish3D",
+   "description": "দৃষ্টিভঙ্গিতে একটি চাবুক-প্যান: উভয় দিক দিকনির্দেশক অস্পষ্টতা এবং একটি ছোট 3D পুশ সহ ফ্রেমের বাইরে স্লাইড করে।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "direction": {
+     "label": "দিক"
+    },
+    "travel": {
+     "label": "দূরত্ব"
+    },
+    "samples": {
+     "label": "নমুনা"
+    }
+   }
+  },
+  "linearwipe": {
+   "name": "Linear Wipe",
+   "description": "একটি কোণ বরাবর স্তর এবং পটভূমির মধ্যে মোছা, একটি নরম পালকযুক্ত প্রান্ত দিয়ে।",
+   "params": {
+    "progress": {
+     "label": "উত্তরণ সমাপ্তি"
+    },
+    "angle": {
+     "label": "কোণ মুছা"
+    },
+    "feather": {
+     "label": "ফেদার"
+    }
+   }
+  },
+  "sradialwipe": {
+   "name": "S_RadialWipe",
+   "description": "একটি নরম প্রান্ত এবং সামঞ্জস্যযোগ্য শুরু কোণ সহ একটি ঘড়ি-শৈলী রেডিয়াল মুছা।",
+   "params": {
+    "progress": {
+     "label": "উত্তরণ সমাপ্তি"
+    },
+    "start": {
+     "label": "স্টার্ট অ্যাঙ্গেল"
+    },
+    "center": {
+     "label": "কেন্দ্র মুছা"
+    },
+    "feather": {
+     "label": "ফেদার"
+    }
+   }
+  },
+  "venetianblinds": {
+   "name": "Venetian Blinds",
+   "description": "ঘোরানো স্ল্যাটের মাধ্যমে মুছে দেয়, দিকনির্দেশ, প্রস্থ এবং পালক ব্লাইন্ডগুলিকে নিয়ন্ত্রণ করে।",
+   "params": {
+    "progress": {
+     "label": "উত্তরণ সমাপ্তি"
+    },
+    "direction": {
+     "label": "দিক"
+    },
+    "width": {
+     "label": "প্রস্থ"
+    },
+    "feather": {
+     "label": "ফেদার"
+    }
+   }
+  },
+  "sdissolveflash": {
+   "name": "S_DissolveFlash",
+   "description": "ফ্ল্যাশ উজ্জ্বলতা, রঙ এবং কার্ভ তীক্ষ্ণতা সহ একটি নরম আলোর ফ্ল্যাশের মাধ্যমে ক্রসফেড করে।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "brightness": {
+     "label": "ফ্ল্যাশ উজ্জ্বলতা"
+    },
+    "color": {
+     "label": "ফ্ল্যাশ রঙ"
+    },
+    "sigma": {
+     "label": "কার্ভ তীক্ষ্ণতা"
+    }
+   }
+  },
+  "cardwipe": {
+   "name": "Card Wipe",
+   "description": "সারি, কলাম এবং একটি প্রতি-কক্ষ স্ট্যাগার সহ স্তর থেকে ব্যাকড্রপে কার্ডের একটি গ্রিড ফ্লিপ করে৷",
+   "params": {
+    "progress": {
+     "label": "উত্তরণ সমাপ্তি"
+    },
+    "rows": {
+     "label": "সারি"
+    },
+    "columns": {
+     "label": "কলাম"
+    },
+    "stagger": {
+     "label": "স্ট্যাগার"
+    }
+   }
   }
  }
 }

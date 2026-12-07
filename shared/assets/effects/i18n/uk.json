@@ -11322,6 +11322,144 @@
      "label": "Розмір"
     }
    }
+  },
+  "sdissolveblur": {
+   "name": "S_DissolveBlur",
+   "description": "Розмиває обидві сторони до середини переходу, а потім перетинає плавну S-криву.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "maxBlur": {
+     "label": "Макс. розмиття"
+    },
+    "angle": {
+     "label": "Кут"
+    }
+   }
+  },
+  "sdissolveshake": {
+   "name": "S_DissolveShake",
+   "description": "Струсить обидві сторони в розрізі, підкреслюючи коротке збільшення в середині переходу.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "amplitude": {
+     "label": "Амплітуда"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "zoom": {
+     "label": "Масштаб"
+    }
+   }
+  },
+  "sswish3d": {
+   "name": "S_Swish3D",
+   "description": "Сковорода в перспективі: обидві сторони висуваються з кадру завдяки спрямованому розмиванню та короткому 3D-поштовху.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "direction": {
+     "label": "Напрямок"
+    },
+    "travel": {
+     "label": "Відстань"
+    },
+    "samples": {
+     "label": "Вибірки"
+    }
+   }
+  },
+  "linearwipe": {
+   "name": "Linear Wipe",
+   "description": "Витирає між шаром і фоном під кутом, з м’яким перистим краєм.",
+   "params": {
+    "progress": {
+     "label": "Завершення переходу"
+    },
+    "angle": {
+     "label": "Кут витирання"
+    },
+    "feather": {
+     "label": "Розтушовування"
+    }
+   }
+  },
+  "sradialwipe": {
+   "name": "S_RadialWipe",
+   "description": "Радіальна серветка в стилі годинника з м’яким краєм і регульованим початковим кутом.",
+   "params": {
+    "progress": {
+     "label": "Завершення переходу"
+    },
+    "start": {
+     "label": "Початковий кут"
+    },
+    "center": {
+     "label": "Центр очищення"
+    },
+    "feather": {
+     "label": "Розтушовування"
+    }
+   }
+  },
+  "venetianblinds": {
+   "name": "Venetian Blinds",
+   "description": "Протирає крізь обертові рейки, за допомогою напряму, ширини та пір’я, що контролюють жалюзі.",
+   "params": {
+    "progress": {
+     "label": "Завершення переходу"
+    },
+    "direction": {
+     "label": "Напрямок"
+    },
+    "width": {
+     "label": "Ширина"
+    },
+    "feather": {
+     "label": "Розтушовування"
+    }
+   }
+  },
+  "sdissolveflash": {
+   "name": "S_DissolveFlash",
+   "description": "Перехресне плавне освітлення через спалах м’якого світла з яскравістю спалаху, кольором і чіткістю кривої.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "brightness": {
+     "label": "Яскравість спалаху"
+    },
+    "color": {
+     "label": "Flash Color"
+    },
+    "sigma": {
+     "label": "Різкість кривої"
+    }
+   }
+  },
+  "cardwipe": {
+   "name": "Card Wipe",
+   "description": "Перевертає сітку карток із шару на фон із рядками, стовпцями та кожною коміркою.",
+   "params": {
+    "progress": {
+     "label": "Завершення переходу"
+    },
+    "rows": {
+     "label": "Рядки"
+    },
+    "columns": {
+     "label": "Стовпці"
+    },
+    "stagger": {
+     "label": "Зміщення рядів"
+    }
+   }
   }
  }
 }

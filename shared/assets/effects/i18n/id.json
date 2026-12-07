@@ -11322,6 +11322,144 @@
      "label": "Ukuran"
     }
    }
+  },
+  "sdissolveblur": {
+   "name": "S_DissolveBlur",
+   "description": "Mengaburkan kedua sisi melalui tengah transisi, lalu memudarkan silang pada kurva S yang mulus.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "maxBlur": {
+     "label": "Blur maks."
+    },
+    "angle": {
+     "label": "Sudut"
+    }
+   }
+  },
+  "sdissolveshake": {
+   "name": "S_DissolveShake",
+   "description": "Goyangkan kedua sisi ke dalam potongan, memuncak dengan zoom pendek di tengah transisi.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "amplitude": {
+     "label": "Amplitudo"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "zoom": {
+     "label": "Zoom"
+    }
+   }
+  },
+  "sswish3d": {
+   "name": "S_Swish3D",
+   "description": "Perspektif yang luar biasa: kedua sisi meluncur keluar bingkai dengan kekaburan terarah dan dorongan 3D singkat.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "direction": {
+     "label": "Arah"
+    },
+    "travel": {
+     "label": "Jarak"
+    },
+    "samples": {
+     "label": "Sampel"
+    }
+   }
+  },
+  "linearwipe": {
+   "name": "Linear Wipe",
+   "description": "Menyeka antara lapisan dan latar belakang secara miring, dengan tepi berbulu lembut.",
+   "params": {
+    "progress": {
+     "label": "Penyelesaian Transisi"
+    },
+    "angle": {
+     "label": "Sudut Lap"
+    },
+    "feather": {
+     "label": "Feather"
+    }
+   }
+  },
+  "sradialwipe": {
+   "name": "S_RadialWipe",
+   "description": "Penghapusan radial bergaya jam dengan tepi lembut dan sudut awal yang dapat disesuaikan.",
+   "params": {
+    "progress": {
+     "label": "Penyelesaian Transisi"
+    },
+    "start": {
+     "label": "Sudut Awal"
+    },
+    "center": {
+     "label": "Pusat Penghapusan"
+    },
+    "feather": {
+     "label": "Feather"
+    }
+   }
+  },
+  "venetianblinds": {
+   "name": "Venetian Blinds",
+   "description": "Menyeka melalui bilah yang berputar, dengan Arah, Lebar, dan Bulu mengendalikan tirai.",
+   "params": {
+    "progress": {
+     "label": "Penyelesaian Transisi"
+    },
+    "direction": {
+     "label": "Arah"
+    },
+    "width": {
+     "label": "Lebar"
+    },
+    "feather": {
+     "label": "Feather"
+    }
+   }
+  },
+  "sdissolveflash": {
+   "name": "S_DissolveFlash",
+   "description": "Crossfade melalui flash cahaya lembut, dengan Kecerahan Flash, Warna dan Ketajaman Kurva.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "brightness": {
+     "label": "Kecerahan Lampu Kilat"
+    },
+    "color": {
+     "label": "Warna Kilat"
+    },
+    "sigma": {
+     "label": "Ketajaman Kurva"
+    }
+   }
+  },
+  "cardwipe": {
+   "name": "Card Wipe",
+   "description": "Membalik petak kartu dari lapisan ke latar belakang, dengan Baris, Kolom, dan Stagger per sel.",
+   "params": {
+    "progress": {
+     "label": "Penyelesaian Transisi"
+    },
+    "rows": {
+     "label": "Baris"
+    },
+    "columns": {
+     "label": "Kolom"
+    },
+    "stagger": {
+     "label": "Jeda"
+    }
+   }
   }
  }
 }

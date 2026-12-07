@@ -11322,6 +11322,144 @@
      "label": "Boyut"
     }
    }
+  },
+  "sdissolveblur": {
+   "name": "S_DissolveBlur",
+   "description": "Geçişin ortasında her iki tarafı da bulanıklaştırır, ardından yumuşak bir S eğrisi üzerinde çapraz geçiş yapar.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "maxBlur": {
+     "label": "Maks. bulanıklık"
+    },
+    "angle": {
+     "label": "Açı"
+    }
+   }
+  },
+  "sdissolveshake": {
+   "name": "S_DissolveShake",
+   "description": "Geçişin ortasında kısa bir yakınlaştırmayla zirveye ulaşarak her iki tarafı da keserek sallar.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "amplitude": {
+     "label": "Genlik"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "zoom": {
+     "label": "Zoom"
+    }
+   }
+  },
+  "sswish3d": {
+   "name": "S_Swish3D",
+   "description": "Perspektifte bir kaydırma: her iki taraf da yön bulanıklığı ve kısa bir 3D itme ile çerçevenin dışına kayar.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "direction": {
+     "label": "Yön"
+    },
+    "travel": {
+     "label": "Mesafe"
+    },
+    "samples": {
+     "label": "Örnekler"
+    }
+   }
+  },
+  "linearwipe": {
+   "name": "Linear Wipe",
+   "description": "Katman ile zemin arasında, yumuşak tüylü kenarlı, açılı bir şekilde silinir.",
+   "params": {
+    "progress": {
+     "label": "Geçişin Tamamlanması"
+    },
+    "angle": {
+     "label": "Silme Açısı"
+    },
+    "feather": {
+     "label": "Kenar yumuşatma"
+    }
+   }
+  },
+  "sradialwipe": {
+   "name": "S_RadialWipe",
+   "description": "Yumuşak kenarlı ve ayarlanabilir başlangıç ​​açısına sahip saat tarzı radyal silme.",
+   "params": {
+    "progress": {
+     "label": "Geçişin Tamamlanması"
+    },
+    "start": {
+     "label": "Başlangıç açısı"
+    },
+    "center": {
+     "label": "Merkezi Sil"
+    },
+    "feather": {
+     "label": "Kenar yumuşatma"
+    }
+   }
+  },
+  "venetianblinds": {
+   "name": "Venetian Blinds",
+   "description": "Yön, Genişlik ve Geçiş Yumuşatma perdelerini kontrol ederek dönen çıtaları siler.",
+   "params": {
+    "progress": {
+     "label": "Geçişin Tamamlanması"
+    },
+    "direction": {
+     "label": "Yön"
+    },
+    "width": {
+     "label": "Genişlik"
+    },
+    "feather": {
+     "label": "Kenar yumuşatma"
+    }
+   }
+  },
+  "sdissolveflash": {
+   "name": "S_DissolveFlash",
+   "description": "Flaş Parlaklığı, Renk ve Eğri Keskinliği ile yumuşak bir ışık flaşıyla çapraz geçiş yapar.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "brightness": {
+     "label": "Flaş Parlaklığı"
+    },
+    "color": {
+     "label": "Flaş Rengi"
+    },
+    "sigma": {
+     "label": "Kavis Keskinliği"
+    }
+   }
+  },
+  "cardwipe": {
+   "name": "Card Wipe",
+   "description": "Satırlar, Sütunlar ve hücre başına Stagger ile kartlardan oluşan bir ızgarayı katmandan arka plana çevirir.",
+   "params": {
+    "progress": {
+     "label": "Geçişin Tamamlanması"
+    },
+    "rows": {
+     "label": "Satırlar"
+    },
+    "columns": {
+     "label": "Sütunlar"
+    },
+    "stagger": {
+     "label": "Kademelendirme"
+    }
+   }
   }
  }
 }

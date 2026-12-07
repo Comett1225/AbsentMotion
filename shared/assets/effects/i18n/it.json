@@ -11322,6 +11322,144 @@
      "label": "Dimensione"
     }
    }
+  },
+  "sdissolveblur": {
+   "name": "S_DissolveBlur",
+   "description": "Sfoca entrambi i lati durante la metà della transizione, quindi esegue una dissolvenza incrociata su una curva a S uniforme.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "maxBlur": {
+     "label": "Sfocatura max."
+    },
+    "angle": {
+     "label": "Angolo"
+    }
+   }
+  },
+  "sdissolveshake": {
+   "name": "S_DissolveShake",
+   "description": "Scuote entrambi i lati nel taglio, raggiungendo il picco con un breve zoom al centro della transizione.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "amplitude": {
+     "label": "Ampiezza"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "zoom": {
+     "label": "Zoom"
+    }
+   }
+  },
+  "sswish3d": {
+   "name": "S_Swish3D",
+   "description": "Una frustata in prospettiva: entrambi i lati scivolano fuori dall'inquadratura con sfocatura direzionale e una breve spinta 3D.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "direction": {
+     "label": "Direzione"
+    },
+    "travel": {
+     "label": "Distanza"
+    },
+    "samples": {
+     "label": "Campioni"
+    }
+   }
+  },
+  "linearwipe": {
+   "name": "Linear Wipe",
+   "description": "Si estende tra lo strato e lo sfondo lungo un angolo, con un morbido bordo sfumato.",
+   "params": {
+    "progress": {
+     "label": "Completamento della transizione"
+    },
+    "angle": {
+     "label": "Angolo di copertura"
+    },
+    "feather": {
+     "label": "Sfumatura"
+    }
+   }
+  },
+  "sradialwipe": {
+   "name": "S_RadialWipe",
+   "description": "Una pulizia radiale in stile orologio con bordo morbido e angolo iniziale regolabile.",
+   "params": {
+    "progress": {
+     "label": "Completamento della transizione"
+    },
+    "start": {
+     "label": "Angolo iniziale"
+    },
+    "center": {
+     "label": "Pulisci centro"
+    },
+    "feather": {
+     "label": "Sfumatura"
+    }
+   }
+  },
+  "venetianblinds": {
+   "name": "Venetian Blinds",
+   "description": "Si pulisce attraverso le lamelle rotanti, con Direzione, Larghezza e Sfumatura che controllano le tende.",
+   "params": {
+    "progress": {
+     "label": "Completamento della transizione"
+    },
+    "direction": {
+     "label": "Direzione"
+    },
+    "width": {
+     "label": "Larghezza"
+    },
+    "feather": {
+     "label": "Sfumatura"
+    }
+   }
+  },
+  "sdissolveflash": {
+   "name": "S_DissolveFlash",
+   "description": "Dissolvenze incrociate attraverso un flash di luce morbida, con luminosità flash, colore e nitidezza curva.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "brightness": {
+     "label": "Luminosità flash"
+    },
+    "color": {
+     "label": "Colore flash"
+    },
+    "sigma": {
+     "label": "Nitidezza della curva"
+    }
+   }
+  },
+  "cardwipe": {
+   "name": "Card Wipe",
+   "description": "Capovolge una griglia di carte dal livello allo sfondo, con righe, colonne e sfalsamento per cella.",
+   "params": {
+    "progress": {
+     "label": "Completamento della transizione"
+    },
+    "rows": {
+     "label": "Righe"
+    },
+    "columns": {
+     "label": "Colonne"
+    },
+    "stagger": {
+     "label": "Sfalsamento"
+    }
+   }
   }
  }
 }

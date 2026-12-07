@@ -11322,6 +11322,144 @@
      "label": "اندازه"
     }
    }
+  },
+  "sdissolveblur": {
+   "name": "S_DissolveBlur",
+   "description": "هر دو طرف را از وسط انتقال محو می کند، سپس روی یک منحنی S صاف متقاطع می شود.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "maxBlur": {
+     "label": "حداکثر تاری"
+    },
+    "angle": {
+     "label": "زاویه"
+    }
+   }
+  },
+  "sdissolveshake": {
+   "name": "S_DissolveShake",
+   "description": "هر دو طرف را در برش تکان می دهد و با زوم کوتاه در وسط انتقال به اوج می رسد.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "amplitude": {
+     "label": "دامنه"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "zoom": {
+     "label": "بزرگ‌نمایی"
+    }
+   }
+  },
+  "sswish3d": {
+   "name": "S_Swish3D",
+   "description": "یک تابه در پرسپکتیو: هر دو طرف با تاری جهت و یک فشار کوتاه سه بعدی از کادر خارج می‌شوند.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "direction": {
+     "label": "جهت"
+    },
+    "travel": {
+     "label": "فاصله"
+    },
+    "samples": {
+     "label": "نمونه‌ها"
+    }
+   }
+  },
+  "linearwipe": {
+   "name": "Linear Wipe",
+   "description": "بین لایه و پس زمینه در امتداد یک زاویه، با یک لبه پر نرم پاک کنید.",
+   "params": {
+    "progress": {
+     "label": "تکمیل انتقال"
+    },
+    "angle": {
+     "label": "Wipe Angle"
+    },
+    "feather": {
+     "label": "نرمی"
+    }
+   }
+  },
+  "sradialwipe": {
+   "name": "S_RadialWipe",
+   "description": "دستمال مرطوب شعاعی به سبک ساعت با لبه نرم و زاویه شروع قابل تنظیم.",
+   "params": {
+    "progress": {
+     "label": "تکمیل انتقال"
+    },
+    "start": {
+     "label": "زاویه شروع"
+    },
+    "center": {
+     "label": "پاک کردن مرکز"
+    },
+    "feather": {
+     "label": "نرمی"
+    }
+   }
+  },
+  "venetianblinds": {
+   "name": "Venetian Blinds",
+   "description": "با جهت، عرض و پر که پرده‌ها را کنترل می‌کند، از میان لت‌های چرخان پاک می‌شود.",
+   "params": {
+    "progress": {
+     "label": "تکمیل انتقال"
+    },
+    "direction": {
+     "label": "جهت"
+    },
+    "width": {
+     "label": "عرض"
+    },
+    "feather": {
+     "label": "نرمی"
+    }
+   }
+  },
+  "sdissolveflash": {
+   "name": "S_DissolveFlash",
+   "description": "از طریق فلاش نور ملایم، با روشنایی فلاش، رنگ و وضوح منحنی متقاطع می شود.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "brightness": {
+     "label": "روشنایی فلاش"
+    },
+    "color": {
+     "label": "رنگ فلش"
+    },
+    "sigma": {
+     "label": "وضوح منحنی"
+    }
+   }
+  },
+  "cardwipe": {
+   "name": "Card Wipe",
+   "description": "شبکه‌ای از کارت‌ها را با ردیف‌ها، ستون‌ها و یک Stagger برای هر سلول از لایه به پس‌زمینه برمی‌گرداند.",
+   "params": {
+    "progress": {
+     "label": "تکمیل انتقال"
+    },
+    "rows": {
+     "label": "ردیف"
+    },
+    "columns": {
+     "label": "ستون ها"
+    },
+    "stagger": {
+     "label": "پله‌ای"
+    }
+   }
   }
  }
 }

@@ -11322,6 +11322,144 @@
      "label": "Taille"
     }
    }
+  },
+  "sdissolveblur": {
+   "name": "S_DissolveBlur",
+   "description": "Flou les deux côtés au milieu de la transition, puis fondu enchaîné sur une courbe en S douce.",
+   "params": {
+    "progress": {
+     "label": "Progression"
+    },
+    "maxBlur": {
+     "label": "Flou max."
+    },
+    "angle": {
+     "label": "Angle"
+    }
+   }
+  },
+  "sdissolveshake": {
+   "name": "S_DissolveShake",
+   "description": "Secoue les deux côtés dans la coupe, culminant avec un court zoom au milieu de la transition.",
+   "params": {
+    "progress": {
+     "label": "Progression"
+    },
+    "amplitude": {
+     "label": "Amplitude"
+    },
+    "frequency": {
+     "label": "Fréquence"
+    },
+    "zoom": {
+     "label": "Zoom"
+    }
+   }
+  },
+  "sswish3d": {
+   "name": "S_Swish3D",
+   "description": "Un coup de fouet en perspective : les deux côtés glissent hors du cadre avec un flou directionnel et une courte poussée 3D.",
+   "params": {
+    "progress": {
+     "label": "Progression"
+    },
+    "direction": {
+     "label": "Direction"
+    },
+    "travel": {
+     "label": "Distance"
+    },
+    "samples": {
+     "label": "Échantillons"
+    }
+   }
+  },
+  "linearwipe": {
+   "name": "Linear Wipe",
+   "description": "S'efface entre le calque et la toile de fond selon un angle, avec un bord en plumes douces.",
+   "params": {
+    "progress": {
+     "label": "Achèvement de la transition"
+    },
+    "angle": {
+     "label": "Angle de balayage"
+    },
+    "feather": {
+     "label": "Contour progressif"
+    }
+   }
+  },
+  "sradialwipe": {
+   "name": "S_RadialWipe",
+   "description": "Un chiffon radial de style horloge avec un bord doux et un angle de départ réglable.",
+   "params": {
+    "progress": {
+     "label": "Achèvement de la transition"
+    },
+    "start": {
+     "label": "Angle de départ"
+    },
+    "center": {
+     "label": "Essuyer le centre"
+    },
+    "feather": {
+     "label": "Contour progressif"
+    }
+   }
+  },
+  "venetianblinds": {
+   "name": "Venetian Blinds",
+   "description": "Essuyez les lattes rotatives, avec la direction, la largeur et la plume contrôlant les stores.",
+   "params": {
+    "progress": {
+     "label": "Achèvement de la transition"
+    },
+    "direction": {
+     "label": "Direction"
+    },
+    "width": {
+     "label": "Largeur"
+    },
+    "feather": {
+     "label": "Contour progressif"
+    }
+   }
+  },
+  "sdissolveflash": {
+   "name": "S_DissolveFlash",
+   "description": "Fondu enchaîné à travers un flash de lumière douce, avec luminosité du flash, couleur et netteté des courbes.",
+   "params": {
+    "progress": {
+     "label": "Progression"
+    },
+    "brightness": {
+     "label": "Luminosité du flash"
+    },
+    "color": {
+     "label": "Couleur du flash"
+    },
+    "sigma": {
+     "label": "Netteté des courbes"
+    }
+   }
+  },
+  "cardwipe": {
+   "name": "Card Wipe",
+   "description": "Retourne une grille de cartes du calque à l'arrière-plan, avec des lignes, des colonnes et un décalage par cellule.",
+   "params": {
+    "progress": {
+     "label": "Achèvement de la transition"
+    },
+    "rows": {
+     "label": "Lignes"
+    },
+    "columns": {
+     "label": "Colonnes"
+    },
+    "stagger": {
+     "label": "Décalage alterné"
+    }
+   }
   }
  }
 }

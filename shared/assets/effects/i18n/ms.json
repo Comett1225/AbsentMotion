@@ -11322,6 +11322,144 @@
      "label": "Saiz"
     }
    }
+  },
+  "sdissolveblur": {
+   "name": "S_DissolveBlur",
+   "description": "Mengaburkan kedua-dua belah melalui pertengahan peralihan, kemudian menyilang pada lengkung-S yang licin.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "maxBlur": {
+     "label": "Kabur maks."
+    },
+    "angle": {
+     "label": "Sudut"
+    }
+   }
+  },
+  "sdissolveshake": {
+   "name": "S_DissolveShake",
+   "description": "Goncang kedua-dua belah ke dalam potongan, memuncak dengan zum pendek di tengah peralihan.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "amplitude": {
+     "label": "Amplitud"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "zoom": {
+     "label": "Zum"
+    }
+   }
+  },
+  "sswish3d": {
+   "name": "S_Swish3D",
+   "description": "Kuali cambuk dalam perspektif: kedua-dua belah meluncur keluar dari bingkai dengan kabur arah dan tolakan 3D pendek.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "direction": {
+     "label": "Arah"
+    },
+    "travel": {
+     "label": "Jarak"
+    },
+    "samples": {
+     "label": "Sampel"
+    }
+   }
+  },
+  "linearwipe": {
+   "name": "Linear Wipe",
+   "description": "Lap di antara lapisan dan tirai latar di sepanjang sudut, dengan tepi berbulu lembut.",
+   "params": {
+    "progress": {
+     "label": "Selesai Peralihan"
+    },
+    "angle": {
+     "label": "Sudut Lap"
+    },
+    "feather": {
+     "label": "Kelembutan"
+    }
+   }
+  },
+  "sradialwipe": {
+   "name": "S_RadialWipe",
+   "description": "Lap jejari gaya jam dengan tepi lembut dan sudut mula boleh laras.",
+   "params": {
+    "progress": {
+     "label": "Selesai Peralihan"
+    },
+    "start": {
+     "label": "Sudut Mula"
+    },
+    "center": {
+     "label": "Pusat Lap"
+    },
+    "feather": {
+     "label": "Kelembutan"
+    }
+   }
+  },
+  "venetianblinds": {
+   "name": "Venetian Blinds",
+   "description": "Lap melalui selat berputar, dengan Arah, Lebar dan Bulu mengawal bidai.",
+   "params": {
+    "progress": {
+     "label": "Selesai Peralihan"
+    },
+    "direction": {
+     "label": "Arah"
+    },
+    "width": {
+     "label": "Lebar"
+    },
+    "feather": {
+     "label": "Kelembutan"
+    }
+   }
+  },
+  "sdissolveflash": {
+   "name": "S_DissolveFlash",
+   "description": "Menyilang melalui denyar cahaya lembut, dengan Kecerahan Denyar, Warna dan Ketajaman Lengkung.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "brightness": {
+     "label": "Kecerahan Denyar"
+    },
+    "color": {
+     "label": "Warna Denyar"
+    },
+    "sigma": {
+     "label": "Ketajaman Lengkung"
+    }
+   }
+  },
+  "cardwipe": {
+   "name": "Card Wipe",
+   "description": "Membalikkan grid kad dari lapisan ke tirai latar, dengan Baris, Lajur dan Stagger setiap sel.",
+   "params": {
+    "progress": {
+     "label": "Selesai Peralihan"
+    },
+    "rows": {
+     "label": "Baris"
+    },
+    "columns": {
+     "label": "Lajur"
+    },
+    "stagger": {
+     "label": "Selang"
+    }
+   }
   }
  }
 }
