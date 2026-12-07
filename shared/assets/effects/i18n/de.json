@@ -10657,6 +10657,50 @@
      ]
     }
    }
+  },
+  "swarppolar": {
+   "name": "S_WarpPolar",
+   "description": "Morft zwischen dem quadratischen Bild und seiner Polarabwicklung: Interpolation mischt die Abbildung, Winkel dreht die Abwicklung, Skalierung ändert den Radius und Ränder begrenzen oder wiederholen die Naht.",
+   "params": {
+    "interpolation": {
+     "label": "Interpolation"
+    },
+    "angle": {
+     "label": "Winkel"
+    },
+    "scale": {
+     "label": "Skalierung"
+    },
+    "wrap": {
+     "label": "Ränder",
+     "options": [
+      "Begrenzen",
+      "Wiederholen"
+     ]
+    }
+   }
+  },
+  "opticscompensation": {
+   "name": "Optics Compensation",
+   "description": "Kompensiert Linsenverzerrung um die Mitte: Blickwinkel setzt die Brown-Conrady-Stärke, Umgekehrte Verzerrung invertiert sie mit einem kurzen Newton-Schritt und Ränder spiegeln oder verbergen die Ecken.",
+   "params": {
+    "center": {
+     "label": "Mitte"
+    },
+    "fov": {
+     "label": "Blickwinkel"
+    },
+    "reverse": {
+     "label": "Umgekehrte Verzerrung"
+    },
+    "wrap": {
+     "label": "Ränder",
+     "options": [
+      "Spiegeln",
+      "Transparent"
+     ]
+    }
+   }
   }
  }
 }

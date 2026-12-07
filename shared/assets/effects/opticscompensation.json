@@ -1,0 +1,46 @@
+{
+ "id": "opticscompensation",
+ "name": "Optics Compensation",
+ "category": "ae",
+ "group": "aedistort",
+ "since": "5.5.5",
+ "description": "Compensates lens distortion around Center: Field of View sets the Brown-Conrady strength, Reverse Lens Distortion inverts it with a short Newton solve, and Wrap mirrors or hides the corners.",
+ "params": [
+  {
+   "id": "center",
+   "label": "Center",
+   "type": "point",
+   "default": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": "fov",
+   "label": "Field of View",
+   "type": "float",
+   "default": 90,
+   "min": 0,
+   "max": 175,
+   "step": 0.1,
+   "unit": "°"
+  },
+  {
+   "id": "reverse",
+   "label": "Reverse Lens Distortion",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "wrap",
+   "label": "Wrap",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Mirror",
+    "Transparent"
+   ]
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float2 center;\nuniform float fov;\nuniform float reverse;\nuniform float wrap;\nhalf4 main(float2 coord) {\n    float2 c = center * size;\n    float2 d = coord - c;\n    float radius = min(size.x, size.y) * 0.5;\n    float r = length(d) / radius;\n    float strength = tan(radians(clamp(fov, 0.0, 175.0)) * 0.5) * 0.35;\n    float k1 = 0.25 * strength;\n    float k2 = 0.05 * strength;\n    float bend;\n    if (reverse > 0.5) {\n        bend = r;\n        for (int i = 0; i < 3; i++) {\n            float f = bend * (1.0 + k1 * bend * bend + k2 * bend * bend * bend * bend) - r;\n            float df = 1.0 + 3.0 * k1 * bend * bend + 5.0 * k2 * bend * bend * bend * bend;\n            bend = max(bend - f / max(df, 0.0001), 0.0);\n        }\n    } else {\n        bend = r * (1.0 + k1 * r * r + k2 * r * r * r * r);\n    }\n    float2 dir = r > 1.0e-6 ? d / length(d) : float2(0.0);\n    float2 q = c + dir * bend * radius;\n    float2 lo = screen.xy + 0.5;\n    float2 hi = screen.xy + screen.zw - 0.5;\n    if (q.x < lo.x || q.y < lo.y || q.x > hi.x || q.y > hi.y) {\n        if (wrap < 0.5) return half4(0.0);\n        float2 span = screen.zw;\n        q = abs(mod(q - screen.xy, span * 2.0) - span) + screen.xy;\n    }\n    return image.eval(clamp(q, lo, hi));\n}\n"
+}

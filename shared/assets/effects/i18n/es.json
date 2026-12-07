@@ -10657,6 +10657,50 @@
      ]
     }
    }
+  },
+  "swarppolar": {
+   "name": "S_WarpPolar",
+   "description": "Transforma entre la imagen cuadrada y su desarrollo polar: Interpolación mezcla la asignación, Ángulo gira el barrido, Escala cambia el radio y Bordes limita o repite la costura.",
+   "params": {
+    "interpolation": {
+     "label": "Interpolación"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "scale": {
+     "label": "Escala"
+    },
+    "wrap": {
+     "label": "Bordes",
+     "options": [
+      "Limitar",
+      "Repetir"
+     ]
+    }
+   }
+  },
+  "opticscompensation": {
+   "name": "Optics Compensation",
+   "description": "Compensa la distorsión de lente alrededor del centro: Campo de visión fija la fuerza Brown-Conrady, Distorsión inversa la invierte con un breve método de Newton y Bordes refleja u oculta las esquinas.",
+   "params": {
+    "center": {
+     "label": "Centro"
+    },
+    "fov": {
+     "label": "Campo de visión"
+    },
+    "reverse": {
+     "label": "Distorsión inversa"
+    },
+    "wrap": {
+     "label": "Bordes",
+     "options": [
+      "Espejo",
+      "Transparente"
+     ]
+    }
+   }
   }
  }
 }

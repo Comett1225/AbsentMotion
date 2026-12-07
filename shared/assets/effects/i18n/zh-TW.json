@@ -10657,6 +10657,50 @@
      ]
     }
    }
+  },
+  "swarppolar": {
+   "name": "S_WarpPolar",
+   "description": "在方形圖像與其極座標展開之間變形：插值混合映射，角度旋轉掃描，縮放改變半徑，邊緣截斷或重複接縫。",
+   "params": {
+    "interpolation": {
+     "label": "插值"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "scale": {
+     "label": "縮放"
+    },
+    "wrap": {
+     "label": "邊緣",
+     "options": [
+      "截斷",
+      "重複"
+     ]
+    }
+   }
+  },
+  "opticscompensation": {
+   "name": "Optics Compensation",
+   "description": "補償中心周圍的鏡頭畸變：視場角決定 Brown-Conrady 強度，反向畸變用簡短牛頓求解反轉，邊緣鏡像或隱藏角落。",
+   "params": {
+    "center": {
+     "label": "中心"
+    },
+    "fov": {
+     "label": "視場角"
+    },
+    "reverse": {
+     "label": "反向畸變"
+    },
+    "wrap": {
+     "label": "邊緣",
+     "options": [
+      "鏡像",
+      "透明"
+     ]
+    }
+   }
   }
  }
 }

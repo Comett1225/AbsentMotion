@@ -10657,6 +10657,50 @@
      ]
     }
    }
+  },
+  "swarppolar": {
+   "name": "S_WarpPolar",
+   "description": "Morph entre a imagem quadrada e sua abertura polar: Interpolação mistura o mapeamento, Ângulo gira a varredura, Escala muda o raio e Bordas limita ou repete a costura.",
+   "params": {
+    "interpolation": {
+     "label": "Interpolação"
+    },
+    "angle": {
+     "label": "Ângulo"
+    },
+    "scale": {
+     "label": "Escala"
+    },
+    "wrap": {
+     "label": "Bordas",
+     "options": [
+      "Limitar",
+      "Repetir"
+     ]
+    }
+   }
+  },
+  "opticscompensation": {
+   "name": "Optics Compensation",
+   "description": "Compensa a distorção da lente ao redor do centro: Campo de visão define a força Brown-Conrady, Distorção inversa a inverte com um breve método de Newton e Bordas espelha ou oculta os cantos.",
+   "params": {
+    "center": {
+     "label": "Centro"
+    },
+    "fov": {
+     "label": "Campo de visão"
+    },
+    "reverse": {
+     "label": "Distorção inversa"
+    },
+    "wrap": {
+     "label": "Bordas",
+     "options": [
+      "Espelho",
+      "Transparente"
+     ]
+    }
+   }
   }
  }
 }

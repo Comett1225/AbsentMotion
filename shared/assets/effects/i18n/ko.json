@@ -10657,6 +10657,50 @@
      ]
     }
    }
+  },
+  "swarppolar": {
+   "name": "S_WarpPolar",
+   "description": "정사각형 이미지와 극좌표 전개 사이를 모프합니다. 보간이 매핑을 섞고, 각도가 스윕을 회전시키며, 배율이 반지름을 바꾸고, 가장자리가 이음매를 자르거나 반복합니다.",
+   "params": {
+    "interpolation": {
+     "label": "보간"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "scale": {
+     "label": "배율"
+    },
+    "wrap": {
+     "label": "가장자리",
+     "options": [
+      "자르기",
+      "반복"
+     ]
+    }
+   }
+  },
+  "opticscompensation": {
+   "name": "Optics Compensation",
+   "description": "중심 주변의 렌즈 왜곡을 보정합니다. 시야각이 브라운-콘래디 강도를 정하고, 역왜곡이 짧은 뉴턴 해법으로 뒤집으며, 가장자리가 모서리를 반사하거나 숨깁니다.",
+   "params": {
+    "center": {
+     "label": "중심"
+    },
+    "fov": {
+     "label": "시야각"
+    },
+    "reverse": {
+     "label": "역왜곡"
+    },
+    "wrap": {
+     "label": "가장자리",
+     "options": [
+      "거울",
+      "투명"
+     ]
+    }
+   }
   }
  }
 }

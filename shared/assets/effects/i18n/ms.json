@@ -10657,6 +10657,50 @@
      ]
     }
    }
+  },
+  "swarppolar": {
+   "name": "S_WarpPolar",
+   "description": "Morph antara imej segi empat dan bentangan polarnya: Interpolasi mencampur pemetaan, Sudut memutar sapuan, Skala mengubah jejari dan Tepi mengehadkan atau mengulang sambungan.",
+   "params": {
+    "interpolation": {
+     "label": "Interpolasi"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "scale": {
+     "label": "Skala"
+    },
+    "wrap": {
+     "label": "Tepi",
+     "options": [
+      "Had",
+      "Ulangan"
+     ]
+    }
+   }
+  },
+  "opticscompensation": {
+   "name": "Optics Compensation",
+   "description": "Mengimbangi herotan kanta di sekitar pusat: Medan pandangan menetapkan kekuatan Brown-Conrady, Herotan songsang membalikkannya dengan penyelesaian Newton pendek dan Tepi mencerminkan atau menyembunyikan sudut.",
+   "params": {
+    "center": {
+     "label": "Pusat"
+    },
+    "fov": {
+     "label": "Medan pandangan"
+    },
+    "reverse": {
+     "label": "Herotan songsang"
+    },
+    "wrap": {
+     "label": "Tepi",
+     "options": [
+      "Cermin",
+      "Lutsinar"
+     ]
+    }
+   }
   }
  }
 }

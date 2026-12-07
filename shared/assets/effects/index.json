@@ -254,5 +254,7 @@
  "ccvectorblur",
  "swarpvortex",
  "cclens",
- "sturbulentdisplace"
+ "sturbulentdisplace",
+ "swarppolar",
+ "opticscompensation"
 ]

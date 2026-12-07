@@ -10657,6 +10657,50 @@
      ]
     }
    }
+  },
+  "swarppolar": {
+   "name": "S_WarpPolar",
+   "description": "Morph giữa ảnh vuông và bản mở cực: Nội suy trộn ánh xạ, Góc xoay quét, Tỉ lệ đổi bán kính và Viền giới hạn hoặc lặp đường nối.",
+   "params": {
+    "interpolation": {
+     "label": "Nội suy"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "scale": {
+     "label": "Tỉ lệ"
+    },
+    "wrap": {
+     "label": "Viền",
+     "options": [
+      "Giới hạn",
+      "Lặp"
+     ]
+    }
+   }
+  },
+  "opticscompensation": {
+   "name": "Optics Compensation",
+   "description": "Bù biến dạng thấu kính quanh tâm: Trường nhìn đặt độ mạnh Brown-Conrady, Đảo biến dạng đảo ngược bằng giải Newton ngắn và Viền phản chiếu hoặc ẩn góc.",
+   "params": {
+    "center": {
+     "label": "Tâm"
+    },
+    "fov": {
+     "label": "Trường nhìn"
+    },
+    "reverse": {
+     "label": "Đảo biến dạng"
+    },
+    "wrap": {
+     "label": "Viền",
+     "options": [
+      "Gương",
+      "Trong suốt"
+     ]
+    }
+   }
   }
  }
 }

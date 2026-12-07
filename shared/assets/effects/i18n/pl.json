@@ -10657,6 +10657,50 @@
      ]
     }
    }
+  },
+  "swarppolar": {
+   "name": "S_WarpPolar",
+   "description": "Morphuje między kwadratowym obrazem a jego rozwinięciem biegunowym: Interpolacja miesza mapowanie, Kąt obraca przemiatanie, Skala zmienia promień, a Krawędzie przycina lub powtarza szew.",
+   "params": {
+    "interpolation": {
+     "label": "Interpolacja"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "scale": {
+     "label": "Skala"
+    },
+    "wrap": {
+     "label": "Krawędzie",
+     "options": [
+      "Przytnij",
+      "Powtórz"
+     ]
+    }
+   }
+  },
+  "opticscompensation": {
+   "name": "Optics Compensation",
+   "description": "Kompensuje dystorsję soczewki wokół środka: Pole widzenia ustala siłę Browna-Conrady'ego, Odwrotna dystorsja odwraca ją krótkim krokiem Newtona, a Krawędzie odbijają lub ukrywają rogi.",
+   "params": {
+    "center": {
+     "label": "Środek"
+    },
+    "fov": {
+     "label": "Pole widzenia"
+    },
+    "reverse": {
+     "label": "Odwrotna dystorsja"
+    },
+    "wrap": {
+     "label": "Krawędzie",
+     "options": [
+      "Lustro",
+      "Przezroczyste"
+     ]
+    }
+   }
   }
  }
 }

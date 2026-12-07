@@ -10657,6 +10657,50 @@
      ]
     }
    }
+  },
+  "swarppolar": {
+   "name": "S_WarpPolar",
+   "description": "Morph antara gambar persegi dan bentangan polarnya: Interpolasi mencampur pemetaan, Sudut memutar sapuan, Skala mengubah radius dan Tepi membatasi atau mengulang sambungan.",
+   "params": {
+    "interpolation": {
+     "label": "Interpolasi"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "scale": {
+     "label": "Skala"
+    },
+    "wrap": {
+     "label": "Tepi",
+     "options": [
+      "Batasi",
+      "Ulangi"
+     ]
+    }
+   }
+  },
+  "opticscompensation": {
+   "name": "Optics Compensation",
+   "description": "Mengompensasi distorsi lensa di sekitar pusat: Bidang pandang menentukan kekuatan Brown-Conrady, Distorsi terbalik membalikkannya dengan solusi Newton singkat dan Tepi mencerminkan atau menyembunyikan sudut.",
+   "params": {
+    "center": {
+     "label": "Pusat"
+    },
+    "fov": {
+     "label": "Bidang pandang"
+    },
+    "reverse": {
+     "label": "Distorsi terbalik"
+    },
+    "wrap": {
+     "label": "Tepi",
+     "options": [
+      "Cermin",
+      "Transparan"
+     ]
+    }
+   }
   }
  }
 }

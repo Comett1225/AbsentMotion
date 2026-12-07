@@ -10657,6 +10657,50 @@
      ]
     }
    }
+  },
+  "swarppolar": {
+   "name": "S_WarpPolar",
+   "description": "Morft tussen het vierkante beeld en zijn poolontwikkeling: Interpolatie mengt de mapping, Hoek draait de scanning, Schaal verandert de straal en Randen begrenst of herhaalt de naad.",
+   "params": {
+    "interpolation": {
+     "label": "Interpolatie"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "scale": {
+     "label": "Schaal"
+    },
+    "wrap": {
+     "label": "Randen",
+     "options": [
+      "Beperken",
+      "Herhalen"
+     ]
+    }
+   }
+  },
+  "opticscompensation": {
+   "name": "Optics Compensation",
+   "description": "Compenseert lensvervorming rond het midden: Beeldhoek bepaalt de Brown-Conrady-sterkte, Omgekeerde vervorming keert die om met een korte Newton-stap en Randen spiegelt of verbergt de hoeken.",
+   "params": {
+    "center": {
+     "label": "Midden"
+    },
+    "fov": {
+     "label": "Beeldhoek"
+    },
+    "reverse": {
+     "label": "Omgekeerde vervorming"
+    },
+    "wrap": {
+     "label": "Randen",
+     "options": [
+      "Spiegel",
+      "Transparant"
+     ]
+    }
+   }
   }
  }
 }

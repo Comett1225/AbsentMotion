@@ -10657,6 +10657,50 @@
      ]
     }
    }
+  },
+  "swarppolar": {
+   "name": "S_WarpPolar",
+   "description": "Kare görüntü ile kutupsal açılımı arasında morph: Ara değer eşlemeyi karıştırır, Açı taramayı döndürür, Ölçek yarıçapı değiştirir ve Kenarlar dikişi sınırlar veya tekrarlar.",
+   "params": {
+    "interpolation": {
+     "label": "Ara değer"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "scale": {
+     "label": "Ölçek"
+    },
+    "wrap": {
+     "label": "Kenarlar",
+     "options": [
+      "Sınırla",
+      "Tekrarla"
+     ]
+    }
+   }
+  },
+  "opticscompensation": {
+   "name": "Optics Compensation",
+   "description": "Merkez çevresindeki lens bozulmasını telafi eder: Görüş açısı Brown-Conrady gücünü belirler, Ters bozulma kısa bir Newton çözümüyle ters çevirir ve Kenarlar köşeleri yansıtır veya gizler.",
+   "params": {
+    "center": {
+     "label": "Merkez"
+    },
+    "fov": {
+     "label": "Görüş açısı"
+    },
+    "reverse": {
+     "label": "Ters bozulma"
+    },
+    "wrap": {
+     "label": "Kenarlar",
+     "options": [
+      "Ayna",
+      "Şeffaf"
+     ]
+    }
+   }
   }
  }
 }

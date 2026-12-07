@@ -10657,6 +10657,50 @@
      ]
     }
    }
+  },
+  "swarppolar": {
+   "name": "S_WarpPolar",
+   "description": "正方形の画像とその極座標展開の間をモーフします：補間がマッピングを混ぜ、角度がスイープを回し、スケールが半径を変え、端が継ぎ目を切り詰めまたは繰り返します。",
+   "params": {
+    "interpolation": {
+     "label": "補間"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "scale": {
+     "label": "スケール"
+    },
+    "wrap": {
+     "label": "端",
+     "options": [
+      "切り詰め",
+      "繰り返し"
+     ]
+    }
+   }
+  },
+  "opticscompensation": {
+   "name": "Optics Compensation",
+   "description": "中心の周りのレンズ歪みを補正します：視野角がブラウン-コンラディ強度を決め、逆歪みが短いニュートン解法で反転し、端が角をミラーまたは非表示にします。",
+   "params": {
+    "center": {
+     "label": "中心"
+    },
+    "fov": {
+     "label": "視野角"
+    },
+    "reverse": {
+     "label": "逆歪み"
+    },
+    "wrap": {
+     "label": "端",
+     "options": [
+      "ミラー",
+      "透明"
+     ]
+    }
+   }
   }
  }
 }

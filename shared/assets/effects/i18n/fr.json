@@ -10657,6 +10657,50 @@
      ]
     }
    }
+  },
+  "swarppolar": {
+   "name": "S_WarpPolar",
+   "description": "Morph entre l'image carrée et son déroulement polaire : Interpolation mélange le mappage, Angle fait tourner le balayage, Échelle change le rayon et Bords limite ou répète la couture.",
+   "params": {
+    "interpolation": {
+     "label": "Interpolation"
+    },
+    "angle": {
+     "label": "Angle"
+    },
+    "scale": {
+     "label": "Échelle"
+    },
+    "wrap": {
+     "label": "Bords",
+     "options": [
+      "Limiter",
+      "Répéter"
+     ]
+    }
+   }
+  },
+  "opticscompensation": {
+   "name": "Optics Compensation",
+   "description": "Compense la distorsion de lentille autour du centre : Champ de vision règle la force Brown-Conrady, Distorsion inverse l'inverse par une courte méthode de Newton et Bords reflète ou masque les coins.",
+   "params": {
+    "center": {
+     "label": "Centre"
+    },
+    "fov": {
+     "label": "Champ de vision"
+    },
+    "reverse": {
+     "label": "Distorsion inverse"
+    },
+    "wrap": {
+     "label": "Bords",
+     "options": [
+      "Miroir",
+      "Transparent"
+     ]
+    }
+   }
   }
  }
 }

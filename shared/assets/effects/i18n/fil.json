@@ -10657,6 +10657,50 @@
      ]
     }
    }
+  },
+  "swarppolar": {
+   "name": "S_WarpPolar",
+   "description": "Morph sa pagitan ng parisukat na larawan at polar unfold nito: pinaghahalo ng Interpolation ang mapping, iniikot ng Anggulo ang sweep, binabago ng Scale ang radius at nililimitahan o inuulit ng Gilid ang seam.",
+   "params": {
+    "interpolation": {
+     "label": "Interpolation"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "scale": {
+     "label": "Scale"
+    },
+    "wrap": {
+     "label": "Gilid",
+     "options": [
+      "Limitahan",
+      "Ulitin"
+     ]
+    }
+   }
+  },
+  "opticscompensation": {
+   "name": "Optics Compensation",
+   "description": "Binabayaran ang lens distortion sa paligid ng sentro: itinatakda ng Field of view ang Brown-Conrady na lakas, binabaligtad ito ng Baliktad na distortion sa maikling Newton solve at ang Gilid ay nagmimirror o nagtatago ng sulok.",
+   "params": {
+    "center": {
+     "label": "Sentro"
+    },
+    "fov": {
+     "label": "Field of view"
+    },
+    "reverse": {
+     "label": "Baliktad na distortion"
+    },
+    "wrap": {
+     "label": "Gilid",
+     "options": [
+      "Salamin",
+      "Transparent"
+     ]
+    }
+   }
   }
  }
 }
