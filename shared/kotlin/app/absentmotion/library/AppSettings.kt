@@ -188,6 +188,12 @@ class AppSettings(private val context: Context) {
         get() = scrubSnapState
         set(value) { scrubSnapState = value; prefs.edit().putBoolean("scrubSnapBookmarks", value).apply() }
 
+    private var snapFramesState by mutableStateOf(prefs.getBoolean("snapFrames", true))
+
+    var snapFrames: Boolean
+        get() = snapFramesState
+        set(value) { snapFramesState = value; prefs.edit().putBoolean("snapFrames", value).apply() }
+
     private var transitionInPreviewState by mutableStateOf(prefs.getBoolean("transitionInPreview", false))
 
     var transitionInPreview: Boolean

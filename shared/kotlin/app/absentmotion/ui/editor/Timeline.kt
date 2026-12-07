@@ -1378,7 +1378,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
             is Hit.Bar -> select(hit.id, toggle = true)
             is Hit.Key -> select(hit.id)
             Hit.Readout -> state.toggleBookmark()
-            Hit.Snap -> state.settings.scrubSnap = !state.settings.scrubSnap
+            Hit.Snap -> state.settings.snapFrames = !state.settings.snapFrames
             Hit.Empty, Hit.Ruler, is Hit.Row -> state.clearSelection()
             Hit.Corner, is Hit.Grip, is Hit.Handle -> Unit
         }
@@ -1408,7 +1408,8 @@ private class TimelineView(val state: EditorState, density: Density, private val
         snapTargets = sceneSnapTargets(state.scene, setOf(hit.id), state.playheadFrame) + keyLayer?.let(::otherKeyFrames).orEmpty()
     }
 
-    private fun snapNear(ms: Float): Int? = if (deskLayout && snapDisabled) null else TimelineMath.snapFrame(ms, snapTargets, fps, SnapZone.px / timeScale().pxPerMs)
+    private fun snapNear(ms: Float): Int? =
+        if (deskLayout && snapDisabled || !state.settings.snapFrames) null else TimelineMath.snapFrame(ms, snapTargets, fps, SnapZone.px / timeScale().pxPerMs)
 
     private fun showSnap(snap: Int?, landed: Int) {
         val shown = snap?.takeIf { it == landed }
@@ -1511,7 +1512,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
             abs(moved.x) > abs(moved.y) -> {
                 state.playing = false
                 scrubRawMs = null
-                snapTargets = TimelineMath.scrubSnapTargets(state.scene, deskLayout, state.settings.scrubSnap)
+                snapTargets = TimelineMath.scrubSnapTargets(state.scene, deskLayout, state.settings.scrubSnap && state.settings.snapFrames)
                 Drag.Scrub
             }
             else -> Drag.Scroll
@@ -1617,6 +1618,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
 
     private suspend fun settle() {
         val from = scrubMs ?: return
+        if (!state.settings.snapFrames) return
         if (state.playheadFrame == scrubFrame) {
             animate(from, TimelineMath.frameTimeMs(scrubFrame, fps), animationSpec = tween(120)) { value, _ -> scrubMs = value }
         }
@@ -2292,7 +2294,7 @@ private fun DrawScope.drawDeskFrame(view: TimelineView, time: TimeScale) {
         val thumb = max(minThumb, track * view.panSpan)
         drawRoundRect(colour, Offset(headerWidth + gap + (track - thumb) * view.panFraction, size.height - thick - gap), Size(thumb, thick), CornerRadius(thick / 2))
     }
-    val snapOn = view.state.settings.scrubSnap
+    val snapOn = view.state.settings.snapFrames
     val ink = if (snapOn) Am.Accent else Am.Inactive
     val cx = size.width - 18.dp.toPx()
     val cy = view.rulerH * 0.5f
