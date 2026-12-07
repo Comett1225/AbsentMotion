@@ -55,7 +55,8 @@ SHORT = {
 }
 GROUPS = ["Start", "Interface", "Create", "Sound and AI", "Export and projects", "Help"]
 CATEGORIES = [("color", "Color & Light"), ("drawing", "Drawing & Edge"), ("blur", "Blur"), ("distort", "Distortion/Warp"), ("procedural", "Procedural"),
-              ("3d", "3D"), ("move", "Move/Transform"), ("repeat", "Repeat"), ("key", "Matte/Mask/Key"), ("opacity", "Opacity/Visibility"), ("text", "Text"), ("other", "Other")]
+              ("3d", "3D"), ("move", "Move/Transform"), ("repeat", "Repeat"), ("key", "Matte/Mask/Key"), ("opacity", "Opacity/Visibility"), ("text", "Text"), ("other", "Other"),
+              ("ae", "After Effects")]
 TIERS = {"latest", "compatible", "unsupported"}
 AI_CLASSES = {"great", "good", "slow"}
 DEVICE_KEYS = ["brand", "name", "aliases", "modelCodes", "year", "launchAndroid", "maxAndroid", "chip", "ramGB", "arm64",
