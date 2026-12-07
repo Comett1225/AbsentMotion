@@ -40,6 +40,11 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
 
     private val mediaSizes = ConcurrentHashMap<String, Pair<Long, Long>>()
 
+    private val mediaIndex = File(root, "media.index")
+    private val mediaCached = ConcurrentHashMap<String, Pair<Long, Long>>()
+    private var mediaIndexRead = false
+    private var mediaDirty = false
+
     val versions = ProjectVersions(File(dir, "versions"))
 
     private val index = File(root, "projects.index")
@@ -67,6 +72,26 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
         runCatching { writeAtomically(index, all.toString(), sync = false) }
     }
 
+    @Synchronized private fun readMediaIndex() {
+        if (mediaIndexRead) return
+        mediaIndexRead = true
+        runCatching {
+            val all = org.json.JSONObject(mediaIndex.readText())
+            for (id in all.keys()) {
+                val entry = all.getJSONArray(id)
+                mediaCached.putIfAbsent(id, entry.getLong(0) to entry.getLong(1))
+            }
+        }
+    }
+
+    @Synchronized private fun writeMediaIndex() {
+        if (!mediaDirty) return
+        mediaDirty = false
+        val all = org.json.JSONObject()
+        for ((id, entry) in mediaCached) all.put(id, org.json.JSONArray(listOf(entry.first, entry.second)))
+        runCatching { writeAtomically(mediaIndex, all.toString(), sync = false) }
+    }
+
     fun list(includeDamaged: Boolean = false): List<ProjectInfo> {
         readIndex()
         val files = dir.listFiles { f -> f.extension == "xml" && safeSegment(f.nameWithoutExtension) }.orEmpty()
@@ -74,7 +99,9 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
         val infos = files.mapNotNull { file -> info(file, includeDamaged) { parsed = true } }
         val present = files.mapTo(HashSet()) { it.nameWithoutExtension }
         listed.keys.retainAll(present)
+        if (mediaCached.keys.retainAll(present)) mediaDirty = true
         if (parsed || listed.size != files.size) writeIndex(present)
+        writeMediaIndex()
         return infos
     }
 
@@ -99,8 +126,15 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
         val dir = mediaDir(id)
         val stamp = dir.lastModified()
         mediaSizes[id]?.takeIf { it.first == stamp }?.let { return it.second }
+        readMediaIndex()
+        mediaCached[id]?.takeIf { it.first == stamp }?.let {
+            mediaSizes[id] = it
+            return it.second
+        }
         val total = if (dir.isDirectory) dir.walkTopDown().filter { it.isFile }.sumOf { it.length() } else 0L
         mediaSizes[id] = stamp to total
+        mediaCached[id] = stamp to total
+        mediaDirty = true
         return total
     }
 
@@ -306,6 +340,7 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
             recoveryFile(id).delete()
             versions.delete(id)
             mediaSizes.remove(id)
+            if (mediaCached.remove(id) != null) mediaDirty = true
             durableAt.remove(id)
         }
         clearIdCache()
@@ -317,6 +352,7 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
         val targets = owners.filter { it in ids || !sceneFile(it).exists() }
         if (aiDir?.list().isNullOrEmpty() && targets.all { mediaDir(it).list().isNullOrEmpty() }) {
             targets.forEach { mediaDir(it).delete() }
+            writeMediaIndex()
             return
         }
         val projectFiles = dir.listFiles { f -> f.extension == "xml" }.orEmpty().toList()
@@ -354,6 +390,7 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
             folder.delete()
         }
         aiDir?.listFiles()?.filter { f -> f.isFile && used.none { it.endsWith("/" + f.name) } && !mentioned("/" + f.name) }?.forEach { it.delete() }
+        writeMediaIndex()
     }
 
     fun inMediaFolder(uri: String): Boolean = ownerOf(uri) != null
