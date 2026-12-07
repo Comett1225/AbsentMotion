@@ -739,6 +739,12 @@
     <string name="backup_restoring_title">Đang khôi phục bản sao lưu</string>
     <string name="backup_restore_stopped">Quá trình khôi phục đã dừng. Không có gì bị thay đổi; hãy khôi phục lại cùng bản sao lưu để bắt đầu lại.</string>
     <string name="backup_all_projects">Sao lưu tất cả dự án</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">URL thư mục máy chủ</string>
+    <string name="backup_webdav_user">Tên người dùng</string>
+    <string name="backup_webdav_password">Mật khẩu</string>
+    <string name="backup_webdav_upload">Tải lên</string>
+    <string name="backup_webdav_done">Đã tải lên %1$s</string>
     <string name="backup_backing_up_title">Đang sao lưu tất cả dự án</string>
     <string name="backup_result_title">Sao lưu</string>
     <string name="backup_restore_result_title">Khôi phục</string>

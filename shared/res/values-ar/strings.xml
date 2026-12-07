@@ -759,6 +759,12 @@
     <string name="backup_restoring_title">استعادة نسخة احتياطية</string>
     <string name="backup_restore_stopped">توقفت الاستعادة. لم يتغير شيء؛ استعد النسخة الاحتياطية نفسها مرة أخرى للبدء من جديد.</string>
     <string name="backup_all_projects">نسخ احتياطي لكل المشاريع</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">رابط مجلد الخادم</string>
+    <string name="backup_webdav_user">اسم المستخدم</string>
+    <string name="backup_webdav_password">كلمة المرور</string>
+    <string name="backup_webdav_upload">رفع</string>
+    <string name="backup_webdav_done">تم الرفع إلى %1$s</string>
     <string name="backup_backing_up_title">جارٍ النسخ الاحتياطي لكل المشاريع</string>
     <string name="backup_result_title">نسخ احتياطي</string>
     <string name="backup_restore_result_title">استعادة</string>

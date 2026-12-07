@@ -743,6 +743,12 @@
     <string name="backup_restoring_title">بازیابی پشتیبان</string>
     <string name="backup_restore_stopped">بازیابی متوقف شد. چیزی تغییر نکرد؛ برای شروع دوباره، همان نسخه پشتیبان را دوباره بازیابی کنید.</string>
     <string name="backup_all_projects">پشتیبان‌گیری از همه پروژه‌ها</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">نشانی پوشه سرور</string>
+    <string name="backup_webdav_user">نام کاربری</string>
+    <string name="backup_webdav_password">گذرواژه</string>
+    <string name="backup_webdav_upload">بارگذاری</string>
+    <string name="backup_webdav_done">بارگذاری شد در %1$s</string>
     <string name="backup_backing_up_title">در حال پشتیبان‌گیری از همه پروژه‌ها</string>
     <string name="backup_result_title">پشتیبان‌گیری</string>
     <string name="backup_restore_result_title">بازیابی</string>

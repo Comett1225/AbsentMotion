@@ -739,6 +739,12 @@
     <string name="backup_restoring_title">バックアップを復元しています</string>
     <string name="backup_restore_stopped">復元が停止しました。何も変更されていません。最初からやり直すには、同じバックアップをもう一度復元してください。</string>
     <string name="backup_all_projects">すべてのプロジェクトをバックアップ</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">サーバーフォルダーのURL</string>
+    <string name="backup_webdav_user">ユーザー名</string>
+    <string name="backup_webdav_password">パスワード</string>
+    <string name="backup_webdav_upload">アップロード</string>
+    <string name="backup_webdav_done">%1$s にアップロードしました</string>
     <string name="backup_backing_up_title">すべてのプロジェクトをバックアップしています</string>
     <string name="backup_result_title">バックアップ</string>
     <string name="backup_restore_result_title">復元</string>

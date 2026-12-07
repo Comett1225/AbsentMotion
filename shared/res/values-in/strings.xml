@@ -739,6 +739,12 @@
     <string name="backup_restoring_title">Memulihkan cadangan</string>
     <string name="backup_restore_stopped">Pemulihan dihentikan. Tidak ada yang diubah; pulihkan cadangan yang sama sekali lagi untuk memulai ulang.</string>
     <string name="backup_all_projects">Cadangkan semua proyek</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">URL folder server</string>
+    <string name="backup_webdav_user">Nama pengguna</string>
+    <string name="backup_webdav_password">Kata sandi</string>
+    <string name="backup_webdav_upload">Unggah</string>
+    <string name="backup_webdav_done">Diunggah ke %1$s</string>
     <string name="backup_backing_up_title">Mencadangkan semua proyek</string>
     <string name="backup_result_title">Cadangan</string>
     <string name="backup_restore_result_title">Pemulihan</string>

@@ -747,6 +747,12 @@
     <string name="backup_restoring_title">Restaurando una copia de seguridad</string>
     <string name="backup_restore_stopped">La restauración se ha detenido. No se ha cambiado nada; restaura la misma copia de seguridad otra vez para empezar de nuevo.</string>
     <string name="backup_all_projects">Copia todos los proyectos</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">URL de la carpeta del servidor</string>
+    <string name="backup_webdav_user">Usuario</string>
+    <string name="backup_webdav_password">Contraseña</string>
+    <string name="backup_webdav_upload">Subir</string>
+    <string name="backup_webdav_done">Subido a %1$s</string>
     <string name="backup_backing_up_title">Haciendo copia de seguridad de todos los proyectos</string>
     <string name="backup_result_title">Copia de seguridad</string>
     <string name="backup_restore_result_title">Restauración</string>

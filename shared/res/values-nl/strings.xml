@@ -743,6 +743,12 @@
     <string name="backup_restoring_title">Back-up herstellen</string>
     <string name="backup_restore_stopped">Herstellen gestopt. Er is niets gewijzigd; herstel dezelfde back-up nog een keer om opnieuw te beginnen.</string>
     <string name="backup_all_projects">Back-up van alle projecten maken</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">Servermap-URL</string>
+    <string name="backup_webdav_user">Gebruikersnaam</string>
+    <string name="backup_webdav_password">Wachtwoord</string>
+    <string name="backup_webdav_upload">Uploaden</string>
+    <string name="backup_webdav_done">Geüpload naar %1$s</string>
     <string name="backup_backing_up_title">Back-up van alle projecten wordt gemaakt</string>
     <string name="backup_result_title">Back-up</string>
     <string name="backup_restore_result_title">Herstellen</string>
