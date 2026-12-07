@@ -10602,6 +10602,61 @@
      "label": "Mischung"
     }
    }
+  },
+  "cclens": {
+   "name": "CC Lens",
+   "description": "Sphärische Linsenverzerrung um die Mitte: Größe setzt den Radius, Konvergenz krümmt das Bild (negativ Fischauge, positiv Kissen) und Ränder spiegeln oder verbergen die Ecken.",
+   "params": {
+    "center": {
+     "label": "Mitte"
+    },
+    "lensSize": {
+     "label": "Größe"
+    },
+    "convergence": {
+     "label": "Konvergenz"
+    },
+    "wrap": {
+     "label": "Ränder",
+     "options": [
+      "Spiegeln",
+      "Transparent"
+     ]
+    }
+   }
+  },
+  "sturbulentdisplace": {
+   "name": "S_TurbulentDisplace",
+   "description": "Turbulente Verschiebung: fraktales Rauschen verschiebt Pixel um Menge im Größe-Maßstab mit Komplexität-Oktaven und Evolutionsphase; Stile Turbulenz, Wölbung oder Verdrehung, optional mit Randfixierung.",
+   "params": {
+    "amount": {
+     "label": "Menge"
+    },
+    "noiseSize": {
+     "label": "Größe"
+    },
+    "complexity": {
+     "label": "Komplexität"
+    },
+    "evolution": {
+     "label": "Entwicklung"
+    },
+    "style": {
+     "label": "Stil",
+     "options": [
+      "Turbulenz",
+      "Wölbung",
+      "Verdrehung"
+     ]
+    },
+    "pinning": {
+     "label": "Fixierung",
+     "options": [
+      "Keine",
+      "Ränder"
+     ]
+    }
+   }
   }
  }
 }

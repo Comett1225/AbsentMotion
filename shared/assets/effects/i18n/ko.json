@@ -10602,6 +10602,61 @@
      "label": "혼합"
     }
    }
+  },
+  "cclens": {
+   "name": "CC Lens",
+   "description": "중심 주변의 구면 렌즈 왜곡: 크기가 반지름을 정하고, 수렴이 이미지를 휘게 하며(음수 어안, 양수 바늘통), 가장자리는 모서리를 반사하거나 숨깁니다.",
+   "params": {
+    "center": {
+     "label": "중심"
+    },
+    "lensSize": {
+     "label": "크기"
+    },
+    "convergence": {
+     "label": "수렴"
+    },
+    "wrap": {
+     "label": "가장자리",
+     "options": [
+      "거울",
+      "투명"
+     ]
+    }
+   }
+  },
+  "sturbulentdisplace": {
+   "name": "S_TurbulentDisplace",
+   "description": "난류 변위: 프랙털 노이즈가 크기 스케일에서 양만큼 픽셀을 움직이며 복잡도 옥타브와 진화 위상을 사용합니다. 난류, 볼록, 비틀기 스타일과 선택적 가장자리 고정.",
+   "params": {
+    "amount": {
+     "label": "양"
+    },
+    "noiseSize": {
+     "label": "크기"
+    },
+    "complexity": {
+     "label": "복잡도"
+    },
+    "evolution": {
+     "label": "진화"
+    },
+    "style": {
+     "label": "스타일",
+     "options": [
+      "난류",
+      "볼록",
+      "비틀기"
+     ]
+    },
+    "pinning": {
+     "label": "고정",
+     "options": [
+      "없음",
+      "가장자리"
+     ]
+    }
+   }
   }
  }
 }

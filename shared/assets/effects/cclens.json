@@ -1,0 +1,49 @@
+{
+ "id": "cclens",
+ "name": "CC Lens",
+ "category": "ae",
+ "group": "aedistort",
+ "since": "5.5.5",
+ "description": "Spherical lens distortion around Center: Size sets the lens radius, Convergence bends the image (negative fisheye, positive pincushion) and Wrap mirrors or hides the corners.",
+ "params": [
+  {
+   "id": "center",
+   "label": "Center",
+   "type": "point",
+   "default": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": "lensSize",
+   "label": "Size",
+   "type": "float",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "convergence",
+   "label": "Convergence",
+   "type": "float",
+   "default": 0.3,
+   "min": -1,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "wrap",
+   "label": "Wrap",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Mirror",
+    "Transparent"
+   ]
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float2 center;\nuniform float lensSize;\nuniform float convergence;\nuniform float wrap;\nhalf4 main(float2 coord) {\n    float2 c = center * size;\n    float radius = max(lensSize * min(size.x, size.y), 1.0);\n    float2 d = coord - c;\n    float r = length(d) / radius;\n    float bend = r * (1.0 + convergence * r * r);\n    float2 dir = r > 1.0e-6 ? d / length(d) : float2(0.0);\n    float2 q = c + dir * bend * radius;\n    float2 lo = screen.xy + 0.5;\n    float2 hi = screen.xy + screen.zw - 0.5;\n    if (q.x < lo.x || q.y < lo.y || q.x > hi.x || q.y > hi.y) {\n        if (wrap < 0.5) return half4(0.0);\n        float2 span = screen.zw;\n        q = abs(mod(q - screen.xy, span * 2.0) - span) + screen.xy;\n    }\n    return image.eval(clamp(q, lo, hi));\n}\n"
+}

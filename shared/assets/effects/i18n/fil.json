@@ -10602,6 +10602,61 @@
      "label": "Paghahalo"
     }
    }
+  },
+  "cclens": {
+   "name": "CC Lens",
+   "description": "Spherical lens distortion sa paligid ng sentro: itinatakda ng Sukat ang radius, hinuhubog ng Convergence ang larawan (negatibo fish eye, positibo pincushion) at ang Gilid ay nagmimirror o nagtatago ng sulok.",
+   "params": {
+    "center": {
+     "label": "Sentro"
+    },
+    "lensSize": {
+     "label": "Sukat"
+    },
+    "convergence": {
+     "label": "Convergence"
+    },
+    "wrap": {
+     "label": "Gilid",
+     "options": [
+      "Salamin",
+      "Transparent"
+     ]
+    }
+   }
+  },
+  "sturbulentdisplace": {
+   "name": "S_TurbulentDisplace",
+   "description": "Turbulent displacement: ginagalaw ng fractal noise ang mga pixel ayon sa Halaga sa Sukat na scale na may Complexity octaves at Evolution phase; Turbulence, Umbo o Twist na estilo, may opsyonal na edge pinning.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "noiseSize": {
+     "label": "Sukat"
+    },
+    "complexity": {
+     "label": "Kompleksidad"
+    },
+    "evolution": {
+     "label": "Ebolusyon"
+    },
+    "style": {
+     "label": "Istilo",
+     "options": [
+      "Turbulence",
+      "Umbo",
+      "Twist"
+     ]
+    },
+    "pinning": {
+     "label": "Pinning",
+     "options": [
+      "Wala",
+      "Gilid"
+     ]
+    }
+   }
   }
  }
 }

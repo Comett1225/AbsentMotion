@@ -10602,6 +10602,61 @@
      "label": "Mélange"
     }
    }
+  },
+  "cclens": {
+   "name": "CC Lens",
+   "description": "Distorsion de lentille sphérique autour du centre : Taille règle le rayon, Convergence courbe l'image (négative fish-eye, positive coussin) et Bords reflète ou masque les coins.",
+   "params": {
+    "center": {
+     "label": "Centre"
+    },
+    "lensSize": {
+     "label": "Taille"
+    },
+    "convergence": {
+     "label": "Convergence"
+    },
+    "wrap": {
+     "label": "Bords",
+     "options": [
+      "Miroir",
+      "Transparent"
+     ]
+    }
+   }
+  },
+  "sturbulentdisplace": {
+   "name": "S_TurbulentDisplace",
+   "description": "Déplacement turbulent : un bruit fractal décale les pixels de Quantité à l'échelle de Taille avec les octaves de Complexité et la phase d'Évolution ; styles Turbulence, Bombement ou Torsion, avec épinglage des bords en option.",
+   "params": {
+    "amount": {
+     "label": "Quantité"
+    },
+    "noiseSize": {
+     "label": "Taille"
+    },
+    "complexity": {
+     "label": "Complexité"
+    },
+    "evolution": {
+     "label": "Évolution"
+    },
+    "style": {
+     "label": "Style",
+     "options": [
+      "Turbulence",
+      "Bombement",
+      "Torsion"
+     ]
+    },
+    "pinning": {
+     "label": "Épinglage",
+     "options": [
+      "Aucun",
+      "Bords"
+     ]
+    }
+   }
   }
  }
 }

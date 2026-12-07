@@ -10602,6 +10602,61 @@
      "label": "Mengen"
     }
    }
+  },
+  "cclens": {
+   "name": "CC Lens",
+   "description": "Sferische lensvervorming rond het midden: Grootte bepaalt de straal, Convergentie buigt het beeld (negatief visoog, positief kussenvormig) en Randen spiegelt of verbergt de hoeken.",
+   "params": {
+    "center": {
+     "label": "Midden"
+    },
+    "lensSize": {
+     "label": "Grootte"
+    },
+    "convergence": {
+     "label": "Convergentie"
+    },
+    "wrap": {
+     "label": "Randen",
+     "options": [
+      "Spiegel",
+      "Transparant"
+     ]
+    }
+   }
+  },
+  "sturbulentdisplace": {
+   "name": "S_TurbulentDisplace",
+   "description": "Turbulente verplaatsing: fractaalruis verschuift pixels met Hoeveelheid op Grootte-schaal met Complexiteit-octaven en Evolutiefase; stijlen Turbulentie, Bolling of Verdraaiing, met optionele randvastzetting.",
+   "params": {
+    "amount": {
+     "label": "Hoeveelheid"
+    },
+    "noiseSize": {
+     "label": "Grootte"
+    },
+    "complexity": {
+     "label": "Complexiteit"
+    },
+    "evolution": {
+     "label": "Evolutie"
+    },
+    "style": {
+     "label": "Stijl",
+     "options": [
+      "Turbulentie",
+      "Bolling",
+      "Verdraaiing"
+     ]
+    },
+    "pinning": {
+     "label": "Vastzetten",
+     "options": [
+      "Geen",
+      "Randen"
+     ]
+    }
+   }
   }
  }
 }

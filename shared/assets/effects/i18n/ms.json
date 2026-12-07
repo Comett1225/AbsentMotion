@@ -10602,6 +10602,61 @@
      "label": "Campuran"
     }
    }
+  },
+  "cclens": {
+   "name": "CC Lens",
+   "description": "Herotan kanta sfera di sekitar pusat: Saiz menetapkan jejari, Penumpuan membengkokkan imej (negatif mata ikan, positif kusyen) dan Tepi mencerminkan atau menyembunyikan sudut.",
+   "params": {
+    "center": {
+     "label": "Pusat"
+    },
+    "lensSize": {
+     "label": "Saiz"
+    },
+    "convergence": {
+     "label": "Penumpuan"
+    },
+    "wrap": {
+     "label": "Tepi",
+     "options": [
+      "Cermin",
+      "Lutsinar"
+     ]
+    }
+   }
+  },
+  "sturbulentdisplace": {
+   "name": "S_TurbulentDisplace",
+   "description": "Anjakan turbulen: hingar fraktal menggeser piksel sebanyak Jumlah pada skala Saiz dengan oktav Kerumitan dan fasa Evolusi; gaya Turbulens, Bonjolan atau Pintalan, dengan penyematan tepi pilihan.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "noiseSize": {
+     "label": "Saiz"
+    },
+    "complexity": {
+     "label": "Kerumitan"
+    },
+    "evolution": {
+     "label": "Evolusi"
+    },
+    "style": {
+     "label": "Gaya",
+     "options": [
+      "Turbulens",
+      "Bonjolan",
+      "Pintalan"
+     ]
+    },
+    "pinning": {
+     "label": "Penyematan",
+     "options": [
+      "Tiada",
+      "Tepi"
+     ]
+    }
+   }
   }
  }
 }

@@ -10602,6 +10602,61 @@
      "label": "Mieszanie"
     }
    }
+  },
+  "cclens": {
+   "name": "CC Lens",
+   "description": "Sferyczna dystorsja soczewki wokół środka: Rozmiar ustala promień, Zbieżność wygina obraz (ujemna rybie oko, dodatnia poduszkowa), a Krawędzie odbijają lub ukrywają rogi.",
+   "params": {
+    "center": {
+     "label": "Środek"
+    },
+    "lensSize": {
+     "label": "Rozmiar"
+    },
+    "convergence": {
+     "label": "Zbieżność"
+    },
+    "wrap": {
+     "label": "Krawędzie",
+     "options": [
+      "Lustro",
+      "Przezroczyste"
+     ]
+    }
+   }
+  },
+  "sturbulentdisplace": {
+   "name": "S_TurbulentDisplace",
+   "description": "Przemieszczenie turbulentne: szum fraktalny przesuwa piksele o Ilość w skali Rozmiaru z oktawami Złożoności i fazą Ewolucji; style Turbulencja, Wypukłość lub Skręcenie, z opcjonalnym przypinaniem krawędzi.",
+   "params": {
+    "amount": {
+     "label": "Ilość"
+    },
+    "noiseSize": {
+     "label": "Rozmiar"
+    },
+    "complexity": {
+     "label": "Złożoność"
+    },
+    "evolution": {
+     "label": "Ewolucja"
+    },
+    "style": {
+     "label": "Styl",
+     "options": [
+      "Turbulencja",
+      "Wypukłość",
+      "Skręcenie"
+     ]
+    },
+    "pinning": {
+     "label": "Przypinanie",
+     "options": [
+      "Brak",
+      "Krawędzie"
+     ]
+    }
+   }
   }
  }
 }

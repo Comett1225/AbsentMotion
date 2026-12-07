@@ -10602,6 +10602,61 @@
      "label": "Karışım"
     }
    }
+  },
+  "cclens": {
+   "name": "CC Lens",
+   "description": "Merkez çevresinde küresel lens bozulması: Boyut yarıçapı belirler, Yakınsama görüntüyü büker (negatif balık gözü, pozitif yastık) ve Kenarlar köşeleri yansıtır veya gizler.",
+   "params": {
+    "center": {
+     "label": "Merkez"
+    },
+    "lensSize": {
+     "label": "Boyut"
+    },
+    "convergence": {
+     "label": "Yakınsama"
+    },
+    "wrap": {
+     "label": "Kenarlar",
+     "options": [
+      "Ayna",
+      "Şeffaf"
+     ]
+    }
+   }
+  },
+  "sturbulentdisplace": {
+   "name": "S_TurbulentDisplace",
+   "description": "Türbülanslı yer değiştirme: fraktal gürültü pikselleri Boyut ölçeğinde Miktar kadar kaydırır; Karmaşıklık oktavları ve Evrim fazı ile Türbülans, Şişkinlik veya Burulma stilleri ve isteğe bağlı kenar sabitleme.",
+   "params": {
+    "amount": {
+     "label": "Miktar"
+    },
+    "noiseSize": {
+     "label": "Boyut"
+    },
+    "complexity": {
+     "label": "Karmaşıklık"
+    },
+    "evolution": {
+     "label": "Evrim"
+    },
+    "style": {
+     "label": "Stil",
+     "options": [
+      "Türbülans",
+      "Şişkinlik",
+      "Burulma"
+     ]
+    },
+    "pinning": {
+     "label": "Sabitleme",
+     "options": [
+      "Yok",
+      "Kenarlar"
+     ]
+    }
+   }
   }
  }
 }

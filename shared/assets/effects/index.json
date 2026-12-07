@@ -252,5 +252,7 @@
  "cccrossblur",
  "srackdefocus",
  "ccvectorblur",
- "swarpvortex"
+ "swarpvortex",
+ "cclens",
+ "sturbulentdisplace"
 ]

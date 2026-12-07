@@ -10602,6 +10602,61 @@
      "label": "混合"
     }
    }
+  },
+  "cclens": {
+   "name": "CC Lens",
+   "description": "中心の周りの球面レンズ歪み：サイズが半径を決め、収束が画像を曲げ（負で魚眼、正で糸巻き）、端は角をミラーまたは非表示にします。",
+   "params": {
+    "center": {
+     "label": "中心"
+    },
+    "lensSize": {
+     "label": "サイズ"
+    },
+    "convergence": {
+     "label": "収束"
+    },
+    "wrap": {
+     "label": "端",
+     "options": [
+      "ミラー",
+      "透明"
+     ]
+    }
+   }
+  },
+  "sturbulentdisplace": {
+   "name": "S_TurbulentDisplace",
+   "description": "乱流変位：フラクタルノイズがサイズのスケールで量だけピクセルを動かし、複雑さのオクターブと進化の位相を使います。乱流・膨らみ・ねじれのスタイルと、任意の端固定付き。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "noiseSize": {
+     "label": "サイズ"
+    },
+    "complexity": {
+     "label": "複雑さ"
+    },
+    "evolution": {
+     "label": "進化"
+    },
+    "style": {
+     "label": "スタイル",
+     "options": [
+      "乱流",
+      "膨らみ",
+      "ねじれ"
+     ]
+    },
+    "pinning": {
+     "label": "固定",
+     "options": [
+      "なし",
+      "端"
+     ]
+    }
+   }
   }
  }
 }

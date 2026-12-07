@@ -1,0 +1,70 @@
+{
+ "id": "sturbulentdisplace",
+ "name": "S_TurbulentDisplace",
+ "category": "ae",
+ "group": "aedistort",
+ "since": "5.5.5",
+ "description": "Turbulent displacement: fractal noise pushes pixels by Amount at Size scale with Complexity octaves and Evolution phase; Turbulent, Bulge or Twist styles, with optional Edge pinning.",
+ "params": [
+  {
+   "id": "amount",
+   "label": "Amount",
+   "type": "float",
+   "default": 30,
+   "min": 0,
+   "max": 500,
+   "step": 0.1,
+   "unit": "px"
+  },
+  {
+   "id": "noiseSize",
+   "label": "Size",
+   "type": "float",
+   "default": 80,
+   "min": 1,
+   "max": 500,
+   "step": 0.1,
+   "unit": "px"
+  },
+  {
+   "id": "complexity",
+   "label": "Complexity",
+   "type": "float",
+   "default": 3,
+   "min": 1,
+   "max": 10,
+   "step": 1
+  },
+  {
+   "id": "evolution",
+   "label": "Evolution",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 100,
+   "step": 0.01
+  },
+  {
+   "id": "style",
+   "label": "Style",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Turbulent",
+    "Bulge",
+    "Twist"
+   ]
+  },
+  {
+   "id": "pinning",
+   "label": "Pinning",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "None",
+    "Edges"
+   ]
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float amount;\nuniform float noiseSize;\nuniform float complexity;\nuniform float evolution;\nuniform float style;\nuniform float pinning;\nfloat hash(float2 p) {\n    return fract(sin(dot(p, float2(127.1, 311.7))) * 43758.5453);\n}\nfloat noise(float2 p) {\n    float2 i = floor(p);\n    float2 f = fract(p);\n    f = f * f * (3.0 - 2.0 * f);\n    float a = hash(i);\n    float b = hash(i + float2(1.0, 0.0));\n    float c = hash(i + float2(0.0, 1.0));\n    float d = hash(i + float2(1.0, 1.0));\n    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y) * 2.0 - 1.0;\n}\nfloat fbm(float2 p, float octaves, float phase) {\n    float sum = 0.0;\n    float amp = 0.5;\n    float freq = 1.0;\n    for (int i = 0; i < 10; i++) {\n        if (float(i) >= octaves) break;\n        sum += amp * noise(p * freq + float2(phase, phase * 0.7));\n        freq *= 2.0;\n        amp *= 0.5;\n    }\n    return sum;\n}\nhalf4 main(float2 coord) {\n    float2 p = coord / max(noiseSize, 1.0);\n    float nx = fbm(p + 3.7, complexity, evolution);\n    float ny = fbm(p + 19.1, complexity, evolution + 11.0);\n    float2 d = float2(0.0);\n    if (style < 0.5) {\n        d = float2(nx, ny) * amount;\n    } else if (style < 1.5) {\n        float2 v = coord - size * 0.5;\n        float r = length(v);\n        d = r > 0.001 ? v / r * ((nx + 1.0) * 0.5) * amount : float2(0.0);\n    } else {\n        float2 v = coord - size * 0.5;\n        float turn = radians(amount * 0.5 * nx);\n        float cs = cos(turn);\n        float sn = sin(turn);\n        d = float2(cs * v.x - sn * v.y, sn * v.x + cs * v.y) - v;\n    }\n    if (pinning > 0.5) {\n        float edge = min(min(coord.x - screen.x, screen.x + screen.z - coord.x), min(coord.y - screen.y, screen.y + screen.w - coord.y));\n        d *= smoothstep(0.0, max(noiseSize, 1.0), edge);\n    }\n    float2 lo = screen.xy + 0.5;\n    float2 hi = screen.xy + screen.zw - 0.5;\n    return image.eval(clamp(coord + d, lo, hi));\n}\n"
+}

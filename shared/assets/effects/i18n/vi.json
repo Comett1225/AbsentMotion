@@ -10602,6 +10602,61 @@
      "label": "Trộn"
     }
    }
+  },
+  "cclens": {
+   "name": "CC Lens",
+   "description": "Biến dạng thấu kính cầu quanh tâm: Kích thước đặt bán kính, Hội tụ uốn ảnh (âm mắt cá, dương gối) và Viền phản chiếu hoặc ẩn góc.",
+   "params": {
+    "center": {
+     "label": "Tâm"
+    },
+    "lensSize": {
+     "label": "Kích thước"
+    },
+    "convergence": {
+     "label": "Hội tụ"
+    },
+    "wrap": {
+     "label": "Viền",
+     "options": [
+      "Gương",
+      "Trong suốt"
+     ]
+    }
+   }
+  },
+  "sturbulentdisplace": {
+   "name": "S_TurbulentDisplace",
+   "description": "Dịch chuyển nhiễu loạn: nhiễu fractal đẩy pixel theo Lượng ở tỉ lệ Kích thước với bậc Độ phức tạp và pha Tiến hóa; kiểu Nhiễu loạn, Phồng hoặc Xoắn, tùy chọn ghim viền.",
+   "params": {
+    "amount": {
+     "label": "Lượng"
+    },
+    "noiseSize": {
+     "label": "Kích thước"
+    },
+    "complexity": {
+     "label": "Độ phức tạp"
+    },
+    "evolution": {
+     "label": "Tiến hóa"
+    },
+    "style": {
+     "label": "Kiểu",
+     "options": [
+      "Nhiễu loạn",
+      "Phồng",
+      "Xoắn"
+     ]
+    },
+    "pinning": {
+     "label": "Ghim",
+     "options": [
+      "Không",
+      "Viền"
+     ]
+    }
+   }
   }
  }
 }

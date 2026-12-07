@@ -10602,6 +10602,61 @@
      "label": "Campuran"
     }
    }
+  },
+  "cclens": {
+   "name": "CC Lens",
+   "description": "Distorsi lensa sferis di sekitar pusat: Ukuran menentukan radius, Konvergensi membengkokkan gambar (negatif mata ikan, positif bantalan) dan Tepi mencerminkan atau menyembunyikan sudut.",
+   "params": {
+    "center": {
+     "label": "Pusat"
+    },
+    "lensSize": {
+     "label": "Ukuran"
+    },
+    "convergence": {
+     "label": "Konvergensi"
+    },
+    "wrap": {
+     "label": "Tepi",
+     "options": [
+      "Cermin",
+      "Transparan"
+     ]
+    }
+   }
+  },
+  "sturbulentdisplace": {
+   "name": "S_TurbulentDisplace",
+   "description": "Perpindahan turbulen: noise fraktal menggeser piksel sebesar Jumlah pada skala Ukuran dengan oktaf Kompleksitas dan fase Evolusi; gaya Turbulensi, Benjolan atau Puntiran, dengan penyematan tepi opsional.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "noiseSize": {
+     "label": "Ukuran"
+    },
+    "complexity": {
+     "label": "Kompleksitas"
+    },
+    "evolution": {
+     "label": "Evolusi"
+    },
+    "style": {
+     "label": "Gaya",
+     "options": [
+      "Turbulensi",
+      "Benjolan",
+      "Puntiran"
+     ]
+    },
+    "pinning": {
+     "label": "Penyematan",
+     "options": [
+      "Tidak ada",
+      "Tepi"
+     ]
+    }
+   }
   }
  }
 }

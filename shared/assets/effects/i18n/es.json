@@ -10602,6 +10602,61 @@
      "label": "Mezcla"
     }
    }
+  },
+  "cclens": {
+   "name": "CC Lens",
+   "description": "Distorsión de lente esférica alrededor del centro: Tamaño fija el radio, Convergencia curva la imagen (negativa ojo de pez, positiva acerada) y Bordes refleja u oculta las esquinas.",
+   "params": {
+    "center": {
+     "label": "Centro"
+    },
+    "lensSize": {
+     "label": "Tamaño"
+    },
+    "convergence": {
+     "label": "Convergencia"
+    },
+    "wrap": {
+     "label": "Bordes",
+     "options": [
+      "Espejo",
+      "Transparente"
+     ]
+    }
+   }
+  },
+  "sturbulentdisplace": {
+   "name": "S_TurbulentDisplace",
+   "description": "Desplazamiento turbulento: el ruido fractal mueve los píxeles según Cantidad a la escala de Tamaño con octavas de Complejidad y fase de Evolución; estilos Turbulencia, Abultamiento o Torsión, con fijación de bordes opcional.",
+   "params": {
+    "amount": {
+     "label": "Cantidad"
+    },
+    "noiseSize": {
+     "label": "Tamaño"
+    },
+    "complexity": {
+     "label": "Complejidad"
+    },
+    "evolution": {
+     "label": "Evolución"
+    },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Turbulencia",
+      "Abultamiento",
+      "Torsión"
+     ]
+    },
+    "pinning": {
+     "label": "Fijación",
+     "options": [
+      "Ninguna",
+      "Bordes"
+     ]
+    }
+   }
   }
  }
 }

@@ -10602,6 +10602,61 @@
      "label": "混合"
     }
    }
+  },
+  "cclens": {
+   "name": "CC Lens",
+   "description": "围绕中心的球面镜头畸变：大小决定半径，汇聚弯曲图像（负值鱼眼、正值枕形），边缘镜像或隐藏角落。",
+   "params": {
+    "center": {
+     "label": "中心"
+    },
+    "lensSize": {
+     "label": "大小"
+    },
+    "convergence": {
+     "label": "汇聚"
+    },
+    "wrap": {
+     "label": "边缘",
+     "options": [
+      "镜像",
+      "透明"
+     ]
+    }
+   }
+  },
+  "sturbulentdisplace": {
+   "name": "S_TurbulentDisplace",
+   "description": "湍流置换：分形噪声按大小尺度以数量推动像素，使用复杂度倍频和演化相位；湍流、凸起或扭曲样式，可选边缘固定。",
+   "params": {
+    "amount": {
+     "label": "数量"
+    },
+    "noiseSize": {
+     "label": "大小"
+    },
+    "complexity": {
+     "label": "复杂度"
+    },
+    "evolution": {
+     "label": "演化"
+    },
+    "style": {
+     "label": "样式",
+     "options": [
+      "湍流",
+      "凸起",
+      "扭曲"
+     ]
+    },
+    "pinning": {
+     "label": "固定",
+     "options": [
+      "无",
+      "边缘"
+     ]
+    }
+   }
   }
  }
 }

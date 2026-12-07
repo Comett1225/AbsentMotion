@@ -10602,6 +10602,61 @@
      "label": "Miscela"
     }
    }
+  },
+  "cclens": {
+   "name": "CC Lens",
+   "description": "Distorsione sferica della lente attorno al centro: Dimensione imposta il raggio, Convergenza curva l'immagine (negativa occhio di pesce, positiva a cuscinetto) e Bordi riflette o nasconde gli angoli.",
+   "params": {
+    "center": {
+     "label": "Centro"
+    },
+    "lensSize": {
+     "label": "Dimensione"
+    },
+    "convergence": {
+     "label": "Convergenza"
+    },
+    "wrap": {
+     "label": "Bordi",
+     "options": [
+      "Specchio",
+      "Trasparente"
+     ]
+    }
+   }
+  },
+  "sturbulentdisplace": {
+   "name": "S_TurbulentDisplace",
+   "description": "Spostamento turbolento: il rumore frattale sposta i pixel di Quantità alla scala di Dimensione con ottave di Complessità e fase di Evoluzione; stili Turbolenza, Gonfiore o Torsione, con fissaggio dei bordi opzionale.",
+   "params": {
+    "amount": {
+     "label": "Quantità"
+    },
+    "noiseSize": {
+     "label": "Dimensione"
+    },
+    "complexity": {
+     "label": "Complessità"
+    },
+    "evolution": {
+     "label": "Evoluzione"
+    },
+    "style": {
+     "label": "Stile",
+     "options": [
+      "Turbolenza",
+      "Gonfiore",
+      "Torsione"
+     ]
+    },
+    "pinning": {
+     "label": "Fissaggio",
+     "options": [
+      "Nessuno",
+      "Bordi"
+     ]
+    }
+   }
   }
  }
 }
