@@ -5718,6 +5718,7 @@
  "loop": "Loop",
  "loop_elastic": "Elastic",
  "loop_live": "Live",
+ "loop_live_off": "Off",
  "loop_mode": "Mode",
  "loop_pause": "Pause",
  "loop_ping_pong": "Ping-Pong",

@@ -79,7 +79,7 @@ internal fun LoopSheet(state: EditorState, layer: Layer, onClose: () -> Unit) {
     val repeatLabel = stringResource(R.string.loop_repeat)
     val pingPongLabel = stringResource(R.string.loop_ping_pong)
     val liveLabel = stringResource(R.string.loop_live)
-    val offLabel = stringResource(R.string.compress_sound_off)
+    val offLabel = stringResource(R.string.loop_live_off)
     val repeatCounts = listOf(2, 3, 4, 6, 8)
     val pauses = listOf(0, 100, 250, 500, 1000)
     Dialog(onClose, sheetDialogProperties()) {

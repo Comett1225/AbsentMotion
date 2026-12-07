@@ -1245,6 +1245,7 @@
     <string name="loop_repeat">重複</string>
     <string name="loop_ping_pong">乒乓</string>
     <string name="loop_live">即時</string>
+    <string name="loop_live_off">關閉</string>
     <string name="menu_remove_all_bookmarks">移除所有書籤</string>
     <string name="menu_no_new_beats">找不到新的節拍</string>
     <string name="menu_beats_not_found">找不到節拍</string>

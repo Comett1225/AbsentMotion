@@ -1315,6 +1315,7 @@
     <string name="loop_repeat">تكرار</string>
     <string name="loop_ping_pong">بينغ بونغ</string>
     <string name="loop_live">مباشر</string>
+    <string name="loop_live_off">إيقاف</string>
     <string name="menu_remove_all_bookmarks">إزالة كل الإشارات المرجعية</string>
     <string name="menu_no_new_beats">لم يتم العثور على إيقاعات جديدة</string>
     <string name="menu_beats_not_found">تعذّر العثور على الإيقاعات</string>

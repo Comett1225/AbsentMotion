@@ -211,6 +211,7 @@ bool PropertyNumbers(const Layer& layer, int effect, const std::string& name, do
 
 bool Anim::steady(float from, float to) const {
     if (!links.empty()) return false;
+    if (loopMode && keys.size() > 1 && keys.back().t - keys.front().t > 1e-6f && to >= keys.front().t) return false;
     if (keys.empty()) return true;
     if (!std::isfinite(from) || !std::isfinite(to) || from > to) return false;
     const auto same = [](const std::vector<float>& a, const std::vector<float>& b) {
