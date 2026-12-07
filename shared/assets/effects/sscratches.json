@@ -1,0 +1,40 @@
+{
+ "id": "sscratches",
+ "name": "S_Scratches",
+ "category": "ae",
+ "group": "aenoise",
+ "since": "5.5.5",
+ "description": "Draws vertical film scratches; Density, Opacity and Angle control them.",
+ "params": [
+  {
+   "id": "density",
+   "label": "Density",
+   "type": "float",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "opacity",
+   "label": "Opacity",
+   "type": "float",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 0,
+   "min": -45,
+   "max": 45,
+   "step": 0.5
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float density;\nuniform float opacity;\nuniform float angle;\nfloat hash(float p) { return fract(sin(p * 127.1) * 43758.5453); }\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float a = radians(angle);\n    float x = coord.x * cos(a) + coord.y * sin(a);\n    float cell = max(size.x, 1.0) / 60.0;\n    float index = floor(x / cell);\n    float r = hash(index);\n    float line = smoothstep(0.92, 1.0, r) * density;\n    float edge = 1.0 - abs(fract(x / cell) - 0.5) * 2.0;\n    float streak = line * smoothstep(0.0, 0.6, edge) * opacity;\n    float3 rgb = float3(src.rgb) + float3(0.85, 0.82, 0.75) * streak;\n    return half4(half3(clamp(rgb, 0.0, 1.0)), src.a);\n}\n"
+}

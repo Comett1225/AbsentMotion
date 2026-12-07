@@ -11166,6 +11166,162 @@
      "label": "Menge"
     }
    }
+  },
+  "scolorize": {
+   "name": "S_Colorize",
+   "description": "Ordnet die Luminanz durch Farbe zu, wobei die Menge sie über das Original mischt.",
+   "params": {
+    "color": {
+     "label": "Farbe"
+    },
+    "amount": {
+     "label": "Menge"
+    }
+   }
+  },
+  "ccthresholdrgb": {
+   "name": "CC Threshold RGB",
+   "description": "Schwellenwerte für Rot, Grün und Blau separat, wobei die Weichheit jede Kante abschwächt.",
+   "params": {
+    "threshold": {
+     "label": "Schwellenwert"
+    },
+    "softness": {
+     "label": "Weichheit"
+    }
+   }
+  },
+  "sgamma": {
+   "name": "S_Gamma",
+   "description": "Wendet eine Gammakurve an und mischt sie mit „Betrag“ über das Original.",
+   "params": {
+    "gamma": {
+     "label": "Gamma"
+    },
+    "amount": {
+     "label": "Menge"
+    }
+   }
+  },
+  "slevels": {
+   "name": "S_Levels",
+   "description": "Ordnet Schwarzpunkt und Weißpunkt dem gesamten Bereich zu und beugt die Mitte mit Gamma.",
+   "params": {
+    "black": {
+     "label": "Schwarzpunkt"
+    },
+    "white": {
+     "label": "Weißpunkt"
+    },
+    "gamma": {
+     "label": "Gamma"
+    }
+   }
+  },
+  "sexposure": {
+   "name": "S_Exposure",
+   "description": "Skaliert das Licht um die Belichtung, verschiebt es um den Offset und mischt es mit der Menge.",
+   "params": {
+    "exposure": {
+     "label": "Belichtung"
+    },
+    "offset": {
+     "label": "Versatz"
+    },
+    "amount": {
+     "label": "Menge"
+    }
+   }
+  },
+  "sdirectionalblur": {
+   "name": "S_DirectionalBlur",
+   "description": "Verschmiert die Ebene entlang des Winkels nach der Länge mit einer Linie mit zwölf Fingertipps.",
+   "params": {
+    "angle": {
+     "label": "Winkel"
+    },
+    "travel": {
+     "label": "Länge"
+    }
+   }
+  },
+  "sradialblur": {
+   "name": "S_RadialBlur",
+   "description": "Dreht zwölf Mal um die Mitte herum, wobei der Betrag den Radius festlegt.",
+   "params": {
+    "center": {
+     "label": "Mitte"
+    },
+    "amount": {
+     "label": "Menge"
+    }
+   }
+  },
+  "swarpchroma": {
+   "name": "S_WarpChroma",
+   "description": "Zieht Rot und Blau in entgegengesetzte Richtungen von der Mitte um den Betrag, um eine chromatische Verzerrung zu erzielen.",
+   "params": {
+    "amount": {
+     "label": "Menge"
+    },
+    "center": {
+     "label": "Mitte"
+    }
+   }
+  },
+  "sstrobe": {
+   "name": "S_Strobe",
+   "description": "Lässt die Ebene mit Geschwindigkeit blinken, wobei die Menge festlegt, wie dunkel die Aus-Phase wird.",
+   "params": {
+    "speed": {
+     "label": "Geschwindigkeit"
+    },
+    "amount": {
+     "label": "Menge"
+    }
+   }
+  },
+  "sdust": {
+   "name": "S_Dust",
+   "description": "Fügt Staubflecken über der Ebene hinzu; Dichte, Größe und Farbe prägen sie.",
+   "params": {
+    "density": {
+     "label": "Dichte"
+    },
+    "scale": {
+     "label": "Größe"
+    },
+    "color": {
+     "label": "Farbe"
+    }
+   }
+  },
+  "sscratches": {
+   "name": "S_Scratches",
+   "description": "Zeichnet vertikale Filmkratzer; Dichte, Deckkraft und Winkel steuern sie.",
+   "params": {
+    "density": {
+     "label": "Dichte"
+    },
+    "opacity": {
+     "label": "Deckkraft"
+    },
+    "angle": {
+     "label": "Winkel"
+    }
+   }
+  },
+  "srgbnoise": {
+   "name": "S_RGBNoise",
+   "description": "Fügt unabhängiges rotes, grünes und blaues Rauschen mit Menge und Größe hinzu.",
+   "params": {
+    "amount": {
+     "label": "Menge"
+    },
+    "scale": {
+     "label": "Größe"
+    }
+   }
   }
  }
 }

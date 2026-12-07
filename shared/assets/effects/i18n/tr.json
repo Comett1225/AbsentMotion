@@ -11166,6 +11166,162 @@
      "label": "Miktar"
     }
    }
+  },
+  "scolorize": {
+   "name": "S_Colorize",
+   "description": "Tutarın orijinalin üzerine karıştırılmasıyla parlaklığı Renk aracılığıyla eşler.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "amount": {
+     "label": "Miktar"
+    }
+   }
+  },
+  "ccthresholdrgb": {
+   "name": "CC Threshold RGB",
+   "description": "Yumuşaklık her kenarı yumuşatarak kırmızı, yeşil ve maviyi ayrı ayrı eşikler.",
+   "params": {
+    "threshold": {
+     "label": "Eşik"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    }
+   }
+  },
+  "sgamma": {
+   "name": "S_Gamma",
+   "description": "Bir gama eğrisi uygular ve bunu orijinalin üzerine Amount ile karıştırır.",
+   "params": {
+    "gamma": {
+     "label": "Gama"
+    },
+    "amount": {
+     "label": "Miktar"
+    }
+   }
+  },
+  "slevels": {
+   "name": "S_Levels",
+   "description": "Siyah noktayı ve Beyaz noktayı tam aralığa yeniden eşler ve ortayı Gama ile büker.",
+   "params": {
+    "black": {
+     "label": "Siyah noktası"
+    },
+    "white": {
+     "label": "Beyaz noktası"
+    },
+    "gamma": {
+     "label": "Gama"
+    }
+   }
+  },
+  "sexposure": {
+   "name": "S_Exposure",
+   "description": "Işığı Pozlamaya göre ölçeklendirir, Uzaklığa göre kaydırır ve Miktar ile karıştırır.",
+   "params": {
+    "exposure": {
+     "label": "Pozlama"
+    },
+    "offset": {
+     "label": "Ofset"
+    },
+    "amount": {
+     "label": "Miktar"
+    }
+   }
+  },
+  "sdirectionalblur": {
+   "name": "S_DirectionalBlur",
+   "description": "Katmanı on iki vuruşlu bir çizgiyle Açı ve Uzunluk boyunca sürdürür.",
+   "params": {
+    "angle": {
+     "label": "Açı"
+    },
+    "travel": {
+     "label": "Uzunluk"
+    }
+   }
+  },
+  "sradialblur": {
+   "name": "S_RadialBlur",
+   "description": "Tutar yarıçapı ayarlayarak Merkezin etrafında on iki dokunuş döndürür.",
+   "params": {
+    "center": {
+     "label": "Merkez"
+    },
+    "amount": {
+     "label": "Miktar"
+    }
+   }
+  },
+  "swarpchroma": {
+   "name": "S_WarpChroma",
+   "description": "Kromatik bir çarpıtma için kırmızı ve maviyi Merkezden miktara göre zıt yönlere çeker.",
+   "params": {
+    "amount": {
+     "label": "Miktar"
+    },
+    "center": {
+     "label": "Merkez"
+    }
+   }
+  },
+  "sstrobe": {
+   "name": "S_Strobe",
+   "description": "Kapanma aşamasının ne kadar karanlık geçeceğini miktar ayarıyla, katmanı Hızda yanıp söner.",
+   "params": {
+    "speed": {
+     "label": "Hız"
+    },
+    "amount": {
+     "label": "Miktar"
+    }
+   }
+  },
+  "sdust": {
+   "name": "S_Dust",
+   "description": "Katmanın üzerine toz lekeleri ekler; Yoğunluk, Boyut ve Renk onları şekillendirir.",
+   "params": {
+    "density": {
+     "label": "Yoğunluk"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sscratches": {
+   "name": "S_Scratches",
+   "description": "Dikey film çizikleri çizer; Yoğunluk, Opaklık ve Açı bunları kontrol eder.",
+   "params": {
+    "density": {
+     "label": "Yoğunluk"
+    },
+    "opacity": {
+     "label": "Opaklık"
+    },
+    "angle": {
+     "label": "Açı"
+    }
+   }
+  },
+  "srgbnoise": {
+   "name": "S_RGBNoise",
+   "description": "Miktar ve Boyut ile bağımsız kırmızı, yeşil ve mavi gürültü ekler.",
+   "params": {
+    "amount": {
+     "label": "Miktar"
+    },
+    "scale": {
+     "label": "Boyut"
+    }
+   }
   }
  }
 }

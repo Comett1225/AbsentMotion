@@ -11166,6 +11166,162 @@
      "label": "Halaga"
     }
    }
+  },
+  "scolorize": {
+   "name": "S_Colorize",
+   "description": "Luminance ang mga mapa sa pamamagitan ng Kulay, na hinahalo ito ng Halaga sa orihinal.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "ccthresholdrgb": {
+   "name": "CC Threshold RGB",
+   "description": "Magkahiwalay na pinaghihiwalay ang mga threshold ng pula, berde at asul, na pinapawi ang lambot sa bawat gilid.",
+   "params": {
+    "threshold": {
+     "label": "Threshold"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    }
+   }
+  },
+  "sgamma": {
+   "name": "S_Gamma",
+   "description": "Naglalapat ng gamma curve at hinahalo ito sa orihinal na may Halaga.",
+   "params": {
+    "gamma": {
+     "label": "Gamma"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "slevels": {
+   "name": "S_Levels",
+   "description": "Remaps Black point at White point sa buong hanay at ibaluktot ang gitna gamit ang Gamma.",
+   "params": {
+    "black": {
+     "label": "Black point"
+    },
+    "white": {
+     "label": "White point"
+    },
+    "gamma": {
+     "label": "Gamma"
+    }
+   }
+  },
+  "sexposure": {
+   "name": "S_Exposure",
+   "description": "Ibinababa ang liwanag ayon sa Exposure, inililipat ito sa Offset at hinahalo sa Halaga.",
+   "params": {
+    "exposure": {
+     "label": "Exposure"
+    },
+    "offset": {
+     "label": "Offset"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sdirectionalblur": {
+   "name": "S_DirectionalBlur",
+   "description": "Pinapahid ang layer sa kahabaan ng Anggulo ayon sa Haba gamit ang labindalawang-tap na linya.",
+   "params": {
+    "angle": {
+     "label": "Anggulo"
+    },
+    "travel": {
+     "label": "Haba"
+    }
+   }
+  },
+  "sradialblur": {
+   "name": "S_RadialBlur",
+   "description": "Umiikot ng labindalawang pag-tap sa Gitna, kung saan ang Halaga ay nagtatakda ng radius.",
+   "params": {
+    "center": {
+     "label": "Center"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "swarpchroma": {
+   "name": "S_WarpChroma",
+   "description": "Hinihila ang pula at asul sa magkasalungat na direksyon mula sa Center ayon sa Halaga para sa isang chromatic warp.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "center": {
+     "label": "Center"
+    }
+   }
+  },
+  "sstrobe": {
+   "name": "S_Strobe",
+   "description": "Pina-flash ang layer sa Bilis, na may itinatakdang Halaga kung gaano kadilim ang off phase.",
+   "params": {
+    "speed": {
+     "label": "Bilis"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sdust": {
+   "name": "S_Dust",
+   "description": "Nagdaragdag ng mga dust specks sa ibabaw ng layer; Density, Sukat at Kulay ang humubog sa kanila.",
+   "params": {
+    "density": {
+     "label": "Densidad"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sscratches": {
+   "name": "S_Scratches",
+   "description": "Gumuhit ng patayong mga gasgas ng pelikula; Kinokontrol sila ng Density, Opacity at Angle.",
+   "params": {
+    "density": {
+     "label": "Densidad"
+    },
+    "opacity": {
+     "label": "Opacity"
+    },
+    "angle": {
+     "label": "Anggulo"
+    }
+   }
+  },
+  "srgbnoise": {
+   "name": "S_RGBNoise",
+   "description": "Nagdaragdag ng independiyenteng pula, berde at asul na ingay na may Dami at Sukat.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    }
+   }
   }
  }
 }

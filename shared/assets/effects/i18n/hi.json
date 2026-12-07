@@ -11166,6 +11166,162 @@
      "label": "मात्रा"
     }
    }
+  },
+  "scolorize": {
+   "name": "S_Colorize",
+   "description": "मानचित्र रंग के माध्यम से चमकते हैं, मात्रा के साथ इसे मूल पर मिलाते हैं।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "amount": {
+     "label": "मात्रा"
+    }
+   }
+  },
+  "ccthresholdrgb": {
+   "name": "CC Threshold RGB",
+   "description": "थ्रेसहोल्ड लाल, हरा और नीला अलग-अलग, प्रत्येक किनारे पर कोमलता के साथ।",
+   "params": {
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "softness": {
+     "label": "सॉफ़्टनेस"
+    }
+   }
+  },
+  "sgamma": {
+   "name": "S_Gamma",
+   "description": "एक गामा वक्र लागू करता है और इसे मूल राशि के साथ मिलाता है।",
+   "params": {
+    "gamma": {
+     "label": "गामा"
+    },
+    "amount": {
+     "label": "मात्रा"
+    }
+   }
+  },
+  "slevels": {
+   "name": "S_Levels",
+   "description": "ब्लैक पॉइंट और व्हाइट पॉइंट को पूरी रेंज में रीमैप करता है और गामा के साथ मध्य को मोड़ता है।",
+   "params": {
+    "black": {
+     "label": "ब्लैक पॉइंट"
+    },
+    "white": {
+     "label": "व्हाइट पॉइंट"
+    },
+    "gamma": {
+     "label": "गामा"
+    }
+   }
+  },
+  "sexposure": {
+   "name": "S_Exposure",
+   "description": "एक्सपोज़र द्वारा प्रकाश को मापता है, ऑफसेट द्वारा इसे बदलता है और मात्रा के साथ मिश्रित करता है।",
+   "params": {
+    "exposure": {
+     "label": "एक्सपोज़र"
+    },
+    "offset": {
+     "label": "ऑफ़सेट"
+    },
+    "amount": {
+     "label": "मात्रा"
+    }
+   }
+  },
+  "sdirectionalblur": {
+   "name": "S_DirectionalBlur",
+   "description": "बारह-टैप लाइन के साथ परत को लंबाई के अनुसार कोण पर चिकना करता है।",
+   "params": {
+    "angle": {
+     "label": "कोण"
+    },
+    "travel": {
+     "label": "लंबाई"
+    }
+   }
+  },
+  "sradialblur": {
+   "name": "S_RadialBlur",
+   "description": "केंद्र के चारों ओर बारह नल घूमता है, राशि त्रिज्या निर्धारित करने के साथ।",
+   "params": {
+    "center": {
+     "label": "केंद्र"
+    },
+    "amount": {
+     "label": "मात्रा"
+    }
+   }
+  },
+  "swarpchroma": {
+   "name": "S_WarpChroma",
+   "description": "रंगीन ताना-बाना के लिए राशि के आधार पर केंद्र से विपरीत दिशाओं में लाल और नीले रंग को खींचता है।",
+   "params": {
+    "amount": {
+     "label": "मात्रा"
+    },
+    "center": {
+     "label": "केंद्र"
+    }
+   }
+  },
+  "sstrobe": {
+   "name": "S_Strobe",
+   "description": "परत को गति से चमकाता है, राशि सेटिंग के साथ कि ऑफ चरण कितना गहरा हो जाता है।",
+   "params": {
+    "speed": {
+     "label": "स्पीड"
+    },
+    "amount": {
+     "label": "मात्रा"
+    }
+   }
+  },
+  "sdust": {
+   "name": "S_Dust",
+   "description": "परत पर धूल के धब्बे जोड़ता है; घनत्व, आकार और रंग उन्हें आकार देते हैं।",
+   "params": {
+    "density": {
+     "label": "डेंसिटी"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sscratches": {
+   "name": "S_Scratches",
+   "description": "ऊर्ध्वाधर फिल्म खरोंचें खींचता है; घनत्व, अपारदर्शिता और कोण इन्हें नियंत्रित करते हैं।",
+   "params": {
+    "density": {
+     "label": "डेंसिटी"
+    },
+    "opacity": {
+     "label": "ओपेसिटी"
+    },
+    "angle": {
+     "label": "कोण"
+    }
+   }
+  },
+  "srgbnoise": {
+   "name": "S_RGBNoise",
+   "description": "मात्रा और आकार के साथ स्वतंत्र लाल, हरा और नीला शोर जोड़ता है।",
+   "params": {
+    "amount": {
+     "label": "मात्रा"
+    },
+    "scale": {
+     "label": "साइज़"
+    }
+   }
   }
  }
 }

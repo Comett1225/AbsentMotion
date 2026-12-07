@@ -11166,6 +11166,162 @@
      "label": "مقدار"
     }
    }
+  },
+  "scolorize": {
+   "name": "S_Colorize",
+   "description": "رنگ کے ذریعے نقشہ جات کی روشنی، رقم کو اصل پر ملا کر۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "amount": {
+     "label": "مقدار"
+    }
+   }
+  },
+  "ccthresholdrgb": {
+   "name": "CC Threshold RGB",
+   "description": "حدیں سرخ، سبز اور نیلے الگ الگ، نرمی کے ساتھ ہر کنارے کو نرم کرتی ہے۔",
+   "params": {
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "softness": {
+     "label": "نرمی"
+    }
+   }
+  },
+  "sgamma": {
+   "name": "S_Gamma",
+   "description": "گاما وکر کو لاگو کرتا ہے اور اسے اصل پر رقم کے ساتھ ملا دیتا ہے۔",
+   "params": {
+    "gamma": {
+     "label": "گاما"
+    },
+    "amount": {
+     "label": "مقدار"
+    }
+   }
+  },
+  "slevels": {
+   "name": "S_Levels",
+   "description": "بلیک پوائنٹ اور وائٹ پوائنٹ کو مکمل رینج کی طرف ریمپ کرتا ہے اور بیچ کو گاما کے ساتھ موڑتا ہے۔",
+   "params": {
+    "black": {
+     "label": "بلیک پوائنٹ"
+    },
+    "white": {
+     "label": "وائٹ پوائنٹ"
+    },
+    "gamma": {
+     "label": "گاما"
+    }
+   }
+  },
+  "sexposure": {
+   "name": "S_Exposure",
+   "description": "ایکسپوژر کے حساب سے روشنی کو پیمانہ کرتا ہے، اسے آفسیٹ کے ذریعے شفٹ کرتا ہے اور رقم کے ساتھ ملا دیتا ہے۔",
+   "params": {
+    "exposure": {
+     "label": "ایکسپوژر"
+    },
+    "offset": {
+     "label": "آفسیٹ"
+    },
+    "amount": {
+     "label": "مقدار"
+    }
+   }
+  },
+  "sdirectionalblur": {
+   "name": "S_DirectionalBlur",
+   "description": "بارہ ٹیپ لائن کے ساتھ زاویہ کی لمبائی کے ساتھ پرت کو سمیر کرتا ہے۔",
+   "params": {
+    "angle": {
+     "label": "اینگل"
+    },
+    "travel": {
+     "label": "لمبائی"
+    }
+   }
+  },
+  "sradialblur": {
+   "name": "S_RadialBlur",
+   "description": "رقم کے رداس کو ترتیب دینے کے ساتھ، مرکز کے ارد گرد بارہ ٹیپس گھماتا ہے۔",
+   "params": {
+    "center": {
+     "label": "سینٹر"
+    },
+    "amount": {
+     "label": "مقدار"
+    }
+   }
+  },
+  "swarpchroma": {
+   "name": "S_WarpChroma",
+   "description": "رنگین وارپ کے لیے مرکز سے رقم کے لحاظ سے سرخ اور نیلے رنگ کو مخالف سمتوں میں کھینچتا ہے۔",
+   "params": {
+    "amount": {
+     "label": "مقدار"
+    },
+    "center": {
+     "label": "سینٹر"
+    }
+   }
+  },
+  "sstrobe": {
+   "name": "S_Strobe",
+   "description": "اسپیڈ پر پرت کو چمکاتا ہے، اماؤنٹ سیٹنگ کے ساتھ آف فیز کتنا گہرا ہوتا ہے۔",
+   "params": {
+    "speed": {
+     "label": "اسپیڈ"
+    },
+    "amount": {
+     "label": "مقدار"
+    }
+   }
+  },
+  "sdust": {
+   "name": "S_Dust",
+   "description": "پرت پر دھول کے دھبے جوڑتا ہے۔ کثافت، سائز اور رنگ انہیں شکل دیتے ہیں۔",
+   "params": {
+    "density": {
+     "label": "ڈینسٹی"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sscratches": {
+   "name": "S_Scratches",
+   "description": "عمودی فلم کے خروںچ کھینچتا ہے۔ کثافت، دھندلاپن اور زاویہ ان کو کنٹرول کرتے ہیں۔",
+   "params": {
+    "density": {
+     "label": "ڈینسٹی"
+    },
+    "opacity": {
+     "label": "اوپیسٹی"
+    },
+    "angle": {
+     "label": "اینگل"
+    }
+   }
+  },
+  "srgbnoise": {
+   "name": "S_RGBNoise",
+   "description": "رقم اور سائز کے ساتھ آزاد سرخ، سبز اور نیلے رنگ کا شور شامل کرتا ہے۔",
+   "params": {
+    "amount": {
+     "label": "مقدار"
+    },
+    "scale": {
+     "label": "سائز"
+    }
+   }
   }
  }
 }

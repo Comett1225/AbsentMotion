@@ -11166,6 +11166,162 @@
      "label": "Lượng"
     }
    }
+  },
+  "scolorize": {
+   "name": "S_Colorize",
+   "description": "Ánh xạ độ sáng thông qua Màu sắc, với Số lượng trộn nó với bản gốc.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "amount": {
+     "label": "Lượng"
+    }
+   }
+  },
+  "ccthresholdrgb": {
+   "name": "CC Threshold RGB",
+   "description": "Các ngưỡng màu đỏ, xanh lá cây và xanh lam riêng biệt, với Độ mềm giảm bớt từng cạnh.",
+   "params": {
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "softness": {
+     "label": "Độ mềm"
+    }
+   }
+  },
+  "sgamma": {
+   "name": "S_Gamma",
+   "description": "Áp dụng đường cong gamma và trộn nó lên trên bản gốc với Số lượng.",
+   "params": {
+    "gamma": {
+     "label": "Gamma"
+    },
+    "amount": {
+     "label": "Lượng"
+    }
+   }
+  },
+  "slevels": {
+   "name": "S_Levels",
+   "description": "Ánh xạ lại Điểm đen và Điểm trắng trên toàn bộ phạm vi và uốn cong phần giữa bằng Gamma.",
+   "params": {
+    "black": {
+     "label": "Điểm đen"
+    },
+    "white": {
+     "label": "Điểm trắng"
+    },
+    "gamma": {
+     "label": "Gamma"
+    }
+   }
+  },
+  "sexposure": {
+   "name": "S_Exposure",
+   "description": "Chia tỷ lệ ánh sáng theo Độ phơi sáng, dịch chuyển nó theo Độ lệch và trộn với Số lượng.",
+   "params": {
+    "exposure": {
+     "label": "Phơi sáng"
+    },
+    "offset": {
+     "label": "Độ lệch"
+    },
+    "amount": {
+     "label": "Lượng"
+    }
+   }
+  },
+  "sdirectionalblur": {
+   "name": "S_DirectionalBlur",
+   "description": "Làm mờ lớp dọc theo Góc theo Chiều dài bằng đường mười hai lần nhấn.",
+   "params": {
+    "angle": {
+     "label": "Góc"
+    },
+    "travel": {
+     "label": "Chiều dài"
+    }
+   }
+  },
+  "sradialblur": {
+   "name": "S_RadialBlur",
+   "description": "Xoay mười hai lần nhấn xung quanh Trung tâm, với Số lượng đặt bán kính.",
+   "params": {
+    "center": {
+     "label": "Tâm"
+    },
+    "amount": {
+     "label": "Lượng"
+    }
+   }
+  },
+  "swarpchroma": {
+   "name": "S_WarpChroma",
+   "description": "Kéo màu đỏ và màu xanh theo hướng ngược nhau từ Trung tâm theo Số lượng để tạo ra sợi dọc màu.",
+   "params": {
+    "amount": {
+     "label": "Lượng"
+    },
+    "center": {
+     "label": "Tâm"
+    }
+   }
+  },
+  "sstrobe": {
+   "name": "S_Strobe",
+   "description": "Nhấp nháy lớp ở Tốc độ, với cài đặt Số lượng mức độ tối của giai đoạn tắt.",
+   "params": {
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "amount": {
+     "label": "Lượng"
+    }
+   }
+  },
+  "sdust": {
+   "name": "S_Dust",
+   "description": "Thêm các đốm bụi trên lớp; Mật độ, kích thước và màu sắc định hình chúng.",
+   "params": {
+    "density": {
+     "label": "Mật độ"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sscratches": {
+   "name": "S_Scratches",
+   "description": "Vẽ vết xước màng dọc; Mật độ, Độ mờ và Góc kiểm soát chúng.",
+   "params": {
+    "density": {
+     "label": "Mật độ"
+    },
+    "opacity": {
+     "label": "Độ mờ"
+    },
+    "angle": {
+     "label": "Góc"
+    }
+   }
+  },
+  "srgbnoise": {
+   "name": "S_RGBNoise",
+   "description": "Thêm tiếng ồn màu đỏ, xanh lục và xanh lam độc lập với Số lượng và Kích thước.",
+   "params": {
+    "amount": {
+     "label": "Lượng"
+    },
+    "scale": {
+     "label": "Kích thước"
+    }
+   }
   }
  }
 }

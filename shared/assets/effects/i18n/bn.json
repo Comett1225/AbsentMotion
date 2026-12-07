@@ -11166,6 +11166,162 @@
      "label": "পরিমাণ"
     }
    }
+  },
+  "scolorize": {
+   "name": "S_Colorize",
+   "description": "রঙের মাধ্যমে মানচিত্রের উজ্জ্বলতা, পরিমাণের সাথে এটি মূলের সাথে মিশ্রিত হয়।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "ccthresholdrgb": {
+   "name": "CC Threshold RGB",
+   "description": "থ্রেশহোল্ডগুলি লাল, সবুজ এবং নীল আলাদাভাবে, কোমলতা প্রতিটি প্রান্তকে সহজ করে দেয়।",
+   "params": {
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "softness": {
+     "label": "সফটনেস"
+    }
+   }
+  },
+  "sgamma": {
+   "name": "S_Gamma",
+   "description": "একটি গামা বক্ররেখা প্রয়োগ করে এবং এটিকে মূলের সাথে পরিমাণের সাথে মিশিয়ে দেয়।",
+   "params": {
+    "gamma": {
+     "label": "গামা"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "slevels": {
+   "name": "S_Levels",
+   "description": "রিম্যাপ করে ব্ল্যাক পয়েন্ট এবং হোয়াইটকে সম্পূর্ণ রেঞ্জের দিকে নির্দেশ করে এবং গামার সাথে মাঝখানে বাঁকিয়ে দেয়।",
+   "params": {
+    "black": {
+     "label": "ব্ল্যাক পয়েন্ট"
+    },
+    "white": {
+     "label": "হোয়াইট পয়েন্ট"
+    },
+    "gamma": {
+     "label": "গামা"
+    }
+   }
+  },
+  "sexposure": {
+   "name": "S_Exposure",
+   "description": "এক্সপোজার দ্বারা আলোকে স্কেল করে, অফসেট দ্বারা স্থানান্তরিত করে এবং পরিমাণের সাথে মিশ্রিত করে।",
+   "params": {
+    "exposure": {
+     "label": "এক্সপোজার"
+    },
+    "offset": {
+     "label": "অফসেট"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sdirectionalblur": {
+   "name": "S_DirectionalBlur",
+   "description": "একটি বারো-ট্যাপ লাইন দিয়ে দৈর্ঘ্য দ্বারা কোণ বরাবর স্তরটি স্মিয়ার করুন।",
+   "params": {
+    "angle": {
+     "label": "কোণ"
+    },
+    "travel": {
+     "label": "দৈর্ঘ্য"
+    }
+   }
+  },
+  "sradialblur": {
+   "name": "S_RadialBlur",
+   "description": "পরিমাণ ব্যাসার্ধ সেট করে কেন্দ্রের চারপাশে বারোটি ট্যাপ ঘোরান।",
+   "params": {
+    "center": {
+     "label": "সেন্টার"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "swarpchroma": {
+   "name": "S_WarpChroma",
+   "description": "ক্রোম্যাটিক ওয়ার্পের জন্য কেন্দ্র থেকে রাশির ভিত্তিতে লাল এবং নীলকে বিপরীত দিকে টানে।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    }
+   }
+  },
+  "sstrobe": {
+   "name": "S_Strobe",
+   "description": "স্পিডে লেয়ার ফ্ল্যাশ করে, অ্যামাউন্ট সেট করে অফ ফেজ কতটা অন্ধকার হয়ে যায়।",
+   "params": {
+    "speed": {
+     "label": "স্পিড"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sdust": {
+   "name": "S_Dust",
+   "description": "স্তরের উপর ধুলোর দাগ যোগ করে; ঘনত্ব, আকার এবং রঙ তাদের আকৃতি।",
+   "params": {
+    "density": {
+     "label": "ডেনসিটি"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sscratches": {
+   "name": "S_Scratches",
+   "description": "উল্লম্ব ফিল্ম scratches আঁকা; ঘনত্ব, অস্বচ্ছতা এবং কোণ তাদের নিয়ন্ত্রণ করে।",
+   "params": {
+    "density": {
+     "label": "ডেনসিটি"
+    },
+    "opacity": {
+     "label": "অপাসিটি"
+    },
+    "angle": {
+     "label": "কোণ"
+    }
+   }
+  },
+  "srgbnoise": {
+   "name": "S_RGBNoise",
+   "description": "পরিমাণ এবং আকার সহ স্বাধীন লাল, সবুজ এবং নীল শব্দ যোগ করে।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    }
+   }
   }
  }
 }

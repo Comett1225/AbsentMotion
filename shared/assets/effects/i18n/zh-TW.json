@@ -11166,6 +11166,162 @@
      "label": "數量"
     }
    }
+  },
+  "scolorize": {
+   "name": "S_Colorize",
+   "description": "透過顏色映射亮度，並使用量將其混合在原始影像上。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "ccthresholdrgb": {
+   "name": "CC Threshold RGB",
+   "description": "分別設定紅色、綠色和藍色的閾值，並使用柔和度緩和每個邊緣。",
+   "params": {
+    "threshold": {
+     "label": "閾值"
+    },
+    "softness": {
+     "label": "柔和度"
+    }
+   }
+  },
+  "sgamma": {
+   "name": "S_Gamma",
+   "description": "應用伽馬曲線並將其與原始數據混合。",
+   "params": {
+    "gamma": {
+     "label": "伽瑪"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "slevels": {
+   "name": "S_Levels",
+   "description": "將黑點和白點重新映射到整個範圍，並使用伽瑪彎曲中間。",
+   "params": {
+    "black": {
+     "label": "黑點"
+    },
+    "white": {
+     "label": "白點"
+    },
+    "gamma": {
+     "label": "伽瑪"
+    }
+   }
+  },
+  "sexposure": {
+   "name": "S_Exposure",
+   "description": "透過曝光縮放光線，透過偏移量移動光線並與數量混合。",
+   "params": {
+    "exposure": {
+     "label": "曝光"
+    },
+    "offset": {
+     "label": "偏移"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sdirectionalblur": {
+   "name": "S_DirectionalBlur",
+   "description": "使用十二抽頭線沿角度按長度塗抹圖層。",
+   "params": {
+    "angle": {
+     "label": "角度"
+    },
+    "travel": {
+     "label": "長度"
+    }
+   }
+  },
+  "sradialblur": {
+   "name": "S_RadialBlur",
+   "description": "繞中心旋轉十二次，使用「數量」設定半徑。",
+   "params": {
+    "center": {
+     "label": "中心"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "swarpchroma": {
+   "name": "S_WarpChroma",
+   "description": "從中心以相反方向拉動紅色和藍色以產生色彩扭曲。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "center": {
+     "label": "中心"
+    }
+   }
+  },
+  "sstrobe": {
+   "name": "S_Strobe",
+   "description": "以「速度」閃爍圖層，「數量」設定關閉階段的黑暗程度。",
+   "params": {
+    "speed": {
+     "label": "速度"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sdust": {
+   "name": "S_Dust",
+   "description": "在圖層上添加灰塵斑點；密度、尺寸和顏色塑造它們。",
+   "params": {
+    "density": {
+     "label": "密度"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sscratches": {
+   "name": "S_Scratches",
+   "description": "繪製垂直薄膜划痕；密度、不透明度和角度控制它們。",
+   "params": {
+    "density": {
+     "label": "密度"
+    },
+    "opacity": {
+     "label": "不透明度"
+    },
+    "angle": {
+     "label": "角度"
+    }
+   }
+  },
+  "srgbnoise": {
+   "name": "S_RGBNoise",
+   "description": "增加獨立的紅色、綠色和藍色噪音以及數量和大小。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    }
+   }
   }
  }
 }

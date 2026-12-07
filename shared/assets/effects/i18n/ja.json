@@ -11166,6 +11166,162 @@
      "label": "量"
     }
    }
+  },
+  "scolorize": {
+   "name": "S_Colorize",
+   "description": "Color を通じて輝度をマッピングし、Amount で元の輝度と混合します。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "ccthresholdrgb": {
+   "name": "CC Threshold RGB",
+   "description": "赤、緑、青を個別にしきい値にし、各エッジをソフトネスで緩和します。",
+   "params": {
+    "threshold": {
+     "label": "しきい値"
+    },
+    "softness": {
+     "label": "ぼかし"
+    }
+   }
+  },
+  "sgamma": {
+   "name": "S_Gamma",
+   "description": "ガンマ カーブを適用し、量を使用して元のカーブとミックスします。",
+   "params": {
+    "gamma": {
+     "label": "ガンマ"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "slevels": {
+   "name": "S_Levels",
+   "description": "黒点と白点を全範囲に再マップし、ガンマで中央を曲げます。",
+   "params": {
+    "black": {
+     "label": "黒レベル"
+    },
+    "white": {
+     "label": "白レベル"
+    },
+    "gamma": {
+     "label": "ガンマ"
+    }
+   }
+  },
+  "sexposure": {
+   "name": "S_Exposure",
+   "description": "露出によって光をスケールし、オフセットによってシフトし、量と混合します。",
+   "params": {
+    "exposure": {
+     "label": "露出"
+    },
+    "offset": {
+     "label": "オフセット"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sdirectionalblur": {
+   "name": "S_DirectionalBlur",
+   "description": "12 回タップした線で、長さによる角度に沿ってレイヤーを塗りつぶします。",
+   "params": {
+    "angle": {
+     "label": "角度"
+    },
+    "travel": {
+     "label": "長さ"
+    }
+   }
+  },
+  "sradialblur": {
+   "name": "S_RadialBlur",
+   "description": "量で半径を設定し、中心の周りに 12 タップを回転させます。",
+   "params": {
+    "center": {
+     "label": "中心"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "swarpchroma": {
+   "name": "S_WarpChroma",
+   "description": "色ワープの量によって、赤と青を中心から反対方向に引っ張ります。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "center": {
+     "label": "中心"
+    }
+   }
+  },
+  "sstrobe": {
+   "name": "S_Strobe",
+   "description": "レイヤーを速度でフラッシュし、量でオフフェーズの暗さを設定します。",
+   "params": {
+    "speed": {
+     "label": "速度"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sdust": {
+   "name": "S_Dust",
+   "description": "レイヤー上に塵の斑点を追加します。密度、サイズ、色がそれらを形成します。",
+   "params": {
+    "density": {
+     "label": "密度"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sscratches": {
+   "name": "S_Scratches",
+   "description": "縦方向のフィルムの傷を描きます。密度、不透明度、角度によって制御されます。",
+   "params": {
+    "density": {
+     "label": "密度"
+    },
+    "opacity": {
+     "label": "不透明度"
+    },
+    "angle": {
+     "label": "角度"
+    }
+   }
+  },
+  "srgbnoise": {
+   "name": "S_RGBNoise",
+   "description": "量とサイズを使用して、独立した赤、緑、青のノイズを追加します。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    }
+   }
   }
  }
 }

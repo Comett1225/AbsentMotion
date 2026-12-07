@@ -11166,6 +11166,162 @@
      "label": "ปริมาณ"
     }
    }
+  },
+  "scolorize": {
+   "name": "S_Colorize",
+   "description": "แผนที่ความสว่างผ่านสี โดยมี Amount ผสมกันมากกว่าต้นฉบับ",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "ccthresholdrgb": {
+   "name": "CC Threshold RGB",
+   "description": "เกณฑ์สีแดง เขียว และน้ำเงินแยกจากกัน โดยที่ความนุ่มนวลจะค่อยๆ เปลี่ยนแต่ละขอบ",
+   "params": {
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    }
+   }
+  },
+  "sgamma": {
+   "name": "S_Gamma",
+   "description": "ใช้เส้นโค้งแกมมาและผสมไว้กับต้นฉบับด้วยจำนวน",
+   "params": {
+    "gamma": {
+     "label": "แกมมา"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "slevels": {
+   "name": "S_Levels",
+   "description": "ทำการแมปจุดดำและจุดขาวใหม่ให้เต็มช่วง และโค้งงอตรงกลางด้วยแกมมา",
+   "params": {
+    "black": {
+     "label": "จุดดำ"
+    },
+    "white": {
+     "label": "จุดขาว"
+    },
+    "gamma": {
+     "label": "แกมมา"
+    }
+   }
+  },
+  "sexposure": {
+   "name": "S_Exposure",
+   "description": "ปรับแสงตามค่ารับแสง เลื่อนตามค่าออฟเซ็ต และผสมกับปริมาณ",
+   "params": {
+    "exposure": {
+     "label": "การรับแสง"
+    },
+    "offset": {
+     "label": "ออฟเซต"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sdirectionalblur": {
+   "name": "S_DirectionalBlur",
+   "description": "ทาเลเยอร์ตามมุมต่อความยาวด้วยเส้นแตะสิบสองเส้น",
+   "params": {
+    "angle": {
+     "label": "มุม"
+    },
+    "travel": {
+     "label": "ความยาว"
+    }
+   }
+  },
+  "sradialblur": {
+   "name": "S_RadialBlur",
+   "description": "หมุนสิบสองครั้งก๊อกไปรอบ ๆ ศูนย์กลาง โดยมี Amount เป็นตัวกำหนดรัศมี",
+   "params": {
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "swarpchroma": {
+   "name": "S_WarpChroma",
+   "description": "ดึงสีแดงและสีน้ำเงินในทิศทางตรงกันข้ามจากศูนย์กลางตามจำนวนเพื่อความบิดเบี้ยวของสี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    }
+   }
+  },
+  "sstrobe": {
+   "name": "S_Strobe",
+   "description": "กะพริบเลเยอร์ที่ความเร็ว โดยมี Amount ตั้งค่าความเข้มของเฟสปิด",
+   "params": {
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sdust": {
+   "name": "S_Dust",
+   "description": "เพิ่มจุดฝุ่นบนชั้น ความหนาแน่น ขนาด และสีเป็นตัวกำหนดรูปร่าง",
+   "params": {
+    "density": {
+     "label": "ความหนาแน่น"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sscratches": {
+   "name": "S_Scratches",
+   "description": "ดึงรอยขีดข่วนของฟิล์มแนวตั้ง ความหนาแน่น ความทึบ และมุมจะควบคุมสิ่งเหล่านี้",
+   "params": {
+    "density": {
+     "label": "ความหนาแน่น"
+    },
+    "opacity": {
+     "label": "ความทึบ"
+    },
+    "angle": {
+     "label": "มุม"
+    }
+   }
+  },
+  "srgbnoise": {
+   "name": "S_RGBNoise",
+   "description": "เพิ่มสัญญาณรบกวนสีแดง เขียว และน้ำเงินแยกกันพร้อมจำนวนและขนาด",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    }
+   }
   }
  }
 }

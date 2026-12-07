@@ -11166,6 +11166,162 @@
      "label": "Ilość"
     }
    }
+  },
+  "scolorize": {
+   "name": "S_Colorize",
+   "description": "Mapuje luminancję poprzez kolor, a ilość miesza ją z oryginałem.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "amount": {
+     "label": "Ilość"
+    }
+   }
+  },
+  "ccthresholdrgb": {
+   "name": "CC Threshold RGB",
+   "description": "Progi dla koloru czerwonego, zielonego i niebieskiego oddzielnie, a funkcja Miękkość łagodzi każdą krawędź.",
+   "params": {
+    "threshold": {
+     "label": "Próg"
+    },
+    "softness": {
+     "label": "Miękkość"
+    }
+   }
+  },
+  "sgamma": {
+   "name": "S_Gamma",
+   "description": "Stosuje krzywą gamma i miesza ją z oryginałem za pomocą opcji Ilość.",
+   "params": {
+    "gamma": {
+     "label": "Gamma"
+    },
+    "amount": {
+     "label": "Ilość"
+    }
+   }
+  },
+  "slevels": {
+   "name": "S_Levels",
+   "description": "Przypisuje punkt czerni i punkt bieli do pełnego zakresu i zagina środek za pomocą gammy.",
+   "params": {
+    "black": {
+     "label": "Punkt czerni"
+    },
+    "white": {
+     "label": "Punkt bieli"
+    },
+    "gamma": {
+     "label": "Gamma"
+    }
+   }
+  },
+  "sexposure": {
+   "name": "S_Exposure",
+   "description": "Skaluje światło według ekspozycji, przesuwa je według przesunięcia i miesza z ilością.",
+   "params": {
+    "exposure": {
+     "label": "Ekspozycja"
+    },
+    "offset": {
+     "label": "Przesunięcie"
+    },
+    "amount": {
+     "label": "Ilość"
+    }
+   }
+  },
+  "sdirectionalblur": {
+   "name": "S_DirectionalBlur",
+   "description": "Rozmazuje warstwę wzdłuż kąta po długości za pomocą linii dwunastu dotknięć.",
+   "params": {
+    "angle": {
+     "label": "Kąt"
+    },
+    "travel": {
+     "label": "Długość"
+    }
+   }
+  },
+  "sradialblur": {
+   "name": "S_RadialBlur",
+   "description": "Obraca dwanaście dotknięć wokół środka, przy czym wartość ustawia promień.",
+   "params": {
+    "center": {
+     "label": "Środek"
+    },
+    "amount": {
+     "label": "Ilość"
+    }
+   }
+  },
+  "swarpchroma": {
+   "name": "S_WarpChroma",
+   "description": "Ciągnie kolor czerwony i niebieski w przeciwnych kierunkach od środka o wartość, aby uzyskać chromatyczne wypaczenie.",
+   "params": {
+    "amount": {
+     "label": "Ilość"
+    },
+    "center": {
+     "label": "Środek"
+    }
+   }
+  },
+  "sstrobe": {
+   "name": "S_Strobe",
+   "description": "Miga warstwę z szybkością, przy czym wartość określa stopień zaciemnienia fazy wyłączenia.",
+   "params": {
+    "speed": {
+     "label": "Prędkość"
+    },
+    "amount": {
+     "label": "Ilość"
+    }
+   }
+  },
+  "sdust": {
+   "name": "S_Dust",
+   "description": "Dodaje drobinki kurzu na warstwie; Kształtują je gęstość, rozmiar i kolor.",
+   "params": {
+    "density": {
+     "label": "Gęstość"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sscratches": {
+   "name": "S_Scratches",
+   "description": "Rysuje pionowe rysy na kliszy; Kontrolują je Gęstość, Krycie i Kąt.",
+   "params": {
+    "density": {
+     "label": "Gęstość"
+    },
+    "opacity": {
+     "label": "Krycie"
+    },
+    "angle": {
+     "label": "Kąt"
+    }
+   }
+  },
+  "srgbnoise": {
+   "name": "S_RGBNoise",
+   "description": "Dodaje niezależny szum czerwony, zielony i niebieski za pomocą opcji Ilość i Rozmiar.",
+   "params": {
+    "amount": {
+     "label": "Ilość"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    }
+   }
   }
  }
 }

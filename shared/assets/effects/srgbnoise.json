@@ -1,0 +1,30 @@
+{
+ "id": "srgbnoise",
+ "name": "S_RGBNoise",
+ "category": "ae",
+ "group": "aenoise",
+ "since": "5.5.5",
+ "description": "Adds independent red, green and blue noise with Amount and Size.",
+ "params": [
+  {
+   "id": "amount",
+   "label": "Amount",
+   "type": "float",
+   "default": 0.15,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "scale",
+   "label": "Size",
+   "type": "float",
+   "default": 1,
+   "min": 0.25,
+   "max": 8,
+   "step": 0.05
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float amount;\nuniform float scale;\nfloat hash(float3 p) { return fract(sin(dot(p, float3(12.9898, 78.233, 37.719))) * 43758.5453); }\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float2 p = floor(coord / max(scale, 0.25));\n    float3 n = float3(hash(float3(p, 1.0)), hash(float3(p, 2.0)), hash(float3(p, 3.0))) - 0.5;\n    float3 rgb = float3(src.rgb) + n * amount;\n    return half4(half3(clamp(rgb, 0.0, 1.0)), src.a);\n}\n"
+}

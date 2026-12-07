@@ -11166,6 +11166,162 @@
      "label": "양"
     }
    }
+  },
+  "scolorize": {
+   "name": "S_Colorize",
+   "description": "색상을 통해 광도를 매핑하고 양을 원본 위에 혼합합니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "amount": {
+     "label": "양"
+    }
+   }
+  },
+  "ccthresholdrgb": {
+   "name": "CC Threshold RGB",
+   "description": "빨간색, 녹색, 파란색의 임계값을 개별적으로 지정하고 각 가장자리를 부드러움으로 완화합니다.",
+   "params": {
+    "threshold": {
+     "label": "임계값"
+    },
+    "softness": {
+     "label": "부드러움"
+    }
+   }
+  },
+  "sgamma": {
+   "name": "S_Gamma",
+   "description": "감마 곡선을 적용하고 양을 사용하여 원본 위에 혼합합니다.",
+   "params": {
+    "gamma": {
+     "label": "감마"
+    },
+    "amount": {
+     "label": "양"
+    }
+   }
+  },
+  "slevels": {
+   "name": "S_Levels",
+   "description": "검은 점과 흰 점을 전체 범위로 다시 매핑하고 감마를 사용하여 가운데를 구부립니다.",
+   "params": {
+    "black": {
+     "label": "검정점"
+    },
+    "white": {
+     "label": "흰점"
+    },
+    "gamma": {
+     "label": "감마"
+    }
+   }
+  },
+  "sexposure": {
+   "name": "S_Exposure",
+   "description": "노출을 기준으로 조명의 크기를 조정하고 오프셋을 기준으로 이동한 후 양과 혼합합니다.",
+   "params": {
+    "exposure": {
+     "label": "노출"
+    },
+    "offset": {
+     "label": "오프셋"
+    },
+    "amount": {
+     "label": "양"
+    }
+   }
+  },
+  "sdirectionalblur": {
+   "name": "S_DirectionalBlur",
+   "description": "12개의 탭 선을 사용하여 길이별로 각도를 따라 레이어를 문지릅니다.",
+   "params": {
+    "angle": {
+     "label": "각도"
+    },
+    "travel": {
+     "label": "길이"
+    }
+   }
+  },
+  "sradialblur": {
+   "name": "S_RadialBlur",
+   "description": "반경을 설정하는 양으로 중앙을 중심으로 12개의 탭을 회전합니다.",
+   "params": {
+    "center": {
+     "label": "중심"
+    },
+    "amount": {
+     "label": "양"
+    }
+   }
+  },
+  "swarpchroma": {
+   "name": "S_WarpChroma",
+   "description": "색채 왜곡을 위해 양만큼 중심에서 빨간색과 파란색을 반대 방향으로 당깁니다.",
+   "params": {
+    "amount": {
+     "label": "양"
+    },
+    "center": {
+     "label": "중심"
+    }
+   }
+  },
+  "sstrobe": {
+   "name": "S_Strobe",
+   "description": "꺼진 단계가 얼마나 어두워지는지를 설정하는 양으로 속도로 레이어를 깜박입니다.",
+   "params": {
+    "speed": {
+     "label": "속도"
+    },
+    "amount": {
+     "label": "양"
+    }
+   }
+  },
+  "sdust": {
+   "name": "S_Dust",
+   "description": "레이어 위에 먼지 얼룩을 추가합니다. 밀도, 크기 및 색상이 이를 형성합니다.",
+   "params": {
+    "density": {
+     "label": "밀도"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sscratches": {
+   "name": "S_Scratches",
+   "description": "수직 필름 스크래치를 그립니다. 밀도, 불투명도 및 각도가 이를 제어합니다.",
+   "params": {
+    "density": {
+     "label": "밀도"
+    },
+    "opacity": {
+     "label": "불투명도"
+    },
+    "angle": {
+     "label": "각도"
+    }
+   }
+  },
+  "srgbnoise": {
+   "name": "S_RGBNoise",
+   "description": "양(Amount) 및 크기(Size)를 사용하여 독립적인 빨간색, 녹색 및 파란색 노이즈를 추가합니다.",
+   "params": {
+    "amount": {
+     "label": "양"
+    },
+    "scale": {
+     "label": "크기"
+    }
+   }
   }
  }
 }

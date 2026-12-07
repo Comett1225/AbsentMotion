@@ -11166,6 +11166,162 @@
      "label": "Cantidad"
     }
    }
+  },
+  "scolorize": {
+   "name": "S_Colorize",
+   "description": "Asigna luminancia a través de Color, con Cantidad mezclándola sobre el original.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "amount": {
+     "label": "Cantidad"
+    }
+   }
+  },
+  "ccthresholdrgb": {
+   "name": "CC Threshold RGB",
+   "description": "Umbrales rojo, verde y azul por separado, con Suavidad suavizando cada borde.",
+   "params": {
+    "threshold": {
+     "label": "Umbral"
+    },
+    "softness": {
+     "label": "Suavidad"
+    }
+   }
+  },
+  "sgamma": {
+   "name": "S_Gamma",
+   "description": "Aplica una curva gamma y la mezcla sobre el original con Cantidad.",
+   "params": {
+    "gamma": {
+     "label": "Gamma"
+    },
+    "amount": {
+     "label": "Cantidad"
+    }
+   }
+  },
+  "slevels": {
+   "name": "S_Levels",
+   "description": "Reasigna el punto negro y el punto blanco al rango completo y dobla el medio con Gamma.",
+   "params": {
+    "black": {
+     "label": "Punto negro"
+    },
+    "white": {
+     "label": "Punto blanco"
+    },
+    "gamma": {
+     "label": "Gamma"
+    }
+   }
+  },
+  "sexposure": {
+   "name": "S_Exposure",
+   "description": "Escala la luz según la exposición, la cambia según el desplazamiento y la mezcla con la cantidad.",
+   "params": {
+    "exposure": {
+     "label": "Exposición"
+    },
+    "offset": {
+     "label": "Desfase"
+    },
+    "amount": {
+     "label": "Cantidad"
+    }
+   }
+  },
+  "sdirectionalblur": {
+   "name": "S_DirectionalBlur",
+   "description": "Difumina la capa a lo largo de Ángulo por longitud con una línea de doce toques.",
+   "params": {
+    "angle": {
+     "label": "Ángulo"
+    },
+    "travel": {
+     "label": "Longitud"
+    }
+   }
+  },
+  "sradialblur": {
+   "name": "S_RadialBlur",
+   "description": "Gira doce toques alrededor del Centro, con Cantidad estableciendo el radio.",
+   "params": {
+    "center": {
+     "label": "Centro"
+    },
+    "amount": {
+     "label": "Cantidad"
+    }
+   }
+  },
+  "swarpchroma": {
+   "name": "S_WarpChroma",
+   "description": "Tira del rojo y el azul en direcciones opuestas desde el centro por cantidad para lograr una deformación cromática.",
+   "params": {
+    "amount": {
+     "label": "Cantidad"
+    },
+    "center": {
+     "label": "Centro"
+    }
+   }
+  },
+  "sstrobe": {
+   "name": "S_Strobe",
+   "description": "Hace parpadear la capa a Velocidad, con Cantidad configurando qué tan oscura se vuelve la fase de apagado.",
+   "params": {
+    "speed": {
+     "label": "Velocidad"
+    },
+    "amount": {
+     "label": "Cantidad"
+    }
+   }
+  },
+  "sdust": {
+   "name": "S_Dust",
+   "description": "Agrega motas de polvo sobre la capa; Densidad, Tamaño y Color les dan forma.",
+   "params": {
+    "density": {
+     "label": "Densidad"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sscratches": {
+   "name": "S_Scratches",
+   "description": "Dibuja rayas verticales de la película; La Densidad, la Opacidad y el Ángulo los controlan.",
+   "params": {
+    "density": {
+     "label": "Densidad"
+    },
+    "opacity": {
+     "label": "Opacidad"
+    },
+    "angle": {
+     "label": "Ángulo"
+    }
+   }
+  },
+  "srgbnoise": {
+   "name": "S_RGBNoise",
+   "description": "Agrega ruido rojo, verde y azul independiente con Cantidad y Tamaño.",
+   "params": {
+    "amount": {
+     "label": "Cantidad"
+    },
+    "scale": {
+     "label": "Tamaño"
+    }
+   }
   }
  }
 }

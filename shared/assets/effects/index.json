@@ -278,5 +278,17 @@
  "ssparkles",
  "shuesatbright",
  "cctoner",
- "scontrast"
+ "scontrast",
+ "scolorize",
+ "ccthresholdrgb",
+ "sgamma",
+ "slevels",
+ "sexposure",
+ "sdirectionalblur",
+ "sradialblur",
+ "swarpchroma",
+ "sstrobe",
+ "sdust",
+ "sscratches",
+ "srgbnoise"
 ]

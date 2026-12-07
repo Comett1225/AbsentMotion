@@ -11166,6 +11166,162 @@
      "label": "Quantité"
     }
    }
+  },
+  "scolorize": {
+   "name": "S_Colorize",
+   "description": "Cartographie la luminance à travers la couleur, avec Amount la mélangeant par rapport à l'original.",
+   "params": {
+    "color": {
+     "label": "Couleur"
+    },
+    "amount": {
+     "label": "Quantité"
+    }
+   }
+  },
+  "ccthresholdrgb": {
+   "name": "CC Threshold RGB",
+   "description": "Seuils rouge, vert et bleu séparément, avec Douceur atténuant chaque bord.",
+   "params": {
+    "threshold": {
+     "label": "Seuil"
+    },
+    "softness": {
+     "label": "Douceur"
+    }
+   }
+  },
+  "sgamma": {
+   "name": "S_Gamma",
+   "description": "Applique une courbe gamma et la mélange sur l'original avec Quantité.",
+   "params": {
+    "gamma": {
+     "label": "Gamma"
+    },
+    "amount": {
+     "label": "Quantité"
+    }
+   }
+  },
+  "slevels": {
+   "name": "S_Levels",
+   "description": "Remappe le point noir et le point blanc sur toute la plage et plie le milieu avec Gamma.",
+   "params": {
+    "black": {
+     "label": "Point noir"
+    },
+    "white": {
+     "label": "Point blanc"
+    },
+    "gamma": {
+     "label": "Gamma"
+    }
+   }
+  },
+  "sexposure": {
+   "name": "S_Exposure",
+   "description": "Met à l'échelle la lumière par exposition, la décale par décalage et la mélange avec la quantité.",
+   "params": {
+    "exposure": {
+     "label": "Exposition"
+    },
+    "offset": {
+     "label": "Décalage"
+    },
+    "amount": {
+     "label": "Quantité"
+    }
+   }
+  },
+  "sdirectionalblur": {
+   "name": "S_DirectionalBlur",
+   "description": "Étale le calque le long de l'angle par longueur avec une ligne à douze clics.",
+   "params": {
+    "angle": {
+     "label": "Angle"
+    },
+    "travel": {
+     "label": "Longueur"
+    }
+   }
+  },
+  "sradialblur": {
+   "name": "S_RadialBlur",
+   "description": "Fait tourner douze tapotements autour du centre, avec Amount définissant le rayon.",
+   "params": {
+    "center": {
+     "label": "Centre"
+    },
+    "amount": {
+     "label": "Quantité"
+    }
+   }
+  },
+  "swarpchroma": {
+   "name": "S_WarpChroma",
+   "description": "Tire le rouge et le bleu dans des directions opposées à partir du centre par quantité pour une déformation chromatique.",
+   "params": {
+    "amount": {
+     "label": "Quantité"
+    },
+    "center": {
+     "label": "Centre"
+    }
+   }
+  },
+  "sstrobe": {
+   "name": "S_Strobe",
+   "description": "Fait clignoter le calque à vitesse, avec Quantité définissant l'obscurité de la phase d'arrêt.",
+   "params": {
+    "speed": {
+     "label": "Vitesse"
+    },
+    "amount": {
+     "label": "Quantité"
+    }
+   }
+  },
+  "sdust": {
+   "name": "S_Dust",
+   "description": "Ajoute des taches de poussière sur le calque ; La densité, la taille et la couleur les façonnent.",
+   "params": {
+    "density": {
+     "label": "Densité"
+    },
+    "scale": {
+     "label": "Taille"
+    },
+    "color": {
+     "label": "Couleur"
+    }
+   }
+  },
+  "sscratches": {
+   "name": "S_Scratches",
+   "description": "Dessine des rayures verticales sur le film ; La densité, l'opacité et l'angle les contrôlent.",
+   "params": {
+    "density": {
+     "label": "Densité"
+    },
+    "opacity": {
+     "label": "Opacité"
+    },
+    "angle": {
+     "label": "Angle"
+    }
+   }
+  },
+  "srgbnoise": {
+   "name": "S_RGBNoise",
+   "description": "Ajoute du bruit indépendant rouge, vert et bleu avec la quantité et la taille.",
+   "params": {
+    "amount": {
+     "label": "Quantité"
+    },
+    "scale": {
+     "label": "Taille"
+    }
+   }
   }
  }
 }

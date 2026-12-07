@@ -11166,6 +11166,162 @@
      "label": "Jumlah"
     }
    }
+  },
+  "scolorize": {
+   "name": "S_Colorize",
+   "description": "Memetakan pencahayaan melalui Warna, dengan Jumlah mencampurkannya dengan aslinya.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "ccthresholdrgb": {
+   "name": "CC Threshold RGB",
+   "description": "Ambang batas merah, hijau dan biru secara terpisah, dengan Kelembutan mengurangi setiap tepinya.",
+   "params": {
+    "threshold": {
+     "label": "Ambang"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    }
+   }
+  },
+  "sgamma": {
+   "name": "S_Gamma",
+   "description": "Menerapkan kurva gamma dan memadukannya dengan kurva asli dengan Jumlah.",
+   "params": {
+    "gamma": {
+     "label": "Gamma"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "slevels": {
+   "name": "S_Levels",
+   "description": "Memetakan ulang titik Hitam dan Titik Putih ke jangkauan penuh dan membengkokkan bagian tengahnya dengan Gamma.",
+   "params": {
+    "black": {
+     "label": "Titik hitam"
+    },
+    "white": {
+     "label": "Titik putih"
+    },
+    "gamma": {
+     "label": "Gamma"
+    }
+   }
+  },
+  "sexposure": {
+   "name": "S_Exposure",
+   "description": "Menskalakan cahaya berdasarkan Eksposur, menggesernya berdasarkan Offset, dan mencampurnya dengan Jumlah.",
+   "params": {
+    "exposure": {
+     "label": "Eksposur"
+    },
+    "offset": {
+     "label": "Offset"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sdirectionalblur": {
+   "name": "S_DirectionalBlur",
+   "description": "Oleskan lapisan sepanjang Sudut demi Panjang dengan garis dua belas ketukan.",
+   "params": {
+    "angle": {
+     "label": "Sudut"
+    },
+    "travel": {
+     "label": "Panjang"
+    }
+   }
+  },
+  "sradialblur": {
+   "name": "S_RadialBlur",
+   "description": "Memutar dua belas ketukan di sekitar Pusat, dengan Jumlah yang mengatur radius.",
+   "params": {
+    "center": {
+     "label": "Pusat"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "swarpchroma": {
+   "name": "S_WarpChroma",
+   "description": "Menarik warna merah dan biru ke arah berlawanan dari Pusat demi Jumlah untuk lengkungan berwarna.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "center": {
+     "label": "Pusat"
+    }
+   }
+  },
+  "sstrobe": {
+   "name": "S_Strobe",
+   "description": "Berkedip lapisan pada Kecepatan, dengan Jumlah mengatur seberapa gelap fase mati.",
+   "params": {
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sdust": {
+   "name": "S_Dust",
+   "description": "Menambahkan bintik debu di atas lapisan; Kepadatan, Ukuran dan Warna membentuknya.",
+   "params": {
+    "density": {
+     "label": "Kepadatan"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sscratches": {
+   "name": "S_Scratches",
+   "description": "Menggambar goresan film vertikal; Kepadatan, Opasitas, dan Sudut mengendalikannya.",
+   "params": {
+    "density": {
+     "label": "Kepadatan"
+    },
+    "opacity": {
+     "label": "Opasitas"
+    },
+    "angle": {
+     "label": "Sudut"
+    }
+   }
+  },
+  "srgbnoise": {
+   "name": "S_RGBNoise",
+   "description": "Menambahkan noise merah, hijau, dan biru independen dengan Jumlah dan Ukuran.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    }
+   }
   }
  }
 }

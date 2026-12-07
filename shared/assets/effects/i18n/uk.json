@@ -11166,6 +11166,162 @@
      "label": "Кількість"
     }
    }
+  },
+  "scolorize": {
+   "name": "S_Colorize",
+   "description": "Відображає яскравість через колір, а величина змішує її з оригіналом.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "amount": {
+     "label": "Кількість"
+    }
+   }
+  },
+  "ccthresholdrgb": {
+   "name": "CC Threshold RGB",
+   "description": "Пороги червоного, зеленого та синього кольорів окремо, з м’якістю кожного краю.",
+   "params": {
+    "threshold": {
+     "label": "Поріг"
+    },
+    "softness": {
+     "label": "М'якість"
+    }
+   }
+  },
+  "sgamma": {
+   "name": "S_Gamma",
+   "description": "Застосовує гамма-криву та змішує її з оригіналом із кількістю.",
+   "params": {
+    "gamma": {
+     "label": "Гамма"
+    },
+    "amount": {
+     "label": "Кількість"
+    }
+   }
+  },
+  "slevels": {
+   "name": "S_Levels",
+   "description": "Переналаштовує чорну точку та білу точку на повний діапазон і згинає середину за допомогою гами.",
+   "params": {
+    "black": {
+     "label": "Чорна точка"
+    },
+    "white": {
+     "label": "Біла точка"
+    },
+    "gamma": {
+     "label": "Гамма"
+    }
+   }
+  },
+  "sexposure": {
+   "name": "S_Exposure",
+   "description": "Масштабує світло за експозицією, зміщує його за зміщенням і змішує з величиною.",
+   "params": {
+    "exposure": {
+     "label": "Експозиція"
+    },
+    "offset": {
+     "label": "Зсув"
+    },
+    "amount": {
+     "label": "Кількість"
+    }
+   }
+  },
+  "sdirectionalblur": {
+   "name": "S_DirectionalBlur",
+   "description": "Розмазує шар уздовж кута за довжиною лінією з дванадцять кранів.",
+   "params": {
+    "angle": {
+     "label": "Кут"
+    },
+    "travel": {
+     "label": "Довжина"
+    }
+   }
+  },
+  "sradialblur": {
+   "name": "S_RadialBlur",
+   "description": "Обертає дванадцять натискань навколо центру, а кількість встановлює радіус.",
+   "params": {
+    "center": {
+     "label": "Центр"
+    },
+    "amount": {
+     "label": "Кількість"
+    }
+   }
+  },
+  "swarpchroma": {
+   "name": "S_WarpChroma",
+   "description": "Витягує червоний і синій у протилежних напрямках від центру за величиною для хроматичного викривлення.",
+   "params": {
+    "amount": {
+     "label": "Кількість"
+    },
+    "center": {
+     "label": "Центр"
+    }
+   }
+  },
+  "sstrobe": {
+   "name": "S_Strobe",
+   "description": "Блимає шар зі швидкістю, при цьому величина встановлює, наскільки темною стає фаза вимкнення.",
+   "params": {
+    "speed": {
+     "label": "Швидкість"
+    },
+    "amount": {
+     "label": "Кількість"
+    }
+   }
+  },
+  "sdust": {
+   "name": "S_Dust",
+   "description": "Додає порошинки поверх шару; Щільність, розмір і колір формують їх.",
+   "params": {
+    "density": {
+     "label": "Щільність"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sscratches": {
+   "name": "S_Scratches",
+   "description": "Малює вертикальні плівкові подряпини; Щільність, непрозорість і кут контролюють їх.",
+   "params": {
+    "density": {
+     "label": "Щільність"
+    },
+    "opacity": {
+     "label": "Непрозорість"
+    },
+    "angle": {
+     "label": "Кут"
+    }
+   }
+  },
+  "srgbnoise": {
+   "name": "S_RGBNoise",
+   "description": "Додає незалежний червоний, зелений і синій шуми з кількістю та розміром.",
+   "params": {
+    "amount": {
+     "label": "Кількість"
+    },
+    "scale": {
+     "label": "Розмір"
+    }
+   }
   }
  }
 }

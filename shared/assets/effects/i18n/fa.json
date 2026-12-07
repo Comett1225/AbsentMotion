@@ -11166,6 +11166,162 @@
      "label": "مقدار"
     }
    }
+  },
+  "scolorize": {
+   "name": "S_Colorize",
+   "description": "درخشندگی نقشه ها از طریق رنگ، با ترکیب مقدار آن با نسخه اصلی.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "amount": {
+     "label": "مقدار"
+    }
+   }
+  },
+  "ccthresholdrgb": {
+   "name": "CC Threshold RGB",
+   "description": "آستانه قرمز، سبز و آبی به طور جداگانه، با نرمی کاهش هر لبه.",
+   "params": {
+    "threshold": {
+     "label": "آستانه"
+    },
+    "softness": {
+     "label": "نرمی"
+    }
+   }
+  },
+  "sgamma": {
+   "name": "S_Gamma",
+   "description": "منحنی گاما را اعمال می کند و آن را با مقدار اصلی مخلوط می کند.",
+   "params": {
+    "gamma": {
+     "label": "گاما"
+    },
+    "amount": {
+     "label": "مقدار"
+    }
+   }
+  },
+  "slevels": {
+   "name": "S_Levels",
+   "description": "نقطه سیاه و نقطه سفید را در محدوده کامل باز می کند و وسط را با گاما خم می کند.",
+   "params": {
+    "black": {
+     "label": "نقطه سیاه"
+    },
+    "white": {
+     "label": "نقطه سفید"
+    },
+    "gamma": {
+     "label": "گاما"
+    }
+   }
+  },
+  "sexposure": {
+   "name": "S_Exposure",
+   "description": "نور را با نوردهی مقیاس می‌کند، آن را با Offset تغییر می‌دهد و با مقدار ترکیب می‌شود.",
+   "params": {
+    "exposure": {
+     "label": "نوردهی"
+    },
+    "offset": {
+     "label": "افست"
+    },
+    "amount": {
+     "label": "مقدار"
+    }
+   }
+  },
+  "sdirectionalblur": {
+   "name": "S_DirectionalBlur",
+   "description": "لایه را در امتداد Angle by Length با یک خط دوازده ضربه ای آغشته کنید.",
+   "params": {
+    "angle": {
+     "label": "زاویه"
+    },
+    "travel": {
+     "label": "طول"
+    }
+   }
+  },
+  "sradialblur": {
+   "name": "S_RadialBlur",
+   "description": "دوازده ضربه در اطراف مرکز می‌چرخد و مقدار شعاع را تنظیم می‌کند.",
+   "params": {
+    "center": {
+     "label": "مرکز"
+    },
+    "amount": {
+     "label": "مقدار"
+    }
+   }
+  },
+  "swarpchroma": {
+   "name": "S_WarpChroma",
+   "description": "قرمز و آبی را در جهت مخالف از مرکز با مقدار برای یک تار رنگی می کشد.",
+   "params": {
+    "amount": {
+     "label": "مقدار"
+    },
+    "center": {
+     "label": "مرکز"
+    }
+   }
+  },
+  "sstrobe": {
+   "name": "S_Strobe",
+   "description": "لایه را با سرعت چشمک می‌زند، با تنظیم مقدار تاریک شدن فاز خاموش.",
+   "params": {
+    "speed": {
+     "label": "سرعت"
+    },
+    "amount": {
+     "label": "مقدار"
+    }
+   }
+  },
+  "sdust": {
+   "name": "S_Dust",
+   "description": "لکه های گرد و غبار را روی لایه اضافه می کند. چگالی، اندازه و رنگ آنها را شکل می دهد.",
+   "params": {
+    "density": {
+     "label": "چگالی"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sscratches": {
+   "name": "S_Scratches",
+   "description": "خراش های عمودی فیلم را ترسیم می کند. تراکم، Opacity و Angle آنها را کنترل می کنند.",
+   "params": {
+    "density": {
+     "label": "چگالی"
+    },
+    "opacity": {
+     "label": "شفافیت"
+    },
+    "angle": {
+     "label": "زاویه"
+    }
+   }
+  },
+  "srgbnoise": {
+   "name": "S_RGBNoise",
+   "description": "نویز مستقل قرمز، سبز و آبی را با مقدار و اندازه اضافه می کند.",
+   "params": {
+    "amount": {
+     "label": "مقدار"
+    },
+    "scale": {
+     "label": "اندازه"
+    }
+   }
   }
  }
 }

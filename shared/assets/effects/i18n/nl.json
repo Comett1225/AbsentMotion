@@ -11166,6 +11166,162 @@
      "label": "Hoeveelheid"
     }
    }
+  },
+  "scolorize": {
+   "name": "S_Colorize",
+   "description": "Brengt de luminantie in kaart via kleur, waarbij Hoeveelheid deze over het origineel mengt.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "amount": {
+     "label": "Hoeveelheid"
+    }
+   }
+  },
+  "ccthresholdrgb": {
+   "name": "CC Threshold RGB",
+   "description": "Drempelt rood, groen en blauw afzonderlijk, waarbij Softness elke rand verzacht.",
+   "params": {
+    "threshold": {
+     "label": "Drempel"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    }
+   }
+  },
+  "sgamma": {
+   "name": "S_Gamma",
+   "description": "Past een gammacurve toe en mengt deze met Hoeveelheid over het origineel.",
+   "params": {
+    "gamma": {
+     "label": "Gamma"
+    },
+    "amount": {
+     "label": "Hoeveelheid"
+    }
+   }
+  },
+  "slevels": {
+   "name": "S_Levels",
+   "description": "Wijst het zwarte punt en het witte punt opnieuw toe aan het volledige bereik en buigt het midden met Gamma.",
+   "params": {
+    "black": {
+     "label": "Zwartpunt"
+    },
+    "white": {
+     "label": "Witpunt"
+    },
+    "gamma": {
+     "label": "Gamma"
+    }
+   }
+  },
+  "sexposure": {
+   "name": "S_Exposure",
+   "description": "Schaalt licht op basis van belichting, verschuift het met offset en mengt met Hoeveelheid.",
+   "params": {
+    "exposure": {
+     "label": "Belichting"
+    },
+    "offset": {
+     "label": "Verschuiving"
+    },
+    "amount": {
+     "label": "Hoeveelheid"
+    }
+   }
+  },
+  "sdirectionalblur": {
+   "name": "S_DirectionalBlur",
+   "description": "Smeert de laag uit langs hoek per lengte met een lijn van twaalf tikken.",
+   "params": {
+    "angle": {
+     "label": "Hoek"
+    },
+    "travel": {
+     "label": "Lengte"
+    }
+   }
+  },
+  "sradialblur": {
+   "name": "S_RadialBlur",
+   "description": "Draait twaalf tikken rond het midden, waarbij Bedrag de straal bepaalt.",
+   "params": {
+    "center": {
+     "label": "Midden"
+    },
+    "amount": {
+     "label": "Hoeveelheid"
+    }
+   }
+  },
+  "swarpchroma": {
+   "name": "S_WarpChroma",
+   "description": "Trekt rood en blauw in tegengestelde richtingen vanuit het midden met een hoeveelheid voor een chromatische kromtrekking.",
+   "params": {
+    "amount": {
+     "label": "Hoeveelheid"
+    },
+    "center": {
+     "label": "Midden"
+    }
+   }
+  },
+  "sstrobe": {
+   "name": "S_Strobe",
+   "description": "Laat de laag op Snelheid knipperen, waarbij Hoeveelheid instelt hoe donker de uitfase wordt.",
+   "params": {
+    "speed": {
+     "label": "Snelheid"
+    },
+    "amount": {
+     "label": "Hoeveelheid"
+    }
+   }
+  },
+  "sdust": {
+   "name": "S_Dust",
+   "description": "Voegt stofvlekken toe over de laag; Dichtheid, grootte en kleur vormen ze.",
+   "params": {
+    "density": {
+     "label": "Dichtheid"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sscratches": {
+   "name": "S_Scratches",
+   "description": "Tekent verticale filmkrassen; Dichtheid, dekking en hoek bepalen deze.",
+   "params": {
+    "density": {
+     "label": "Dichtheid"
+    },
+    "opacity": {
+     "label": "Dekking"
+    },
+    "angle": {
+     "label": "Hoek"
+    }
+   }
+  },
+  "srgbnoise": {
+   "name": "S_RGBNoise",
+   "description": "Voegt onafhankelijke rode, groene en blauwe ruis toe met Hoeveelheid en Grootte.",
+   "params": {
+    "amount": {
+     "label": "Hoeveelheid"
+    },
+    "scale": {
+     "label": "Grootte"
+    }
+   }
   }
  }
 }

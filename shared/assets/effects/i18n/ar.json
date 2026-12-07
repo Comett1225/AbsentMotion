@@ -11166,6 +11166,162 @@
      "label": "المقدار"
     }
    }
+  },
+  "scolorize": {
+   "name": "S_Colorize",
+   "description": "يعيّن النصوع من خلال اللون، مع مزج الكمية على النص الأصلي.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "amount": {
+     "label": "المقدار"
+    }
+   }
+  },
+  "ccthresholdrgb": {
+   "name": "CC Threshold RGB",
+   "description": "عتبات الأحمر والأخضر والأزرق بشكل منفصل، مع تخفيف النعومة لكل حافة.",
+   "params": {
+    "threshold": {
+     "label": "العتبة"
+    },
+    "softness": {
+     "label": "النعومة"
+    }
+   }
+  },
+  "sgamma": {
+   "name": "S_Gamma",
+   "description": "يطبق منحنى جاما ويمزجه فوق الأصل باستخدام المبلغ.",
+   "params": {
+    "gamma": {
+     "label": "جاما"
+    },
+    "amount": {
+     "label": "المقدار"
+    }
+   }
+  },
+  "slevels": {
+   "name": "S_Levels",
+   "description": "يعيد تعيين النقطة السوداء والنقطة البيضاء إلى النطاق الكامل ويثني المنتصف باستخدام جاما.",
+   "params": {
+    "black": {
+     "label": "نقطة الأسود"
+    },
+    "white": {
+     "label": "نقطة الأبيض"
+    },
+    "gamma": {
+     "label": "جاما"
+    }
+   }
+  },
+  "sexposure": {
+   "name": "S_Exposure",
+   "description": "يقيس الضوء حسب التعريض، ويغيره بواسطة الإزاحة ويمزج مع المبلغ.",
+   "params": {
+    "exposure": {
+     "label": "التعريض"
+    },
+    "offset": {
+     "label": "الإزاحة"
+    },
+    "amount": {
+     "label": "المقدار"
+    }
+   }
+  },
+  "sdirectionalblur": {
+   "name": "S_DirectionalBlur",
+   "description": "قم بتلطيخ الطبقة بطول الزاوية حسب الطول باستخدام خط من اثنتي عشرة نقرة.",
+   "params": {
+    "angle": {
+     "label": "الزاوية"
+    },
+    "travel": {
+     "label": "طول"
+    }
+   }
+  },
+  "sradialblur": {
+   "name": "S_RadialBlur",
+   "description": "يدور اثنتي عشرة نقرة حول المركز، مع تحديد المبلغ لنصف القطر.",
+   "params": {
+    "center": {
+     "label": "المركز"
+    },
+    "amount": {
+     "label": "المقدار"
+    }
+   }
+  },
+  "swarpchroma": {
+   "name": "S_WarpChroma",
+   "description": "يسحب اللون الأحمر والأزرق في اتجاهين متعاكسين من المركز حسب المبلغ للحصول على التواء لوني.",
+   "params": {
+    "amount": {
+     "label": "المقدار"
+    },
+    "center": {
+     "label": "المركز"
+    }
+   }
+  },
+  "sstrobe": {
+   "name": "S_Strobe",
+   "description": "يومض الطبقة بسرعة، مع تحديد المبلغ لمدى قتامة مرحلة الإيقاف.",
+   "params": {
+    "speed": {
+     "label": "السرعة"
+    },
+    "amount": {
+     "label": "المقدار"
+    }
+   }
+  },
+  "sdust": {
+   "name": "S_Dust",
+   "description": "يضيف بقع غبار فوق الطبقة؛ الكثافة والحجم واللون تشكلها.",
+   "params": {
+    "density": {
+     "label": "الكثافة"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sscratches": {
+   "name": "S_Scratches",
+   "description": "يرسم خدوش الفيلم العمودية؛ الكثافة والعتامة والزاوية تتحكم فيها.",
+   "params": {
+    "density": {
+     "label": "الكثافة"
+    },
+    "opacity": {
+     "label": "العتامة"
+    },
+    "angle": {
+     "label": "الزاوية"
+    }
+   }
+  },
+  "srgbnoise": {
+   "name": "S_RGBNoise",
+   "description": "يضيف ضوضاء حمراء وخضراء وزرقاء مستقلة مع الكمية والحجم.",
+   "params": {
+    "amount": {
+     "label": "المقدار"
+    },
+    "scale": {
+     "label": "الحجم"
+    }
+   }
   }
  }
 }

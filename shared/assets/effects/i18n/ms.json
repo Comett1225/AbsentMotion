@@ -11166,6 +11166,162 @@
      "label": "Jumlah"
     }
    }
+  },
+  "scolorize": {
+   "name": "S_Colorize",
+   "description": "Pencahayaan peta melalui Warna, dengan Jumlah mencampurkannya dengan yang asal.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "ccthresholdrgb": {
+   "name": "CC Threshold RGB",
+   "description": "Ambang merah, hijau dan biru secara berasingan, dengan Kelembutan melonggarkan setiap tepi.",
+   "params": {
+    "threshold": {
+     "label": "Ambang"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    }
+   }
+  },
+  "sgamma": {
+   "name": "S_Gamma",
+   "description": "Menggunakan lengkung gamma dan mencampurkannya pada asal dengan Amaun.",
+   "params": {
+    "gamma": {
+     "label": "Gama"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "slevels": {
+   "name": "S_Levels",
+   "description": "Memetakan semula titik Hitam dan titik Putih ke julat penuh dan membengkokkan bahagian tengah dengan Gamma.",
+   "params": {
+    "black": {
+     "label": "Titik hitam"
+    },
+    "white": {
+     "label": "Titik putih"
+    },
+    "gamma": {
+     "label": "Gama"
+    }
+   }
+  },
+  "sexposure": {
+   "name": "S_Exposure",
+   "description": "Menskalakan cahaya mengikut Pendedahan, menganjakkannya mengikut Offset dan bercampur dengan Amaun.",
+   "params": {
+    "exposure": {
+     "label": "Pendedahan"
+    },
+    "offset": {
+     "label": "Ofset"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sdirectionalblur": {
+   "name": "S_DirectionalBlur",
+   "description": "Calit lapisan di sepanjang Sudut dengan Panjang dengan garis dua belas ketik.",
+   "params": {
+    "angle": {
+     "label": "Sudut"
+    },
+    "travel": {
+     "label": "Panjang"
+    }
+   }
+  },
+  "sradialblur": {
+   "name": "S_RadialBlur",
+   "description": "Putar dua belas ketikan di sekeliling Pusat, dengan Amaun menetapkan jejari.",
+   "params": {
+    "center": {
+     "label": "Pusat"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "swarpchroma": {
+   "name": "S_WarpChroma",
+   "description": "Menarik merah dan biru ke arah yang bertentangan dari Pusat mengikut Jumlah untuk meledingkan kromatik.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "center": {
+     "label": "Pusat"
+    }
+   }
+  },
+  "sstrobe": {
+   "name": "S_Strobe",
+   "description": "Memancarkan lapisan pada Kelajuan, dengan menetapkan Amaun sejauh mana gelap fasa mati berlaku.",
+   "params": {
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sdust": {
+   "name": "S_Dust",
+   "description": "Menambah bintik habuk di atas lapisan; Ketumpatan, Saiz dan Warna membentuknya.",
+   "params": {
+    "density": {
+     "label": "Ketumpatan"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sscratches": {
+   "name": "S_Scratches",
+   "description": "Melukis calar filem menegak; Ketumpatan, Kelegapan dan Sudut mengawalnya.",
+   "params": {
+    "density": {
+     "label": "Ketumpatan"
+    },
+    "opacity": {
+     "label": "Kelegapan"
+    },
+    "angle": {
+     "label": "Sudut"
+    }
+   }
+  },
+  "srgbnoise": {
+   "name": "S_RGBNoise",
+   "description": "Menambah hingar merah, hijau dan biru bebas dengan Jumlah dan Saiz.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    }
+   }
   }
  }
 }
