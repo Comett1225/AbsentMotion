@@ -73,6 +73,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
     @Volatile private var closed = false
     @Volatile private var leadMs = 0.0
     private val holds = java.util.concurrent.atomic.AtomicInteger()
+    private val idleSmoothing = Smoothing()
     private data class Request(
         val scene: Scene, val timeMs: Int, val playing: Boolean,
         val smoothing: Smoothing = Smoothing(), val fps: Int = 0, val warm: Boolean = false,
@@ -98,8 +99,9 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
 
     fun update(scene: Scene, timeMs: Int, playing: Boolean = false) {
         if (closed) return
-        val next = Request(scene, timeMs, playing, warm = true)
-        if (latest == next) return
+        val previous = latest
+        if (previous != null && previous.scene.node === scene.node && previous.timeMs == timeMs && previous.playing == playing) return
+        val next = Request(scene, timeMs, playing, idleSmoothing, warm = true)
         latest = next
         if (!paused) requests.trySend(next)
     }

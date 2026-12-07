@@ -92,7 +92,7 @@ suspend fun presetCardPicture(context: Context, preset: SavedPreset, engine: Eng
     val cached = File(context.cacheDir, "presets/$key.png")
     if (cached.isFile && cached.length() > 0) runCatching { cached.readBytes() }.getOrNull()?.let { return@withContext it }
     val picture = listOf(choice, PresetPlaceholder.Picture(preset.pictureIndex)).distinct().firstNotNullOfOrNull { c ->
-        placeholderScene(context, preset, c)?.let { renderPresetPicture(engine, it) }
+        placeholderScene(context, preset, c)?.let { renderPresetPicture(engine, it, probes = 3, edge = 256) }
     } ?: return@withContext null
     keepCached(cached, picture)
     picture

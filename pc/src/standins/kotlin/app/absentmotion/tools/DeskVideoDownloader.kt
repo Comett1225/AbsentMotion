@@ -38,9 +38,6 @@ object DeskVideoDownloader : VideoFetcher {
     private val changes = MutableStateFlow(0)
     override val revision = changes.asStateFlow()
     private val busy = AtomicInteger()
-    private val thumbnailCache = android.util.LruCache<String, ImageBitmap>(16)
-    private val thumbnailMisses = android.util.LruCache<String, Long>(16)
-    private const val ThumbnailRetryMs = 5 * 60 * 1000L
 
     private val asset: String? = run {
         val arch = System.getProperty("os.arch").orEmpty().lowercase()
@@ -139,10 +136,7 @@ object DeskVideoDownloader : VideoFetcher {
 
     override suspend fun thumbnail(urls: List<String>): ImageBitmap? = withContext(Dispatchers.IO) {
         urls.asSequence().take(4).firstNotNullOfOrNull { picture ->
-            thumbnailCache.get(picture)?.let { return@firstNotNullOfOrNull it }
-            val failed = thumbnailMisses.get(picture)
-            if (failed != null && System.currentTimeMillis() - failed < ThumbnailRetryMs) return@firstNotNullOfOrNull null
-            val image = runCatching {
+            runCatching {
                 val connection = URL(picture).openConnection() as HttpURLConnection
                 try {
                     connection.connectTimeout = 10_000
@@ -153,13 +147,6 @@ object DeskVideoDownloader : VideoFetcher {
                     connection.disconnect()
                 }
             }.getOrNull()
-            if (image != null) {
-                thumbnailCache.put(picture, image)
-                thumbnailMisses.remove(picture)
-            } else {
-                thumbnailMisses.put(picture, System.currentTimeMillis())
-            }
-            image
         }
     }
 

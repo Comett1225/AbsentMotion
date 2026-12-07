@@ -36,7 +36,11 @@ internal fun PackUpdateAlert(settings: AppSettings, engine: (() -> EngineThread)
     var update by remember { mutableStateOf<PackUpdate?>(null) }
     LaunchedEffect(Unit) {
         delay(5_000)
-        if (!withContext(Dispatchers.IO) { PackUpdates.due(context) }) return@LaunchedEffect
+        val due = withContext(Dispatchers.IO) {
+            val prefs = context.getSharedPreferences("effect_packs", 0)
+            System.currentTimeMillis() - prefs.getLong("checked_at", 0L) >= 24 * 60 * 60 * 1000L && prefs.all.keys.any { it.startsWith("sha_") }
+        }
+        if (!due) return@LaunchedEffect
         val running = engine()
         running.awaitEffects()
         update = withContext(Dispatchers.IO) { runCatching { PackUpdates.check(context, running.effects.value) }.getOrNull() }

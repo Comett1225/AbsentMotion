@@ -285,16 +285,19 @@ object DeskShortcuts {
         }
     }.toString()
 
-    internal fun decode(text: String?): Map<Shortcut, List<MenuKey>> = runCatching {
-        val json = JSONObject(text ?: return emptyMap())
-        val saved = Shortcut.entries.filter { json.has(it.name) }.associateWith { action ->
-            val list = json.getJSONArray(action.name)
-            (0 until list.length()).mapNotNull { i ->
-                val (code, mods) = list.getString(i).split(':').let { it[0] to it.getOrElse(1) { "" } }
-                code.toLongOrNull()?.let { MenuKey(Key(it), command = 'c' in mods, alt = 'a' in mods, shift = 's' in mods) }
+    internal fun decode(text: String?): Map<Shortcut, List<MenuKey>> {
+        val json = runCatching { JSONObject(text ?: "") }.getOrNull() ?: return emptyMap()
+        val saved = Shortcut.entries.filter { json.has(it.name) }.mapNotNull { action ->
+            val list = runCatching { json.getJSONArray(action.name) }.getOrNull() ?: return@mapNotNull null
+            val keys = (0 until list.length()).mapNotNull { i ->
+                runCatching {
+                    val (code, mods) = list.getString(i).split(':').let { it[0] to it.getOrElse(1) { "" } }
+                    code.toLongOrNull()?.let { MenuKey(Key(it), command = 'c' in mods, alt = 'a' in mods, shift = 's' in mods) }
+                }.getOrNull()
             }
-        }
+            action to keys
+        }.toMap()
         val claimed = saved.values.flatten().toSet()
-        saved + Shortcut.entries.filter { it !in saved && it.defaults.any(claimed::contains) }.associateWith { it.defaults - claimed }
-    }.getOrDefault(emptyMap())
+        return saved + Shortcut.entries.filter { it !in saved && it.defaults.any(claimed::contains) }.associateWith { it.defaults - claimed }
+    }
 }

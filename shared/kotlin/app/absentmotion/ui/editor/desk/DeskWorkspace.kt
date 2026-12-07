@@ -172,7 +172,7 @@ private fun DeskWorkspaceBody(state: EditorState, onExit: () -> Unit, library: A
         onDispose { if (app.absentmotion.ui.editor.DeskDrop.panelKey === togglePanel) app.absentmotion.ui.editor.DeskDrop.panelKey = null }
     }
     SizedBox(Modifier.fillMaxSize().onGloballyPositioned { rootOrigin = it.positionInWindow() }.background(Am.TopBar).onPreviewKeyEvent {
-        val library = if (it.type == KeyEventType.KeyDown && !modal && app.absentmotion.ui.home.DeskModals.open == 0 && !app.absentmotion.platform.textFieldFocused()) app.absentmotion.ui.editor.DeskDrop.panelChord(it) else null
+        val library = if (it.type == KeyEventType.KeyDown && !modal && app.absentmotion.ui.home.DeskModals.open == 0 && app.absentmotion.desk.DeskShortcuts.bindable(it) && !app.absentmotion.platform.textFieldFocused()) app.absentmotion.ui.editor.DeskDrop.panelChord(it) else null
         if (library != null) togglePanel(library)
         library != null
     }.focusRequester(focusRequester).focusable()) { maxWidth, maxHeight ->

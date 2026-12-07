@@ -21,12 +21,6 @@ internal object PackUpdates {
         prefs(context).edit().putString("sha_$pack", sha256).apply()
     }
 
-    fun due(context: Context, now: Long = System.currentTimeMillis()): Boolean {
-        val prefs = prefs(context)
-        if (now - prefs.getLong("checked_at", 0L) < DAY_MS) return false
-        return prefs.all.keys.any { it.startsWith("sha_") }
-    }
-
     fun skip(context: Context, item: CommunityItem) {
         prefs(context).edit().putString("skip_${item.name}", item.sha256).apply()
     }

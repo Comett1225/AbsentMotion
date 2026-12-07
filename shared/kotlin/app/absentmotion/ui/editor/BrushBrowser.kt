@@ -224,13 +224,21 @@ internal fun BrushBrowser(engine: EngineThread, mode: FreehandMode, onClose: () 
                         is BrushEntry.Shared -> false
                     }
                     val shared = entry as? BrushEntry.Shared
-                    val brush by produceState<CustomBrush?>((entry as? BrushEntry.Installed)?.brush, entry.key) {
-                        if (shared != null) value = runCatching { runInterruptible(Dispatchers.IO) { CustomBrush.decode(client.download(shared.item).readBytes()) } }.getOrNull()
-                    }
-                    val preview by produceState<ImageBitmap?>(null, entry.key, brush, ink) {
+                    val installedBrush = (entry as? BrushEntry.Installed)?.brush
+                    val preview by produceState<ImageBitmap?>(null, entry.key, installedBrush, ink) {
                         value = when (entry) {
                             is BrushEntry.BuiltIn -> brushPreview(engine, entry.key, entry.preset.look, entry.preset.hardness, emptyMap(), ink)
-                            else -> brush?.let { brushPreview(engine, entry.key, it.look, it.hardness, it.images, ink) }
+                            is BrushEntry.Installed -> installedBrush?.let { brushPreview(engine, entry.key, it.look, it.hardness, it.images, ink) }
+                            is BrushEntry.Shared -> {
+                                val thumbnail = runCatching {
+                                    runInterruptible(Dispatchers.IO) {
+                                        client.thumbnail(entry.item)?.let { bytes -> android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap() }
+                                    }
+                                }.getOrNull()
+                                thumbnail ?: runCatching {
+                                    runInterruptible(Dispatchers.IO) { CustomBrush.decode(client.download(entry.item).readBytes()) }
+                                }.getOrNull()?.let { brushPreview(engine, entry.key, it.look, it.hardness, it.images, ink) }
+                            }
                         }
                     }
                     val label = when (entry) {

@@ -142,6 +142,14 @@ import app.absentmotion.ui.theme.enterZoom
 
 private val PaletteFiles = setOf("gpl", "ase", "act", "pal")
 
+private data class ThumbnailStamp(
+    val timeMs: Int,
+    val revisionModified: Long,
+    val revisionSize: Long,
+    val thumbnailModified: Long,
+    val thumbnailSize: Long,
+)
+
 class DeskAppState {
     val context = Desk.context
     val store = ProjectStore(context)
@@ -173,6 +181,7 @@ class DeskAppState {
     var quitNow: (() -> Unit)? = null
     var job: Job? = null
     private var closeAnyway = false
+    private val thumbnailStamps = java.util.concurrent.ConcurrentHashMap<String, ThumbnailStamp>()
     private val closeLock = Mutex()
     private val openLock = Mutex()
     private val background = MainScope()
@@ -253,7 +262,25 @@ class DeskAppState {
 
     suspend fun saveThumbnail(scene: Scene, timeMs: Int, id: String): Boolean {
         val longSide = maxOf(scene.width, scene.height, 1)
-        return engine.stillPng(scene, timeMs, (256 * scene.width / longSide).coerceAtLeast(1), (256 * scene.height / longSide).coerceAtLeast(1), store.thumbnailFile(id))
+        val file = store.thumbnailFile(id)
+        val drawn = engine.stillPng(scene, timeMs, (256 * scene.width / longSide).coerceAtLeast(1), (256 * scene.height / longSide).coerceAtLeast(1), file)
+        if (drawn) {
+            withContext(Dispatchers.IO) { store.revision(id) }?.let { revision ->
+                thumbnailStamps[id] = ThumbnailStamp(timeMs, revision.lastModifiedTime().toMillis(), revision.size(), file.lastModified(), file.length())
+            }
+        }
+        return drawn
+    }
+
+    private suspend fun thumbnailCurrent(id: String, timeMs: Int): Boolean {
+        val known = thumbnailStamps[id] ?: return false
+        if (known.timeMs != timeMs) return false
+        return withContext(Dispatchers.IO) {
+            val revision = store.revision(id) ?: return@withContext false
+            val thumbnail = store.thumbnailFile(id)
+            thumbnail.isFile && known.revisionModified == revision.lastModifiedTime().toMillis() && known.revisionSize == revision.size() &&
+                known.thumbnailModified == thumbnail.lastModified() && known.thumbnailSize == thumbnail.length()
+        }
     }
 
     suspend fun load(id: String): Scene? {
@@ -319,7 +346,7 @@ class DeskAppState {
         try {
             state.saver.snapshot(scene)
             engine.audio?.release()
-            saveThumbnail(scene, state.timeMs, state.projectId)
+            if (!thumbnailCurrent(state.projectId, state.timeMs)) saveThumbnail(scene, state.timeMs, state.projectId)
         } finally {
             withContext(NonCancellable) { runCatching { engine.forgetMedia() } }
             MultiSelect.clear()

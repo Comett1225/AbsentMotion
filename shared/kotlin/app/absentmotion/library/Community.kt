@@ -685,15 +685,16 @@ fun addCommunityPreset(file: File, store: PresetStore, access: MediaAccess): Str
     return store.save(scene)
 }
 
-internal suspend fun renderPresetPicture(engine: EngineThread, scene: Scene): ByteArray? {
+internal suspend fun renderPresetPicture(engine: EngineThread, scene: Scene, probes: Int = PRESET_PROBES, edge: Int = PRESET_PICTURE_SIDE): ByteArray? {
     val layers = scene.layers.takeIf { it.isNotEmpty() } ?: return null
     val start = layers.minOf { it.startTime }.coerceAtLeast(0)
     val span = (layers.maxOf { it.endTime } - start).coerceAtLeast(0)
-    val times = List(PRESET_PROBES) { start + (span * (2L * it + 1) / (2 * PRESET_PROBES)).toInt() }
+    val probeCount = probes.coerceAtLeast(1)
+    val times = List(probeCount) { start + (span * (2L * it + 1) / (2 * probeCount)).toInt() }.distinct()
     val long = maxOf(scene.width, scene.height, 1)
     fun size(edge: Int) = (edge * scene.width / long).coerceAtLeast(1) to (edge * scene.height / long).coerceAtLeast(1)
     val (probeWidth, probeHeight) = size(PRESET_PROBE_SIDE)
-    val (width, height) = size(PRESET_PICTURE_SIDE)
+    val (width, height) = size(edge.coerceAtLeast(1))
     val pixels = engine.exportSession(scene) {
         val sums = times.map { still(it, probeWidth, probeHeight)?.let(::opacitySum) ?: -1L }
         val best = sums.indices.maxBy { sums[it] }

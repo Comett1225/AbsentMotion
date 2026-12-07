@@ -258,20 +258,37 @@ internal class AddedEffectStore(private val filesDir: File, private val preferen
     }
 
     private val directory = File(filesDir, "effects-added")
+    private data class CachedDefinition(val length: Long, val modified: Long, val definition: EffectDefinition)
+    private val parsed = HashMap<String, CachedDefinition>()
     private fun definition(key: String) = File(directory, "$key.json")
     fun picture(key: String) = File(directory, "$key.webp")
     fun hero(key: String) = File(directory, "$key.hero.webp")
 
     fun definitions(): List<EffectDefinition> = synchronized(lock) {
-        directory.listFiles().orEmpty().filter {
+        val files = directory.listFiles().orEmpty().filter {
             it.extension == "json" && addedEffectKey.matches(it.nameWithoutExtension)
-        }.sortedBy { it.name }.mapNotNull { file ->
-            runCatching {
-                file.inputStream().use { parseAddedEffect(it.effectBytes(), keepSource = true).definition }
-                    .takeIf { it.key == file.nameWithoutExtension }
-                    ?.copy(addedModified = Files.getLastModifiedTime(file.toPath()).to(TimeUnit.NANOSECONDS))
-            }.getOrNull()
+        }.sortedBy { it.name }
+        val seen = HashSet<String>(files.size)
+        val result = files.mapNotNull { file ->
+            val key = file.nameWithoutExtension
+            seen += key
+            val length = file.length()
+            val modified = file.lastModified()
+            val cached = parsed[key]
+            if (cached != null && cached.length == length && cached.modified == modified) {
+                cached.definition
+            } else {
+                val definition = runCatching {
+                    file.inputStream().use { parseAddedEffect(it.effectBytes(), keepSource = true).definition }
+                        .takeIf { it.key == key }
+                        ?.copy(addedModified = Files.getLastModifiedTime(file.toPath()).to(TimeUnit.NANOSECONDS))
+                }.getOrNull()
+                if (definition == null) parsed.remove(key) else parsed[key] = CachedDefinition(length, modified, definition)
+                definition
+            }
         }
+        parsed.keys.retainAll(seen)
+        result
     }
 
     fun bundleBytes(scene: Scene): Long = synchronized(lock) {
@@ -294,6 +311,7 @@ internal class AddedEffectStore(private val filesDir: File, private val preferen
 
     fun putAll(effects: List<AddedEffectPreview>) = synchronized(lock) {
         if (effects.isEmpty()) return@synchronized
+        effects.forEach { parsed.remove(it.effect.definition.key) }
         check(directory.isDirectory || directory.mkdirs())
         val staging = Files.createTempDirectory(filesDir.toPath(), "effects-added-").toFile()
         val originals = File(staging, "originals")
@@ -334,6 +352,7 @@ internal class AddedEffectStore(private val filesDir: File, private val preferen
 
     fun remove(key: String) = synchronized(lock) {
         require(addedEffectKey.matches(key))
+        parsed.remove(key)
         Files.deleteIfExists(definition(key).toPath())
         picture(key).delete()
         hero(key).delete()

@@ -141,6 +141,14 @@ import app.absentmotion.ui.theme.enterZoom
 import app.absentmotion.ui.home.DialogPill
 import app.absentmotion.ui.home.HomeProjectFileTypes
 
+private data class ThumbnailStamp(
+    val timeMs: Int,
+    val revisionModified: Long,
+    val revisionSize: Long,
+    val thumbnailModified: Long,
+    val thumbnailSize: Long,
+)
+
 class MainActivity : ComponentActivity() {
     private val visualPicker = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) MediaPicks.addPictures(listOf(uri))
@@ -170,6 +178,7 @@ class MainActivity : ComponentActivity() {
     private var crashSaver: RecoveryHandler? = null
         private set
     private var closingEditor = false
+    private val thumbnailStamps = java.util.concurrent.ConcurrentHashMap<String, ThumbnailStamp>()
     private var cameFromEditor = false
     private var exportingFromList by mutableStateOf<Scene?>(null)
     private var imported by mutableStateOf<List<ImportReport>>(emptyList())
@@ -694,7 +703,13 @@ class MainActivity : ComponentActivity() {
 
     private suspend fun saveThumbnail(scene: Scene, timeMs: Int, id: String, file: java.io.File = store.thumbnailFile(id)): Boolean {
         val longSide = maxOf(scene.width, scene.height, 1)
-        return engine.stillPng(scene, timeMs, (256 * scene.width / longSide).coerceAtLeast(1), (256 * scene.height / longSide).coerceAtLeast(1), file)
+        val drawn = engine.stillPng(scene, timeMs, (256 * scene.width / longSide).coerceAtLeast(1), (256 * scene.height / longSide).coerceAtLeast(1), file)
+        if (drawn && file == store.thumbnailFile(id)) {
+            withContext(Dispatchers.IO) { store.revision(id) }?.let { revision ->
+                thumbnailStamps[id] = ThumbnailStamp(timeMs, revision.lastModifiedTime().toMillis(), revision.size(), file.lastModified(), file.length())
+            }
+        }
+        return drawn
     }
 
     private fun projectFromTemplate(scene: Scene) {
@@ -909,12 +924,20 @@ class MainActivity : ComponentActivity() {
             addedEffectsOnHome = false
             val id = closing.projectId
             val thumbnail = store.thumbnailFile(id)
-            val temp = java.io.File(thumbnail.parentFile, thumbnail.name + ".tmp")
             val saved = withContext(Dispatchers.IO) { store.revision(id) }
+            val current = saved?.takeIf { thumbnail.isFile }?.let {
+                ThumbnailStamp(closing.timeMs, it.lastModifiedTime().toMillis(), it.size(), thumbnail.lastModified(), thumbnail.length())
+            }
+            if (current != null && thumbnailStamps[id] == current) return@launch
+            val temp = java.io.File(thumbnail.parentFile, thumbnail.name + ".tmp")
             val drawn = saveThumbnail(scene, closing.timeMs, id, temp)
-            if (withContext(Dispatchers.IO) { (drawn && saved != null && store.revision(id)?.let {
+            val stored = withContext(Dispatchers.IO) { (drawn && saved != null && store.revision(id)?.let {
                 it.fileKey() == saved.fileKey() && it.lastModifiedTime() == saved.lastModifiedTime() && it.size() == saved.size()
-            } == true && temp.renameTo(thumbnail)).also { temp.delete() } }) projectsChanged++
+            } == true && temp.renameTo(thumbnail)).also { temp.delete() } }
+            if (stored) {
+                if (saved != null) thumbnailStamps[id] = ThumbnailStamp(closing.timeMs, saved.lastModifiedTime().toMillis(), saved.size(), thumbnail.lastModified(), thumbnail.length())
+                projectsChanged++
+            }
         }
     }
 

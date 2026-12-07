@@ -63,6 +63,7 @@ import app.absentmotion.audio.audioEffects
 import app.absentmotion.audio.fits
 import app.absentmotion.audio.withAudioEffects
 import app.absentmotion.audio.withVoicePreset
+import app.absentmotion.desk.DeskShortcuts
 import app.absentmotion.editor.EditorPanel
 import app.absentmotion.editor.EditorState
 import app.absentmotion.effects.AddedEffectCategory
@@ -364,7 +365,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
     fun browserKey(event: androidx.compose.ui.input.key.KeyEvent): Boolean {
         if (event.type != KeyEventType.KeyDown || query.isNotEmpty()) return false
         return when {
-            event.key == Key.Tab && event.isCtrlPressed -> keyPage(if (event.isShiftPressed) 1f else -1f, false)
+            event.key == Key.Tab && event.isCtrlPressed && DeskShortcuts.find(DeskShortcuts.chord(event)) == null -> keyPage(if (event.isShiftPressed) 1f else -1f, rtl)
             event.key == Key.DirectionRight && !event.isCtrlPressed -> keyPage(-1f, rtl)
             event.key == Key.DirectionLeft && !event.isCtrlPressed -> keyPage(1f, rtl)
             else -> false
