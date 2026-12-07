@@ -11902,6 +11902,261 @@
      "label": "Rotation"
     }
    }
+  },
+  "radiowaves": {
+   "name": "Radio Waves",
+   "description": "Ondes polygonales concentriques analytiques qui s'étendent à partir d'un point, avec des côtés, une fréquence, une largeur et une couleur.",
+   "params": {
+    "center": {
+     "label": "Point Producteur"
+    },
+    "sides": {
+     "label": "Côtés du polygone"
+    },
+    "frequency": {
+     "label": "Fréquence"
+    },
+    "speed": {
+     "label": "Agrandissement"
+    },
+    "width": {
+     "label": "Largeur de départ"
+    },
+    "color": {
+     "label": "Couleur"
+    }
+   }
+  },
+  "cloudsae": {
+   "name": "Clouds AE",
+   "description": "Nuages ​​fractals déformés par domaine avec couverture, échelle, vitesse et deux couleurs.",
+   "params": {
+    "scale": {
+     "label": "Échelle"
+    },
+    "coverage": {
+     "label": "Couverture"
+    },
+    "speed": {
+     "label": "Vitesse"
+    },
+    "color1": {
+     "label": "Couleur 1"
+    },
+    "color2": {
+     "label": "Couleur 2"
+    }
+   }
+  },
+  "cellpattern": {
+   "name": "Cell Pattern",
+   "description": "Cellules de Voronoï avec un contrôle, une échelle, un contraste et une évolution de bulles à fissures.",
+   "params": {
+    "scale": {
+     "label": "Taille"
+    },
+    "cracks": {
+     "label": "Fissures"
+    },
+    "contrast": {
+     "label": "Contraste"
+    },
+    "evolution": {
+     "label": "Évolution"
+    },
+    "color": {
+     "label": "Couleur"
+    }
+   }
+  },
+  "unsharpmaskae": {
+   "name": "Unsharp Mask AE",
+   "description": "Affine les détails fins avec la quantité, le rayon et un seuil qui protège les zones plates.",
+   "params": {
+    "amount": {
+     "label": "Montant"
+    },
+    "radius": {
+     "label": "Rayon"
+    },
+    "threshold": {
+     "label": "Seuil"
+    }
+   }
+  },
+  "sdeband": {
+   "name": "S_DeBand",
+   "description": "Adoucit les étapes de luminance étroites dans les dégradés et ajoute un tramage fin sans maculer les détails.",
+   "params": {
+    "threshold": {
+     "label": "Seuil"
+    },
+    "radius": {
+     "label": "Rayon"
+    },
+    "samples": {
+     "label": "Échantillons"
+    },
+    "dither": {
+     "label": "Montant du tramage"
+    }
+   }
+  },
+  "shiftchannelsae": {
+   "name": "Shift Channels AE",
+   "description": "Prend chaque canal de sortie parmi rouge, vert, bleu, alpha, luminance, un ou zéro.",
+   "params": {
+    "red": {
+     "label": "Prendre le rouge de",
+     "options": [
+      "Rouge",
+      "Vert",
+      "Bleu",
+      "Alpha",
+      "Luminance",
+      "Un",
+      "Zéro"
+     ]
+    },
+    "green": {
+     "label": "Prenez du vert de",
+     "options": [
+      "Rouge",
+      "Vert",
+      "Bleu",
+      "Alpha",
+      "Luminance",
+      "Un",
+      "Zéro"
+     ]
+    },
+    "blue": {
+     "label": "Prenez le bleu de",
+     "options": [
+      "Rouge",
+      "Vert",
+      "Bleu",
+      "Alpha",
+      "Luminance",
+      "Un",
+      "Zéro"
+     ]
+    },
+    "alpha": {
+     "label": "Prendre Alpha de",
+     "options": [
+      "Rouge",
+      "Vert",
+      "Bleu",
+      "Alpha",
+      "Luminance",
+      "Un",
+      "Zéro"
+     ]
+    }
+   }
+  },
+  "invertae": {
+   "name": "Invert AE",
+   "description": "Inverse le RVB et éventuellement le canal alpha, avec la quantité revenant à l'original.",
+   "params": {
+    "amount": {
+     "label": "Mélanger avec l'original"
+    },
+    "alpha": {
+     "label": "Inverser l'alpha"
+    }
+   }
+  },
+  "alphalevels": {
+   "name": "Alpha Levels",
+   "description": "Remappe le canal alpha avec la plage d'entrée, le gamma et la plage de sortie, en laissant RVB intact.",
+   "params": {
+    "inputBlack": {
+     "label": "Entrée Noir"
+    },
+    "inputWhite": {
+     "label": "Entrée Blanc"
+    },
+    "gamma": {
+     "label": "Gamma"
+    },
+    "outputBlack": {
+     "label": "Sortie Noir"
+    },
+    "outputWhite": {
+     "label": "Sortie Blanc"
+    }
+   }
+  },
+  "channelblur": {
+   "name": "Channel Blur",
+   "description": "Estompe indépendamment le rouge, le vert, le bleu et l'alpha avec quatre rayons.",
+   "params": {
+    "red": {
+     "label": "Flou rouge"
+    },
+    "green": {
+     "label": "Flou vert"
+    },
+    "blue": {
+     "label": "Flou bleu"
+    },
+    "alpha": {
+     "label": "Flou alpha"
+    }
+   }
+  },
+  "transformae": {
+   "name": "Transform AE",
+   "description": "Applique une transformation de pile d'effets avec ancre, position, échelle, rotation et opacité.",
+   "params": {
+    "anchor": {
+     "label": "Point d'ancrage"
+    },
+    "position": {
+     "label": "Poste"
+    },
+    "scale": {
+     "label": "Échelle"
+    },
+    "rotation": {
+     "label": "Rotation"
+    },
+    "opacity": {
+     "label": "Opacité"
+    }
+   }
+  },
+  "autocontrastae": {
+   "name": "AutoContrast AE",
+   "description": "Étire le cadre vers toute la plage à l’aide d’une plage de luminance échantillonnée, avec Clip et Amount.",
+   "params": {
+    "clip": {
+     "label": "Extrait"
+    },
+    "amount": {
+     "label": "Montant"
+    }
+   }
+  },
+  "zblurae": {
+   "name": "ZBlur AE",
+   "description": "Flou de profondeur de champ piloté par la couche ci-dessous sous forme de carte de profondeur, avec plan focal et CoC.",
+   "params": {
+    "focal": {
+     "label": "Profondeur focale"
+    },
+    "dof": {
+     "label": "Profondeur de champ"
+    },
+    "maxBlur": {
+     "label": "Flou maximum"
+    },
+    "invert": {
+     "label": "Inverser la profondeur"
+    }
+   }
   }
  }
 }

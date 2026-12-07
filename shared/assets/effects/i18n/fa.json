@@ -11902,6 +11902,261 @@
      "label": "چرخش"
     }
    }
+  },
+  "radiowaves": {
+   "name": "Radio Waves",
+   "description": "امواج چندضلعی متحدالمرکز تحلیلی که از یک نقطه، با اضلاع، فرکانس، عرض و رنگ منبسط می شوند.",
+   "params": {
+    "center": {
+     "label": "نقطه تولید"
+    },
+    "sides": {
+     "label": "اضلاع چند ضلعی"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "speed": {
+     "label": "گسترش"
+    },
+    "width": {
+     "label": "عرض شروع"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "cloudsae": {
+   "name": "Clouds AE",
+   "description": "ابرهای فراکتال تابدار دامنه با پوشش، مقیاس، سرعت و دو رنگ.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    }
+   }
+  },
+  "cellpattern": {
+   "name": "Cell Pattern",
+   "description": "سلول های Voronoi با کنترل، مقیاس، کنتراست و تکامل حباب به ترک.",
+   "params": {
+    "scale": {
+     "label": "سایز"
+    },
+    "cracks": {
+     "label": "ترک"
+    },
+    "contrast": {
+     "label": "کنتراست"
+    },
+    "evolution": {
+     "label": "تکامل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "unsharpmaskae": {
+   "name": "Unsharp Mask AE",
+   "description": "جزئیات دقیق را با Amount، Radius و Threshold که از نواحی صاف محافظت می کند، تیز می کند.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "threshold": {
+     "label": "آستانه"
+    }
+   }
+  },
+  "sdeband": {
+   "name": "S_DeBand",
+   "description": "پله های باریک درخشندگی را در شیب ها نرم می کند و بدون لکه دار کردن جزئیات، ریزش خوب را اضافه می کند.",
+   "params": {
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "samples": {
+     "label": "نمونه ها"
+    },
+    "dither": {
+     "label": "مقدار Dither"
+    }
+   }
+  },
+  "shiftchannelsae": {
+   "name": "Shift Channels AE",
+   "description": "هر کانال خروجی را از قرمز، سبز، آبی، آلفا، روشنایی، یک یا صفر می گیرد.",
+   "params": {
+    "red": {
+     "label": "قرمز را از",
+     "options": [
+      "قرمز",
+      "سبز",
+      "آبی",
+      "آلفا",
+      "درخشندگی",
+      "یک",
+      "صفر"
+     ]
+    },
+    "green": {
+     "label": "سبز را از",
+     "options": [
+      "قرمز",
+      "سبز",
+      "آبی",
+      "آلفا",
+      "درخشندگی",
+      "یک",
+      "صفر"
+     ]
+    },
+    "blue": {
+     "label": "آبی را از",
+     "options": [
+      "قرمز",
+      "سبز",
+      "آبی",
+      "آلفا",
+      "درخشندگی",
+      "یک",
+      "صفر"
+     ]
+    },
+    "alpha": {
+     "label": "آلفا را از",
+     "options": [
+      "قرمز",
+      "سبز",
+      "آبی",
+      "آلفا",
+      "درخشندگی",
+      "یک",
+      "صفر"
+     ]
+    }
+   }
+  },
+  "invertae": {
+   "name": "Invert AE",
+   "description": "RGB و به صورت اختیاری کانال آلفا را معکوس می‌کند، با ترکیب مقدار به نسخه اصلی.",
+   "params": {
+    "amount": {
+     "label": "ترکیب با اصلی"
+    },
+    "alpha": {
+     "label": "معکوس کردن آلفا"
+    }
+   }
+  },
+  "alphalevels": {
+   "name": "Alpha Levels",
+   "description": "کانال آلفا را با محدوده ورودی، گاما و محدوده خروجی مجدداً ترسیم می کند و RGB را دست نخورده باقی می گذارد.",
+   "params": {
+    "inputBlack": {
+     "label": "ورودی مشکی"
+    },
+    "inputWhite": {
+     "label": "ورودی سفید"
+    },
+    "gamma": {
+     "label": "گاما"
+    },
+    "outputBlack": {
+     "label": "خروجی مشکی"
+    },
+    "outputWhite": {
+     "label": "خروجی سفید"
+    }
+   }
+  },
+  "channelblur": {
+   "name": "Channel Blur",
+   "description": "قرمز، سبز، آبی و آلفا را به طور مستقل با چهار شعاع محو می کند.",
+   "params": {
+    "red": {
+     "label": "تاری قرمز"
+    },
+    "green": {
+     "label": "تاری سبز"
+    },
+    "blue": {
+     "label": "تاری آبی"
+    },
+    "alpha": {
+     "label": "تاری آلفا"
+    }
+   }
+  },
+  "transformae": {
+   "name": "Transform AE",
+   "description": "تبدیل افکت پشته با لنگر، موقعیت، مقیاس، چرخش و کدورت را اعمال می کند.",
+   "params": {
+    "anchor": {
+     "label": "نقطه لنگر"
+    },
+    "position": {
+     "label": "موقعیت"
+    },
+    "scale": {
+     "label": "مقیاس"
+    },
+    "rotation": {
+     "label": "چرخش"
+    },
+    "opacity": {
+     "label": "کدورت"
+    }
+   }
+  },
+  "autocontrastae": {
+   "name": "AutoContrast AE",
+   "description": "با استفاده از محدوده روشنایی نمونه برداری شده، با Clip و Amount، قاب را به سمت محدوده کامل کشیده می شود.",
+   "params": {
+    "clip": {
+     "label": "کلیپ"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "zblurae": {
+   "name": "ZBlur AE",
+   "description": "تاری عمق میدان توسط لایه زیر به عنوان نقشه عمق، با صفحه کانونی و CoC هدایت می‌شود.",
+   "params": {
+    "focal": {
+     "label": "عمق کانونی"
+    },
+    "dof": {
+     "label": "عمق میدان"
+    },
+    "maxBlur": {
+     "label": "حداکثر تاری"
+    },
+    "invert": {
+     "label": "عمق معکوس"
+    }
+   }
   }
  }
 }

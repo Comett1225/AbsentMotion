@@ -1,0 +1,53 @@
+{
+ "id": "cellpattern",
+ "name": "Cell Pattern",
+ "category": "ae",
+ "group": "aenoise",
+ "since": "5.5.5",
+ "description": "Voronoi cells with a Bubbles-to-Cracks control, scale, contrast and evolution.",
+ "params": [
+  {
+   "id": "scale",
+   "label": "Size",
+   "type": "float",
+   "default": 8,
+   "min": 1,
+   "max": 40,
+   "step": 0.1
+  },
+  {
+   "id": "cracks",
+   "label": "Cracks",
+   "type": "float",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "contrast",
+   "label": "Contrast",
+   "type": "float",
+   "default": 1,
+   "min": 0.1,
+   "max": 4,
+   "step": 0.01
+  },
+  {
+   "id": "evolution",
+   "label": "Evolution",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 10,
+   "step": 0.01
+  },
+  {
+   "id": "color",
+   "label": "Color",
+   "type": "color",
+   "default": "#ff9fd8ff"
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float scale;\nuniform float cracks;\nuniform float contrast;\nuniform float evolution;\nlayout(color) uniform half4 color;\nfloat hash(float2 p) { return fract(sin(dot(p, float2(127.1, 311.7))) * 43758.5453); }\nhalf4 main(float2 coord) {\n    float2 p = (coord - screen.xy) / max(screen.zw, float2(1.0)) * max(scale, 1.0);\n    float2 cell = floor(p);\n    float f1 = 8.0;\n    float f2 = 8.0;\n    for (int y = -1; y <= 1; y++) {\n        for (int x = -1; x <= 1; x++) {\n            float2 g = cell + float2(float(x), float(y));\n            float2 o = float2(hash(g), hash(g + 19.7)) + 0.2 * sin(time * evolution + g);\n            float d = length(p - g - o);\n            if (d < f1) { f2 = f1; f1 = d; } else if (d < f2) f2 = d;\n        }\n    }\n    float edge = clamp((f2 - f1) * contrast, 0.0, 1.0);\n    float v = mix(f1 * 0.5, edge, cracks);\n    half4 src = image.eval(coord);\n    float3 rgb = mix(float3(src.rgb), float3(color.rgb), v);\n    return half4(half3(clamp(rgb, 0.0, 1.0)), max(src.a, half(v * float(color.a))));\n}\n"
+}

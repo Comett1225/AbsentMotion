@@ -11902,6 +11902,261 @@
      "label": "تناوب"
     }
    }
+  },
+  "radiowaves": {
+   "name": "Radio Waves",
+   "description": "موجات مضلعة تحليلية متحدة المركز تتوسع من نقطة ما، لها جوانب وتردد وعرض ولون.",
+   "params": {
+    "center": {
+     "label": "نقطة المنتج"
+    },
+    "sides": {
+     "label": "الجوانب المضلعة"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "speed": {
+     "label": "التوسعة"
+    },
+    "width": {
+     "label": "عرض البداية"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "cloudsae": {
+   "name": "Clouds AE",
+   "description": "سحب فركتالية مشوهة بالمجال مع التغطية والحجم والسرعة ولونين.",
+   "params": {
+    "scale": {
+     "label": "مقياس"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    }
+   }
+  },
+  "cellpattern": {
+   "name": "Cell Pattern",
+   "description": "خلايا فورونوي مع التحكم في الفقاعات إلى الشقوق والحجم والتباين والتطور.",
+   "params": {
+    "scale": {
+     "label": "الحجم"
+    },
+    "cracks": {
+     "label": "الشقوق"
+    },
+    "contrast": {
+     "label": "التباين"
+    },
+    "evolution": {
+     "label": "التطور"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "unsharpmaskae": {
+   "name": "Unsharp Mask AE",
+   "description": "يشحذ التفاصيل الدقيقة باستخدام المقدار ونصف القطر والعتبة التي تحمي المناطق المسطحة.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "threshold": {
+     "label": "العتبة"
+    }
+   }
+  },
+  "sdeband": {
+   "name": "S_DeBand",
+   "description": "يعمل على تنعيم خطوات النصوع الضيقة في التدرجات وإضافة ثبات جيد دون تلطيخ التفاصيل.",
+   "params": {
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "samples": {
+     "label": "عينات"
+    },
+    "dither": {
+     "label": "مقدار التردد"
+    }
+   }
+  },
+  "shiftchannelsae": {
+   "name": "Shift Channels AE",
+   "description": "يأخذ كل قناة إخراج من الأحمر، الأخضر، الأزرق، ألفا، النصوع، واحد أو صفر.",
+   "params": {
+    "red": {
+     "label": "خذ اللون الأحمر من",
+     "options": [
+      "أحمر",
+      "أخضر",
+      "أزرق",
+      "ألفا",
+      "الإنارة",
+      "واحد",
+      "صفر"
+     ]
+    },
+    "green": {
+     "label": "خذ اللون الأخضر من",
+     "options": [
+      "أحمر",
+      "أخضر",
+      "أزرق",
+      "ألفا",
+      "الإنارة",
+      "واحد",
+      "صفر"
+     ]
+    },
+    "blue": {
+     "label": "خذ اللون الأزرق من",
+     "options": [
+      "أحمر",
+      "أخضر",
+      "أزرق",
+      "ألفا",
+      "الإنارة",
+      "واحد",
+      "صفر"
+     ]
+    },
+    "alpha": {
+     "label": "خذ ألفا من",
+     "options": [
+      "أحمر",
+      "أخضر",
+      "أزرق",
+      "ألفا",
+      "الإنارة",
+      "واحد",
+      "صفر"
+     ]
+    }
+   }
+  },
+  "invertae": {
+   "name": "Invert AE",
+   "description": "يعكس RGB وقناة ألفا بشكل اختياري، مع مزج المبلغ مرة أخرى إلى الأصل.",
+   "params": {
+    "amount": {
+     "label": "مزيج مع الأصل"
+    },
+    "alpha": {
+     "label": "عكس ألفا"
+    }
+   }
+  },
+  "alphalevels": {
+   "name": "Alpha Levels",
+   "description": "يعيد تعيين قناة ألفا بنطاق الإدخال ونطاق جاما والإخراج، مع ترك RGB دون تغيير.",
+   "params": {
+    "inputBlack": {
+     "label": "الإدخال أسود"
+    },
+    "inputWhite": {
+     "label": "الإدخال أبيض"
+    },
+    "gamma": {
+     "label": "جاما"
+    },
+    "outputBlack": {
+     "label": "الإخراج أسود"
+    },
+    "outputWhite": {
+     "label": "الإخراج أبيض"
+    }
+   }
+  },
+  "channelblur": {
+   "name": "Channel Blur",
+   "description": "يطمس اللون الأحمر والأخضر والأزرق وألفا بشكل مستقل بأربعة أنصاف أقطار.",
+   "params": {
+    "red": {
+     "label": "ضبابية حمراء"
+    },
+    "green": {
+     "label": "ضبابية خضراء"
+    },
+    "blue": {
+     "label": "التشويش الأزرق"
+    },
+    "alpha": {
+     "label": "ضبابية ألفا"
+    }
+   }
+  },
+  "transformae": {
+   "name": "Transform AE",
+   "description": "يطبق تحويل مكدس التأثير مع الارتساء والموضع والمقياس والتدوير والعتامة.",
+   "params": {
+    "anchor": {
+     "label": "نقطة الارتكاز"
+    },
+    "position": {
+     "label": "الموقف"
+    },
+    "scale": {
+     "label": "مقياس"
+    },
+    "rotation": {
+     "label": "دوران"
+    },
+    "opacity": {
+     "label": "العتامة"
+    }
+   }
+  },
+  "autocontrastae": {
+   "name": "AutoContrast AE",
+   "description": "يقوم بتمديد الإطار باتجاه النطاق الكامل باستخدام نطاق النصوع الذي تم اختباره، مع Clip وAmount.",
+   "params": {
+    "clip": {
+     "label": "مقطع"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "zblurae": {
+   "name": "ZBlur AE",
+   "description": "تمويه عمق المجال مدفوعًا بالطبقة الموجودة أدناه كخريطة عمق، مع المستوى البؤري وCoC.",
+   "params": {
+    "focal": {
+     "label": "العمق البؤري"
+    },
+    "dof": {
+     "label": "عمق الميدان"
+    },
+    "maxBlur": {
+     "label": "ماكس بلور"
+    },
+    "invert": {
+     "label": "عكس العمق"
+    }
+   }
   }
  }
 }

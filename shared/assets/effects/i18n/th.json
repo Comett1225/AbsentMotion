@@ -11902,6 +11902,261 @@
      "label": "การหมุน"
     }
    }
+  },
+  "radiowaves": {
+   "name": "Radio Waves",
+   "description": "คลื่นรูปหลายเหลี่ยมศูนย์กลางเชิงวิเคราะห์ที่ขยายจากจุดหนึ่ง โดยมีด้านข้าง ความถี่ ความกว้าง และสี",
+   "params": {
+    "center": {
+     "label": "Producer Point"
+    },
+    "sides": {
+     "label": "Polygon Sides"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "speed": {
+     "label": "Expansion"
+    },
+    "width": {
+     "label": "Start Width"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "cloudsae": {
+   "name": "Clouds AE",
+   "description": "เมฆแฟร็กทัลโดเมนที่บิดเบี้ยวพร้อมการครอบคลุม ขนาด ความเร็ว และสองสี",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    }
+   }
+  },
+  "cellpattern": {
+   "name": "Cell Pattern",
+   "description": "เซลล์ Voronoi ที่มีการควบคุม Bubbles-to-Cracks ขนาด คอนทราสต์ และวิวัฒนาการ",
+   "params": {
+    "scale": {
+     "label": "ขนาด"
+    },
+    "cracks": {
+     "label": "Cracks"
+    },
+    "contrast": {
+     "label": "คอนทราสต์"
+    },
+    "evolution": {
+     "label": "อีโวลูชัน"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "unsharpmaskae": {
+   "name": "Unsharp Mask AE",
+   "description": "ปรับรายละเอียดให้คมชัดด้วยจำนวน รัศมี และเกณฑ์ที่ปกป้องพื้นที่เรียบ",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    }
+   }
+  },
+  "sdeband": {
+   "name": "S_DeBand",
+   "description": "ทำให้ระดับความสว่างที่แคบลงในการไล่ระดับสีและเพิ่มการปรับสีแบบละเอียดโดยไม่ทำให้รายละเอียดเลอะเทอะ",
+   "params": {
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "samples": {
+     "label": "ตัวอย่าง"
+    },
+    "dither": {
+     "label": "Dither Amount"
+    }
+   }
+  },
+  "shiftchannelsae": {
+   "name": "Shift Channels AE",
+   "description": "นำแต่ละช่องสัญญาณเอาท์พุตจากสีแดง เขียว น้ำเงิน อัลฟ่า ความสว่าง หนึ่งหรือศูนย์",
+   "params": {
+    "red": {
+     "label": "Take Red From",
+     "options": [
+      "แดง",
+      "เขียว",
+      "สีฟ้า",
+      "อัลฟ่า",
+      "ความสว่าง",
+      "หนึ่ง",
+      "ศูนย์"
+     ]
+    },
+    "green": {
+     "label": "Take Green From",
+     "options": [
+      "แดง",
+      "เขียว",
+      "สีฟ้า",
+      "อัลฟ่า",
+      "ความสว่าง",
+      "หนึ่ง",
+      "ศูนย์"
+     ]
+    },
+    "blue": {
+     "label": "Take Blue From",
+     "options": [
+      "แดง",
+      "เขียว",
+      "สีฟ้า",
+      "อัลฟ่า",
+      "ความสว่าง",
+      "หนึ่ง",
+      "ศูนย์"
+     ]
+    },
+    "alpha": {
+     "label": "Take Alpha From",
+     "options": [
+      "แดง",
+      "เขียว",
+      "สีฟ้า",
+      "อัลฟ่า",
+      "ความสว่าง",
+      "หนึ่ง",
+      "ศูนย์"
+     ]
+    }
+   }
+  },
+  "invertae": {
+   "name": "Invert AE",
+   "description": "แปลง RGB และช่องอัลฟ่า (เป็นทางเลือก) โดยให้จำนวนผสมกลับไปเป็นค่าเดิม",
+   "params": {
+    "amount": {
+     "label": "Blend with Original"
+    },
+    "alpha": {
+     "label": "กลับอัลฟา"
+    }
+   }
+  },
+  "alphalevels": {
+   "name": "Alpha Levels",
+   "description": "ทำการแมปช่องอัลฟ่าใหม่ด้วยช่วงอินพุต แกมมา และช่วงเอาท์พุต โดยปล่อยให้ RGB ไม่ถูกแตะต้อง",
+   "params": {
+    "inputBlack": {
+     "label": "ดำอินพุต"
+    },
+    "inputWhite": {
+     "label": "ขาวอินพุต"
+    },
+    "gamma": {
+     "label": "แกมมา"
+    },
+    "outputBlack": {
+     "label": "ดำเอาต์พุต"
+    },
+    "outputWhite": {
+     "label": "ขาวเอาต์พุต"
+    }
+   }
+  },
+  "channelblur": {
+   "name": "Channel Blur",
+   "description": "เบลอสีแดง เขียว น้ำเงิน และอัลฟ่าโดยแยกจากกันด้วยรัศมี 4 รัศมี",
+   "params": {
+    "red": {
+     "label": "Red Blurriness"
+    },
+    "green": {
+     "label": "Green Blurriness"
+    },
+    "blue": {
+     "label": "Blue Blurriness"
+    },
+    "alpha": {
+     "label": "Alpha Blurriness"
+    }
+   }
+  },
+  "transformae": {
+   "name": "Transform AE",
+   "description": "ใช้การแปลงเอฟเฟ็กต์สแต็กพร้อมจุดยึด ตำแหน่ง สเกล การหมุน และความทึบ",
+   "params": {
+    "anchor": {
+     "label": "Anchor Point"
+    },
+    "position": {
+     "label": "ตำแหน่ง"
+    },
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "rotation": {
+     "label": "การหมุน"
+    },
+    "opacity": {
+     "label": "ความทึบ"
+    }
+   }
+  },
+  "autocontrastae": {
+   "name": "AutoContrast AE",
+   "description": "ขยายเฟรมออกไปจนสุดช่วงโดยใช้ช่วงความสว่างตัวอย่าง พร้อมด้วยคลิปและจำนวน",
+   "params": {
+    "clip": {
+     "label": "Clip"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "zblurae": {
+   "name": "ZBlur AE",
+   "description": "การเบลอระยะชัดลึกซึ่งขับเคลื่อนโดยเลเยอร์ด้านล่างเป็นแผนที่เชิงลึก พร้อมระนาบโฟกัสและ CoC",
+   "params": {
+    "focal": {
+     "label": "Focal Depth"
+    },
+    "dof": {
+     "label": "Depth of Field"
+    },
+    "maxBlur": {
+     "label": "เบลอสูงสุด"
+    },
+    "invert": {
+     "label": "Invert Depth"
+    }
+   }
   }
  }
 }

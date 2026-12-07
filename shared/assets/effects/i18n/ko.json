@@ -11902,6 +11902,261 @@
      "label": "회전"
     }
    }
+  },
+  "radiowaves": {
+   "name": "Radio Waves",
+   "description": "측면, 빈도, 너비 및 색상으로 점에서 확장되는 분석 동심 다각형 파도입니다.",
+   "params": {
+    "center": {
+     "label": "생산자 포인트"
+    },
+    "sides": {
+     "label": "다각형 측면"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "speed": {
+     "label": "확장"
+    },
+    "width": {
+     "label": "시작 너비"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "cloudsae": {
+   "name": "Clouds AE",
+   "description": "적용 범위, 규모, 속도 및 두 가지 색상을 갖춘 도메인 뒤틀린 프랙탈 구름입니다.",
+   "params": {
+    "scale": {
+     "label": "규모"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    }
+   }
+  },
+  "cellpattern": {
+   "name": "Cell Pattern",
+   "description": "Bubbles-to-Cracks 제어, 규모, 대비 및 진화 기능을 갖춘 Voronoi 셀.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "cracks": {
+     "label": "균열"
+    },
+    "contrast": {
+     "label": "대비"
+    },
+    "evolution": {
+     "label": "진화"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "unsharpmaskae": {
+   "name": "Unsharp Mask AE",
+   "description": "평평한 영역을 보호하는 양, 반경 및 임계값을 사용하여 미세한 디테일을 선명하게 합니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "threshold": {
+     "label": "임계값"
+    }
+   }
+  },
+  "sdeband": {
+   "name": "S_DeBand",
+   "description": "그라디언트의 좁은 휘도 단계를 부드럽게 하고 디테일 번짐 없이 미세한 디더링을 추가합니다.",
+   "params": {
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "samples": {
+     "label": "샘플"
+    },
+    "dither": {
+     "label": "디더링 금액"
+    }
+   }
+  },
+  "shiftchannelsae": {
+   "name": "Shift Channels AE",
+   "description": "빨간색, 녹색, 파란색, 알파, 휘도, 1 또는 0에서 각 출력 채널을 가져옵니다.",
+   "params": {
+    "red": {
+     "label": "빨간색 가져오기",
+     "options": [
+      "빨간색",
+      "녹색",
+      "파란색",
+      "알파",
+      "휘도",
+      "하나",
+      "영"
+     ]
+    },
+    "green": {
+     "label": "녹색 가져오기",
+     "options": [
+      "빨간색",
+      "녹색",
+      "파란색",
+      "알파",
+      "휘도",
+      "하나",
+      "영"
+     ]
+    },
+    "blue": {
+     "label": "파란색 가져오기",
+     "options": [
+      "빨간색",
+      "녹색",
+      "파란색",
+      "알파",
+      "휘도",
+      "하나",
+      "영"
+     ]
+    },
+    "alpha": {
+     "label": "알파 가져오기",
+     "options": [
+      "빨간색",
+      "녹색",
+      "파란색",
+      "알파",
+      "휘도",
+      "하나",
+      "영"
+     ]
+    }
+   }
+  },
+  "invertae": {
+   "name": "Invert AE",
+   "description": "양을 다시 원본으로 블렌딩하여 RGB 및 선택적으로 알파 채널을 반전합니다.",
+   "params": {
+    "amount": {
+     "label": "에서 알파 가져오기 원본과 혼합"
+    },
+    "alpha": {
+     "label": "알파 반전"
+    }
+   }
+  },
+  "alphalevels": {
+   "name": "Alpha Levels",
+   "description": "입력 범위, 감마 및 출력 범위로 알파 채널을 다시 매핑하고 RGB는 그대로 유지합니다.",
+   "params": {
+    "inputBlack": {
+     "label": "검정색 입력"
+    },
+    "inputWhite": {
+     "label": "입력 흰색"
+    },
+    "gamma": {
+     "label": "감마"
+    },
+    "outputBlack": {
+     "label": "출력 검정색"
+    },
+    "outputWhite": {
+     "label": "출력 흰색"
+    }
+   }
+  },
+  "channelblur": {
+   "name": "Channel Blur",
+   "description": "4개의 반경을 사용하여 빨간색, 녹색, 파란색 및 알파를 독립적으로 흐리게 합니다.",
+   "params": {
+    "red": {
+     "label": "빨간색 흐림"
+    },
+    "green": {
+     "label": "녹색 흐림"
+    },
+    "blue": {
+     "label": "파란색 흐림"
+    },
+    "alpha": {
+     "label": "알파 흐림"
+    }
+   }
+  },
+  "transformae": {
+   "name": "Transform AE",
+   "description": "앵커, 위치, 크기 조절, 회전 및 불투명도를 사용하여 효과 스택 변환을 적용합니다.",
+   "params": {
+    "anchor": {
+     "label": "앵커 포인트"
+    },
+    "position": {
+     "label": "위치"
+    },
+    "scale": {
+     "label": "규모"
+    },
+    "rotation": {
+     "label": "회전"
+    },
+    "opacity": {
+     "label": "불투명도"
+    }
+   }
+  },
+  "autocontrastae": {
+   "name": "AutoContrast AE",
+   "description": "클립 및 양과 함께 샘플링된 휘도 범위를 사용하여 프레임을 전체 범위로 늘립니다.",
+   "params": {
+    "clip": {
+     "label": "클립"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "zblurae": {
+   "name": "ZBlur AE",
+   "description": "초점면과 CoC가 포함된 심도 맵으로 아래 레이어에 의해 구동되는 피사계 심도 흐림입니다.",
+   "params": {
+    "focal": {
+     "label": "초점 심도"
+    },
+    "dof": {
+     "label": "피사계 심도"
+    },
+    "maxBlur": {
+     "label": "최대 흐림"
+    },
+    "invert": {
+     "label": "깊이 반전"
+    }
+   }
   }
  }
 }

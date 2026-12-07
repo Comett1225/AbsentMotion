@@ -1,0 +1,30 @@
+{
+ "id": "autocontrastae",
+ "name": "AutoContrast AE",
+ "category": "ae",
+ "group": "aetone",
+ "since": "5.5.5",
+ "description": "Stretches the frame toward full range using a sampled luminance range, with Clip and Amount.",
+ "params": [
+  {
+   "id": "clip",
+   "label": "Clip",
+   "type": "float",
+   "default": 0.02,
+   "min": 0,
+   "max": 0.2,
+   "step": 0.001
+  },
+  {
+   "id": "amount",
+   "label": "Amount",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float clip;\nuniform float amount;\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float lo = 1.0;\n    float hi = 0.0;\n    for (int i = 0; i < 16; i++) {\n        float a = float(i) * 2.3999632;\n        float2 p = screen.xy + screen.zw * (0.5 + 0.45 * float2(cos(a), sin(a)));\n        half4 s = image.eval(p);\n        float l = dot(float3(s.rgb), float3(0.2126, 0.7152, 0.0722));\n        lo = min(lo, l);\n        hi = max(hi, l);\n    }\n    float c = clamp(clip, 0.0, 0.2);\n    lo = lo + (hi - lo) * c;\n    hi = hi - (hi - lo) * c;\n    float a = max(float(src.a), 0.0001);\n    float3 rgb = float3(src.rgb) / a;\n    float l = dot(rgb, float3(0.2126, 0.7152, 0.0722));\n    float stretched = clamp((l - lo) / max(hi - lo, 0.001), 0.0, 1.0);\n    float3 graded = rgb * (stretched / max(l, 0.001));\n    rgb = mix(rgb, clamp(graded, 0.0, 1.0), clamp(amount, 0.0, 1.0));\n    return half4(half3(rgb * a), src.a);\n}\n"
+}

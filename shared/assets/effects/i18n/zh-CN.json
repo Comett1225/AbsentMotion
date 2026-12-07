@@ -11902,6 +11902,261 @@
      "label": "旋转"
     }
    }
+  },
+  "radiowaves": {
+   "name": "Radio Waves",
+   "description": "从一个点扩展的分析同心多边形波，具有边数、频率、宽度和颜色。",
+   "params": {
+    "center": {
+     "label": "生产者点"
+    },
+    "sides": {
+     "label": "多边形边"
+    },
+    "frequency": {
+     "label": "频率"
+    },
+    "speed": {
+     "label": "扩展"
+    },
+    "width": {
+     "label": "起始宽度"
+    },
+    "color": {
+     "label": "颜色"
+    }
+   }
+  },
+  "cloudsae": {
+   "name": "Clouds AE",
+   "description": "具有覆盖范围、规模、速度和两种颜色的域扭曲分形云。",
+   "params": {
+    "scale": {
+     "label": "规模"
+    },
+    "coverage": {
+     "label": "覆盖范围"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color1": {
+     "label": "颜色 1"
+    },
+    "color2": {
+     "label": "颜色 2"
+    }
+   }
+  },
+  "cellpattern": {
+   "name": "Cell Pattern",
+   "description": "具有“气泡到裂纹”控制、缩放、对比度和演化的 Voronoi 单元。",
+   "params": {
+    "scale": {
+     "label": "尺寸"
+    },
+    "cracks": {
+     "label": "裂缝"
+    },
+    "contrast": {
+     "label": "对比"
+    },
+    "evolution": {
+     "label": "进化"
+    },
+    "color": {
+     "label": "颜色"
+    }
+   }
+  },
+  "unsharpmaskae": {
+   "name": "Unsharp Mask AE",
+   "description": "使用“数量”、“半径”和保护平坦区域的阈值锐化精细细节。",
+   "params": {
+    "amount": {
+     "label": "金额"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "threshold": {
+     "label": "阈值"
+    }
+   }
+  },
+  "sdeband": {
+   "name": "S_DeBand",
+   "description": "柔化渐变中的窄亮度阶跃并添加精细的抖动，而不会模糊细节。",
+   "params": {
+    "threshold": {
+     "label": "阈值"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "samples": {
+     "label": "样品"
+    },
+    "dither": {
+     "label": "抖动量"
+    }
+   }
+  },
+  "shiftchannelsae": {
+   "name": "Shift Channels AE",
+   "description": "从红色、绿色、蓝色、alpha、亮度、1 或 0 中获取每个输出通道。",
+   "params": {
+    "red": {
+     "label": "从",
+     "options": [
+      "红色",
+      "绿色",
+      "蓝色",
+      "阿尔法",
+      "亮度",
+      "一个",
+      "零"
+     ]
+    },
+    "green": {
+     "label": "获取红色从",
+     "options": [
+      "红色",
+      "绿色",
+      "蓝色",
+      "阿尔法",
+      "亮度",
+      "一个",
+      "零"
+     ]
+    },
+    "blue": {
+     "label": "获取绿色从",
+     "options": [
+      "红色",
+      "绿色",
+      "蓝色",
+      "阿尔法",
+      "亮度",
+      "一个",
+      "零"
+     ]
+    },
+    "alpha": {
+     "label": "获取蓝色从",
+     "options": [
+      "红色",
+      "绿色",
+      "蓝色",
+      "阿尔法",
+      "亮度",
+      "一个",
+      "零"
+     ]
+    }
+   }
+  },
+  "invertae": {
+   "name": "Invert AE",
+   "description": "反转 RGB 和可选的 Alpha 通道，并将数量混合回原始状态。",
+   "params": {
+    "amount": {
+     "label": "获取 Alpha与原创融合"
+    },
+    "alpha": {
+     "label": "反转 Alpha"
+    }
+   }
+  },
+  "alphalevels": {
+   "name": "Alpha Levels",
+   "description": "使用输入范围、伽玛和输出范围重新映射 Alpha 通道，保持 RGB 不变。",
+   "params": {
+    "inputBlack": {
+     "label": "输入黑色"
+    },
+    "inputWhite": {
+     "label": "输入白色"
+    },
+    "gamma": {
+     "label": "伽玛"
+    },
+    "outputBlack": {
+     "label": "输出黑色"
+    },
+    "outputWhite": {
+     "label": "输出白色"
+    }
+   }
+  },
+  "channelblur": {
+   "name": "Channel Blur",
+   "description": "使用四个半径独立地模糊红色、绿色、蓝色和 Alpha。",
+   "params": {
+    "red": {
+     "label": "红色模糊"
+    },
+    "green": {
+     "label": "绿色模糊"
+    },
+    "blue": {
+     "label": "蓝色模糊"
+    },
+    "alpha": {
+     "label": "Alpha 模糊"
+    }
+   }
+  },
+  "transformae": {
+   "name": "Transform AE",
+   "description": "应用带有锚点、位置、缩放、旋转和不透明度的效果堆栈变换。",
+   "params": {
+    "anchor": {
+     "label": "锚点"
+    },
+    "position": {
+     "label": "职位"
+    },
+    "scale": {
+     "label": "规模"
+    },
+    "rotation": {
+     "label": "旋转"
+    },
+    "opacity": {
+     "label": "不透明度"
+    }
+   }
+  },
+  "autocontrastae": {
+   "name": "AutoContrast AE",
+   "description": "使用采样的亮度范围以及剪辑和数量将帧拉伸到整个范围。",
+   "params": {
+    "clip": {
+     "label": "剪辑"
+    },
+    "amount": {
+     "label": "金额"
+    }
+   }
+  },
+  "zblurae": {
+   "name": "ZBlur AE",
+   "description": "景深模糊由下面的层作为深度图驱动，具有焦平面和 CoC。",
+   "params": {
+    "focal": {
+     "label": "焦深"
+    },
+    "dof": {
+     "label": "景深"
+    },
+    "maxBlur": {
+     "label": "最大模糊"
+    },
+    "invert": {
+     "label": "反转深度"
+    }
+   }
   }
  }
 }

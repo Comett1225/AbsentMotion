@@ -11902,6 +11902,261 @@
      "label": "Rotação"
     }
    }
+  },
+  "radiowaves": {
+   "name": "Radio Waves",
+   "description": "Ondas poligonais concêntricas analíticas que se expandem a partir de um ponto, com lados, frequência, largura e cor.",
+   "params": {
+    "center": {
+     "label": "Ponto Produtor"
+    },
+    "sides": {
+     "label": "Lados do polígono"
+    },
+    "frequency": {
+     "label": "Frequência"
+    },
+    "speed": {
+     "label": "Expansão"
+    },
+    "width": {
+     "label": "Largura inicial"
+    },
+    "color": {
+     "label": "Cor"
+    }
+   }
+  },
+  "cloudsae": {
+   "name": "Clouds AE",
+   "description": "Nuvens fractais distorcidas por domínio com cobertura, escala, velocidade e duas cores.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "speed": {
+     "label": "Velocidade"
+    },
+    "color1": {
+     "label": "Cor 1"
+    },
+    "color2": {
+     "label": "Cor 2"
+    }
+   }
+  },
+  "cellpattern": {
+   "name": "Cell Pattern",
+   "description": "Células de Voronoi com controle, escala, contraste e evolução Bubbles-to-Cracks.",
+   "params": {
+    "scale": {
+     "label": "Tamanho"
+    },
+    "cracks": {
+     "label": "Rachaduras"
+    },
+    "contrast": {
+     "label": "Contraste"
+    },
+    "evolution": {
+     "label": "Evolução"
+    },
+    "color": {
+     "label": "Cor"
+    }
+   }
+  },
+  "unsharpmaskae": {
+   "name": "Unsharp Mask AE",
+   "description": "Aprimora detalhes finos com Quantidade, Raio e Limiar que protege áreas planas.",
+   "params": {
+    "amount": {
+     "label": "Montante"
+    },
+    "radius": {
+     "label": "Raio"
+    },
+    "threshold": {
+     "label": "Limiar"
+    }
+   }
+  },
+  "sdeband": {
+   "name": "S_DeBand",
+   "description": "Suaviza etapas estreitas de luminância em gradientes e adiciona pontilhamento fino sem manchar os detalhes.",
+   "params": {
+    "threshold": {
+     "label": "Limiar"
+    },
+    "radius": {
+     "label": "Raio"
+    },
+    "samples": {
+     "label": "Amostras"
+    },
+    "dither": {
+     "label": "Quantidade de pontilhamento"
+    }
+   }
+  },
+  "shiftchannelsae": {
+   "name": "Shift Channels AE",
+   "description": "Toma cada canal de saída de vermelho, verde, azul, alfa, luminância, um ou zero.",
+   "params": {
+    "red": {
+     "label": "Pegue o vermelho de",
+     "options": [
+      "Vermelho",
+      "Verde",
+      "Azul",
+      "Alfa",
+      "Luminância",
+      "Um",
+      "Zero"
+     ]
+    },
+    "green": {
+     "label": "Pegue o verde de",
+     "options": [
+      "Vermelho",
+      "Verde",
+      "Azul",
+      "Alfa",
+      "Luminância",
+      "Um",
+      "Zero"
+     ]
+    },
+    "blue": {
+     "label": "Pegue o azul de",
+     "options": [
+      "Vermelho",
+      "Verde",
+      "Azul",
+      "Alfa",
+      "Luminância",
+      "Um",
+      "Zero"
+     ]
+    },
+    "alpha": {
+     "label": "Pegue o Alfa de",
+     "options": [
+      "Vermelho",
+      "Verde",
+      "Azul",
+      "Alfa",
+      "Luminância",
+      "Um",
+      "Zero"
+     ]
+    }
+   }
+  },
+  "invertae": {
+   "name": "Invert AE",
+   "description": "Inverte RGB e opcionalmente o canal alfa, com Amount mesclando de volta ao original.",
+   "params": {
+    "amount": {
+     "label": "Misture com Original"
+    },
+    "alpha": {
+     "label": "Inverter Alfa"
+    }
+   }
+  },
+  "alphalevels": {
+   "name": "Alpha Levels",
+   "description": "Remapeia o canal alfa com faixa de entrada, gama e faixa de saída, deixando o RGB intacto.",
+   "params": {
+    "inputBlack": {
+     "label": "Entrada Preto"
+    },
+    "inputWhite": {
+     "label": "Entrada Branco"
+    },
+    "gamma": {
+     "label": "Gama"
+    },
+    "outputBlack": {
+     "label": "Saída Preto"
+    },
+    "outputWhite": {
+     "label": "Saída Branco"
+    }
+   }
+  },
+  "channelblur": {
+   "name": "Channel Blur",
+   "description": "Desfoca vermelho, verde, azul e alfa independentemente com quatro raios.",
+   "params": {
+    "red": {
+     "label": "Borrão Vermelho"
+    },
+    "green": {
+     "label": "Borrão Verde"
+    },
+    "blue": {
+     "label": "Borrão Azul"
+    },
+    "alpha": {
+     "label": "Borrão Alfa"
+    }
+   }
+  },
+  "transformae": {
+   "name": "Transform AE",
+   "description": "Aplica uma transformação de pilha de efeitos com âncora, posição, escala, rotação e opacidade.",
+   "params": {
+    "anchor": {
+     "label": "Ponto de Ancoragem"
+    },
+    "position": {
+     "label": "Posição"
+    },
+    "scale": {
+     "label": "Escala"
+    },
+    "rotation": {
+     "label": "Rotação"
+    },
+    "opacity": {
+     "label": "Opacidade"
+    }
+   }
+  },
+  "autocontrastae": {
+   "name": "AutoContrast AE",
+   "description": "Amplia o quadro em direção à faixa completa usando uma faixa de luminância amostrada, com Clipe e Quantidade.",
+   "params": {
+    "clip": {
+     "label": "Clipe"
+    },
+    "amount": {
+     "label": "Montante"
+    }
+   }
+  },
+  "zblurae": {
+   "name": "ZBlur AE",
+   "description": "Desfoque de profundidade de campo conduzido pela camada abaixo como um mapa de profundidade, com plano focal e CoC.",
+   "params": {
+    "focal": {
+     "label": "Profundidade Focal"
+    },
+    "dof": {
+     "label": "Profundidade de campo"
+    },
+    "maxBlur": {
+     "label": "Desfoque máximo"
+    },
+    "invert": {
+     "label": "Inverter profundidade"
+    }
+   }
   }
  }
 }

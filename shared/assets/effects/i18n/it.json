@@ -11902,6 +11902,261 @@
      "label": "Rotazione"
     }
    }
+  },
+  "radiowaves": {
+   "name": "Radio Waves",
+   "description": "Onde poligonali concentriche analitiche che si espandono da un punto, con lati, frequenza, larghezza e colore.",
+   "params": {
+    "center": {
+     "label": "Punto del produttore"
+    },
+    "sides": {
+     "label": "Lati del poligono"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "speed": {
+     "label": "Espansione"
+    },
+    "width": {
+     "label": "Larghezza iniziale"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "cloudsae": {
+   "name": "Clouds AE",
+   "description": "Nuvole frattali deformate dal dominio con copertura, scala, velocità e due colori.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    }
+   }
+  },
+  "cellpattern": {
+   "name": "Cell Pattern",
+   "description": "Celle Voronoi con controllo Bubbles-to-Cracks, scala, contrasto ed evoluzione.",
+   "params": {
+    "scale": {
+     "label": "Taglia"
+    },
+    "cracks": {
+     "label": "Crepe"
+    },
+    "contrast": {
+     "label": "Contrasto"
+    },
+    "evolution": {
+     "label": "Evoluzione"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "unsharpmaskae": {
+   "name": "Unsharp Mask AE",
+   "description": "Rende più nitidi i dettagli più fini con Quantità, Raggio e Soglia che protegge le aree piatte.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "sdeband": {
+   "name": "S_DeBand",
+   "description": "Attenua i passaggi stretti di luminanza nei gradienti e aggiunge un dithering fine senza distorcere i dettagli.",
+   "params": {
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "samples": {
+     "label": "Campioni"
+    },
+    "dither": {
+     "label": "Importo dithering"
+    }
+   }
+  },
+  "shiftchannelsae": {
+   "name": "Shift Channels AE",
+   "description": "Prende ciascun canale di uscita da rosso, verde, blu, alfa, luminanza, uno o zero.",
+   "params": {
+    "red": {
+     "label": "Prendi il rosso da",
+     "options": [
+      "Rosso",
+      "Verde",
+      "Blu",
+      "Alfa",
+      "Luminanza",
+      "Uno",
+      "Zero"
+     ]
+    },
+    "green": {
+     "label": "Prendi il verde da",
+     "options": [
+      "Rosso",
+      "Verde",
+      "Blu",
+      "Alfa",
+      "Luminanza",
+      "Uno",
+      "Zero"
+     ]
+    },
+    "blue": {
+     "label": "Prendi il blu da",
+     "options": [
+      "Rosso",
+      "Verde",
+      "Blu",
+      "Alfa",
+      "Luminanza",
+      "Uno",
+      "Zero"
+     ]
+    },
+    "alpha": {
+     "label": "Prendi Alpha da",
+     "options": [
+      "Rosso",
+      "Verde",
+      "Blu",
+      "Alfa",
+      "Luminanza",
+      "Uno",
+      "Zero"
+     ]
+    }
+   }
+  },
+  "invertae": {
+   "name": "Invert AE",
+   "description": "Inverte RGB e facoltativamente il canale alfa, con la quantità che si fonde all'originale.",
+   "params": {
+    "amount": {
+     "label": "Fondi con l'originale"
+    },
+    "alpha": {
+     "label": "Inverti alfa"
+    }
+   }
+  },
+  "alphalevels": {
+   "name": "Alpha Levels",
+   "description": "Rimappa il canale alfa con intervallo di input, gamma e intervallo di output, lasciando intatto l'RGB.",
+   "params": {
+    "inputBlack": {
+     "label": "Ingresso Nero"
+    },
+    "inputWhite": {
+     "label": "Inserisci Bianco"
+    },
+    "gamma": {
+     "label": "Gamma"
+    },
+    "outputBlack": {
+     "label": "Uscita Nero"
+    },
+    "outputWhite": {
+     "label": "Uscita Bianco"
+    }
+   }
+  },
+  "channelblur": {
+   "name": "Channel Blur",
+   "description": "Sfoca rosso, verde, blu e alfa in modo indipendente con quattro raggi.",
+   "params": {
+    "red": {
+     "label": "Sfocatura rossa"
+    },
+    "green": {
+     "label": "Sfocatura verde"
+    },
+    "blue": {
+     "label": "Sfocatura blu"
+    },
+    "alpha": {
+     "label": "Sfocatura alfa"
+    }
+   }
+  },
+  "transformae": {
+   "name": "Transform AE",
+   "description": "Applica una trasformazione dello stack di effetti con ancoraggio, posizione, scala, rotazione e opacità.",
+   "params": {
+    "anchor": {
+     "label": "Punto di ancoraggio"
+    },
+    "position": {
+     "label": "Posizione"
+    },
+    "scale": {
+     "label": "Scala"
+    },
+    "rotation": {
+     "label": "Rotazione"
+    },
+    "opacity": {
+     "label": "Opacità"
+    }
+   }
+  },
+  "autocontrastae": {
+   "name": "AutoContrast AE",
+   "description": "Allunga il fotogramma verso l'intervallo completo utilizzando un intervallo di luminanza campionato, con Clip e Quantità.",
+   "params": {
+    "clip": {
+     "label": "Clip"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "zblurae": {
+   "name": "ZBlur AE",
+   "description": "Sfocatura della profondità di campo determinata dallo strato sottostante come mappa di profondità, con piano focale e CoC.",
+   "params": {
+    "focal": {
+     "label": "Profondità focale"
+    },
+    "dof": {
+     "label": "Profondità di campo"
+    },
+    "maxBlur": {
+     "label": "Sfocatura massima"
+    },
+    "invert": {
+     "label": "Inverti profondità"
+    }
+   }
   }
  }
 }

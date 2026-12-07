@@ -11902,6 +11902,261 @@
      "label": "旋轉"
     }
    }
+  },
+  "radiowaves": {
+   "name": "Radio Waves",
+   "description": "Analytic concentric polygon waves that expand from a point, with sides, frequency, width and colour.",
+   "params": {
+    "center": {
+     "label": "Producer Point"
+    },
+    "sides": {
+     "label": "Polygon Sides"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "speed": {
+     "label": "Expansion"
+    },
+    "width": {
+     "label": "Start Width"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "cloudsae": {
+   "name": "Clouds AE",
+   "description": "Domain-warped fractal clouds with coverage, scale, speed and two colours.",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    }
+   }
+  },
+  "cellpattern": {
+   "name": "Cell Pattern",
+   "description": "Voronoi cells with a Bubbles-to-Cracks control, scale, contrast and evolution.",
+   "params": {
+    "scale": {
+     "label": "大小"
+    },
+    "cracks": {
+     "label": "Cracks"
+    },
+    "contrast": {
+     "label": "對比"
+    },
+    "evolution": {
+     "label": "演變"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "unsharpmaskae": {
+   "name": "Unsharp Mask AE",
+   "description": "Sharpens fine detail with Amount, Radius and a Threshold that protects flat areas.",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "threshold": {
+     "label": "閾值"
+    }
+   }
+  },
+  "sdeband": {
+   "name": "S_DeBand",
+   "description": "Softens narrow luminance steps in gradients and adds fine dithering without smearing detail.",
+   "params": {
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "samples": {
+     "label": "取樣"
+    },
+    "dither": {
+     "label": "Dither Amount"
+    }
+   }
+  },
+  "shiftchannelsae": {
+   "name": "Shift Channels AE",
+   "description": "Takes each output channel from red, green, blue, alpha, luminance, one or zero.",
+   "params": {
+    "red": {
+     "label": "Take Red From",
+     "options": [
+      "紅色",
+      "綠色",
+      "藍色",
+      "阿爾法",
+      "亮度",
+      "一個",
+      "零"
+     ]
+    },
+    "green": {
+     "label": "Take Green From",
+     "options": [
+      "紅色",
+      "綠色",
+      "藍色",
+      "阿爾法",
+      "亮度",
+      "一個",
+      "零"
+     ]
+    },
+    "blue": {
+     "label": "Take Blue From",
+     "options": [
+      "紅色",
+      "綠色",
+      "藍色",
+      "阿爾法",
+      "亮度",
+      "一個",
+      "零"
+     ]
+    },
+    "alpha": {
+     "label": "Take Alpha From",
+     "options": [
+      "紅色",
+      "綠色",
+      "藍色",
+      "阿爾法",
+      "亮度",
+      "一個",
+      "零"
+     ]
+    }
+   }
+  },
+  "invertae": {
+   "name": "Invert AE",
+   "description": "Inverts RGB and optionally the alpha channel, with Amount blending back to the original.",
+   "params": {
+    "amount": {
+     "label": "Blend with Original"
+    },
+    "alpha": {
+     "label": "反轉透明度"
+    }
+   }
+  },
+  "alphalevels": {
+   "name": "Alpha Levels",
+   "description": "Remaps the alpha channel with input range, gamma and output range, leaving RGB untouched.",
+   "params": {
+    "inputBlack": {
+     "label": "輸入黑點"
+    },
+    "inputWhite": {
+     "label": "輸入白點"
+    },
+    "gamma": {
+     "label": "伽瑪"
+    },
+    "outputBlack": {
+     "label": "輸出黑點"
+    },
+    "outputWhite": {
+     "label": "輸出白點"
+    }
+   }
+  },
+  "channelblur": {
+   "name": "Channel Blur",
+   "description": "Blurs red, green, blue and alpha independently with four radii.",
+   "params": {
+    "red": {
+     "label": "Red Blurriness"
+    },
+    "green": {
+     "label": "Green Blurriness"
+    },
+    "blue": {
+     "label": "Blue Blurriness"
+    },
+    "alpha": {
+     "label": "Alpha Blurriness"
+    }
+   }
+  },
+  "transformae": {
+   "name": "Transform AE",
+   "description": "Applies an effect-stack transform with anchor, position, scale, rotation and opacity.",
+   "params": {
+    "anchor": {
+     "label": "Anchor Point"
+    },
+    "position": {
+     "label": "位置"
+    },
+    "scale": {
+     "label": "縮放"
+    },
+    "rotation": {
+     "label": "旋轉"
+    },
+    "opacity": {
+     "label": "不透明度"
+    }
+   }
+  },
+  "autocontrastae": {
+   "name": "AutoContrast AE",
+   "description": "Stretches the frame toward full range using a sampled luminance range, with Clip and Amount.",
+   "params": {
+    "clip": {
+     "label": "Clip"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "zblurae": {
+   "name": "ZBlur AE",
+   "description": "Depth-of-field blur driven by the layer below as a depth map, with focal plane and CoC.",
+   "params": {
+    "focal": {
+     "label": "Focal Depth"
+    },
+    "dof": {
+     "label": "Depth of Field"
+    },
+    "maxBlur": {
+     "label": "最大模糊"
+    },
+    "invert": {
+     "label": "Invert Depth"
+    }
+   }
   }
  }
 }

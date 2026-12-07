@@ -11902,6 +11902,261 @@
      "label": "Putaran"
     }
    }
+  },
+  "radiowaves": {
+   "name": "Radio Waves",
+   "description": "Gelombang poligon sepusat analitik yang mengembang dari satu titik, dengan sisi, frekuensi, lebar dan warna.",
+   "params": {
+    "center": {
+     "label": "Titik Pengeluar"
+    },
+    "sides": {
+     "label": "Sisi Poligon"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "speed": {
+     "label": "Pengembangan"
+    },
+    "width": {
+     "label": "Lebar Mula"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "cloudsae": {
+   "name": "Clouds AE",
+   "description": "Awan fraktal terpesong domain dengan liputan, skala, kelajuan dan dua warna.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    }
+   }
+  },
+  "cellpattern": {
+   "name": "Cell Pattern",
+   "description": "Sel Voronoi dengan kawalan Bubbles-to-Cracks, skala, kontras dan evolusi.",
+   "params": {
+    "scale": {
+     "label": "Saiz"
+    },
+    "cracks": {
+     "label": "Retak"
+    },
+    "contrast": {
+     "label": "Kontras"
+    },
+    "evolution": {
+     "label": "Evolusi"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "unsharpmaskae": {
+   "name": "Unsharp Mask AE",
+   "description": "Menajamkan butiran halus dengan Amaun, Jejari dan Ambang yang melindungi kawasan rata.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sdeband": {
+   "name": "S_DeBand",
+   "description": "Melembutkan langkah pencahayaan sempit dalam kecerunan dan menambah pengadukan halus tanpa perincian calitan.",
+   "params": {
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "samples": {
+     "label": "Sampel"
+    },
+    "dither": {
+     "label": "Amaun Dither"
+    }
+   }
+  },
+  "shiftchannelsae": {
+   "name": "Shift Channels AE",
+   "description": "Mengambil setiap saluran keluaran daripada merah, hijau, biru, alfa, pencahayaan, satu atau sifar.",
+   "params": {
+    "red": {
+     "label": "Ambil Merah Dari",
+     "options": [
+      "Merah",
+      "Hijau",
+      "Biru",
+      "Alfa",
+      "Pencahayaan",
+      "Satu",
+      "Sifar"
+     ]
+    },
+    "green": {
+     "label": "Ambil Hijau Dari",
+     "options": [
+      "Merah",
+      "Hijau",
+      "Biru",
+      "Alfa",
+      "Pencahayaan",
+      "Satu",
+      "Sifar"
+     ]
+    },
+    "blue": {
+     "label": "Ambil Biru Dari",
+     "options": [
+      "Merah",
+      "Hijau",
+      "Biru",
+      "Alfa",
+      "Pencahayaan",
+      "Satu",
+      "Sifar"
+     ]
+    },
+    "alpha": {
+     "label": "Ambil Alpha Dari",
+     "options": [
+      "Merah",
+      "Hijau",
+      "Biru",
+      "Alfa",
+      "Pencahayaan",
+      "Satu",
+      "Sifar"
+     ]
+    }
+   }
+  },
+  "invertae": {
+   "name": "Invert AE",
+   "description": "Menyongsangkan RGB dan secara pilihan saluran alfa, dengan Amaun bercampur kembali kepada asal.",
+   "params": {
+    "amount": {
+     "label": "Campurkan dengan Asal"
+    },
+    "alpha": {
+     "label": "Songsangkan Alpha"
+    }
+   }
+  },
+  "alphalevels": {
+   "name": "Alpha Levels",
+   "description": "Memetakan semula saluran alfa dengan julat input, gamma dan julat output, menjadikan RGB tidak disentuh.",
+   "params": {
+    "inputBlack": {
+     "label": "Input Hitam"
+    },
+    "inputWhite": {
+     "label": "Input Putih"
+    },
+    "gamma": {
+     "label": "Gamma"
+    },
+    "outputBlack": {
+     "label": "Output Hitam"
+    },
+    "outputWhite": {
+     "label": "Keluaran Putih"
+    }
+   }
+  },
+  "channelblur": {
+   "name": "Channel Blur",
+   "description": "Mengaburkan merah, hijau, biru dan alfa secara bebas dengan empat jejari.",
+   "params": {
+    "red": {
+     "label": "Kekaburan Merah"
+    },
+    "green": {
+     "label": "Kekaburan Hijau"
+    },
+    "blue": {
+     "label": "Kekaburan Biru"
+    },
+    "alpha": {
+     "label": "Kekaburan Alpha"
+    }
+   }
+  },
+  "transformae": {
+   "name": "Transform AE",
+   "description": "Menggunakan transformasi timbunan kesan dengan sauh, kedudukan, skala, putaran dan kelegapan.",
+   "params": {
+    "anchor": {
+     "label": "Titik Sauh"
+    },
+    "position": {
+     "label": "Kedudukan"
+    },
+    "scale": {
+     "label": "Skala"
+    },
+    "rotation": {
+     "label": "Putaran"
+    },
+    "opacity": {
+     "label": "Kelegapan"
+    }
+   }
+  },
+  "autocontrastae": {
+   "name": "AutoContrast AE",
+   "description": "Regangkan bingkai ke arah julat penuh menggunakan julat kecerahan sampel, dengan Klip dan Jumlah.",
+   "params": {
+    "clip": {
+     "label": "Klip"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "zblurae": {
+   "name": "ZBlur AE",
+   "description": "Kabur kedalaman medan didorong oleh lapisan di bawah sebagai peta kedalaman, dengan satah fokus dan CoC.",
+   "params": {
+    "focal": {
+     "label": "Kedalaman Fokus"
+    },
+    "dof": {
+     "label": "Kedalaman Medan"
+    },
+    "maxBlur": {
+     "label": "Kabur Maks"
+    },
+    "invert": {
+     "label": "Kedalaman Songsang"
+    }
+   }
   }
  }
 }

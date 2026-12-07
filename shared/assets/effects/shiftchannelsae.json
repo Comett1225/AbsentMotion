@@ -1,0 +1,71 @@
+{
+ "id": "shiftchannelsae",
+ "name": "Shift Channels AE",
+ "category": "ae",
+ "group": "aecolor",
+ "since": "5.5.5",
+ "description": "Takes each output channel from red, green, blue, alpha, luminance, one or zero.",
+ "params": [
+  {
+   "id": "red",
+   "label": "Take Red From",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Red",
+    "Green",
+    "Blue",
+    "Alpha",
+    "Luminance",
+    "One",
+    "Zero"
+   ]
+  },
+  {
+   "id": "green",
+   "label": "Take Green From",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    "Red",
+    "Green",
+    "Blue",
+    "Alpha",
+    "Luminance",
+    "One",
+    "Zero"
+   ]
+  },
+  {
+   "id": "blue",
+   "label": "Take Blue From",
+   "type": "choice",
+   "default": 2,
+   "options": [
+    "Red",
+    "Green",
+    "Blue",
+    "Alpha",
+    "Luminance",
+    "One",
+    "Zero"
+   ]
+  },
+  {
+   "id": "alpha",
+   "label": "Take Alpha From",
+   "type": "choice",
+   "default": 3,
+   "options": [
+    "Red",
+    "Green",
+    "Blue",
+    "Alpha",
+    "Luminance",
+    "One",
+    "Zero"
+   ]
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float red;\nuniform float green;\nuniform float blue;\nuniform float alpha;\nfloat pick(float4 c, float ch) {\n    if (ch < 0.5) return c.r;\n    if (ch < 1.5) return c.g;\n    if (ch < 2.5) return c.b;\n    if (ch < 3.5) return c.a;\n    if (ch < 4.5) return dot(c.rgb, float3(0.2126, 0.7152, 0.0722));\n    if (ch < 5.5) return 1.0;\n    return 0.0;\n}\nhalf4 main(float2 coord) {\n    float4 c = float4(image.eval(coord));\n    float3 rgb = float3(pick(c, red), pick(c, green), pick(c, blue)) * pick(c, alpha);\n    return half4(half3(clamp(rgb, 0.0, 1.0)), half(pick(c, alpha)));\n}\n"
+}

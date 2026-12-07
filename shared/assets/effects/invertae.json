@@ -1,0 +1,27 @@
+{
+ "id": "invertae",
+ "name": "Invert AE",
+ "category": "ae",
+ "group": "aecolor",
+ "since": "5.5.5",
+ "description": "Inverts RGB and optionally the alpha channel, with Amount blending back to the original.",
+ "params": [
+  {
+   "id": "amount",
+   "label": "Blend with Original",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "alpha",
+   "label": "Invert Alpha",
+   "type": "switch",
+   "default": 0
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float amount;\nuniform float alpha;\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float3 rgb = mix(float3(src.rgb), 1.0 - float3(src.rgb), clamp(amount, 0.0, 1.0));\n    float a = alpha > 0.5 ? mix(float(src.a), 1.0 - float(src.a), amount) : float(src.a);\n    return half4(half3(clamp(rgb, 0.0, 1.0)), half(a));\n}\n"
+}

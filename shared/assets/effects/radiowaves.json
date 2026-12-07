@@ -1,0 +1,62 @@
+{
+ "id": "radiowaves",
+ "name": "Radio Waves",
+ "category": "ae",
+ "group": "aenoise",
+ "since": "5.5.5",
+ "description": "Analytic concentric polygon waves that expand from a point, with sides, frequency, width and colour.",
+ "params": [
+  {
+   "id": "center",
+   "label": "Producer Point",
+   "type": "point",
+   "default": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": "sides",
+   "label": "Polygon Sides",
+   "type": "float",
+   "default": 32,
+   "min": 3,
+   "max": 64,
+   "step": 1
+  },
+  {
+   "id": "frequency",
+   "label": "Frequency",
+   "type": "float",
+   "default": 2,
+   "min": 0.1,
+   "max": 20,
+   "step": 0.1
+  },
+  {
+   "id": "speed",
+   "label": "Expansion",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 8,
+   "step": 0.01
+  },
+  {
+   "id": "width",
+   "label": "Start Width",
+   "type": "float",
+   "default": 0.04,
+   "min": 0.001,
+   "max": 0.3,
+   "step": 0.001
+  },
+  {
+   "id": "color",
+   "label": "Color",
+   "type": "color",
+   "default": "#ff8fd8ff"
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float2 center;\nuniform float sides;\nuniform float frequency;\nuniform float speed;\nuniform float width;\nlayout(color) uniform half4 color;\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float2 q = (coord - screen.xy) / max(screen.zw, float2(1.0)) - center;\n    float r = length(q);\n    float phi = atan(q.y, q.x);\n    float n = max(sides, 3.0);\n    float sector = 6.2831853 / n;\n    float poly = cos(3.1415926 / n) / max(cos(mod(phi, sector) - sector * 0.5), 0.001) * r;\n    float phase = poly * frequency - time * speed * frequency;\n    float ring = abs(fract(phase) - 0.5) * 2.0;\n    float line = 1.0 - smoothstep(0.35, 0.65, ring + width);\n    float fade = 1.0 - smoothstep(0.35, 0.9, r);\n    float a = line * fade;\n    float3 rgb = float3(src.rgb) + float3(color.rgb) * float(color.a) * a;\n    return half4(half3(clamp(rgb, 0.0, 1.0)), min(1.0, float(src.a) + a));\n}\n"
+}

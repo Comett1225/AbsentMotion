@@ -1,0 +1,45 @@
+{
+ "id": "zblurae",
+ "name": "ZBlur AE",
+ "category": "ae",
+ "group": "aeblur",
+ "since": "5.5.5",
+ "description": "Depth-of-field blur driven by the layer below as a depth map, with focal plane and CoC.",
+ "params": [
+  {
+   "id": "focal",
+   "label": "Focal Depth",
+   "type": "float",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "dof",
+   "label": "Depth of Field",
+   "type": "float",
+   "default": 0.1,
+   "min": 0.001,
+   "max": 0.5,
+   "step": 0.001
+  },
+  {
+   "id": "maxBlur",
+   "label": "Max Blur",
+   "type": "float",
+   "default": 24,
+   "min": 0,
+   "max": 100,
+   "step": 0.1,
+   "unit": "px"
+  },
+  {
+   "id": "invert",
+   "label": "Invert Depth",
+   "type": "switch",
+   "default": 0
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform shader below;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float focal;\nuniform float dof;\nuniform float maxBlur;\nuniform float invert;\nfloat depthAt(float2 p) {\n    half4 d = below.eval(p);\n    float a = max(float(d.a), 0.0001);\n    float l = dot(float3(d.rgb) / a, float3(0.2126, 0.7152, 0.0722));\n    return invert > 0.5 ? 1.0 - l : l;\n}\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float2 lo = screen.xy + 0.5;\n    float2 hi = screen.xy + screen.zw - 0.5;\n    float depth = depthAt(coord);\n    float coc = clamp(abs(depth - focal) / max(dof, 0.001), 0.0, 1.0) * maxBlur;\n    float4 sum = float4(src);\n    float weight = 1.0;\n    for (int i = 0; i < 12; i++) {\n        float a = float(i) * 2.3999632;\n        float k = sqrt((float(i) + 1.0) / 12.0);\n        float2 p = coord + float2(cos(a), sin(a)) * coc * k;\n        half4 s = image.eval(clamp(p, lo, hi));\n        float w = 1.0 - clamp(abs(depthAt(p) - depth) * 4.0, 0.0, 1.0);\n        sum += float4(s) * w;\n        weight += w;\n    }\n    return half4(sum / weight);\n}\n"
+}

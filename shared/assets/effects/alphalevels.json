@@ -1,0 +1,56 @@
+{
+ "id": "alphalevels",
+ "name": "Alpha Levels",
+ "category": "ae",
+ "group": "aekey",
+ "since": "5.5.5",
+ "description": "Remaps the alpha channel with input range, gamma and output range, leaving RGB untouched.",
+ "params": [
+  {
+   "id": "inputBlack",
+   "label": "Input Black",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "inputWhite",
+   "label": "Input White",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "gamma",
+   "label": "Gamma",
+   "type": "float",
+   "default": 1,
+   "min": 0.1,
+   "max": 4,
+   "step": 0.01
+  },
+  {
+   "id": "outputBlack",
+   "label": "Output Black",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "outputWhite",
+   "label": "Output White",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float inputBlack;\nuniform float inputWhite;\nuniform float gamma;\nuniform float outputBlack;\nuniform float outputWhite;\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float lo = clamp(inputBlack, 0.0, 0.999);\n    float hi = max(clamp(inputWhite, lo + 0.001, 1.0), lo + 0.001);\n    float a = clamp((float(src.a) - lo) / (hi - lo), 0.0, 1.0);\n    a = pow(a, 1.0 / max(gamma, 0.001));\n    a = outputBlack + a * (outputWhite - outputBlack);\n    return half4(src.rgb, half(clamp(a, 0.0, 1.0)));\n}\n"
+}

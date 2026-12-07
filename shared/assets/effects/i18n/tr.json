@@ -11902,6 +11902,261 @@
      "label": "Döndürme"
     }
    }
+  },
+  "radiowaves": {
+   "name": "Radio Waves",
+   "description": "Bir noktadan itibaren kenarları, frekansı, genişliği ve rengiyle genişleyen analitik eşmerkezli çokgen dalgalar.",
+   "params": {
+    "center": {
+     "label": "Yapımcı Noktası"
+    },
+    "sides": {
+     "label": "Çokgen Kenarlar"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "speed": {
+     "label": "Genişletme"
+    },
+    "width": {
+     "label": "Başlangıç ​​Genişliği"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "cloudsae": {
+   "name": "Clouds AE",
+   "description": "Kapsama alanı, ölçek, hız ve iki renge sahip etki alanı çarpık fraktal bulutlar.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    }
+   }
+  },
+  "cellpattern": {
+   "name": "Cell Pattern",
+   "description": "Kabarcıklardan Çatlaklara kontrol, ölçek, kontrast ve evrime sahip Voronoi hücreleri.",
+   "params": {
+    "scale": {
+     "label": "Boyut"
+    },
+    "cracks": {
+     "label": "Çatlaklar"
+    },
+    "contrast": {
+     "label": "Kontrast"
+    },
+    "evolution": {
+     "label": "Evrim"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "unsharpmaskae": {
+   "name": "Unsharp Mask AE",
+   "description": "Düz alanları koruyan Miktar, Yarıçap ve Eşik ile ince ayrıntıları keskinleştirir.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "threshold": {
+     "label": "Eşik"
+    }
+   }
+  },
+  "sdeband": {
+   "name": "S_DeBand",
+   "description": "Degradelerdeki dar parlaklık adımlarını yumuşatır ve ayrıntıları bozmadan ince renk taklidi ekler.",
+   "params": {
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "samples": {
+     "label": "Örnekler"
+    },
+    "dither": {
+     "label": "Titreşim Miktarı"
+    }
+   }
+  },
+  "shiftchannelsae": {
+   "name": "Shift Channels AE",
+   "description": "Her çıkış kanalını kırmızı, yeşil, mavi, alfa, parlaklık, bir veya sıfırdan alır.",
+   "params": {
+    "red": {
+     "label": "Kırmızıyı Al",
+     "options": [
+      "Kırmızı",
+      "Yeşil",
+      "Mavi",
+      "Alfa",
+      "Parlaklık",
+      "Bir",
+      "Sıfır"
+     ]
+    },
+    "green": {
+     "label": "Yeşili Al",
+     "options": [
+      "Kırmızı",
+      "Yeşil",
+      "Mavi",
+      "Alfa",
+      "Parlaklık",
+      "Bir",
+      "Sıfır"
+     ]
+    },
+    "blue": {
+     "label": "Maviyi Al",
+     "options": [
+      "Kırmızı",
+      "Yeşil",
+      "Mavi",
+      "Alfa",
+      "Parlaklık",
+      "Bir",
+      "Sıfır"
+     ]
+    },
+    "alpha": {
+     "label": "Alfa'yı Şuradan Alın:",
+     "options": [
+      "Kırmızı",
+      "Yeşil",
+      "Mavi",
+      "Alfa",
+      "Parlaklık",
+      "Bir",
+      "Sıfır"
+     ]
+    }
+   }
+  },
+  "invertae": {
+   "name": "Invert AE",
+   "description": "Miktarın orijinale geri karıştırılmasıyla RGB'yi ve isteğe bağlı olarak alfa kanalını tersine çevirir.",
+   "params": {
+    "amount": {
+     "label": "Orijinalle Karışım"
+    },
+    "alpha": {
+     "label": "Alfayı Ters Çevir"
+    }
+   }
+  },
+  "alphalevels": {
+   "name": "Alpha Levels",
+   "description": "Alfa kanalını giriş aralığı, gama ve çıkış aralığıyla yeniden eşler ve RGB'ye dokunmaz.",
+   "params": {
+    "inputBlack": {
+     "label": "Siyah Giriş"
+    },
+    "inputWhite": {
+     "label": "Beyaz Giriş"
+    },
+    "gamma": {
+     "label": "Gama"
+    },
+    "outputBlack": {
+     "label": "Çıkış Siyah"
+    },
+    "outputWhite": {
+     "label": "Çıkış Beyaz"
+    }
+   }
+  },
+  "channelblur": {
+   "name": "Channel Blur",
+   "description": "Dört yarıçapla kırmızı, yeşil, mavi ve alfayı bağımsız olarak bulanıklaştırır.",
+   "params": {
+    "red": {
+     "label": "Kırmızı Bulanıklık"
+    },
+    "green": {
+     "label": "Yeşil Bulanıklık"
+    },
+    "blue": {
+     "label": "Mavi Bulanıklık"
+    },
+    "alpha": {
+     "label": "Alfa Bulanıklığı"
+    }
+   }
+  },
+  "transformae": {
+   "name": "Transform AE",
+   "description": "Bağlantı, konum, ölçek, döndürme ve opaklığa sahip bir efekt yığını dönüşümü uygular.",
+   "params": {
+    "anchor": {
+     "label": "Bağlantı Noktası"
+    },
+    "position": {
+     "label": "Pozisyon"
+    },
+    "scale": {
+     "label": "Ölçek"
+    },
+    "rotation": {
+     "label": "Döndürme"
+    },
+    "opacity": {
+     "label": "Opaklık"
+    }
+   }
+  },
+  "autocontrastae": {
+   "name": "AutoContrast AE",
+   "description": "Klip ve Miktar ile örneklenmiş bir parlaklık aralığını kullanarak çerçeveyi tam aralığa doğru uzatır.",
+   "params": {
+    "clip": {
+     "label": "Klip"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "zblurae": {
+   "name": "ZBlur AE",
+   "description": "Odak düzlemi ve CoC ile derinlik haritası olarak aşağıdaki katman tarafından yönlendirilen alan derinliği bulanıklığı.",
+   "params": {
+    "focal": {
+     "label": "Odak Derinliği"
+    },
+    "dof": {
+     "label": "Alan Derinliği"
+    },
+    "maxBlur": {
+     "label": "Maksimum Bulanıklaştırma"
+    },
+    "invert": {
+     "label": "Derinliği Ters Çevir"
+    }
+   }
   }
  }
 }

@@ -11902,6 +11902,261 @@
      "label": "Xoay"
     }
    }
+  },
+  "radiowaves": {
+   "name": "Radio Waves",
+   "description": "Phân tích các sóng đa giác đồng tâm mở rộng từ một điểm, có các cạnh, tần số, chiều rộng và màu sắc.",
+   "params": {
+    "center": {
+     "label": "Điểm sản xuất"
+    },
+    "sides": {
+     "label": "Các cạnh đa giác"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "speed": {
+     "label": "Mở rộng"
+    },
+    "width": {
+     "label": "Chiều rộng bắt đầu"
+    },
+    "color": {
+     "label": "Màu sắc"
+    }
+   }
+  },
+  "cloudsae": {
+   "name": "Clouds AE",
+   "description": "Các đám mây fractal bị biến dạng theo miền với phạm vi bao phủ, quy mô, tốc độ và hai màu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    }
+   }
+  },
+  "cellpattern": {
+   "name": "Cell Pattern",
+   "description": "Các tế bào Voronoi với khả năng kiểm soát, tỷ lệ, độ tương phản và tiến hóa từ bong bóng đến vết nứt.",
+   "params": {
+    "scale": {
+     "label": "Kích thước"
+    },
+    "cracks": {
+     "label": "Vết nứt"
+    },
+    "contrast": {
+     "label": "Tương phản"
+    },
+    "evolution": {
+     "label": "Sự tiến hóa"
+    },
+    "color": {
+     "label": "Màu sắc"
+    }
+   }
+  },
+  "unsharpmaskae": {
+   "name": "Unsharp Mask AE",
+   "description": "Làm sắc nét các chi tiết đẹp với Số lượng, Bán kính và Ngưỡng bảo vệ các khu vực bằng phẳng.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    }
+   }
+  },
+  "sdeband": {
+   "name": "S_DeBand",
+   "description": "Làm mềm các bước độ sáng hẹp trong độ dốc và thêm phối màu tinh tế mà không làm nhòe chi tiết.",
+   "params": {
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "samples": {
+     "label": "Mẫu"
+    },
+    "dither": {
+     "label": "Số tiền hòa sắc"
+    }
+   }
+  },
+  "shiftchannelsae": {
+   "name": "Shift Channels AE",
+   "description": "Lấy từng kênh đầu ra từ màu đỏ, xanh lục, xanh lam, alpha, độ chói, một hoặc không.",
+   "params": {
+    "red": {
+     "label": "Lấy màu đỏ từ",
+     "options": [
+      "Đỏ",
+      "Xanh",
+      "Màu xanh",
+      "Alpha",
+      "Độ sáng",
+      "Một",
+      "số không"
+     ]
+    },
+    "green": {
+     "label": "Lấy màu xanh từ",
+     "options": [
+      "Đỏ",
+      "Xanh",
+      "Màu xanh",
+      "Alpha",
+      "Độ sáng",
+      "Một",
+      "số không"
+     ]
+    },
+    "blue": {
+     "label": "Lấy màu xanh từ",
+     "options": [
+      "Đỏ",
+      "Xanh",
+      "Màu xanh",
+      "Alpha",
+      "Độ sáng",
+      "Một",
+      "số không"
+     ]
+    },
+    "alpha": {
+     "label": "Lấy Alpha Từ",
+     "options": [
+      "Đỏ",
+      "Xanh",
+      "Màu xanh",
+      "Alpha",
+      "Độ sáng",
+      "Một",
+      "số không"
+     ]
+    }
+   }
+  },
+  "invertae": {
+   "name": "Invert AE",
+   "description": "Đảo ngược RGB và kênh alpha tùy chọn, với Số lượng hòa trộn trở lại bản gốc.",
+   "params": {
+    "amount": {
+     "label": "Pha trộn với bản gốc"
+    },
+    "alpha": {
+     "label": "Đảo ngược Alpha"
+    }
+   }
+  },
+  "alphalevels": {
+   "name": "Alpha Levels",
+   "description": "Ánh xạ lại kênh alpha với phạm vi đầu vào, gamma và phạm vi đầu ra, không chạm đến RGB.",
+   "params": {
+    "inputBlack": {
+     "label": "Đầu vào màu đen"
+    },
+    "inputWhite": {
+     "label": "Đầu vào Trắng"
+    },
+    "gamma": {
+     "label": "Gamma"
+    },
+    "outputBlack": {
+     "label": "Đầu ra màu đen"
+    },
+    "outputWhite": {
+     "label": "Đầu ra màu trắng"
+    }
+   }
+  },
+  "channelblur": {
+   "name": "Channel Blur",
+   "description": "Làm mờ màu đỏ, xanh lá cây, xanh dương và alpha một cách độc lập với bốn bán kính.",
+   "params": {
+    "red": {
+     "label": "Màu đỏ mờ"
+    },
+    "green": {
+     "label": "Màu Xanh Lá Cây Mờ"
+    },
+    "blue": {
+     "label": "Màu xanh mờ"
+    },
+    "alpha": {
+     "label": "Độ mờ Alpha"
+    }
+   }
+  },
+  "transformae": {
+   "name": "Transform AE",
+   "description": "Áp dụng một biến đổi ngăn xếp hiệu ứng với neo, vị trí, tỷ lệ, xoay và độ mờ.",
+   "params": {
+    "anchor": {
+     "label": "Điểm neo"
+    },
+    "position": {
+     "label": "Vị trí"
+    },
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "rotation": {
+     "label": "Xoay"
+    },
+    "opacity": {
+     "label": "Độ mờ"
+    }
+   }
+  },
+  "autocontrastae": {
+   "name": "AutoContrast AE",
+   "description": "Kéo dài khung hình về toàn phạm vi bằng cách sử dụng phạm vi độ chói được lấy mẫu, với Clip và Số lượng.",
+   "params": {
+    "clip": {
+     "label": "Clip"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "zblurae": {
+   "name": "ZBlur AE",
+   "description": "Độ mờ độ sâu trường được điều khiển bởi lớp bên dưới dưới dạng bản đồ độ sâu, với mặt phẳng tiêu điểm và CoC.",
+   "params": {
+    "focal": {
+     "label": "Độ sâu tiêu cự"
+    },
+    "dof": {
+     "label": "Độ sâu trường ảnh"
+    },
+    "maxBlur": {
+     "label": "Độ mờ tối đa"
+    },
+    "invert": {
+     "label": "Đảo ngược độ sâu"
+    }
+   }
   }
  }
 }

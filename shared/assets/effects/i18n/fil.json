@@ -11902,6 +11902,261 @@
      "label": "Pag-ikot"
     }
    }
+  },
+  "radiowaves": {
+   "name": "Radio Waves",
+   "description": "Analytic concentric polygon waves na lumalawak mula sa isang punto, na may mga gilid, dalas, lapad at kulay.",
+   "params": {
+    "center": {
+     "label": "Punto ng Producer"
+    },
+    "sides": {
+     "label": "Mga Gilid ng Polygon"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "speed": {
+     "label": "Pagpapalawak"
+    },
+    "width": {
+     "label": "Simula Lapad"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "cloudsae": {
+   "name": "Clouds AE",
+   "description": "Mga fractal cloud na naka-domain na may saklaw, sukat, bilis at dalawang kulay.",
+   "params": {
+    "scale": {
+     "label": "Sukat"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    }
+   }
+  },
+  "cellpattern": {
+   "name": "Cell Pattern",
+   "description": "Ang mga cell ng Voronoi na may kontrol, sukat, kaibahan at ebolusyon ng Bubbles-to-Cracks.",
+   "params": {
+    "scale": {
+     "label": "Sukat"
+    },
+    "cracks": {
+     "label": "Mga bitak"
+    },
+    "contrast": {
+     "label": "Contrast"
+    },
+    "evolution": {
+     "label": "Ebolusyon"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "unsharpmaskae": {
+   "name": "Unsharp Mask AE",
+   "description": "Pinatalas ang pinong detalye gamit ang Halaga, Radius at Threshold na nagpoprotekta sa mga patag na lugar.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "threshold": {
+     "label": "Threshold"
+    }
+   }
+  },
+  "sdeband": {
+   "name": "S_DeBand",
+   "description": "Pinapalambot ang makitid na luminance na mga hakbang sa mga gradient at nagdaragdag ng pinong dithering nang walang smearing na detalye.",
+   "params": {
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "samples": {
+     "label": "Mga sample"
+    },
+    "dither": {
+     "label": "Halaga ng Dither"
+    }
+   }
+  },
+  "shiftchannelsae": {
+   "name": "Shift Channels AE",
+   "description": "Kinukuha ang bawat channel ng output mula sa pula, berde, asul, alpha, luminance, isa o zero.",
+   "params": {
+    "red": {
+     "label": "Kunin ang Red Mula sa",
+     "options": [
+      "Pula",
+      "Berde",
+      "Asul",
+      "Alpha",
+      "Luminance",
+      "Isa",
+      "Zero"
+     ]
+    },
+    "green": {
+     "label": "Kunin ang Green Mula sa",
+     "options": [
+      "Pula",
+      "Berde",
+      "Asul",
+      "Alpha",
+      "Luminance",
+      "Isa",
+      "Zero"
+     ]
+    },
+    "blue": {
+     "label": "Kunin ang Asul Mula sa",
+     "options": [
+      "Pula",
+      "Berde",
+      "Asul",
+      "Alpha",
+      "Luminance",
+      "Isa",
+      "Zero"
+     ]
+    },
+    "alpha": {
+     "label": "Kunin ang Alpha Mula sa",
+     "options": [
+      "Pula",
+      "Berde",
+      "Asul",
+      "Alpha",
+      "Luminance",
+      "Isa",
+      "Zero"
+     ]
+    }
+   }
+  },
+  "invertae": {
+   "name": "Invert AE",
+   "description": "Binabaligtad ang RGB at opsyonal ang alpha channel, na may Halaga na ibinabalik sa orihinal.",
+   "params": {
+    "amount": {
+     "label": "Ihalo sa Orihinal"
+    },
+    "alpha": {
+     "label": "Baligtarin ang Alpha"
+    }
+   }
+  },
+  "alphalevels": {
+   "name": "Alpha Levels",
+   "description": "Remaps ang alpha channel na may input range, gamma at output range, iniiwan RGB hindi nagalaw.",
+   "params": {
+    "inputBlack": {
+     "label": "Input Black"
+    },
+    "inputWhite": {
+     "label": "Input na Puti"
+    },
+    "gamma": {
+     "label": "Gamma"
+    },
+    "outputBlack": {
+     "label": "Output Black"
+    },
+    "outputWhite": {
+     "label": "Output White"
+    }
+   }
+  },
+  "channelblur": {
+   "name": "Channel Blur",
+   "description": "Independiyenteng i-blurs ang pula, berde, asul at alpha na may apat na radii.",
+   "params": {
+    "red": {
+     "label": "Red Blurriness"
+    },
+    "green": {
+     "label": "Green Blurriness"
+    },
+    "blue": {
+     "label": "Blue Blurriness"
+    },
+    "alpha": {
+     "label": "Alpha Blurriness"
+    }
+   }
+  },
+  "transformae": {
+   "name": "Transform AE",
+   "description": "Naglalapat ng effect-stack transform na may anchor, posisyon, sukat, pag-ikot at opacity.",
+   "params": {
+    "anchor": {
+     "label": "Anchor Point"
+    },
+    "position": {
+     "label": "Posisyon"
+    },
+    "scale": {
+     "label": "Sukat"
+    },
+    "rotation": {
+     "label": "Pag-ikot"
+    },
+    "opacity": {
+     "label": "Opacity"
+    }
+   }
+  },
+  "autocontrastae": {
+   "name": "AutoContrast AE",
+   "description": "Iniuunat ang frame patungo sa buong saklaw gamit ang naka-sample na hanay ng luminance, na may Clip at Halaga.",
+   "params": {
+    "clip": {
+     "label": "Clip"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "zblurae": {
+   "name": "ZBlur AE",
+   "description": "Depth-of-field blur na hinimok ng layer sa ibaba bilang depth map, na may focal plane at CoC.",
+   "params": {
+    "focal": {
+     "label": "Focal Depth"
+    },
+    "dof": {
+     "label": "Lalim ng Patlang"
+    },
+    "maxBlur": {
+     "label": "Max Blur"
+    },
+    "invert": {
+     "label": "Baliktarin ang Lalim"
+    }
+   }
   }
  }
 }

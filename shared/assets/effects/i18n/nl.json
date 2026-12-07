@@ -11902,6 +11902,261 @@
      "label": "Rotatie"
     }
    }
+  },
+  "radiowaves": {
+   "name": "Radio Waves",
+   "description": "Analytische concentrische polygoongolven die vanuit een punt uitzetten, met zijden, frequentie, breedte en kleur.",
+   "params": {
+    "center": {
+     "label": "Producentpunt"
+    },
+    "sides": {
+     "label": "Veelhoekzijden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "speed": {
+     "label": "Uitbreiding"
+    },
+    "width": {
+     "label": "Beginbreedte"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "cloudsae": {
+   "name": "Clouds AE",
+   "description": "Domein-vervormde fractal wolken met dekking, schaal, snelheid en twee kleuren.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    }
+   }
+  },
+  "cellpattern": {
+   "name": "Cell Pattern",
+   "description": "Voronoi-cellen met een Bubbles-to-Cracks-controle, schaal, contrast en evolutie.",
+   "params": {
+    "scale": {
+     "label": "Grootte"
+    },
+    "cracks": {
+     "label": "Scheuren"
+    },
+    "contrast": {
+     "label": "Contrast"
+    },
+    "evolution": {
+     "label": "Evolutie"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "unsharpmaskae": {
+   "name": "Unsharp Mask AE",
+   "description": "Verscherpt fijne details met Hoeveelheid, Straal en een Drempel die vlakke gebieden beschermt.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "threshold": {
+     "label": "Drempel"
+    }
+   }
+  },
+  "sdeband": {
+   "name": "S_DeBand",
+   "description": "Verzacht smalle luminantiestappen in gradiënten en voegt fijne dithering toe zonder details uit te smeren.",
+   "params": {
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "samples": {
+     "label": "Monsters"
+    },
+    "dither": {
+     "label": "Ditherbedrag"
+    }
+   }
+  },
+  "shiftchannelsae": {
+   "name": "Shift Channels AE",
+   "description": "Neemt elk uitgangskanaal van rood, groen, blauw, alfa, luminantie, één of nul.",
+   "params": {
+    "red": {
+     "label": "Neem rood van",
+     "options": [
+      "Rood",
+      "Groen",
+      "Blauw",
+      "Alfa",
+      "Luminantie",
+      "Eén",
+      "Nul"
+     ]
+    },
+    "green": {
+     "label": "Neem groen van",
+     "options": [
+      "Rood",
+      "Groen",
+      "Blauw",
+      "Alfa",
+      "Luminantie",
+      "Eén",
+      "Nul"
+     ]
+    },
+    "blue": {
+     "label": "Neem blauw van",
+     "options": [
+      "Rood",
+      "Groen",
+      "Blauw",
+      "Alfa",
+      "Luminantie",
+      "Eén",
+      "Nul"
+     ]
+    },
+    "alpha": {
+     "label": "Neem Alfa uit",
+     "options": [
+      "Rood",
+      "Groen",
+      "Blauw",
+      "Alfa",
+      "Luminantie",
+      "Eén",
+      "Nul"
+     ]
+    }
+   }
+  },
+  "invertae": {
+   "name": "Invert AE",
+   "description": "Keert RGB en optioneel het alfakanaal om, waarbij Hoeveelheid terugkeert naar het origineel.",
+   "params": {
+    "amount": {
+     "label": "Mengen met Origineel"
+    },
+    "alpha": {
+     "label": "Alfa omkeren"
+    }
+   }
+  },
+  "alphalevels": {
+   "name": "Alpha Levels",
+   "description": "Wijst het alfakanaal opnieuw toe met ingangsbereik, gamma en uitgangsbereik, waardoor RGB onaangetast blijft.",
+   "params": {
+    "inputBlack": {
+     "label": "Invoer Zwart"
+    },
+    "inputWhite": {
+     "label": "Invoer Wit"
+    },
+    "gamma": {
+     "label": "Gamma"
+    },
+    "outputBlack": {
+     "label": "Uitvoer Zwart"
+    },
+    "outputWhite": {
+     "label": "Uitvoer Wit"
+    }
+   }
+  },
+  "channelblur": {
+   "name": "Channel Blur",
+   "description": "Vervaagt rood, groen, blauw en alfa onafhankelijk met vier stralen.",
+   "params": {
+    "red": {
+     "label": "Rode onscherpte"
+    },
+    "green": {
+     "label": "Groene wazigheid"
+    },
+    "blue": {
+     "label": "Blauwe onscherpte"
+    },
+    "alpha": {
+     "label": "Alfa-onscherpte"
+    }
+   }
+  },
+  "transformae": {
+   "name": "Transform AE",
+   "description": "Past een effect-stack-transformatie toe met anker, positie, schaal, rotatie en dekking.",
+   "params": {
+    "anchor": {
+     "label": "Ankerpunt"
+    },
+    "position": {
+     "label": "Positie"
+    },
+    "scale": {
+     "label": "Schaal"
+    },
+    "rotation": {
+     "label": "Rotatie"
+    },
+    "opacity": {
+     "label": "Dekking"
+    }
+   }
+  },
+  "autocontrastae": {
+   "name": "AutoContrast AE",
+   "description": "Rekt het frame uit naar het volledige bereik met behulp van een bemonsterd luminantiebereik, met Clip en Hoeveelheid.",
+   "params": {
+    "clip": {
+     "label": "Knippen"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "zblurae": {
+   "name": "ZBlur AE",
+   "description": "Scherptedieptevervaging, aangestuurd door de onderliggende laag als dieptekaart, met brandpuntsvlak en CoC.",
+   "params": {
+    "focal": {
+     "label": "Brandpuntsdiepte"
+    },
+    "dof": {
+     "label": "Scherptediepte"
+    },
+    "maxBlur": {
+     "label": "Maximale vervaging"
+    },
+    "invert": {
+     "label": "Diepte omkeren"
+    }
+   }
   }
  }
 }

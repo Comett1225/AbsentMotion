@@ -11902,6 +11902,261 @@
      "label": "Drehung"
     }
    }
+  },
+  "radiowaves": {
+   "name": "Radio Waves",
+   "description": "Analytische konzentrische Polygonwellen, die sich von einem Punkt aus ausdehnen, mit Seiten, Frequenz, Breite und Farbe.",
+   "params": {
+    "center": {
+     "label": "Produzentenpunkt"
+    },
+    "sides": {
+     "label": "Polygonseiten"
+    },
+    "frequency": {
+     "label": "Häufigkeit"
+    },
+    "speed": {
+     "label": "Erweiterung"
+    },
+    "width": {
+     "label": "Startbreite"
+    },
+    "color": {
+     "label": "Farbe"
+    }
+   }
+  },
+  "cloudsae": {
+   "name": "Clouds AE",
+   "description": "Domänenverzerrte fraktale Wolken mit Abdeckung, Maßstab, Geschwindigkeit und zwei Farben.",
+   "params": {
+    "scale": {
+     "label": "Maßstab"
+    },
+    "coverage": {
+     "label": "Abdeckung"
+    },
+    "speed": {
+     "label": "Geschwindigkeit"
+    },
+    "color1": {
+     "label": "Farbe 1"
+    },
+    "color2": {
+     "label": "Farbe 2"
+    }
+   }
+  },
+  "cellpattern": {
+   "name": "Cell Pattern",
+   "description": "Voronoi-Zellen mit Blasen-zu-Risse-Kontrolle, Skalierung, Kontrast und Entwicklung.",
+   "params": {
+    "scale": {
+     "label": "Größe"
+    },
+    "cracks": {
+     "label": "Risse"
+    },
+    "contrast": {
+     "label": "Kontrast"
+    },
+    "evolution": {
+     "label": "Entwicklung"
+    },
+    "color": {
+     "label": "Farbe"
+    }
+   }
+  },
+  "unsharpmaskae": {
+   "name": "Unsharp Mask AE",
+   "description": "Schärft feine Details mit Menge, Radius und einem Schwellenwert, der flache Bereiche schützt.",
+   "params": {
+    "amount": {
+     "label": "Betrag"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "threshold": {
+     "label": "Schwelle"
+    }
+   }
+  },
+  "sdeband": {
+   "name": "S_DeBand",
+   "description": "Mildert schmale Luminanzstufen in Farbverläufen und fügt feines Dithering hinzu, ohne Details zu verwischen.",
+   "params": {
+    "threshold": {
+     "label": "Schwelle"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "samples": {
+     "label": "Proben"
+    },
+    "dither": {
+     "label": "Dither-Betrag"
+    }
+   }
+  },
+  "shiftchannelsae": {
+   "name": "Shift Channels AE",
+   "description": "Nimmt jeden Ausgabekanal von Rot, Grün, Blau, Alpha, Luminanz, Eins oder Null an.",
+   "params": {
+    "red": {
+     "label": "Nimm Rot von",
+     "options": [
+      "Rot",
+      "Grün",
+      "Blau",
+      "Alpha",
+      "Leuchtdichte",
+      "Eins",
+      "Null"
+     ]
+    },
+    "green": {
+     "label": "Nehmen Sie Grün von",
+     "options": [
+      "Rot",
+      "Grün",
+      "Blau",
+      "Alpha",
+      "Leuchtdichte",
+      "Eins",
+      "Null"
+     ]
+    },
+    "blue": {
+     "label": "Nimm Blau von",
+     "options": [
+      "Rot",
+      "Grün",
+      "Blau",
+      "Alpha",
+      "Leuchtdichte",
+      "Eins",
+      "Null"
+     ]
+    },
+    "alpha": {
+     "label": "Nimm Alpha von",
+     "options": [
+      "Rot",
+      "Grün",
+      "Blau",
+      "Alpha",
+      "Leuchtdichte",
+      "Eins",
+      "Null"
+     ]
+    }
+   }
+  },
+  "invertae": {
+   "name": "Invert AE",
+   "description": "Invertiert RGB und optional den Alphakanal, wobei der Betrag wieder auf das Original übergeht.",
+   "params": {
+    "amount": {
+     "label": "Mit Original"
+    },
+    "alpha": {
+     "label": "vermischen Alpha umkehren"
+    }
+   }
+  },
+  "alphalevels": {
+   "name": "Alpha Levels",
+   "description": "Ordnet den Alphakanal mit Eingabebereich, Gamma und Ausgabebereich neu zu, wobei RGB unberührt bleibt.",
+   "params": {
+    "inputBlack": {
+     "label": "Eingabe Schwarz"
+    },
+    "inputWhite": {
+     "label": "Eingabe Weiß"
+    },
+    "gamma": {
+     "label": "Gamma"
+    },
+    "outputBlack": {
+     "label": "Ausgabe Schwarz"
+    },
+    "outputWhite": {
+     "label": "Ausgabe Weiß"
+    }
+   }
+  },
+  "channelblur": {
+   "name": "Channel Blur",
+   "description": "Verwischt Rot, Grün, Blau und Alpha unabhängig voneinander mit vier Radien.",
+   "params": {
+    "red": {
+     "label": "Rote Unschärfe"
+    },
+    "green": {
+     "label": "Grüne Unschärfe"
+    },
+    "blue": {
+     "label": "Blaue Unschärfe"
+    },
+    "alpha": {
+     "label": "Alpha-Unschärfe"
+    }
+   }
+  },
+  "transformae": {
+   "name": "Transform AE",
+   "description": "Wendet eine Effektstapeltransformation mit Anker, Position, Skalierung, Drehung und Deckkraft an.",
+   "params": {
+    "anchor": {
+     "label": "Ankerpunkt"
+    },
+    "position": {
+     "label": "Position"
+    },
+    "scale": {
+     "label": "Maßstab"
+    },
+    "rotation": {
+     "label": "Drehung"
+    },
+    "opacity": {
+     "label": "Deckkraft"
+    }
+   }
+  },
+  "autocontrastae": {
+   "name": "AutoContrast AE",
+   "description": "Streckt den Rahmen mithilfe eines abgetasteten Luminanzbereichs mit Clip und Betrag auf den vollen Bereich.",
+   "params": {
+    "clip": {
+     "label": "Clip"
+    },
+    "amount": {
+     "label": "Betrag"
+    }
+   }
+  },
+  "zblurae": {
+   "name": "ZBlur AE",
+   "description": "Tiefenschärfeunschärfe, gesteuert durch die darunter liegende Ebene als Tiefenkarte, mit Brennebene und CoC.",
+   "params": {
+    "focal": {
+     "label": "Brennweite"
+    },
+    "dof": {
+     "label": "Schärfentiefe"
+    },
+    "maxBlur": {
+     "label": "Maximale Unschärfe"
+    },
+    "invert": {
+     "label": "Tiefe umkehren"
+    }
+   }
   }
  }
 }

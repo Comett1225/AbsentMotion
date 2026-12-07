@@ -11902,6 +11902,261 @@
      "label": "Obrót"
     }
    }
+  },
+  "radiowaves": {
+   "name": "Radio Waves",
+   "description": "Analityczne koncentryczne fale wielokątne, które rozszerzają się od punktu, z bokami, częstotliwością, szerokością i kolorem.",
+   "params": {
+    "center": {
+     "label": "Punkt producenta"
+    },
+    "sides": {
+     "label": "Boki wielokąta"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "speed": {
+     "label": "Ekspansja"
+    },
+    "width": {
+     "label": "Szerokość początkowa"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "cloudsae": {
+   "name": "Clouds AE",
+   "description": "Chmury fraktalne z wypaczonymi domenami z pokryciem, skalą, szybkością i dwoma kolorami.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    }
+   }
+  },
+  "cellpattern": {
+   "name": "Cell Pattern",
+   "description": "Komórki Woronoja z kontrolą, skalą, kontrastem i ewolucją od pęcherzyków do pęknięć.",
+   "params": {
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "cracks": {
+     "label": "Pęknięcia"
+    },
+    "contrast": {
+     "label": "Kontrast"
+    },
+    "evolution": {
+     "label": "Ewolucja"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "unsharpmaskae": {
+   "name": "Unsharp Mask AE",
+   "description": "Wyostrza drobne szczegóły za pomocą wartości, promienia i progu, które chronią płaskie obszary.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "threshold": {
+     "label": "Próg"
+    }
+   }
+  },
+  "sdeband": {
+   "name": "S_DeBand",
+   "description": "Zmiękcza wąskie stopnie luminancji w gradientach i dodaje delikatne dithering bez rozmazywania szczegółów.",
+   "params": {
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "samples": {
+     "label": "Próbki"
+    },
+    "dither": {
+     "label": "Kwota roztrząsania"
+    }
+   }
+  },
+  "shiftchannelsae": {
+   "name": "Shift Channels AE",
+   "description": "Pobiera każdy kanał wyjściowy z czerwonego, zielonego, niebieskiego, alfa, luminancji, jednego lub zera.",
+   "params": {
+    "red": {
+     "label": "Weź czerwony od",
+     "options": [
+      "Czerwony",
+      "Zielony",
+      "Niebieski",
+      "Alfa",
+      "Jasność",
+      "Jeden",
+      "Zero"
+     ]
+    },
+    "green": {
+     "label": "Weź zielone od",
+     "options": [
+      "Czerwony",
+      "Zielony",
+      "Niebieski",
+      "Alfa",
+      "Jasność",
+      "Jeden",
+      "Zero"
+     ]
+    },
+    "blue": {
+     "label": "Weź niebieski od",
+     "options": [
+      "Czerwony",
+      "Zielony",
+      "Niebieski",
+      "Alfa",
+      "Jasność",
+      "Jeden",
+      "Zero"
+     ]
+    },
+    "alpha": {
+     "label": "Weź Alfę od",
+     "options": [
+      "Czerwony",
+      "Zielony",
+      "Niebieski",
+      "Alfa",
+      "Jasność",
+      "Jeden",
+      "Zero"
+     ]
+    }
+   }
+  },
+  "invertae": {
+   "name": "Invert AE",
+   "description": "Odwraca RGB i opcjonalnie kanał alfa, przywracając wartość do oryginału.",
+   "params": {
+    "amount": {
+     "label": "Połącz z oryginałem"
+    },
+    "alpha": {
+     "label": "Odwróć alfa"
+    }
+   }
+  },
+  "alphalevels": {
+   "name": "Alpha Levels",
+   "description": "Ponownie mapuje kanał alfa z zakresem wejściowym, gamma i zakresem wyjściowym, pozostawiając RGB nietkniętym.",
+   "params": {
+    "inputBlack": {
+     "label": "Wejście Czarny"
+    },
+    "inputWhite": {
+     "label": "Wejście Biały"
+    },
+    "gamma": {
+     "label": "Gama"
+    },
+    "outputBlack": {
+     "label": "Wyjście Czarny"
+    },
+    "outputWhite": {
+     "label": "Wyjście Białe"
+    }
+   }
+  },
+  "channelblur": {
+   "name": "Channel Blur",
+   "description": "Niezależnie rozmywa kolor czerwony, zielony, niebieski i alfa za pomocą czterech promieni.",
+   "params": {
+    "red": {
+     "label": "Czerwone rozmycie"
+    },
+    "green": {
+     "label": "Zielone rozmycie"
+    },
+    "blue": {
+     "label": "Niebieskie rozmycie"
+    },
+    "alpha": {
+     "label": "Rozmycie alfa"
+    }
+   }
+  },
+  "transformae": {
+   "name": "Transform AE",
+   "description": "Stosuje transformację stosu efektów z zakotwiczeniem, pozycją, skalą, obrotem i przezroczystością.",
+   "params": {
+    "anchor": {
+     "label": "Punkt zakotwiczenia"
+    },
+    "position": {
+     "label": "Stanowisko"
+    },
+    "scale": {
+     "label": "Skala"
+    },
+    "rotation": {
+     "label": "Obrót"
+    },
+    "opacity": {
+     "label": "Nieprzezroczystość"
+    }
+   }
+  },
+  "autocontrastae": {
+   "name": "AutoContrast AE",
+   "description": "Rozciąga ramkę w kierunku pełnego zakresu, korzystając z próbkowanego zakresu luminancji za pomocą opcji Klip i Ilość.",
+   "params": {
+    "clip": {
+     "label": "Klip"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "zblurae": {
+   "name": "ZBlur AE",
+   "description": "Rozmycie głębi ostrości powodowane przez warstwę poniżej jako mapę głębi, z płaszczyzną ogniskową i CoC.",
+   "params": {
+    "focal": {
+     "label": "Głębia ogniskowa"
+    },
+    "dof": {
+     "label": "Głębia ostrości"
+    },
+    "maxBlur": {
+     "label": "Maksymalne rozmycie"
+    },
+    "invert": {
+     "label": "Odwróć głębokość"
+    }
+   }
   }
  }
 }

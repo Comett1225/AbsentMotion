@@ -11902,6 +11902,261 @@
      "label": "روٹیشن"
     }
    }
+  },
+  "radiowaves": {
+   "name": "Radio Waves",
+   "description": "تجزیاتی مرتکز کثیر الاضلاع لہریں جو اطراف، تعدد، چوڑائی اور رنگ کے ساتھ ایک نقطہ سے پھیلتی ہیں۔",
+   "params": {
+    "center": {
+     "label": "پروڈیوسر پوائنٹ"
+    },
+    "sides": {
+     "label": "کثیر الاضلاع اطراف"
+    },
+    "frequency": {
+     "label": "تعدد"
+    },
+    "speed": {
+     "label": "توسیع"
+    },
+    "width": {
+     "label": "شروع کی چوڑائی"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "cloudsae": {
+   "name": "Clouds AE",
+   "description": "کوریج، پیمانے، رفتار اور دو رنگوں کے ساتھ ڈومین وارپڈ فریکٹل بادل۔",
+   "params": {
+    "scale": {
+     "label": "پیمانہ"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    }
+   }
+  },
+  "cellpattern": {
+   "name": "Cell Pattern",
+   "description": "بلبلوں سے کریک کنٹرول، پیمانہ، کنٹراسٹ اور ارتقاء کے ساتھ Voronoi خلیات۔",
+   "params": {
+    "scale": {
+     "label": "سائز"
+    },
+    "cracks": {
+     "label": "دراڑیں"
+    },
+    "contrast": {
+     "label": "تضاد"
+    },
+    "evolution": {
+     "label": "ارتقاء"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "unsharpmaskae": {
+   "name": "Unsharp Mask AE",
+   "description": "مقدار، رداس اور ایک حد کے ساتھ عمدہ تفصیل کو تیز کرتا ہے جو فلیٹ علاقوں کی حفاظت کرتا ہے۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "radius": {
+     "label": "رداس"
+    },
+    "threshold": {
+     "label": "دہلیز"
+    }
+   }
+  },
+  "sdeband": {
+   "name": "S_DeBand",
+   "description": "گراڈینٹ میں روشنی کے تنگ مراحل کو نرم کرتا ہے اور تفصیل کو داغے بغیر ٹھیک ڈائرنگ کا اضافہ کرتا ہے۔",
+   "params": {
+    "threshold": {
+     "label": "دہلیز"
+    },
+    "radius": {
+     "label": "رداس"
+    },
+    "samples": {
+     "label": "نمونے"
+    },
+    "dither": {
+     "label": "ڈچر کی رقم"
+    }
+   }
+  },
+  "shiftchannelsae": {
+   "name": "Shift Channels AE",
+   "description": "ہر ایک آؤٹ پٹ چینل کو سرخ، سبز، نیلے، الفا، چمک، ایک یا صفر سے لیتا ہے۔",
+   "params": {
+    "red": {
+     "label": "سے لال لیں",
+     "options": [
+      "سرخ",
+      "سبز",
+      "نیلا",
+      "الفا",
+      "روشنی",
+      "ایک",
+      "صفر"
+     ]
+    },
+    "green": {
+     "label": "سے سبز لے لو",
+     "options": [
+      "سرخ",
+      "سبز",
+      "نیلا",
+      "الفا",
+      "روشنی",
+      "ایک",
+      "صفر"
+     ]
+    },
+    "blue": {
+     "label": "سے بلیو لے لو",
+     "options": [
+      "سرخ",
+      "سبز",
+      "نیلا",
+      "الفا",
+      "روشنی",
+      "ایک",
+      "صفر"
+     ]
+    },
+    "alpha": {
+     "label": "سے الفا لیں",
+     "options": [
+      "سرخ",
+      "سبز",
+      "نیلا",
+      "الفا",
+      "روشنی",
+      "ایک",
+      "صفر"
+     ]
+    }
+   }
+  },
+  "invertae": {
+   "name": "Invert AE",
+   "description": "RGB اور اختیاری طور پر الفا چینل کو الٹ دیتا ہے، رقم کو اصل میں ملانے کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "اصل کے ساتھ ملاوٹ"
+    },
+    "alpha": {
+     "label": "الٹا الفا"
+    }
+   }
+  },
+  "alphalevels": {
+   "name": "Alpha Levels",
+   "description": "الفا چینل کو ان پٹ رینج، گاما اور آؤٹ پٹ رینج کے ساتھ ری میپ کرتا ہے، RGB کو اچھوتا چھوڑتا ہے۔",
+   "params": {
+    "inputBlack": {
+     "label": "ان پٹ سیاہ"
+    },
+    "inputWhite": {
+     "label": "ان پٹ وائٹ"
+    },
+    "gamma": {
+     "label": "گاما"
+    },
+    "outputBlack": {
+     "label": "آؤٹ پٹ سیاہ"
+    },
+    "outputWhite": {
+     "label": "آؤٹ پٹ وائٹ"
+    }
+   }
+  },
+  "channelblur": {
+   "name": "Channel Blur",
+   "description": "چار ریڈیائی کے ساتھ آزادانہ طور پر سرخ، سبز، نیلے اور الفا کو دھندلا کرتا ہے۔",
+   "params": {
+    "red": {
+     "label": "سرخ دھندلا پن"
+    },
+    "green": {
+     "label": "سبز دھندلا پن"
+    },
+    "blue": {
+     "label": "نیلا دھندلا پن"
+    },
+    "alpha": {
+     "label": "الفا دھندلا پن"
+    }
+   }
+  },
+  "transformae": {
+   "name": "Transform AE",
+   "description": "اینکر، پوزیشن، اسکیل، گردش اور دھندلاپن کے ساتھ ایک اثر اسٹیک ٹرانسفارم کا اطلاق کرتا ہے۔",
+   "params": {
+    "anchor": {
+     "label": "اینکر پوائنٹ"
+    },
+    "position": {
+     "label": "پوزیشن"
+    },
+    "scale": {
+     "label": "پیمانہ"
+    },
+    "rotation": {
+     "label": "گردش"
+    },
+    "opacity": {
+     "label": "دھندلاپن"
+    }
+   }
+  },
+  "autocontrastae": {
+   "name": "AutoContrast AE",
+   "description": "فریم کو کلپ اور رقم کے ساتھ نمونے کی روشنی کی حد کا استعمال کرتے ہوئے پوری رینج کی طرف کھینچتا ہے۔",
+   "params": {
+    "clip": {
+     "label": "کلپ"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "zblurae": {
+   "name": "ZBlur AE",
+   "description": "فوکل ہوائی جہاز اور CoC کے ساتھ، گہرائی کے نقشے کے طور پر نیچے کی پرت کے ذریعے کارفرما ڈیپتھ آف فیلڈ بلر۔",
+   "params": {
+    "focal": {
+     "label": "فوکل ڈیپتھ"
+    },
+    "dof": {
+     "label": "میدان کی گہرائی"
+    },
+    "maxBlur": {
+     "label": "زیادہ سے زیادہ کلنک"
+    },
+    "invert": {
+     "label": "الٹی گہرائی"
+    }
+   }
   }
  }
 }

@@ -11902,6 +11902,261 @@
      "label": "回転"
     }
    }
+  },
+  "radiowaves": {
+   "name": "Radio Waves",
+   "description": "辺、周波数、幅、色を含む、点から広がる分析的な同心多角形の波。",
+   "params": {
+    "center": {
+     "label": "Producer Point"
+    },
+    "sides": {
+     "label": "Polygon Sides"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "speed": {
+     "label": "Expansion"
+    },
+    "width": {
+     "label": "Start Width"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "cloudsae": {
+   "name": "Clouds AE",
+   "description": "カバレッジ、スケール、速度、2 つのカラーを備えたドメイン ワープされたフラクタル クラウド。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    }
+   }
+  },
+  "cellpattern": {
+   "name": "Cell Pattern",
+   "description": "泡から亀裂までのコントロール、スケール、コントラスト、進化を備えたボロノイ セル。",
+   "params": {
+    "scale": {
+     "label": "サイズ"
+    },
+    "cracks": {
+     "label": "Cracks"
+    },
+    "contrast": {
+     "label": "コントラスト"
+    },
+    "evolution": {
+     "label": "変化"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "unsharpmaskae": {
+   "name": "Unsharp Mask AE",
+   "description": "平らな領域を保護する量、半径、およびしきい値を使用して細部をシャープにします。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "threshold": {
+     "label": "しきい値"
+    }
+   }
+  },
+  "sdeband": {
+   "name": "S_DeBand",
+   "description": "グラデーション内の狭い輝度ステップを緩和し、細部を汚さずに細かいディザリングを追加します。",
+   "params": {
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "samples": {
+     "label": "サンプル"
+    },
+    "dither": {
+     "label": "Dither Amount"
+    }
+   }
+  },
+  "shiftchannelsae": {
+   "name": "Shift Channels AE",
+   "description": "赤、緑、青、アルファ、輝度、1 または 0 から各出力チャネルを取得します。",
+   "params": {
+    "red": {
+     "label": "Take Red From",
+     "options": [
+      "赤",
+      "緑",
+      "青",
+      "アルファ",
+      "輝度",
+      "1 つ",
+      "ゼロ"
+     ]
+    },
+    "green": {
+     "label": "Take Green From",
+     "options": [
+      "赤",
+      "緑",
+      "青",
+      "アルファ",
+      "輝度",
+      "1 つ",
+      "ゼロ"
+     ]
+    },
+    "blue": {
+     "label": "Take Blue From",
+     "options": [
+      "赤",
+      "緑",
+      "青",
+      "アルファ",
+      "輝度",
+      "1 つ",
+      "ゼロ"
+     ]
+    },
+    "alpha": {
+     "label": "Take Alpha From",
+     "options": [
+      "赤",
+      "緑",
+      "青",
+      "アルファ",
+      "輝度",
+      "1 つ",
+      "ゼロ"
+     ]
+    }
+   }
+  },
+  "invertae": {
+   "name": "Invert AE",
+   "description": "RGB を反転し、オプションでアルファ チャネルを反転し、量をオリジナルにブレンドします。",
+   "params": {
+    "amount": {
+     "label": "Blend with Original"
+    },
+    "alpha": {
+     "label": "アルファを反転"
+    }
+   }
+  },
+  "alphalevels": {
+   "name": "Alpha Levels",
+   "description": "RGB はそのままにして、アルファ チャネルを入力範囲、ガンマ、出力範囲で再マップします。",
+   "params": {
+    "inputBlack": {
+     "label": "入力ブラック"
+    },
+    "inputWhite": {
+     "label": "入力ホワイト"
+    },
+    "gamma": {
+     "label": "ガンマ"
+    },
+    "outputBlack": {
+     "label": "出力ブラック"
+    },
+    "outputWhite": {
+     "label": "出力ホワイト"
+    }
+   }
+  },
+  "channelblur": {
+   "name": "Channel Blur",
+   "description": "赤、緑、青、アルファを 4 つの半径で個別にぼかします。",
+   "params": {
+    "red": {
+     "label": "Red Blurriness"
+    },
+    "green": {
+     "label": "Green Blurriness"
+    },
+    "blue": {
+     "label": "Blue Blurriness"
+    },
+    "alpha": {
+     "label": "Alpha Blurriness"
+    }
+   }
+  },
+  "transformae": {
+   "name": "Transform AE",
+   "description": "アンカー、位置、スケール、回転、不透明度を使用してエフェクト スタック変換を適用します。",
+   "params": {
+    "anchor": {
+     "label": "Anchor Point"
+    },
+    "position": {
+     "label": "位置"
+    },
+    "scale": {
+     "label": "スケール"
+    },
+    "rotation": {
+     "label": "回転"
+    },
+    "opacity": {
+     "label": "不透明度"
+    }
+   }
+  },
+  "autocontrastae": {
+   "name": "AutoContrast AE",
+   "description": "クリップと量を使用して、サンプルされた輝度範囲を使用してフレームをフルレンジに向けて引き伸ばします。",
+   "params": {
+    "clip": {
+     "label": "Clip"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "zblurae": {
+   "name": "ZBlur AE",
+   "description": "被写界深度ブラーは、焦点面と CoC を備えた深度マップとして下のレイヤーによって駆動されます。",
+   "params": {
+    "focal": {
+     "label": "Focal Depth"
+    },
+    "dof": {
+     "label": "Depth of Field"
+    },
+    "maxBlur": {
+     "label": "最大ぼかし"
+    },
+    "invert": {
+     "label": "Invert Depth"
+    }
+   }
   }
  }
 }

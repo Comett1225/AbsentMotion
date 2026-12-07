@@ -11902,6 +11902,261 @@
      "label": "Rotación"
     }
    }
+  },
+  "radiowaves": {
+   "name": "Radio Waves",
+   "description": "Ondas poligonales concéntricas analíticas que se expanden desde un punto, con lados, frecuencia, ancho y color.",
+   "params": {
+    "center": {
+     "label": "Punto del productor"
+    },
+    "sides": {
+     "label": "Lados del polígono"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "speed": {
+     "label": "Expansión"
+    },
+    "width": {
+     "label": "Ancho inicial"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "cloudsae": {
+   "name": "Clouds AE",
+   "description": "Nubes fractales de dominio deformado con cobertura, escala, velocidad y dos colores.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    }
+   }
+  },
+  "cellpattern": {
+   "name": "Cell Pattern",
+   "description": "Células de Voronoi con control, escala, contraste y evolución de Bubbles-to-Cracks.",
+   "params": {
+    "scale": {
+     "label": "Tamaño"
+    },
+    "cracks": {
+     "label": "Grietas"
+    },
+    "contrast": {
+     "label": "Contraste"
+    },
+    "evolution": {
+     "label": "Evolución"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "unsharpmaskae": {
+   "name": "Unsharp Mask AE",
+   "description": "Mejora los detalles finos con Cantidad, Radio y Umbral que protege las áreas planas.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "threshold": {
+     "label": "Umbral"
+    }
+   }
+  },
+  "sdeband": {
+   "name": "S_DeBand",
+   "description": "Suaviza los estrechos pasos de luminancia en los degradados y añade un fino tramado sin manchar los detalles.",
+   "params": {
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "samples": {
+     "label": "Muestras"
+    },
+    "dither": {
+     "label": "Cantidad de interpolación"
+    }
+   }
+  },
+  "shiftchannelsae": {
+   "name": "Shift Channels AE",
+   "description": "Toma cada canal de salida desde rojo, verde, azul, alfa, luminancia, uno o cero.",
+   "params": {
+    "red": {
+     "label": "Tomar rojo de",
+     "options": [
+      "Rojo",
+      "Verde",
+      "Azul",
+      "Alfa",
+      "Luminancia",
+      "Uno",
+      "Cero"
+     ]
+    },
+    "green": {
+     "label": "Tomar verde de",
+     "options": [
+      "Rojo",
+      "Verde",
+      "Azul",
+      "Alfa",
+      "Luminancia",
+      "Uno",
+      "Cero"
+     ]
+    },
+    "blue": {
+     "label": "Tomar azul de",
+     "options": [
+      "Rojo",
+      "Verde",
+      "Azul",
+      "Alfa",
+      "Luminancia",
+      "Uno",
+      "Cero"
+     ]
+    },
+    "alpha": {
+     "label": "Tomar Alfa de",
+     "options": [
+      "Rojo",
+      "Verde",
+      "Azul",
+      "Alfa",
+      "Luminancia",
+      "Uno",
+      "Cero"
+     ]
+    }
+   }
+  },
+  "invertae": {
+   "name": "Invert AE",
+   "description": "Invierte RGB y, opcionalmente, el canal alfa, y Amount vuelve a fusionarse con el original.",
+   "params": {
+    "amount": {
+     "label": "Mezclar con original"
+    },
+    "alpha": {
+     "label": "Invertir Alfa"
+    }
+   }
+  },
+  "alphalevels": {
+   "name": "Alpha Levels",
+   "description": "Reasigna el canal alfa con rango de entrada, gamma y rango de salida, dejando RGB intacto.",
+   "params": {
+    "inputBlack": {
+     "label": "Entrada negro"
+    },
+    "inputWhite": {
+     "label": "Entrada Blanco"
+    },
+    "gamma": {
+     "label": "Gama"
+    },
+    "outputBlack": {
+     "label": "Salida negro"
+    },
+    "outputWhite": {
+     "label": "Salida Blanco"
+    }
+   }
+  },
+  "channelblur": {
+   "name": "Channel Blur",
+   "description": "Desenfoca rojo, verde, azul y alfa de forma independiente con cuatro radios.",
+   "params": {
+    "red": {
+     "label": "Rojo borrosidad"
+    },
+    "green": {
+     "label": "Verde borrosidad"
+    },
+    "blue": {
+     "label": "Desenfoque azul"
+    },
+    "alpha": {
+     "label": "Borrosidad alfa"
+    }
+   }
+  },
+  "transformae": {
+   "name": "Transform AE",
+   "description": "Aplica una transformación de pila de efectos con anclaje, posición, escala, rotación y opacidad.",
+   "params": {
+    "anchor": {
+     "label": "Punto de anclaje"
+    },
+    "position": {
+     "label": "Posición"
+    },
+    "scale": {
+     "label": "Escala"
+    },
+    "rotation": {
+     "label": "Rotación"
+    },
+    "opacity": {
+     "label": "Opacidad"
+    }
+   }
+  },
+  "autocontrastae": {
+   "name": "AutoContrast AE",
+   "description": "Estira el marco hacia el rango completo usando un rango de luminancia muestreado, con Recorte y Cantidad.",
+   "params": {
+    "clip": {
+     "label": "Vídeo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "zblurae": {
+   "name": "ZBlur AE",
+   "description": "Desenfoque de profundidad de campo impulsado por la capa inferior como mapa de profundidad, con plano focal y CoC.",
+   "params": {
+    "focal": {
+     "label": "Profundidad focal"
+    },
+    "dof": {
+     "label": "Profundidad de campo"
+    },
+    "maxBlur": {
+     "label": "Desenfoque máximo"
+    },
+    "invert": {
+     "label": "Invertir profundidad"
+    }
+   }
   }
  }
 }

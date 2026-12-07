@@ -11902,6 +11902,261 @@
      "label": "Rotasi"
     }
    }
+  },
+  "radiowaves": {
+   "name": "Radio Waves",
+   "description": "Gelombang poligon konsentris analitik yang meluas dari suatu titik, dengan sisi, frekuensi, lebar, dan warna.",
+   "params": {
+    "center": {
+     "label": "Poin Produser"
+    },
+    "sides": {
+     "label": "Sisi Poligon"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "speed": {
+     "label": "Ekspansi"
+    },
+    "width": {
+     "label": "Mulai Lebar"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "cloudsae": {
+   "name": "Clouds AE",
+   "description": "Awan fraktal dengan cakupan, skala, kecepatan, dan dua warna.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    }
+   }
+  },
+  "cellpattern": {
+   "name": "Cell Pattern",
+   "description": "Sel Voronoi dengan kontrol, skala, kontras, dan evolusi Bubbles-to-Cracks.",
+   "params": {
+    "scale": {
+     "label": "Ukuran"
+    },
+    "cracks": {
+     "label": "Retak"
+    },
+    "contrast": {
+     "label": "Kontras"
+    },
+    "evolution": {
+     "label": "Evolusi"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "unsharpmaskae": {
+   "name": "Unsharp Mask AE",
+   "description": "Mempertajam detail halus dengan Jumlah, Radius, dan Ambang Batas yang melindungi area datar.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Jari-jari"
+    },
+    "threshold": {
+     "label": "Ambang batas"
+    }
+   }
+  },
+  "sdeband": {
+   "name": "S_DeBand",
+   "description": "Memperhalus tahapan pencahayaan sempit dalam gradien dan menambahkan dithering halus tanpa merusak detail.",
+   "params": {
+    "threshold": {
+     "label": "Ambang batas"
+    },
+    "radius": {
+     "label": "Jari-jari"
+    },
+    "samples": {
+     "label": "Sampel"
+    },
+    "dither": {
+     "label": "Jumlah Gentar"
+    }
+   }
+  },
+  "shiftchannelsae": {
+   "name": "Shift Channels AE",
+   "description": "Mengambil setiap saluran keluaran dari merah, hijau, biru, alfa, luminansi, satu atau nol.",
+   "params": {
+    "red": {
+     "label": "Ambil Merah Dari",
+     "options": [
+      "Merah",
+      "Hijau",
+      "Biru",
+      "Alfa",
+      "Pencahayaan",
+      "Satu",
+      "Nol"
+     ]
+    },
+    "green": {
+     "label": "Ambil Hijau Dari",
+     "options": [
+      "Merah",
+      "Hijau",
+      "Biru",
+      "Alfa",
+      "Pencahayaan",
+      "Satu",
+      "Nol"
+     ]
+    },
+    "blue": {
+     "label": "Ambil Biru Dari",
+     "options": [
+      "Merah",
+      "Hijau",
+      "Biru",
+      "Alfa",
+      "Pencahayaan",
+      "Satu",
+      "Nol"
+     ]
+    },
+    "alpha": {
+     "label": "Ambil Alfa Dari",
+     "options": [
+      "Merah",
+      "Hijau",
+      "Biru",
+      "Alfa",
+      "Pencahayaan",
+      "Satu",
+      "Nol"
+     ]
+    }
+   }
+  },
+  "invertae": {
+   "name": "Invert AE",
+   "description": "Membalikkan RGB dan opsional saluran alfa, dengan Jumlah menyatu kembali ke aslinya.",
+   "params": {
+    "amount": {
+     "label": "Campuran dengan Asli"
+    },
+    "alpha": {
+     "label": "Balikkan Alfa"
+    }
+   }
+  },
+  "alphalevels": {
+   "name": "Alpha Levels",
+   "description": "Memetakan ulang saluran alfa dengan rentang input, gamma, dan rentang output, sehingga RGB tidak tersentuh.",
+   "params": {
+    "inputBlack": {
+     "label": "Masukan Hitam"
+    },
+    "inputWhite": {
+     "label": "Masukan Putih"
+    },
+    "gamma": {
+     "label": "Gamma"
+    },
+    "outputBlack": {
+     "label": "Keluaran Hitam"
+    },
+    "outputWhite": {
+     "label": "Keluaran Putih"
+    }
+   }
+  },
+  "channelblur": {
+   "name": "Channel Blur",
+   "description": "Mengaburkan warna merah, hijau, biru, dan alfa secara independen dengan empat jari-jari.",
+   "params": {
+    "red": {
+     "label": "Keburaman Merah"
+    },
+    "green": {
+     "label": "Keburaman Hijau"
+    },
+    "blue": {
+     "label": "Keburaman Biru"
+    },
+    "alpha": {
+     "label": "Keburaman Alfa"
+    }
+   }
+  },
+  "transformae": {
+   "name": "Transform AE",
+   "description": "Menerapkan transformasi tumpukan efek dengan jangkar, posisi, skala, rotasi, dan opacity.",
+   "params": {
+    "anchor": {
+     "label": "Titik Jangkar"
+    },
+    "position": {
+     "label": "Posisi"
+    },
+    "scale": {
+     "label": "Skala"
+    },
+    "rotation": {
+     "label": "Rotasi"
+    },
+    "opacity": {
+     "label": "Opasitas"
+    }
+   }
+  },
+  "autocontrastae": {
+   "name": "AutoContrast AE",
+   "description": "Regangkan bingkai ke arah jangkauan penuh menggunakan rentang pencahayaan sampel, dengan Klip dan Jumlah.",
+   "params": {
+    "clip": {
+     "label": "Klip"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "zblurae": {
+   "name": "ZBlur AE",
+   "description": "Keburaman kedalaman bidang yang didorong oleh lapisan di bawahnya sebagai peta kedalaman, dengan bidang fokus dan CoC.",
+   "params": {
+    "focal": {
+     "label": "Kedalaman Fokus"
+    },
+    "dof": {
+     "label": "Kedalaman Bidang"
+    },
+    "maxBlur": {
+     "label": "Buram Maks"
+    },
+    "invert": {
+     "label": "Balikkan Kedalaman"
+    }
+   }
   }
  }
 }

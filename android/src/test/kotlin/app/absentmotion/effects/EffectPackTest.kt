@@ -106,7 +106,7 @@ class EffectPackTest {
     @Test fun backgroundEffectsReadWhatIsBehindTheLayer() {
         assertTrue(reads("backdrop").containsAll(listOf("magnifybackground", "maskblur", "glass", "ominoglass", "liquidglass", "displacementmap", "polardisplacement",
             "sdissolveblur", "sdissolveshake", "sswish3d", "linearwipe", "sradialwipe", "venetianblinds", "sdissolveflash", "cardwipe")))
-        assertEquals(setOf("displacementmap", "setmatteae", "glassae"), reads("below"))
+        assertEquals(setOf("displacementmap", "setmatteae", "glassae", "zblurae"), reads("below"))
         assertTrue("fillbehind" !in reads("backdrop"))
     }
 

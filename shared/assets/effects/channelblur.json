@@ -1,0 +1,51 @@
+{
+ "id": "channelblur",
+ "name": "Channel Blur",
+ "category": "ae",
+ "group": "aeblur",
+ "since": "5.5.5",
+ "description": "Blurs red, green, blue and alpha independently with four radii.",
+ "params": [
+  {
+   "id": "red",
+   "label": "Red Blurriness",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 80,
+   "step": 0.1,
+   "unit": "px"
+  },
+  {
+   "id": "green",
+   "label": "Green Blurriness",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 80,
+   "step": 0.1,
+   "unit": "px"
+  },
+  {
+   "id": "blue",
+   "label": "Blue Blurriness",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 80,
+   "step": 0.1,
+   "unit": "px"
+  },
+  {
+   "id": "alpha",
+   "label": "Alpha Blurriness",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 80,
+   "step": 0.1,
+   "unit": "px"
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float red;\nuniform float green;\nuniform float blue;\nuniform float alpha;\nfloat blurChannel(float2 coord, float radius, float channel) {\n    float2 lo = screen.xy + 0.5;\n    float2 hi = screen.xy + screen.zw - 0.5;\n    float r = max(radius, 0.0);\n    float sum = 0.0;\n    for (int i = 0; i < 9; i++) {\n        float a = float(i) * 0.6981317;\n        half4 s = image.eval(clamp(coord + float2(cos(a), sin(a)) * r, lo, hi));\n        sum += channel < 0.5 ? float(s.r) : channel < 1.5 ? float(s.g) : channel < 2.5 ? float(s.b) : float(s.a);\n    }\n    return sum / 9.0;\n}\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float r = blurChannel(coord, red, 0.0);\n    float g = blurChannel(coord, green, 1.0);\n    float b = blurChannel(coord, blue, 2.0);\n    float a = blurChannel(coord, alpha, 3.0);\n    return half4(half3(clamp(r, 0.0, 1.0), clamp(g, 0.0, 1.0), clamp(b, 0.0, 1.0)), half(clamp(a, 0.0, 1.0)));\n}\n"
+}

@@ -1,0 +1,57 @@
+{
+ "id": "transformae",
+ "name": "Transform AE",
+ "category": "ae",
+ "group": "aedistort",
+ "since": "5.5.5",
+ "description": "Applies an effect-stack transform with anchor, position, scale, rotation and opacity.",
+ "params": [
+  {
+   "id": "anchor",
+   "label": "Anchor Point",
+   "type": "point",
+   "default": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": "position",
+   "label": "Position",
+   "type": "point",
+   "default": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": "scale",
+   "label": "Scale",
+   "type": "float",
+   "default": 1,
+   "min": 0.01,
+   "max": 5,
+   "step": 0.01
+  },
+  {
+   "id": "rotation",
+   "label": "Rotation",
+   "type": "angle",
+   "default": 0,
+   "min": -360,
+   "max": 360,
+   "step": 0.5
+  },
+  {
+   "id": "opacity",
+   "label": "Opacity",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float2 anchor;\nuniform float2 position;\nuniform float scale;\nuniform float rotation;\nuniform float opacity;\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float2 q = (coord - screen.xy) / max(screen.zw, float2(1.0));\n    float2 a = radians(rotation) * float2(1.0, -1.0);\n    float2 d = (q - position) / max(scale, 0.001);\n    float2 r = float2(d.x * cos(a.x) - d.y * sin(a.x), d.x * sin(a.x) + d.y * cos(a.x));\n    float2 uv = r + anchor;\n    if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) return half4(0.0);\n    return image.eval(screen.xy + uv * screen.zw) * half(clamp(opacity, 0.0, 1.0));\n}\n"
+}
