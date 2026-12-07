@@ -322,6 +322,7 @@ void Reverb::reset() noexcept {
 void Reverb::process(float* data, int frames) noexcept {
     if (!prepared_ || !data || frames <= 0) return;
     configure(rampSamples_);
+    if (controls_[2].remaining == 0 && controls_[3].remaining == 0 && controls_[2].target <= 1.0e-6 && controls_[3].target >= 1.0 - 1.0e-6) return;
     for (int frame = 0; frame < frames; ++frame) {
         for (auto& control : controls_) control.next();
         const double left = clean(data[2 * frame]), right = clean(data[2 * frame + 1]);
