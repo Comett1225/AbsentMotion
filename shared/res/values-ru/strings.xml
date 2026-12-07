@@ -1292,6 +1292,7 @@
     <string name="loop_elastic">Упругость</string>
     <string name="loop_repeat">Повтор</string>
     <string name="loop_ping_pong">Пинг-понг</string>
+    <string name="loop_alternate">Чередование</string>
     <string name="loop_live">Живая</string>
     <string name="loop_live_off">Выкл.</string>
     <string name="menu_remove_all_bookmarks">Удалить все закладки</string>

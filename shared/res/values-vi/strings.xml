@@ -1250,6 +1250,7 @@
     <string name="loop_elastic">Đàn hồi</string>
     <string name="loop_repeat">Lặp lại</string>
     <string name="loop_ping_pong">Ping-pong</string>
+    <string name="loop_alternate">Luân phiên</string>
     <string name="loop_live">Trực tiếp</string>
     <string name="loop_live_off">Tắt</string>
     <string name="menu_remove_all_bookmarks">Xóa tất cả dấu trang</string>

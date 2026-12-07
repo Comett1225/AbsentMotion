@@ -144,4 +144,12 @@ class EasingHandlesTest {
         for (preset in EasingCatalog.families.flatten()) assertTrue("${preset.easing}", preset.label != 0)
         assertEquals(app.absentmotion.R.string.keyframe_easing_cubic_bezier, EasingCatalog.presetOf(Easing.Linear).label)
     }
+
+    @Test fun aCyclicCurveKeepsItsPauseAndAlternate() {
+        val easing = Easing.parse("cyclic 0.3 0 1 0 0.25 1")
+        assertEquals("cyclic", easing.type)
+        assertEquals(listOf(0.3f, 0f, 1f, 0f, 0.25f, 1f), easing.p)
+        assertEquals(easing, Easing.parse(easing.toString()))
+        assertEquals(6, easing.handles()[0].moved(0.5f, 0.5f).p.size)
+    }
 }

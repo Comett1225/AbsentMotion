@@ -1264,6 +1264,7 @@
     <string name="loop_elastic">Esnek</string>
     <string name="loop_repeat">Tekrarla</string>
     <string name="loop_ping_pong">Ping-pong</string>
+    <string name="loop_alternate">Değişimli</string>
     <string name="loop_live">Canlı</string>
     <string name="loop_live_off">Kapalı</string>
     <string name="menu_remove_all_bookmarks">Tüm yer imlerini kaldır</string>

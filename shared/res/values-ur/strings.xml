@@ -1264,6 +1264,7 @@
     <string name="loop_elastic">لچکدار</string>
     <string name="loop_repeat">دہرائیں</string>
     <string name="loop_ping_pong">پنگ پونگ</string>
+    <string name="loop_alternate">متبادل</string>
     <string name="loop_live">لائیو</string>
     <string name="loop_live_off">بند</string>
     <string name="menu_remove_all_bookmarks">تمام بک مارک ہٹائیں</string>

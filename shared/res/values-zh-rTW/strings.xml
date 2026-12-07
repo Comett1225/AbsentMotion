@@ -1250,6 +1250,7 @@
     <string name="loop_elastic">彈性</string>
     <string name="loop_repeat">重複</string>
     <string name="loop_ping_pong">乒乓</string>
+    <string name="loop_alternate">交替</string>
     <string name="loop_live">即時</string>
     <string name="loop_live_off">關閉</string>
     <string name="menu_remove_all_bookmarks">移除所有書籤</string>

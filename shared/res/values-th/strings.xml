@@ -1250,6 +1250,7 @@
     <string name="loop_elastic">ยืดหยุ่น</string>
     <string name="loop_repeat">ทำซ้ำ</string>
     <string name="loop_ping_pong">ปิงปอง</string>
+    <string name="loop_alternate">สลับกัน</string>
     <string name="loop_live">สด</string>
     <string name="loop_live_off">ปิด</string>
     <string name="menu_remove_all_bookmarks">ลบบุ๊กมาร์กทั้งหมด</string>

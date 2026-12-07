@@ -1250,6 +1250,7 @@
     <string name="loop_elastic">탄성</string>
     <string name="loop_repeat">반복</string>
     <string name="loop_ping_pong">핑퐁</string>
+    <string name="loop_alternate">번갈아</string>
     <string name="loop_live">라이브</string>
     <string name="loop_live_off">끄기</string>
     <string name="menu_remove_all_bookmarks">모든 북마크 제거</string>

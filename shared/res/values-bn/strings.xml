@@ -1264,6 +1264,7 @@
     <string name="loop_elastic">স্থিতিস্থাপক</string>
     <string name="loop_repeat">পুনরাবৃত্তি করুন</string>
     <string name="loop_ping_pong">পিং-পং</string>
+    <string name="loop_alternate">পর্যায়ক্রমে</string>
     <string name="loop_live">লাইভ</string>
     <string name="loop_live_off">বন্ধ</string>
     <string name="menu_remove_all_bookmarks">সব বুকমার্ক সরান</string>

@@ -1278,6 +1278,7 @@
     <string name="loop_elastic">Élastique</string>
     <string name="loop_repeat">Répéter</string>
     <string name="loop_ping_pong">Ping-pong</string>
+    <string name="loop_alternate">Alterné</string>
     <string name="loop_live">Direct</string>
     <string name="loop_live_off">Désactivée</string>
     <string name="menu_remove_all_bookmarks">Supprimer tous les repères</string>

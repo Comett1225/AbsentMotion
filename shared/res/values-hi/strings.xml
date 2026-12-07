@@ -1264,6 +1264,7 @@
     <string name="loop_elastic">लचीला</string>
     <string name="loop_repeat">दोहराएँ</string>
     <string name="loop_ping_pong">पिंग-पॉन्ग</string>
+    <string name="loop_alternate">एकांतर</string>
     <string name="loop_live">लाइव</string>
     <string name="loop_live_off">बंद</string>
     <string name="menu_remove_all_bookmarks">सभी बुकमार्क हटाएं</string>

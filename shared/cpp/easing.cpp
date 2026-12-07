@@ -74,12 +74,22 @@ double Elastic(double a, double c, double d, double u) {
     return fade * ring(u) + (1 - fade) * ring(a) * (1 - std::cos(kPi * x)) / 2;
 }
 
-double Cyclic(double a, double b, double c, double d, double u) {
+double Cyclic(double a, double b, double c, double d, double pause, double alternate, double u) {
     if (!(a > 0)) return u;
-    double phase = u / a;
-    phase -= std::floor(phase);
-    const double s = phase < c ? phase / c : (1 - phase) / (1 - c);
-    const double wave = (1 - b) * (1 - std::cos(kPi * s)) / 2 + b * s;
+    const double hold = std::fmin(std::fmax(pause, 0.0), 0.95);
+    const double crest = std::fmin(std::fmax(c, 0.0001), 0.9999);
+    const double span = a * (1 + hold);
+    double phase = u / span;
+    const double cycle = std::floor(phase);
+    phase -= cycle;
+    const double active = 1 / (1 + hold);
+    double wave = 0;
+    if (phase < active) {
+        const double k = phase / active;
+        const double s = k < crest ? k / crest : (1 - k) / (1 - crest);
+        wave = (1 - b) * (1 - std::cos(kPi * s)) / 2 + b * s;
+        if (alternate >= 0.5 && std::fmod(cycle, 2.0) >= 1.0) wave = -wave;
+    }
     return d * u + (1 - d * u) * wave;
 }
 
@@ -126,7 +136,7 @@ double Curve(const Easing& e, double u) {
         case Easing::kCubicBezier: return CubicBezier(p[0], p[1], p[2], p[3], u);
         case Easing::kBounce: return Bounce(p[0], p[1], u);
         case Easing::kElastic: return Elastic(p[0], p[2], p[3], u);
-        case Easing::kCyclic: return Cyclic(p[0], p[1], p[2], p[3], u);
+        case Easing::kCyclic: return Cyclic(p[0], p[1], p[2], p[3], e.count > 4 ? p[4] : 0, e.count > 5 ? p[5] : 0, u);
         case Easing::kRandom: return Random(e, u);
         case Easing::kStep: return Step(p[0], p[1], u);
         case Easing::kElasticStep: return ElasticStep(p[0], p[1], u);

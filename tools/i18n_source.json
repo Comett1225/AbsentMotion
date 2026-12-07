@@ -5816,6 +5816,7 @@
  "light_point": "Point",
  "loading_font": "Loading Font",
  "loop": "Loop",
+ "loop_alternate": "Alternating",
  "loop_elastic": "Elastic",
  "loop_live": "Live",
  "loop_live_off": "Off",

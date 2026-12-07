@@ -1264,6 +1264,7 @@
     <string name="loop_elastic">Elastisch</string>
     <string name="loop_repeat">Wiederholen</string>
     <string name="loop_ping_pong">Ping-Pong</string>
+    <string name="loop_alternate">Abwechselnd</string>
     <string name="loop_live">Live</string>
     <string name="loop_live_off">Aus</string>
     <string name="menu_remove_all_bookmarks">Alle Lesezeichen entfernen</string>

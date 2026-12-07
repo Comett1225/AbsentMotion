@@ -75,7 +75,7 @@ data class Easing(val type: String, val p: List<Float> = emptyList(), val prefix
             val count = when (type) {
                 "linear" -> 0
                 "cubicBezier", "elastic" -> 4
-                "cyclic" -> 5
+                "cyclic" -> if (parts.size - prefixes.size - 1 >= 6) 6 else 5
                 "random" -> if (parts.size - prefixes.size - 1 < 6) 3 else 6
                 "bounce", "step", "elasticStep" -> 2
                 else -> return Linear
@@ -399,7 +399,8 @@ private fun Easing.cyclicHandles(): List<EasingHandle> {
     val crest = param(2, 0.5f, SHORTEST, 1 - SHORTEST)
     val floor = param(3, 0f, 0f, 1f)
     val unused = p.getOrNull(4)?.takeIf { it.isFinite() } ?: 0f
-    fun curve(a: Float = period, b: Float = sharpness, c: Float = crest, d: Float = floor) = copy(p = listOf(a, b, c, d, unused))
+    val extra = if (p.size > 5) listOf(unused, p[5].takeIf { it.isFinite() } ?: 0f) else listOf(unused)
+    fun curve(a: Float = period, b: Float = sharpness, c: Float = crest, d: Float = floor) = copy(p = listOf(a, b, c, d) + extra)
     val top = crest * period
     return listOf(
         EasingHandle(sharpness * period, 1.5f, fromX = top, fromY = 1f) { x, _ -> curve(b = legal(x / period, 0f, 1f, sharpness)) },

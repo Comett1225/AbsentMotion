@@ -100,6 +100,13 @@ private const val HANDLE_KEY = "easing-handle"
 private const val SAMPLES = 201
 private const val DIM = 0.35f
 
+private fun Easing.withCyclic(index: Int, value: Float): Easing {
+    val values = p.toMutableList()
+    while (values.size <= index) values.add(0f)
+    values[index] = value
+    return copy(p = values)
+}
+
 @Composable
 internal fun EasingPanel(state: EditorState, modifier: Modifier = Modifier) {
     val easing = state.easing
@@ -112,16 +119,17 @@ internal fun EasingPanel(state: EditorState, modifier: Modifier = Modifier) {
     val basic = easing.type == "linear" || easing.type == "cubicBezier"
     var lockOvershoot by remember { mutableStateOf(false) }
     var disableOvershoot by remember(easing.type) { mutableStateOf(false) }
+    var loopView by remember(easing.type) { mutableStateOf(false) }
     val requiresOvershoot = easing.type == "cubicBezier" && easing.p.any { it < 0f || it > 1f }
     val overshoot = state.panel != EditorPanel.Speed && basic && !disableOvershoot && (state.overshoot || requiresOvershoot || lockOvershoot)
     LaunchedEffect(overshoot) { lockOvershoot = overshoot }
     Row(modifier.background(Am.Field)) {
-        LeftColumn(state, easing, basic, overshoot, {
+        LeftColumn(state, easing, basic, overshoot, loopView, { loopView = !loopView }, {
             state.overshoot = !overshoot
             disableOvershoot = overshoot
             lockOvershoot = !overshoot
         }, Modifier.weight(168f).fillMaxHeight())
-        Graph(state, easing, overshoot, Modifier.weight(575f).fillMaxHeight().tutorialTarget("easing_graph".takeIf { deskLayout }))
+        Graph(state, easing, overshoot, loopView, Modifier.weight(575f).fillMaxHeight().tutorialTarget("easing_graph".takeIf { deskLayout }))
         Presets(state, easing, family, Modifier.weight(169f).fillMaxHeight())
         Families(state, family, Modifier.weight(168f).fillMaxHeight())
     }
@@ -136,7 +144,7 @@ private fun ColumnScope.Cell(enabled: Boolean = true, modifier: Modifier = Modif
 }
 
 @Composable
-private fun LeftColumn(state: EditorState, easing: Easing, basic: Boolean, overshoot: Boolean, toggleOvershoot: () -> Unit, modifier: Modifier) {
+private fun LeftColumn(state: EditorState, easing: Easing, basic: Boolean, overshoot: Boolean, loopView: Boolean, toggleLoopView: () -> Unit, toggleOvershoot: () -> Unit, modifier: Modifier) {
     var menu by remember { mutableStateOf(false) }
     Column(modifier) {
         Cell(modifier = Modifier.tutorialTarget("back".takeIf { deskLayout }), onClick = { state.easingOpen = false }) { PanelIcon(PanelIcons.Back, Am.OnDark, size = 26.dp, description = stringResource(R.string.topbar_back)); HoldName(stringResource(R.string.topbar_back)) }
@@ -146,6 +154,13 @@ private fun LeftColumn(state: EditorState, easing: Easing, basic: Boolean, overs
             val reverse = stringResource(R.string.a11y_reverse_curve)
             ReverseIcon(Am.OnDark, (if (reversed != null) Modifier else Modifier.dimmed()).semantics { contentDescription = reverse })
             HoldName(reverse)
+        }
+        if (easing.type == "cyclic") {
+            Cell(onClick = toggleLoopView) {
+                val loop = stringResource(R.string.loop)
+                PanelIcon(PanelIcons.TabRotate, if (loopView) Am.Accent else Am.OnDark, size = 26.dp, description = loop)
+                HoldName(loop)
+            }
         }
         Cell(onClick = { menu = true }) {
             PanelIcon(PanelIcons.More, Am.OnDark, size = 26.dp, description = stringResource(R.string.effects_more))
@@ -180,7 +195,7 @@ private fun geoOf(size: IntSize, easing: Easing, overshoot: Boolean): Geo? {
 }
 
 @Composable
-private fun Graph(state: EditorState, easing: Easing, overshoot: Boolean, modifier: Modifier) {
+private fun Graph(state: EditorState, easing: Easing, overshoot: Boolean, loopView: Boolean, modifier: Modifier) {
     val samples = remember(easing) { NativeEngine.ease(easing.toString(), FloatArray(SAMPLES) { it / (SAMPLES - 1f) }) }
     val handles = remember(easing) { easing.handles() }
     val progress = state.keyTarget?.ref?.let { state.keyLayer?.stretchProgress(it) }
@@ -233,11 +248,24 @@ private fun Graph(state: EditorState, easing: Easing, overshoot: Boolean, modifi
             }
             StretchButton(state, 1)
         }
-        if (easing.type == "cyclic") {
+        if (easing.type == "cyclic" && loopView) {
             val crest = easing.p.getOrNull(2) ?: 0.5f
-            Row(Modifier.align(Alignment.BottomEnd).padding(end = 8.dp, bottom = 106.px), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                RampChip(stringResource(R.string.loop_repeat), true, crest >= 0.9f) { state.setEasing(easing.with(2, 1f)) }
-                RampChip(stringResource(R.string.loop_ping_pong), true, crest < 0.9f) { state.setEasing(easing.with(2, 0.5f)) }
+            val alternate = (easing.p.getOrNull(5) ?: 0f) >= 0.5f
+            val pause = (easing.p.getOrNull(4) ?: 0f).coerceIn(0f, 0.9f)
+            Column(
+                Modifier.align(Alignment.BottomEnd).padding(end = 8.dp, bottom = 106.px).width(238.dp),
+                horizontalAlignment = Alignment.End,
+            ) {
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    RampChip(stringResource(R.string.loop_repeat), true, crest >= 0.9f && !alternate) { state.setEasing(easing.withCyclic(2, 1f).withCyclic(5, 0f)) }
+                    RampChip(stringResource(R.string.loop_ping_pong), true, crest < 0.9f && !alternate) { state.setEasing(easing.withCyclic(2, 0.5f).withCyclic(5, 0f)) }
+                    RampChip(stringResource(R.string.loop_alternate), true, alternate) { state.setEasing(easing.withCyclic(2, 1f).withCyclic(5, 1f)) }
+                }
+                Row(Modifier.fillMaxWidth().padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.loop_pause), color = CaptionColour, fontSize = deskSp(9f), maxLines = 1, softWrap = false)
+                    ThinSlider(pause, { state.setEasing(easing.withCyclic(4, it)) }, Modifier.weight(1f).padding(horizontal = 6.dp), valueRange = 0f..0.9f)
+                    Text("${(pause * 100).toInt()}%", color = CaptionColour, fontSize = deskSp(9f), maxLines = 1, softWrap = false)
+                }
             }
         }
     }
