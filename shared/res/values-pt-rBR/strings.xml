@@ -747,6 +747,12 @@
     <string name="backup_restoring_title">Restaurando um backup</string>
     <string name="backup_restore_stopped">A restauração foi interrompida. Nada foi alterado; restaure o mesmo backup novamente para recomeçar.</string>
     <string name="backup_all_projects">Fazer backup de todos os projetos</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">URL da pasta do servidor</string>
+    <string name="backup_webdav_user">Usuário</string>
+    <string name="backup_webdav_password">Senha</string>
+    <string name="backup_webdav_upload">Enviar</string>
+    <string name="backup_webdav_done">Enviado para %1$s</string>
     <string name="backup_backing_up_title">Fazendo backup de todos os projetos</string>
     <string name="backup_result_title">Backup</string>
     <string name="backup_restore_result_title">Restauração</string>

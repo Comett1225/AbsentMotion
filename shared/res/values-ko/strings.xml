@@ -739,6 +739,12 @@
     <string name="backup_restoring_title">백업 복원 중</string>
     <string name="backup_restore_stopped">복원이 중지되었습니다. 변경된 내용은 없습니다. 처음부터 다시 하려면 같은 백업을 다시 복원하세요.</string>
     <string name="backup_all_projects">모든 프로젝트 백업</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">서버 폴더 URL</string>
+    <string name="backup_webdav_user">사용자 이름</string>
+    <string name="backup_webdav_password">비밀번호</string>
+    <string name="backup_webdav_upload">업로드</string>
+    <string name="backup_webdav_done">%1$s에 업로드됨</string>
     <string name="backup_backing_up_title">모든 프로젝트 백업 중</string>
     <string name="backup_result_title">백업</string>
     <string name="backup_restore_result_title">복원</string>

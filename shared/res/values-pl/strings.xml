@@ -751,6 +751,12 @@
     <string name="backup_restoring_title">Przywracanie kopii zapasowej</string>
     <string name="backup_restore_stopped">Przywracanie zostało zatrzymane. Nic nie zmieniono; aby zacząć od nowa, przywróć tę samą kopię zapasową jeszcze raz.</string>
     <string name="backup_all_projects">Utwórz kopię zapasową wszystkich projektów</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">URL folderu serwera</string>
+    <string name="backup_webdav_user">Nazwa użytkownika</string>
+    <string name="backup_webdav_password">Hasło</string>
+    <string name="backup_webdav_upload">Wyślij</string>
+    <string name="backup_webdav_done">Wysłano do %1$s</string>
     <string name="backup_backing_up_title">Tworzenie kopii zapasowej wszystkich projektów</string>
     <string name="backup_result_title">Kopia zapasowa</string>
     <string name="backup_restore_result_title">Przywracanie</string>

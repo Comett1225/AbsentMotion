@@ -739,6 +739,12 @@
     <string name="backup_restoring_title">正在還原備份</string>
     <string name="backup_restore_stopped">還原已停止。沒有變更任何內容；請再次還原同一份備份以重新開始。</string>
     <string name="backup_all_projects">備份所有專案</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">伺服器資料夾 URL</string>
+    <string name="backup_webdav_user">使用者名稱</string>
+    <string name="backup_webdav_password">密碼</string>
+    <string name="backup_webdav_upload">上傳</string>
+    <string name="backup_webdav_done">已上傳到 %1$s</string>
     <string name="backup_backing_up_title">正在備份所有專案</string>
     <string name="backup_result_title">備份</string>
     <string name="backup_restore_result_title">還原</string>

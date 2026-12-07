@@ -743,6 +743,12 @@
     <string name="backup_restoring_title">बैकअप बहाल हो रहा है</string>
     <string name="backup_restore_stopped">रिस्टोर रुक गया। कुछ भी नहीं बदला; दोबारा शुरू करने के लिए वही बैकअप फिर से रिस्टोर करें।</string>
     <string name="backup_all_projects">सभी प्रोजेक्ट का बैकअप लें</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">सर्वर फ़ोल्डर URL</string>
+    <string name="backup_webdav_user">उपयोगकर्ता नाम</string>
+    <string name="backup_webdav_password">पासवर्ड</string>
+    <string name="backup_webdav_upload">अपलोड</string>
+    <string name="backup_webdav_done">%1$s पर अपलोड हुआ</string>
     <string name="backup_backing_up_title">सभी प्रोजेक्ट का बैकअप लिया जा रहा है</string>
     <string name="backup_result_title">बैकअप</string>
     <string name="backup_restore_result_title">रीस्टोर</string>

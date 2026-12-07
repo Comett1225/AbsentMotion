@@ -739,6 +739,12 @@
     <string name="backup_restoring_title">กำลังกู้คืนข้อมูลสำรอง</string>
     <string name="backup_restore_stopped">การกู้คืนหยุดลง ไม่มีอะไรเปลี่ยนแปลง โปรดกู้คืนข้อมูลสำรองเดิมอีกครั้งเพื่อเริ่มใหม่</string>
     <string name="backup_all_projects">สำรองข้อมูลโปรเจกต์ทั้งหมด</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">URL โฟลเดอร์เซิร์ฟเวอร์</string>
+    <string name="backup_webdav_user">ชื่อผู้ใช้</string>
+    <string name="backup_webdav_password">รหัสผ่าน</string>
+    <string name="backup_webdav_upload">อัปโหลด</string>
+    <string name="backup_webdav_done">อัปโหลดไปยัง %1$s</string>
     <string name="backup_backing_up_title">กำลังสำรองข้อมูลโปรเจกต์ทั้งหมด</string>
     <string name="backup_result_title">สำรองข้อมูล</string>
     <string name="backup_restore_result_title">กู้คืน</string>

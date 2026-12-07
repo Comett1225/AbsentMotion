@@ -747,6 +747,12 @@
     <string name="backup_restoring_title">Restauration d’une sauvegarde</string>
     <string name="backup_restore_stopped">La restauration s’est arrêtée. Rien n’a été modifié ; restaurez à nouveau la même sauvegarde pour recommencer.</string>
     <string name="backup_all_projects">Sauvegarder tous les projets</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">URL du dossier serveur</string>
+    <string name="backup_webdav_user">Nom d\'utilisateur</string>
+    <string name="backup_webdav_password">Mot de passe</string>
+    <string name="backup_webdav_upload">Envoyer</string>
+    <string name="backup_webdav_done">Envoyé vers %1$s</string>
     <string name="backup_backing_up_title">Sauvegarde de tous les projets</string>
     <string name="backup_result_title">Sauvegarde</string>
     <string name="backup_restore_result_title">Restauration</string>

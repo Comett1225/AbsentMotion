@@ -747,6 +747,12 @@
     <string name="backup_restoring_title">Ripristino del backup</string>
     <string name="backup_restore_stopped">Ripristino interrotto. Non è stato modificato nulla; ripristina di nuovo lo stesso backup per ricominciare.</string>
     <string name="backup_all_projects">Esegui il backup di tutti i progetti</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">URL cartella server</string>
+    <string name="backup_webdav_user">Nome utente</string>
+    <string name="backup_webdav_password">Password</string>
+    <string name="backup_webdav_upload">Carica</string>
+    <string name="backup_webdav_done">Caricato in %1$s</string>
     <string name="backup_backing_up_title">Backup di tutti i progetti</string>
     <string name="backup_result_title">Backup</string>
     <string name="backup_restore_result_title">Ripristino</string>

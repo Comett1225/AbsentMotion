@@ -743,6 +743,12 @@
     <string name="backup_restoring_title">ব্যাকআপ পুনরুদ্ধার হচ্ছে</string>
     <string name="backup_restore_stopped">রিস্টোর থেমে গেছে। কিছুই বদলায়নি; আবার শুরু করতে একই ব্যাকআপ আবার রিস্টোর করুন।</string>
     <string name="backup_all_projects">সব প্রজেক্ট ব্যাকআপ করুন</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">সার্ভার ফোল্ডার URL</string>
+    <string name="backup_webdav_user">ব্যবহারকারীর নাম</string>
+    <string name="backup_webdav_password">পাসওয়ার্ড</string>
+    <string name="backup_webdav_upload">আপলোড</string>
+    <string name="backup_webdav_done">%1$s-এ আপলোড হয়েছে</string>
     <string name="backup_backing_up_title">সব প্রজেক্ট ব্যাকআপ হচ্ছে</string>
     <string name="backup_result_title">ব্যাকআপ</string>
     <string name="backup_restore_result_title">পুনরুদ্ধার</string>

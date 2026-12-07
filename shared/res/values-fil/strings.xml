@@ -743,6 +743,12 @@
     <string name="backup_restoring_title">Ibinabalik ang backup</string>
     <string name="backup_restore_stopped">Huminto ang pag-restore. Walang binago; i-restore ulit ang parehong backup para magsimulang muli.</string>
     <string name="backup_all_projects">I-backup ang lahat ng proyekto</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">URL ng server folder</string>
+    <string name="backup_webdav_user">Username</string>
+    <string name="backup_webdav_password">Password</string>
+    <string name="backup_webdav_upload">I-upload</string>
+    <string name="backup_webdav_done">Na-upload sa %1$s</string>
     <string name="backup_backing_up_title">Nagba-backup ng lahat ng proyekto</string>
     <string name="backup_result_title">Backup</string>
     <string name="backup_restore_result_title">I-restore</string>

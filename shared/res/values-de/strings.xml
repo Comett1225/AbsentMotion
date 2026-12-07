@@ -743,6 +743,12 @@
     <string name="backup_restoring_title">Sicherung wird wiederhergestellt</string>
     <string name="backup_restore_stopped">Die Wiederherstellung wurde angehalten. Es wurde nichts geändert; stelle dasselbe Backup noch einmal wieder her, um neu zu beginnen.</string>
     <string name="backup_all_projects">Alle Projekte sichern</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">Serverordner-URL</string>
+    <string name="backup_webdav_user">Benutzername</string>
+    <string name="backup_webdav_password">Passwort</string>
+    <string name="backup_webdav_upload">Hochladen</string>
+    <string name="backup_webdav_done">Hochgeladen nach %1$s</string>
     <string name="backup_backing_up_title">Alle Projekte werden gesichert</string>
     <string name="backup_result_title">Sicherung</string>
     <string name="backup_restore_result_title">Wiederherstellung</string>

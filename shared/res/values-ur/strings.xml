@@ -743,6 +743,12 @@
     <string name="backup_restoring_title">بیک اپ بحال ہو رہا ہے</string>
     <string name="backup_restore_stopped">ریسٹور رک گیا۔ کچھ نہیں بدلا؛ دوبارہ شروع کرنے کے لیے وہی بیک اپ دوبارہ ریسٹور کریں۔</string>
     <string name="backup_all_projects">تمام پروجیکٹس کا بیک اپ بنائیں</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">سرور فولڈر URL</string>
+    <string name="backup_webdav_user">صارف نام</string>
+    <string name="backup_webdav_password">پاس ورڈ</string>
+    <string name="backup_webdav_upload">اپ لوڈ</string>
+    <string name="backup_webdav_done">‏%1$s پر اپ لوڈ ہو گیا</string>
     <string name="backup_backing_up_title">تمام پروجیکٹس کا بیک اپ بنایا جا رہا ہے</string>
     <string name="backup_result_title">بیک اپ</string>
     <string name="backup_restore_result_title">بحالی</string>

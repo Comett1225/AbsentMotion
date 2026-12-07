@@ -743,6 +743,12 @@
     <string name="backup_restoring_title">Yedek geri yükleniyor</string>
     <string name="backup_restore_stopped">Geri yükleme durdu. Hiçbir şey değişmedi; baştan başlamak için aynı yedeği yeniden geri yükleyin.</string>
     <string name="backup_all_projects">Tüm projeleri yedekle</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">Sunucu klasörü URL\'si</string>
+    <string name="backup_webdav_user">Kullanıcı adı</string>
+    <string name="backup_webdav_password">Parola</string>
+    <string name="backup_webdav_upload">Yükle</string>
+    <string name="backup_webdav_done">%1$s konumuna yüklendi</string>
     <string name="backup_backing_up_title">Tüm projeler yedekleniyor</string>
     <string name="backup_result_title">Yedekleme</string>
     <string name="backup_restore_result_title">Geri yükleme</string>
