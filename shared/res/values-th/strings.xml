@@ -3241,4 +3241,5 @@
     <string name="audio_tab_dynamics">ไดนามิก</string>
     <string name="audio_tab_space">พื้นที่</string>
     <string name="audio_tab_pitch">ระดับเสียง</string>
+    <string name="audio_fx_bass_treble">เบสและแหลม</string>
 </resources>

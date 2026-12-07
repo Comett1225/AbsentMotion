@@ -3284,4 +3284,5 @@
     <string name="audio_tab_dynamics">دینامیک</string>
     <string name="audio_tab_space">فضا</string>
     <string name="audio_tab_pitch">زیروبمی</string>
+    <string name="audio_fx_bass_treble">باس و زیر</string>
 </resources>

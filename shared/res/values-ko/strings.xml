@@ -3241,4 +3241,5 @@
     <string name="audio_tab_dynamics">다이내믹</string>
     <string name="audio_tab_space">공간</string>
     <string name="audio_tab_pitch">피치</string>
+    <string name="audio_fx_bass_treble">저음과 고음</string>
 </resources>

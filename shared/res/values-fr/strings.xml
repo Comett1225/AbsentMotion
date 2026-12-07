@@ -3327,4 +3327,5 @@
     <string name="audio_tab_dynamics">Dynamique</string>
     <string name="audio_tab_space">Espace</string>
     <string name="audio_tab_pitch">Hauteur</string>
+    <string name="audio_fx_bass_treble">Basses et aigus</string>
 </resources>

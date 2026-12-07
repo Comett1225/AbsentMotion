@@ -3370,4 +3370,5 @@
     <string name="audio_tab_dynamics">Динаміка</string>
     <string name="audio_tab_space">Простір</string>
     <string name="audio_tab_pitch">Висота</string>
+    <string name="audio_fx_bass_treble">Темброблок</string>
 </resources>

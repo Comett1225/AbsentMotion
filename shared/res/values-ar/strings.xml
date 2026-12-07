@@ -3456,4 +3456,5 @@
     <string name="audio_tab_dynamics">الديناميكيات</string>
     <string name="audio_tab_space">الفضاء</string>
     <string name="audio_tab_pitch">النغمة</string>
+    <string name="audio_fx_bass_treble">الجهير والحدة</string>
 </resources>

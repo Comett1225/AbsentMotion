@@ -3284,4 +3284,5 @@
     <string name="audio_tab_dynamics">Dynamics</string>
     <string name="audio_tab_space">Space</string>
     <string name="audio_tab_pitch">Pitch</string>
+    <string name="audio_fx_bass_treble">Bass at Treble</string>
 </resources>

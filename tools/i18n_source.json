@@ -333,6 +333,7 @@
  "asset_properties": "Asset Properties",
  "audio_choice_off": "Off",
  "audio_choice_on": "On",
+ "audio_fx_bass_treble": "Bass & Treble",
  "audio_fx_compressor": "Compressor",
  "audio_fx_echo": "Echo",
  "audio_fx_equalizer": "Equalizer",

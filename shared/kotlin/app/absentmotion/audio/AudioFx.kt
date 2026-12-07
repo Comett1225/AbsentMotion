@@ -34,6 +34,10 @@ enum class FxKind(val id: Int, val xml: String, @StringRes val label: Int, val p
     )),
     LowPass(1, "lowpass", R.string.audio_fx_low_pass, filter(5000f)),
     HighPass(2, "highpass", R.string.audio_fx_high_pass, filter(200f)),
+    BassTreble(11, "basstreble", R.string.audio_fx_bass_treble, listOf(
+        FxParam("bass", R.string.audio_param_bass, -24f, 24f, 0f, "dB"),
+        FxParam("treble", R.string.audio_param_treble, -24f, 24f, 0f, "dB"),
+    )),
     Reverb(3, "reverb", R.string.audio_fx_reverb, listOf(
         FxParam("room", R.string.audio_param_room_size, 0f, 1f, 0.5f, "%"),
         FxParam("damping", R.string.audio_param_damping, 0f, 1f, 0.5f, "%"),
@@ -155,6 +159,9 @@ private fun AudioFx.units(kind: FxKind): List<FxUnit> = when (kind) {
     FxKind.HighPitch -> listOf(FxUnit(kind.id, mix, bypass, floatArrayOf(this[kind.params[0]])))
     FxKind.LowPitch -> listOf(FxUnit(kind.id, mix, bypass, floatArrayOf(-this[kind.params[0]])))
     FxKind.Voice -> voiceUnits()
+    FxKind.BassTreble -> listOf(FxUnit(FxKind.Eq.id, mix, bypass, floatArrayOf(
+        150f, this[kind.params[0]], 400f, 0f, 0.70710677f, 1500f, 0f, 0.70710677f, 5000f, 0f, 0.70710677f, 4000f, this[kind.params[1]],
+    )))
     FxKind.LowPass, FxKind.HighPass -> listOf(FxUnit(kind.id, mix, bypass, FloatArray(kind.params.size) { this[kind.params[it]] } + if (flatSlope) 1f else 0f))
     else -> listOf(FxUnit(kind.id, mix, bypass, FloatArray(kind.params.size) { this[kind.params[it]] }))
 }

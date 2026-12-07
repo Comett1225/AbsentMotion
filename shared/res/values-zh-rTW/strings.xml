@@ -3241,4 +3241,5 @@
     <string name="audio_tab_dynamics">動態</string>
     <string name="audio_tab_space">空間</string>
     <string name="audio_tab_pitch">音高</string>
+    <string name="audio_fx_bass_treble">低音與高音</string>
 </resources>

@@ -5,6 +5,7 @@ import app.absentmotion.model.Scene
 import app.absentmotion.ui.editor.effects.AudioOrder
 import app.absentmotion.ui.editor.effects.AudioTabs
 import app.absentmotion.ui.editor.effects.audioTabOf
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -21,6 +22,7 @@ class AudioTabsTest {
 
     @Test fun filtersAndDynamicsStayInTheirOwnTabs() {
         assertEquals("eq", audioTabOf(FxKind.Eq))
+        assertEquals("eq", audioTabOf(FxKind.BassTreble))
         assertEquals("eq", audioTabOf(FxKind.LowPass))
         assertEquals("eq", audioTabOf(FxKind.HighPass))
         assertEquals("dynamics", audioTabOf(FxKind.Compressor))
@@ -42,6 +44,22 @@ class AudioTabsTest {
         val mid = AudioFx.of(FxKind.Eq, "mid2Gain" to 12f, "mid2Freq" to 1500f, "mid2Q" to 1f)
         assertTrue(mid.eqDb(1500f) > 10f)
         assertEquals(0f, AudioFx.of(FxKind.Reverb).eqDb(1000f), 0.01f)
+    }
+
+    @Test fun bassAndTrebleBecomeOneEqualizerUnit() {
+        val flat = listOf(AudioFx.of(FxKind.BassTreble)).spec()!!
+        assertArrayEquals(intArrayOf(FxKind.Eq.id), flat.kinds)
+        assertEquals(15, flat.values.size)
+        assertEquals(150f, flat.values[2], 0.01f)
+        assertEquals(4000f, flat.values[13], 0.01f)
+        assertEquals(0f, flat.values[3], 0.01f)
+        assertEquals(0f, flat.values[14], 0.01f)
+        val shaped = listOf(AudioFx.of(FxKind.BassTreble, "bass" to 6f, "treble" to -4f)).spec()!!
+        assertEquals(6f, shaped.values[3], 0.01f)
+        assertEquals(-4f, shaped.values[14], 0.01f)
+        assertEquals(0f, shaped.values[5], 0.01f)
+        assertEquals(0f, shaped.values[8], 0.01f)
+        assertEquals(0f, shaped.values[11], 0.01f)
     }
 
     @Test fun anEqualizerBandCanBeKeyframed() {
