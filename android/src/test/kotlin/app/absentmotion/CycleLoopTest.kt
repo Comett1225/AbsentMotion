@@ -2,6 +2,7 @@ package app.absentmotion
 
 import app.absentmotion.editor.CycleMode
 import app.absentmotion.editor.CycleSettings
+import app.absentmotion.editor.keyframedRefs
 import app.absentmotion.editor.withCycleLoop
 import app.absentmotion.model.Layer
 import app.absentmotion.model.PropRef
@@ -80,5 +81,16 @@ class CycleLoopTest {
         assertEquals(2, keys.count { it.gen != null })
         assertTrue(keys.last().t <= 1f)
         assertEquals(2f, keys.last().v.substringBefore(',').toFloat(), 1e-3f)
+    }
+
+    @Test fun effectParametersAreLoopable() {
+        val effect = Layer(XmlNode.parse(
+            """<shape id="1" startTime="0" endTime="4000"><effect id="absent.blur" owner="1"><property name="radius" type="float"><kf t="0" v="0"/><kf t="0.25" v="10"/></property></effect></shape>"""
+        ))
+        val ref = PropRef(PropRef.Kind.Effect, "radius", 0)
+        assertTrue(effect.keyframedRefs().contains(ref))
+        val keys = effect.element(ref)!!.keyframes
+        val looped = effect.withCycleLoop(ref, CycleSettings(mode = CycleMode.Repeat, repeats = 2))!!
+        assertTrue(looped.element(ref)!!.keyframes.size > keys.size)
     }
 }

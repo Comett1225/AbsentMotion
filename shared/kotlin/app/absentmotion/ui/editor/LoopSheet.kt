@@ -44,7 +44,9 @@ import app.absentmotion.ui.editor.panels.RampChip
 import app.absentmotion.ui.theme.Am
 
 @Composable
-private fun refLabel(ref: PropRef): String = when (ref.name) {
+private fun refLabel(ref: PropRef): String = if (ref.kind == PropRef.Kind.Effect) {
+    "${ref.effectIndex + 1} · ${ref.name}"
+} else when (ref.name) {
     "location" -> stringResource(R.string.history_position)
     "scale" -> stringResource(R.string.history_size)
     "rotation" -> stringResource(R.string.history_rotation)
