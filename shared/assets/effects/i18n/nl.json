@@ -10962,6 +10962,30 @@
      "label": "Alfa"
     }
    }
+  },
+  "cclightsweep": {
+   "name": "CC Light Sweep",
+   "description": "Bewegende lichtband: Midden en Richting plaatsen de straal, Breedte en Veeg grootte en positie, Intensiteit en Kleur de glans.",
+   "params": {
+    "center": {
+     "label": "Midden"
+    },
+    "angle": {
+     "label": "Richting"
+    },
+    "width": {
+     "label": "Breedte"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "sweep": {
+     "label": "Veeg"
+    }
+   }
   }
  }
 }

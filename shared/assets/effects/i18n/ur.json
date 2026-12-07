@@ -10962,6 +10962,30 @@
      "label": "الفا"
     }
    }
+  },
+  "cclightsweep": {
+   "name": "CC Light Sweep",
+   "description": "چلتی روشنی کی پٹی: مرکز اور سمت شعاع رکھتے ہیں، چوڑائی اور سوئپ سائز و پوزیشن، شدت اور رنگ چمک۔",
+   "params": {
+    "center": {
+     "label": "مرکز"
+    },
+    "angle": {
+     "label": "سمت"
+    },
+    "width": {
+     "label": "چوڑائی"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "sweep": {
+     "label": "سوئپ"
+    }
+   }
   }
  }
 }

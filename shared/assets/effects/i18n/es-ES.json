@@ -10962,6 +10962,30 @@
      "label": "Alfa"
     }
    }
+  },
+  "cclightsweep": {
+   "name": "CC Light Sweep",
+   "description": "Banda de luz en movimiento: Centro y Dirección colocan el haz, Ancho y Barrido su tamaño y posición, Intensidad y Color el brillo.",
+   "params": {
+    "center": {
+     "label": "Centro"
+    },
+    "angle": {
+     "label": "Dirección"
+    },
+    "width": {
+     "label": "Ancho"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "sweep": {
+     "label": "Barrido"
+    }
+   }
   }
  }
 }

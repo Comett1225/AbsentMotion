@@ -10962,6 +10962,30 @@
      "label": "Alpha"
     }
    }
+  },
+  "cclightsweep": {
+   "name": "CC Light Sweep",
+   "description": "Dải sáng di chuyển: Tâm và Hướng đặt chùm sáng, Chiều rộng và Quét đặt kích thước và vị trí, Cường độ và Màu điều khiển ánh sáng.",
+   "params": {
+    "center": {
+     "label": "Tâm"
+    },
+    "angle": {
+     "label": "Hướng"
+    },
+    "width": {
+     "label": "Chiều rộng"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "sweep": {
+     "label": "Quét"
+    }
+   }
   }
  }
 }

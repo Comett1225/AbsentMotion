@@ -10962,6 +10962,30 @@
      "label": "Alfa"
     }
    }
+  },
+  "cclightsweep": {
+   "name": "CC Light Sweep",
+   "description": "Faixa de luz em movimento: Centro e Direção posicionam o feixe, Largura e Varredura tamanho e posição, Intensidade e Cor o brilho.",
+   "params": {
+    "center": {
+     "label": "Centro"
+    },
+    "angle": {
+     "label": "Direção"
+    },
+    "width": {
+     "label": "Largura"
+    },
+    "intensity": {
+     "label": "Intensidade"
+    },
+    "color": {
+     "label": "Cor"
+    },
+    "sweep": {
+     "label": "Varredura"
+    }
+   }
   }
  }
 }

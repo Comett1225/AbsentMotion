@@ -10962,6 +10962,30 @@
      "label": "Alfa"
     }
    }
+  },
+  "cclightsweep": {
+   "name": "CC Light Sweep",
+   "description": "Jalur cahaya bergerak: Pusat dan Arah meletakkan pancaran, Lebar dan Sapuan saiz serta kedudukan, Keamatan dan Warna kilau.",
+   "params": {
+    "center": {
+     "label": "Pusat"
+    },
+    "angle": {
+     "label": "Arah"
+    },
+    "width": {
+     "label": "Lebar"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "sweep": {
+     "label": "Sapuan"
+    }
+   }
   }
  }
 }

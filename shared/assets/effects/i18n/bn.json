@@ -10962,6 +10962,30 @@
      "label": "আলফা"
     }
    }
+  },
+  "cclightsweep": {
+   "name": "CC Light Sweep",
+   "description": "চলমান আলোর পটি: কেন্দ্র ও দিক রশ্মি রাখে, প্রস্থ ও সুইপ আকার ও অবস্থান, তীব্রতা ও রং ঝলক।",
+   "params": {
+    "center": {
+     "label": "কেন্দ্র"
+    },
+    "angle": {
+     "label": "দিক"
+    },
+    "width": {
+     "label": "প্রস্থ"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "color": {
+     "label": "রং"
+    },
+    "sweep": {
+     "label": "সুইপ"
+    }
+   }
   }
  }
 }

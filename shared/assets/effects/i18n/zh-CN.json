@@ -10962,6 +10962,30 @@
      "label": "透明度"
     }
    }
+  },
+  "cclightsweep": {
+   "name": "CC Light Sweep",
+   "description": "移动光带：中心和方向放置光束，宽度和扫描决定大小与位置，强度和颜色控制高光。",
+   "params": {
+    "center": {
+     "label": "中心"
+    },
+    "angle": {
+     "label": "方向"
+    },
+    "width": {
+     "label": "宽度"
+    },
+    "intensity": {
+     "label": "强度"
+    },
+    "color": {
+     "label": "颜色"
+    },
+    "sweep": {
+     "label": "扫描"
+    }
+   }
   }
  }
 }

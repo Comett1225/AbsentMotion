@@ -10962,6 +10962,30 @@
      "label": "Alfa"
     }
    }
+  },
+  "cclightsweep": {
+   "name": "CC Light Sweep",
+   "description": "Hareketli ışık bandı: Merkez ve Yön ışını yerleştirir, Genişlik ve Tarama boyut ile konumu, Yoğunluk ve Renk parlaklığı belirler.",
+   "params": {
+    "center": {
+     "label": "Merkez"
+    },
+    "angle": {
+     "label": "Yön"
+    },
+    "width": {
+     "label": "Genişlik"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "sweep": {
+     "label": "Tarama"
+    }
+   }
   }
  }
 }

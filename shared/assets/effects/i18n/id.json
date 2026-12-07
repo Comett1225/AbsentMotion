@@ -10962,6 +10962,30 @@
      "label": "Alpha"
     }
    }
+  },
+  "cclightsweep": {
+   "name": "CC Light Sweep",
+   "description": "Pita cahaya bergerak: Pusat dan Arah menempatkan berkas, Lebar dan Sapuan ukuran dan posisi, Intensitas dan Warna kilau.",
+   "params": {
+    "center": {
+     "label": "Pusat"
+    },
+    "angle": {
+     "label": "Arah"
+    },
+    "width": {
+     "label": "Lebar"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "sweep": {
+     "label": "Sapuan"
+    }
+   }
   }
  }
 }

@@ -10962,6 +10962,30 @@
      "label": "آلفا"
     }
    }
+  },
+  "cclightsweep": {
+   "name": "CC Light Sweep",
+   "description": "نوار نور متحرک: مرکز و جهت پرتو را می‌گذارند، پهنا و جاروب اندازه و موقعیت، شدت و رنگ درخشش را.",
+   "params": {
+    "center": {
+     "label": "مرکز"
+    },
+    "angle": {
+     "label": "جهت"
+    },
+    "width": {
+     "label": "پهنا"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "sweep": {
+     "label": "جاروب"
+    }
+   }
   }
  }
 }

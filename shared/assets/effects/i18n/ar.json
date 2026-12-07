@@ -10962,6 +10962,30 @@
      "label": "ألفا"
     }
    }
+  },
+  "cclightsweep": {
+   "name": "CC Light Sweep",
+   "description": "شريط ضوء متحرك: المركز والاتجاه يضعان الشعاع، والعرض والمسح حجمه وموضعه، والشدة واللون اللمعان.",
+   "params": {
+    "center": {
+     "label": "المركز"
+    },
+    "angle": {
+     "label": "الاتجاه"
+    },
+    "width": {
+     "label": "العرض"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "sweep": {
+     "label": "المسح"
+    }
+   }
   }
  }
 }

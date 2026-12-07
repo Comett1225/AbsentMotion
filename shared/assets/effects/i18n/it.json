@@ -10962,6 +10962,30 @@
      "label": "Alfa"
     }
    }
+  },
+  "cclightsweep": {
+   "name": "CC Light Sweep",
+   "description": "Banda di luce in movimento: Centro e Direzione posizionano il fascio, Larghezza e Scorrimento dimensione e posizione, Intensità e Colore il bagliore.",
+   "params": {
+    "center": {
+     "label": "Centro"
+    },
+    "angle": {
+     "label": "Direzione"
+    },
+    "width": {
+     "label": "Larghezza"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "sweep": {
+     "label": "Scorrimento"
+    }
+   }
   }
  }
 }

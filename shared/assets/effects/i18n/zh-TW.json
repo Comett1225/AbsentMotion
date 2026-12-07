@@ -10962,6 +10962,30 @@
      "label": "Alpha"
     }
    }
+  },
+  "cclightsweep": {
+   "name": "CC Light Sweep",
+   "description": "移動光帶：中心和方向放置光束，寬度和掃描決定大小與位置，強度和顏色控制高光。",
+   "params": {
+    "center": {
+     "label": "中心"
+    },
+    "angle": {
+     "label": "方向"
+    },
+    "width": {
+     "label": "寬度"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "sweep": {
+     "label": "掃描"
+    }
+   }
   }
  }
 }

@@ -10962,6 +10962,30 @@
      "label": "Alpha"
     }
    }
+  },
+  "cclightsweep": {
+   "name": "CC Light Sweep",
+   "description": "Bande de lumière mobile : Centre et Direction placent le faisceau, Largeur et Balayage sa taille et sa position, Intensité et Couleur l'éclat.",
+   "params": {
+    "center": {
+     "label": "Centre"
+    },
+    "angle": {
+     "label": "Direction"
+    },
+    "width": {
+     "label": "Largeur"
+    },
+    "intensity": {
+     "label": "Intensité"
+    },
+    "color": {
+     "label": "Couleur"
+    },
+    "sweep": {
+     "label": "Balayage"
+    }
+   }
   }
  }
 }

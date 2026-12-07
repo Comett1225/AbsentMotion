@@ -10962,6 +10962,30 @@
      "label": "Alpha"
     }
    }
+  },
+  "cclightsweep": {
+   "name": "CC Light Sweep",
+   "description": "Gumagalaw na light band: inilalagay ng Sentro at Direksyon ang sinag, Sukat at Sweep ang laki at posisyon, Tindi at Kulay ang kinang.",
+   "params": {
+    "center": {
+     "label": "Sentro"
+    },
+    "angle": {
+     "label": "Direksyon"
+    },
+    "width": {
+     "label": "Lapad"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "sweep": {
+     "label": "Sweep"
+    }
+   }
   }
  }
 }

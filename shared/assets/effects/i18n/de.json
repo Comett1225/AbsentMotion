@@ -10962,6 +10962,30 @@
      "label": "Alpha"
     }
    }
+  },
+  "cclightsweep": {
+   "name": "CC Light Sweep",
+   "description": "Wanderndes Lichtband: Mitte und Richtung legen den Strahl fest, Breite und Durchlauf Größe und Position, Intensität und Farbe den Glanz.",
+   "params": {
+    "center": {
+     "label": "Mitte"
+    },
+    "angle": {
+     "label": "Richtung"
+    },
+    "width": {
+     "label": "Breite"
+    },
+    "intensity": {
+     "label": "Intensität"
+    },
+    "color": {
+     "label": "Farbe"
+    },
+    "sweep": {
+     "label": "Durchlauf"
+    }
+   }
   }
  }
 }

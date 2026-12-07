@@ -10962,6 +10962,30 @@
      "label": "알파"
     }
    }
+  },
+  "cclightsweep": {
+   "name": "CC Light Sweep",
+   "description": "움직이는 빛 띠: 중심과 방향이 광선을 배치하고, 너비와 스윕이 크기와 위치, 강도와 색상이 광채를 정합니다.",
+   "params": {
+    "center": {
+     "label": "중심"
+    },
+    "angle": {
+     "label": "방향"
+    },
+    "width": {
+     "label": "너비"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "sweep": {
+     "label": "스윕"
+    }
+   }
   }
  }
 }

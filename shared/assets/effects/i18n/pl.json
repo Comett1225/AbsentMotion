@@ -10962,6 +10962,30 @@
      "label": "Alfa"
     }
    }
+  },
+  "cclightsweep": {
+   "name": "CC Light Sweep",
+   "description": "Ruchomy pas światła: Środek i Kierunek ustawiają wiązkę, Szerokość i Przesunięcie rozmiar i położenie, Intensywność i Kolor blask.",
+   "params": {
+    "center": {
+     "label": "Środek"
+    },
+    "angle": {
+     "label": "Kierunek"
+    },
+    "width": {
+     "label": "Szerokość"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "sweep": {
+     "label": "Przesunięcie"
+    }
+   }
   }
  }
 }

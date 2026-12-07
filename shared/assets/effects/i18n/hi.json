@@ -10962,6 +10962,30 @@
      "label": "अल्फ़ा"
     }
    }
+  },
+  "cclightsweep": {
+   "name": "CC Light Sweep",
+   "description": "चलती प्रकाश पट्टी: केंद्र और दिशा किरण रखते हैं, चौड़ाई और स्वीप आकार व स्थिति, तीव्रता और रंग चमक।",
+   "params": {
+    "center": {
+     "label": "केंद्र"
+    },
+    "angle": {
+     "label": "दिशा"
+    },
+    "width": {
+     "label": "चौड़ाई"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "color": {
+     "label": "रंग"
+    },
+    "sweep": {
+     "label": "स्वीप"
+    }
+   }
   }
  }
 }

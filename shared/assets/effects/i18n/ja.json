@@ -10962,6 +10962,30 @@
      "label": "アルファ"
     }
    }
+  },
+  "cclightsweep": {
+   "name": "CC Light Sweep",
+   "description": "動く光の帯：中心と方向が光線を置き、幅とスイープが大きさと位置、強さと色が輝きを決めます。",
+   "params": {
+    "center": {
+     "label": "中心"
+    },
+    "angle": {
+     "label": "方向"
+    },
+    "width": {
+     "label": "幅"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "color": {
+     "label": "色"
+    },
+    "sweep": {
+     "label": "スイープ"
+    }
+   }
   }
  }
 }
