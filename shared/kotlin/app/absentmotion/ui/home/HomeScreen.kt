@@ -516,7 +516,29 @@ private fun ProjectsPane(
 ) {
     val thumbs = remember {
         object : LinkedHashMap<String, Thumb>(16, 0.75f, true) {
-            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Thumb>?) = size > 64
+            private var bytes = 0L
+
+            override fun put(key: String, value: Thumb): Thumb? {
+                val old = super.put(key, value)
+                if (old != null) bytes -= old.image.width.toLong() * old.image.height * 4L
+                bytes += value.image.width.toLong() * value.image.height * 4L
+                val it = entries.iterator()
+                while (it.hasNext() && (bytes > 8L * 1024 * 1024 || size > 64)) {
+                    val entry = it.next()
+                    it.remove()
+                    bytes -= entry.value.image.width.toLong() * entry.value.image.height * 4L
+                }
+                return old
+            }
+
+            override fun remove(key: String): Thumb? = super.remove(key)?.also {
+                bytes -= it.image.width.toLong() * it.image.height * 4L
+            }
+
+            override fun clear() {
+                super.clear()
+                bytes = 0
+            }
         }
     }
     val seen = remember { HashSet<Any>() }
@@ -923,7 +945,7 @@ private fun Thumbnail(info: ProjectInfo, version: Int, cache: MutableMap<String,
         }
         val stamp = withContext(Dispatchers.IO) { file.lastModified() }
         cache[info.id]?.takeIf { it.stamp == stamp }?.let { value = it.image; return@produceState }
-        val decoded = withContext(Dispatchers.IO) { decodeThumbnail(file) }
+        val decoded = withContext(Dispatchers.IO) { decodeThumbnail(file, 240) }
         if (decoded != null) {
             cache[info.id] = Thumb(stamp, decoded)
             value = decoded
