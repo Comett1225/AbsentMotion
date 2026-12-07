@@ -10159,21 +10159,6 @@
      "label": "Intensity"
     }
    }
-  },
-  "cheapstars": {
-   "name": "Cheap Stars",
-   "description": "Adds a cheap layer of twinkling stars.",
-   "params": {
-    "density": {
-     "label": "Density"
-    },
-    "starSize": {
-     "label": "Size"
-    },
-    "brightness": {
-     "label": "Brightness"
-    }
-   }
   }
  }
 }
