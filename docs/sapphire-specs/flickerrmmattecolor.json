@@ -1,0 +1,154 @@
+{
+  "name": "FlickerRmMatteColor",
+  "url": "https://borisfx.com/documentation/sapphire/ae/flickerrmmattecolor/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "group": "Mocha",
+      "default": 0,
+      "range": [0, null],
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "group": "Mocha",
+      "default": 0,
+      "range": [0, null],
+      "description": "Blurs the Mocha Mask by this amount before using, softening mask edges or quantization artifacts and smoothing time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 1],
+      "description": "Controls the strength of the Mocha mask; lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "boolean",
+      "group": "Mocha",
+      "default": false,
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 2],
+      "description": "Scales the Mocha Mask; 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 2],
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 2],
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "vec2",
+      "group": "Mocha",
+      "default": [0, 0],
+      "range": null,
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "group": "Mocha",
+      "default": 0,
+      "range": [-100, 100],
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "group": "Mocha",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "boolean",
+      "group": "Mocha",
+      "default": false,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "boolean",
+      "group": "Mocha",
+      "default": false,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "group": "Mocha",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied: Union uses both areas, Intersect uses their overlap, Mocha Only ignores the Input Mask."
+    },
+    {
+      "name": "Hold Color",
+      "type": "color",
+      "group": "FlickerRmMatteColor",
+      "default": [0.5, 0.5, 0.5],
+      "description": "The requested average output color for the area within the Matte."
+    },
+    {
+      "name": "Set Hold Color",
+      "type": "button",
+      "group": "FlickerRmMatteColor",
+      "description": "Sets Hold Color to the average Source color within the Matte at the current frame, making the output equal the Source at that frame. The button retains no value and turns back off immediately after being pushed."
+    },
+    {
+      "name": "Matte Use",
+      "type": "popup",
+      "group": "FlickerRmMatteColor",
+      "default": "Alpha",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Matte input channels are used to make a monochrome matte: Luma uses the luminance of RGB, Alpha uses only the alpha channel."
+    },
+    {
+      "name": "Invert Matte",
+      "type": "boolean",
+      "group": "FlickerRmMatteColor",
+      "default": false,
+      "description": "If on, inverts the Matte input so the effect is applied where the Matte is black instead of white; has no effect unless a Matte input is provided."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "group": "FlickerRmMatteColor",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency: All Opaque renders slightly faster for fully opaque inputs, Normal processes opacity normally, As Premult treats the image as already premultiplied."
+    }
+  ],
+  "algorithm": "Removes temporal color changes from the Source using a Matte to define the region whose average color must remain constant. For each frame the average color of the Source inside the Matte is measured; per-channel gains are computed as Hold Color divided by that average, and the frame's colors are scaled by those gains so the average within the Matte equals the Hold Color. Hold Color is normally captured from a chosen reference frame with Set Hold Color, which samples that frame's average Source color within the Matte so that frame passes through unchanged; animating or keyframing Hold Color allows intentional color shifts while suppressing flicker. If no Matte input is connected the Source alpha is used instead. A Mocha mask, when present, is resized, blurred, dilated, and combined with the input matte according to the Mocha and Combine Masks parameters."
+}

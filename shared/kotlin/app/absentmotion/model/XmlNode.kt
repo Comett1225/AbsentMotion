@@ -130,11 +130,30 @@ data class XmlNode(
         fun parse(source: Reader, maxNodes: Int = Int.MAX_VALUE): XmlNode {
             val parser = xmlParser()
             parser.setInput(source)
-            while (parser.eventType != XmlPullParser.START_TAG) {
-                if (parser.eventType == XmlPullParser.END_DOCUMENT) throw IllegalArgumentException(AppText.get(R.string.xml_err_empty))
-                parser.next()
-            }
+            parser.startTag()
             return read(parser, 1, intArrayOf(maxNodes))
+        }
+
+        fun parseRoot(source: Reader): XmlNode {
+            val parser = xmlParser()
+            parser.setInput(source)
+            parser.startTag()
+            return XmlNode(parser.name, attributes(parser))
+        }
+
+        private fun XmlPullParser.startTag() {
+            while (eventType != XmlPullParser.START_TAG) {
+                if (eventType == XmlPullParser.END_DOCUMENT) throw IllegalArgumentException(AppText.get(R.string.xml_err_empty))
+                next()
+            }
+        }
+
+        private fun attributes(parser: XmlPullParser): Map<String, String> = when (val count = parser.attributeCount) {
+            0 -> emptyMap()
+            1 -> mapOf(parser.getAttributeName(0) to parser.getAttributeValue(0))
+            else -> LinkedHashMap<String, String>(count + count / 3 + 1).apply {
+                for (i in 0 until count) put(parser.getAttributeName(i), parser.getAttributeValue(i))
+            }
         }
 
         const val IMPORT_NODES = 500_000
@@ -147,25 +166,23 @@ data class XmlNode(
             if (depth > MAX_DEPTH) throw IllegalArgumentException(AppText.get(R.string.xml_err_too_deep, MAX_DEPTH.toString()))
             if (--budget[0] < 0) throw IllegalArgumentException(AppText.get(R.string.xml_err_too_many))
             val name = parser.name
-            val count = parser.attributeCount
-            val attrs = when (count) {
-                0 -> emptyMap()
-                1 -> mapOf(parser.getAttributeName(0) to parser.getAttributeValue(0))
-                else -> LinkedHashMap<String, String>(count + count / 3 + 1).apply {
-                    for (i in 0 until count) put(parser.getAttributeName(i), parser.getAttributeValue(i))
-                }
-            }
-            val children = ArrayList<XmlNode>()
-            val text = StringBuilder()
+            val attrs = attributes(parser)
+            var children: ArrayList<XmlNode>? = null
+            var text: StringBuilder? = null
             while (true) {
                 when (parser.next()) {
-                    XmlPullParser.START_TAG -> children += read(parser, depth + 1, budget)
-                    XmlPullParser.TEXT -> text.append(parser.text)
+                    XmlPullParser.START_TAG -> {
+                        val kids = children ?: ArrayList<XmlNode>().also { children = it }
+                        kids += read(parser, depth + 1, budget)
+                        text = null
+                    }
+                    XmlPullParser.TEXT -> if (children == null) (text ?: StringBuilder().also { text = it }).append(parser.text)
                     XmlPullParser.END_TAG -> break
                     XmlPullParser.END_DOCUMENT -> throw IllegalArgumentException(AppText.get(R.string.xml_err_unexpected_end, name))
                 }
             }
-            return if (children.isEmpty()) XmlNode(name, attrs, text = text.toString()) else XmlNode(name, attrs, children)
+            val kids = children
+            return if (kids == null) XmlNode(name, attrs, text = text?.toString().orEmpty()) else XmlNode(name, attrs, kids)
         }
 
         private fun escape(out: Appendable, s: String) {

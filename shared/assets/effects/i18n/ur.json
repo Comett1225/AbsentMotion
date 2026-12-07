@@ -24,7 +24,10 @@
   "aetone": "رنگ اور ٹون",
   "aetime": "وقت اور حرکت",
   "aenoise": "تخلیق اور شور",
-  "aekey": "میٹ/ماسک/کی"
+  "aekey": "میٹ/ماسک/کی",
+  "sapphire": "Sapphire",
+  "aftereffects": "After Effects",
+  "cycore": "CyCoreFX HD"
  },
  "effects": {
   "advancedchromakey": {
@@ -12172,6 +12175,5619 @@
     },
     "freeze": {
      "label": "منجمد وقت"
+    }
+   }
+  },
+  "sapphire_advanceddefocus": {
+   "name": "Sapphire AdvancedDefocus",
+   "description": "AdvancedDefocus: رداس، سمت اور حد کے کنٹرول کے ساتھ نیلم طرز کے کنارے سے آگاہ دھندلا پن۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    }
+   }
+  },
+  "sapphire_aurora": {
+   "name": "Sapphire Aurora",
+   "description": "Aurora: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_autopaint": {
+   "name": "Sapphire AutoPaint",
+   "description": "AutoPaint: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_bandpass": {
+   "name": "Sapphire BandPass",
+   "description": "BandPass: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_beauty": {
+   "name": "Sapphire Beauty",
+   "description": "Beauty: رداس، سمت اور حد کے کنٹرول کے ساتھ نیلم طرز کے کنارے سے آگاہ دھندلا پن۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    }
+   }
+  },
+  "sapphire_blurchannels": {
+   "name": "Sapphire BlurChannels",
+   "description": "BlurChannels: رداس، سمت اور حد کے کنٹرول کے ساتھ نیلم طرز کے کنارے سے آگاہ دھندلا پن۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    }
+   }
+  },
+  "sapphire_blurchroma": {
+   "name": "Sapphire BlurChroma",
+   "description": "BlurChroma: رداس، سمت اور حد کے کنٹرول کے ساتھ نیلم طرز کے کنارے سے آگاہ دھندلا پن۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    }
+   }
+  },
+  "sapphire_blurmocurves": {
+   "name": "Sapphire BlurMoCurves",
+   "description": "BlurMoCurves: رداس، سمت اور حد کے کنٹرول کے ساتھ نیلم طرز کے کنارے سے آگاہ دھندلا پن۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    }
+   }
+  },
+  "sapphire_blurmotion": {
+   "name": "Sapphire BlurMotion",
+   "description": "BlurMotion: رداس، سمت اور حد کے کنٹرول کے ساتھ نیلم طرز کے کنارے سے آگاہ دھندلا پن۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    }
+   }
+  },
+  "sapphire_bokehlights": {
+   "name": "Sapphire BokehLights",
+   "description": "BokehLights: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_brushchalk": {
+   "name": "Sapphire BrushChalk",
+   "description": "BrushChalk: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_brushoil": {
+   "name": "Sapphire BrushOil",
+   "description": "BrushOil: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_cardflip": {
+   "name": "Sapphire CardFlip",
+   "description": "CardFlip: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_cartoonpaint": {
+   "name": "Sapphire CartoonPaint",
+   "description": "CartoonPaint: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_caustics": {
+   "name": "Sapphire Caustics",
+   "description": "Caustics: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_channelswitcher": {
+   "name": "Sapphire ChannelSwitcher",
+   "description": "ChannelSwitcher: رنگت، سنترپتی، چمک اور پانچ ٹونل شیلیوں کے ساتھ نیلم طرز کا رنگ ایڈجسٹمنٹ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "hue": {
+     "label": "ہیو"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_clampchroma": {
+   "name": "Sapphire ClampChroma",
+   "description": "ClampChroma: رنگت، سنترپتی، چمک اور پانچ ٹونل شیلیوں کے ساتھ نیلم طرز کا رنگ ایڈجسٹمنٹ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "hue": {
+     "label": "ہیو"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_cloudscolorsmooth": {
+   "name": "Sapphire CloudsColorSmooth",
+   "description": "CloudsColorSmooth: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_cloudsmultcolor": {
+   "name": "Sapphire CloudsMultColor",
+   "description": "CloudsMultColor: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_cloudsperspective": {
+   "name": "Sapphire CloudsPerspective",
+   "description": "CloudsPerspective: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_cloudspsyko": {
+   "name": "Sapphire CloudsPsyko",
+   "description": "CloudsPsyko: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_cloudsvortex": {
+   "name": "Sapphire CloudsVortex",
+   "description": "CloudsVortex: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_colorfuse": {
+   "name": "Sapphire ColorFuse",
+   "description": "ColorFuse: رنگت، سنترپتی، چمک اور پانچ ٹونل شیلیوں کے ساتھ نیلم طرز کا رنگ ایڈجسٹمنٹ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "hue": {
+     "label": "ہیو"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_convolve": {
+   "name": "Sapphire Convolve",
+   "description": "Convolve: رداس، سمت اور حد کے کنٹرول کے ساتھ نیلم طرز کے کنارے سے آگاہ دھندلا پن۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    }
+   }
+  },
+  "sapphire_convolvecomp": {
+   "name": "Sapphire ConvolveComp",
+   "description": "ConvolveComp: رداس، سمت اور حد کے کنٹرول کے ساتھ نیلم طرز کے کنارے سے آگاہ دھندلا پن۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    }
+   }
+  },
+  "sapphire_crosshatch": {
+   "name": "Sapphire Crosshatch",
+   "description": "Crosshatch: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_cuttodissolve": {
+   "name": "Sapphire CutToDissolve",
+   "description": "CutToDissolve: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_defocusprism": {
+   "name": "Sapphire DefocusPrism",
+   "description": "DefocusPrism: رداس، سمت اور حد کے کنٹرول کے ساتھ نیلم طرز کے کنارے سے آگاہ دھندلا پن۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    }
+   }
+  },
+  "sapphire_diffuse": {
+   "name": "Sapphire Diffuse",
+   "description": "Diffuse: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_digitaldamage": {
+   "name": "Sapphire DigitalDamage",
+   "description": "DigitalDamage: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_dissolve": {
+   "name": "Sapphire Dissolve",
+   "description": "Dissolve: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolveautopaint": {
+   "name": "Sapphire DissolveAutoPaint",
+   "description": "DissolveAutoPaint: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolvebubble": {
+   "name": "Sapphire DissolveBubble",
+   "description": "DissolveBubble: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolvedefocus": {
+   "name": "Sapphire DissolveDefocus",
+   "description": "DissolveDefocus: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolvediffuse": {
+   "name": "Sapphire DissolveDiffuse",
+   "description": "DissolveDiffuse: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolvedigitaldamage": {
+   "name": "Sapphire DissolveDigitalDamage",
+   "description": "DissolveDigitalDamage: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolvedistort": {
+   "name": "Sapphire DissolveDistort",
+   "description": "DissolveDistort: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolveedgerays": {
+   "name": "Sapphire DissolveEdgeRays",
+   "description": "DissolveEdgeRays: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_dissolvefilm": {
+   "name": "Sapphire DissolveFilm",
+   "description": "DissolveFilm: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolveflashbulbs": {
+   "name": "Sapphire DissolveFlashbulbs",
+   "description": "DissolveFlashbulbs: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_dissolveglare": {
+   "name": "Sapphire DissolveGlare",
+   "description": "DissolveGlare: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_dissolveglint": {
+   "name": "Sapphire DissolveGlint",
+   "description": "DissolveGlint: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_dissolveglintrainbow": {
+   "name": "Sapphire DissolveGlintRainbow",
+   "description": "DissolveGlintRainbow: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_dissolveglow": {
+   "name": "Sapphire DissolveGlow",
+   "description": "DissolveGlow: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_dissolvelensflare": {
+   "name": "Sapphire DissolveLensFlare",
+   "description": "DissolveLensFlare: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_dissolvelightleak": {
+   "name": "Sapphire DissolveLightLeak",
+   "description": "DissolveLightLeak: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_dissolveluma": {
+   "name": "Sapphire DissolveLuma",
+   "description": "DissolveLuma: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolvepixelmosh": {
+   "name": "Sapphire DissolvePixelMosh",
+   "description": "DissolvePixelMosh: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolvepixelsort": {
+   "name": "Sapphire DissolvePixelSort",
+   "description": "DissolvePixelSort: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolvepuddle": {
+   "name": "Sapphire DissolvePuddle",
+   "description": "DissolvePuddle: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolverays": {
+   "name": "Sapphire DissolveRays",
+   "description": "DissolveRays: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_dissolvespeckle": {
+   "name": "Sapphire DissolveSpeckle",
+   "description": "DissolveSpeckle: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolvestatic": {
+   "name": "Sapphire DissolveStatic",
+   "description": "DissolveStatic: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolvetiles": {
+   "name": "Sapphire DissolveTiles",
+   "description": "DissolveTiles: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolveultraglow": {
+   "name": "Sapphire DissolveUltraGlow",
+   "description": "DissolveUltraGlow: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_dissolvevortex": {
+   "name": "Sapphire DissolveVortex",
+   "description": "DissolveVortex: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolvewaves": {
+   "name": "Sapphire DissolveWaves",
+   "description": "DissolveWaves: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolvezap": {
+   "name": "Sapphire DissolveZap",
+   "description": "DissolveZap: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_distort": {
+   "name": "Sapphire Distort",
+   "description": "Distort: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_distortblur": {
+   "name": "Sapphire DistortBlur",
+   "description": "DistortBlur: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_distortchroma": {
+   "name": "Sapphire DistortChroma",
+   "description": "DistortChroma: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_distortrgb": {
+   "name": "Sapphire DistortRGB",
+   "description": "DistortRGB: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_dogvision": {
+   "name": "Sapphire DogVision",
+   "description": "DogVision: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_edgeawareblur": {
+   "name": "Sapphire EdgeAwareBlur",
+   "description": "EdgeAwareBlur: رداس، سمت اور حد کے کنٹرول کے ساتھ نیلم طرز کے کنارے سے آگاہ دھندلا پن۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    }
+   }
+  },
+  "sapphire_edgeblur": {
+   "name": "Sapphire EdgeBlur",
+   "description": "EdgeBlur: رداس، سمت اور حد کے کنٹرول کے ساتھ نیلم طرز کے کنارے سے آگاہ دھندلا پن۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    }
+   }
+  },
+  "sapphire_edgedetect": {
+   "name": "Sapphire EdgeDetect",
+   "description": "EdgeDetect: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_edgedetectdouble": {
+   "name": "Sapphire EdgeDetectDouble",
+   "description": "EdgeDetectDouble: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_edgeflash": {
+   "name": "Sapphire EdgeFlash",
+   "description": "EdgeFlash: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_edgesindirection": {
+   "name": "Sapphire EdgesInDirection",
+   "description": "EdgesInDirection: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_effect": {
+   "name": "Sapphire Effect",
+   "description": "Effect: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_embossdistort": {
+   "name": "Sapphire EmbossDistort",
+   "description": "EmbossDistort: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_embossglass": {
+   "name": "Sapphire EmbossGlass",
+   "description": "EmbossGlass: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_embossshiny": {
+   "name": "Sapphire EmbossShiny",
+   "description": "EmbossShiny: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_etching": {
+   "name": "Sapphire Etching",
+   "description": "Etching: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_feedback": {
+   "name": "Sapphire Feedback",
+   "description": "Feedback: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_feedbackbubble": {
+   "name": "Sapphire FeedbackBubble",
+   "description": "FeedbackBubble: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_feedbackdistort": {
+   "name": "Sapphire FeedbackDistort",
+   "description": "FeedbackDistort: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_fieldremove": {
+   "name": "Sapphire FieldRemove",
+   "description": "FieldRemove: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_filmburn": {
+   "name": "Sapphire FilmBurn",
+   "description": "FilmBurn: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_filmburntransition": {
+   "name": "Sapphire FilmBurnTransition",
+   "description": "FilmBurnTransition: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_filmdamage": {
+   "name": "Sapphire FilmDamage",
+   "description": "FilmDamage: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_filmroll": {
+   "name": "Sapphire FilmRoll",
+   "description": "FilmRoll: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_flashbulbs": {
+   "name": "Sapphire Flashbulbs",
+   "description": "Flashbulbs: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_flickermatch": {
+   "name": "Sapphire FlickerMatch",
+   "description": "FlickerMatch: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_flickermatchcolor": {
+   "name": "Sapphire FlickerMatchColor",
+   "description": "FlickerMatchColor: رنگت، سنترپتی، چمک اور پانچ ٹونل شیلیوں کے ساتھ نیلم طرز کا رنگ ایڈجسٹمنٹ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "hue": {
+     "label": "ہیو"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_flickermatchmatte": {
+   "name": "Sapphire FlickerMatchMatte",
+   "description": "FlickerMatchMatte: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_flickermchmattecolor": {
+   "name": "Sapphire FlickerMchMatteColor",
+   "description": "FlickerMchMatteColor: رنگت، سنترپتی، چمک اور پانچ ٹونل شیلیوں کے ساتھ نیلم طرز کا رنگ ایڈجسٹمنٹ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "hue": {
+     "label": "ہیو"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_flickerremove": {
+   "name": "Sapphire FlickerRemove",
+   "description": "FlickerRemove: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_flickerremovecolor": {
+   "name": "Sapphire FlickerRemoveColor",
+   "description": "FlickerRemoveColor: رنگت، سنترپتی، چمک اور پانچ ٹونل شیلیوں کے ساتھ نیلم طرز کا رنگ ایڈجسٹمنٹ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "hue": {
+     "label": "ہیو"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_flickerremovematte": {
+   "name": "Sapphire FlickerRemoveMatte",
+   "description": "FlickerRemoveMatte: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_flickerrmmattecolor": {
+   "name": "Sapphire FlickerRmMatteColor",
+   "description": "FlickerRmMatteColor: رنگت، سنترپتی، چمک اور پانچ ٹونل شیلیوں کے ساتھ نیلم طرز کا رنگ ایڈجسٹمنٹ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "hue": {
+     "label": "ہیو"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_fluttercut": {
+   "name": "Sapphire FlutterCut",
+   "description": "FlutterCut: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_flyseyecircles": {
+   "name": "Sapphire FlysEyeCircles",
+   "description": "FlysEyeCircles: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_flyseyehex": {
+   "name": "Sapphire FlysEyeHex",
+   "description": "FlysEyeHex: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_flyseyerect": {
+   "name": "Sapphire FlysEyeRect",
+   "description": "FlysEyeRect: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_freelens": {
+   "name": "Sapphire FreeLens",
+   "description": "FreeLens: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_freezeframe": {
+   "name": "Sapphire FreezeFrame",
+   "description": "FreezeFrame: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_getframe": {
+   "name": "Sapphire GetFrame",
+   "description": "GetFrame: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_glare": {
+   "name": "Sapphire Glare",
+   "description": "Glare: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_glintrainbow": {
+   "name": "Sapphire GlintRainbow",
+   "description": "GlintRainbow: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_glowaura": {
+   "name": "Sapphire GlowAura",
+   "description": "GlowAura: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_glowdarks": {
+   "name": "Sapphire GlowDarks",
+   "description": "GlowDarks: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_glowdist": {
+   "name": "Sapphire GlowDist",
+   "description": "GlowDist: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_glownoise": {
+   "name": "Sapphire GlowNoise",
+   "description": "GlowNoise: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_gloworthicon": {
+   "name": "Sapphire GlowOrthicon",
+   "description": "GlowOrthicon: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_glowrainbow": {
+   "name": "Sapphire GlowRainbow",
+   "description": "GlowRainbow: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_glowrings": {
+   "name": "Sapphire GlowRings",
+   "description": "GlowRings: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_gradient": {
+   "name": "Sapphire Gradient",
+   "description": "Gradient: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_gradientmulti": {
+   "name": "Sapphire GradientMulti",
+   "description": "GradientMulti: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_gradientradial": {
+   "name": "Sapphire GradientRadial",
+   "description": "GradientRadial: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_grain": {
+   "name": "Sapphire Grain",
+   "description": "Grain: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_grainremove": {
+   "name": "Sapphire GrainRemove",
+   "description": "GrainRemove: رداس، سمت اور حد کے کنٹرول کے ساتھ نیلم طرز کے کنارے سے آگاہ دھندلا پن۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    }
+   }
+  },
+  "sapphire_grainstatic": {
+   "name": "Sapphire GrainStatic",
+   "description": "GrainStatic: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_grunge": {
+   "name": "Sapphire Grunge",
+   "description": "Grunge: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_halation": {
+   "name": "Sapphire Halation",
+   "description": "Halation: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_halftone": {
+   "name": "Sapphire HalfTone",
+   "description": "HalfTone: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_halftonecolor": {
+   "name": "Sapphire HalfToneColor",
+   "description": "HalfToneColor: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_halftonerings": {
+   "name": "Sapphire HalfToneRings",
+   "description": "HalfToneRings: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_hotspots": {
+   "name": "Sapphire Hotspots",
+   "description": "Hotspots: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_hyperpull": {
+   "name": "Sapphire HyperPull",
+   "description": "HyperPull: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_hyperpush": {
+   "name": "Sapphire HyperPush",
+   "description": "HyperPush: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_jitterframes": {
+   "name": "Sapphire JitterFrames",
+   "description": "JitterFrames: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_jpegdamage": {
+   "name": "Sapphire JpegDamage",
+   "description": "JpegDamage: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_kaleidodiamonds": {
+   "name": "Sapphire KaleidoDiamonds",
+   "description": "KaleidoDiamonds: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_kaleidooct": {
+   "name": "Sapphire KaleidoOct",
+   "description": "KaleidoOct: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_kaleidopolar": {
+   "name": "Sapphire KaleidoPolar",
+   "description": "KaleidoPolar: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_kaleidoradial": {
+   "name": "Sapphire KaleidoRadial",
+   "description": "KaleidoRadial: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_kaleidosquares": {
+   "name": "Sapphire KaleidoSquares",
+   "description": "KaleidoSquares: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_kaleidotriangles": {
+   "name": "Sapphire KaleidoTriangles",
+   "description": "KaleidoTriangles: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_laserbeam": {
+   "name": "Sapphire LaserBeam",
+   "description": "LaserBeam: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_layer": {
+   "name": "Sapphire Layer",
+   "description": "Layer: رنگت، سنترپتی، چمک اور پانچ ٹونل شیلیوں کے ساتھ نیلم طرز کا رنگ ایڈجسٹمنٹ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "hue": {
+     "label": "ہیو"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_lensflare": {
+   "name": "Sapphire LensFlare",
+   "description": "LensFlare: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_lensflareautotrack": {
+   "name": "Sapphire LensFlareAutoTrack",
+   "description": "LensFlareAutoTrack: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_light3d": {
+   "name": "Sapphire Light3D",
+   "description": "Light3D: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_lightleak": {
+   "name": "Sapphire LightLeak",
+   "description": "LightLeak: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_luna": {
+   "name": "Sapphire Luna",
+   "description": "Luna: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_mathops": {
+   "name": "Sapphire MathOps",
+   "description": "MathOps: رنگت، سنترپتی، چمک اور پانچ ٹونل شیلیوں کے ساتھ نیلم طرز کا رنگ ایڈجسٹمنٹ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "hue": {
+     "label": "ہیو"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_matteops": {
+   "name": "Sapphire MatteOps",
+   "description": "MatteOps: رنگت، سنترپتی، چمک اور پانچ ٹونل شیلیوں کے ساتھ نیلم طرز کا رنگ ایڈجسٹمنٹ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "hue": {
+     "label": "ہیو"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_matteopscomp": {
+   "name": "Sapphire MatteOpsComp",
+   "description": "MatteOpsComp: رنگت، سنترپتی، چمک اور پانچ ٹونل شیلیوں کے ساتھ نیلم طرز کا رنگ ایڈجسٹمنٹ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "hue": {
+     "label": "ہیو"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_median": {
+   "name": "Sapphire Median",
+   "description": "Median: رداس، سمت اور حد کے کنٹرول کے ساتھ نیلم طرز کے کنارے سے آگاہ دھندلا پن۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    }
+   }
+  },
+  "sapphire_mochawhip": {
+   "name": "Sapphire MochaWhip",
+   "description": "MochaWhip: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_monochrome": {
+   "name": "Sapphire Monochrome",
+   "description": "Monochrome: رنگت، سنترپتی، چمک اور پانچ ٹونل شیلیوں کے ساتھ نیلم طرز کا رنگ ایڈجسٹمنٹ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "hue": {
+     "label": "ہیو"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_mosaic": {
+   "name": "Sapphire Mosaic",
+   "description": "Mosaic: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_motiondetect": {
+   "name": "Sapphire MotionDetect",
+   "description": "MotionDetect: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_multitone": {
+   "name": "Sapphire MultiTone",
+   "description": "MultiTone: رنگت، سنترپتی، چمک اور پانچ ٹونل شیلیوں کے ساتھ نیلم طرز کا رنگ ایڈجسٹمنٹ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "hue": {
+     "label": "ہیو"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_muzzleflash": {
+   "name": "Sapphire MuzzleFlash",
+   "description": "MuzzleFlash: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_nearestcolor": {
+   "name": "Sapphire NearestColor",
+   "description": "NearestColor: رنگت، سنترپتی، چمک اور پانچ ٹونل شیلیوں کے ساتھ نیلم طرز کا رنگ ایڈجسٹمنٹ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "hue": {
+     "label": "ہیو"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_nightsky": {
+   "name": "Sapphire NightSky",
+   "description": "NightSky: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_ociotransform": {
+   "name": "Sapphire OCIOTransform",
+   "description": "OCIOTransform: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_parallaxstrips": {
+   "name": "Sapphire ParallaxStrips",
+   "description": "ParallaxStrips: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_parallaxstripstransition": {
+   "name": "Sapphire ParallaxStripsTransition",
+   "description": "ParallaxStripsTransition: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_pixelmosh": {
+   "name": "Sapphire PixelMosh",
+   "description": "PixelMosh: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_pixelsort": {
+   "name": "Sapphire PixelSort",
+   "description": "PixelSort: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_posterize": {
+   "name": "Sapphire Posterize",
+   "description": "Posterize: رنگت، سنترپتی، چمک اور پانچ ٹونل شیلیوں کے ساتھ نیلم طرز کا رنگ ایڈجسٹمنٹ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "hue": {
+     "label": "ہیو"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_prismlens": {
+   "name": "Sapphire PrismLens",
+   "description": "PrismLens: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_pseudocolor": {
+   "name": "Sapphire PseudoColor",
+   "description": "PseudoColor: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_psykoblobs": {
+   "name": "Sapphire PsykoBlobs",
+   "description": "PsykoBlobs: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_psykostripes": {
+   "name": "Sapphire PsykoStripes",
+   "description": "PsykoStripes: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_quadtone": {
+   "name": "Sapphire QuadTone",
+   "description": "QuadTone: رنگت، سنترپتی، چمک اور پانچ ٹونل شیلیوں کے ساتھ نیلم طرز کا رنگ ایڈجسٹمنٹ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "hue": {
+     "label": "ہیو"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_rackdfcomp": {
+   "name": "Sapphire RackDfComp",
+   "description": "RackDfComp: رداس، سمت اور حد کے کنٹرول کے ساتھ نیلم طرز کے کنارے سے آگاہ دھندلا پن۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    }
+   }
+  },
+  "sapphire_randomedits": {
+   "name": "Sapphire RandomEdits",
+   "description": "RandomEdits: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_repairframes": {
+   "name": "Sapphire RepairFrames",
+   "description": "RepairFrames: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_retime": {
+   "name": "Sapphire Retime",
+   "description": "Retime: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_reverseclip": {
+   "name": "Sapphire ReverseClip",
+   "description": "ReverseClip: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_reverseedits": {
+   "name": "Sapphire ReverseEdits",
+   "description": "ReverseEdits: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_romantile": {
+   "name": "Sapphire RomanTile",
+   "description": "RomanTile: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_scanlinesmono": {
+   "name": "Sapphire ScanLinesMono",
+   "description": "ScanLinesMono: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_shake": {
+   "name": "Sapphire Shake",
+   "description": "Shake: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_shape": {
+   "name": "Sapphire Shape",
+   "description": "Shape: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_showbadcolors": {
+   "name": "Sapphire ShowBadColors",
+   "description": "ShowBadColors: رنگت، سنترپتی، چمک اور پانچ ٹونل شیلیوں کے ساتھ نیلم طرز کا رنگ ایڈجسٹمنٹ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "hue": {
+     "label": "ہیو"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_sketch": {
+   "name": "Sapphire Sketch",
+   "description": "Sketch: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_softfocus": {
+   "name": "Sapphire SoftFocus",
+   "description": "SoftFocus: رداس، سمت اور حد کے کنٹرول کے ساتھ نیلم طرز کے کنارے سے آگاہ دھندلا پن۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    }
+   }
+  },
+  "sapphire_solarize": {
+   "name": "Sapphire Solarize",
+   "description": "Solarize: رنگت، سنترپتی، چمک اور پانچ ٹونل شیلیوں کے ساتھ نیلم طرز کا رنگ ایڈجسٹمنٹ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "hue": {
+     "label": "ہیو"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_sparkles": {
+   "name": "Sapphire Sparkles",
+   "description": "Sparkles: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_sparklescolor": {
+   "name": "Sapphire SparklesColor",
+   "description": "SparklesColor: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_streaks": {
+   "name": "Sapphire Streaks",
+   "description": "Streaks: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_stretchframeedges": {
+   "name": "Sapphire StretchFrameEdges",
+   "description": "StretchFrameEdges: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_stripslide": {
+   "name": "Sapphire StripSlide",
+   "description": "StripSlide: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_stripslidetransition": {
+   "name": "Sapphire StripSlideTransition",
+   "description": "StripSlideTransition: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_swish3d": {
+   "name": "Sapphire Swish3D",
+   "description": "Swish3D: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_swishpan": {
+   "name": "Sapphire SwishPan",
+   "description": "SwishPan: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_texturecells": {
+   "name": "Sapphire TextureCells",
+   "description": "TextureCells: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_texturechromaspiral": {
+   "name": "Sapphire TextureChromaSpiral",
+   "description": "TextureChromaSpiral: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_textureflux": {
+   "name": "Sapphire TextureFlux",
+   "description": "TextureFlux: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_texturefolded": {
+   "name": "Sapphire TextureFolded",
+   "description": "TextureFolded: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_textureloops": {
+   "name": "Sapphire TextureLoops",
+   "description": "TextureLoops: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_texturemicro": {
+   "name": "Sapphire TextureMicro",
+   "description": "TextureMicro: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_texturemoire": {
+   "name": "Sapphire TextureMoire",
+   "description": "TextureMoire: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_textureneurons": {
+   "name": "Sapphire TextureNeurons",
+   "description": "TextureNeurons: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_texturenoiseemboss": {
+   "name": "Sapphire TextureNoiseEmboss",
+   "description": "TextureNoiseEmboss: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_texturenoisepaint": {
+   "name": "Sapphire TextureNoisePaint",
+   "description": "TextureNoisePaint: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_textureplasma": {
+   "name": "Sapphire TexturePlasma",
+   "description": "TexturePlasma: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_textureridges": {
+   "name": "Sapphire TextureRidges",
+   "description": "TextureRidges: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_texturespots": {
+   "name": "Sapphire TextureSpots",
+   "description": "TextureSpots: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_texturetiles": {
+   "name": "Sapphire TextureTiles",
+   "description": "TextureTiles: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_textureweave": {
+   "name": "Sapphire TextureWeave",
+   "description": "TextureWeave: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_threshold": {
+   "name": "Sapphire Threshold",
+   "description": "Threshold: رنگت، سنترپتی، چمک اور پانچ ٹونل شیلیوں کے ساتھ نیلم طرز کا رنگ ایڈجسٹمنٹ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "hue": {
+     "label": "ہیو"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_tilescramble": {
+   "name": "Sapphire TileScramble",
+   "description": "TileScramble: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_timeaverage": {
+   "name": "Sapphire TimeAverage",
+   "description": "TimeAverage: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_timedisplace": {
+   "name": "Sapphire TimeDisplace",
+   "description": "TimeDisplace: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_timeslice": {
+   "name": "Sapphire TimeSlice",
+   "description": "TimeSlice: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_timewarprgb": {
+   "name": "Sapphire TimeWarpRGB",
+   "description": "TimeWarpRGB: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_tint": {
+   "name": "Sapphire Tint",
+   "description": "Tint: رنگت، سنترپتی، چمک اور پانچ ٹونل شیلیوں کے ساتھ نیلم طرز کا رنگ ایڈجسٹمنٹ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "hue": {
+     "label": "ہیو"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_trails": {
+   "name": "Sapphire Trails",
+   "description": "Trails: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_trailsdiffuse": {
+   "name": "Sapphire TrailsDiffuse",
+   "description": "TrailsDiffuse: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_transition": {
+   "name": "Sapphire Transition",
+   "description": "Transition: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_tvchannelchange": {
+   "name": "Sapphire TVChannelChange",
+   "description": "TVChannelChange: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_tvdamage": {
+   "name": "Sapphire TVDamage",
+   "description": "TVDamage: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_ultraglow": {
+   "name": "Sapphire UltraGlow",
+   "description": "UltraGlow: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
+    }
+   }
+  },
+  "sapphire_ultragrain": {
+   "name": "Sapphire UltraGrain",
+   "description": "UltraGrain: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_ultrazap": {
+   "name": "Sapphire UltraZap",
+   "description": "UltraZap: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_vhsdamage": {
+   "name": "Sapphire VHSDamage",
+   "description": "VHSDamage: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_vintagecolor2strip": {
+   "name": "Sapphire VintageColor2Strip",
+   "description": "VintageColor2Strip: رنگت، سنترپتی، چمک اور پانچ ٹونل شیلیوں کے ساتھ نیلم طرز کا رنگ ایڈجسٹمنٹ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "hue": {
+     "label": "ہیو"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_vintagecolor3strip": {
+   "name": "Sapphire VintageColor3Strip",
+   "description": "VintageColor3Strip: رنگت، سنترپتی، چمک اور پانچ ٹونل شیلیوں کے ساتھ نیلم طرز کا رنگ ایڈجسٹمنٹ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "hue": {
+     "label": "ہیو"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_warpbubble": {
+   "name": "Sapphire WarpBubble",
+   "description": "WarpBubble: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_warpbubble2": {
+   "name": "Sapphire WarpBubble2",
+   "description": "WarpBubble2: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_warpcornerpin": {
+   "name": "Sapphire WarpCornerPin",
+   "description": "WarpCornerPin: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_warpdrops": {
+   "name": "Sapphire WarpDrops",
+   "description": "WarpDrops: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_warpfisheye": {
+   "name": "Sapphire WarpFishEye",
+   "description": "WarpFishEye: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_warpmagnify": {
+   "name": "Sapphire WarpMagnify",
+   "description": "WarpMagnify: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_warpperspective": {
+   "name": "Sapphire WarpPerspective",
+   "description": "WarpPerspective: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_warppuddle": {
+   "name": "Sapphire WarpPuddle",
+   "description": "WarpPuddle: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_warppuff": {
+   "name": "Sapphire WarpPuff",
+   "description": "WarpPuff: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_warprepeat": {
+   "name": "Sapphire WarpRepeat",
+   "description": "WarpRepeat: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_warptransform": {
+   "name": "Sapphire WarpTransform",
+   "description": "WarpTransform: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_warpwaves": {
+   "name": "Sapphire WarpWaves",
+   "description": "WarpWaves: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_warpwaves2": {
+   "name": "Sapphire WarpWaves2",
+   "description": "WarpWaves2: ایک سنٹر پوائنٹ کے ارد گرد نیلم کی طرز کا تپنا، جس میں لہر، گھومنا، لہر اور ریڈیل اسٹائل ہوتے ہیں۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "center": {
+     "label": "سینٹر"
+    },
+    "frequency": {
+     "label": "فریکوئنسی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_whiplash": {
+   "name": "Sapphire WhipLash",
+   "description": "WhipLash: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipeblobs": {
+   "name": "Sapphire WipeBlobs",
+   "description": "WipeBlobs: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipebubble": {
+   "name": "Sapphire WipeBubble",
+   "description": "WipeBubble: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipecells": {
+   "name": "Sapphire WipeCells",
+   "description": "WipeCells: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipechecker": {
+   "name": "Sapphire WipeChecker",
+   "description": "WipeChecker: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipecircle": {
+   "name": "Sapphire WipeCircle",
+   "description": "WipeCircle: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipeclock": {
+   "name": "Sapphire WipeClock",
+   "description": "WipeClock: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipeclouds": {
+   "name": "Sapphire WipeClouds",
+   "description": "WipeClouds: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipediffuse": {
+   "name": "Sapphire WipeDiffuse",
+   "description": "WipeDiffuse: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipedots": {
+   "name": "Sapphire WipeDots",
+   "description": "WipeDots: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipedoublewedge": {
+   "name": "Sapphire WipeDoubleWedge",
+   "description": "WipeDoubleWedge: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipeflux": {
+   "name": "Sapphire WipeFlux",
+   "description": "WipeFlux: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipefourwedges": {
+   "name": "Sapphire WipeFourWedges",
+   "description": "WipeFourWedges: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipeline": {
+   "name": "Sapphire WipeLine",
+   "description": "WipeLine: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipemoire": {
+   "name": "Sapphire WipeMoire",
+   "description": "WipeMoire: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipepixelate": {
+   "name": "Sapphire WipePixelate",
+   "description": "WipePixelate: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipeplasma": {
+   "name": "Sapphire WipePlasma",
+   "description": "WipePlasma: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipepointalize": {
+   "name": "Sapphire WipePointalize",
+   "description": "WipePointalize: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wiperectangle": {
+   "name": "Sapphire WipeRectangle",
+   "description": "WipeRectangle: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wiperings": {
+   "name": "Sapphire WipeRings",
+   "description": "WipeRings: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipestar": {
+   "name": "Sapphire WipeStar",
+   "description": "WipeStar: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipestripes": {
+   "name": "Sapphire WipeStripes",
+   "description": "WipeStripes: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipetiles": {
+   "name": "Sapphire WipeTiles",
+   "description": "WipeTiles: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipeweave": {
+   "name": "Sapphire WipeWeave",
+   "description": "WipeWeave: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipewedge": {
+   "name": "Sapphire WipeWedge",
+   "description": "WipeWedge: نیچے کی پرت کے خلاف نیلم طرز کی منتقلی، پانچ مسح، ریڈیل اور شور کے نمونوں کے ساتھ۔",
+   "params": {
+    "progress": {
+     "label": "پروگریس"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_zapfrom": {
+   "name": "Sapphire ZapFrom",
+   "description": "ZapFrom: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_zapto": {
+   "name": "Sapphire ZapTo",
+   "description": "ZapTo: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_zcomp": {
+   "name": "Sapphire ZComp",
+   "description": "ZComp: نیلم طرز کے نقصان کا پاس اناج، خروںچ، اسکین لائنوں، بلاکس اور دھول کے انداز کے ساتھ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "scale": {
+     "label": "سائز"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_zconvolve": {
+   "name": "Sapphire ZConvolve",
+   "description": "ZConvolve: رداس، سمت اور حد کے کنٹرول کے ساتھ نیلم طرز کے کنارے سے آگاہ دھندلا پن۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    }
+   }
+  },
+  "sapphire_zdefocus": {
+   "name": "Sapphire ZDefocus",
+   "description": "ZDefocus: رداس، سمت اور حد کے کنٹرول کے ساتھ نیلم طرز کے کنارے سے آگاہ دھندلا پن۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "angle": {
+     "label": "اینگل"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    }
+   }
+  },
+  "sapphire_zebrafy": {
+   "name": "Sapphire Zebrafy",
+   "description": "Zebrafy: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_zebrafycolor": {
+   "name": "Sapphire ZebrafyColor",
+   "description": "ZebrafyColor: رنگت، سنترپتی، چمک اور پانچ ٹونل شیلیوں کے ساتھ نیلم طرز کا رنگ ایڈجسٹمنٹ۔",
+   "params": {
+    "amount": {
+     "label": "رقم"
+    },
+    "hue": {
+     "label": "ہیو"
+    },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_zfogexponential": {
+   "name": "Sapphire ZFogExponential",
+   "description": "ZFogExponential: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_zfoglinear": {
+   "name": "Sapphire ZFogLinear",
+   "description": "ZFogLinear: پیمانہ، رفتار، کوریج اور چھ شور اور پیٹرن کے انداز کے ساتھ نیلم طرز کا طریقہ کار۔",
+   "params": {
+    "scale": {
+     "label": "اسکیل"
+    },
+    "speed": {
+     "label": "رفتار"
+    },
+    "coverage": {
+     "label": "کوریج"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "اسٹائل"
+    }
+   }
+  },
+  "sapphire_zglow": {
+   "name": "Sapphire ZGlow",
+   "description": "ZGlow: دہلیز، رداس، رنگ اور کئی رنگ، شور اور قوس قزح کے انداز کے ساتھ نیلم طرز کا لائٹ پاس۔",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "اسٹائل"
+    },
+    "amount": {
+     "label": "رقم"
     }
    }
   }

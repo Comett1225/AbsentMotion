@@ -1,0 +1,210 @@
+{
+  "name": "StripSlide",
+  "url": "https://borisfx.com/documentation/sapphire/ae/stripslide/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using. This can be used to soften the edges or quantization artifacts of the mask, and smooth out the time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "boolean",
+      "default": false,
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in default Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "boolean",
+      "default": false,
+      "description": "Ignore the Mocha Mask and apply the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "boolean",
+      "default": false,
+      "description": "Bypass the effect and show the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Intersect",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied to the effect."
+    },
+    {
+      "name": "Amount",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "description": "Controls the progress of the slide effect. At zero, the Source is fully visible, and at one the Background is fully visible."
+    },
+    {
+      "name": "Motion Blur",
+      "type": "float",
+      "default": 0.3,
+      "range": "0 or greater",
+      "description": "Scales the amount of motion blur to use."
+    },
+    {
+      "name": "Strip Size",
+      "type": "float",
+      "default": 0.1,
+      "range": "0.01 or greater",
+      "description": "The width of the strips. This parameter can affect the timing of the strips, so animating it is not recommended."
+    },
+    {
+      "name": "Randomize Size",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Makes some strips larger and some smaller, at random."
+    },
+    {
+      "name": "Strip Angle",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Controls the angle along which the strips are divided, and also the direction in which they slide. This parameter can affect the timing of the strips, so animating it is not recommended."
+    },
+    {
+      "name": "Strip Shift",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Adjusts the position of the strip boundaries. This parameter can affect the timing of the strips, so animating it is not recommended."
+    },
+    {
+      "name": "Speed",
+      "type": "float",
+      "default": 10,
+      "range": "1 or greater",
+      "description": "The speed at which each strip moves. As speed increases, the delay between strips becomes larger. If the speed is low, many strips will be in motion at the same time, creating a wave or ripple effect. This parameter affects the timing of the strips, so animating it is not recommended."
+    },
+    {
+      "name": "Slow Start",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the acceleration of each strip as it moves. If set to zero, the strip will start moving at full speed. With larger values, the strip will start moving more slowly and accelerate up to its full speed, resulting in smoother motion."
+    },
+    {
+      "name": "Order",
+      "type": "popup",
+      "default": "Top Down",
+      "modes": ["Top Down", "Bottom Up", "Random", "Center Out", "Edges In"],
+      "description": "Controls the order in which the strips slide off screen: Top Down from top to bottom; Bottom Up from bottom to top; Random in random order; Center Out outward from the center, alternating strips above and below the center; Edges In inward from the edges, alternating strips above and below the center."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.123,
+      "range": "0 or greater",
+      "description": "Initializes the random number generator for random strip sizes and order. The actual seed value is not significant, but different seeds give different results and the same value should give a repeatable result."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency: All Opaque renders slightly faster when the input image is fully opaque (alpha=1); Normal processes opacity normally; As Premult processes as if the image is already premultiplied (colors scaled by opacity), which also renders slightly faster but the results are also premultiplied and sometimes less correct."
+    },
+    {
+      "name": "Crop Top",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Selects the top edge of a rectangular subsection of the input image to be processed. Exposed borders are transparent when no wrap mode fills them."
+    },
+    {
+      "name": "Crop Bottom",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Selects the bottom edge of a rectangular subsection of the input image to be processed. Exposed borders are transparent when no wrap mode fills them."
+    },
+    {
+      "name": "Crop Left",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Selects the left edge of a rectangular subsection of the input image to be processed. Exposed borders are transparent when no wrap mode fills them."
+    },
+    {
+      "name": "Crop Right",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Selects the right edge of a rectangular subsection of the input image to be processed. Exposed borders are transparent when no wrap mode fills them."
+    }
+  ],
+  "algorithm": "Breaks the Source clip into a series of parallel strips whose width is set by Strip Size, orientation by Strip Angle, and boundary offset by Strip Shift; Randomize Size varies individual strip widths using Seed. Amount is the slide progress: at 0 the Source is intact, and as Amount rises the strips slide along the strip-normal direction and off the screen to reveal the Background, with Amount 1 showing the Background fully. Order selects which strips leave first (Top Down, Bottom Up, Random, Center Out, Edges In), while Speed sets the stagger between strips: high values make strips leave one at a time with large delays, low values put many strips in motion simultaneously for a wave or ripple. Slow Start makes each strip accelerate from rest up to full speed. Motion Blur scales blur along the strip motion. The optional Mocha mask limits where the effect is applied, and Opacity selects opaque fast-path, normal, or premultiplied alpha handling. When no Background is supplied, the area uncovered by the strips is transparent."
+}

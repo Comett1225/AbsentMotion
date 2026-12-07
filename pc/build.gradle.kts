@@ -108,7 +108,7 @@ val nativeBuild = tasks.register<Exec>("nativeBuild") {
 tasks.withType<JavaExec>().matching { it.name == "run" }.configureEach {
     dependsOn(nativeBuild)
     systemProperty("am.assets", file("../shared/assets").absolutePath)
-    systemProperty("am.bgmodel", file("../android/src/foss/assets/absent_bg.abg").absolutePath)
+    systemProperty("am.bgmodel", file("../testdata/absent_bg.abg").absolutePath)
     systemProperty("am.native", file("build/$nativeDir/$nativeName").absolutePath)
     systemProperty("am.repo", file("..").absolutePath)
     systemProperty("skiko.data.path", file("build/skiko").absolutePath)
@@ -164,7 +164,7 @@ val prepareResources = tasks.register<Sync>("prepareResources") {
     dependsOn(nativeBuild)
     into(layout.buildDirectory.dir("app-resources/common"))
     from("../shared/assets") { into("assets"); exclude("effects/thumb/*.hero.avif") }
-    from("../android/src/foss/assets/absent_bg.abg") { into("assets") }
+    from("../testdata/absent_bg.abg") { into("assets") }
     from("../shared/res") { into("res"); include("values*/strings.xml") }
     from("build/$nativeDir/$nativeName")
     if (isWindows) from("build/native") { include("icudtl.dat") }
@@ -250,7 +250,7 @@ val renderCheck = tasks.register<JavaExec>("renderCheck") {
     args("--render-check")
     systemProperty("java.awt.headless", "true")
     systemProperty("am.assets", file("../shared/assets").absolutePath)
-    systemProperty("am.bgmodel", file("../android/src/foss/assets/absent_bg.abg").absolutePath)
+    systemProperty("am.bgmodel", file("../testdata/absent_bg.abg").absolutePath)
     systemProperty("am.native", file("build/$nativeDir/$nativeName").absolutePath)
     systemProperty("am.repo", file("..").absolutePath)
     systemProperty("am.output", file("build").absolutePath)
@@ -263,7 +263,7 @@ val sceneCheck = tasks.register<JavaExec>("sceneCheck") {
     args("--scene-check")
     systemProperty("java.awt.headless", "true")
     systemProperty("am.assets", file("../shared/assets").absolutePath)
-    systemProperty("am.bgmodel", file("../android/src/foss/assets/absent_bg.abg").absolutePath)
+    systemProperty("am.bgmodel", file("../testdata/absent_bg.abg").absolutePath)
     systemProperty("am.native", file("build/$nativeDir/$nativeName").absolutePath)
     systemProperty("am.repo", file("..").absolutePath)
     systemProperty("am.output", file("build").absolutePath)
@@ -301,7 +301,7 @@ tasks.test {
     val modderPack = providers.gradleProperty("modderPack")
     outputs.upToDateWhen { !modderPack.isPresent }
     systemProperty("am.assets", file("../shared/assets").absolutePath)
-    systemProperty("am.bgmodel", file("../android/src/foss/assets/absent_bg.abg").absolutePath)
+    systemProperty("am.bgmodel", file("../testdata/absent_bg.abg").absolutePath)
     systemProperty("am.repo", file("..").absolutePath)
     systemProperty("skiko.data.path", layout.buildDirectory.dir("skiko").get().asFile.absolutePath)
     systemProperty("java.awt.headless", "true")

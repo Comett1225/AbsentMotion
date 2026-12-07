@@ -1,0 +1,324 @@
+{
+  "name": "GlowRings",
+  "url": "https://borisfx.com/documentation/sapphire/ae/glowrings/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "default": null,
+      "group": "Preset",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "default": null,
+      "group": "Preset",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "group": "Mocha",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "group": "Mocha",
+      "description": "Blurs the Mocha Mask by this amount before using. This can be used to soften the edges or quantization artifacts of the mask, and smooth out the time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "group": "Mocha",
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "boolean",
+      "default": false,
+      "group": "Mocha",
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "group": "Mocha",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "group": "Mocha",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "group": "Mocha",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point2",
+      "default": [0, 0],
+      "range": "any",
+      "group": "Mocha",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "group": "Mocha",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "group": "Mocha",
+      "description": "Selects whether Dilate Mocha adjusts quickly in default Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "boolean",
+      "default": false,
+      "group": "Mocha",
+      "description": "Ignore the Mocha Mask and apply the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "boolean",
+      "default": false,
+      "group": "Mocha",
+      "description": "Bypass the effect and show the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "group": "Mocha",
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied to the effect."
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "group": "Glow",
+      "description": "Scales the brightness of all the glows."
+    },
+    {
+      "name": "Color",
+      "type": "rgb",
+      "default": [1, 1, 1],
+      "group": "Glow",
+      "description": "Scales the color of the glows. Glow colors and brightnesses are also affected by the Source and Matte inputs."
+    },
+    {
+      "name": "Threshold",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "group": "Glow",
+      "description": "Glows are generated from locations in the Source that are brighter than this value. A value of 0.9 causes glows at only the brightest spots. A value of 0 causes glows for every non-black area."
+    },
+    {
+      "name": "Threshold Add Color",
+      "type": "rgb",
+      "default": [0, 0, 0],
+      "group": "Glow",
+      "description": "Raises the threshold on a specific color and thereby reduces the glows generated on areas of the Source containing that color."
+    },
+    {
+      "name": "Glow Width",
+      "type": "float",
+      "default": 0.4,
+      "range": "0 or greater",
+      "group": "Glow",
+      "description": "Scales the glow distance. A zero glow width still enhances the bright areas; set Brightness to zero to pass the Source through unchanged."
+    },
+    {
+      "name": "Width X",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "group": "Glow",
+      "description": "Scales the horizontal glow width. Set to 0 for vertical only."
+    },
+    {
+      "name": "Width Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "group": "Glow",
+      "description": "Scales the vertical glow width. Set to 0 for horizontal only."
+    },
+    {
+      "name": "Width Red",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater",
+      "group": "Glow",
+      "description": "Scales the red glow width. If the red, green and blue widths are equal the glows match the color of the Source; if they differ the glow color varies with distance."
+    },
+    {
+      "name": "Width Green",
+      "type": "float",
+      "default": 0.75,
+      "range": "0 or greater",
+      "group": "Glow",
+      "description": "Scales the green glow width."
+    },
+    {
+      "name": "Width Blue",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "group": "Glow",
+      "description": "Scales the blue glow width."
+    },
+    {
+      "name": "Subpixel",
+      "type": "boolean",
+      "default": true,
+      "group": "Glow",
+      "description": "Enables glowing by subpixel widths. Use this for smoother animation of the Width parameters."
+    },
+    {
+      "name": "Thickness Red",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "group": "Ring Thickness",
+      "description": "Scales the thickness of the red region."
+    },
+    {
+      "name": "Thickness Green",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "group": "Ring Thickness",
+      "description": "Scales the thickness of the green region."
+    },
+    {
+      "name": "Thickness Blue",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "group": "Ring Thickness",
+      "description": "Scales the thickness of the blue region."
+    },
+    {
+      "name": "Show",
+      "type": "popup",
+      "default": "Result",
+      "modes": ["Result", "Threshold"],
+      "group": "Output",
+      "description": "Selects the type of output. Result shows the final combination of glow, source and background; Threshold shows the thresholded image used to generate the glow."
+    },
+    {
+      "name": "Combine",
+      "type": "popup",
+      "default": "Screen",
+      "modes": ["Mult", "Add", "Screen", "Difference", "Overlay"],
+      "group": "Output",
+      "description": "Determines how the glow is combined with the Source or Background. Has no effect if Light Background is 1."
+    },
+    {
+      "name": "Affect Alpha",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "group": "Output",
+      "description": "If positive, the output Alpha channel includes opacity from the glows: the maximum of the red, green and blue glow brightness is scaled by this value and combined with the background Alpha at each pixel."
+    },
+    {
+      "name": "Glow From Alpha",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "group": "Output",
+      "description": "Set to 1 to generate glows from the alpha channel of the Source instead of the RGB channels. Values between 0 and 1 interpolate between using RGB and Alpha."
+    },
+    {
+      "name": "Glow Under Source",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "group": "Output",
+      "description": "Set to 1 to composite the Source input over the glows."
+    },
+    {
+      "name": "Light Background",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "group": "Output",
+      "description": "Increase to make the glow appear to cast light onto the background image. Lower Bg Brightness or raise Brightness to see it more clearly."
+    },
+    {
+      "name": "Source Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "group": "Output",
+      "description": "Scales the opacity of the Source input when combined with the glows. Does not affect generation of the glows themselves."
+    },
+    {
+      "name": "Bg Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "group": "Output",
+      "description": "Scales the brightness of the background. Only effective when a Background input is provided and is visible through a partially transparent Source or reduced Source Opacity."
+    },
+    {
+      "name": "Invert Matte",
+      "type": "boolean",
+      "default": false,
+      "group": "Output",
+      "description": "If on, inverts the Matte input so the effect is applied where the Matte is black instead of white. No effect unless the Matte input is provided."
+    },
+    {
+      "name": "Expand Borders",
+      "type": "boolean",
+      "default": false,
+      "group": "Output",
+      "description": "If enabled, transparent borders are added to the input image before processing. This allows the result to include soft edges beyond the original image size. When off, the effect only occurs within the frame and the result retains an edge at the borders."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "group": "Output",
+      "description": "Determines the method used for dealing with opacity/transparency."
+    },
+    {
+      "name": "Show Glow Width",
+      "type": "boolean",
+      "default": true,
+      "group": "On-Screen Widgets",
+      "description": "Turns the screen user interface for adjusting Glow Width on or off. Only appears in AE and Premiere, where on-screen widgets are supported."
+    }
+  ],
+  "algorithm": "Threshold the Source (with Threshold Add Color optionally raising the threshold for pixels containing that color) to obtain the bright regions that emit glow. Unlike a plain falloff glow, the result is a ring: each RGB channel has its own radial width, set by Glow Width times Width Red/Green/Blue, and its own band thickness set by Thickness Red/Green/Blue. Width X and Width Y independently scale the horizontal and vertical distances, so rings can be made elliptical (0 collapses a direction); Subpixel evaluates those widths at subpixel precision for smooth animation. The default widths increase from red (0.5) through green (0.75) to blue (1.0), which separates the distances into colored rings instead of matching the source color; equal widths reproduce the Source colors, and Color/Brightness scale the overall tint and intensity. Glow From Alpha blends between RGB-driven and alpha-driven glow generation. Glow Under Source composites the Source over the rings. The rings are combined with the Source or Background using Mult, Add, Screen, Difference or Overlay (Screen by default), with Light Background making them illuminate the background; Affect Alpha merges the maximum glow RGB, scaled by its value, into the output alpha. Invert Matte optionally inverts the Matte that scales Source colors before glow generation. Expand Borders pads the input with transparency before processing so rings can extend past the original frame. Opacity selects All Opaque, Normal or As Premult alpha handling, and Show Glow Width controls the on-screen Glow Width widget."
+}

@@ -1,0 +1,158 @@
+{
+  "name": "DissolveFlashbulbs",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolveflashbulbs/",
+  "params": [
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": [
+        "Dissolve Off to Bg",
+        "Dissolve On from Bg"
+      ],
+      "description": "Selects the direction of the transition. 'Dissolve Off to Bg' transitions from the current layer to the Background; 'Dissolve On from Bg' transitions from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If this is off, the transition is performed manually by animating the Dissolve Percent parameter."
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Auto Trans must be disabled for this parameter to be used. Determines the transition ratio between the Foreground and Background inputs; normally animated from 0 to 100 to perform a complete transition. The curve controlling this parameter can be adjusted for detailed control over the timing of the dissolve."
+    },
+    {
+      "name": "Dissolve Speed",
+      "type": "float",
+      "default": 3,
+      "range": "1 or greater",
+      "description": "The speed of the dissolve between the From and To clips. When set to 1, the dissolve takes place over the entire duration of the effect. When set higher, the dissolve is shorter, although the flashbulb ramp-up and ramp-down still takes the entire duration. Setting this to 10 can make the transition snappier and more like a quick cut."
+    },
+    {
+      "name": "Flash Style",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Style of flashbulb to use. Several styles are available, or you can try some of the glares for a different look."
+    },
+    {
+      "name": "Max Flashes",
+      "type": "float",
+      "default": 20,
+      "range": "0 or greater",
+      "description": "Maximum number of flashes per frame, in the middle of the dissolve."
+    },
+    {
+      "name": "Flash Randomness",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 to 1",
+      "description": "Increase to get more flashes on some frames (up to the value of Max Flashes) and fewer on others."
+    },
+    {
+      "name": "Flash Size",
+      "type": "float",
+      "default": 0.4,
+      "range": "0 or greater",
+      "description": "Average size of flashes."
+    },
+    {
+      "name": "Flash Rel Height",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Use to squash or stretch flashes."
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 3,
+      "range": "0 or greater",
+      "description": "Overall brightness of the flashes."
+    },
+    {
+      "name": "Vary Brightness",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 to 1",
+      "description": "Increase to vary the brightness of each flashbulb in each frame."
+    },
+    {
+      "name": "Flash Gamma",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 or greater",
+      "description": "Brightens or darkens the midtones of the flashes. Can give a round, hard-edged look, or make the flashes softer and more subtle."
+    },
+    {
+      "name": "Hold Frames",
+      "type": "integer",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Each flash trails off slightly in time, simulating persistence of vision as well as the filament cooling off in old-time flashbulbs. Hold Frames controls how long that trail lasts."
+    },
+    {
+      "name": "Flash Decay Rate",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 to 1",
+      "description": "How quickly the flashes decay over the Hold Frames time. Increase to make them stay on screen brighter for longer; decrease to make them disappear quickly. May require increasing Hold Frames to see long-lived flash trails."
+    },
+    {
+      "name": "Combine",
+      "type": "popup",
+      "default": "Add",
+      "modes": [
+        "Screen",
+        "Add"
+      ],
+      "description": "Determines how the flash image is combined with the background. 'Screen' blends the flashes with the background, helping prevent overly bright results; 'Add' adds the flash image to the background."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 or greater",
+      "description": "Used to initialize the random number generator. The actual seed value is not significant, but different seeds give different results and the same value should give a repeatable result."
+    },
+    {
+      "name": "Affect Alpha",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "If positive, the output Alpha channel includes some opacity from the flashes. The maximum of the red, green, and blue flash brightness is scaled by this value and combined with the background Alpha at each pixel."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Determines the method used for dealing with opacity/transparency. 'All Opaque' renders slightly faster when the input is fully opaque (alpha=1); 'Normal' processes opacity normally; 'As Premult' processes as if the image is already premultiplied (slightly faster, but results are also premultiplied and sometimes less correct)."
+    },
+    {
+      "name": "Flip Vertically",
+      "type": "checkbox",
+      "default": false,
+      "description": "Flips flashes vertically if needed to achieve a consistent look."
+    },
+    {
+      "name": "Show Flash Size",
+      "type": "checkbox",
+      "default": true,
+      "description": "Turns the on-screen user interface for adjusting Flash Size on or off. Only appears on AE and Premiere, where on-screen widgets are supported."
+    }
+  ],
+  "algorithm": "Simulates many flashbulbs firing while dissolving from one clip to the other. A flash layer is generated from randomly placed flash sprites chosen by Flash Style; the number of flashes per frame follows a ramp that rises and falls over the whole effect, peaking near Max Flashes mid-transition, with Flash Randomness varying the count between frames. Flash Size and Flash Rel Height shape each sprite, Brightness/Flash Gamma set its intensity, and Vary Brightness randomizes per-flash intensity. Each flash persists for Hold Frames and fades at Flash Decay Rate to mimic filament cooldown. The flash layer is combined with the dissolved clips using Screen or Add, then alpha/opacity handling is applied. Dissolve Speed shortens the underlying clip dissolve while the flash ramp still spans the full duration. Seed makes the random pattern repeatable."
+}

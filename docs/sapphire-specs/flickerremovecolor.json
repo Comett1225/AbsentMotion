@@ -1,0 +1,39 @@
+{
+  "name": "FlickerRemoveColor",
+  "url": "https://borisfx.com/documentation/sapphire/ae/flickerremovecolor/",
+  "params": [
+    {
+      "name": "Rect Corner1",
+      "type": "point",
+      "default": [-0.583, -0.441],
+      "range": "any"
+    },
+    {
+      "name": "Rect Corner2",
+      "type": "point",
+      "default": [0.583, 0.441],
+      "range": "any"
+    },
+    {
+      "name": "Hold Color",
+      "type": "color",
+      "default": [0.5, 0.5, 0.5]
+    },
+    {
+      "name": "Set Hold Color",
+      "type": "push-button"
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"]
+    },
+    {
+      "name": "Show Rect",
+      "type": "checkbox",
+      "default": "on"
+    }
+  ],
+  "algorithm": "Same as FlickerRemove but applied per color channel: the average color of the Source inside the rectangle is measured each frame and each channel is scaled so that average equals the Hold Color. Set Hold Color samples the current frame's rectangle average into Hold Color, making that frame a no-op, and Hold Color can be keyframed to allow intended color shifts."
+}

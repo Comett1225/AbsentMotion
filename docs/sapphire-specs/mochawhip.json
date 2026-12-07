@@ -1,0 +1,474 @@
+{
+  "name": "MochaWhip",
+  "url": "https://borisfx.com/documentation/sapphire/ae/mochawhip/",
+  "params": [
+    {
+      "name": "Mocha Project",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using. This can soften the edges or quantization artifacts of the mask, and smooth out time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "float (X & Y)",
+      "default": "[0 0]",
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": [
+        "Fast",
+        "High"
+      ],
+      "description": "Selects whether Dilate Mocha adjusts quickly in default Fast mode or looks better in High quality mode. Fast dilates for quick adjustments; High produces a better looking mask shape."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Ignore the Mocha Mask and apply the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Bypass the effect and show the Mocha Mask itself."
+    },
+    {
+      "name": "Input For Tracking",
+      "type": "popup",
+      "default": "To",
+      "modes": [
+        "From",
+        "To"
+      ],
+      "description": "Which input should be shown in Mocha to generate the CutOut's mask. From uses the outgoing clip; To uses the incoming clip."
+    },
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Wipe Off to Bg",
+      "modes": [
+        "Wipe Off to Bg",
+        "Wipe On from Bg"
+      ],
+      "description": "Selects the direction of the transition: Wipe Off to Bg transitions from the current layer to the Background; Wipe On from Bg transitions from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup YES-NO",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If this is off, the transition is performed manually by animating the Wipe Percent parameter."
+    },
+    {
+      "name": "Wipe Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Auto Trans must be disabled for this parameter to be used. It determines the transition ratio between the From and To inputs, and would normally be animated from 0 to 100 to perform a complete transition. The curve controlling this parameter can be adjusted for more detailed control over the timing of the wipe."
+    },
+    {
+      "name": "Cutout Offset Start",
+      "type": "float (X & Y)",
+      "default": "[0 0]",
+      "range": "-3 to 3",
+      "description": "Where to offset the CutOut to on the first frame of the transition."
+    },
+    {
+      "name": "Cutout Shift",
+      "type": "float (X & Y)",
+      "default": "[2 0]",
+      "range": "any",
+      "description": "Translates CutOut horizontally or vertically."
+    },
+    {
+      "name": "Cutout Fadein Time",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "description": "At what dissolve amount should the CutOut fade in."
+    },
+    {
+      "name": "Cutout Center",
+      "type": "float (X & Y)",
+      "default": "[0 0]",
+      "range": "any",
+      "description": "Center of the CutOut. The Cutout Rotate and Cutout Scale parameters operate around this point."
+    },
+    {
+      "name": "Cutout Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "How many degrees to rotate the CutOut through over the course of the transition."
+    },
+    {
+      "name": "Cutout Motion Blur",
+      "type": "float",
+      "default": 0.3,
+      "range": "0 or greater",
+      "description": "Scales the amount of blur to use on the CutOut's motion."
+    },
+    {
+      "name": "Cutout Scale",
+      "type": "float",
+      "default": 1.2,
+      "range": "1 to 100",
+      "description": "Scales the size of the CutOut."
+    },
+    {
+      "name": "Cutout Whip Out",
+      "type": "popup",
+      "default": "Smooth",
+      "modes": [
+        "Smooth",
+        "Bounce",
+        "Snap"
+      ],
+      "description": "End of CutOut motion: Smooth decelerates smoothly; Bounce overshoots with a bounce to stop; Snap overshoots then snaps to a stop."
+    },
+    {
+      "name": "Cutout Wrap",
+      "type": "popup (X & Y)",
+      "default": "[Tile Tile]",
+      "modes": [
+        "No",
+        "Tile",
+        "Reflect"
+      ],
+      "description": "How the CutOut should behave when it gets to the edge of its original image. No: if the CutOut moves off screen it stays off screen. Tile: if the CutOut moves off screen and scale is 1.0 it wraps around (with larger scale it may leave screen for a time before wrapping). Reflect: if the CutOut moves off screen and scale is 1.0 it bounces (with larger scale it may leave screen for a time before bouncing)."
+    },
+    {
+      "name": "Cutout Mix RGB",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "CutOut blend in optional RGB split / blur."
+    },
+    {
+      "name": "Cutout Blur Amount",
+      "type": "float",
+      "default": 1.25,
+      "range": "0 or greater",
+      "description": "Blur the CutOut by this amount."
+    },
+    {
+      "name": "Cutout Angle",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Angle in degrees of the CutOut's blur and RGB shift direction."
+    },
+    {
+      "name": "Cutout Shift RGB",
+      "type": "float",
+      "default": 2,
+      "range": "any",
+      "description": "Shifts the CutOut in the direction of the blur. A negative shift amount shifts the image in the opposite direction."
+    },
+    {
+      "name": "Cutout Blur Red",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Blurs the red chroma of the CutOut by this relative amount."
+    },
+    {
+      "name": "Cutout Blur Green",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater",
+      "description": "Blurs the green chroma of the CutOut by this relative amount."
+    },
+    {
+      "name": "Cutout Blur Blue",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the blue chroma of the CutOut by this relative amount."
+    },
+    {
+      "name": "Cutout Shift Red",
+      "type": "float",
+      "default": 0.5,
+      "range": "any",
+      "description": "Shift the red component of the CutOut."
+    },
+    {
+      "name": "Cutout Shift Green",
+      "type": "float",
+      "default": 0.25,
+      "range": "any",
+      "description": "Shift the green component of the CutOut."
+    },
+    {
+      "name": "Cutout Shift Blue",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Shift the blue component of the CutOut."
+    },
+    {
+      "name": "Cutout Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scale the brightness of the CutOut."
+    },
+    {
+      "name": "Background Whip Side",
+      "type": "popup",
+      "default": "Both",
+      "modes": [
+        "Both",
+        "From",
+        "To"
+      ],
+      "description": "Which clip(s) to use in the background WhipLash - the incoming, the outgoing, or both. Both applies WhipLash styling to both clips; From only applies it to the outgoing clip; To only applies it to the incoming clip."
+    },
+    {
+      "name": "Background Center",
+      "type": "float (X & Y)",
+      "default": "[0 0]",
+      "range": "any",
+      "description": "The location of the whip center in screen coordinates relative to the center of the frame. This parameter can be set by enabling and moving the Center Widget. Moving the whip center can also cause the whip size to change so that the current value of Wipe Amt remains correct."
+    },
+    {
+      "name": "Background Motion Blur",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the amount of motion blur to use."
+    },
+    {
+      "name": "Background Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Rotates by the specified angle in degrees."
+    },
+    {
+      "name": "Background Shift",
+      "type": "float (X & Y)",
+      "default": "[-2 0]",
+      "range": "any",
+      "description": "Translation of the whip pattern."
+    },
+    {
+      "name": "Background Scale",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the size of the clips."
+    },
+    {
+      "name": "Background Whip Out",
+      "type": "popup",
+      "default": "Smooth",
+      "modes": [
+        "Smooth",
+        "Bounce",
+        "Snap"
+      ],
+      "description": "End of transition motion: Smooth decelerates smoothly; Bounce overshoots with a bounce to stop; Snap overshoots then snaps to a stop."
+    },
+    {
+      "name": "Background Wrap From",
+      "type": "popup (X & Y)",
+      "default": "[Tile Tile]",
+      "modes": [
+        "No",
+        "Tile",
+        "Reflect"
+      ],
+      "description": "What Background WhipLash should look like outside the borders of the outgoing clip. No gives black beyond the borders; Tile repeats a copy of the image; Reflect repeats a mirrored copy, with edges often less visible."
+    },
+    {
+      "name": "Background Wrap To",
+      "type": "popup (X & Y)",
+      "default": "[Tile Tile]",
+      "modes": [
+        "No",
+        "Tile",
+        "Reflect"
+      ],
+      "description": "What Background WhipLash should look like outside the borders of the incoming clip. No gives black beyond the borders; Tile repeats a copy of the image; Reflect repeats a mirrored copy, with edges often less visible."
+    },
+    {
+      "name": "Background Mix RGB",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Blend in optional RGB split / blur."
+    },
+    {
+      "name": "Background Blur Amount",
+      "type": "float",
+      "default": 1.25,
+      "range": "0 or greater",
+      "description": "Scales the width of the blur."
+    },
+    {
+      "name": "Background Angle",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The rotation of the overall whip pattern used for the wipe, in degrees."
+    },
+    {
+      "name": "Background Shift RGB",
+      "type": "float",
+      "default": 2,
+      "range": "any",
+      "description": "Shifts the image in the direction of the blur. A negative shift amount shifts the image in the opposite direction."
+    },
+    {
+      "name": "Background Bias",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "description": "Varies the weight of the pixels along the path of the blur, which gives the appearance of trails or streaks in a single direction. A value of 0.5 weights all pixels evenly. A value of 1 causes the weight to increase toward the direction of the blur, while a value of 0 has the opposite effect."
+    },
+    {
+      "name": "Background Blur Red",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "The blur width of the red channel, relative to Blur Amount."
+    },
+    {
+      "name": "Background Blur Green",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater",
+      "description": "The blur width of the green channel, relative to Blur Amount."
+    },
+    {
+      "name": "Background Blur Blue",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "The blur width of the blue channel, relative to Blur Amount."
+    },
+    {
+      "name": "Background Shift Red",
+      "type": "float",
+      "default": 0.5,
+      "range": "any",
+      "description": "Additional amount to shift the red color channel."
+    },
+    {
+      "name": "Background Shift Green",
+      "type": "float",
+      "default": 0.25,
+      "range": "any",
+      "description": "Additional amount to shift the green color channel."
+    },
+    {
+      "name": "Background Shift Blue",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Additional amount to shift the blue color channel."
+    },
+    {
+      "name": "Background Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the result."
+    },
+    {
+      "name": "Background Offset Darks",
+      "type": "float",
+      "default": 0,
+      "range": "-8 to 2",
+      "description": "Adds this gray value to the darker regions of the result. This can be negative to increase contrast."
+    },
+    {
+      "name": "Background Edge Mode",
+      "type": "popup",
+      "default": "Reflect",
+      "modes": [
+        "Transparent",
+        "Repeat",
+        "Reflect"
+      ],
+      "description": "Determines the behavior when accessing areas outside the source image. Transparent treats areas outside the image as transparent (fastest, but can produce transparency around edges); Repeat repeats the last pixel outside the border; Reflect reflects the image outside the border."
+    },
+    {
+      "name": "Soft Borders",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If enabled, transparent borders are added to the input image before processing. This allows the result to include soft edges beyond the original image size. When off, the effect only occurs within the frame and the result will retain an edge at the borders."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Determines the method used for dealing with opacity/transparency. All Opaque renders slightly faster when the input is fully opaque; Normal processes opacity normally; As Premult processes as if the image is already premultiplied, also rendering faster but producing premultiplied (sometimes less correct) results."
+    }
+  ],
+  "algorithm": "A WhipLash-style transition in which a CutOut region of one clip whips around in front of the transition and settles into its final location in the destination clip. The CutOut shape is drawn as a Mocha mask (Input For Tracking selects which clip is shown in Mocha, and the standard Mocha controls blur, opacity, invert, resize, shift and dilate that mask). Wipe Percent drives the From-to-To transition ratio (or Auto Trans animates it across the layer), while the CutOut starts at Cutout Offset Start, is translated by Cutout Shift, scaled about Cutout Center by Cutout Scale, rotated by Cutout Rotate, faded in at Cutout Fadein Time, and decelerates at the end according to Cutout Whip Out (Smooth, Bounce, Snap). Cutout Motion Blur blurs along its motion path; Cutout Mix RGB blends an optional chromatic treatment built from Cutout Blur Amount, Cutout Angle, Cutout Shift RGB, per-channel blur (Red/Green/Blue) and per-channel shift, with Cutout Brightness; Cutout Wrap (No/Tile/Reflect) controls what appears when the CutOut crosses its source image border. Behind it, the background whip gets the same styling applied to Both, From or To clips via Background Whip Side, with a whip center (Background Center), Background Motion Blur, Background Rotate/Shift/Scale, its own Whip Out easing, RGB split/blur (Mix RGB, Blur Amount, Angle, Shift RGB, Bias, per-channel blur and shift), Brightness and Offset Darks. Background Wrap From/To determine sampling outside each clip (black, tile, mirror), Background Edge Mode handles general out-of-image access, Soft Borders extends processing beyond the frame, and Opacity selects alpha handling."
+}

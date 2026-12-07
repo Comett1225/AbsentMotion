@@ -1,0 +1,197 @@
+{
+  "name": "DissolveDefocus",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolvedefocus/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": [
+        "Dissolve Off to Bg",
+        "Dissolve On from Bg"
+      ],
+      "description": "Selects the direction of the transition. Dissolve Off to Bg: transitions from the current layer to the Background. Dissolve On from Bg: transitions from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If this is off, the transition is performed manually by animating the Dissolve Percent parameter."
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Auto Trans must be disabled for this parameter to be used. Determines the transition ratio between the Foreground and Background inputs; normally animated from 0 to 100 to perform a complete transition. The range line states 0 to 1. The curve controlling this parameter can be adjusted for more detailed control over the timing of the dissolve."
+    },
+    {
+      "name": "Defocus Width",
+      "type": "float",
+      "default": 0.8,
+      "range": "0 or greater",
+      "description": "The width of the defocus."
+    },
+    {
+      "name": "Defocus Rel From",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the amount of defocus applied to the first clip. Set to 0 to fade out with no defocus."
+    },
+    {
+      "name": "Defocus Rel To",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the amount of defocus applied to the second clip. Set to 0 to fade in with no defocus."
+    },
+    {
+      "name": "Rel Height",
+      "type": "float",
+      "default": 1,
+      "range": "0.01 or greater",
+      "description": "The relative height of the iris shape. If it is not 1, circles become ellipses, etc."
+    },
+    {
+      "name": "Shape",
+      "type": "popup",
+      "default": "Circle",
+      "modes": [
+        "Circle",
+        "3 sides",
+        "4 sides",
+        "5 sides",
+        "6 sides",
+        "7 sides"
+      ],
+      "description": "Determines the shape of the simulated camera iris. Circle: round. 3 sides: triangle. 4 sides: square. 5 sides: pentagon. 6 sides: hexagon. 7 sides: etc."
+    },
+    {
+      "name": "Show Shape",
+      "type": "checkbox",
+      "default": false,
+      "description": "Show the iris shape instead of the defocused image."
+    },
+    {
+      "name": "Roundness",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Modifies the shape of the simulated camera iris. A value of 1 produces a circle; 0 gives a flat-sided polygon with a number of sides given by the Shape parameter. Less than 0 causes the sides to squeeze inward giving a star shape, while a value greater than 1 causes the corners to squeeze inward, giving a flowery shape. Has no effect if the Shape is set to Circle."
+    },
+    {
+      "name": "Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Rotates the iris shape."
+    },
+    {
+      "name": "Bokeh",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Softens the outer edge of the iris shape, which gives a softer look to the defocused highlights. A negative value darkens the center of the iris shape, producing a ring-like defocus shape."
+    },
+    {
+      "name": "Lens Noise",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Increase to add noise to the iris shape, dirtying up the defocus a little. Can make the result more realistic. Turn up past 1 for a more stylistic result."
+    },
+    {
+      "name": "Noise Freq",
+      "type": "float",
+      "default": 40,
+      "range": "0.01 or greater",
+      "description": "The spatial frequency of the noise."
+    },
+    {
+      "name": "Noise Freq Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0.01 or greater",
+      "description": "The relative horizontal frequency of the added iris noise. Increase to stretch it vertically or decrease to stretch it horizontally."
+    },
+    {
+      "name": "Noise Seed",
+      "type": "float",
+      "default": 0.123,
+      "range": "0 or greater",
+      "description": "The seed value for the added noise. To make the noise appear different on each frame, animate this to be different on each frame. The actual value doesn't matter; only that it's different."
+    },
+    {
+      "name": "Use Gamma",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 or greater",
+      "description": "Values above 1 cause highlights in the source clip to keep their brightness after the defocus is applied."
+    },
+    {
+      "name": "Boost Highlights",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "The amount to increase the luma of the highlights in the source clip. Increase this parameter to blow out the highlights without affecting the darks or mid-tones."
+    },
+    {
+      "name": "Hilight Threshold",
+      "type": "float",
+      "default": 0.9,
+      "range": "0 or greater",
+      "description": "The minimum luma value for highlights. Pixels brighter than this will be brightened according to the Boost Highlights parameter."
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the result."
+    },
+    {
+      "name": "Edge Mode",
+      "type": "popup",
+      "default": "Reflect",
+      "modes": [
+        "Transparent",
+        "Repeat",
+        "Reflect"
+      ],
+      "description": "Determines the behavior when accessing areas outside the source image. Transparent: areas outside the source image are treated as transparent, which can produce transparency around the edges; fastest rendering. Repeat: repeats the last pixel outside the border. Reflect: reflects the image outside the border."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Determines the method used for dealing with opacity/transparency. All Opaque: render slightly faster when the input is fully opaque (alpha=1). Normal: process opacity normally. As Premult: process as if the image is already premultiplied (colors scaled by opacity); slightly faster but results are premultiplied, which is sometimes less correct."
+    },
+    {
+      "name": "Show Defocus Width",
+      "type": "checkbox",
+      "default": true,
+      "description": "Turns on or off the screen user interface for adjusting the Defocus Width parameter. Only appears on AE and Premiere, where on-screen widgets are supported."
+    }
+  ],
+  "algorithm": "Defocus-and-dissolve transition between two clips. The defocus simulates a camera iris with a polygonal aperture (Shape sides, Roundness, Rotate, Rel Height), soft or ring-shaped edges (Bokeh), optional spatial lens noise (Lens Noise/Noise Freq/Noise Freq Rel X/Noise Seed), and gamma/highlight handling (Use Gamma, Boost Highlights, Hilight Threshold) before Brightness scaling. The foreground is defocused by Defocus Width x Defocus Rel From and faded out as Dissolve Percent rises from 0 to 1, while the background is defocused by Defocus Width x Defocus Rel To and faded in, so focus shifts between the clips. Transition Dir picks which clip is the from/to side, Auto Trans can drive the dissolve over the layer duration, and Edge Mode/Opacity control border sampling and alpha handling."
+}

@@ -1,0 +1,384 @@
+{
+  "name": "Beauty",
+  "url": "https://borisfx.com/documentation/sapphire/ae/beauty/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "button",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "slider",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using, softening edges or quantization artifacts and smoothing time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Inverts the black and white of the Mocha Mask before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask; 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "slider",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Fast adjusts quickly; High gives a better looking mask shape."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": false,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied."
+    },
+    {
+      "name": "Enable Skin Detection",
+      "type": "checkbox",
+      "default": true,
+      "description": "Generates an internal matte of skin regions from Skin Color, Luma Range and Chroma Range; when off, the effect applies uniformly to the matted input."
+    },
+    {
+      "name": "Skin Color",
+      "type": "color",
+      "default": [0.749, 0.498, 0.345],
+      "description": "Representative skin color used during detection. Adjustable via the Skin Color widget."
+    },
+    {
+      "name": "Luma Range",
+      "type": "slider",
+      "default": 0.4,
+      "range": "0 or greater",
+      "description": "Difference in luma from Skin Color to consider skin."
+    },
+    {
+      "name": "Chroma Range",
+      "type": "slider",
+      "default": 0.2,
+      "range": "0 or greater",
+      "description": "Difference in chroma from Skin Color to consider skin. Adjustable via the Chroma Range widget."
+    },
+    {
+      "name": "Rel Orange",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Relative amount of orange in Chroma Range, along the human skin-tone (I-line) axis; reducing it can remove blond/red hair, warm backgrounds and similar colors from the skin matte."
+    },
+    {
+      "name": "Rel Purple",
+      "type": "slider",
+      "default": 0.3,
+      "range": "0 to 1",
+      "description": "Relative amount of purple in Chroma Range, perpendicular to the orange axis; smaller values exclude lips, eyes and clothing, larger values add purple/green shades."
+    },
+    {
+      "name": "Range Softness",
+      "type": "slider",
+      "default": 0.75,
+      "range": "0 to 1",
+      "description": "Controls matte softness: 1 means only exact Skin Color matches give 1 with proportional falloff, 0 means a hard matte inside the luma/chroma range."
+    },
+    {
+      "name": "Clip White",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Skin detection matte values greater than this are set to one."
+    },
+    {
+      "name": "Clip Black",
+      "type": "slider",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Skin detection matte values less than this are set to zero."
+    },
+    {
+      "name": "Post Blur",
+      "type": "slider",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the skin detection matte by this amount."
+    },
+    {
+      "name": "Show",
+      "type": "popup",
+      "default": "Final",
+      "modes": ["Final", "Skin Detect Matte", "With Garbage Matte", "Skin", "Skin with Garbage Matte"],
+      "description": "Selects the type of output to display."
+    },
+    {
+      "name": "Show Color Helper",
+      "type": "checkbox",
+      "default": false,
+      "description": "Displays an interactive overlay resembling a vectorscope to help set Skin Color, Chroma Range, Rel Orange and Rel Purple."
+    },
+    {
+      "name": "Matte Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Matte input channels are used to make a monochrome matte."
+    },
+    {
+      "name": "Blur Matte",
+      "type": "slider",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input by this amount before using; no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Invert Matte",
+      "type": "checkbox",
+      "default": false,
+      "description": "Inverts the Matte input so the effect is applied to black instead of white areas."
+    },
+    {
+      "name": "Suppress BG",
+      "type": "checkbox",
+      "default": false,
+      "description": "Only applies Beauty to the region specified by Face Center and related parameters."
+    },
+    {
+      "name": "Face Center",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Center position of the face region when Suppress BG is enabled. Adjustable via the Face Center widget."
+    },
+    {
+      "name": "Face Softness",
+      "type": "slider",
+      "default": 0.1,
+      "range": "0 or greater",
+      "description": "Softens the face region when Suppress BG is enabled for a smoother transition to the background."
+    },
+    {
+      "name": "Face Radius",
+      "type": "slider",
+      "default": 0.4,
+      "range": "0 or greater",
+      "description": "Size of the face region when Suppress BG is enabled. Adjustable via the Face Radius widget."
+    },
+    {
+      "name": "Face Rel Height",
+      "type": "slider",
+      "default": 1.33,
+      "range": "0.05 or greater",
+      "description": "Relative height of the face region when Suppress BG is enabled."
+    },
+    {
+      "name": "Face Rotate",
+      "type": "slider",
+      "default": 0,
+      "range": "any",
+      "description": "Rotation of the face region when Suppress BG is enabled. Adjustable via the Face Rotate widget."
+    },
+    {
+      "name": "Show Face Widget",
+      "type": "checkbox",
+      "default": false,
+      "description": "Displays an interactive overlay to assist in placing and sizing the face region."
+    },
+    {
+      "name": "Pore Size",
+      "type": "slider",
+      "default": 0.01,
+      "range": "0 or greater",
+      "description": "Features smaller than this size (pores, etc.) are preserved even when blurring."
+    },
+    {
+      "name": "Blur Amount",
+      "type": "slider",
+      "default": 0.056,
+      "range": "0 or greater",
+      "description": "Scales the width of the blur."
+    },
+    {
+      "name": "Edge Threshold",
+      "type": "slider",
+      "default": 0.1,
+      "range": "0 or greater",
+      "description": "Color regions separated by an edge larger than this value will not blur into each other."
+    },
+    {
+      "name": "Soften Shadows",
+      "type": "slider",
+      "default": 0.2,
+      "range": "-1 to 1",
+      "description": "Positive values reduce the appearance of shadows, negative values make them more pronounced."
+    },
+    {
+      "name": "Shadow Thresh",
+      "type": "slider",
+      "default": 0.6,
+      "range": "0 or greater",
+      "description": "Dark regions less than this value will be enhanced or reduced by Soften Shadows."
+    },
+    {
+      "name": "Reduce Shine",
+      "type": "slider",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Darkens bright, shiny areas; use Shine Saturation to restore a natural skin tone."
+    },
+    {
+      "name": "Shine Saturation",
+      "type": "slider",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales color saturation in bright regions, useful for restoring skin tone in darkened shiny areas."
+    },
+    {
+      "name": "Shine Thresh",
+      "type": "slider",
+      "default": 0.9,
+      "range": "0 or greater",
+      "description": "Regions brighter than this value are affected by Reduce Shine."
+    },
+    {
+      "name": "Hue Shift",
+      "type": "slider",
+      "default": 0,
+      "range": "any",
+      "description": "Shifts the hue of the source colors, in revolutions from red to green to blue to red."
+    },
+    {
+      "name": "Saturation",
+      "type": "slider",
+      "default": 1.1,
+      "range": "-2 to 8",
+      "description": "Scales saturation of the result; 0 gives monochrome and negative values invert chroma."
+    },
+    {
+      "name": "Brightness",
+      "type": "slider",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the result."
+    },
+    {
+      "name": "Tint",
+      "type": "color",
+      "default": [1, 1, 1],
+      "description": "Scales the result by this color, tinting the lighter regions."
+    },
+    {
+      "name": "Soft Focus",
+      "type": "slider",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Scales the width of the soft focus blur."
+    },
+    {
+      "name": "Glow Brightness",
+      "type": "slider",
+      "default": 0.1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the skin glow."
+    },
+    {
+      "name": "Glow Color",
+      "type": "color",
+      "default": [1, 1, 1],
+      "description": "Scales the color of the skin glow."
+    },
+    {
+      "name": "Glow Threshold",
+      "type": "slider",
+      "default": 0.2,
+      "range": "0 or greater",
+      "description": "Glows are generated from skin regions brighter than this value; 0.9 glows only at the brightest spots, 0 glows every non-black area."
+    },
+    {
+      "name": "Glow Width",
+      "type": "slider",
+      "default": 0.1,
+      "range": "0 or greater",
+      "description": "Scales the skin glow distance."
+    },
+    {
+      "name": "Mix With Source",
+      "type": "slider",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Interpolates between the blurred result (0) and the original source (1)."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency."
+    }
+  ],
+  "algorithm": "Builds a skin matte in four possible ways: full frame, internal detection from Skin Color with luma/chroma ranges weighted along orange (skin-tone) and purple axes, an external garbage matte, or the internal matte multiplied by an external matte. The matte is softened (Range Softness, Clip White/Black, Post Blur) and optionally restricted to a face ellipse (Suppress BG). Within the matte it performs an edge-aware blur that preserves sub-Pore Size detail and does not blur across edges above Edge Threshold, then reduces or deepens shadows, darkens shiny highlights, applies hue/saturation/brightness/tint correction, adds soft focus and thresholded glow, and finally mixes back toward the original source."
+}

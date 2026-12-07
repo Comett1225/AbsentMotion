@@ -57,6 +57,7 @@ internal object FfampNative {
     external fun exportOpenHw(path: String, codec: String, width: Int, height: Int, fps: Int, bitrate: Int, sound: Int, soundBitrate: Int, rate: Int, channels: Int, pcm: String?, software: Boolean): Long
     external fun opticalFlow(): Boolean
     external fun exportFrame(handle: Long, pixels: ByteArray): Boolean
+    external fun exportFrameDirect(handle: Long, pixels: ByteBuffer): Boolean
     external fun exportFinish(handle: Long): String?
     external fun exportProblem(handle: Long): String
     external fun exportStop(handle: Long)
@@ -142,6 +143,10 @@ internal abstract class NativeSink(unit: Int) : MediaSink() {
     }
 
     override val output: java.io.OutputStream = UnitOutput(unit) { data, count -> enter() && try { send(data, count) } finally { leave() } }
+
+    override fun direct(buffer: ByteBuffer, count: Int): Boolean = enter() && try { sendDirect(buffer, count) } finally { leave() }
+
+    protected open fun sendDirect(buffer: ByteBuffer, count: Int): Boolean = false
 
     override fun finish(): Boolean {
         if (!enter()) return false
@@ -480,8 +485,18 @@ object FfampEngine : MediaEngine {
                 handle = if (hardware) FfampNative.exportOpenHw(result.path, codec(s), width, height, s.fps, videoBitrate(width, height, s), sound, s.audio.bitrateKbps * 1000, s.audio.effectiveRate, s.audio.channels, pcm?.path, software(encoder))
                     else FfampNative.exportOpen(result.path, codec(s), width, height, s.fps, videoBitrate(width, height, s), sound, s.audio.bitrateKbps * 1000, s.audio.effectiveRate, s.audio.channels, pcm?.path, software(encoder))
             }
+            override val acceptsDirect: Boolean get() = true
             override fun send(data: ByteArray, count: Int): Boolean =
                 if (count == 1) FfampNative.exportFrame(handle, data) else (0 until count).all { FfampNative.exportFrame(handle, data.copyOfRange(it * width * height * 4, (it + 1) * width * height * 4)) }
+            override fun direct(buffer: ByteBuffer, count: Int): Boolean {
+                val frameBytes = width * height * 4
+                return if (count == 1) FfampNative.exportFrameDirect(handle, buffer)
+                else (0 until count).all { index ->
+                    val slice = buffer.duplicate()
+                    slice.position(index * frameBytes).limit((index + 1) * frameBytes)
+                    FfampNative.exportFrameDirect(handle, slice)
+                }
+            }
             override fun end(): String? = FfampNative.exportFinish(handle)
             override fun reason(): String = FfampNative.exportProblem(handle)
             override fun stop() = FfampNative.exportStop(handle)

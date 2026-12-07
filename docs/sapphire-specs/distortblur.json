@@ -1,0 +1,221 @@
+{
+  "name": "DistortBlur",
+  "url": "https://borisfx.com/documentation/sapphire/ae/distortblur/",
+  "params": [
+    {
+      "name": "Mocha Project",
+      "type": "number",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "number",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using. This can soften the edges or quantization artifacts of the mask and smooth out time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "number",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "number",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "number",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "number",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "xy",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "number",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": [
+        "Fast",
+        "High"
+      ],
+      "description": "Selects whether Dilate Mocha adjusts quickly in default Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": [
+        "Union",
+        "Intersect",
+        "Mocha Only"
+      ],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied to the effect."
+    },
+    {
+      "name": "Blur Amount",
+      "type": "number",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "The magnitude of the blur distortions."
+    },
+    {
+      "name": "Warp Amount",
+      "type": "number",
+      "default": 0,
+      "range": "any",
+      "description": "Adds some additional non-blurred lens distortion if non-zero."
+    },
+    {
+      "name": "Blur Lens",
+      "type": "number",
+      "default": 0.4,
+      "range": "0 or greater",
+      "description": "Smooths out the edges in the lens image by this amount before using it."
+    },
+    {
+      "name": "Rotate Blur Dir",
+      "type": "number",
+      "default": 0,
+      "range": "any",
+      "description": "Rotates the blurring direction by this many degrees. If non-zero, this can add unusual twisting effects to the blurring."
+    },
+    {
+      "name": "Amount Rel",
+      "type": "xy",
+      "default": [1, 1],
+      "range": "0 or greater",
+      "description": "The relative amounts of horizontal and vertical distortion. This has no effect unless Amount is positive."
+    },
+    {
+      "name": "Wrap",
+      "type": "xy popup",
+      "default": ["Reflect", "Reflect"],
+      "modes": [
+        "No",
+        "Tile",
+        "Reflect"
+      ],
+      "description": "Determines the method for accessing outside the borders of the source image: No gives black beyond the borders, Tile repeats a copy of the image, Reflect repeats a mirrored copy (edges are often less visible with this method)."
+    },
+    {
+      "name": "Subpixel",
+      "type": "checkbox",
+      "default": "on",
+      "description": "If enabled, uses a better quality but slightly slower method for performing the blur."
+    },
+    {
+      "name": "Blur Matte",
+      "type": "number",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input by this amount before using, providing a smoother transition between the matted and unmatted areas. Has no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Invert Matte",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If on, inverts the Matte input so the effect is applied to areas where the Matte is black instead of white. Has no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Matte Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": [
+        "Luma",
+        "Alpha"
+      ],
+      "description": "Determines how the Matte input channels are used to make a monochrome matte: Luma uses the luminance of the RGB channels, Alpha uses only the Alpha channel."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Determines the method used for dealing with opacity/transparency. All Opaque renders slightly faster when the input is fully opaque; Normal processes opacity normally; As Premult processes as if the image is already premultiplied (faster but less correct)."
+    },
+    {
+      "name": "Crop Input Parameters",
+      "type": "group",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Selects a rectangular subsection of the input image to be processed. With Wrap set to No the exposed borders are transparent; with Tile or Reflect the source image is wrapped on the new cropped borders to fill the frame, helping avoid artifacts from distorting an image with bad edges.",
+      "children": [
+        {
+          "name": "Crop Top",
+          "type": "number",
+          "default": 0,
+          "range": "0 or greater"
+        },
+        {
+          "name": "Crop Bottom",
+          "type": "number",
+          "default": 0,
+          "range": "0 or greater"
+        },
+        {
+          "name": "Crop Left",
+          "type": "number",
+          "default": 0,
+          "range": "0 or greater"
+        },
+        {
+          "name": "Crop Right",
+          "type": "number",
+          "default": 0,
+          "range": "0 or greater"
+        }
+      ]
+    }
+  ],
+  "algorithm": "Blurs the Source in the direction of the gradient of the Lens input's brightness. For each pixel the Lens gradient gives a direction; the source is smeared along it with a blur length set by Blur Amount, optionally rotated by Rotate Blur Dir and scaled independently in X/Y by Amount Rel (Warp Amount adds a non-blurred lens-style displacement). Blur Lens smooths the Lens before the gradient is computed; Subpixel selects a higher-quality blur filter. Wrap chooses black, tiled, or mirrored sampling outside the source borders. Mocha and Matte masks, with their own blur/invert/combine/opacity controls, restrict where the blur is applied."
+}

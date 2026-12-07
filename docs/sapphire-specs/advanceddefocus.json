@@ -1,0 +1,500 @@
+{
+  "name": "AdvancedDefocus",
+  "url": "https://borisfx.com/documentation/sapphire/ae/advanceddefocus/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using. This can soften edges or quantization artifacts of the mask and smooth out time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": false,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied to the effect."
+    },
+    {
+      "name": "Defocus Width",
+      "type": "float",
+      "default": 0.088,
+      "range": "0 or greater",
+      "description": "The width of the defocus. This parameter can be adjusted using the Defocus Width Widget."
+    },
+    {
+      "name": "Defocus Rel",
+      "type": "point",
+      "default": [1, 1],
+      "range": "0.01 or greater",
+      "description": "The relative width and height of the iris shape. If it is not 1, circles become ellipses, etc. This parameter can be adjusted using the Defocus Width Widget."
+    },
+    {
+      "name": "Shape",
+      "type": "popup",
+      "default": "Polygon",
+      "modes": ["Circle", "Polygon", "Custom"],
+      "description": "Determines the shape of the simulated camera iris: round, a polygon controlled by the Points parameter, or a custom image selected with the Custom Lens parameter."
+    },
+    {
+      "name": "Points",
+      "type": "integer",
+      "default": 5,
+      "range": "3 or greater",
+      "description": "The number of points in the shape of the simulated camera iris."
+    },
+    {
+      "name": "Custom Lens",
+      "type": "popup",
+      "default": "01 - Cascading Blade",
+      "description": "Selects from a list of images for the lens shape. The documentation does not enumerate the full list."
+    },
+    {
+      "name": "Show",
+      "type": "popup",
+      "default": "Result",
+      "modes": ["Result", "Shape (Actual Size)", "Shape (Zoomed In)"],
+      "description": "Selects the type of output: the defocused image, the iris shape at actual size, or the iris shape zoomed in to fill the frame."
+    },
+    {
+      "name": "Roundness",
+      "type": "float",
+      "default": 0.3,
+      "range": "any",
+      "description": "Modifies the shape of the simulated camera iris. A value of 1 produces a circle; 0 gives a flat-sided polygon with a number of sides given by the Points parameter. Less than 0 squeezes the sides inward giving a star shape, while greater than 1 squeezes the corners inward giving a flowery shape. Has no effect when Shape is Circle."
+    },
+    {
+      "name": "Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Rotates the iris shape."
+    },
+    {
+      "name": "Bokeh",
+      "type": "float",
+      "default": -0.3,
+      "range": "any",
+      "description": "Softens the outer edge of the iris shape, giving a softer look to defocused highlights. A negative value darkens the center of the iris shape, producing a ring-like defocus shape."
+    },
+    {
+      "name": "Bokeh Softness",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the softness of the bokeh effect."
+    },
+    {
+      "name": "Bokeh Center",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "description": "Adjusts the center between the inner and outer parts of the bokeh effect."
+    },
+    {
+      "name": "Notch Depth",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Controls the depth of lens notching in the iris shape. Only applies when Shape is set to Polygon."
+    },
+    {
+      "name": "Notch Angle",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 to 1",
+      "description": "Controls the angle of lens notching in the iris shape."
+    },
+    {
+      "name": "Color Fringing",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Produces rings of color around every object in the image by varying the focal distance for each color channel. Unlike Chroma Distort, the fringing is not limited to the image corners."
+    },
+    {
+      "name": "Color Fringing Style",
+      "type": "popup",
+      "default": "Red/Blue",
+      "modes": ["Red/Blue", "Green/Magenta"],
+      "description": "Selects the type of color fringing. Red/Blue creates a double fringe (orange and red for negative values, cyan and blue for positive). Green/Magenta creates a single fringe (green for negative, magenta for positive)."
+    },
+    {
+      "name": "Lens Noise",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Adds noise to the iris shape, dirtying up the defocus for a more realistic result. Turn up past 1 for a more stylistic result."
+    },
+    {
+      "name": "Noise Freq",
+      "type": "float",
+      "default": 40,
+      "range": "0.01 or greater",
+      "description": "The frequency of the added noise. Ignored if Lens Noise is zero."
+    },
+    {
+      "name": "Noise Freq Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0.01 or greater",
+      "description": "The relative horizontal frequency of the added iris noise. Increase to stretch it vertically or decrease to stretch it horizontally."
+    },
+    {
+      "name": "Noise Seed",
+      "type": "float",
+      "default": 0.123,
+      "range": "0 or greater",
+      "description": "The seed value for the added noise. Animate this to change the noise on each frame; only the difference in value matters."
+    },
+    {
+      "name": "Optical Vignette",
+      "type": "float",
+      "default": 0,
+      "range": "-1 to 1",
+      "description": "Simulates optical vignetting, cropping defocused highlights into a pointed ellipse and darkening the output. The effect is stronger near the frame edges. Positive values crop the inner edges of highlights; negative values crop the outside edges."
+    },
+    {
+      "name": "Vignette Size",
+      "type": "float",
+      "default": 1,
+      "range": "1 or greater",
+      "description": "Controls the relative size of the vignette crop circle. Larger values reduce the intensity of the effect and the curvature of the cropped edge."
+    },
+    {
+      "name": "Matte Box Left",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 4",
+      "description": "Crops the inner edge of defocused highlights on the left side of the frame. Larger values increase the amount of cropping and extend it farther across the frame."
+    },
+    {
+      "name": "Matte Box Right",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 4",
+      "description": "Crops the inner edge of defocused highlights on the right side of the frame. Larger values increase the amount of cropping and extend it farther across the frame."
+    },
+    {
+      "name": "Matte Box Top",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 4",
+      "description": "Crops the inner edge of defocused highlights on the top of the frame. Larger values increase the amount of cropping and extend it farther across the frame."
+    },
+    {
+      "name": "Matte Box Bottom",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 4",
+      "description": "Crops the inner edge of defocused highlights on the bottom of the frame. Larger values increase the amount of cropping and extend it farther across the frame."
+    },
+    {
+      "name": "Texture",
+      "type": "popup",
+      "default": "None",
+      "modes": [
+        "None",
+        "01 - Color Noise",
+        "02 - Red Blue Gradient",
+        "03 - Blue Yellow Gradient",
+        "04 - Green Purple Gradient",
+        "05 - Random Dirt 01",
+        "06 - Random Dirt 02",
+        "07 - Cluster",
+        "08 - Big Spot",
+        "09 - Rings And Waves",
+        "10 - Scratchy",
+        "11 - Small Specks",
+        "12 - Residue 01",
+        "13 - Residue 02",
+        "14 - Subtle Noise",
+        "15 - Lens Fungus"
+      ],
+      "description": "Selects a texture image to combine with the lens: color noise, gradients, lens dirt, clusters, spots, rings, scratches, residue, subtle noise or lens fungus."
+    },
+    {
+      "name": "Texture Scale",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 or greater",
+      "description": "Scales the size of the texture."
+    },
+    {
+      "name": "Texture Scale Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "1 or greater",
+      "description": "Scales the relative height of the texture."
+    },
+    {
+      "name": "Texture Shift",
+      "type": "point",
+      "default": [0, 0],
+      "range": "-5 to 5",
+      "description": "Moves the texture relative to the lens."
+    },
+    {
+      "name": "Texture Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Rotates the texture."
+    },
+    {
+      "name": "Texture Intensity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Adjusts the intensity of the texture overlay. At 1 the lens is multiplied by the texture; lower values mix in more of the original lens, and 0 disables the texture."
+    },
+    {
+      "name": "Grain Amp",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Scales the amplitude of the grain added to the result. Set to 0 to disable all grain."
+    },
+    {
+      "name": "Grain Amp Brights",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "The relative amount of grain applied to the brightest regions of the image, per channel. Bright source intensity is defined as white (1 1 1)."
+    },
+    {
+      "name": "Grain Amp Darks",
+      "type": "float",
+      "default": 0.37,
+      "range": "0 or greater",
+      "description": "The relative amount of grain applied to the darkest regions of the image, per channel. Dark source intensity is defined as black (0 0 0)."
+    },
+    {
+      "name": "Grain Amp Mids",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "The relative amount of grain applied to the midtone regions of the image, per channel. Midtone source intensity is defined by the Midtone Pos parameters."
+    },
+    {
+      "name": "Grain Size",
+      "type": "float",
+      "default": 1,
+      "range": "0.001 or greater",
+      "description": "Scales the size of the grain added to the result. Set this to match a change in resolution."
+    },
+    {
+      "name": "Grain Blur",
+      "type": "float",
+      "default": 0.00567,
+      "range": "0 or greater",
+      "description": "The grain is smoothed by this amount. Increase for coarser grain."
+    },
+    {
+      "name": "Grain Mono",
+      "type": "checkbox",
+      "default": false,
+      "description": "When enabled, the same grain pattern is used for the red, green and blue channels. For truly monochrome grain, also equalize the Grain Amp, Midtone Pos and Grain Blur values across channels."
+    },
+    {
+      "name": "Grain Seed",
+      "type": "float",
+      "default": 0.123,
+      "range": "0 or greater",
+      "description": "Initializes the random number generator for grain generation. Different seeds give different patterns; the same value gives a repeatable pattern."
+    },
+    {
+      "name": "Boost Highlights",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "The amount to increase the luma of highlights in the source clip. Increase to blow out highlights without affecting darks or mid-tones."
+    },
+    {
+      "name": "Hilight Threshold",
+      "type": "float",
+      "default": 0.9,
+      "range": "0 or greater",
+      "description": "The minimum luma value for highlights. Pixels brighter than this are brightened according to the Boost Highlights parameter."
+    },
+    {
+      "name": "Chromatic Aberration",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Adds chromatic aberration around the edges of the image, producing color fringes where rays strike the lens at oblique angles."
+    },
+    {
+      "name": "Use Gamma",
+      "type": "float",
+      "default": 1.8,
+      "range": "0.1 or greater",
+      "description": "Values above 1 cause highlights in the source clip to keep their brightness after the defocus is applied."
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the result."
+    },
+    {
+      "name": "Offset Darks",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Adds this gray value to the darker regions of the result. Can be negative to increase contrast."
+    },
+    {
+      "name": "Gauss Blur",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "If positive, a gaussian blur is also applied to smooth the edges of the defocus shapes. This might also darken highlights because Gamma is not considered in the gaussian blur."
+    },
+    {
+      "name": "Mix With Source",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Interpolates between the defocused result and the original source. Set to 1 for the original source."
+    },
+    {
+      "name": "Edge Mode",
+      "type": "popup",
+      "default": "Reflect",
+      "modes": ["Transparent", "Repeat", "Reflect"],
+      "description": "Determines the behavior when accessing areas outside the source image: transparent, repeating the last border pixel, or reflecting the image. Transparent is fastest."
+    },
+    {
+      "name": "Resolution",
+      "type": "popup",
+      "default": "Full",
+      "description": "Selects the resolution factor for the defocus. Higher resolutions give better quality; lower resolutions process faster. The documentation does not enumerate the menu entries."
+    },
+    {
+      "name": "Affect Alpha",
+      "type": "checkbox",
+      "default": false,
+      "description": "If enabled, defocus the alpha channel as well as the color channels. Otherwise only the color channels are defocused and alpha is unchanged."
+    },
+    {
+      "name": "Soft Borders",
+      "type": "checkbox",
+      "default": false,
+      "description": "If enabled, transparent borders are added to the input image before processing so the result can include soft edges beyond the original image size. When off, the effect only occurs within the frame."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask: the luminance of RGB, or only Alpha."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input by this amount before using, providing a smoother transition between matted and unmatted areas. No effect unless a Matte input is provided."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": false,
+      "description": "If on, inverts the Matte input so the effect is applied where the Matte is black instead of white. No effect unless a Matte input is provided."
+    },
+    {
+      "name": "Show Defocus Width",
+      "type": "checkbox",
+      "default": true,
+      "description": "Turns the on-screen widget for adjusting Defocus Width on or off. Only appears in AE and Premiere, where on-screen widgets are supported."
+    }
+  ],
+  "algorithm": "Performs a circle-of-confusion convolution whose kernel is the simulated camera iris: a circle, a regular polygon of Points sides modulated by Roundness and Rotate, or a Custom lens image. Defocus Width sets the blur radius (scaled per axis by Defocus Rel). Bokeh, Bokeh Softness and Bokeh Center shape the highlight falloff (negative Bokeh hollows the center into a ring), while Notch Depth/Angle cut notches from a polygon iris and Lens Noise adds a seeded noise field for dirty bokeh. Optical Vignette/Vignette Size and the four Matte Box controls crop highlights toward the frame edges and sides, and Texture overlays a selectable dirt or gradient image on the lens. Boost Highlights with Hilight Threshold, Use Gamma and Chromatic Aberration/Color Fringing adjust highlight response and color fringing. Grain is added after defocus, followed by Brightness/Offset Darks/Gauss Blur/Mix With Source; Edge Mode, Resolution, Affect Alpha, Soft Borders and the Mask controls finalize sampling and compositing."
+}

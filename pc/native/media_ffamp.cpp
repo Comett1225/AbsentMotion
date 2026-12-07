@@ -29,6 +29,7 @@ struct Pcm {
     std::unique_ptr<absent::PcmReader> reader;
     int64_t at = 0;
     std::vector<float> samples;
+    std::vector<int16_t> shorts;
 };
 
 struct Frames {
@@ -219,6 +220,7 @@ struct Sound {
     int channels = 2;
     bool done = false;
     std::vector<float> samples;
+    std::vector<uint8_t> raw;
 
     ~Sound() {
         writer.reset();
@@ -316,9 +318,9 @@ JNIEXPORT jint JNICALL JNI(pcmRead)(JNIEnv* e, jobject, jlong h, jbyteArray out,
     const double peak = p.reader->mixPeak();
     const float gain = peak > 1 ? float(1 / peak) : 1.0f;
     if (whole == JNI_TRUE) {
-        std::vector<int16_t> shorts(p.samples.size());
-        for (size_t i = 0; i < shorts.size(); ++i) shorts[i] = (int16_t)std::clamp(std::lrintf(p.samples[i] * gain * 32768.0f), -32768L, 32767L);
-        e->SetByteArrayRegion(out, 0, (jsize)(shorts.size() * 2), reinterpret_cast<const jbyte*>(shorts.data()));
+        p.shorts.resize(p.samples.size());
+        for (size_t i = 0; i < p.shorts.size(); ++i) p.shorts[i] = (int16_t)std::clamp(std::lrintf(p.samples[i] * gain * 32768.0f), -32768L, 32767L);
+        e->SetByteArrayRegion(out, 0, (jsize)(p.shorts.size() * 2), reinterpret_cast<const jbyte*>(p.shorts.data()));
     } else {
         if (gain != 1.0f) for (float& v : p.samples) v *= gain;
         e->SetByteArrayRegion(out, 0, (jsize)(p.samples.size() * 4), reinterpret_cast<const jbyte*>(p.samples.data()));
@@ -445,6 +447,8 @@ static jlong exportOpened(JNIEnv* e, jstring path, jstring codec, jint width, ji
         if (sound && !samples.empty()) {
             x.rate = rate;
             x.channels = channels == 1 ? 1 : 2;
+            x.pcm.reserve((size_t)x.rate * 2);
+            x.mono.reserve((size_t)x.rate);
             x.sound = absent::openFile(samples, "rb");
             if (!x.sound) return 0;
             x.soundFrames = absent::fileBytes(samples) / 4;
@@ -483,9 +487,17 @@ static jlong exportOpened(JNIEnv* e, jstring path, jstring codec, jint width, ji
 JNIEXPORT jboolean JNICALL JNI(exportFrame)(JNIEnv* e, jobject, jlong h, jbyteArray pixels) {
     Export& x = *reinterpret_cast<Export*>(h);
     if (e->GetArrayLength(pixels) < x.frameBytes) return JNI_FALSE;
-    x.pixels.resize((size_t)x.frameBytes);
+    if (x.pixels.size() != (size_t)x.frameBytes) x.pixels.resize((size_t)x.frameBytes);
     e->GetByteArrayRegion(pixels, 0, (jsize)x.frameBytes, reinterpret_cast<jbyte*>(x.pixels.data()));
     const bool ok = Guarded(false, [&] { return x.frame(x.pixels.data()); });
+    return ok ? JNI_TRUE : JNI_FALSE;
+}
+
+JNIEXPORT jboolean JNICALL JNI(exportFrameDirect)(JNIEnv* e, jobject, jlong h, jobject pixels) {
+    Export& x = *reinterpret_cast<Export*>(h);
+    auto* data = pixels ? static_cast<const uint8_t*>(e->GetDirectBufferAddress(pixels)) : nullptr;
+    if (!data || e->GetDirectBufferCapacity(pixels) < x.frameBytes) return JNI_FALSE;
+    const bool ok = Guarded(false, [&] { return x.frame(data); });
     return ok ? JNI_TRUE : JNI_FALSE;
 }
 
@@ -515,10 +527,12 @@ JNIEXPORT jlong JNICALL JNI(soundOpen)(JNIEnv* e, jobject, jstring path, jint fo
 
 JNIEXPORT jboolean JNICALL JNI(soundWrite)(JNIEnv* e, jobject, jlong h, jbyteArray data, jint frames, jboolean floats) {
     Sound& s = *reinterpret_cast<Sound*>(h);
-    if (frames < 0 || e->GetArrayLength(data) < (int64_t)frames * (floats == JNI_TRUE ? 8 : 4)) return JNI_FALSE;
-    jbyte* bytes = e->GetByteArrayElements(data, nullptr);
-    if (!bytes) return JNI_FALSE;
+    const size_t frameBytes = floats == JNI_TRUE ? 8 : 4;
+    if (frames < 0 || e->GetArrayLength(data) < (int64_t)frames * (int64_t)frameBytes) return JNI_FALSE;
     const size_t count = (size_t)frames;
+    s.raw.resize(count * frameBytes);
+    e->GetByteArrayRegion(data, 0, (jsize)s.raw.size(), reinterpret_cast<jbyte*>(s.raw.data()));
+    const uint8_t* bytes = s.raw.data();
     s.samples.resize(count * (size_t)s.channels);
     for (size_t i = 0; i < count; ++i) {
         float left, right;
@@ -537,7 +551,6 @@ JNIEXPORT jboolean JNICALL JNI(soundWrite)(JNIEnv* e, jobject, jlong h, jbyteArr
             s.samples[2 * i + 1] = right;
         }
     }
-    e->ReleaseByteArrayElements(data, bytes, JNI_ABORT);
     return Guarded(false, [&] { return s.writer->write(s.samples.data(), count); }) ? JNI_TRUE : JNI_FALSE;
 }
 

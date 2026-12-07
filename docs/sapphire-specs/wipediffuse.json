@@ -1,0 +1,85 @@
+{
+  "name": "WipeDiffuse",
+  "url": "https://borisfx.com/documentation/sapphire/ae/wipediffuse/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Transition Dir",
+      "type": "popup menu",
+      "default": "Wipe Off to Bg",
+      "modes": ["Wipe Off to Bg", "Wipe On from Bg"],
+      "description": "Selects the direction of the transition: from the current layer to the Background, or from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup YES-NO",
+      "default": "No",
+      "modes": ["Yes", "No"],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If off, the transition is performed manually by animating Wipe Percent."
+    },
+    {
+      "name": "Wipe Percent",
+      "type": "float",
+      "default": 0,
+      "range": [0, 1],
+      "description": "Transition ratio between the From and To inputs, normally animated from 0 to 1 to perform a complete transition. Auto Trans must be disabled for this parameter to be used. The curve controlling it can be adjusted for detailed timing of the wipe."
+    },
+    {
+      "name": "Edge Width",
+      "type": "float",
+      "default": 1.4,
+      "range": "0.0138 or greater",
+      "description": "The width of the transition area. Adjustable with the Wipe Widget."
+    },
+    {
+      "name": "Angle",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The angle of the wipe direction in degrees from the right. Adjustable with the Wipe Widget."
+    },
+    {
+      "name": "Diffuse Amount",
+      "type": "float",
+      "default": 0.4,
+      "range": "0 or greater",
+      "description": "The magnitude of the pixel diffusion."
+    },
+    {
+      "name": "Wrap",
+      "type": "X & Y popup menu",
+      "default": ["Reflect", "Reflect"],
+      "modes": ["No", "Tile", "Reflect"],
+      "description": "Determines how pixels outside the source borders are accessed: No gives black beyond the borders, Tile repeats a copy of the image, Reflect repeats a mirrored copy (edges are often less visible)."
+    },
+    {
+      "name": "Crop Input Parameters",
+      "type": "group",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Selects a rectangular subsection of the input image to be processed. With Wrap set to No the exposed borders are transparent; with Tile or Reflect the source is wrapped on the cropped borders to fill the frame, which helps avoid edge artifacts.",
+      "children": [
+        { "name": "Crop Top", "type": "float", "default": 0, "range": "0 or greater" },
+        { "name": "Crop Bottom", "type": "float", "default": 0, "range": "0 or greater" },
+        { "name": "Crop Left", "type": "float", "default": 0, "range": "0 or greater" },
+        { "name": "Crop Right", "type": "float", "default": 0, "range": "0 or greater" }
+      ]
+    },
+    {
+      "name": "Show Wipe",
+      "type": "checkbox",
+      "default": true,
+      "description": "Turns the on-screen widget for adjusting Wipe Percent, Angle and Edge Width on or off (AE and Premiere only)."
+    }
+  ],
+  "algorithm": "Wipes between Foreground and Background along a straight boundary whose direction is set by Angle (degrees from the right) and whose position across the frame is driven by Wipe Percent (or by the layer's first-to-last frame position when Auto Trans is on), so animating the percent sweeps the boundary across the image and reveals the other clip. Edge Width sets the width of the transition band around that boundary; within the band each pixel is diffused: its source coordinate is perturbed by a pseudo-random pixel-scale offset whose magnitude is set by Diffuse Amount, so colors are scattered into a pixelated, noisy mix of the two clips that resolves to a clean edge outside the band. Because the scatter is measured in pixels the visual scale of the diffusion depends on image resolution, so results should be tested at final resolution. Source lookups that fall outside the image use the Wrap mode per axis (black, tiled copy, or mirrored copy), and the Crop parameters restrict processing to a rectangular subregion of the input, with exposed borders transparent when Wrap is No or refilled from the wrapped source otherwise. If no Background input is supplied a fully transparent background is used, and the background cannot be diffused during the transition without one. Transition Dir swaps which clip is From and which is To."
+}

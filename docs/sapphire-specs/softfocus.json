@@ -1,0 +1,210 @@
+{
+  "name": "SoftFocus",
+  "url": "https://borisfx.com/documentation/sapphire/ae/softfocus/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Opens the Preset Browser (UI only, no render effect)."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Opens the Preset Save dialog (UI only, no render effect)."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Opens the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before use; softens edges and quantization artifacts and smooths time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Strength of the Mocha mask; lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Inverts the black and white of the Mocha Mask before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask; 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "vec2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before use."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": [
+        "Fast",
+        "High"
+      ],
+      "description": "Fast adjusts Dilate Mocha quickly; High produces a better looking mask shape."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": [
+        "Union",
+        "Intersect",
+        "Mocha Only"
+      ],
+      "description": "How to combine the Mocha Mask and the Mask input when both are supplied: Union uses both areas together, Intersect uses their overlap, Mocha Only ignores the Mask input."
+    },
+    {
+      "name": "Soft Width",
+      "type": "float",
+      "default": 0.224,
+      "range": "0 or greater",
+      "description": "Scales the width of the soft focus blur; can be adjusted with the Soft Width on-screen widget."
+    },
+    {
+      "name": "Width Rel",
+      "type": "vec2",
+      "default": [1, 1],
+      "range": "0 or greater",
+      "description": "Relative horizontal and vertical blur widths; set X to 0 for a vertical-only blur or Y to 0 for a horizontal-only blur. Adjustable with the Soft Width widget."
+    },
+    {
+      "name": "Mix With Blurred",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "If positive, mixes in more of the blurred version of the source."
+    },
+    {
+      "name": "Mix With Source",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "If positive, increases the amount of original source in the result."
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the result."
+    },
+    {
+      "name": "Offset Darks",
+      "type": "float",
+      "default": 0,
+      "range": "-8 to 2",
+      "description": "Adds this gray value to the darker regions of the result; negative values increase contrast."
+    },
+    {
+      "name": "Subpixel",
+      "type": "bool",
+      "default": true,
+      "range": null,
+      "description": "Enables blurring by subpixel amounts for smoother animation of the Width parameters."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Opacity handling: All Opaque renders slightly faster for fully opaque input, Normal processes opacity normally, As Premult treats the image as premultiplied (faster but sometimes less correct)."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": [
+        "Luma",
+        "Alpha"
+      ],
+      "description": "How the Mask input channels form a monochrome mask: Luma uses the luminance of RGB, Alpha uses only the alpha channel."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input before use for a smoother transition between matted and unmatted areas; no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Inverts the Matte input so the effect applies where the Matte is black instead of white; no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Show Soft Width",
+      "type": "bool",
+      "default": true,
+      "range": null,
+      "description": "Turns the on-screen Soft Width widget on or off. AE and Premiere only."
+    }
+  ],
+  "algorithm": "A blurred copy of the Source is produced with a two-dimensional blur whose horizontal and vertical widths are Soft Width scaled by Width Rel X/Y (Subpixel allows fractional radii for smooth animation), then blended back with the sharp source: Mix With Blurred adds weight to the blurred version and Mix With Source adds weight to the original, so each parameter can push the result toward one extreme of the cross-fade. Brightness scales the sum and Offset Darks lifts the dark regions by adding a gray value proportional to shadow level, giving the characteristic lifted, glowing soft-focus look. The optional Mask restricts blurring to its bright areas: pixels outside the mask are neither blurred nor allowed to contribute to blurred pixels inside it, while Mocha mask controls (opacity, invert, resize, shift, dilate) and Combine Masks shape that region. Blur Mask and Invert Mask refine the matte edge, and the Opacity popup selects the alpha handling strategy."
+}

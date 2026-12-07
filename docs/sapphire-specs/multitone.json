@@ -1,0 +1,229 @@
+{
+  "name": "MultiTone",
+  "url": "https://borisfx.com/documentation/sapphire/ae/multitone/",
+  "params": [
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100"
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"]
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"]
+    },
+    {
+      "name": "Color7",
+      "type": "color",
+      "default": [1, 1, 1]
+    },
+    {
+      "name": "Color6",
+      "type": "color",
+      "default": [1, 0.87, 0.545]
+    },
+    {
+      "name": "Color5",
+      "type": "color",
+      "default": [1, 0.71, 0.173]
+    },
+    {
+      "name": "Color4",
+      "type": "color",
+      "default": [1, 0.463, 0]
+    },
+    {
+      "name": "Color3",
+      "type": "color",
+      "default": [0.89, 0.25, 0]
+    },
+    {
+      "name": "Color2",
+      "type": "color",
+      "default": [0.58, 0, 0]
+    },
+    {
+      "name": "Color1",
+      "type": "color",
+      "default": [0.3, 0, 0]
+    },
+    {
+      "name": "Color0",
+      "type": "color",
+      "default": [0, 0, 0]
+    },
+    {
+      "name": "Color6 Enable",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Color5 Enable",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Color4 Enable",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Color3 Enable",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Color2 Enable",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Color1 Enable",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Color7 At Bright",
+      "type": "float",
+      "default": 1,
+      "range": "any"
+    },
+    {
+      "name": "Color6 At Bright",
+      "type": "float",
+      "default": 0.85,
+      "range": "any"
+    },
+    {
+      "name": "Color5 At Bright",
+      "type": "float",
+      "default": 0.75,
+      "range": "any"
+    },
+    {
+      "name": "Color4 At Bright",
+      "type": "float",
+      "default": 0.6,
+      "range": "any"
+    },
+    {
+      "name": "Color3 At Bright",
+      "type": "float",
+      "default": 0.45,
+      "range": "any"
+    },
+    {
+      "name": "Color2 At Bright",
+      "type": "float",
+      "default": 0.3,
+      "range": "any"
+    },
+    {
+      "name": "Color1 At Bright",
+      "type": "float",
+      "default": 0.15,
+      "range": "any"
+    },
+    {
+      "name": "Color0 At Bright",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Softness",
+      "type": "float",
+      "default": 1,
+      "range": "0.001 or greater"
+    },
+    {
+      "name": "Mix With Source",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"]
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": "off"
+    }
+  ],
+  "algorithm": "Computes the brightness (luma) of each source pixel and uses it as a position along a color ramp built from eight color stops, each with its own brightness position (Color0 At Bright .. Color7 At Bright, defaulting to 0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.85, 1). The output color is interpolated between the two neighboring stops; Softness controls how sharp or gradual that interpolation is, so low values give hard bands of flat color and higher values give smooth tonal gradients. Color7 and Color0 are always active while Color1..Color6 can be individually disabled (an enabled color replaces the corresponding source brightness range; disabled stops are skipped in the interpolation). Mix With Source blends between the ramp result (0) and the original source (1). The optional Mask input, after optional blur and inversion, limits the effect to its white areas, with Mask Use selecting luma or alpha for the mask; a Mocha mask can be combined with it by union, intersection, or used alone, and can be resized, shifted, dilated, blurred, inverted, bypassed or shown."
+}

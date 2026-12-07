@@ -24,7 +24,10 @@
   "aetone": "Kulay at tono",
   "aetime": "Oras at galaw",
   "aenoise": "Pagbuo at ingay",
-  "aekey": "Matte/Mask/Key"
+  "aekey": "Matte/Mask/Key",
+  "sapphire": "Sapphire",
+  "aftereffects": "After Effects",
+  "cycore": "CyCoreFX HD"
  },
  "effects": {
   "advancedchromakey": {
@@ -12172,6 +12175,5619 @@
     },
     "freeze": {
      "label": "Oras ng I-freeze"
+    }
+   }
+  },
+  "sapphire_advanceddefocus": {
+   "name": "Sapphire AdvancedDefocus",
+   "description": "AdvancedDefocus: Isang Sapphire-style edge-aware blur na may radius, direksyon at kontrol sa threshold.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "threshold": {
+     "label": "Threshold"
+    }
+   }
+  },
+  "sapphire_aurora": {
+   "name": "Sapphire Aurora",
+   "description": "Aurora: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_autopaint": {
+   "name": "Sapphire AutoPaint",
+   "description": "AutoPaint: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_bandpass": {
+   "name": "Sapphire BandPass",
+   "description": "BandPass: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_beauty": {
+   "name": "Sapphire Beauty",
+   "description": "Beauty: Isang Sapphire-style edge-aware blur na may radius, direksyon at kontrol sa threshold.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "threshold": {
+     "label": "Threshold"
+    }
+   }
+  },
+  "sapphire_blurchannels": {
+   "name": "Sapphire BlurChannels",
+   "description": "BlurChannels: Isang Sapphire-style edge-aware blur na may radius, direksyon at kontrol sa threshold.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "threshold": {
+     "label": "Threshold"
+    }
+   }
+  },
+  "sapphire_blurchroma": {
+   "name": "Sapphire BlurChroma",
+   "description": "BlurChroma: Isang Sapphire-style edge-aware blur na may radius, direksyon at kontrol sa threshold.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "threshold": {
+     "label": "Threshold"
+    }
+   }
+  },
+  "sapphire_blurmocurves": {
+   "name": "Sapphire BlurMoCurves",
+   "description": "BlurMoCurves: Isang Sapphire-style edge-aware blur na may radius, direksyon at kontrol sa threshold.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "threshold": {
+     "label": "Threshold"
+    }
+   }
+  },
+  "sapphire_blurmotion": {
+   "name": "Sapphire BlurMotion",
+   "description": "BlurMotion: Isang Sapphire-style edge-aware blur na may radius, direksyon at kontrol sa threshold.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "threshold": {
+     "label": "Threshold"
+    }
+   }
+  },
+  "sapphire_bokehlights": {
+   "name": "Sapphire BokehLights",
+   "description": "BokehLights: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_brushchalk": {
+   "name": "Sapphire BrushChalk",
+   "description": "BrushChalk: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_brushoil": {
+   "name": "Sapphire BrushOil",
+   "description": "BrushOil: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_cardflip": {
+   "name": "Sapphire CardFlip",
+   "description": "CardFlip: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_cartoonpaint": {
+   "name": "Sapphire CartoonPaint",
+   "description": "CartoonPaint: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_caustics": {
+   "name": "Sapphire Caustics",
+   "description": "Caustics: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_channelswitcher": {
+   "name": "Sapphire ChannelSwitcher",
+   "description": "ChannelSwitcher: Isang istilong Sapphire na pagsasaayos ng kulay na may kulay, saturation, liwanag at limang estilo ng tonal.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_clampchroma": {
+   "name": "Sapphire ClampChroma",
+   "description": "ClampChroma: Isang istilong Sapphire na pagsasaayos ng kulay na may kulay, saturation, liwanag at limang estilo ng tonal.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_cloudscolorsmooth": {
+   "name": "Sapphire CloudsColorSmooth",
+   "description": "CloudsColorSmooth: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_cloudsmultcolor": {
+   "name": "Sapphire CloudsMultColor",
+   "description": "CloudsMultColor: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_cloudsperspective": {
+   "name": "Sapphire CloudsPerspective",
+   "description": "CloudsPerspective: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_cloudspsyko": {
+   "name": "Sapphire CloudsPsyko",
+   "description": "CloudsPsyko: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_cloudsvortex": {
+   "name": "Sapphire CloudsVortex",
+   "description": "CloudsVortex: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_colorfuse": {
+   "name": "Sapphire ColorFuse",
+   "description": "ColorFuse: Isang istilong Sapphire na pagsasaayos ng kulay na may kulay, saturation, liwanag at limang estilo ng tonal.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_convolve": {
+   "name": "Sapphire Convolve",
+   "description": "Convolve: Isang Sapphire-style edge-aware blur na may radius, direksyon at kontrol sa threshold.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "threshold": {
+     "label": "Threshold"
+    }
+   }
+  },
+  "sapphire_convolvecomp": {
+   "name": "Sapphire ConvolveComp",
+   "description": "ConvolveComp: Isang Sapphire-style edge-aware blur na may radius, direksyon at kontrol sa threshold.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "threshold": {
+     "label": "Threshold"
+    }
+   }
+  },
+  "sapphire_crosshatch": {
+   "name": "Sapphire Crosshatch",
+   "description": "Crosshatch: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_cuttodissolve": {
+   "name": "Sapphire CutToDissolve",
+   "description": "CutToDissolve: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_defocusprism": {
+   "name": "Sapphire DefocusPrism",
+   "description": "DefocusPrism: Isang Sapphire-style edge-aware blur na may radius, direksyon at kontrol sa threshold.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "threshold": {
+     "label": "Threshold"
+    }
+   }
+  },
+  "sapphire_diffuse": {
+   "name": "Sapphire Diffuse",
+   "description": "Diffuse: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_digitaldamage": {
+   "name": "Sapphire DigitalDamage",
+   "description": "DigitalDamage: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_dissolve": {
+   "name": "Sapphire Dissolve",
+   "description": "Dissolve: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_dissolveautopaint": {
+   "name": "Sapphire DissolveAutoPaint",
+   "description": "DissolveAutoPaint: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_dissolvebubble": {
+   "name": "Sapphire DissolveBubble",
+   "description": "DissolveBubble: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_dissolvedefocus": {
+   "name": "Sapphire DissolveDefocus",
+   "description": "DissolveDefocus: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_dissolvediffuse": {
+   "name": "Sapphire DissolveDiffuse",
+   "description": "DissolveDiffuse: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_dissolvedigitaldamage": {
+   "name": "Sapphire DissolveDigitalDamage",
+   "description": "DissolveDigitalDamage: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_dissolvedistort": {
+   "name": "Sapphire DissolveDistort",
+   "description": "DissolveDistort: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_dissolveedgerays": {
+   "name": "Sapphire DissolveEdgeRays",
+   "description": "DissolveEdgeRays: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_dissolvefilm": {
+   "name": "Sapphire DissolveFilm",
+   "description": "DissolveFilm: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_dissolveflashbulbs": {
+   "name": "Sapphire DissolveFlashbulbs",
+   "description": "DissolveFlashbulbs: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_dissolveglare": {
+   "name": "Sapphire DissolveGlare",
+   "description": "DissolveGlare: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_dissolveglint": {
+   "name": "Sapphire DissolveGlint",
+   "description": "DissolveGlint: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_dissolveglintrainbow": {
+   "name": "Sapphire DissolveGlintRainbow",
+   "description": "DissolveGlintRainbow: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_dissolveglow": {
+   "name": "Sapphire DissolveGlow",
+   "description": "DissolveGlow: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_dissolvelensflare": {
+   "name": "Sapphire DissolveLensFlare",
+   "description": "DissolveLensFlare: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_dissolvelightleak": {
+   "name": "Sapphire DissolveLightLeak",
+   "description": "DissolveLightLeak: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_dissolveluma": {
+   "name": "Sapphire DissolveLuma",
+   "description": "DissolveLuma: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_dissolvepixelmosh": {
+   "name": "Sapphire DissolvePixelMosh",
+   "description": "DissolvePixelMosh: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_dissolvepixelsort": {
+   "name": "Sapphire DissolvePixelSort",
+   "description": "DissolvePixelSort: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_dissolvepuddle": {
+   "name": "Sapphire DissolvePuddle",
+   "description": "DissolvePuddle: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_dissolverays": {
+   "name": "Sapphire DissolveRays",
+   "description": "DissolveRays: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_dissolvespeckle": {
+   "name": "Sapphire DissolveSpeckle",
+   "description": "DissolveSpeckle: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_dissolvestatic": {
+   "name": "Sapphire DissolveStatic",
+   "description": "DissolveStatic: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_dissolvetiles": {
+   "name": "Sapphire DissolveTiles",
+   "description": "DissolveTiles: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_dissolveultraglow": {
+   "name": "Sapphire DissolveUltraGlow",
+   "description": "DissolveUltraGlow: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_dissolvevortex": {
+   "name": "Sapphire DissolveVortex",
+   "description": "DissolveVortex: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_dissolvewaves": {
+   "name": "Sapphire DissolveWaves",
+   "description": "DissolveWaves: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_dissolvezap": {
+   "name": "Sapphire DissolveZap",
+   "description": "DissolveZap: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_distort": {
+   "name": "Sapphire Distort",
+   "description": "Distort: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_distortblur": {
+   "name": "Sapphire DistortBlur",
+   "description": "DistortBlur: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_distortchroma": {
+   "name": "Sapphire DistortChroma",
+   "description": "DistortChroma: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_distortrgb": {
+   "name": "Sapphire DistortRGB",
+   "description": "DistortRGB: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_dogvision": {
+   "name": "Sapphire DogVision",
+   "description": "DogVision: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_edgeawareblur": {
+   "name": "Sapphire EdgeAwareBlur",
+   "description": "EdgeAwareBlur: Isang Sapphire-style edge-aware blur na may radius, direksyon at kontrol sa threshold.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "threshold": {
+     "label": "Threshold"
+    }
+   }
+  },
+  "sapphire_edgeblur": {
+   "name": "Sapphire EdgeBlur",
+   "description": "EdgeBlur: Isang Sapphire-style edge-aware blur na may radius, direksyon at kontrol sa threshold.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "threshold": {
+     "label": "Threshold"
+    }
+   }
+  },
+  "sapphire_edgedetect": {
+   "name": "Sapphire EdgeDetect",
+   "description": "EdgeDetect: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_edgedetectdouble": {
+   "name": "Sapphire EdgeDetectDouble",
+   "description": "EdgeDetectDouble: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_edgeflash": {
+   "name": "Sapphire EdgeFlash",
+   "description": "EdgeFlash: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_edgesindirection": {
+   "name": "Sapphire EdgesInDirection",
+   "description": "EdgesInDirection: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_effect": {
+   "name": "Sapphire Effect",
+   "description": "Effect: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_embossdistort": {
+   "name": "Sapphire EmbossDistort",
+   "description": "EmbossDistort: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_embossglass": {
+   "name": "Sapphire EmbossGlass",
+   "description": "EmbossGlass: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_embossshiny": {
+   "name": "Sapphire EmbossShiny",
+   "description": "EmbossShiny: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_etching": {
+   "name": "Sapphire Etching",
+   "description": "Etching: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_feedback": {
+   "name": "Sapphire Feedback",
+   "description": "Feedback: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_feedbackbubble": {
+   "name": "Sapphire FeedbackBubble",
+   "description": "FeedbackBubble: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_feedbackdistort": {
+   "name": "Sapphire FeedbackDistort",
+   "description": "FeedbackDistort: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_fieldremove": {
+   "name": "Sapphire FieldRemove",
+   "description": "FieldRemove: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_filmburn": {
+   "name": "Sapphire FilmBurn",
+   "description": "FilmBurn: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_filmburntransition": {
+   "name": "Sapphire FilmBurnTransition",
+   "description": "FilmBurnTransition: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_filmdamage": {
+   "name": "Sapphire FilmDamage",
+   "description": "FilmDamage: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_filmroll": {
+   "name": "Sapphire FilmRoll",
+   "description": "FilmRoll: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_flashbulbs": {
+   "name": "Sapphire Flashbulbs",
+   "description": "Flashbulbs: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_flickermatch": {
+   "name": "Sapphire FlickerMatch",
+   "description": "FlickerMatch: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_flickermatchcolor": {
+   "name": "Sapphire FlickerMatchColor",
+   "description": "FlickerMatchColor: Isang istilong Sapphire na pagsasaayos ng kulay na may kulay, saturation, liwanag at limang estilo ng tonal.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_flickermatchmatte": {
+   "name": "Sapphire FlickerMatchMatte",
+   "description": "FlickerMatchMatte: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_flickermchmattecolor": {
+   "name": "Sapphire FlickerMchMatteColor",
+   "description": "FlickerMchMatteColor: Isang istilong Sapphire na pagsasaayos ng kulay na may kulay, saturation, liwanag at limang estilo ng tonal.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_flickerremove": {
+   "name": "Sapphire FlickerRemove",
+   "description": "FlickerRemove: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_flickerremovecolor": {
+   "name": "Sapphire FlickerRemoveColor",
+   "description": "FlickerRemoveColor: Isang istilong Sapphire na pagsasaayos ng kulay na may kulay, saturation, liwanag at limang estilo ng tonal.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_flickerremovematte": {
+   "name": "Sapphire FlickerRemoveMatte",
+   "description": "FlickerRemoveMatte: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_flickerrmmattecolor": {
+   "name": "Sapphire FlickerRmMatteColor",
+   "description": "FlickerRmMatteColor: Isang istilong Sapphire na pagsasaayos ng kulay na may kulay, saturation, liwanag at limang estilo ng tonal.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_fluttercut": {
+   "name": "Sapphire FlutterCut",
+   "description": "FlutterCut: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_flyseyecircles": {
+   "name": "Sapphire FlysEyeCircles",
+   "description": "FlysEyeCircles: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_flyseyehex": {
+   "name": "Sapphire FlysEyeHex",
+   "description": "FlysEyeHex: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_flyseyerect": {
+   "name": "Sapphire FlysEyeRect",
+   "description": "FlysEyeRect: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_freelens": {
+   "name": "Sapphire FreeLens",
+   "description": "FreeLens: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_freezeframe": {
+   "name": "Sapphire FreezeFrame",
+   "description": "FreezeFrame: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_getframe": {
+   "name": "Sapphire GetFrame",
+   "description": "GetFrame: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_glare": {
+   "name": "Sapphire Glare",
+   "description": "Glare: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_glintrainbow": {
+   "name": "Sapphire GlintRainbow",
+   "description": "GlintRainbow: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_glowaura": {
+   "name": "Sapphire GlowAura",
+   "description": "GlowAura: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_glowdarks": {
+   "name": "Sapphire GlowDarks",
+   "description": "GlowDarks: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_glowdist": {
+   "name": "Sapphire GlowDist",
+   "description": "GlowDist: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_glownoise": {
+   "name": "Sapphire GlowNoise",
+   "description": "GlowNoise: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_gloworthicon": {
+   "name": "Sapphire GlowOrthicon",
+   "description": "GlowOrthicon: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_glowrainbow": {
+   "name": "Sapphire GlowRainbow",
+   "description": "GlowRainbow: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_glowrings": {
+   "name": "Sapphire GlowRings",
+   "description": "GlowRings: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_gradient": {
+   "name": "Sapphire Gradient",
+   "description": "Gradient: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_gradientmulti": {
+   "name": "Sapphire GradientMulti",
+   "description": "GradientMulti: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_gradientradial": {
+   "name": "Sapphire GradientRadial",
+   "description": "GradientRadial: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_grain": {
+   "name": "Sapphire Grain",
+   "description": "Grain: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_grainremove": {
+   "name": "Sapphire GrainRemove",
+   "description": "GrainRemove: Isang Sapphire-style edge-aware blur na may radius, direksyon at kontrol sa threshold.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "threshold": {
+     "label": "Threshold"
+    }
+   }
+  },
+  "sapphire_grainstatic": {
+   "name": "Sapphire GrainStatic",
+   "description": "GrainStatic: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_grunge": {
+   "name": "Sapphire Grunge",
+   "description": "Grunge: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_halation": {
+   "name": "Sapphire Halation",
+   "description": "Halation: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_halftone": {
+   "name": "Sapphire HalfTone",
+   "description": "HalfTone: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_halftonecolor": {
+   "name": "Sapphire HalfToneColor",
+   "description": "HalfToneColor: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_halftonerings": {
+   "name": "Sapphire HalfToneRings",
+   "description": "HalfToneRings: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_hotspots": {
+   "name": "Sapphire Hotspots",
+   "description": "Hotspots: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_hyperpull": {
+   "name": "Sapphire HyperPull",
+   "description": "HyperPull: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_hyperpush": {
+   "name": "Sapphire HyperPush",
+   "description": "HyperPush: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_jitterframes": {
+   "name": "Sapphire JitterFrames",
+   "description": "JitterFrames: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_jpegdamage": {
+   "name": "Sapphire JpegDamage",
+   "description": "JpegDamage: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_kaleidodiamonds": {
+   "name": "Sapphire KaleidoDiamonds",
+   "description": "KaleidoDiamonds: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_kaleidooct": {
+   "name": "Sapphire KaleidoOct",
+   "description": "KaleidoOct: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_kaleidopolar": {
+   "name": "Sapphire KaleidoPolar",
+   "description": "KaleidoPolar: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_kaleidoradial": {
+   "name": "Sapphire KaleidoRadial",
+   "description": "KaleidoRadial: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_kaleidosquares": {
+   "name": "Sapphire KaleidoSquares",
+   "description": "KaleidoSquares: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_kaleidotriangles": {
+   "name": "Sapphire KaleidoTriangles",
+   "description": "KaleidoTriangles: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_laserbeam": {
+   "name": "Sapphire LaserBeam",
+   "description": "LaserBeam: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_layer": {
+   "name": "Sapphire Layer",
+   "description": "Layer: Isang istilong Sapphire na pagsasaayos ng kulay na may kulay, saturation, liwanag at limang estilo ng tonal.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_lensflare": {
+   "name": "Sapphire LensFlare",
+   "description": "LensFlare: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_lensflareautotrack": {
+   "name": "Sapphire LensFlareAutoTrack",
+   "description": "LensFlareAutoTrack: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_light3d": {
+   "name": "Sapphire Light3D",
+   "description": "Light3D: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_lightleak": {
+   "name": "Sapphire LightLeak",
+   "description": "LightLeak: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_luna": {
+   "name": "Sapphire Luna",
+   "description": "Luna: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_mathops": {
+   "name": "Sapphire MathOps",
+   "description": "MathOps: Isang istilong Sapphire na pagsasaayos ng kulay na may kulay, saturation, liwanag at limang estilo ng tonal.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_matteops": {
+   "name": "Sapphire MatteOps",
+   "description": "MatteOps: Isang istilong Sapphire na pagsasaayos ng kulay na may kulay, saturation, liwanag at limang estilo ng tonal.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_matteopscomp": {
+   "name": "Sapphire MatteOpsComp",
+   "description": "MatteOpsComp: Isang istilong Sapphire na pagsasaayos ng kulay na may kulay, saturation, liwanag at limang estilo ng tonal.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_median": {
+   "name": "Sapphire Median",
+   "description": "Median: Isang Sapphire-style edge-aware blur na may radius, direksyon at kontrol sa threshold.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "threshold": {
+     "label": "Threshold"
+    }
+   }
+  },
+  "sapphire_mochawhip": {
+   "name": "Sapphire MochaWhip",
+   "description": "MochaWhip: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_monochrome": {
+   "name": "Sapphire Monochrome",
+   "description": "Monochrome: Isang istilong Sapphire na pagsasaayos ng kulay na may kulay, saturation, liwanag at limang estilo ng tonal.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_mosaic": {
+   "name": "Sapphire Mosaic",
+   "description": "Mosaic: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_motiondetect": {
+   "name": "Sapphire MotionDetect",
+   "description": "MotionDetect: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_multitone": {
+   "name": "Sapphire MultiTone",
+   "description": "MultiTone: Isang istilong Sapphire na pagsasaayos ng kulay na may kulay, saturation, liwanag at limang estilo ng tonal.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_muzzleflash": {
+   "name": "Sapphire MuzzleFlash",
+   "description": "MuzzleFlash: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_nearestcolor": {
+   "name": "Sapphire NearestColor",
+   "description": "NearestColor: Isang istilong Sapphire na pagsasaayos ng kulay na may kulay, saturation, liwanag at limang estilo ng tonal.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_nightsky": {
+   "name": "Sapphire NightSky",
+   "description": "NightSky: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_ociotransform": {
+   "name": "Sapphire OCIOTransform",
+   "description": "OCIOTransform: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_parallaxstrips": {
+   "name": "Sapphire ParallaxStrips",
+   "description": "ParallaxStrips: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_parallaxstripstransition": {
+   "name": "Sapphire ParallaxStripsTransition",
+   "description": "ParallaxStripsTransition: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_pixelmosh": {
+   "name": "Sapphire PixelMosh",
+   "description": "PixelMosh: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_pixelsort": {
+   "name": "Sapphire PixelSort",
+   "description": "PixelSort: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_posterize": {
+   "name": "Sapphire Posterize",
+   "description": "Posterize: Isang istilong Sapphire na pagsasaayos ng kulay na may kulay, saturation, liwanag at limang estilo ng tonal.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_prismlens": {
+   "name": "Sapphire PrismLens",
+   "description": "PrismLens: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_pseudocolor": {
+   "name": "Sapphire PseudoColor",
+   "description": "PseudoColor: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_psykoblobs": {
+   "name": "Sapphire PsykoBlobs",
+   "description": "PsykoBlobs: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_psykostripes": {
+   "name": "Sapphire PsykoStripes",
+   "description": "PsykoStripes: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_quadtone": {
+   "name": "Sapphire QuadTone",
+   "description": "QuadTone: Isang istilong Sapphire na pagsasaayos ng kulay na may kulay, saturation, liwanag at limang estilo ng tonal.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_rackdfcomp": {
+   "name": "Sapphire RackDfComp",
+   "description": "RackDfComp: Isang Sapphire-style edge-aware blur na may radius, direksyon at kontrol sa threshold.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "threshold": {
+     "label": "Threshold"
+    }
+   }
+  },
+  "sapphire_randomedits": {
+   "name": "Sapphire RandomEdits",
+   "description": "RandomEdits: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_repairframes": {
+   "name": "Sapphire RepairFrames",
+   "description": "RepairFrames: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_retime": {
+   "name": "Sapphire Retime",
+   "description": "Retime: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_reverseclip": {
+   "name": "Sapphire ReverseClip",
+   "description": "ReverseClip: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_reverseedits": {
+   "name": "Sapphire ReverseEdits",
+   "description": "ReverseEdits: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_romantile": {
+   "name": "Sapphire RomanTile",
+   "description": "RomanTile: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_scanlinesmono": {
+   "name": "Sapphire ScanLinesMono",
+   "description": "ScanLinesMono: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_shake": {
+   "name": "Sapphire Shake",
+   "description": "Shake: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_shape": {
+   "name": "Sapphire Shape",
+   "description": "Shape: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_showbadcolors": {
+   "name": "Sapphire ShowBadColors",
+   "description": "ShowBadColors: Isang istilong Sapphire na pagsasaayos ng kulay na may kulay, saturation, liwanag at limang estilo ng tonal.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_sketch": {
+   "name": "Sapphire Sketch",
+   "description": "Sketch: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_softfocus": {
+   "name": "Sapphire SoftFocus",
+   "description": "SoftFocus: Isang Sapphire-style edge-aware blur na may radius, direksyon at kontrol sa threshold.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "threshold": {
+     "label": "Threshold"
+    }
+   }
+  },
+  "sapphire_solarize": {
+   "name": "Sapphire Solarize",
+   "description": "Solarize: Isang istilong Sapphire na pagsasaayos ng kulay na may kulay, saturation, liwanag at limang estilo ng tonal.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_sparkles": {
+   "name": "Sapphire Sparkles",
+   "description": "Sparkles: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_sparklescolor": {
+   "name": "Sapphire SparklesColor",
+   "description": "SparklesColor: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_streaks": {
+   "name": "Sapphire Streaks",
+   "description": "Streaks: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_stretchframeedges": {
+   "name": "Sapphire StretchFrameEdges",
+   "description": "StretchFrameEdges: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_stripslide": {
+   "name": "Sapphire StripSlide",
+   "description": "StripSlide: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_stripslidetransition": {
+   "name": "Sapphire StripSlideTransition",
+   "description": "StripSlideTransition: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_swish3d": {
+   "name": "Sapphire Swish3D",
+   "description": "Swish3D: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_swishpan": {
+   "name": "Sapphire SwishPan",
+   "description": "SwishPan: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_texturecells": {
+   "name": "Sapphire TextureCells",
+   "description": "TextureCells: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_texturechromaspiral": {
+   "name": "Sapphire TextureChromaSpiral",
+   "description": "TextureChromaSpiral: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_textureflux": {
+   "name": "Sapphire TextureFlux",
+   "description": "TextureFlux: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_texturefolded": {
+   "name": "Sapphire TextureFolded",
+   "description": "TextureFolded: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_textureloops": {
+   "name": "Sapphire TextureLoops",
+   "description": "TextureLoops: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_texturemicro": {
+   "name": "Sapphire TextureMicro",
+   "description": "TextureMicro: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_texturemoire": {
+   "name": "Sapphire TextureMoire",
+   "description": "TextureMoire: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_textureneurons": {
+   "name": "Sapphire TextureNeurons",
+   "description": "TextureNeurons: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_texturenoiseemboss": {
+   "name": "Sapphire TextureNoiseEmboss",
+   "description": "TextureNoiseEmboss: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_texturenoisepaint": {
+   "name": "Sapphire TextureNoisePaint",
+   "description": "TextureNoisePaint: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_textureplasma": {
+   "name": "Sapphire TexturePlasma",
+   "description": "TexturePlasma: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_textureridges": {
+   "name": "Sapphire TextureRidges",
+   "description": "TextureRidges: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_texturespots": {
+   "name": "Sapphire TextureSpots",
+   "description": "TextureSpots: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_texturetiles": {
+   "name": "Sapphire TextureTiles",
+   "description": "TextureTiles: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_textureweave": {
+   "name": "Sapphire TextureWeave",
+   "description": "TextureWeave: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_threshold": {
+   "name": "Sapphire Threshold",
+   "description": "Threshold: Isang istilong Sapphire na pagsasaayos ng kulay na may kulay, saturation, liwanag at limang estilo ng tonal.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_tilescramble": {
+   "name": "Sapphire TileScramble",
+   "description": "TileScramble: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_timeaverage": {
+   "name": "Sapphire TimeAverage",
+   "description": "TimeAverage: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_timedisplace": {
+   "name": "Sapphire TimeDisplace",
+   "description": "TimeDisplace: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_timeslice": {
+   "name": "Sapphire TimeSlice",
+   "description": "TimeSlice: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_timewarprgb": {
+   "name": "Sapphire TimeWarpRGB",
+   "description": "TimeWarpRGB: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_tint": {
+   "name": "Sapphire Tint",
+   "description": "Tint: Isang istilong Sapphire na pagsasaayos ng kulay na may kulay, saturation, liwanag at limang estilo ng tonal.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_trails": {
+   "name": "Sapphire Trails",
+   "description": "Trails: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_trailsdiffuse": {
+   "name": "Sapphire TrailsDiffuse",
+   "description": "TrailsDiffuse: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_transition": {
+   "name": "Sapphire Transition",
+   "description": "Transition: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_tvchannelchange": {
+   "name": "Sapphire TVChannelChange",
+   "description": "TVChannelChange: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_tvdamage": {
+   "name": "Sapphire TVDamage",
+   "description": "TVDamage: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_ultraglow": {
+   "name": "Sapphire UltraGlow",
+   "description": "UltraGlow: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sapphire_ultragrain": {
+   "name": "Sapphire UltraGrain",
+   "description": "UltraGrain: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_ultrazap": {
+   "name": "Sapphire UltraZap",
+   "description": "UltraZap: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_vhsdamage": {
+   "name": "Sapphire VHSDamage",
+   "description": "VHSDamage: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_vintagecolor2strip": {
+   "name": "Sapphire VintageColor2Strip",
+   "description": "VintageColor2Strip: Isang istilong Sapphire na pagsasaayos ng kulay na may kulay, saturation, liwanag at limang estilo ng tonal.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_vintagecolor3strip": {
+   "name": "Sapphire VintageColor3Strip",
+   "description": "VintageColor3Strip: Isang istilong Sapphire na pagsasaayos ng kulay na may kulay, saturation, liwanag at limang estilo ng tonal.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warpbubble": {
+   "name": "Sapphire WarpBubble",
+   "description": "WarpBubble: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warpbubble2": {
+   "name": "Sapphire WarpBubble2",
+   "description": "WarpBubble2: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warpcornerpin": {
+   "name": "Sapphire WarpCornerPin",
+   "description": "WarpCornerPin: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warpdrops": {
+   "name": "Sapphire WarpDrops",
+   "description": "WarpDrops: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warpfisheye": {
+   "name": "Sapphire WarpFishEye",
+   "description": "WarpFishEye: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warpmagnify": {
+   "name": "Sapphire WarpMagnify",
+   "description": "WarpMagnify: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warpperspective": {
+   "name": "Sapphire WarpPerspective",
+   "description": "WarpPerspective: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warppuddle": {
+   "name": "Sapphire WarpPuddle",
+   "description": "WarpPuddle: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warppuff": {
+   "name": "Sapphire WarpPuff",
+   "description": "WarpPuff: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warprepeat": {
+   "name": "Sapphire WarpRepeat",
+   "description": "WarpRepeat: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warptransform": {
+   "name": "Sapphire WarpTransform",
+   "description": "WarpTransform: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warpwaves": {
+   "name": "Sapphire WarpWaves",
+   "description": "WarpWaves: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warpwaves2": {
+   "name": "Sapphire WarpWaves2",
+   "description": "WarpWaves2: Isang Sapphire-style warp sa paligid ng isang center point, na may ripple, swirl, wave at radial style.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Center"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_whiplash": {
+   "name": "Sapphire WhipLash",
+   "description": "WhipLash: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_wipeblobs": {
+   "name": "Sapphire WipeBlobs",
+   "description": "WipeBlobs: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_wipebubble": {
+   "name": "Sapphire WipeBubble",
+   "description": "WipeBubble: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_wipecells": {
+   "name": "Sapphire WipeCells",
+   "description": "WipeCells: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_wipechecker": {
+   "name": "Sapphire WipeChecker",
+   "description": "WipeChecker: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_wipecircle": {
+   "name": "Sapphire WipeCircle",
+   "description": "WipeCircle: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_wipeclock": {
+   "name": "Sapphire WipeClock",
+   "description": "WipeClock: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_wipeclouds": {
+   "name": "Sapphire WipeClouds",
+   "description": "WipeClouds: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_wipediffuse": {
+   "name": "Sapphire WipeDiffuse",
+   "description": "WipeDiffuse: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_wipedots": {
+   "name": "Sapphire WipeDots",
+   "description": "WipeDots: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_wipedoublewedge": {
+   "name": "Sapphire WipeDoubleWedge",
+   "description": "WipeDoubleWedge: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_wipeflux": {
+   "name": "Sapphire WipeFlux",
+   "description": "WipeFlux: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_wipefourwedges": {
+   "name": "Sapphire WipeFourWedges",
+   "description": "WipeFourWedges: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_wipeline": {
+   "name": "Sapphire WipeLine",
+   "description": "WipeLine: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_wipemoire": {
+   "name": "Sapphire WipeMoire",
+   "description": "WipeMoire: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_wipepixelate": {
+   "name": "Sapphire WipePixelate",
+   "description": "WipePixelate: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_wipeplasma": {
+   "name": "Sapphire WipePlasma",
+   "description": "WipePlasma: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_wipepointalize": {
+   "name": "Sapphire WipePointalize",
+   "description": "WipePointalize: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_wiperectangle": {
+   "name": "Sapphire WipeRectangle",
+   "description": "WipeRectangle: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_wiperings": {
+   "name": "Sapphire WipeRings",
+   "description": "WipeRings: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_wipestar": {
+   "name": "Sapphire WipeStar",
+   "description": "WipeStar: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_wipestripes": {
+   "name": "Sapphire WipeStripes",
+   "description": "WipeStripes: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_wipetiles": {
+   "name": "Sapphire WipeTiles",
+   "description": "WipeTiles: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_wipeweave": {
+   "name": "Sapphire WipeWeave",
+   "description": "WipeWeave: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_wipewedge": {
+   "name": "Sapphire WipeWedge",
+   "description": "WipeWedge: Isang Sapphire-style transition laban sa layer sa ibaba, na may limang wipe, radial at noise pattern.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Kulay"
+    }
+   }
+  },
+  "sapphire_zapfrom": {
+   "name": "Sapphire ZapFrom",
+   "description": "ZapFrom: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_zapto": {
+   "name": "Sapphire ZapTo",
+   "description": "ZapTo: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_zcomp": {
+   "name": "Sapphire ZComp",
+   "description": "ZComp: Isang Sapphire-style damage pass na may butil, mga gasgas, mga linya ng pag-scan, mga bloke at mga istilo ng alikabok.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_zconvolve": {
+   "name": "Sapphire ZConvolve",
+   "description": "ZConvolve: Isang Sapphire-style edge-aware blur na may radius, direksyon at kontrol sa threshold.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "threshold": {
+     "label": "Threshold"
+    }
+   }
+  },
+  "sapphire_zdefocus": {
+   "name": "Sapphire ZDefocus",
+   "description": "ZDefocus: Isang Sapphire-style edge-aware blur na may radius, direksyon at kontrol sa threshold.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "threshold": {
+     "label": "Threshold"
+    }
+   }
+  },
+  "sapphire_zebrafy": {
+   "name": "Sapphire Zebrafy",
+   "description": "Zebrafy: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_zebrafycolor": {
+   "name": "Sapphire ZebrafyColor",
+   "description": "ZebrafyColor: Isang istilong Sapphire na pagsasaayos ng kulay na may kulay, saturation, liwanag at limang estilo ng tonal.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturation"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_zfogexponential": {
+   "name": "Sapphire ZFogExponential",
+   "description": "ZFogExponential: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_zfoglinear": {
+   "name": "Sapphire ZFogLinear",
+   "description": "ZFogLinear: Isang Sapphire-style na procedural texture na may sukat, bilis, saklaw at anim na estilo ng ingay at pattern.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "speed": {
+     "label": "Bilis"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "color1": {
+     "label": "Kulay 1"
+    },
+    "color2": {
+     "label": "Kulay 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_zglow": {
+   "name": "Sapphire ZGlow",
+   "description": "ZGlow: Isang Sapphire-style na light pass na may threshold, radius, kulay at ilang singsing, ingay at mga istilong bahaghari.",
+   "params": {
+    "color": {
+     "label": "Kulay"
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Halaga"
     }
    }
   }

@@ -1,0 +1,25 @@
+{
+  "name": "RepairFrames",
+  "url": "https://borisfx.com/documentation/sapphire/ae/repairframes/",
+  "params": [
+    {
+      "name": "First Bad Frame",
+      "type": "integer",
+      "default": 5,
+      "range": "2 or greater"
+    },
+    {
+      "name": "Bad Frame Count",
+      "type": "integer",
+      "default": 1,
+      "range": "1 or greater"
+    },
+    {
+      "name": "Show",
+      "type": "popup",
+      "default": "Result",
+      "modes": ["Result", "Bad Frame"]
+    }
+  ],
+  "algorithm": "Repairs one or more frames of a clip by replacing them with a time-warped version of the surrounding frames. First Bad Frame sets the first frame to replace and Bad Frame Count sets how many consecutive frames from there are repaired; each bad frame is synthesized by time-warping/interpolating the neighboring good frames so the repaired section keeps moving consistently with its surroundings. Show = Result outputs the clip with the repaired frames; Show = Bad Frame displays the first bad frame regardless of the playhead position, which makes it easy to scrub First Bad Frame and locate the damage."
+}

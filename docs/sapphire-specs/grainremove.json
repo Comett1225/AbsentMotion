@@ -1,0 +1,194 @@
+{
+  "name": "GrainRemove",
+  "url": "https://borisfx.com/documentation/sapphire/ae/grainremove/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "group": "Mocha",
+      "default": 0,
+      "range": [0, null],
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "group": "Mocha",
+      "default": 0,
+      "range": [0, null],
+      "description": "Blurs the Mocha Mask by this amount before using, softening mask edges or quantization artifacts and smoothing out time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 1],
+      "description": "Controls the strength of the Mocha mask; lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "boolean",
+      "group": "Mocha",
+      "default": false,
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 2],
+      "description": "Scales the Mocha Mask; 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 2],
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 2],
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "vec2",
+      "group": "Mocha",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "group": "Mocha",
+      "default": 0,
+      "range": [-100, 100],
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "group": "Mocha",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "boolean",
+      "group": "Mocha",
+      "default": false,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "boolean",
+      "group": "Mocha",
+      "default": false,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "group": "Mocha",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied: Union uses the area covered by both, Intersect uses only their overlap, Mocha Only ignores the Input Mask."
+    },
+    {
+      "name": "Smooth",
+      "type": "float",
+      "group": "Smoothing",
+      "default": 0.088,
+      "range": [0, null],
+      "description": "The amount of smoothing to apply to the non-edge regions."
+    },
+    {
+      "name": "Smooth Luma",
+      "type": "float",
+      "group": "Smoothing",
+      "default": 0.5,
+      "range": [0, null],
+      "description": "Scales the smoothing amount for the luminance component."
+    },
+    {
+      "name": "Smooth Chroma",
+      "type": "float",
+      "group": "Smoothing",
+      "default": 1,
+      "range": [0, null],
+      "description": "Scales the smoothing amount for the chrominance component."
+    },
+    {
+      "name": "Edges Width",
+      "type": "float",
+      "group": "Edges",
+      "default": 0.0224,
+      "range": [0, null],
+      "description": "The width of the edges to be retained."
+    },
+    {
+      "name": "Edges Scale",
+      "type": "float",
+      "group": "Edges",
+      "default": 0.25,
+      "range": [0, null],
+      "description": "The brightness of the edges to be retained."
+    },
+    {
+      "name": "Edges Threshold",
+      "type": "float",
+      "group": "Edges",
+      "default": 0.3,
+      "range": [0, null],
+      "description": "Subtracted from the initial edge image; increasing it removes minor edges and speckles that should not be retained."
+    },
+    {
+      "name": "Show",
+      "type": "popup",
+      "group": "Edges",
+      "default": "Result",
+      "modes": ["Result", "Edges"],
+      "description": "Selects between the final result and an image showing which edges are to be retained."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": [0, null],
+      "description": "Blurs the Matte input by this amount before using, for a smoother transition between matted and unmatted areas."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "boolean",
+      "default": false,
+      "description": "If on, inverts the Matte input so the effect is applied where the Matte is black instead of white."
+    }
+  ],
+  "algorithm": "Smooths the Source while retaining its edges. An edge image is extracted from the source; Edges Width sets the width of the edges kept, Edges Scale sets their brightness, and Edges Threshold is subtracted from that edge image so minor edges and speckles are not retained. The source is low-pass filtered in the non-edge regions by Smooth, with Smooth Luma and Smooth Chroma scaling the smoothing independently for luminance and chrominance so color grain can be removed while luminance detail is kept. The retained edge image is used to protect those edges from the smoothing and to recombine them with the smoothed regions, yielding grain reduction without overall softening. Show: Edges displays the edge image instead of the result, allowing Edges Threshold, Edges Width and Edges Scale to be tuned until important edges are sharp and bright but not jaggy before switching back to Show: Result to adjust the smoothing amount. The result is blended through the Mask input."
+}

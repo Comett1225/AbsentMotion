@@ -1,0 +1,357 @@
+{
+  "name": "ConvolveComp",
+  "url": "https://borisfx.com/documentation/sapphire/ae/convolvecomp/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "button",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Opens the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha mask by this amount before use, softening edges or quantization artifacts and smoothing time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Strength of the Mocha mask; lower values reduce effect intensity."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Inverts the black and white of the Mocha mask before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha mask; 1.0 is original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Relative horizontal size of the Mocha mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Relative vertical size of the Mocha mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point (X & Y)",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha mask by this pixel amount."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": [
+        "Fast",
+        "High"
+      ],
+      "description": "Fast adjusts quickly; High gives a better-looking mask shape."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Ignores the Mocha mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Bypasses the effect and shows the Mocha mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": [
+        "Union",
+        "Intersect",
+        "Mocha Only"
+      ],
+      "description": "How the Mocha mask and input mask are combined: Union = both areas together; Intersect = overlapping area; Mocha Only = ignore the input mask and use only the Mocha mask."
+    },
+    {
+      "name": "Size Front",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Resizes the kernel when convolving the Front clip; 1.0 is original size. Adjustable with the Size Front widget."
+    },
+    {
+      "name": "Size Back",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Resizes the kernel when convolving the Back clip; 1.0 is original size. Adjustable with the Size Back widget."
+    },
+    {
+      "name": "Size Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Makes the kernel fatter/wider without changing its height; below 1 shrinks it horizontally."
+    },
+    {
+      "name": "Size Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Makes the kernel taller without changing its width; below 1 flattens it vertically."
+    },
+    {
+      "name": "Kernel Center",
+      "type": "point (X & Y)",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Alignment point of the stamped kernel; moving it right shifts the result left, and similarly vertically. Ignored if Autocenter is on. Adjustable with the Kernel Center widget."
+    },
+    {
+      "name": "Autocenter",
+      "type": "checkbox",
+      "default": "on",
+      "description": "Automatically finds the kernel center; makes the effect ignore Kernel Center."
+    },
+    {
+      "name": "Use Color Kernel",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Uses each color channel of the kernel independently instead of a monochrome kernel. Off is fastest."
+    },
+    {
+      "name": "Show Kernel",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Shows the kernel over the result for easier adjustment; turn off for final rendering."
+    },
+    {
+      "name": "Use Gamma",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 or greater",
+      "description": "Values above 1 keep source highlights bright after convolution."
+    },
+    {
+      "name": "Matte Gamma",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 or greater",
+      "description": "Gamma value used for the defocus of the matte."
+    },
+    {
+      "name": "Boost Highlights",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Increases luma of source highlights, blowing them out without affecting darks or mid-tones."
+    },
+    {
+      "name": "Hilight Threshold",
+      "type": "float",
+      "default": 0.9,
+      "range": "0 or greater",
+      "description": "Minimum luma for highlights; pixels brighter than this are brightened by Boost Highlights."
+    },
+    {
+      "name": "Comp Premult",
+      "type": "checkbox",
+      "default": "on",
+      "description": "Disable if a separate Matte input is provided and the Foreground pixel values have not been pre-multiplied by that matte."
+    },
+    {
+      "name": "Front Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the convolved Front clip."
+    },
+    {
+      "name": "Front Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Scales the opacity of the front clip before compositing over the back."
+    },
+    {
+      "name": "Front Threshold",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Front values below this are treated as black; raise to convolve only bright front areas, typically with Combine set to Screen or Add for a glare look."
+    },
+    {
+      "name": "Threshold Add Color",
+      "type": "rgb",
+      "default": [0, 0, 0],
+      "description": "Raises the threshold for a specific color, reducing convolved output on source areas containing that color."
+    },
+    {
+      "name": "Back Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the convolved Back clip."
+    },
+    {
+      "name": "Combine",
+      "type": "popup",
+      "default": "Convolve Only",
+      "modes": [
+        "Convolve Only",
+        "Screen",
+        "Add",
+        "Difference"
+      ],
+      "description": "How front, back and convolved images are combined. Convolve Only = convolve both and composite (blur/defocus look). Screen = composite front over convolved back, then screen with convolved front (glow/glare). Add = composite front over convolved back, then add convolved front. Difference = composite front over convolved back, then show difference with convolved front."
+    },
+    {
+      "name": "Edge Mode",
+      "type": "popup (X & Y)",
+      "default": ["Transparent", "Transparent"],
+      "modes": [
+        "Transparent",
+        "Repeat",
+        "Reflect"
+      ],
+      "description": "Behavior when sampling outside the source image. Transparent = outside treated as transparent (fastest); Repeat = repeat border pixels; Reflect = mirror outside the border."
+    },
+    {
+      "name": "Kernel Threshold",
+      "type": "float",
+      "default": 0.001,
+      "range": "0 or greater",
+      "description": "Kernel values below this are treated as black, removing background noise that would add a gray cast."
+    },
+    {
+      "name": "Clamp Below Thresh",
+      "type": "checkbox",
+      "default": "on",
+      "description": "Clamps values below the threshold to zero; usually best, but off gives flexibility with partially negative kernels."
+    },
+    {
+      "name": "Kernel Crop1",
+      "type": "point (X & Y)",
+      "default": [-0.997, -0.747],
+      "range": "any",
+      "description": "Upper-left corner of the considered kernel area; parts outside the Crop1/Crop2 rectangle are assumed black (smaller area speeds render). Center always included when Autocenter is off."
+    },
+    {
+      "name": "Kernel Crop2",
+      "type": "point (X & Y)",
+      "default": [0.997, 0.747],
+      "range": "any",
+      "description": "Lower-right corner of the considered kernel area."
+    },
+    {
+      "name": "Autoscale Mode",
+      "type": "popup",
+      "default": "Max Channel",
+      "modes": [
+        "Max Channel",
+        "Luma",
+        "Indep Channels",
+        "Count Nonzero",
+        "Kernel Size"
+      ],
+      "description": "Kernel normalization so the result is on average as bright as the input. Max Channel: sums each channel and uses the brightest as overall scale. Luma: sums kernel luminances, normalizing luma. Indep Channels: normalizes each channel independently. Count Nonzero: counts non-black kernel pixels. Kernel Size: ignores pixel values and scales by kernel rectangle size."
+    },
+    {
+      "name": "Matte Use",
+      "type": "popup",
+      "default": "Alpha",
+      "modes": [
+        "Luma",
+        "Alpha"
+      ],
+      "description": "How the Matte input channels form a monochrome matte: Luma uses RGB luminance; Alpha uses only the alpha channel."
+    },
+    {
+      "name": "Invert Matte",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Inverts the Matte input so the effect applies where the matte is black instead of white; no effect unless a Matte input is provided."
+    },
+    {
+      "name": "Soft Borders",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Adds transparent borders before processing so soft edges extend beyond the original frame; off keeps the result within the frame with an edge at the borders."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Opacity/transparency handling. All Opaque assumes alpha=1 (faster); Normal processes opacity normally; As Premult treats colors as already scaled by opacity (faster, less correct)."
+    },
+    {
+      "name": "Show Size Front",
+      "type": "checkbox",
+      "default": "on",
+      "description": "Toggles the screen widget for Size Front (AE and Premiere only)."
+    },
+    {
+      "name": "Show Size Back",
+      "type": "checkbox",
+      "default": "on",
+      "description": "Toggles the screen widget for Size Back (AE and Premiere only)."
+    },
+    {
+      "name": "Show Kernel Center",
+      "type": "checkbox",
+      "default": "on",
+      "description": "Toggles the screen widget for Kernel Center (AE and Premiere only)."
+    },
+    {
+      "name": "Show Kernel Crop",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Toggles the screen widget for Kernel Crop1 (AE and Premiere only)."
+    }
+  ],
+  "algorithm": "Composite convolution. The front (foreground) and back (background) clips are each convolved with the same kernel image but with independent scaling: Size Front for the front and Size Back for the back (default 0, meaning the back is unblurred), further shaped by Size Rel X/Y, Kernel Center/Autocenter, Kernel Crop1..Crop2 and Kernel Threshold/Clamp Below Thresh. Autoscale Mode normalizes the kernel, and Use Gamma / Boost Highlights / Hilight Threshold / Front Threshold / Threshold Add Color / Front Brightness / Back Brightness / Matte Gamma tune the two convolved results. The foreground is composited over the convolved background using its own alpha, or a separate Matte input (Matte Use, Invert Matte, Comp Premult, Front Opacity); the convolved front is then blended by Combine (Convolve Only, Screen, Add, Difference). A Mocha mask stage (project, blur, opacity, resize, shift, dilate, bypass, show-only, combine with input mask) can limit where the effect applies. Edge Mode, Soft Borders and Opacity control sampling outside the frame and alpha handling. Because the front and back kernel sizes are independent, either or both layers can be blurred; a circular kernel approximates RackDefocusComp, a starburst approximates GlareComp."
+}

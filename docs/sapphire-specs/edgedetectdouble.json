@@ -1,0 +1,194 @@
+{
+  "name": "EdgeDetectDouble",
+  "url": "https://borisfx.com/documentation/sapphire/ae/edgedetectdouble/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using. Can soften mask edges or quantization artifacts and smooth out time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask (X & Y)."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "values": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in default Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Ignore the Mocha Mask and apply the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": false,
+      "description": "Bypass the effect and show the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "values": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied. Union uses both areas together; Intersect uses their overlap; Mocha Only ignores the Input Mask."
+    },
+    {
+      "name": "Edge Smooth1",
+      "type": "float",
+      "default": 0.088,
+      "range": "0 or greater",
+      "description": "Increase for smoother edges for the first edge-detect."
+    },
+    {
+      "name": "Edge Smooth2",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Increase for smoother edges for the second edge-detect."
+    },
+    {
+      "name": "Subpixel Smooth",
+      "type": "checkbox",
+      "default": true,
+      "description": "Enables smoothing the edges by subpixel amounts. Use for smoother animation of the Edge Smooth parameters."
+    },
+    {
+      "name": "Brightness1",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the initial edges."
+    },
+    {
+      "name": "Brightness2",
+      "type": "float",
+      "default": 1.5,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the result."
+    },
+    {
+      "name": "Saturation",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the color saturation of the result. Increase for more intense colors; set to 0 for monochrome."
+    },
+    {
+      "name": "Threshold1",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Subtracts this value from the initial edges."
+    },
+    {
+      "name": "Threshold2",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Subtracts this value from the result. Increase to remove unwanted noise from minor edges."
+    },
+    {
+      "name": "Show",
+      "type": "popup",
+      "default": "Result",
+      "values": ["Edges1 Only", "Result"],
+      "description": "Selects the output option. Edges1 Only shows just the first edge-detect (useful for adjusting the Edge1 parameters without the second pass); Result shows the double edge-detect output."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "values": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "values": ["Luma", "Alpha"],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input by this amount before using, smoothing the transition between matted and unmatted areas. Has no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": false,
+      "description": "If on, inverts the Matte input so the effect is applied where the Matte is black instead of white. Has no effect unless the Matte input is provided."
+    }
+  ],
+  "algorithm": "Performs an edge-detect operation twice to produce a double-stranded edge effect. The first pass computes edges from the source, smoothed by Edge Smooth1, scaled by Brightness1, with Threshold1 subtracted. The resulting edge image is then edge-detected again using Edge Smooth2, Brightness2 and Threshold2. Saturation grades the color intensity of the final image. The Show popup selects either the first-pass edges or the final double-detected result."
+}

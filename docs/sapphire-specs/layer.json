@@ -1,0 +1,210 @@
+{
+  "name": "Layer",
+  "url": "https://borisfx.com/documentation/sapphire/ae/layer/",
+  "params": [
+    {
+      "name": "Mode",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["Normal", "Dissolve", "Multiply", "Screen", "Overlay", "Soft Light", "Hard Light", "Color Dodge", "Color Burn", "Darken", "Lighten", "Add", "Subtract", "Difference", "Exclusion", "Hue", "Saturation", "Chroma", "Luminance", "Linear Dodge", "Linear Burn", "Linear Light", "Vivid Light", "Pin Light"]
+    },
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100"
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"]
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"]
+    },
+    {
+      "name": "Swap Inputs",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Fg Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Fg Lights",
+      "type": "float",
+      "default": 1,
+      "range": "any"
+    },
+    {
+      "name": "Fg Darks",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Fg Saturation",
+      "type": "float",
+      "default": 1,
+      "range": "any"
+    },
+    {
+      "name": "Fg Hue Shift",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Fg Blur",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Bg Lights",
+      "type": "float",
+      "default": 1,
+      "range": "any"
+    },
+    {
+      "name": "Bg Darks",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Bg Saturation",
+      "type": "float",
+      "default": 1,
+      "range": "any"
+    },
+    {
+      "name": "Bg Hue Shift",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Bg Blur",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Result Lights",
+      "type": "float",
+      "default": 1,
+      "range": "any"
+    },
+    {
+      "name": "Result Darks",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Result Saturation",
+      "type": "float",
+      "default": 1,
+      "range": "any"
+    },
+    {
+      "name": "Result Hue Shift",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Matte Use",
+      "type": "popup",
+      "default": "Alpha",
+      "modes": ["Luma", "Alpha", "All Opaque"]
+    },
+    {
+      "name": "Blur Subpixel",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Soft Borders",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Comp Premult",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"]
+    }
+  ],
+  "algorithm": "Pre-processes the Foreground and Background independently: Lights scales gain, Darks offsets the shadow end (negative increases contrast), Saturation scales chroma about luminance, Hue Shift rotates hue in revolutions, and Blur blurs by the given amount (subpixel-quantized unless Blur Subpixel is off). The per-pixel blend selected by Mode then combines them: Normal is a standard over; Dissolve randomly replaces background with foreground with probability Fg Opacity; Multiply, Screen, Overlay, Soft Light, Hard Light, Color/Linear Dodge and Burn, Darken, Lighten, Add, Subtract, Difference, Exclusion, and the Hue/Saturation/Chroma/Luminance component modes follow the usual compositing formulas. Swap Inputs exchanges the two clips (also swapping Fg/Bg parameter roles) for non-commutative modes. Fg Opacity scales foreground coverage, with the Matte input (Matte Use Luma/Alpha/All Opaque) supplying opacity when present, scaled by Fg Opacity and multiplied into the foreground unless Comp Premult is off. The composite then gets Result Lights/Darks/Saturation/Hue Shift. Soft Borders pads transparent borders before processing so blurs can extend past frame edges."
+}

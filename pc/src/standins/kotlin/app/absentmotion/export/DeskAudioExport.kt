@@ -30,19 +30,37 @@ internal suspend fun exportAudio(s: ExportSettings, totalUs: Long, mix: AudioMix
     val watcher = launch { try { awaitCancellation() } finally { sink.close() } }
     try {
         val stdin = sink.output.buffered(1 shl 16)
+        val chunk = (rate / 2).coerceAtLeast(1)
+        val bytes = ByteBuffer.allocate(chunk * 2 * if (floats) 4 else 2).order(ByteOrder.LITTLE_ENDIAN)
+        val floatsOut = if (floats) bytes.asFloatBuffer() else null
+        val shortsOut = if (floats) null else bytes.asShortBuffer()
+        var storageAt = System.nanoTime()
         var frame = 0L
         try {
             while (frame < totalFrames) {
                 currentCoroutineContext().ensureActive()
-                val next = minOf(totalFrames, frame + rate / 2)
+                val next = minOf(totalFrames, frame + chunk)
                 val from = frame * 1_000_000 / rate
                 val to = next * 1_000_000 / rate
                 val wanted = ((next - frame) * 2).toInt()
-                val bytes = if (floats) ByteBuffer.allocate(wanted * 4).order(ByteOrder.LITTLE_ENDIAN).also { it.asFloatBuffer().put((mix as FloatMix).floats(from, to).let { f -> f.copyOf(wanted) }) }
-                    else ByteBuffer.allocate(wanted * 2).order(ByteOrder.LITTLE_ENDIAN).also { it.asShortBuffer().put(mix(from, to).copyOf(wanted)) }
-                stdin.write(bytes.array())
+                val outBytes = if (floats) {
+                    val made = (mix as FloatMix).floats(from, to)
+                    floatsOut!!.clear()
+                    floatsOut.put(made, 0, minOf(made.size, wanted))
+                    wanted * 4
+                } else {
+                    val made = mix(from, to)
+                    shortsOut!!.clear()
+                    shortsOut.put(made, 0, minOf(made.size, wanted))
+                    wanted * 2
+                }
+                stdin.write(bytes.array(), 0, outBytes)
                 frame = next
-                tempExportSpace(result).requireStorage()
+                val now = System.nanoTime()
+                if (now - storageAt >= 5_000_000_000L) {
+                    tempExportSpace(result).requireStorage()
+                    storageAt = now
+                }
                 progress(frame.toFloat() / totalFrames * 0.99f)
             }
             stdin.flush()

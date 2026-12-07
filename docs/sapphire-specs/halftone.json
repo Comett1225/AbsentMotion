@@ -1,0 +1,200 @@
+{
+  "name": "HalfTone",
+  "url": "https://borisfx.com/documentation/sapphire/ae/halftone/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "button",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "slider",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using, softening edges or quantization artifacts and smoothing time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask; lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Inverts the black and white of the Mocha Mask before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask; 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "slider",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Fast adjusts quickly; High gives a better looking mask shape."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": false,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied."
+    },
+    {
+      "name": "Dots",
+      "type": "popup",
+      "default": "Black",
+      "modes": ["Black", "White"],
+      "description": "Selects the dots' color model: dark dots on a bright background, or bright dots on a dark background."
+    },
+    {
+      "name": "Dots Frequency",
+      "type": "slider",
+      "default": 50,
+      "range": "0 or greater",
+      "description": "The frequency of the dots pattern; increase for finer dots, decrease for larger dots."
+    },
+    {
+      "name": "Dots Angle",
+      "type": "slider",
+      "default": 30,
+      "range": "any",
+      "description": "The angle of the overall dots pattern, in degrees."
+    },
+    {
+      "name": "Dots Rel Width",
+      "type": "slider",
+      "default": 1,
+      "range": "0.01 or greater",
+      "description": "The relative width of the dots; increase for wider dots, decrease for taller ones."
+    },
+    {
+      "name": "Dots Sharpness",
+      "type": "slider",
+      "default": 4,
+      "range": "0 or greater",
+      "description": "Scales the sharpness of the edges of the dots."
+    },
+    {
+      "name": "Dots Lighten",
+      "type": "slider",
+      "default": 0,
+      "range": "any",
+      "description": "Increase to lighten the resulting dot pattern."
+    },
+    {
+      "name": "Smooth Source",
+      "type": "slider",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "If positive, blurs the source by this amount before the halftone is applied, removing detail so the dots are more consistently round."
+    },
+    {
+      "name": "Color1",
+      "type": "color",
+      "default": [1, 1, 1],
+      "description": "The 'bright' color to use for the dots pattern."
+    },
+    {
+      "name": "Color0",
+      "type": "color",
+      "default": [0, 0, 0],
+      "description": "The 'dark' color to use for the dots pattern."
+    },
+    {
+      "name": "Dots Shift",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "The horizontal and vertical translation of the dots pattern."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "slider",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input by this amount before using; has no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": false,
+      "description": "Inverts the Matte input so the effect is applied to black instead of white areas; has no effect unless the Matte input is provided."
+    }
+  ],
+  "algorithm": "Optionally blurs the source by Smooth Source so detail is removed and dots stay round. Generates a rotated and translated dot screen: Dots Frequency sets dot pitch, Dots Angle its orientation, Dots Rel Width the dot aspect ratio, Dots Sharpness the dot edge hardness, and Dots Shift its position. Source luminance controls each dot's size, producing a black-and-white halftone pattern between Color0 and Color1 (or dark dots on a bright background versus bright dots on a dark background according to Dots), with Dots Lighten lifting the pattern. The result is masked by the Mask input and processed according to the opacity mode."
+}

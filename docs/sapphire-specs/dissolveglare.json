@@ -1,0 +1,195 @@
+{
+  "name": "DissolveGlare",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolveglare/",
+  "params": [
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": [
+        "Dissolve Off to Bg",
+        "Dissolve On from Bg"
+      ],
+      "description": "Selects the direction of the transition. 'Dissolve Off to Bg' transitions from the current layer to the Background; 'Dissolve On from Bg' transitions from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If this is off, the transition is performed manually by animating the Dissolve Percent parameter."
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Auto Trans must be disabled for this parameter to be used. Determines the transition ratio between the Foreground and Background inputs; normally animated from 0 to 100 to perform a complete transition. The curve controlling this parameter can be adjusted for detailed control over the timing of the dissolve."
+    },
+    {
+      "name": "Dissolve Speed",
+      "type": "float",
+      "default": 3,
+      "range": "1 or greater",
+      "description": "The speed of the dissolve between the From and To clips. When set to 1, the dissolve takes place over the entire duration of the effect. When set higher, the dissolve is shorter, although the glare ramp-up and ramp-down still takes the entire duration. Setting this to 10 can make the transition snappier and more like a flash-frame cut."
+    },
+    {
+      "name": "Size",
+      "type": "float",
+      "default": 2.4,
+      "range": "0 or greater",
+      "description": "Scales the size of the glares."
+    },
+    {
+      "name": "Rel Height",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the vertical dimension of the glares, making them elliptical instead of circular."
+    },
+    {
+      "name": "Style",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "The style of glare to apply. Custom glare types can also be made, or existing types modified, by editing the 's_glares.text' file."
+    },
+    {
+      "name": "Convolve",
+      "type": "checkbox",
+      "default": false,
+      "description": "Determines the method for applying the glares to the background."
+    },
+    {
+      "name": "Threshold",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater",
+      "description": "Glare is generated from locations in the source clip that are brighter than this value. A value of 0.9 causes glare at only the brightest spots; a value of 0 causes glare for every non-black area."
+    },
+    {
+      "name": "Threshold Add Color",
+      "type": "rgb",
+      "default": [
+        0,
+        0,
+        0
+      ],
+      "description": "Raises the threshold on a specific color, thereby reducing the glare generated on areas of the source clip containing that color."
+    },
+    {
+      "name": "Threshold Blur",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Increase to smooth out the areas creating glare. Can eliminate glare generated from small speckles or soften the glare. Increasing this may put more highlights below the threshold and darken the resulting glare, but Threshold can be decreased to compensate."
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 3,
+      "range": "0 or greater",
+      "description": "Scales the brightness of all the glare."
+    },
+    {
+      "name": "Scale Colors",
+      "type": "rgb",
+      "default": [
+        1,
+        1,
+        1
+      ],
+      "description": "Scales the color of the glare. The colors and brightnesses of the glare are also affected by the Source and Matte inputs."
+    },
+    {
+      "name": "Saturation",
+      "type": "float",
+      "default": 1,
+      "range": "-2 to 8",
+      "description": "Scales the color saturation of the glare elements. Increase for more intense colors; set to 0 for monochrome glares."
+    },
+    {
+      "name": "Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Rotates the ray elements of the glares, if any, in degrees."
+    },
+    {
+      "name": "Rays Num Scale",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Increases or decreases the number of rays."
+    },
+    {
+      "name": "Rays Length",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Adjusts the length of the rays without changing their thickness."
+    },
+    {
+      "name": "Rays Thickness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Adjusts the thickness of the individual rays."
+    },
+    {
+      "name": "Blur Glare",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "The glare is blurred by this amount before being combined with the background."
+    },
+    {
+      "name": "Hue Shift",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Shifts the hue of the glare, in revolutions from red to green to blue to red."
+    },
+    {
+      "name": "Glare Res",
+      "type": "popup",
+      "default": "Full",
+      "modes": [
+        "Full",
+        "Half",
+        "Quarter"
+      ],
+      "description": "Selects the resolution factor for the glares. Higher resolutions give sharper glares; lower resolutions give smoother glares and faster processing. This factor only affects the glares; the background is still combined with the glares at full resolution."
+    },
+    {
+      "name": "Affect Alpha",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "If positive, the output Alpha channel includes some opacity from the glare. The maximum of the red, green, and blue glare brightness is scaled by this value and combined with the background Alpha at each pixel."
+    },
+    {
+      "name": "Glare From Alpha",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Set to 1 to generate glare from the alpha channel of the source input instead of the RGB channels. The glare then picks up no color from the source and is typically brighter. Values between 0 and 1 interpolate between using the RGB and the alpha."
+    },
+    {
+      "name": "Expand Borders",
+      "type": "checkbox",
+      "default": false,
+      "description": "If enabled, transparent borders are added to the input image before processing. This allows the result to include soft edges beyond the original image size. When off, the effect only occurs within the frame and the result retains an edge at the borders."
+    },
+    {
+      "name": "Show Size",
+      "type": "checkbox",
+      "default": true,
+      "description": "Turns the on-screen user interface widget for adjusting Size and Rel Height on or off. Only appears on AE and Premiere, where on-screen widgets are supported."
+    }
+  ],
+  "algorithm": "Dissolves between the two clips while adding animated glares to the result. The source is thresholded (Threshold, optionally raised for a specific color via Threshold Add Color and smoothed by Threshold Blur) to find bright areas that seed the glare. Glare elements are built from the selected Style, scaled by Size and Rel Height, colored by Scale Colors, Saturation and Hue Shift, rotated along with any rays (Rotate, Rays Num Scale, Rays Length, Rays Thickness), optionally blurred by Blur Glare, and rendered at Full/Half/Quarter resolution (Convolve selects the application method). Glare brightness and size ramp up and down over the full effect duration, peaking mid-transition, so the glare flashes during the dissolve. Dissolve Speed shortens the clip dissolve while keeping the glare ramp full-length. The glare is added to the dissolved clips, with optional alpha contribution (Affect Alpha, Glare From Alpha); Expand Borders permits soft glare beyond the frame."
+}

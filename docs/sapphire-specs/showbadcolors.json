@@ -1,0 +1,81 @@
+{
+  "name": "ShowBadColors",
+  "url": "https://borisfx.com/documentation/sapphire/ae/showbadcolors/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "push-button"
+    },
+    {
+      "name": "Save Preset",
+      "type": "push-button"
+    },
+    {
+      "name": "Min",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Max",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Min Luma",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Max Luma",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Min Chroma",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Max Chroma",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Min Rgb",
+      "type": "rgb",
+      "default": [0, 0, 0]
+    },
+    {
+      "name": "Max Rgb",
+      "type": "rgb",
+      "default": [1, 1, 1]
+    },
+    {
+      "name": "High Color",
+      "type": "rgb",
+      "default": [1, 0, 0]
+    },
+    {
+      "name": "Low Color",
+      "type": "rgb",
+      "default": [0, 0, 1]
+    },
+    {
+      "name": "Output Matte",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Invert Matte",
+      "type": "checkbox",
+      "default": "off"
+    }
+  ],
+  "algorithm": "Flags pixels whose color falls outside a specified range so bad values are easy to see. A pixel is marked High if any RGB channel exceeds Max, or if its luminance exceeds Max Luma, or its chrominance exceeds Max Chroma, or any channel exceeds the corresponding channel of Max Rgb; it is marked Low if any channel is below Min, luminance is below Min Luma, chrominance is below Min Chroma, or a channel is below the matching channel of Min Rgb. High pixels are replaced with High Color and Low pixels with Low Color; all other pixels pass through unchanged. With Output Matte enabled, the output is instead a white/black matte marking flagged pixels (white) versus good pixels (black); Invert Matte swaps that matte when it is enabled."
+}

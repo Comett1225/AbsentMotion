@@ -1,0 +1,467 @@
+{
+  "name": "Aurora",
+  "url": "https://borisfx.com/documentation/sapphire/ae/aurora/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mode",
+      "type": "popup",
+      "default": "Aurora",
+      "modes": ["Aurora", "Follow Path"],
+      "description": "Selects between the built-in spline mode (Aurora), which creates an aurora along a spline, and Follow Path, which creates an aurora along an AE Path."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using. This can soften edges or quantization artifacts of the mask and smooth out time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": false,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied to the effect."
+    },
+    {
+      "name": "Start",
+      "type": "point",
+      "default": [-0.7, 0.4],
+      "range": "any",
+      "description": "The starting point of the Aurora."
+    },
+    {
+      "name": "Start Uses Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Controls whether the starting point is controlled by the Start parameter or follows the Start point track from Mocha."
+    },
+    {
+      "name": "Smooth Start Track",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Controls how many points to average when stabilizing the Mocha point track."
+    },
+    {
+      "name": "Point 1 Enable",
+      "type": "checkbox",
+      "default": false,
+      "description": "Turns the first control point on or off."
+    },
+    {
+      "name": "Control Point 1",
+      "type": "point",
+      "default": [-0.33, 0.4],
+      "range": "any",
+      "description": "First spline control point."
+    },
+    {
+      "name": "Point1 Uses Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Controls whether point 1 is controlled by the Control Point 1 parameter or follows the Control Point 1 track from Mocha."
+    },
+    {
+      "name": "Smooth Point1 Track",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Controls how many points to average when stabilizing the Mocha point track."
+    },
+    {
+      "name": "Point 2 Enable",
+      "type": "checkbox",
+      "default": true,
+      "description": "Turns the second control point on or off."
+    },
+    {
+      "name": "Control Point 2",
+      "type": "point",
+      "default": [0.04, 0.2],
+      "range": "any",
+      "description": "Second spline control point."
+    },
+    {
+      "name": "Point2 Uses Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Controls whether point 2 is controlled by the Control Point 2 parameter or follows the Control Point 2 track from Mocha."
+    },
+    {
+      "name": "Smooth Point2 Track",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Controls how many points to average when stabilizing the Mocha point track."
+    },
+    {
+      "name": "Point 3 Enable",
+      "type": "checkbox",
+      "default": true,
+      "description": "Turns the third control point on or off."
+    },
+    {
+      "name": "Control Point 3",
+      "type": "point",
+      "default": [-0.1, -0.4],
+      "range": "any",
+      "description": "Third spline control point."
+    },
+    {
+      "name": "Point3 Uses Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Controls whether point 3 is controlled by the Control Point 3 parameter or follows the Control Point 3 track from Mocha."
+    },
+    {
+      "name": "Smooth Point3 Track",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Controls how many points to average when stabilizing the Mocha point track."
+    },
+    {
+      "name": "Point 4 Enable",
+      "type": "checkbox",
+      "default": false,
+      "description": "Turns the fourth control point on or off."
+    },
+    {
+      "name": "Control Point 4",
+      "type": "point",
+      "default": [0.45, -0.33],
+      "range": "any",
+      "description": "Fourth spline control point."
+    },
+    {
+      "name": "Point4 Uses Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Controls whether point 4 is controlled by the Control Point 4 parameter or follows the Control Point 4 track from Mocha."
+    },
+    {
+      "name": "Smooth Point4 Track",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Controls how many points to average when stabilizing the Mocha point track."
+    },
+    {
+      "name": "End",
+      "type": "point",
+      "default": [0.8, -0.5],
+      "range": "any",
+      "description": "The ending point of the Aurora."
+    },
+    {
+      "name": "End Uses Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Controls whether the end point is controlled by the End parameter or follows the End point track from Mocha."
+    },
+    {
+      "name": "Smooth End Track",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Controls how many points to average when stabilizing the Mocha point track."
+    },
+    {
+      "name": "Path To Follow",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "AE path for the Aurora to follow."
+    },
+    {
+      "name": "Start Color",
+      "type": "color",
+      "default": [0, 0.8, 0.3],
+      "description": "Sets the color at the starting control point."
+    },
+    {
+      "name": "End Color",
+      "type": "color",
+      "default": [0.6, 0.2, 0.8],
+      "description": "Sets the color at the ending control point."
+    },
+    {
+      "name": "Color Phase",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Adjusts the phase of the gradient between Start Color and End Color. Animate this to move the colors along the Aurora."
+    },
+    {
+      "name": "Stroke Size",
+      "type": "float",
+      "default": 0.25,
+      "range": "0 or greater",
+      "description": "Influences the width of the Aurora along the spline. Controls the size of the underlying color gradient before it is distorted."
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 0.3,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the Aurora."
+    },
+    {
+      "name": "Softness",
+      "type": "float",
+      "default": 0.075,
+      "range": "0 or greater",
+      "description": "The amount of blur applied to the Aurora. Set to 0 for a colored point cloud."
+    },
+    {
+      "name": "Softness Rel Y",
+      "type": "float",
+      "default": 10,
+      "range": "0 or greater",
+      "description": "The relative vertical amount of softness."
+    },
+    {
+      "name": "Swirl Complexity",
+      "type": "integer",
+      "default": 3,
+      "range": "1 or greater",
+      "description": "Specifies how many layers are rendered in the Aurora. More layers produce a more complex pattern along the spline."
+    },
+    {
+      "name": "Swirl Magnitude",
+      "type": "float",
+      "default": 0.7,
+      "range": "0 or greater",
+      "description": "The magnitude or amplitude of the swirls along the spline. Setting this to 0 renders a color gradient along the spline."
+    },
+    {
+      "name": "Magnitude Rel Y",
+      "type": "float",
+      "default": 1.25,
+      "range": "0 or greater",
+      "description": "The relative vertical magnitude of the swirls."
+    },
+    {
+      "name": "Swirl Frequency",
+      "type": "float",
+      "default": 2,
+      "range": "0 to 50",
+      "description": "The frequency of the swirls along the spline."
+    },
+    {
+      "name": "Frequency Rel Y",
+      "type": "float",
+      "default": 10,
+      "range": "0 or greater",
+      "description": "The relative vertical frequency along the spline."
+    },
+    {
+      "name": "Swirl Speed X",
+      "type": "float",
+      "default": 0.1,
+      "range": "any",
+      "description": "The speed at which the swirls move horizontally."
+    },
+    {
+      "name": "Swirl Speed Y",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The speed at which the swirls move vertically."
+    },
+    {
+      "name": "Light Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Lights a circular area of the Aurora. Set to 0 to disable the light; increase to increase its intensity."
+    },
+    {
+      "name": "Light Pos",
+      "type": "point",
+      "default": [-0.3, -0.5],
+      "range": "any",
+      "description": "The position of the center of the light."
+    },
+    {
+      "name": "Light Color",
+      "type": "color",
+      "default": [1, 1, 1],
+      "description": "The color of the light."
+    },
+    {
+      "name": "Ambient Light",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "The level of illumination outside the light."
+    },
+    {
+      "name": "Light Radius",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Distance from the center of the light to the edge of the brightest section."
+    },
+    {
+      "name": "Light Softness",
+      "type": "float",
+      "default": 2,
+      "range": "0 or greater",
+      "description": "How quickly the edge of the light tapers off to darkness."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.123,
+      "range": "0 or greater",
+      "description": "Used to initialize the random number generator. Different seeds give different results; the same value gives a repeatable result."
+    },
+    {
+      "name": "Bg Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the Background input."
+    },
+    {
+      "name": "Combine",
+      "type": "popup",
+      "default": "Screen",
+      "modes": ["Screen", "Add", "Aurora Only"],
+      "description": "Determines how the Aurora is combined with the source image: screen blend, additive blend, or the Aurora alone with no source."
+    },
+    {
+      "name": "Affect Alpha",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "If positive, the output Alpha includes opacity from the aurora: the maximum of the red, green and blue aurora brightness is scaled by this value and combined with the Background Alpha at each pixel."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency: all opaque (faster when the input has no transparency), normal processing, or premultiplied processing."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask: the luminance of RGB, or only Alpha."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input by this amount before using, providing a smoother transition between matted and unmatted areas. No effect unless a Matte input is provided."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": false,
+      "description": "If on, inverts the Matte input so the effect is applied where the Matte is black instead of white. No effect unless a Matte input is provided."
+    },
+    {
+      "name": "Show Spline",
+      "type": "checkbox",
+      "default": true,
+      "description": "Turns the on-screen widget for adjusting the Start parameter on or off. Only appears in AE and Premiere, where on-screen widgets are supported."
+    },
+    {
+      "name": "Show Light Pos",
+      "type": "checkbox",
+      "default": true,
+      "description": "Turns the on-screen widget for adjusting the Light Pos parameter on or off. Only appears in AE and Premiere, where on-screen widgets are supported."
+    }
+  ],
+  "algorithm": "Renders a two-colored ribbon of light along a user-controlled spline from Start through optional Control Points 1-4 to End, or along an AE path selected by Path To Follow in Follow Path mode. The spline defines a parameter field: Start Color and End Color form a gradient along it, Color Phase shifts that gradient, and Stroke Size sets the width of the underlying gradient before distortion. Swirl Complexity stacks several noise-driven swirl layers whose amplitude and frequency are set by Swirl Magnitude/Magnitude Rel Y and Swirl Frequency/Frequency Rel Y, animated by Swirl Speed X/Y; Softness and Softness Rel Y blur the ribbon. A circular light (Light Brightness, Light Pos, Light Color, Ambient Light, Light Radius, Light Softness) locally illuminates the aurora. Brightness scales the aurora, Bg Brightness scales the Background, and Combine uses Screen, Add or Aurora Only; Affect Alpha merges the brightest aurora channel into the background alpha. Mocha tracks can drive the Start, control-point and End positions."
+}

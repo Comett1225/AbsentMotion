@@ -24,7 +24,10 @@
   "aetone": "رنگ و تُن",
   "aetime": "زمان و حرکت",
   "aenoise": "تولید و نویز",
-  "aekey": "ماسک/کی"
+  "aekey": "ماسک/کی",
+  "sapphire": "Sapphire",
+  "aftereffects": "After Effects",
+  "cycore": "CyCoreFX HD"
  },
  "effects": {
   "advancedchromakey": {
@@ -12172,6 +12175,5619 @@
     },
     "freeze": {
      "label": "زمان انجماد"
+    }
+   }
+  },
+  "sapphire_advanceddefocus": {
+   "name": "Sapphire AdvancedDefocus",
+   "description": "AdvancedDefocus: تاری لبه آگاه به سبک یاقوت کبود با کنترل شعاع، جهت و آستانه.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "threshold": {
+     "label": "آستانه"
+    }
+   }
+  },
+  "sapphire_aurora": {
+   "name": "Sapphire Aurora",
+   "description": "Aurora: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_autopaint": {
+   "name": "Sapphire AutoPaint",
+   "description": "AutoPaint: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_bandpass": {
+   "name": "Sapphire BandPass",
+   "description": "BandPass: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_beauty": {
+   "name": "Sapphire Beauty",
+   "description": "Beauty: تاری لبه آگاه به سبک یاقوت کبود با کنترل شعاع، جهت و آستانه.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "threshold": {
+     "label": "آستانه"
+    }
+   }
+  },
+  "sapphire_blurchannels": {
+   "name": "Sapphire BlurChannels",
+   "description": "BlurChannels: تاری لبه آگاه به سبک یاقوت کبود با کنترل شعاع، جهت و آستانه.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "threshold": {
+     "label": "آستانه"
+    }
+   }
+  },
+  "sapphire_blurchroma": {
+   "name": "Sapphire BlurChroma",
+   "description": "BlurChroma: تاری لبه آگاه به سبک یاقوت کبود با کنترل شعاع، جهت و آستانه.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "threshold": {
+     "label": "آستانه"
+    }
+   }
+  },
+  "sapphire_blurmocurves": {
+   "name": "Sapphire BlurMoCurves",
+   "description": "BlurMoCurves: تاری لبه آگاه به سبک یاقوت کبود با کنترل شعاع، جهت و آستانه.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "threshold": {
+     "label": "آستانه"
+    }
+   }
+  },
+  "sapphire_blurmotion": {
+   "name": "Sapphire BlurMotion",
+   "description": "BlurMotion: تاری لبه آگاه به سبک یاقوت کبود با کنترل شعاع، جهت و آستانه.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "threshold": {
+     "label": "آستانه"
+    }
+   }
+  },
+  "sapphire_bokehlights": {
+   "name": "Sapphire BokehLights",
+   "description": "BokehLights: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_brushchalk": {
+   "name": "Sapphire BrushChalk",
+   "description": "BrushChalk: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_brushoil": {
+   "name": "Sapphire BrushOil",
+   "description": "BrushOil: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_cardflip": {
+   "name": "Sapphire CardFlip",
+   "description": "CardFlip: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_cartoonpaint": {
+   "name": "Sapphire CartoonPaint",
+   "description": "CartoonPaint: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_caustics": {
+   "name": "Sapphire Caustics",
+   "description": "Caustics: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_channelswitcher": {
+   "name": "Sapphire ChannelSwitcher",
+   "description": "ChannelSwitcher: یک تنظیم رنگ به سبک یاقوت کبود با رنگ، اشباع، روشنایی و پنج سبک تن.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "hue": {
+     "label": "فام"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_clampchroma": {
+   "name": "Sapphire ClampChroma",
+   "description": "ClampChroma: یک تنظیم رنگ به سبک یاقوت کبود با رنگ، اشباع، روشنایی و پنج سبک تن.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "hue": {
+     "label": "فام"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_cloudscolorsmooth": {
+   "name": "Sapphire CloudsColorSmooth",
+   "description": "CloudsColorSmooth: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_cloudsmultcolor": {
+   "name": "Sapphire CloudsMultColor",
+   "description": "CloudsMultColor: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_cloudsperspective": {
+   "name": "Sapphire CloudsPerspective",
+   "description": "CloudsPerspective: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_cloudspsyko": {
+   "name": "Sapphire CloudsPsyko",
+   "description": "CloudsPsyko: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_cloudsvortex": {
+   "name": "Sapphire CloudsVortex",
+   "description": "CloudsVortex: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_colorfuse": {
+   "name": "Sapphire ColorFuse",
+   "description": "ColorFuse: یک تنظیم رنگ به سبک یاقوت کبود با رنگ، اشباع، روشنایی و پنج سبک تن.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "hue": {
+     "label": "فام"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_convolve": {
+   "name": "Sapphire Convolve",
+   "description": "Convolve: تاری لبه آگاه به سبک یاقوت کبود با کنترل شعاع، جهت و آستانه.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "threshold": {
+     "label": "آستانه"
+    }
+   }
+  },
+  "sapphire_convolvecomp": {
+   "name": "Sapphire ConvolveComp",
+   "description": "ConvolveComp: تاری لبه آگاه به سبک یاقوت کبود با کنترل شعاع، جهت و آستانه.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "threshold": {
+     "label": "آستانه"
+    }
+   }
+  },
+  "sapphire_crosshatch": {
+   "name": "Sapphire Crosshatch",
+   "description": "Crosshatch: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_cuttodissolve": {
+   "name": "Sapphire CutToDissolve",
+   "description": "CutToDissolve: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_defocusprism": {
+   "name": "Sapphire DefocusPrism",
+   "description": "DefocusPrism: تاری لبه آگاه به سبک یاقوت کبود با کنترل شعاع، جهت و آستانه.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "threshold": {
+     "label": "آستانه"
+    }
+   }
+  },
+  "sapphire_diffuse": {
+   "name": "Sapphire Diffuse",
+   "description": "Diffuse: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_digitaldamage": {
+   "name": "Sapphire DigitalDamage",
+   "description": "DigitalDamage: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_dissolve": {
+   "name": "Sapphire Dissolve",
+   "description": "Dissolve: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolveautopaint": {
+   "name": "Sapphire DissolveAutoPaint",
+   "description": "DissolveAutoPaint: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolvebubble": {
+   "name": "Sapphire DissolveBubble",
+   "description": "DissolveBubble: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolvedefocus": {
+   "name": "Sapphire DissolveDefocus",
+   "description": "DissolveDefocus: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolvediffuse": {
+   "name": "Sapphire DissolveDiffuse",
+   "description": "DissolveDiffuse: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolvedigitaldamage": {
+   "name": "Sapphire DissolveDigitalDamage",
+   "description": "DissolveDigitalDamage: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolvedistort": {
+   "name": "Sapphire DissolveDistort",
+   "description": "DissolveDistort: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolveedgerays": {
+   "name": "Sapphire DissolveEdgeRays",
+   "description": "DissolveEdgeRays: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_dissolvefilm": {
+   "name": "Sapphire DissolveFilm",
+   "description": "DissolveFilm: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolveflashbulbs": {
+   "name": "Sapphire DissolveFlashbulbs",
+   "description": "DissolveFlashbulbs: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_dissolveglare": {
+   "name": "Sapphire DissolveGlare",
+   "description": "DissolveGlare: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_dissolveglint": {
+   "name": "Sapphire DissolveGlint",
+   "description": "DissolveGlint: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_dissolveglintrainbow": {
+   "name": "Sapphire DissolveGlintRainbow",
+   "description": "DissolveGlintRainbow: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_dissolveglow": {
+   "name": "Sapphire DissolveGlow",
+   "description": "DissolveGlow: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_dissolvelensflare": {
+   "name": "Sapphire DissolveLensFlare",
+   "description": "DissolveLensFlare: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_dissolvelightleak": {
+   "name": "Sapphire DissolveLightLeak",
+   "description": "DissolveLightLeak: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_dissolveluma": {
+   "name": "Sapphire DissolveLuma",
+   "description": "DissolveLuma: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolvepixelmosh": {
+   "name": "Sapphire DissolvePixelMosh",
+   "description": "DissolvePixelMosh: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolvepixelsort": {
+   "name": "Sapphire DissolvePixelSort",
+   "description": "DissolvePixelSort: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolvepuddle": {
+   "name": "Sapphire DissolvePuddle",
+   "description": "DissolvePuddle: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolverays": {
+   "name": "Sapphire DissolveRays",
+   "description": "DissolveRays: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_dissolvespeckle": {
+   "name": "Sapphire DissolveSpeckle",
+   "description": "DissolveSpeckle: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolvestatic": {
+   "name": "Sapphire DissolveStatic",
+   "description": "DissolveStatic: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolvetiles": {
+   "name": "Sapphire DissolveTiles",
+   "description": "DissolveTiles: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolveultraglow": {
+   "name": "Sapphire DissolveUltraGlow",
+   "description": "DissolveUltraGlow: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_dissolvevortex": {
+   "name": "Sapphire DissolveVortex",
+   "description": "DissolveVortex: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolvewaves": {
+   "name": "Sapphire DissolveWaves",
+   "description": "DissolveWaves: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_dissolvezap": {
+   "name": "Sapphire DissolveZap",
+   "description": "DissolveZap: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_distort": {
+   "name": "Sapphire Distort",
+   "description": "Distort: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_distortblur": {
+   "name": "Sapphire DistortBlur",
+   "description": "DistortBlur: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_distortchroma": {
+   "name": "Sapphire DistortChroma",
+   "description": "DistortChroma: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_distortrgb": {
+   "name": "Sapphire DistortRGB",
+   "description": "DistortRGB: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_dogvision": {
+   "name": "Sapphire DogVision",
+   "description": "DogVision: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_edgeawareblur": {
+   "name": "Sapphire EdgeAwareBlur",
+   "description": "EdgeAwareBlur: تاری لبه آگاه به سبک یاقوت کبود با کنترل شعاع، جهت و آستانه.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "threshold": {
+     "label": "آستانه"
+    }
+   }
+  },
+  "sapphire_edgeblur": {
+   "name": "Sapphire EdgeBlur",
+   "description": "EdgeBlur: تاری لبه آگاه به سبک یاقوت کبود با کنترل شعاع، جهت و آستانه.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "threshold": {
+     "label": "آستانه"
+    }
+   }
+  },
+  "sapphire_edgedetect": {
+   "name": "Sapphire EdgeDetect",
+   "description": "EdgeDetect: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_edgedetectdouble": {
+   "name": "Sapphire EdgeDetectDouble",
+   "description": "EdgeDetectDouble: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_edgeflash": {
+   "name": "Sapphire EdgeFlash",
+   "description": "EdgeFlash: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_edgesindirection": {
+   "name": "Sapphire EdgesInDirection",
+   "description": "EdgesInDirection: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_effect": {
+   "name": "Sapphire Effect",
+   "description": "Effect: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_embossdistort": {
+   "name": "Sapphire EmbossDistort",
+   "description": "EmbossDistort: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_embossglass": {
+   "name": "Sapphire EmbossGlass",
+   "description": "EmbossGlass: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_embossshiny": {
+   "name": "Sapphire EmbossShiny",
+   "description": "EmbossShiny: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_etching": {
+   "name": "Sapphire Etching",
+   "description": "Etching: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_feedback": {
+   "name": "Sapphire Feedback",
+   "description": "Feedback: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_feedbackbubble": {
+   "name": "Sapphire FeedbackBubble",
+   "description": "FeedbackBubble: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_feedbackdistort": {
+   "name": "Sapphire FeedbackDistort",
+   "description": "FeedbackDistort: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_fieldremove": {
+   "name": "Sapphire FieldRemove",
+   "description": "FieldRemove: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_filmburn": {
+   "name": "Sapphire FilmBurn",
+   "description": "FilmBurn: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_filmburntransition": {
+   "name": "Sapphire FilmBurnTransition",
+   "description": "FilmBurnTransition: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_filmdamage": {
+   "name": "Sapphire FilmDamage",
+   "description": "FilmDamage: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_filmroll": {
+   "name": "Sapphire FilmRoll",
+   "description": "FilmRoll: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_flashbulbs": {
+   "name": "Sapphire Flashbulbs",
+   "description": "Flashbulbs: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_flickermatch": {
+   "name": "Sapphire FlickerMatch",
+   "description": "FlickerMatch: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_flickermatchcolor": {
+   "name": "Sapphire FlickerMatchColor",
+   "description": "FlickerMatchColor: یک تنظیم رنگ به سبک یاقوت کبود با رنگ، اشباع، روشنایی و پنج سبک تن.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "hue": {
+     "label": "فام"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_flickermatchmatte": {
+   "name": "Sapphire FlickerMatchMatte",
+   "description": "FlickerMatchMatte: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_flickermchmattecolor": {
+   "name": "Sapphire FlickerMchMatteColor",
+   "description": "FlickerMchMatteColor: یک تنظیم رنگ به سبک یاقوت کبود با رنگ، اشباع، روشنایی و پنج سبک تن.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "hue": {
+     "label": "فام"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_flickerremove": {
+   "name": "Sapphire FlickerRemove",
+   "description": "FlickerRemove: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_flickerremovecolor": {
+   "name": "Sapphire FlickerRemoveColor",
+   "description": "FlickerRemoveColor: یک تنظیم رنگ به سبک یاقوت کبود با رنگ، اشباع، روشنایی و پنج سبک تن.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "hue": {
+     "label": "فام"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_flickerremovematte": {
+   "name": "Sapphire FlickerRemoveMatte",
+   "description": "FlickerRemoveMatte: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_flickerrmmattecolor": {
+   "name": "Sapphire FlickerRmMatteColor",
+   "description": "FlickerRmMatteColor: یک تنظیم رنگ به سبک یاقوت کبود با رنگ، اشباع، روشنایی و پنج سبک تن.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "hue": {
+     "label": "فام"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_fluttercut": {
+   "name": "Sapphire FlutterCut",
+   "description": "FlutterCut: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_flyseyecircles": {
+   "name": "Sapphire FlysEyeCircles",
+   "description": "FlysEyeCircles: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_flyseyehex": {
+   "name": "Sapphire FlysEyeHex",
+   "description": "FlysEyeHex: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_flyseyerect": {
+   "name": "Sapphire FlysEyeRect",
+   "description": "FlysEyeRect: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_freelens": {
+   "name": "Sapphire FreeLens",
+   "description": "FreeLens: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_freezeframe": {
+   "name": "Sapphire FreezeFrame",
+   "description": "FreezeFrame: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_getframe": {
+   "name": "Sapphire GetFrame",
+   "description": "GetFrame: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_glare": {
+   "name": "Sapphire Glare",
+   "description": "Glare: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_glintrainbow": {
+   "name": "Sapphire GlintRainbow",
+   "description": "GlintRainbow: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_glowaura": {
+   "name": "Sapphire GlowAura",
+   "description": "GlowAura: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_glowdarks": {
+   "name": "Sapphire GlowDarks",
+   "description": "GlowDarks: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_glowdist": {
+   "name": "Sapphire GlowDist",
+   "description": "GlowDist: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_glownoise": {
+   "name": "Sapphire GlowNoise",
+   "description": "GlowNoise: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_gloworthicon": {
+   "name": "Sapphire GlowOrthicon",
+   "description": "GlowOrthicon: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_glowrainbow": {
+   "name": "Sapphire GlowRainbow",
+   "description": "GlowRainbow: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_glowrings": {
+   "name": "Sapphire GlowRings",
+   "description": "GlowRings: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_gradient": {
+   "name": "Sapphire Gradient",
+   "description": "Gradient: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_gradientmulti": {
+   "name": "Sapphire GradientMulti",
+   "description": "GradientMulti: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_gradientradial": {
+   "name": "Sapphire GradientRadial",
+   "description": "GradientRadial: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_grain": {
+   "name": "Sapphire Grain",
+   "description": "Grain: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_grainremove": {
+   "name": "Sapphire GrainRemove",
+   "description": "GrainRemove: تاری لبه آگاه به سبک یاقوت کبود با کنترل شعاع، جهت و آستانه.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "threshold": {
+     "label": "آستانه"
+    }
+   }
+  },
+  "sapphire_grainstatic": {
+   "name": "Sapphire GrainStatic",
+   "description": "GrainStatic: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_grunge": {
+   "name": "Sapphire Grunge",
+   "description": "Grunge: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_halation": {
+   "name": "Sapphire Halation",
+   "description": "Halation: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_halftone": {
+   "name": "Sapphire HalfTone",
+   "description": "HalfTone: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_halftonecolor": {
+   "name": "Sapphire HalfToneColor",
+   "description": "HalfToneColor: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_halftonerings": {
+   "name": "Sapphire HalfToneRings",
+   "description": "HalfToneRings: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_hotspots": {
+   "name": "Sapphire Hotspots",
+   "description": "Hotspots: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_hyperpull": {
+   "name": "Sapphire HyperPull",
+   "description": "HyperPull: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_hyperpush": {
+   "name": "Sapphire HyperPush",
+   "description": "HyperPush: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_jitterframes": {
+   "name": "Sapphire JitterFrames",
+   "description": "JitterFrames: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_jpegdamage": {
+   "name": "Sapphire JpegDamage",
+   "description": "JpegDamage: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_kaleidodiamonds": {
+   "name": "Sapphire KaleidoDiamonds",
+   "description": "KaleidoDiamonds: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_kaleidooct": {
+   "name": "Sapphire KaleidoOct",
+   "description": "KaleidoOct: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_kaleidopolar": {
+   "name": "Sapphire KaleidoPolar",
+   "description": "KaleidoPolar: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_kaleidoradial": {
+   "name": "Sapphire KaleidoRadial",
+   "description": "KaleidoRadial: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_kaleidosquares": {
+   "name": "Sapphire KaleidoSquares",
+   "description": "KaleidoSquares: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_kaleidotriangles": {
+   "name": "Sapphire KaleidoTriangles",
+   "description": "KaleidoTriangles: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_laserbeam": {
+   "name": "Sapphire LaserBeam",
+   "description": "LaserBeam: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_layer": {
+   "name": "Sapphire Layer",
+   "description": "Layer: یک تنظیم رنگ به سبک یاقوت کبود با رنگ، اشباع، روشنایی و پنج سبک تن.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "hue": {
+     "label": "فام"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_lensflare": {
+   "name": "Sapphire LensFlare",
+   "description": "LensFlare: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_lensflareautotrack": {
+   "name": "Sapphire LensFlareAutoTrack",
+   "description": "LensFlareAutoTrack: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_light3d": {
+   "name": "Sapphire Light3D",
+   "description": "Light3D: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_lightleak": {
+   "name": "Sapphire LightLeak",
+   "description": "LightLeak: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_luna": {
+   "name": "Sapphire Luna",
+   "description": "Luna: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_mathops": {
+   "name": "Sapphire MathOps",
+   "description": "MathOps: یک تنظیم رنگ به سبک یاقوت کبود با رنگ، اشباع، روشنایی و پنج سبک تن.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "hue": {
+     "label": "فام"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_matteops": {
+   "name": "Sapphire MatteOps",
+   "description": "MatteOps: یک تنظیم رنگ به سبک یاقوت کبود با رنگ، اشباع، روشنایی و پنج سبک تن.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "hue": {
+     "label": "فام"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_matteopscomp": {
+   "name": "Sapphire MatteOpsComp",
+   "description": "MatteOpsComp: یک تنظیم رنگ به سبک یاقوت کبود با رنگ، اشباع، روشنایی و پنج سبک تن.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "hue": {
+     "label": "فام"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_median": {
+   "name": "Sapphire Median",
+   "description": "Median: تاری لبه آگاه به سبک یاقوت کبود با کنترل شعاع، جهت و آستانه.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "threshold": {
+     "label": "آستانه"
+    }
+   }
+  },
+  "sapphire_mochawhip": {
+   "name": "Sapphire MochaWhip",
+   "description": "MochaWhip: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_monochrome": {
+   "name": "Sapphire Monochrome",
+   "description": "Monochrome: یک تنظیم رنگ به سبک یاقوت کبود با رنگ، اشباع، روشنایی و پنج سبک تن.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "hue": {
+     "label": "فام"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_mosaic": {
+   "name": "Sapphire Mosaic",
+   "description": "Mosaic: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_motiondetect": {
+   "name": "Sapphire MotionDetect",
+   "description": "MotionDetect: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_multitone": {
+   "name": "Sapphire MultiTone",
+   "description": "MultiTone: یک تنظیم رنگ به سبک یاقوت کبود با رنگ، اشباع، روشنایی و پنج سبک تن.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "hue": {
+     "label": "فام"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_muzzleflash": {
+   "name": "Sapphire MuzzleFlash",
+   "description": "MuzzleFlash: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_nearestcolor": {
+   "name": "Sapphire NearestColor",
+   "description": "NearestColor: یک تنظیم رنگ به سبک یاقوت کبود با رنگ، اشباع، روشنایی و پنج سبک تن.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "hue": {
+     "label": "فام"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_nightsky": {
+   "name": "Sapphire NightSky",
+   "description": "NightSky: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_ociotransform": {
+   "name": "Sapphire OCIOTransform",
+   "description": "OCIOTransform: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_parallaxstrips": {
+   "name": "Sapphire ParallaxStrips",
+   "description": "ParallaxStrips: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_parallaxstripstransition": {
+   "name": "Sapphire ParallaxStripsTransition",
+   "description": "ParallaxStripsTransition: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_pixelmosh": {
+   "name": "Sapphire PixelMosh",
+   "description": "PixelMosh: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_pixelsort": {
+   "name": "Sapphire PixelSort",
+   "description": "PixelSort: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_posterize": {
+   "name": "Sapphire Posterize",
+   "description": "Posterize: یک تنظیم رنگ به سبک یاقوت کبود با رنگ، اشباع، روشنایی و پنج سبک تن.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "hue": {
+     "label": "فام"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_prismlens": {
+   "name": "Sapphire PrismLens",
+   "description": "PrismLens: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_pseudocolor": {
+   "name": "Sapphire PseudoColor",
+   "description": "PseudoColor: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_psykoblobs": {
+   "name": "Sapphire PsykoBlobs",
+   "description": "PsykoBlobs: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_psykostripes": {
+   "name": "Sapphire PsykoStripes",
+   "description": "PsykoStripes: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_quadtone": {
+   "name": "Sapphire QuadTone",
+   "description": "QuadTone: یک تنظیم رنگ به سبک یاقوت کبود با رنگ، اشباع، روشنایی و پنج سبک تن.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "hue": {
+     "label": "فام"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_rackdfcomp": {
+   "name": "Sapphire RackDfComp",
+   "description": "RackDfComp: تاری لبه آگاه به سبک یاقوت کبود با کنترل شعاع، جهت و آستانه.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "threshold": {
+     "label": "آستانه"
+    }
+   }
+  },
+  "sapphire_randomedits": {
+   "name": "Sapphire RandomEdits",
+   "description": "RandomEdits: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_repairframes": {
+   "name": "Sapphire RepairFrames",
+   "description": "RepairFrames: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_retime": {
+   "name": "Sapphire Retime",
+   "description": "Retime: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_reverseclip": {
+   "name": "Sapphire ReverseClip",
+   "description": "ReverseClip: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_reverseedits": {
+   "name": "Sapphire ReverseEdits",
+   "description": "ReverseEdits: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_romantile": {
+   "name": "Sapphire RomanTile",
+   "description": "RomanTile: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_scanlinesmono": {
+   "name": "Sapphire ScanLinesMono",
+   "description": "ScanLinesMono: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_shake": {
+   "name": "Sapphire Shake",
+   "description": "Shake: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_shape": {
+   "name": "Sapphire Shape",
+   "description": "Shape: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_showbadcolors": {
+   "name": "Sapphire ShowBadColors",
+   "description": "ShowBadColors: یک تنظیم رنگ به سبک یاقوت کبود با رنگ، اشباع، روشنایی و پنج سبک تن.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "hue": {
+     "label": "فام"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_sketch": {
+   "name": "Sapphire Sketch",
+   "description": "Sketch: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_softfocus": {
+   "name": "Sapphire SoftFocus",
+   "description": "SoftFocus: تاری لبه آگاه به سبک یاقوت کبود با کنترل شعاع، جهت و آستانه.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "threshold": {
+     "label": "آستانه"
+    }
+   }
+  },
+  "sapphire_solarize": {
+   "name": "Sapphire Solarize",
+   "description": "Solarize: یک تنظیم رنگ به سبک یاقوت کبود با رنگ، اشباع، روشنایی و پنج سبک تن.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "hue": {
+     "label": "فام"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_sparkles": {
+   "name": "Sapphire Sparkles",
+   "description": "Sparkles: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_sparklescolor": {
+   "name": "Sapphire SparklesColor",
+   "description": "SparklesColor: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_streaks": {
+   "name": "Sapphire Streaks",
+   "description": "Streaks: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_stretchframeedges": {
+   "name": "Sapphire StretchFrameEdges",
+   "description": "StretchFrameEdges: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_stripslide": {
+   "name": "Sapphire StripSlide",
+   "description": "StripSlide: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_stripslidetransition": {
+   "name": "Sapphire StripSlideTransition",
+   "description": "StripSlideTransition: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_swish3d": {
+   "name": "Sapphire Swish3D",
+   "description": "Swish3D: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_swishpan": {
+   "name": "Sapphire SwishPan",
+   "description": "SwishPan: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_texturecells": {
+   "name": "Sapphire TextureCells",
+   "description": "TextureCells: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_texturechromaspiral": {
+   "name": "Sapphire TextureChromaSpiral",
+   "description": "TextureChromaSpiral: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_textureflux": {
+   "name": "Sapphire TextureFlux",
+   "description": "TextureFlux: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_texturefolded": {
+   "name": "Sapphire TextureFolded",
+   "description": "TextureFolded: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_textureloops": {
+   "name": "Sapphire TextureLoops",
+   "description": "TextureLoops: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_texturemicro": {
+   "name": "Sapphire TextureMicro",
+   "description": "TextureMicro: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_texturemoire": {
+   "name": "Sapphire TextureMoire",
+   "description": "TextureMoire: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_textureneurons": {
+   "name": "Sapphire TextureNeurons",
+   "description": "TextureNeurons: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_texturenoiseemboss": {
+   "name": "Sapphire TextureNoiseEmboss",
+   "description": "TextureNoiseEmboss: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_texturenoisepaint": {
+   "name": "Sapphire TextureNoisePaint",
+   "description": "TextureNoisePaint: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_textureplasma": {
+   "name": "Sapphire TexturePlasma",
+   "description": "TexturePlasma: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_textureridges": {
+   "name": "Sapphire TextureRidges",
+   "description": "TextureRidges: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_texturespots": {
+   "name": "Sapphire TextureSpots",
+   "description": "TextureSpots: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_texturetiles": {
+   "name": "Sapphire TextureTiles",
+   "description": "TextureTiles: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_textureweave": {
+   "name": "Sapphire TextureWeave",
+   "description": "TextureWeave: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_threshold": {
+   "name": "Sapphire Threshold",
+   "description": "Threshold: یک تنظیم رنگ به سبک یاقوت کبود با رنگ، اشباع، روشنایی و پنج سبک تن.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "hue": {
+     "label": "فام"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_tilescramble": {
+   "name": "Sapphire TileScramble",
+   "description": "TileScramble: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_timeaverage": {
+   "name": "Sapphire TimeAverage",
+   "description": "TimeAverage: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_timedisplace": {
+   "name": "Sapphire TimeDisplace",
+   "description": "TimeDisplace: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_timeslice": {
+   "name": "Sapphire TimeSlice",
+   "description": "TimeSlice: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_timewarprgb": {
+   "name": "Sapphire TimeWarpRGB",
+   "description": "TimeWarpRGB: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_tint": {
+   "name": "Sapphire Tint",
+   "description": "Tint: یک تنظیم رنگ به سبک یاقوت کبود با رنگ، اشباع، روشنایی و پنج سبک تن.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "hue": {
+     "label": "فام"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_trails": {
+   "name": "Sapphire Trails",
+   "description": "Trails: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_trailsdiffuse": {
+   "name": "Sapphire TrailsDiffuse",
+   "description": "TrailsDiffuse: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_transition": {
+   "name": "Sapphire Transition",
+   "description": "Transition: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_tvchannelchange": {
+   "name": "Sapphire TVChannelChange",
+   "description": "TVChannelChange: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_tvdamage": {
+   "name": "Sapphire TVDamage",
+   "description": "TVDamage: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_ultraglow": {
+   "name": "Sapphire UltraGlow",
+   "description": "UltraGlow: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
+    }
+   }
+  },
+  "sapphire_ultragrain": {
+   "name": "Sapphire UltraGrain",
+   "description": "UltraGrain: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_ultrazap": {
+   "name": "Sapphire UltraZap",
+   "description": "UltraZap: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_vhsdamage": {
+   "name": "Sapphire VHSDamage",
+   "description": "VHSDamage: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_vintagecolor2strip": {
+   "name": "Sapphire VintageColor2Strip",
+   "description": "VintageColor2Strip: یک تنظیم رنگ به سبک یاقوت کبود با رنگ، اشباع، روشنایی و پنج سبک تن.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "hue": {
+     "label": "فام"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_vintagecolor3strip": {
+   "name": "Sapphire VintageColor3Strip",
+   "description": "VintageColor3Strip: یک تنظیم رنگ به سبک یاقوت کبود با رنگ، اشباع، روشنایی و پنج سبک تن.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "hue": {
+     "label": "فام"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_warpbubble": {
+   "name": "Sapphire WarpBubble",
+   "description": "WarpBubble: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_warpbubble2": {
+   "name": "Sapphire WarpBubble2",
+   "description": "WarpBubble2: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_warpcornerpin": {
+   "name": "Sapphire WarpCornerPin",
+   "description": "WarpCornerPin: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_warpdrops": {
+   "name": "Sapphire WarpDrops",
+   "description": "WarpDrops: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_warpfisheye": {
+   "name": "Sapphire WarpFishEye",
+   "description": "WarpFishEye: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_warpmagnify": {
+   "name": "Sapphire WarpMagnify",
+   "description": "WarpMagnify: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_warpperspective": {
+   "name": "Sapphire WarpPerspective",
+   "description": "WarpPerspective: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_warppuddle": {
+   "name": "Sapphire WarpPuddle",
+   "description": "WarpPuddle: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_warppuff": {
+   "name": "Sapphire WarpPuff",
+   "description": "WarpPuff: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_warprepeat": {
+   "name": "Sapphire WarpRepeat",
+   "description": "WarpRepeat: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_warptransform": {
+   "name": "Sapphire WarpTransform",
+   "description": "WarpTransform: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_warpwaves": {
+   "name": "Sapphire WarpWaves",
+   "description": "WarpWaves: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_warpwaves2": {
+   "name": "Sapphire WarpWaves2",
+   "description": "WarpWaves2: پیچ و تاب به سبک یاقوت کبود در اطراف نقطه مرکزی، با سبک‌های ریپل، چرخش، موج و شعاعی.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_whiplash": {
+   "name": "Sapphire WhipLash",
+   "description": "WhipLash: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipeblobs": {
+   "name": "Sapphire WipeBlobs",
+   "description": "WipeBlobs: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipebubble": {
+   "name": "Sapphire WipeBubble",
+   "description": "WipeBubble: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipecells": {
+   "name": "Sapphire WipeCells",
+   "description": "WipeCells: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipechecker": {
+   "name": "Sapphire WipeChecker",
+   "description": "WipeChecker: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipecircle": {
+   "name": "Sapphire WipeCircle",
+   "description": "WipeCircle: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipeclock": {
+   "name": "Sapphire WipeClock",
+   "description": "WipeClock: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipeclouds": {
+   "name": "Sapphire WipeClouds",
+   "description": "WipeClouds: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipediffuse": {
+   "name": "Sapphire WipeDiffuse",
+   "description": "WipeDiffuse: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipedots": {
+   "name": "Sapphire WipeDots",
+   "description": "WipeDots: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipedoublewedge": {
+   "name": "Sapphire WipeDoubleWedge",
+   "description": "WipeDoubleWedge: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipeflux": {
+   "name": "Sapphire WipeFlux",
+   "description": "WipeFlux: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipefourwedges": {
+   "name": "Sapphire WipeFourWedges",
+   "description": "WipeFourWedges: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipeline": {
+   "name": "Sapphire WipeLine",
+   "description": "WipeLine: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipemoire": {
+   "name": "Sapphire WipeMoire",
+   "description": "WipeMoire: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipepixelate": {
+   "name": "Sapphire WipePixelate",
+   "description": "WipePixelate: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipeplasma": {
+   "name": "Sapphire WipePlasma",
+   "description": "WipePlasma: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipepointalize": {
+   "name": "Sapphire WipePointalize",
+   "description": "WipePointalize: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wiperectangle": {
+   "name": "Sapphire WipeRectangle",
+   "description": "WipeRectangle: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wiperings": {
+   "name": "Sapphire WipeRings",
+   "description": "WipeRings: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipestar": {
+   "name": "Sapphire WipeStar",
+   "description": "WipeStar: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipestripes": {
+   "name": "Sapphire WipeStripes",
+   "description": "WipeStripes: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipetiles": {
+   "name": "Sapphire WipeTiles",
+   "description": "WipeTiles: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipeweave": {
+   "name": "Sapphire WipeWeave",
+   "description": "WipeWeave: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_wipewedge": {
+   "name": "Sapphire WipeWedge",
+   "description": "WipeWedge: انتقالی به سبک یاقوت کبود در برابر لایه زیر، با پنج الگوی پاک کردن، شعاعی و نویز.",
+   "params": {
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "color": {
+     "label": "رنگ"
+    }
+   }
+  },
+  "sapphire_zapfrom": {
+   "name": "Sapphire ZapFrom",
+   "description": "ZapFrom: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_zapto": {
+   "name": "Sapphire ZapTo",
+   "description": "ZapTo: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_zcomp": {
+   "name": "Sapphire ZComp",
+   "description": "ZComp: یک پاس آسیب به سبک یاقوت کبود با دانه ها، خراش ها، خطوط اسکن، بلوک ها و سبک های گرد و غبار.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "scale": {
+     "label": "اندازه"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "color": {
+     "label": "رنگ"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_zconvolve": {
+   "name": "Sapphire ZConvolve",
+   "description": "ZConvolve: تاری لبه آگاه به سبک یاقوت کبود با کنترل شعاع، جهت و آستانه.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "threshold": {
+     "label": "آستانه"
+    }
+   }
+  },
+  "sapphire_zdefocus": {
+   "name": "Sapphire ZDefocus",
+   "description": "ZDefocus: تاری لبه آگاه به سبک یاقوت کبود با کنترل شعاع، جهت و آستانه.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "threshold": {
+     "label": "آستانه"
+    }
+   }
+  },
+  "sapphire_zebrafy": {
+   "name": "Sapphire Zebrafy",
+   "description": "Zebrafy: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_zebrafycolor": {
+   "name": "Sapphire ZebrafyColor",
+   "description": "ZebrafyColor: یک تنظیم رنگ به سبک یاقوت کبود با رنگ، اشباع، روشنایی و پنج سبک تن.",
+   "params": {
+    "amount": {
+     "label": "مبلغ"
+    },
+    "hue": {
+     "label": "فام"
+    },
+    "saturation": {
+     "label": "اشباع"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_zfogexponential": {
+   "name": "Sapphire ZFogExponential",
+   "description": "ZFogExponential: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_zfoglinear": {
+   "name": "Sapphire ZFogLinear",
+   "description": "ZFogLinear: یک بافت رویه ای به سبک یاقوت کبود با مقیاس، سرعت، پوشش و شش سبک نویز و الگو.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "speed": {
+     "label": "سرعت"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "color1": {
+     "label": "رنگ 1"
+    },
+    "color2": {
+     "label": "رنگ 2"
+    },
+    "style": {
+     "label": "سبک"
+    }
+   }
+  },
+  "sapphire_zglow": {
+   "name": "Sapphire ZGlow",
+   "description": "ZGlow: یک پاس نور به سبک یاقوت کبود با آستانه، شعاع، رنگ و چندین سبک حلقه، نویز و رنگین کمان.",
+   "params": {
+    "color": {
+     "label": "رنگ"
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "style": {
+     "label": "سبک"
+    },
+    "amount": {
+     "label": "مبلغ"
     }
    }
   }

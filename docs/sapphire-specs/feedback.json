@@ -1,0 +1,243 @@
+{
+  "name": "Feedback",
+  "url": "https://borisfx.com/documentation/sapphire/ae/feedback/",
+  "params": [
+    {
+      "name": "Max Steps",
+      "type": "integer",
+      "range": "2 or greater",
+      "default": 15,
+      "description": "Adjusts the number of feedback cycles that are rendered."
+    },
+    {
+      "name": "Prev Brightness",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 0.8,
+      "description": "For each frame, the previous output is scaled by this amount before being combined with the new input frame. Below 1.0 previous frames fade out over time, 1.0 causes no fading, above 1.0 makes previous frames brighter over time."
+    },
+    {
+      "name": "Prev Color",
+      "type": "RGB color",
+      "default": [1.0, 1.0, 1.0],
+      "description": "For each frame, the previous output is scaled by this color before being combined with the new input frame; similar to Prev Brightness but affects the colors of the previous frames."
+    },
+    {
+      "name": "Prev Hue Shift",
+      "type": "float",
+      "range": "any",
+      "default": 0.0,
+      "description": "Shifts the hue of the previous frames' colors, for each new frame."
+    },
+    {
+      "name": "Combine New",
+      "type": "popup menu",
+      "default": "Ave",
+      "modes": ["Ave", "Max", "Screen", "Add", "Over", "Under", "Min"],
+      "description": "Method for combining previous frames with the current frame. Ave: weighted average (scaled by Fade and 1.0-Fade, so Fade must be less than 1.0); Max: maximum, making bright trails; Screen: blend that accumulates color and brightens non-black regions each frame; Add: sums colors and brightens each frame; Over: composites the current frame over the previous using premultiplied alpha (luminance if no alpha); Under: composites the current frame under the previous; Min: minimum, often fading quickly to black."
+    },
+    {
+      "name": "New Color",
+      "type": "RGB color",
+      "default": [1.0, 1.0, 1.0],
+      "description": "Scales the color of the current frame. Set to the complement of Prev Color to offset overly colored trails."
+    },
+    {
+      "name": "New Opacity",
+      "type": "float",
+      "range": "0 to 10",
+      "default": 1.0,
+      "description": "Scales the opacity and brightness of the current frame."
+    },
+    {
+      "name": "Blur Amount",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 0.0,
+      "description": "The previous frames are blurred by this amount for each new frame. No effect unless positive."
+    },
+    {
+      "name": "Diffuse Amount",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 0.0,
+      "description": "The previous frames are passed through a pixel-diffusion process of this magnitude, for each new frame. No effect unless positive."
+    },
+    {
+      "name": "Amount Rel",
+      "type": "X & Y",
+      "range": "0 or greater",
+      "default": [1.0, 1.0],
+      "description": "The relative amounts of horizontal and vertical blurring and/or diffusing. No effect unless Blur Amount or Diffuse Amount is positive."
+    },
+    {
+      "name": "Center",
+      "type": "X & Y",
+      "range": "any",
+      "default": [0.0, 0.0],
+      "description": "The center position for rotation and scaling, in screen coordinates relative to the center of the frame. Adjustable with the Center Widget."
+    },
+    {
+      "name": "Z Dist",
+      "type": "float",
+      "range": "0.001 to 10",
+      "default": 0.95,
+      "description": "For each new frame, the 'distance' of the previous frames is scaled by this amount. Values greater than 1.0 zoom out (previous frames smaller), values less than 1.0 zoom in (previous frames larger). Adjustable with the Transform Widget."
+    },
+    {
+      "name": "Rotate",
+      "type": "float",
+      "range": "any",
+      "default": 3.0,
+      "description": "For each new frame, the amount of rotation in degrees applied to the previous frames. Adjustable with the Transform Widget."
+    },
+    {
+      "name": "Shift",
+      "type": "X & Y",
+      "range": "any",
+      "default": [0.0, 0.0],
+      "description": "Shifts the previous frames by this amount for each new frame. If non-zero the Center location is less meaningful. Adjustable with the Transform Widget."
+    },
+    {
+      "name": "Wrap",
+      "type": "X & Y popup menu",
+      "default": ["No", "No"],
+      "modes": ["No", "Tile", "Reflect"],
+      "description": "Determines the method for accessing outside the borders of the source image. No: black beyond the borders. Tile: repeats a copy of the image. Reflect: repeats a mirrored copy; edges are often less visible with this method."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup menu",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency. All Opaque: faster when the input is fully opaque (alpha=1). Normal: process opacity normally. As Premult: process as if already premultiplied; slightly faster but results are premultiplied."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup menu",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask. Luma: the luminance of the RGB channels is used. Alpha: only the Alpha channel is used."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 0.05,
+      "description": "Blurs the Mask input by this amount before using, providing a smoother transition between the matted and unmatted areas."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If on, inverts the Mask input so the effect is applied to areas where the Mask is black instead of white."
+    },
+    {
+      "name": "Show Center",
+      "type": "checkbox",
+      "default": "on",
+      "description": "Turns the on-screen Center widget on or off (AE and Premiere only)."
+    },
+    {
+      "name": "Show Transform",
+      "type": "checkbox",
+      "default": "on",
+      "description": "Turns the on-screen widget for Z Dist and Rotate on or off (AE and Premiere only)."
+    },
+    {
+      "name": "Show Shift",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Turns the on-screen widget for Center/Shift adjustment on or off (AE and Premiere only)."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "push-button / float",
+      "range": "0 or greater",
+      "default": 0,
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 0.0,
+      "description": "Blurs the Mocha Mask by this amount before using; softens edges or quantization artifacts and smooths time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "range": "0 to 1",
+      "default": 1.0,
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "range": "0 to 2",
+      "default": 1.0,
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "range": "0 to 2",
+      "default": 1.0,
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "range": "0 to 2",
+      "default": 1.0,
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "X & Y",
+      "range": "any",
+      "default": [0.0, 0.0],
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "range": "-100 to 100",
+      "default": 0.0,
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup menu",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup menu",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied. Union: uses the area covered by both masks together. Intersect: uses the area that overlaps. Mocha Only: ignores the Input Mask."
+    }
+  ],
+  "algorithm": "A temporal feedback loop over consecutive frames. For every new frame the stored previous output is transformed about Center: scaled by Z Dist (1/Z style distance change), rotated by Rotate degrees, shifted by Shift, and sampled outside the frame according to Wrap. It is optionally blurred by Blur Amount and passed through pixel diffusion by Diffuse Amount, with Amount Rel setting the horizontal/vertical balance, then scaled in brightness by Prev Brightness, tinted by Prev Color and hue-rotated by Prev Hue Shift. The current frame, scaled by New Color and New Opacity, is combined with that history using the Combine New operator (Ave weighted average, Max, Screen, Add, Over, Under, Min), and the result becomes the history for the next frame. Max Steps limits how many feedback cycles are rendered; the history resets whenever a non-consecutive frame is processed (first frame, re-render, or frame jump), so the clip must be processed in sequence."
+}

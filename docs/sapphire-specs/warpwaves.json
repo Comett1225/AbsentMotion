@@ -1,0 +1,222 @@
+{
+  "name": "WarpWaves",
+  "url": "https://borisfx.com/documentation/sapphire/ae/warpwaves/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Opens the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Opens the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Opens the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before use; softens edges or quantization artifacts and smooths time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Strength of the Mocha mask; lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "bool",
+      "default": false,
+      "description": "Inverts the black and white of the Mocha Mask before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask; 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "vec2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before use."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "enum",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Fast adjusts Dilate Mocha quickly; High gives a better looking mask shape."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "bool",
+      "default": false,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "bool",
+      "default": false,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "enum",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "How to combine the Mocha Mask and the Input Mask when both are supplied. Union uses the area covered by both masks together; Intersect uses the area that overlaps; Mocha Only ignores the Input Mask."
+    },
+    {
+      "name": "Amplitude",
+      "type": "float",
+      "default": 0.1,
+      "range": "any",
+      "description": "Scales the amount of warping distortion. Increase for more severe distortion."
+    },
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 8,
+      "range": "0.1 or greater",
+      "description": "The frequency of the waves. Increase for more waves, decrease for fewer."
+    },
+    {
+      "name": "Angle",
+      "type": "float",
+      "default": 45,
+      "range": "any",
+      "description": "Rotation angle of the wave pattern in degrees. At 0 the waves move to the right and are aligned vertically."
+    },
+    {
+      "name": "Displace Angle",
+      "type": "float",
+      "default": 90,
+      "range": "any",
+      "description": "Warping direction in degrees relative to the angle of the waves. 0 gives compression-expansion waves; 90 gives side-to-side waves."
+    },
+    {
+      "name": "Phase Start",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Phase shift of the waves; translates the wave pattern in the direction of Angle by this amount. Animate it to move the waves."
+    },
+    {
+      "name": "Phase Speed",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Phase speed of the waves; when non-zero the wave pattern automatically travels at this rate."
+    },
+    {
+      "name": "Z Dist",
+      "type": "float",
+      "default": 1,
+      "range": "0.001 or greater",
+      "description": "Scales the 'distance' of the image. Values greater than 1.0 move it farther away and make it smaller; values less than 1.0 move it closer and enlarge it. Zooming in slightly can hide edge artifacts."
+    },
+    {
+      "name": "Wrap",
+      "type": "vec2_enum",
+      "default": ["Reflect", "Reflect"],
+      "modes": ["No", "Tile", "Reflect"],
+      "description": "Method for accessing outside the source borders. No gives black beyond the borders; Tile repeats a copy of the image; Reflect repeats a mirrored copy (edges are often less visible)."
+    },
+    {
+      "name": "Filter",
+      "type": "bool",
+      "default": true,
+      "description": "Adaptively filters the image when it is resampled, giving better quality where parts of the image are warped smaller."
+    },
+    {
+      "name": "Blur Matte",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input before use; smooths the transition between matted and unmatted areas. No effect without a Matte input."
+    },
+    {
+      "name": "Invert Matte",
+      "type": "bool",
+      "default": false,
+      "description": "Inverts the Matte input so the effect is applied where the Matte is black. No effect without a Matte input."
+    },
+    {
+      "name": "Matte Use",
+      "type": "enum",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "How the Matte input channels are used to make a monochrome matte."
+    },
+    {
+      "name": "Opacity",
+      "type": "enum",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Method used for dealing with opacity/transparency."
+    },
+    {
+      "name": "Crop Top",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Top edge of the rectangular input subsection to process."
+    },
+    {
+      "name": "Crop Bottom",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Bottom edge of the rectangular input subsection to process."
+    },
+    {
+      "name": "Crop Left",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Left edge of the rectangular input subsection to process."
+    },
+    {
+      "name": "Crop Right",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Right edge of the rectangular input subsection to process."
+    }
+  ],
+  "algorithm": "Warps the source with a single sinusoidal displacement field. The wave pattern is rotated to Angle, and the phase is Phase Start plus Phase Speed times time, so the pattern translates along the Angle direction over time. The displacement direction is Angle plus Displace Angle (perpendicular in the default case), and the signed displacement is Amplitude times sin(Frequency times the projected coordinate plus phase). The result is an inverse-mapped resample of the source at the displaced coordinates, after optional Z Dist zoom, with samples outside the frame handled by the per-axis Wrap mode and adaptive Filter. Warping amplitude is scaled per pixel by the optional Matte (after Blur Matte, Invert Matte and Matte Use), optionally limited by the Mocha mask, and alpha is processed per the Opacity mode; Crop Top/Bottom/Left/Right restrict the processed input rectangle."
+}

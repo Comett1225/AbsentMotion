@@ -1,0 +1,146 @@
+{
+  "name": "JitterFrames",
+  "url": "https://borisfx.com/documentation/sapphire/ae/jitterframes/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "button",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using; softens mask edges or quantization artifacts and smooths time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Inverts the black and white of the Mocha Mask before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask; 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Fast adjusts quickly in the default mode; High looks better for mask shape."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": false,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied."
+    },
+    {
+      "name": "Edit Frame Length",
+      "type": "integer",
+      "default": 1,
+      "range": "1 or greater",
+      "description": "If greater than 1, groups of frames of this size are jittered together instead of individually."
+    },
+    {
+      "name": "Jitter Frame Dist",
+      "type": "float",
+      "default": 10,
+      "range": "0 or greater",
+      "description": "The magnitude of jittering."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.123,
+      "range": "0 or greater",
+      "description": "Initializes the random number generator; different seeds give different results and the same value gives a repeatable result."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input by this amount before using; provides a smoother transition between matted and unmatted areas. No effect unless the Matte input is provided."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": false,
+      "description": "Inverts the Matte input so the effect is applied to black instead of white areas. No effect unless the Matte input is provided."
+    }
+  ],
+  "algorithm": "Temporal frame shuffling: for each output frame the effect reads a random source frame within plus or minus Jitter Frame Dist frames of the current time, producing a stuttering, jittered look. The random choice is generated from Seed so the pattern is repeatable, and Edit Frame Length greater than 1 groups frames so blocks of that size are jittered together. The result is composited over the Source through the Mask/Mocha mask (Luma or Alpha, blurred and optionally inverted), with the Mocha controls adjusting the mask before use."
+}

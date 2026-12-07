@@ -1,0 +1,208 @@
+{
+  "name": "WipeRectangle",
+  "url": "https://borisfx.com/documentation/sapphire/ae/wiperectangle/",
+  "params": [
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Wipe Off to Bg",
+      "modes": [
+        "Wipe Off to Bg",
+        "Wipe On from Bg"
+      ],
+      "description": "Selects the direction of the transition: Wipe Off to Bg transitions from the current layer to the Background, Wipe On from Bg transitions from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup YES-NO",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If off, the transition is performed manually by animating Wipe Percent."
+    },
+    {
+      "name": "Wipe Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Transition ratio between the From and To inputs, normally animated from 0 to 100 to perform a complete transition. Auto Trans must be disabled for this parameter to be used. The curve controlling it can be adjusted for more detailed control over the timing of the wipe."
+    },
+    {
+      "name": "Wipe Direction",
+      "type": "popup",
+      "default": "Rect In",
+      "modes": [
+        "Rect In",
+        "Rect Out"
+      ],
+      "description": "The direction of the rectangle wipe: Rect In has the rectangle contain the first image and shrink inwards; Rect Out has the rectangle contain the second image and grow outwards."
+    },
+    {
+      "name": "Edge Softness",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "The width of the transition edges. Larger values cause softer, less visible edges in the wipe pattern."
+    },
+    {
+      "name": "Angle",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The rotation angle of the rectangle in degrees."
+    },
+    {
+      "name": "Rel Width",
+      "type": "float",
+      "default": 1.25,
+      "range": "0.02 or greater",
+      "description": "The relative width of the rectangle. Increase to make wider, decrease to make thinner."
+    },
+    {
+      "name": "Center",
+      "type": "vec2",
+      "default": [
+        0,
+        0
+      ],
+      "range": "any",
+      "description": "The location of the rectangle center in screen coordinates relative to the center of the frame. Can be set by enabling and moving the Center Widget. Moving the rectangle center can also cause the rectangle size to change so that the current Wipe Percent remains correct."
+    },
+    {
+      "name": "Border Width",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "If positive, a colored border is drawn at the wipe transition edges using the border color, opacity, softness, and shift parameters below."
+    },
+    {
+      "name": "Border Color",
+      "type": "color",
+      "default": [
+        0.75,
+        0,
+        0
+      ],
+      "description": "The color of the border. Has no effect unless Border Width is positive."
+    },
+    {
+      "name": "Border Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "The opacity of the border. Decrease to make the border transparent and allow the image under it to show through. Has no effect unless Border Width is positive."
+    },
+    {
+      "name": "Border Softness",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "The softness of the border edges. Has no effect unless Border Width is positive."
+    },
+    {
+      "name": "Border Shift",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Shifts the border ahead of or behind the transition edge. Has no effect unless Border Width is positive."
+    },
+    {
+      "name": "Border Glow",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Adds a glow along the border of the wipe. The value determines the brightness of the glow."
+    },
+    {
+      "name": "Glow Width",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 or greater",
+      "description": "The width of the glowing border."
+    },
+    {
+      "name": "Width Red",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the red glow width. If the red, green, and blue widths are all equal the glow matches Glow Color; otherwise it has a fringe of varying color."
+    },
+    {
+      "name": "Width Green",
+      "type": "float",
+      "default": 1.2,
+      "range": "0 or greater",
+      "description": "Scales the green glow width."
+    },
+    {
+      "name": "Width Blue",
+      "type": "float",
+      "default": 1.4,
+      "range": "0 or greater",
+      "description": "Scales the blue glow width."
+    },
+    {
+      "name": "Glow Color",
+      "type": "color",
+      "default": [
+        1,
+        1,
+        1
+      ],
+      "description": "The color of the glowing border."
+    },
+    {
+      "name": "Noise Amp",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "The amount of noise to add to the glowing border."
+    },
+    {
+      "name": "Noise Freq",
+      "type": "float",
+      "default": 16,
+      "range": "0.1 to 20",
+      "description": "The spatial frequency of the noise."
+    },
+    {
+      "name": "Noise Speed",
+      "type": "float",
+      "default": 2,
+      "range": "any",
+      "description": "The speed with which the noise changes or boils over time."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Determines the method used for dealing with opacity/transparency: All Opaque renders slightly faster when the input is fully opaque; Normal processes opacity normally; As Premult processes as if the image is already premultiplied (faster, but results are also premultiplied and sometimes less correct)."
+    },
+    {
+      "name": "Show Angle",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Turns on or off the screen user interface for adjusting the Angle parameter. This parameter only appears on AE and Premiere, where on-screen widgets are supported."
+    },
+    {
+      "name": "Show Center",
+      "type": "checkbox",
+      "default": "on",
+      "description": "Turns on or off the screen user interface for adjusting the Center parameter. This parameter only appears on AE and Premiere, where on-screen widgets are supported."
+    },
+    {
+      "name": "Show Glow Width",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Turns on or off the screen user interface for adjusting the Glow Width parameter. This parameter only appears on AE and Premiere, where on-screen widgets are supported."
+    }
+  ],
+  "algorithm": "A wipe transition based on a rotated rectangle centered at Center. Wipe Percent is mapped to the rectangle's size; with Wipe Direction set to Rect In the rectangle encloses the first image and shrinks inward, revealing the incoming clip outside it, while Rect Out has the rectangle enclose the second image and grow outward. Rel Width scales the rectangle's width relative to the frame, Angle rotates it, and Edge Softness widens and softens the transition boundary. Translating the center re-solves the size so the wipe progress implied by Wipe Percent stays consistent. Optionally a border of Border Width is drawn along the leading edge, colored by Border Color, blended at Border Opacity, softened by Border Softness, and offset from the edge by Border Shift. Border Glow adds a glow whose brightness, width and per-channel color fringe are controlled by Glow Width, Width Red/Green/Blue and Glow Color, with animated procedural noise from Noise Amp, Noise Freq and Noise Speed. The two clips are combined according to the Opacity mode."
+}

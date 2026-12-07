@@ -24,7 +24,10 @@
   "aetone": "Цвет и тон",
   "aetime": "Время и движение",
   "aenoise": "Генерация и шум",
-  "aekey": "Матт/Маска/Ключ"
+  "aekey": "Матт/Маска/Ключ",
+  "sapphire": "Sapphire",
+  "aftereffects": "After Effects",
+  "cycore": "CyCoreFX HD"
  },
  "effects": {
   "advancedchromakey": {
@@ -12172,6 +12175,5619 @@
     },
     "freeze": {
      "label": "Время заморозки"
+    }
+   }
+  },
+  "sapphire_advanceddefocus": {
+   "name": "Sapphire AdvancedDefocus",
+   "description": "AdvancedDefocus: Размытие по краям в стиле Sapphire с контролем радиуса, направления и порога.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "threshold": {
+     "label": "Порог"
+    }
+   }
+  },
+  "sapphire_aurora": {
+   "name": "Sapphire Aurora",
+   "description": "Aurora: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_autopaint": {
+   "name": "Sapphire AutoPaint",
+   "description": "AutoPaint: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_bandpass": {
+   "name": "Sapphire BandPass",
+   "description": "BandPass: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_beauty": {
+   "name": "Sapphire Beauty",
+   "description": "Beauty: Размытие по краям в стиле Sapphire с контролем радиуса, направления и порога.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "threshold": {
+     "label": "Порог"
+    }
+   }
+  },
+  "sapphire_blurchannels": {
+   "name": "Sapphire BlurChannels",
+   "description": "BlurChannels: Размытие по краям в стиле Sapphire с контролем радиуса, направления и порога.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "threshold": {
+     "label": "Порог"
+    }
+   }
+  },
+  "sapphire_blurchroma": {
+   "name": "Sapphire BlurChroma",
+   "description": "BlurChroma: Размытие по краям в стиле Sapphire с контролем радиуса, направления и порога.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "threshold": {
+     "label": "Порог"
+    }
+   }
+  },
+  "sapphire_blurmocurves": {
+   "name": "Sapphire BlurMoCurves",
+   "description": "BlurMoCurves: Размытие по краям в стиле Sapphire с контролем радиуса, направления и порога.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "threshold": {
+     "label": "Порог"
+    }
+   }
+  },
+  "sapphire_blurmotion": {
+   "name": "Sapphire BlurMotion",
+   "description": "BlurMotion: Размытие по краям в стиле Sapphire с контролем радиуса, направления и порога.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "threshold": {
+     "label": "Порог"
+    }
+   }
+  },
+  "sapphire_bokehlights": {
+   "name": "Sapphire BokehLights",
+   "description": "BokehLights: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_brushchalk": {
+   "name": "Sapphire BrushChalk",
+   "description": "BrushChalk: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_brushoil": {
+   "name": "Sapphire BrushOil",
+   "description": "BrushOil: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_cardflip": {
+   "name": "Sapphire CardFlip",
+   "description": "CardFlip: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_cartoonpaint": {
+   "name": "Sapphire CartoonPaint",
+   "description": "CartoonPaint: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_caustics": {
+   "name": "Sapphire Caustics",
+   "description": "Caustics: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_channelswitcher": {
+   "name": "Sapphire ChannelSwitcher",
+   "description": "ChannelSwitcher: Регулировка цвета в стиле сапфира с оттенками, насыщенностью, яркостью и пятью тональными стилями.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "hue": {
+     "label": "Оттенок"
+    },
+    "saturation": {
+     "label": "Насыщенность"
+    },
+    "brightness": {
+     "label": "Яркость"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_clampchroma": {
+   "name": "Sapphire ClampChroma",
+   "description": "ClampChroma: Регулировка цвета в стиле сапфира с оттенками, насыщенностью, яркостью и пятью тональными стилями.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "hue": {
+     "label": "Оттенок"
+    },
+    "saturation": {
+     "label": "Насыщенность"
+    },
+    "brightness": {
+     "label": "Яркость"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_cloudscolorsmooth": {
+   "name": "Sapphire CloudsColorSmooth",
+   "description": "CloudsColorSmooth: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_cloudsmultcolor": {
+   "name": "Sapphire CloudsMultColor",
+   "description": "CloudsMultColor: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_cloudsperspective": {
+   "name": "Sapphire CloudsPerspective",
+   "description": "CloudsPerspective: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_cloudspsyko": {
+   "name": "Sapphire CloudsPsyko",
+   "description": "CloudsPsyko: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_cloudsvortex": {
+   "name": "Sapphire CloudsVortex",
+   "description": "CloudsVortex: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_colorfuse": {
+   "name": "Sapphire ColorFuse",
+   "description": "ColorFuse: Регулировка цвета в стиле сапфира с оттенками, насыщенностью, яркостью и пятью тональными стилями.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "hue": {
+     "label": "Оттенок"
+    },
+    "saturation": {
+     "label": "Насыщенность"
+    },
+    "brightness": {
+     "label": "Яркость"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_convolve": {
+   "name": "Sapphire Convolve",
+   "description": "Convolve: Размытие по краям в стиле Sapphire с контролем радиуса, направления и порога.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "threshold": {
+     "label": "Порог"
+    }
+   }
+  },
+  "sapphire_convolvecomp": {
+   "name": "Sapphire ConvolveComp",
+   "description": "ConvolveComp: Размытие по краям в стиле Sapphire с контролем радиуса, направления и порога.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "threshold": {
+     "label": "Порог"
+    }
+   }
+  },
+  "sapphire_crosshatch": {
+   "name": "Sapphire Crosshatch",
+   "description": "Crosshatch: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_cuttodissolve": {
+   "name": "Sapphire CutToDissolve",
+   "description": "CutToDissolve: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_defocusprism": {
+   "name": "Sapphire DefocusPrism",
+   "description": "DefocusPrism: Размытие по краям в стиле Sapphire с контролем радиуса, направления и порога.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "threshold": {
+     "label": "Порог"
+    }
+   }
+  },
+  "sapphire_diffuse": {
+   "name": "Sapphire Diffuse",
+   "description": "Diffuse: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_digitaldamage": {
+   "name": "Sapphire DigitalDamage",
+   "description": "DigitalDamage: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_dissolve": {
+   "name": "Sapphire Dissolve",
+   "description": "Dissolve: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_dissolveautopaint": {
+   "name": "Sapphire DissolveAutoPaint",
+   "description": "DissolveAutoPaint: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_dissolvebubble": {
+   "name": "Sapphire DissolveBubble",
+   "description": "DissolveBubble: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_dissolvedefocus": {
+   "name": "Sapphire DissolveDefocus",
+   "description": "DissolveDefocus: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_dissolvediffuse": {
+   "name": "Sapphire DissolveDiffuse",
+   "description": "DissolveDiffuse: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_dissolvedigitaldamage": {
+   "name": "Sapphire DissolveDigitalDamage",
+   "description": "DissolveDigitalDamage: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_dissolvedistort": {
+   "name": "Sapphire DissolveDistort",
+   "description": "DissolveDistort: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_dissolveedgerays": {
+   "name": "Sapphire DissolveEdgeRays",
+   "description": "DissolveEdgeRays: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_dissolvefilm": {
+   "name": "Sapphire DissolveFilm",
+   "description": "DissolveFilm: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_dissolveflashbulbs": {
+   "name": "Sapphire DissolveFlashbulbs",
+   "description": "DissolveFlashbulbs: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_dissolveglare": {
+   "name": "Sapphire DissolveGlare",
+   "description": "DissolveGlare: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_dissolveglint": {
+   "name": "Sapphire DissolveGlint",
+   "description": "DissolveGlint: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_dissolveglintrainbow": {
+   "name": "Sapphire DissolveGlintRainbow",
+   "description": "DissolveGlintRainbow: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_dissolveglow": {
+   "name": "Sapphire DissolveGlow",
+   "description": "DissolveGlow: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_dissolvelensflare": {
+   "name": "Sapphire DissolveLensFlare",
+   "description": "DissolveLensFlare: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_dissolvelightleak": {
+   "name": "Sapphire DissolveLightLeak",
+   "description": "DissolveLightLeak: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_dissolveluma": {
+   "name": "Sapphire DissolveLuma",
+   "description": "DissolveLuma: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_dissolvepixelmosh": {
+   "name": "Sapphire DissolvePixelMosh",
+   "description": "DissolvePixelMosh: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_dissolvepixelsort": {
+   "name": "Sapphire DissolvePixelSort",
+   "description": "DissolvePixelSort: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_dissolvepuddle": {
+   "name": "Sapphire DissolvePuddle",
+   "description": "DissolvePuddle: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_dissolverays": {
+   "name": "Sapphire DissolveRays",
+   "description": "DissolveRays: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_dissolvespeckle": {
+   "name": "Sapphire DissolveSpeckle",
+   "description": "DissolveSpeckle: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_dissolvestatic": {
+   "name": "Sapphire DissolveStatic",
+   "description": "DissolveStatic: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_dissolvetiles": {
+   "name": "Sapphire DissolveTiles",
+   "description": "DissolveTiles: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_dissolveultraglow": {
+   "name": "Sapphire DissolveUltraGlow",
+   "description": "DissolveUltraGlow: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_dissolvevortex": {
+   "name": "Sapphire DissolveVortex",
+   "description": "DissolveVortex: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_dissolvewaves": {
+   "name": "Sapphire DissolveWaves",
+   "description": "DissolveWaves: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_dissolvezap": {
+   "name": "Sapphire DissolveZap",
+   "description": "DissolveZap: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_distort": {
+   "name": "Sapphire Distort",
+   "description": "Distort: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_distortblur": {
+   "name": "Sapphire DistortBlur",
+   "description": "DistortBlur: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_distortchroma": {
+   "name": "Sapphire DistortChroma",
+   "description": "DistortChroma: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_distortrgb": {
+   "name": "Sapphire DistortRGB",
+   "description": "DistortRGB: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_dogvision": {
+   "name": "Sapphire DogVision",
+   "description": "DogVision: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_edgeawareblur": {
+   "name": "Sapphire EdgeAwareBlur",
+   "description": "EdgeAwareBlur: Размытие по краям в стиле Sapphire с контролем радиуса, направления и порога.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "threshold": {
+     "label": "Порог"
+    }
+   }
+  },
+  "sapphire_edgeblur": {
+   "name": "Sapphire EdgeBlur",
+   "description": "EdgeBlur: Размытие по краям в стиле Sapphire с контролем радиуса, направления и порога.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "threshold": {
+     "label": "Порог"
+    }
+   }
+  },
+  "sapphire_edgedetect": {
+   "name": "Sapphire EdgeDetect",
+   "description": "EdgeDetect: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_edgedetectdouble": {
+   "name": "Sapphire EdgeDetectDouble",
+   "description": "EdgeDetectDouble: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_edgeflash": {
+   "name": "Sapphire EdgeFlash",
+   "description": "EdgeFlash: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_edgesindirection": {
+   "name": "Sapphire EdgesInDirection",
+   "description": "EdgesInDirection: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_effect": {
+   "name": "Sapphire Effect",
+   "description": "Effect: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_embossdistort": {
+   "name": "Sapphire EmbossDistort",
+   "description": "EmbossDistort: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_embossglass": {
+   "name": "Sapphire EmbossGlass",
+   "description": "EmbossGlass: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_embossshiny": {
+   "name": "Sapphire EmbossShiny",
+   "description": "EmbossShiny: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_etching": {
+   "name": "Sapphire Etching",
+   "description": "Etching: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_feedback": {
+   "name": "Sapphire Feedback",
+   "description": "Feedback: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_feedbackbubble": {
+   "name": "Sapphire FeedbackBubble",
+   "description": "FeedbackBubble: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_feedbackdistort": {
+   "name": "Sapphire FeedbackDistort",
+   "description": "FeedbackDistort: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_fieldremove": {
+   "name": "Sapphire FieldRemove",
+   "description": "FieldRemove: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_filmburn": {
+   "name": "Sapphire FilmBurn",
+   "description": "FilmBurn: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_filmburntransition": {
+   "name": "Sapphire FilmBurnTransition",
+   "description": "FilmBurnTransition: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_filmdamage": {
+   "name": "Sapphire FilmDamage",
+   "description": "FilmDamage: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_filmroll": {
+   "name": "Sapphire FilmRoll",
+   "description": "FilmRoll: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_flashbulbs": {
+   "name": "Sapphire Flashbulbs",
+   "description": "Flashbulbs: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_flickermatch": {
+   "name": "Sapphire FlickerMatch",
+   "description": "FlickerMatch: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_flickermatchcolor": {
+   "name": "Sapphire FlickerMatchColor",
+   "description": "FlickerMatchColor: Регулировка цвета в стиле сапфира с оттенками, насыщенностью, яркостью и пятью тональными стилями.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "hue": {
+     "label": "Оттенок"
+    },
+    "saturation": {
+     "label": "Насыщенность"
+    },
+    "brightness": {
+     "label": "Яркость"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_flickermatchmatte": {
+   "name": "Sapphire FlickerMatchMatte",
+   "description": "FlickerMatchMatte: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_flickermchmattecolor": {
+   "name": "Sapphire FlickerMchMatteColor",
+   "description": "FlickerMchMatteColor: Регулировка цвета в стиле сапфира с оттенками, насыщенностью, яркостью и пятью тональными стилями.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "hue": {
+     "label": "Оттенок"
+    },
+    "saturation": {
+     "label": "Насыщенность"
+    },
+    "brightness": {
+     "label": "Яркость"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_flickerremove": {
+   "name": "Sapphire FlickerRemove",
+   "description": "FlickerRemove: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_flickerremovecolor": {
+   "name": "Sapphire FlickerRemoveColor",
+   "description": "FlickerRemoveColor: Регулировка цвета в стиле сапфира с оттенками, насыщенностью, яркостью и пятью тональными стилями.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "hue": {
+     "label": "Оттенок"
+    },
+    "saturation": {
+     "label": "Насыщенность"
+    },
+    "brightness": {
+     "label": "Яркость"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_flickerremovematte": {
+   "name": "Sapphire FlickerRemoveMatte",
+   "description": "FlickerRemoveMatte: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_flickerrmmattecolor": {
+   "name": "Sapphire FlickerRmMatteColor",
+   "description": "FlickerRmMatteColor: Регулировка цвета в стиле сапфира с оттенками, насыщенностью, яркостью и пятью тональными стилями.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "hue": {
+     "label": "Оттенок"
+    },
+    "saturation": {
+     "label": "Насыщенность"
+    },
+    "brightness": {
+     "label": "Яркость"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_fluttercut": {
+   "name": "Sapphire FlutterCut",
+   "description": "FlutterCut: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_flyseyecircles": {
+   "name": "Sapphire FlysEyeCircles",
+   "description": "FlysEyeCircles: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_flyseyehex": {
+   "name": "Sapphire FlysEyeHex",
+   "description": "FlysEyeHex: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_flyseyerect": {
+   "name": "Sapphire FlysEyeRect",
+   "description": "FlysEyeRect: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_freelens": {
+   "name": "Sapphire FreeLens",
+   "description": "FreeLens: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_freezeframe": {
+   "name": "Sapphire FreezeFrame",
+   "description": "FreezeFrame: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_getframe": {
+   "name": "Sapphire GetFrame",
+   "description": "GetFrame: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_glare": {
+   "name": "Sapphire Glare",
+   "description": "Glare: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_glintrainbow": {
+   "name": "Sapphire GlintRainbow",
+   "description": "GlintRainbow: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_glowaura": {
+   "name": "Sapphire GlowAura",
+   "description": "GlowAura: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_glowdarks": {
+   "name": "Sapphire GlowDarks",
+   "description": "GlowDarks: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_glowdist": {
+   "name": "Sapphire GlowDist",
+   "description": "GlowDist: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_glownoise": {
+   "name": "Sapphire GlowNoise",
+   "description": "GlowNoise: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_gloworthicon": {
+   "name": "Sapphire GlowOrthicon",
+   "description": "GlowOrthicon: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_glowrainbow": {
+   "name": "Sapphire GlowRainbow",
+   "description": "GlowRainbow: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_glowrings": {
+   "name": "Sapphire GlowRings",
+   "description": "GlowRings: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_gradient": {
+   "name": "Sapphire Gradient",
+   "description": "Gradient: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_gradientmulti": {
+   "name": "Sapphire GradientMulti",
+   "description": "GradientMulti: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_gradientradial": {
+   "name": "Sapphire GradientRadial",
+   "description": "GradientRadial: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_grain": {
+   "name": "Sapphire Grain",
+   "description": "Grain: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_grainremove": {
+   "name": "Sapphire GrainRemove",
+   "description": "GrainRemove: Размытие по краям в стиле Sapphire с контролем радиуса, направления и порога.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "threshold": {
+     "label": "Порог"
+    }
+   }
+  },
+  "sapphire_grainstatic": {
+   "name": "Sapphire GrainStatic",
+   "description": "GrainStatic: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_grunge": {
+   "name": "Sapphire Grunge",
+   "description": "Grunge: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_halation": {
+   "name": "Sapphire Halation",
+   "description": "Halation: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_halftone": {
+   "name": "Sapphire HalfTone",
+   "description": "HalfTone: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_halftonecolor": {
+   "name": "Sapphire HalfToneColor",
+   "description": "HalfToneColor: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_halftonerings": {
+   "name": "Sapphire HalfToneRings",
+   "description": "HalfToneRings: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_hotspots": {
+   "name": "Sapphire Hotspots",
+   "description": "Hotspots: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_hyperpull": {
+   "name": "Sapphire HyperPull",
+   "description": "HyperPull: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_hyperpush": {
+   "name": "Sapphire HyperPush",
+   "description": "HyperPush: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_jitterframes": {
+   "name": "Sapphire JitterFrames",
+   "description": "JitterFrames: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_jpegdamage": {
+   "name": "Sapphire JpegDamage",
+   "description": "JpegDamage: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_kaleidodiamonds": {
+   "name": "Sapphire KaleidoDiamonds",
+   "description": "KaleidoDiamonds: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_kaleidooct": {
+   "name": "Sapphire KaleidoOct",
+   "description": "KaleidoOct: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_kaleidopolar": {
+   "name": "Sapphire KaleidoPolar",
+   "description": "KaleidoPolar: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_kaleidoradial": {
+   "name": "Sapphire KaleidoRadial",
+   "description": "KaleidoRadial: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_kaleidosquares": {
+   "name": "Sapphire KaleidoSquares",
+   "description": "KaleidoSquares: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_kaleidotriangles": {
+   "name": "Sapphire KaleidoTriangles",
+   "description": "KaleidoTriangles: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_laserbeam": {
+   "name": "Sapphire LaserBeam",
+   "description": "LaserBeam: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_layer": {
+   "name": "Sapphire Layer",
+   "description": "Layer: Регулировка цвета в стиле сапфира с оттенками, насыщенностью, яркостью и пятью тональными стилями.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "hue": {
+     "label": "Оттенок"
+    },
+    "saturation": {
+     "label": "Насыщенность"
+    },
+    "brightness": {
+     "label": "Яркость"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_lensflare": {
+   "name": "Sapphire LensFlare",
+   "description": "LensFlare: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_lensflareautotrack": {
+   "name": "Sapphire LensFlareAutoTrack",
+   "description": "LensFlareAutoTrack: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_light3d": {
+   "name": "Sapphire Light3D",
+   "description": "Light3D: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_lightleak": {
+   "name": "Sapphire LightLeak",
+   "description": "LightLeak: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_luna": {
+   "name": "Sapphire Luna",
+   "description": "Luna: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_mathops": {
+   "name": "Sapphire MathOps",
+   "description": "MathOps: Регулировка цвета в стиле сапфира с оттенками, насыщенностью, яркостью и пятью тональными стилями.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "hue": {
+     "label": "Оттенок"
+    },
+    "saturation": {
+     "label": "Насыщенность"
+    },
+    "brightness": {
+     "label": "Яркость"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_matteops": {
+   "name": "Sapphire MatteOps",
+   "description": "MatteOps: Регулировка цвета в стиле сапфира с оттенками, насыщенностью, яркостью и пятью тональными стилями.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "hue": {
+     "label": "Оттенок"
+    },
+    "saturation": {
+     "label": "Насыщенность"
+    },
+    "brightness": {
+     "label": "Яркость"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_matteopscomp": {
+   "name": "Sapphire MatteOpsComp",
+   "description": "MatteOpsComp: Регулировка цвета в стиле сапфира с оттенками, насыщенностью, яркостью и пятью тональными стилями.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "hue": {
+     "label": "Оттенок"
+    },
+    "saturation": {
+     "label": "Насыщенность"
+    },
+    "brightness": {
+     "label": "Яркость"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_median": {
+   "name": "Sapphire Median",
+   "description": "Median: Размытие по краям в стиле Sapphire с контролем радиуса, направления и порога.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "threshold": {
+     "label": "Порог"
+    }
+   }
+  },
+  "sapphire_mochawhip": {
+   "name": "Sapphire MochaWhip",
+   "description": "MochaWhip: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_monochrome": {
+   "name": "Sapphire Monochrome",
+   "description": "Monochrome: Регулировка цвета в стиле сапфира с оттенками, насыщенностью, яркостью и пятью тональными стилями.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "hue": {
+     "label": "Оттенок"
+    },
+    "saturation": {
+     "label": "Насыщенность"
+    },
+    "brightness": {
+     "label": "Яркость"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_mosaic": {
+   "name": "Sapphire Mosaic",
+   "description": "Mosaic: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_motiondetect": {
+   "name": "Sapphire MotionDetect",
+   "description": "MotionDetect: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_multitone": {
+   "name": "Sapphire MultiTone",
+   "description": "MultiTone: Регулировка цвета в стиле сапфира с оттенками, насыщенностью, яркостью и пятью тональными стилями.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "hue": {
+     "label": "Оттенок"
+    },
+    "saturation": {
+     "label": "Насыщенность"
+    },
+    "brightness": {
+     "label": "Яркость"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_muzzleflash": {
+   "name": "Sapphire MuzzleFlash",
+   "description": "MuzzleFlash: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_nearestcolor": {
+   "name": "Sapphire NearestColor",
+   "description": "NearestColor: Регулировка цвета в стиле сапфира с оттенками, насыщенностью, яркостью и пятью тональными стилями.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "hue": {
+     "label": "Оттенок"
+    },
+    "saturation": {
+     "label": "Насыщенность"
+    },
+    "brightness": {
+     "label": "Яркость"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_nightsky": {
+   "name": "Sapphire NightSky",
+   "description": "NightSky: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_ociotransform": {
+   "name": "Sapphire OCIOTransform",
+   "description": "OCIOTransform: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_parallaxstrips": {
+   "name": "Sapphire ParallaxStrips",
+   "description": "ParallaxStrips: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_parallaxstripstransition": {
+   "name": "Sapphire ParallaxStripsTransition",
+   "description": "ParallaxStripsTransition: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_pixelmosh": {
+   "name": "Sapphire PixelMosh",
+   "description": "PixelMosh: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_pixelsort": {
+   "name": "Sapphire PixelSort",
+   "description": "PixelSort: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_posterize": {
+   "name": "Sapphire Posterize",
+   "description": "Posterize: Регулировка цвета в стиле сапфира с оттенками, насыщенностью, яркостью и пятью тональными стилями.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "hue": {
+     "label": "Оттенок"
+    },
+    "saturation": {
+     "label": "Насыщенность"
+    },
+    "brightness": {
+     "label": "Яркость"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_prismlens": {
+   "name": "Sapphire PrismLens",
+   "description": "PrismLens: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_pseudocolor": {
+   "name": "Sapphire PseudoColor",
+   "description": "PseudoColor: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_psykoblobs": {
+   "name": "Sapphire PsykoBlobs",
+   "description": "PsykoBlobs: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_psykostripes": {
+   "name": "Sapphire PsykoStripes",
+   "description": "PsykoStripes: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_quadtone": {
+   "name": "Sapphire QuadTone",
+   "description": "QuadTone: Регулировка цвета в стиле сапфира с оттенками, насыщенностью, яркостью и пятью тональными стилями.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "hue": {
+     "label": "Оттенок"
+    },
+    "saturation": {
+     "label": "Насыщенность"
+    },
+    "brightness": {
+     "label": "Яркость"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_rackdfcomp": {
+   "name": "Sapphire RackDfComp",
+   "description": "RackDfComp: Размытие по краям в стиле Sapphire с контролем радиуса, направления и порога.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "threshold": {
+     "label": "Порог"
+    }
+   }
+  },
+  "sapphire_randomedits": {
+   "name": "Sapphire RandomEdits",
+   "description": "RandomEdits: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_repairframes": {
+   "name": "Sapphire RepairFrames",
+   "description": "RepairFrames: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_retime": {
+   "name": "Sapphire Retime",
+   "description": "Retime: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_reverseclip": {
+   "name": "Sapphire ReverseClip",
+   "description": "ReverseClip: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_reverseedits": {
+   "name": "Sapphire ReverseEdits",
+   "description": "ReverseEdits: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_romantile": {
+   "name": "Sapphire RomanTile",
+   "description": "RomanTile: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_scanlinesmono": {
+   "name": "Sapphire ScanLinesMono",
+   "description": "ScanLinesMono: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_shake": {
+   "name": "Sapphire Shake",
+   "description": "Shake: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_shape": {
+   "name": "Sapphire Shape",
+   "description": "Shape: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_showbadcolors": {
+   "name": "Sapphire ShowBadColors",
+   "description": "ShowBadColors: Регулировка цвета в стиле сапфира с оттенками, насыщенностью, яркостью и пятью тональными стилями.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "hue": {
+     "label": "Оттенок"
+    },
+    "saturation": {
+     "label": "Насыщенность"
+    },
+    "brightness": {
+     "label": "Яркость"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_sketch": {
+   "name": "Sapphire Sketch",
+   "description": "Sketch: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_softfocus": {
+   "name": "Sapphire SoftFocus",
+   "description": "SoftFocus: Размытие по краям в стиле Sapphire с контролем радиуса, направления и порога.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "threshold": {
+     "label": "Порог"
+    }
+   }
+  },
+  "sapphire_solarize": {
+   "name": "Sapphire Solarize",
+   "description": "Solarize: Регулировка цвета в стиле сапфира с оттенками, насыщенностью, яркостью и пятью тональными стилями.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "hue": {
+     "label": "Оттенок"
+    },
+    "saturation": {
+     "label": "Насыщенность"
+    },
+    "brightness": {
+     "label": "Яркость"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_sparkles": {
+   "name": "Sapphire Sparkles",
+   "description": "Sparkles: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_sparklescolor": {
+   "name": "Sapphire SparklesColor",
+   "description": "SparklesColor: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_streaks": {
+   "name": "Sapphire Streaks",
+   "description": "Streaks: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_stretchframeedges": {
+   "name": "Sapphire StretchFrameEdges",
+   "description": "StretchFrameEdges: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_stripslide": {
+   "name": "Sapphire StripSlide",
+   "description": "StripSlide: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_stripslidetransition": {
+   "name": "Sapphire StripSlideTransition",
+   "description": "StripSlideTransition: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_swish3d": {
+   "name": "Sapphire Swish3D",
+   "description": "Swish3D: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_swishpan": {
+   "name": "Sapphire SwishPan",
+   "description": "SwishPan: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_texturecells": {
+   "name": "Sapphire TextureCells",
+   "description": "TextureCells: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_texturechromaspiral": {
+   "name": "Sapphire TextureChromaSpiral",
+   "description": "TextureChromaSpiral: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_textureflux": {
+   "name": "Sapphire TextureFlux",
+   "description": "TextureFlux: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_texturefolded": {
+   "name": "Sapphire TextureFolded",
+   "description": "TextureFolded: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_textureloops": {
+   "name": "Sapphire TextureLoops",
+   "description": "TextureLoops: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_texturemicro": {
+   "name": "Sapphire TextureMicro",
+   "description": "TextureMicro: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_texturemoire": {
+   "name": "Sapphire TextureMoire",
+   "description": "TextureMoire: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_textureneurons": {
+   "name": "Sapphire TextureNeurons",
+   "description": "TextureNeurons: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_texturenoiseemboss": {
+   "name": "Sapphire TextureNoiseEmboss",
+   "description": "TextureNoiseEmboss: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_texturenoisepaint": {
+   "name": "Sapphire TextureNoisePaint",
+   "description": "TextureNoisePaint: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_textureplasma": {
+   "name": "Sapphire TexturePlasma",
+   "description": "TexturePlasma: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_textureridges": {
+   "name": "Sapphire TextureRidges",
+   "description": "TextureRidges: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_texturespots": {
+   "name": "Sapphire TextureSpots",
+   "description": "TextureSpots: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_texturetiles": {
+   "name": "Sapphire TextureTiles",
+   "description": "TextureTiles: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_textureweave": {
+   "name": "Sapphire TextureWeave",
+   "description": "TextureWeave: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_threshold": {
+   "name": "Sapphire Threshold",
+   "description": "Threshold: Регулировка цвета в стиле сапфира с оттенками, насыщенностью, яркостью и пятью тональными стилями.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "hue": {
+     "label": "Оттенок"
+    },
+    "saturation": {
+     "label": "Насыщенность"
+    },
+    "brightness": {
+     "label": "Яркость"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_tilescramble": {
+   "name": "Sapphire TileScramble",
+   "description": "TileScramble: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_timeaverage": {
+   "name": "Sapphire TimeAverage",
+   "description": "TimeAverage: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_timedisplace": {
+   "name": "Sapphire TimeDisplace",
+   "description": "TimeDisplace: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_timeslice": {
+   "name": "Sapphire TimeSlice",
+   "description": "TimeSlice: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_timewarprgb": {
+   "name": "Sapphire TimeWarpRGB",
+   "description": "TimeWarpRGB: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_tint": {
+   "name": "Sapphire Tint",
+   "description": "Tint: Регулировка цвета в стиле сапфира с оттенками, насыщенностью, яркостью и пятью тональными стилями.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "hue": {
+     "label": "Оттенок"
+    },
+    "saturation": {
+     "label": "Насыщенность"
+    },
+    "brightness": {
+     "label": "Яркость"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_trails": {
+   "name": "Sapphire Trails",
+   "description": "Trails: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_trailsdiffuse": {
+   "name": "Sapphire TrailsDiffuse",
+   "description": "TrailsDiffuse: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_transition": {
+   "name": "Sapphire Transition",
+   "description": "Transition: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_tvchannelchange": {
+   "name": "Sapphire TVChannelChange",
+   "description": "TVChannelChange: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_tvdamage": {
+   "name": "Sapphire TVDamage",
+   "description": "TVDamage: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_ultraglow": {
+   "name": "Sapphire UltraGlow",
+   "description": "UltraGlow: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
+    }
+   }
+  },
+  "sapphire_ultragrain": {
+   "name": "Sapphire UltraGrain",
+   "description": "UltraGrain: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_ultrazap": {
+   "name": "Sapphire UltraZap",
+   "description": "UltraZap: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_vhsdamage": {
+   "name": "Sapphire VHSDamage",
+   "description": "VHSDamage: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_vintagecolor2strip": {
+   "name": "Sapphire VintageColor2Strip",
+   "description": "VintageColor2Strip: Регулировка цвета в стиле сапфира с оттенками, насыщенностью, яркостью и пятью тональными стилями.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "hue": {
+     "label": "Оттенок"
+    },
+    "saturation": {
+     "label": "Насыщенность"
+    },
+    "brightness": {
+     "label": "Яркость"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_vintagecolor3strip": {
+   "name": "Sapphire VintageColor3Strip",
+   "description": "VintageColor3Strip: Регулировка цвета в стиле сапфира с оттенками, насыщенностью, яркостью и пятью тональными стилями.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "hue": {
+     "label": "Оттенок"
+    },
+    "saturation": {
+     "label": "Насыщенность"
+    },
+    "brightness": {
+     "label": "Яркость"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warpbubble": {
+   "name": "Sapphire WarpBubble",
+   "description": "WarpBubble: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warpbubble2": {
+   "name": "Sapphire WarpBubble2",
+   "description": "WarpBubble2: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warpcornerpin": {
+   "name": "Sapphire WarpCornerPin",
+   "description": "WarpCornerPin: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warpdrops": {
+   "name": "Sapphire WarpDrops",
+   "description": "WarpDrops: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warpfisheye": {
+   "name": "Sapphire WarpFishEye",
+   "description": "WarpFishEye: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warpmagnify": {
+   "name": "Sapphire WarpMagnify",
+   "description": "WarpMagnify: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warpperspective": {
+   "name": "Sapphire WarpPerspective",
+   "description": "WarpPerspective: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warppuddle": {
+   "name": "Sapphire WarpPuddle",
+   "description": "WarpPuddle: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warppuff": {
+   "name": "Sapphire WarpPuff",
+   "description": "WarpPuff: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warprepeat": {
+   "name": "Sapphire WarpRepeat",
+   "description": "WarpRepeat: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warptransform": {
+   "name": "Sapphire WarpTransform",
+   "description": "WarpTransform: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warpwaves": {
+   "name": "Sapphire WarpWaves",
+   "description": "WarpWaves: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warpwaves2": {
+   "name": "Sapphire WarpWaves2",
+   "description": "WarpWaves2: Деформация в стиле сапфира вокруг центральной точки со стилями ряби, вихрей, волн и радиалов.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_whiplash": {
+   "name": "Sapphire WhipLash",
+   "description": "WhipLash: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_wipeblobs": {
+   "name": "Sapphire WipeBlobs",
+   "description": "WipeBlobs: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_wipebubble": {
+   "name": "Sapphire WipeBubble",
+   "description": "WipeBubble: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_wipecells": {
+   "name": "Sapphire WipeCells",
+   "description": "WipeCells: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_wipechecker": {
+   "name": "Sapphire WipeChecker",
+   "description": "WipeChecker: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_wipecircle": {
+   "name": "Sapphire WipeCircle",
+   "description": "WipeCircle: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_wipeclock": {
+   "name": "Sapphire WipeClock",
+   "description": "WipeClock: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_wipeclouds": {
+   "name": "Sapphire WipeClouds",
+   "description": "WipeClouds: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_wipediffuse": {
+   "name": "Sapphire WipeDiffuse",
+   "description": "WipeDiffuse: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_wipedots": {
+   "name": "Sapphire WipeDots",
+   "description": "WipeDots: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_wipedoublewedge": {
+   "name": "Sapphire WipeDoubleWedge",
+   "description": "WipeDoubleWedge: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_wipeflux": {
+   "name": "Sapphire WipeFlux",
+   "description": "WipeFlux: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_wipefourwedges": {
+   "name": "Sapphire WipeFourWedges",
+   "description": "WipeFourWedges: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_wipeline": {
+   "name": "Sapphire WipeLine",
+   "description": "WipeLine: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_wipemoire": {
+   "name": "Sapphire WipeMoire",
+   "description": "WipeMoire: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_wipepixelate": {
+   "name": "Sapphire WipePixelate",
+   "description": "WipePixelate: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_wipeplasma": {
+   "name": "Sapphire WipePlasma",
+   "description": "WipePlasma: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_wipepointalize": {
+   "name": "Sapphire WipePointalize",
+   "description": "WipePointalize: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_wiperectangle": {
+   "name": "Sapphire WipeRectangle",
+   "description": "WipeRectangle: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_wiperings": {
+   "name": "Sapphire WipeRings",
+   "description": "WipeRings: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_wipestar": {
+   "name": "Sapphire WipeStar",
+   "description": "WipeStar: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_wipestripes": {
+   "name": "Sapphire WipeStripes",
+   "description": "WipeStripes: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_wipetiles": {
+   "name": "Sapphire WipeTiles",
+   "description": "WipeTiles: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_wipeweave": {
+   "name": "Sapphire WipeWeave",
+   "description": "WipeWeave: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_wipewedge": {
+   "name": "Sapphire WipeWedge",
+   "description": "WipeWedge: Переход в стиле сапфира к нижнему слою с пятью шаблонами вытеснения, радиальными и шумовыми шаблонами.",
+   "params": {
+    "progress": {
+     "label": "Прогресс"
+    },
+    "softness": {
+     "label": "Мягкость"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Цвет"
+    }
+   }
+  },
+  "sapphire_zapfrom": {
+   "name": "Sapphire ZapFrom",
+   "description": "ZapFrom: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_zapto": {
+   "name": "Sapphire ZapTo",
+   "description": "ZapTo: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_zcomp": {
+   "name": "Sapphire ZComp",
+   "description": "ZComp: Проход повреждений в стиле сапфира с зернистостью, царапинами, линиями сканирования, блоками и стилями пыли.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "scale": {
+     "label": "Размер"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "color": {
+     "label": "Цвет"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_zconvolve": {
+   "name": "Sapphire ZConvolve",
+   "description": "ZConvolve: Размытие по краям в стиле Sapphire с контролем радиуса, направления и порога.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "threshold": {
+     "label": "Порог"
+    }
+   }
+  },
+  "sapphire_zdefocus": {
+   "name": "Sapphire ZDefocus",
+   "description": "ZDefocus: Размытие по краям в стиле Sapphire с контролем радиуса, направления и порога.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "angle": {
+     "label": "Угол"
+    },
+    "threshold": {
+     "label": "Порог"
+    }
+   }
+  },
+  "sapphire_zebrafy": {
+   "name": "Sapphire Zebrafy",
+   "description": "Zebrafy: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_zebrafycolor": {
+   "name": "Sapphire ZebrafyColor",
+   "description": "ZebrafyColor: Регулировка цвета в стиле сапфира с оттенками, насыщенностью, яркостью и пятью тональными стилями.",
+   "params": {
+    "amount": {
+     "label": "Сумма"
+    },
+    "hue": {
+     "label": "Оттенок"
+    },
+    "saturation": {
+     "label": "Насыщенность"
+    },
+    "brightness": {
+     "label": "Яркость"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_zfogexponential": {
+   "name": "Sapphire ZFogExponential",
+   "description": "ZFogExponential: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_zfoglinear": {
+   "name": "Sapphire ZFogLinear",
+   "description": "ZFogLinear: Процедурная текстура в стиле Sapphire с масштабом, скоростью, покрытием и шестью стилями шума и узора.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Скорость"
+    },
+    "coverage": {
+     "label": "Покрытие"
+    },
+    "color1": {
+     "label": "Цвет 1"
+    },
+    "color2": {
+     "label": "Цвет 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_zglow": {
+   "name": "Sapphire ZGlow",
+   "description": "ZGlow: Световой проход в стиле Sapphire с порогом, радиусом, цветом и несколькими стилями кольца, шума и радуги.",
+   "params": {
+    "color": {
+     "label": "Цвет"
+    },
+    "threshold": {
+     "label": "Порог"
+    },
+    "radius": {
+     "label": "Радиус"
+    },
+    "intensity": {
+     "label": "Интенсивность"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сумма"
     }
    }
   }

@@ -24,7 +24,10 @@
   "aetone": "لون ودرجة",
   "aetime": "وقت وحركة",
   "aenoise": "توليد وضجيج",
-  "aekey": "القناع/المفتاح"
+  "aekey": "القناع/المفتاح",
+  "sapphire": "Sapphire",
+  "aftereffects": "After Effects",
+  "cycore": "CyCoreFX HD"
  },
  "effects": {
   "advancedchromakey": {
@@ -12172,6 +12175,5619 @@
     },
     "freeze": {
      "label": "وقت التجميد"
+    }
+   }
+  },
+  "sapphire_advanceddefocus": {
+   "name": "Sapphire AdvancedDefocus",
+   "description": "AdvancedDefocus: طمس مدرك للحافة على طراز الياقوت مع التحكم في نصف القطر والاتجاه والعتبة.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "threshold": {
+     "label": "العتبة"
+    }
+   }
+  },
+  "sapphire_aurora": {
+   "name": "Sapphire Aurora",
+   "description": "Aurora: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_autopaint": {
+   "name": "Sapphire AutoPaint",
+   "description": "AutoPaint: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_bandpass": {
+   "name": "Sapphire BandPass",
+   "description": "BandPass: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_beauty": {
+   "name": "Sapphire Beauty",
+   "description": "Beauty: طمس مدرك للحافة على طراز الياقوت مع التحكم في نصف القطر والاتجاه والعتبة.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "threshold": {
+     "label": "العتبة"
+    }
+   }
+  },
+  "sapphire_blurchannels": {
+   "name": "Sapphire BlurChannels",
+   "description": "BlurChannels: طمس مدرك للحافة على طراز الياقوت مع التحكم في نصف القطر والاتجاه والعتبة.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "threshold": {
+     "label": "العتبة"
+    }
+   }
+  },
+  "sapphire_blurchroma": {
+   "name": "Sapphire BlurChroma",
+   "description": "BlurChroma: طمس مدرك للحافة على طراز الياقوت مع التحكم في نصف القطر والاتجاه والعتبة.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "threshold": {
+     "label": "العتبة"
+    }
+   }
+  },
+  "sapphire_blurmocurves": {
+   "name": "Sapphire BlurMoCurves",
+   "description": "BlurMoCurves: طمس مدرك للحافة على طراز الياقوت مع التحكم في نصف القطر والاتجاه والعتبة.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "threshold": {
+     "label": "العتبة"
+    }
+   }
+  },
+  "sapphire_blurmotion": {
+   "name": "Sapphire BlurMotion",
+   "description": "BlurMotion: طمس مدرك للحافة على طراز الياقوت مع التحكم في نصف القطر والاتجاه والعتبة.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "threshold": {
+     "label": "العتبة"
+    }
+   }
+  },
+  "sapphire_bokehlights": {
+   "name": "Sapphire BokehLights",
+   "description": "BokehLights: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_brushchalk": {
+   "name": "Sapphire BrushChalk",
+   "description": "BrushChalk: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_brushoil": {
+   "name": "Sapphire BrushOil",
+   "description": "BrushOil: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_cardflip": {
+   "name": "Sapphire CardFlip",
+   "description": "CardFlip: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_cartoonpaint": {
+   "name": "Sapphire CartoonPaint",
+   "description": "CartoonPaint: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_caustics": {
+   "name": "Sapphire Caustics",
+   "description": "Caustics: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_channelswitcher": {
+   "name": "Sapphire ChannelSwitcher",
+   "description": "ChannelSwitcher: تعديل لون على طراز الياقوت مع تدرج اللون والتشبع والسطوع وخمسة أنماط لونية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "hue": {
+     "label": "درجة اللون"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_clampchroma": {
+   "name": "Sapphire ClampChroma",
+   "description": "ClampChroma: تعديل لون على طراز الياقوت مع تدرج اللون والتشبع والسطوع وخمسة أنماط لونية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "hue": {
+     "label": "درجة اللون"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_cloudscolorsmooth": {
+   "name": "Sapphire CloudsColorSmooth",
+   "description": "CloudsColorSmooth: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_cloudsmultcolor": {
+   "name": "Sapphire CloudsMultColor",
+   "description": "CloudsMultColor: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_cloudsperspective": {
+   "name": "Sapphire CloudsPerspective",
+   "description": "CloudsPerspective: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_cloudspsyko": {
+   "name": "Sapphire CloudsPsyko",
+   "description": "CloudsPsyko: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_cloudsvortex": {
+   "name": "Sapphire CloudsVortex",
+   "description": "CloudsVortex: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_colorfuse": {
+   "name": "Sapphire ColorFuse",
+   "description": "ColorFuse: تعديل لون على طراز الياقوت مع تدرج اللون والتشبع والسطوع وخمسة أنماط لونية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "hue": {
+     "label": "درجة اللون"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_convolve": {
+   "name": "Sapphire Convolve",
+   "description": "Convolve: طمس مدرك للحافة على طراز الياقوت مع التحكم في نصف القطر والاتجاه والعتبة.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "threshold": {
+     "label": "العتبة"
+    }
+   }
+  },
+  "sapphire_convolvecomp": {
+   "name": "Sapphire ConvolveComp",
+   "description": "ConvolveComp: طمس مدرك للحافة على طراز الياقوت مع التحكم في نصف القطر والاتجاه والعتبة.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "threshold": {
+     "label": "العتبة"
+    }
+   }
+  },
+  "sapphire_crosshatch": {
+   "name": "Sapphire Crosshatch",
+   "description": "Crosshatch: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_cuttodissolve": {
+   "name": "Sapphire CutToDissolve",
+   "description": "CutToDissolve: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_defocusprism": {
+   "name": "Sapphire DefocusPrism",
+   "description": "DefocusPrism: طمس مدرك للحافة على طراز الياقوت مع التحكم في نصف القطر والاتجاه والعتبة.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "threshold": {
+     "label": "العتبة"
+    }
+   }
+  },
+  "sapphire_diffuse": {
+   "name": "Sapphire Diffuse",
+   "description": "Diffuse: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_digitaldamage": {
+   "name": "Sapphire DigitalDamage",
+   "description": "DigitalDamage: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_dissolve": {
+   "name": "Sapphire Dissolve",
+   "description": "Dissolve: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_dissolveautopaint": {
+   "name": "Sapphire DissolveAutoPaint",
+   "description": "DissolveAutoPaint: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_dissolvebubble": {
+   "name": "Sapphire DissolveBubble",
+   "description": "DissolveBubble: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_dissolvedefocus": {
+   "name": "Sapphire DissolveDefocus",
+   "description": "DissolveDefocus: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_dissolvediffuse": {
+   "name": "Sapphire DissolveDiffuse",
+   "description": "DissolveDiffuse: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_dissolvedigitaldamage": {
+   "name": "Sapphire DissolveDigitalDamage",
+   "description": "DissolveDigitalDamage: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_dissolvedistort": {
+   "name": "Sapphire DissolveDistort",
+   "description": "DissolveDistort: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_dissolveedgerays": {
+   "name": "Sapphire DissolveEdgeRays",
+   "description": "DissolveEdgeRays: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_dissolvefilm": {
+   "name": "Sapphire DissolveFilm",
+   "description": "DissolveFilm: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_dissolveflashbulbs": {
+   "name": "Sapphire DissolveFlashbulbs",
+   "description": "DissolveFlashbulbs: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_dissolveglare": {
+   "name": "Sapphire DissolveGlare",
+   "description": "DissolveGlare: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_dissolveglint": {
+   "name": "Sapphire DissolveGlint",
+   "description": "DissolveGlint: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_dissolveglintrainbow": {
+   "name": "Sapphire DissolveGlintRainbow",
+   "description": "DissolveGlintRainbow: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_dissolveglow": {
+   "name": "Sapphire DissolveGlow",
+   "description": "DissolveGlow: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_dissolvelensflare": {
+   "name": "Sapphire DissolveLensFlare",
+   "description": "DissolveLensFlare: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_dissolvelightleak": {
+   "name": "Sapphire DissolveLightLeak",
+   "description": "DissolveLightLeak: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_dissolveluma": {
+   "name": "Sapphire DissolveLuma",
+   "description": "DissolveLuma: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_dissolvepixelmosh": {
+   "name": "Sapphire DissolvePixelMosh",
+   "description": "DissolvePixelMosh: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_dissolvepixelsort": {
+   "name": "Sapphire DissolvePixelSort",
+   "description": "DissolvePixelSort: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_dissolvepuddle": {
+   "name": "Sapphire DissolvePuddle",
+   "description": "DissolvePuddle: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_dissolverays": {
+   "name": "Sapphire DissolveRays",
+   "description": "DissolveRays: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_dissolvespeckle": {
+   "name": "Sapphire DissolveSpeckle",
+   "description": "DissolveSpeckle: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_dissolvestatic": {
+   "name": "Sapphire DissolveStatic",
+   "description": "DissolveStatic: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_dissolvetiles": {
+   "name": "Sapphire DissolveTiles",
+   "description": "DissolveTiles: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_dissolveultraglow": {
+   "name": "Sapphire DissolveUltraGlow",
+   "description": "DissolveUltraGlow: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_dissolvevortex": {
+   "name": "Sapphire DissolveVortex",
+   "description": "DissolveVortex: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_dissolvewaves": {
+   "name": "Sapphire DissolveWaves",
+   "description": "DissolveWaves: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_dissolvezap": {
+   "name": "Sapphire DissolveZap",
+   "description": "DissolveZap: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_distort": {
+   "name": "Sapphire Distort",
+   "description": "Distort: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_distortblur": {
+   "name": "Sapphire DistortBlur",
+   "description": "DistortBlur: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_distortchroma": {
+   "name": "Sapphire DistortChroma",
+   "description": "DistortChroma: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_distortrgb": {
+   "name": "Sapphire DistortRGB",
+   "description": "DistortRGB: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_dogvision": {
+   "name": "Sapphire DogVision",
+   "description": "DogVision: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_edgeawareblur": {
+   "name": "Sapphire EdgeAwareBlur",
+   "description": "EdgeAwareBlur: طمس مدرك للحافة على طراز الياقوت مع التحكم في نصف القطر والاتجاه والعتبة.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "threshold": {
+     "label": "العتبة"
+    }
+   }
+  },
+  "sapphire_edgeblur": {
+   "name": "Sapphire EdgeBlur",
+   "description": "EdgeBlur: طمس مدرك للحافة على طراز الياقوت مع التحكم في نصف القطر والاتجاه والعتبة.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "threshold": {
+     "label": "العتبة"
+    }
+   }
+  },
+  "sapphire_edgedetect": {
+   "name": "Sapphire EdgeDetect",
+   "description": "EdgeDetect: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_edgedetectdouble": {
+   "name": "Sapphire EdgeDetectDouble",
+   "description": "EdgeDetectDouble: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_edgeflash": {
+   "name": "Sapphire EdgeFlash",
+   "description": "EdgeFlash: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_edgesindirection": {
+   "name": "Sapphire EdgesInDirection",
+   "description": "EdgesInDirection: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_effect": {
+   "name": "Sapphire Effect",
+   "description": "Effect: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_embossdistort": {
+   "name": "Sapphire EmbossDistort",
+   "description": "EmbossDistort: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_embossglass": {
+   "name": "Sapphire EmbossGlass",
+   "description": "EmbossGlass: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_embossshiny": {
+   "name": "Sapphire EmbossShiny",
+   "description": "EmbossShiny: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_etching": {
+   "name": "Sapphire Etching",
+   "description": "Etching: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_feedback": {
+   "name": "Sapphire Feedback",
+   "description": "Feedback: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_feedbackbubble": {
+   "name": "Sapphire FeedbackBubble",
+   "description": "FeedbackBubble: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_feedbackdistort": {
+   "name": "Sapphire FeedbackDistort",
+   "description": "FeedbackDistort: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_fieldremove": {
+   "name": "Sapphire FieldRemove",
+   "description": "FieldRemove: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_filmburn": {
+   "name": "Sapphire FilmBurn",
+   "description": "FilmBurn: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_filmburntransition": {
+   "name": "Sapphire FilmBurnTransition",
+   "description": "FilmBurnTransition: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_filmdamage": {
+   "name": "Sapphire FilmDamage",
+   "description": "FilmDamage: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_filmroll": {
+   "name": "Sapphire FilmRoll",
+   "description": "FilmRoll: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_flashbulbs": {
+   "name": "Sapphire Flashbulbs",
+   "description": "Flashbulbs: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_flickermatch": {
+   "name": "Sapphire FlickerMatch",
+   "description": "FlickerMatch: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_flickermatchcolor": {
+   "name": "Sapphire FlickerMatchColor",
+   "description": "FlickerMatchColor: تعديل لون على طراز الياقوت مع تدرج اللون والتشبع والسطوع وخمسة أنماط لونية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "hue": {
+     "label": "درجة اللون"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_flickermatchmatte": {
+   "name": "Sapphire FlickerMatchMatte",
+   "description": "FlickerMatchMatte: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_flickermchmattecolor": {
+   "name": "Sapphire FlickerMchMatteColor",
+   "description": "FlickerMchMatteColor: تعديل لون على طراز الياقوت مع تدرج اللون والتشبع والسطوع وخمسة أنماط لونية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "hue": {
+     "label": "درجة اللون"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_flickerremove": {
+   "name": "Sapphire FlickerRemove",
+   "description": "FlickerRemove: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_flickerremovecolor": {
+   "name": "Sapphire FlickerRemoveColor",
+   "description": "FlickerRemoveColor: تعديل لون على طراز الياقوت مع تدرج اللون والتشبع والسطوع وخمسة أنماط لونية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "hue": {
+     "label": "درجة اللون"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_flickerremovematte": {
+   "name": "Sapphire FlickerRemoveMatte",
+   "description": "FlickerRemoveMatte: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_flickerrmmattecolor": {
+   "name": "Sapphire FlickerRmMatteColor",
+   "description": "FlickerRmMatteColor: تعديل لون على طراز الياقوت مع تدرج اللون والتشبع والسطوع وخمسة أنماط لونية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "hue": {
+     "label": "درجة اللون"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_fluttercut": {
+   "name": "Sapphire FlutterCut",
+   "description": "FlutterCut: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_flyseyecircles": {
+   "name": "Sapphire FlysEyeCircles",
+   "description": "FlysEyeCircles: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_flyseyehex": {
+   "name": "Sapphire FlysEyeHex",
+   "description": "FlysEyeHex: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_flyseyerect": {
+   "name": "Sapphire FlysEyeRect",
+   "description": "FlysEyeRect: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_freelens": {
+   "name": "Sapphire FreeLens",
+   "description": "FreeLens: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_freezeframe": {
+   "name": "Sapphire FreezeFrame",
+   "description": "FreezeFrame: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_getframe": {
+   "name": "Sapphire GetFrame",
+   "description": "GetFrame: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_glare": {
+   "name": "Sapphire Glare",
+   "description": "Glare: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_glintrainbow": {
+   "name": "Sapphire GlintRainbow",
+   "description": "GlintRainbow: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_glowaura": {
+   "name": "Sapphire GlowAura",
+   "description": "GlowAura: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_glowdarks": {
+   "name": "Sapphire GlowDarks",
+   "description": "GlowDarks: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_glowdist": {
+   "name": "Sapphire GlowDist",
+   "description": "GlowDist: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_glownoise": {
+   "name": "Sapphire GlowNoise",
+   "description": "GlowNoise: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_gloworthicon": {
+   "name": "Sapphire GlowOrthicon",
+   "description": "GlowOrthicon: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_glowrainbow": {
+   "name": "Sapphire GlowRainbow",
+   "description": "GlowRainbow: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_glowrings": {
+   "name": "Sapphire GlowRings",
+   "description": "GlowRings: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_gradient": {
+   "name": "Sapphire Gradient",
+   "description": "Gradient: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_gradientmulti": {
+   "name": "Sapphire GradientMulti",
+   "description": "GradientMulti: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_gradientradial": {
+   "name": "Sapphire GradientRadial",
+   "description": "GradientRadial: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_grain": {
+   "name": "Sapphire Grain",
+   "description": "Grain: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_grainremove": {
+   "name": "Sapphire GrainRemove",
+   "description": "GrainRemove: طمس مدرك للحافة على طراز الياقوت مع التحكم في نصف القطر والاتجاه والعتبة.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "threshold": {
+     "label": "العتبة"
+    }
+   }
+  },
+  "sapphire_grainstatic": {
+   "name": "Sapphire GrainStatic",
+   "description": "GrainStatic: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_grunge": {
+   "name": "Sapphire Grunge",
+   "description": "Grunge: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_halation": {
+   "name": "Sapphire Halation",
+   "description": "Halation: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_halftone": {
+   "name": "Sapphire HalfTone",
+   "description": "HalfTone: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_halftonecolor": {
+   "name": "Sapphire HalfToneColor",
+   "description": "HalfToneColor: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_halftonerings": {
+   "name": "Sapphire HalfToneRings",
+   "description": "HalfToneRings: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_hotspots": {
+   "name": "Sapphire Hotspots",
+   "description": "Hotspots: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_hyperpull": {
+   "name": "Sapphire HyperPull",
+   "description": "HyperPull: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_hyperpush": {
+   "name": "Sapphire HyperPush",
+   "description": "HyperPush: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_jitterframes": {
+   "name": "Sapphire JitterFrames",
+   "description": "JitterFrames: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_jpegdamage": {
+   "name": "Sapphire JpegDamage",
+   "description": "JpegDamage: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_kaleidodiamonds": {
+   "name": "Sapphire KaleidoDiamonds",
+   "description": "KaleidoDiamonds: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_kaleidooct": {
+   "name": "Sapphire KaleidoOct",
+   "description": "KaleidoOct: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_kaleidopolar": {
+   "name": "Sapphire KaleidoPolar",
+   "description": "KaleidoPolar: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_kaleidoradial": {
+   "name": "Sapphire KaleidoRadial",
+   "description": "KaleidoRadial: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_kaleidosquares": {
+   "name": "Sapphire KaleidoSquares",
+   "description": "KaleidoSquares: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_kaleidotriangles": {
+   "name": "Sapphire KaleidoTriangles",
+   "description": "KaleidoTriangles: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_laserbeam": {
+   "name": "Sapphire LaserBeam",
+   "description": "LaserBeam: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_layer": {
+   "name": "Sapphire Layer",
+   "description": "Layer: تعديل لون على طراز الياقوت مع تدرج اللون والتشبع والسطوع وخمسة أنماط لونية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "hue": {
+     "label": "درجة اللون"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_lensflare": {
+   "name": "Sapphire LensFlare",
+   "description": "LensFlare: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_lensflareautotrack": {
+   "name": "Sapphire LensFlareAutoTrack",
+   "description": "LensFlareAutoTrack: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_light3d": {
+   "name": "Sapphire Light3D",
+   "description": "Light3D: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_lightleak": {
+   "name": "Sapphire LightLeak",
+   "description": "LightLeak: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_luna": {
+   "name": "Sapphire Luna",
+   "description": "Luna: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_mathops": {
+   "name": "Sapphire MathOps",
+   "description": "MathOps: تعديل لون على طراز الياقوت مع تدرج اللون والتشبع والسطوع وخمسة أنماط لونية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "hue": {
+     "label": "درجة اللون"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_matteops": {
+   "name": "Sapphire MatteOps",
+   "description": "MatteOps: تعديل لون على طراز الياقوت مع تدرج اللون والتشبع والسطوع وخمسة أنماط لونية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "hue": {
+     "label": "درجة اللون"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_matteopscomp": {
+   "name": "Sapphire MatteOpsComp",
+   "description": "MatteOpsComp: تعديل لون على طراز الياقوت مع تدرج اللون والتشبع والسطوع وخمسة أنماط لونية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "hue": {
+     "label": "درجة اللون"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_median": {
+   "name": "Sapphire Median",
+   "description": "Median: طمس مدرك للحافة على طراز الياقوت مع التحكم في نصف القطر والاتجاه والعتبة.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "threshold": {
+     "label": "العتبة"
+    }
+   }
+  },
+  "sapphire_mochawhip": {
+   "name": "Sapphire MochaWhip",
+   "description": "MochaWhip: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_monochrome": {
+   "name": "Sapphire Monochrome",
+   "description": "Monochrome: تعديل لون على طراز الياقوت مع تدرج اللون والتشبع والسطوع وخمسة أنماط لونية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "hue": {
+     "label": "درجة اللون"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_mosaic": {
+   "name": "Sapphire Mosaic",
+   "description": "Mosaic: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_motiondetect": {
+   "name": "Sapphire MotionDetect",
+   "description": "MotionDetect: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_multitone": {
+   "name": "Sapphire MultiTone",
+   "description": "MultiTone: تعديل لون على طراز الياقوت مع تدرج اللون والتشبع والسطوع وخمسة أنماط لونية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "hue": {
+     "label": "درجة اللون"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_muzzleflash": {
+   "name": "Sapphire MuzzleFlash",
+   "description": "MuzzleFlash: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_nearestcolor": {
+   "name": "Sapphire NearestColor",
+   "description": "NearestColor: تعديل لون على طراز الياقوت مع تدرج اللون والتشبع والسطوع وخمسة أنماط لونية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "hue": {
+     "label": "درجة اللون"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_nightsky": {
+   "name": "Sapphire NightSky",
+   "description": "NightSky: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_ociotransform": {
+   "name": "Sapphire OCIOTransform",
+   "description": "OCIOTransform: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_parallaxstrips": {
+   "name": "Sapphire ParallaxStrips",
+   "description": "ParallaxStrips: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_parallaxstripstransition": {
+   "name": "Sapphire ParallaxStripsTransition",
+   "description": "ParallaxStripsTransition: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_pixelmosh": {
+   "name": "Sapphire PixelMosh",
+   "description": "PixelMosh: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_pixelsort": {
+   "name": "Sapphire PixelSort",
+   "description": "PixelSort: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_posterize": {
+   "name": "Sapphire Posterize",
+   "description": "Posterize: تعديل لون على طراز الياقوت مع تدرج اللون والتشبع والسطوع وخمسة أنماط لونية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "hue": {
+     "label": "درجة اللون"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_prismlens": {
+   "name": "Sapphire PrismLens",
+   "description": "PrismLens: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_pseudocolor": {
+   "name": "Sapphire PseudoColor",
+   "description": "PseudoColor: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_psykoblobs": {
+   "name": "Sapphire PsykoBlobs",
+   "description": "PsykoBlobs: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_psykostripes": {
+   "name": "Sapphire PsykoStripes",
+   "description": "PsykoStripes: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_quadtone": {
+   "name": "Sapphire QuadTone",
+   "description": "QuadTone: تعديل لون على طراز الياقوت مع تدرج اللون والتشبع والسطوع وخمسة أنماط لونية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "hue": {
+     "label": "درجة اللون"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_rackdfcomp": {
+   "name": "Sapphire RackDfComp",
+   "description": "RackDfComp: طمس مدرك للحافة على طراز الياقوت مع التحكم في نصف القطر والاتجاه والعتبة.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "threshold": {
+     "label": "العتبة"
+    }
+   }
+  },
+  "sapphire_randomedits": {
+   "name": "Sapphire RandomEdits",
+   "description": "RandomEdits: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_repairframes": {
+   "name": "Sapphire RepairFrames",
+   "description": "RepairFrames: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_retime": {
+   "name": "Sapphire Retime",
+   "description": "Retime: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_reverseclip": {
+   "name": "Sapphire ReverseClip",
+   "description": "ReverseClip: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_reverseedits": {
+   "name": "Sapphire ReverseEdits",
+   "description": "ReverseEdits: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_romantile": {
+   "name": "Sapphire RomanTile",
+   "description": "RomanTile: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_scanlinesmono": {
+   "name": "Sapphire ScanLinesMono",
+   "description": "ScanLinesMono: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_shake": {
+   "name": "Sapphire Shake",
+   "description": "Shake: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_shape": {
+   "name": "Sapphire Shape",
+   "description": "Shape: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_showbadcolors": {
+   "name": "Sapphire ShowBadColors",
+   "description": "ShowBadColors: تعديل لون على طراز الياقوت مع تدرج اللون والتشبع والسطوع وخمسة أنماط لونية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "hue": {
+     "label": "درجة اللون"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_sketch": {
+   "name": "Sapphire Sketch",
+   "description": "Sketch: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_softfocus": {
+   "name": "Sapphire SoftFocus",
+   "description": "SoftFocus: طمس مدرك للحافة على طراز الياقوت مع التحكم في نصف القطر والاتجاه والعتبة.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "threshold": {
+     "label": "العتبة"
+    }
+   }
+  },
+  "sapphire_solarize": {
+   "name": "Sapphire Solarize",
+   "description": "Solarize: تعديل لون على طراز الياقوت مع تدرج اللون والتشبع والسطوع وخمسة أنماط لونية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "hue": {
+     "label": "درجة اللون"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_sparkles": {
+   "name": "Sapphire Sparkles",
+   "description": "Sparkles: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_sparklescolor": {
+   "name": "Sapphire SparklesColor",
+   "description": "SparklesColor: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_streaks": {
+   "name": "Sapphire Streaks",
+   "description": "Streaks: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_stretchframeedges": {
+   "name": "Sapphire StretchFrameEdges",
+   "description": "StretchFrameEdges: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_stripslide": {
+   "name": "Sapphire StripSlide",
+   "description": "StripSlide: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_stripslidetransition": {
+   "name": "Sapphire StripSlideTransition",
+   "description": "StripSlideTransition: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_swish3d": {
+   "name": "Sapphire Swish3D",
+   "description": "Swish3D: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_swishpan": {
+   "name": "Sapphire SwishPan",
+   "description": "SwishPan: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_texturecells": {
+   "name": "Sapphire TextureCells",
+   "description": "TextureCells: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_texturechromaspiral": {
+   "name": "Sapphire TextureChromaSpiral",
+   "description": "TextureChromaSpiral: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_textureflux": {
+   "name": "Sapphire TextureFlux",
+   "description": "TextureFlux: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_texturefolded": {
+   "name": "Sapphire TextureFolded",
+   "description": "TextureFolded: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_textureloops": {
+   "name": "Sapphire TextureLoops",
+   "description": "TextureLoops: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_texturemicro": {
+   "name": "Sapphire TextureMicro",
+   "description": "TextureMicro: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_texturemoire": {
+   "name": "Sapphire TextureMoire",
+   "description": "TextureMoire: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_textureneurons": {
+   "name": "Sapphire TextureNeurons",
+   "description": "TextureNeurons: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_texturenoiseemboss": {
+   "name": "Sapphire TextureNoiseEmboss",
+   "description": "TextureNoiseEmboss: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_texturenoisepaint": {
+   "name": "Sapphire TextureNoisePaint",
+   "description": "TextureNoisePaint: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_textureplasma": {
+   "name": "Sapphire TexturePlasma",
+   "description": "TexturePlasma: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_textureridges": {
+   "name": "Sapphire TextureRidges",
+   "description": "TextureRidges: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_texturespots": {
+   "name": "Sapphire TextureSpots",
+   "description": "TextureSpots: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_texturetiles": {
+   "name": "Sapphire TextureTiles",
+   "description": "TextureTiles: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_textureweave": {
+   "name": "Sapphire TextureWeave",
+   "description": "TextureWeave: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_threshold": {
+   "name": "Sapphire Threshold",
+   "description": "Threshold: تعديل لون على طراز الياقوت مع تدرج اللون والتشبع والسطوع وخمسة أنماط لونية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "hue": {
+     "label": "درجة اللون"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_tilescramble": {
+   "name": "Sapphire TileScramble",
+   "description": "TileScramble: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_timeaverage": {
+   "name": "Sapphire TimeAverage",
+   "description": "TimeAverage: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_timedisplace": {
+   "name": "Sapphire TimeDisplace",
+   "description": "TimeDisplace: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_timeslice": {
+   "name": "Sapphire TimeSlice",
+   "description": "TimeSlice: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_timewarprgb": {
+   "name": "Sapphire TimeWarpRGB",
+   "description": "TimeWarpRGB: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_tint": {
+   "name": "Sapphire Tint",
+   "description": "Tint: تعديل لون على طراز الياقوت مع تدرج اللون والتشبع والسطوع وخمسة أنماط لونية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "hue": {
+     "label": "درجة اللون"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_trails": {
+   "name": "Sapphire Trails",
+   "description": "Trails: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_trailsdiffuse": {
+   "name": "Sapphire TrailsDiffuse",
+   "description": "TrailsDiffuse: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_transition": {
+   "name": "Sapphire Transition",
+   "description": "Transition: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_tvchannelchange": {
+   "name": "Sapphire TVChannelChange",
+   "description": "TVChannelChange: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_tvdamage": {
+   "name": "Sapphire TVDamage",
+   "description": "TVDamage: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_ultraglow": {
+   "name": "Sapphire UltraGlow",
+   "description": "UltraGlow: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
+    }
+   }
+  },
+  "sapphire_ultragrain": {
+   "name": "Sapphire UltraGrain",
+   "description": "UltraGrain: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_ultrazap": {
+   "name": "Sapphire UltraZap",
+   "description": "UltraZap: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_vhsdamage": {
+   "name": "Sapphire VHSDamage",
+   "description": "VHSDamage: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_vintagecolor2strip": {
+   "name": "Sapphire VintageColor2Strip",
+   "description": "VintageColor2Strip: تعديل لون على طراز الياقوت مع تدرج اللون والتشبع والسطوع وخمسة أنماط لونية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "hue": {
+     "label": "درجة اللون"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_vintagecolor3strip": {
+   "name": "Sapphire VintageColor3Strip",
+   "description": "VintageColor3Strip: تعديل لون على طراز الياقوت مع تدرج اللون والتشبع والسطوع وخمسة أنماط لونية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "hue": {
+     "label": "درجة اللون"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_warpbubble": {
+   "name": "Sapphire WarpBubble",
+   "description": "WarpBubble: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_warpbubble2": {
+   "name": "Sapphire WarpBubble2",
+   "description": "WarpBubble2: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_warpcornerpin": {
+   "name": "Sapphire WarpCornerPin",
+   "description": "WarpCornerPin: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_warpdrops": {
+   "name": "Sapphire WarpDrops",
+   "description": "WarpDrops: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_warpfisheye": {
+   "name": "Sapphire WarpFishEye",
+   "description": "WarpFishEye: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_warpmagnify": {
+   "name": "Sapphire WarpMagnify",
+   "description": "WarpMagnify: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_warpperspective": {
+   "name": "Sapphire WarpPerspective",
+   "description": "WarpPerspective: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_warppuddle": {
+   "name": "Sapphire WarpPuddle",
+   "description": "WarpPuddle: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_warppuff": {
+   "name": "Sapphire WarpPuff",
+   "description": "WarpPuff: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_warprepeat": {
+   "name": "Sapphire WarpRepeat",
+   "description": "WarpRepeat: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_warptransform": {
+   "name": "Sapphire WarpTransform",
+   "description": "WarpTransform: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_warpwaves": {
+   "name": "Sapphire WarpWaves",
+   "description": "WarpWaves: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_warpwaves2": {
+   "name": "Sapphire WarpWaves2",
+   "description": "WarpWaves2: التفاف على طراز الياقوت حول نقطة مركزية، مع أنماط تموج ودوامة وموجة وشعاعية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_whiplash": {
+   "name": "Sapphire WhipLash",
+   "description": "WhipLash: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_wipeblobs": {
+   "name": "Sapphire WipeBlobs",
+   "description": "WipeBlobs: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_wipebubble": {
+   "name": "Sapphire WipeBubble",
+   "description": "WipeBubble: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_wipecells": {
+   "name": "Sapphire WipeCells",
+   "description": "WipeCells: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_wipechecker": {
+   "name": "Sapphire WipeChecker",
+   "description": "WipeChecker: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_wipecircle": {
+   "name": "Sapphire WipeCircle",
+   "description": "WipeCircle: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_wipeclock": {
+   "name": "Sapphire WipeClock",
+   "description": "WipeClock: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_wipeclouds": {
+   "name": "Sapphire WipeClouds",
+   "description": "WipeClouds: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_wipediffuse": {
+   "name": "Sapphire WipeDiffuse",
+   "description": "WipeDiffuse: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_wipedots": {
+   "name": "Sapphire WipeDots",
+   "description": "WipeDots: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_wipedoublewedge": {
+   "name": "Sapphire WipeDoubleWedge",
+   "description": "WipeDoubleWedge: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_wipeflux": {
+   "name": "Sapphire WipeFlux",
+   "description": "WipeFlux: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_wipefourwedges": {
+   "name": "Sapphire WipeFourWedges",
+   "description": "WipeFourWedges: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_wipeline": {
+   "name": "Sapphire WipeLine",
+   "description": "WipeLine: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_wipemoire": {
+   "name": "Sapphire WipeMoire",
+   "description": "WipeMoire: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_wipepixelate": {
+   "name": "Sapphire WipePixelate",
+   "description": "WipePixelate: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_wipeplasma": {
+   "name": "Sapphire WipePlasma",
+   "description": "WipePlasma: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_wipepointalize": {
+   "name": "Sapphire WipePointalize",
+   "description": "WipePointalize: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_wiperectangle": {
+   "name": "Sapphire WipeRectangle",
+   "description": "WipeRectangle: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_wiperings": {
+   "name": "Sapphire WipeRings",
+   "description": "WipeRings: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_wipestar": {
+   "name": "Sapphire WipeStar",
+   "description": "WipeStar: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_wipestripes": {
+   "name": "Sapphire WipeStripes",
+   "description": "WipeStripes: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_wipetiles": {
+   "name": "Sapphire WipeTiles",
+   "description": "WipeTiles: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_wipeweave": {
+   "name": "Sapphire WipeWeave",
+   "description": "WipeWeave: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_wipewedge": {
+   "name": "Sapphire WipeWedge",
+   "description": "WipeWedge: انتقال على طراز الياقوت مقابل الطبقة أدناه، مع خمسة أنماط مسح وشعاعي وضوضاء.",
+   "params": {
+    "progress": {
+     "label": "التقدم"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "color": {
+     "label": "اللون"
+    }
+   }
+  },
+  "sapphire_zapfrom": {
+   "name": "Sapphire ZapFrom",
+   "description": "ZapFrom: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_zapto": {
+   "name": "Sapphire ZapTo",
+   "description": "ZapTo: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_zcomp": {
+   "name": "Sapphire ZComp",
+   "description": "ZComp: يمر الضرر على طراز الياقوت مع الحبوب والخدوش وخطوط المسح والكتل وأنماط الغبار.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "scale": {
+     "label": "الحجم"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "color": {
+     "label": "اللون"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_zconvolve": {
+   "name": "Sapphire ZConvolve",
+   "description": "ZConvolve: طمس مدرك للحافة على طراز الياقوت مع التحكم في نصف القطر والاتجاه والعتبة.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "threshold": {
+     "label": "العتبة"
+    }
+   }
+  },
+  "sapphire_zdefocus": {
+   "name": "Sapphire ZDefocus",
+   "description": "ZDefocus: طمس مدرك للحافة على طراز الياقوت مع التحكم في نصف القطر والاتجاه والعتبة.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "angle": {
+     "label": "الزاوية"
+    },
+    "threshold": {
+     "label": "العتبة"
+    }
+   }
+  },
+  "sapphire_zebrafy": {
+   "name": "Sapphire Zebrafy",
+   "description": "Zebrafy: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_zebrafycolor": {
+   "name": "Sapphire ZebrafyColor",
+   "description": "ZebrafyColor: تعديل لون على طراز الياقوت مع تدرج اللون والتشبع والسطوع وخمسة أنماط لونية.",
+   "params": {
+    "amount": {
+     "label": "المبلغ"
+    },
+    "hue": {
+     "label": "درجة اللون"
+    },
+    "saturation": {
+     "label": "التشبع"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_zfogexponential": {
+   "name": "Sapphire ZFogExponential",
+   "description": "ZFogExponential: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_zfoglinear": {
+   "name": "Sapphire ZFogLinear",
+   "description": "ZFogLinear: نسيج إجرائي على طراز الياقوت مع الحجم والسرعة والتغطية وستة أنماط من الضوضاء والأنماط.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "speed": {
+     "label": "السرعة"
+    },
+    "coverage": {
+     "label": "التغطية"
+    },
+    "color1": {
+     "label": "اللون 1"
+    },
+    "color2": {
+     "label": "اللون 2"
+    },
+    "style": {
+     "label": "النمط"
+    }
+   }
+  },
+  "sapphire_zglow": {
+   "name": "Sapphire ZGlow",
+   "description": "ZGlow: يمر الضوء على شكل الياقوت مع العتبة ونصف القطر واللون والعديد من أنماط الحلقات والضوضاء وقوس قزح.",
+   "params": {
+    "color": {
+     "label": "اللون"
+    },
+    "threshold": {
+     "label": "العتبة"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "intensity": {
+     "label": "الشدة"
+    },
+    "style": {
+     "label": "النمط"
+    },
+    "amount": {
+     "label": "المبلغ"
     }
    }
   }

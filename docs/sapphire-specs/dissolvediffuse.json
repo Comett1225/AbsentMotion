@@ -1,0 +1,109 @@
+{
+  "name": "DissolveDiffuse",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolvediffuse/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": [
+        "Dissolve Off to Bg",
+        "Dissolve On from Bg"
+      ],
+      "description": "Selects the direction of the transition. Dissolve Off to Bg: transitions from the current layer to the Background. Dissolve On from Bg: transitions from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If this is off, the transition is performed manually by animating the Dissolve Percent parameter."
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Auto Trans must be disabled for this parameter to be used. Determines the transition ratio between the Foreground and Background inputs; normally animated from 0 to 100 to perform a complete transition. The range line states 0 to 1. The curve controlling this parameter can be adjusted for more detailed control over the timing of the dissolve."
+    },
+    {
+      "name": "Max Amount",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 or greater",
+      "description": "Scales the magnitudes of the diffusion distances."
+    },
+    {
+      "name": "Rel Amount",
+      "type": "X & Y",
+      "default": [
+        1,
+        1
+      ],
+      "range": "0 or greater",
+      "description": "Scales the relative horizontal and vertical amounts of diffusion."
+    },
+    {
+      "name": "Wrap",
+      "type": "X & Y popup menu",
+      "default": [
+        "Reflect",
+        "Reflect"
+      ],
+      "modes": [
+        "No",
+        "Tile",
+        "Reflect"
+      ],
+      "description": "Determines the method for accessing outside the borders of the source images. No: gives black beyond the borders. Tile: repeats a copy of the image. Reflect: repeats a mirrored copy; edges are often less visible with this method."
+    },
+    {
+      "name": "Crop Top",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Top edge of the rectangular subsection of the input image to be processed (part of the Crop Input Parameters group)."
+    },
+    {
+      "name": "Crop Bottom",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Bottom edge of the rectangular subsection of the input image to be processed (part of the Crop Input Parameters group)."
+    },
+    {
+      "name": "Crop Left",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Left edge of the rectangular subsection of the input image to be processed (part of the Crop Input Parameters group)."
+    },
+    {
+      "name": "Crop Right",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Right edge of the rectangular subsection of the input image to be processed (part of the Crop Input Parameters group)."
+    },
+    {
+      "name": "Show Max Amount",
+      "type": "checkbox",
+      "default": true,
+      "description": "Turns on or off the screen user interface for adjusting the Max Amount parameter. Only appears on AE and Premiere, where on-screen widgets are supported."
+    }
+  ],
+  "algorithm": "Diffusion-based dissolve between two clips. Pixels are displaced by random diffusion distances whose magnitude is set by Max Amount and whose horizontal/vertical balance is set by Rel Amount, producing a scrambled, pixelated dissolve. As Dissolve Percent animates from 0 to 1 the foreground is diffused away while the background is diffused into place, so the two images interpenetrate through the distortion pattern. The diffusion distances are in source-image pixels, so the look depends on image resolution. Wrap selects how out-of-bounds samples are obtained (No = black, Tile = repeated copy, Reflect = mirrored copy), and the four Crop parameters restrict processing to a rectangular subsection so bad borders can be avoided. If no Background input is supplied, a fully transparent background is used and the background cannot be diffused during the transition."
+}

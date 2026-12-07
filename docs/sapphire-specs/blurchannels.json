@@ -1,0 +1,269 @@
+{
+  "name": "BlurChannels",
+  "url": "https://borisfx.com/documentation/sapphire/ae/blurchannels/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "button",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "slider",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using, softening edges or quantization artifacts and smoothing time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Inverts the black and white of the Mocha Mask before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask; 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "slider",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Fast adjusts quickly; High gives a better looking mask shape."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": false,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied."
+    },
+    {
+      "name": "Blur Amount",
+      "type": "slider",
+      "default": 0.4,
+      "range": "0 or greater",
+      "description": "Scales the width of the blur for all channels. Adjustable via the Blur Amount widget."
+    },
+    {
+      "name": "Blur Red",
+      "type": "slider",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blur width of the red channel relative to Blur Amount."
+    },
+    {
+      "name": "Blur Green",
+      "type": "slider",
+      "default": 0.5,
+      "range": "0 or greater",
+      "description": "Blur width of the green channel relative to Blur Amount."
+    },
+    {
+      "name": "Blur Blue",
+      "type": "slider",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Blur width of the blue channel relative to Blur Amount."
+    },
+    {
+      "name": "Blur Alpha",
+      "type": "slider",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blur width of the alpha channel, if present, relative to Blur Amount."
+    },
+    {
+      "name": "Blur Rel",
+      "type": "point",
+      "default": [1, 1],
+      "range": "0 or greater",
+      "description": "Relative horizontal and vertical blur widths; set X to 0 for a vertical-only blur, or Y to 0 for a horizontal-only blur."
+    },
+    {
+      "name": "Brightness",
+      "type": "slider",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the result."
+    },
+    {
+      "name": "Scale Red",
+      "type": "slider",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the blurred red channel."
+    },
+    {
+      "name": "Scale Green",
+      "type": "slider",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the blurred green channel."
+    },
+    {
+      "name": "Scale Blue",
+      "type": "slider",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the blurred blue channel."
+    },
+    {
+      "name": "Scale Alpha",
+      "type": "slider",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the blurred alpha channel, if present."
+    },
+    {
+      "name": "Offset Darks",
+      "type": "slider",
+      "default": 0,
+      "range": "-8 to 2",
+      "description": "Adds this gray value to the darker regions; negative values increase contrast."
+    },
+    {
+      "name": "Offset Red",
+      "type": "slider",
+      "default": 0,
+      "range": "-8 to 2",
+      "description": "Adds this value to the red channel of the result."
+    },
+    {
+      "name": "Offset Green",
+      "type": "slider",
+      "default": 0,
+      "range": "-8 to 2",
+      "description": "Adds this value to the green channel of the result."
+    },
+    {
+      "name": "Offset Blue",
+      "type": "slider",
+      "default": 0,
+      "range": "-8 to 2",
+      "description": "Adds this value to the blue channel of the result."
+    },
+    {
+      "name": "Offset Alpha",
+      "type": "slider",
+      "default": 0,
+      "range": "-8 to 2",
+      "description": "Adds this value to the alpha channel of the result, if present."
+    },
+    {
+      "name": "Mix With Source",
+      "type": "slider",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Interpolates between the blurred result (0) and the original source (1)."
+    },
+    {
+      "name": "Filter",
+      "type": "popup",
+      "default": "Gauss",
+      "modes": ["Box", "Triangle", "Gauss"],
+      "description": "The type of convolution filter to blur with: rectangular box, smoother pyramid triangle, or smoothest gaussian."
+    },
+    {
+      "name": "Subpixel",
+      "type": "checkbox",
+      "default": true,
+      "description": "Enables blurring by subpixel amounts for smoother animation of blur amount parameters."
+    },
+    {
+      "name": "Invert Matte",
+      "type": "checkbox",
+      "default": false,
+      "description": "Inverts the Matte input so the effect is applied to black instead of white areas."
+    },
+    {
+      "name": "Matte Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Matte input channels are used to make a monochrome matte."
+    },
+    {
+      "name": "Soft Borders",
+      "type": "checkbox",
+      "default": false,
+      "description": "Adds transparent borders before processing so the result can include soft edges beyond the original image size."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency."
+    },
+    {
+      "name": "Show Blur Amount",
+      "type": "checkbox",
+      "default": true,
+      "description": "Turns the on-screen widget for the blur amount parameters on or off (AE and Premiere only)."
+    }
+  ],
+  "algorithm": "Blurs each channel of the source independently with a separable box, triangle or gaussian convolution. Each channel width is Blur Amount multiplied by its Blur Red/Green/Blue/Alpha factor and by the horizontal/vertical Blur Rel, optionally at subpixel precision. After blurring, per-channel Scale and Offset values plus overall Brightness adjust levels, and Mix With Source interpolates back toward the original. Processing is done in a way that renders quickly even for very large widths, and an optional matte limits the blur to bright matte areas."
+}

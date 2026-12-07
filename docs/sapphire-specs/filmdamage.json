@@ -1,0 +1,689 @@
+{
+  "name": "FilmDamage",
+  "url": "https://borisfx.com/documentation/sapphire/ae/filmdamage/",
+  "params": [
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [
+        0,
+        0
+      ],
+      "range": "any"
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100"
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": [
+        "Fast",
+        "High"
+      ]
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": [
+        "Union",
+        "Intersect",
+        "Mocha Only"
+      ]
+    },
+    {
+      "name": "Grain Amp",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Grain Amp Red",
+      "type": "float",
+      "default": 0.9,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Grain Amp Green",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Grain Amp Blue",
+      "type": "float",
+      "default": 1.6,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Grain Amp Darks",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Grain Amp Brights",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Grain Blur",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Grain Blur Red",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Grain Blur Green",
+      "type": "float",
+      "default": 0.9,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Grain Blur Blue",
+      "type": "float",
+      "default": 1.2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Grain Mono",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Grain Hold",
+      "type": "popup",
+      "default": "Frame",
+      "modes": [
+        "Field",
+        "Frame",
+        "3:2 Pulldown at 0",
+        "3:2 Pulldown at 1",
+        "3:2 Pulldown at 2",
+        "3:2 Pulldown at 3",
+        "3:2 Pulldown at 4"
+      ]
+    },
+    {
+      "name": "Saturation",
+      "type": "float",
+      "default": 1,
+      "range": "any"
+    },
+    {
+      "name": "Scale Lights",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Offset Darks",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Tint Lights",
+      "type": "color",
+      "default": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Tint Darks",
+      "type": "color",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Stain Density",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vary Stain Density",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Stain Print",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Stain Negative",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Stain Size",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vary Stain Size",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Stain Opacity",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Vary Stain Opacity",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vary Stain Brightness",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vary Stain Color",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Stain Color1",
+      "type": "color",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Stain Color2",
+      "type": "color",
+      "default": [
+        0.25,
+        0.125,
+        0
+      ]
+    },
+    {
+      "name": "Dust Density",
+      "type": "float",
+      "default": 30,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vary Dust Density",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Dust On Print",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Dust On Negative",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Dust Size",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vary Dust Size",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Dust Opacity",
+      "type": "float",
+      "default": 0.8,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Vary Dust Opacity",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vary Dust Brightness",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vary Dust Color",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Dust Color1",
+      "type": "color",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Dust Color2",
+      "type": "color",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Hairs",
+      "type": "float",
+      "default": 2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Hair Persistence",
+      "type": "float",
+      "default": 3,
+      "range": "0.1 or greater"
+    },
+    {
+      "name": "Hair Wiggle Amp",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Hair Wiggle Freq",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Hair Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Hair Size",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vary Hair Size",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Hair Color",
+      "type": "color",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Scratches",
+      "type": "integer",
+      "default": 5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Black Scratches",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "White Scratches",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Black Scratch Length",
+      "type": "float",
+      "default": 10,
+      "range": "0 or greater"
+    },
+    {
+      "name": "White Scratch Length",
+      "type": "float",
+      "default": 2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Scratch Width",
+      "type": "float",
+      "default": 0.15,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vary Scratches Width",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Scratches Taper",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Scratch Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Scratch Roughness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Scratch Rough Freq",
+      "type": "float",
+      "default": 150,
+      "range": "0.01 or greater"
+    },
+    {
+      "name": "Gaps",
+      "type": "float",
+      "default": 0.28,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Gaps Freq",
+      "type": "float",
+      "default": 120,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Scratch Area Center",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Scratch Area Width",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Weave Amount",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Weave Frequency",
+      "type": "float",
+      "default": 0.1,
+      "range": "0.01 or greater"
+    },
+    {
+      "name": "Shake Amplitude",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Shake Frequency",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Shake Jumpiness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Shake Random",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Shake Always",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Interframe Border Height",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Shake Time Offset",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Shake Motion Blur",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vignette Darkness",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Vignette Radius",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vignette Edge Softness",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vignette Rel Height",
+      "type": "float",
+      "default": 0.75,
+      "range": "0.1 or greater"
+    },
+    {
+      "name": "Flicker",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Flicker Rand Amp",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Flicker Rand Freq",
+      "type": "float",
+      "default": 10,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Flicker Wave Amp",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Flicker Wave Freq",
+      "type": "float",
+      "default": 5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Defocus",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Defocus Rand Amp",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Defocus Rand Freq",
+      "type": "float",
+      "default": 10,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Defocus Wave Amp",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Defocus Wave Freq",
+      "type": "float",
+      "default": 5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.123,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ]
+    },
+    {
+      "name": "Flip Stamps Vertically",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": [
+        "Luma",
+        "Alpha"
+      ]
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": "off"
+    }
+  ],
+  "algorithm": "Accumulates several independent damage layers on the Source: per-channel grain (amplitude, darks/brights weighting, blur, mono, and field/frame/3:2-pulldown hold patterns), a color-correct stage (saturation, scale lights, offset darks, tint lights/darks), random stains and dust distributed between print and negative, wiggling hairs, black and white scratches with taper, roughness, gaps and weave, vertical projector shake with optional motion blur and an interframe black border, an elliptical corner vignette, and random-plus-wave flicker and defocus. Each section has a master amount plus detail controls, and the final result is blended through the Mask input."
+}

@@ -1,0 +1,222 @@
+{
+  "name": "ColorFuse",
+  "url": "https://borisfx.com/documentation/sapphire/ae/colorfuse/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Inverts the black and white of the Mocha Mask before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "vec2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "enum",
+      "default": "Fast",
+      "range": null,
+      "modes": [
+        { "value": "Fast", "description": "Dilate Mocha in Fast mode for quick adjustments." },
+        { "value": "High", "description": "Dilate Mocha in High quality mode for a better looking mask shape." }
+      ],
+      "description": "Selects whether Dilate Mocha adjusts quickly in default Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Ignore the Mocha Mask and apply the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Bypass the effect and show the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "enum",
+      "default": "Union",
+      "range": null,
+      "modes": [
+        { "value": "Union", "description": "Uses the area covered by both masks together." },
+        { "value": "Intersect", "description": "Uses the area that overlaps between the two masks." },
+        { "value": "Mocha Only", "description": "Ignore the Input Mask and only use the Mocha Mask." }
+      ],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied to the effect."
+    },
+    {
+      "name": "Host Colorspace",
+      "type": "enum",
+      "default": "sRGB",
+      "range": null,
+      "modes": [
+        { "value": "linear", "description": "Use linear for the host colorspace." },
+        { "value": "sRGB", "description": "Use sRGB for the host colorspace." },
+        { "value": "rec709", "description": "Use rec709 for the host colorspace." },
+        { "value": "rec2020", "description": "Use rec2020 for the host colorspace." },
+        { "value": "rec1886", "description": "Use rec1886 for the host colorspace." },
+        { "value": "S-Log1", "description": "Use S-Log1 for the host colorspace." },
+        { "value": "S-Log2", "description": "Use S-Log2 for the host colorspace." },
+        { "value": "S-Log3", "description": "Use S-Log3 for the host colorspace." }
+      ],
+      "description": "Colorspace that the footage should be converted from."
+    },
+    {
+      "name": "Lut Colorspace",
+      "type": "enum",
+      "default": "sRGB",
+      "range": null,
+      "modes": [
+        { "value": "linear", "description": "Use linear for the LUT colorspace." },
+        { "value": "sRGB", "description": "Use sRGB for the LUT colorspace." },
+        { "value": "rec709", "description": "Use rec709 for the LUT colorspace." },
+        { "value": "rec2020", "description": "Use rec2020 for the LUT colorspace." },
+        { "value": "rec1886", "description": "Use rec1886 for the LUT colorspace." },
+        { "value": "S-Log1", "description": "Use S-Log1 for the LUT colorspace." },
+        { "value": "S-Log2", "description": "Use S-Log2 for the LUT colorspace." },
+        { "value": "S-Log3", "description": "Use S-Log3 for the LUT colorspace." }
+      ],
+      "description": "Colorspace ColorFuse should operate in; defines the colorspace the effect LUTs expect."
+    },
+    {
+      "name": "Choose Lut1",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Displays a file dialog to select the first LUT."
+    },
+    {
+      "name": "Lut1 Strength",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "description": "Intensity of the first LUT when applied to the footage."
+    },
+    {
+      "name": "Choose Lut2",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Displays a file dialog to select the second LUT."
+    },
+    {
+      "name": "Lut2 Strength",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Intensity of second LUT when applied to the footage."
+    },
+    {
+      "name": "Choose Lut3",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Displays a file dialog to select the third LUT."
+    },
+    {
+      "name": "Lut3 Strength",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Intensity of third LUT when applied to the footage."
+    },
+    {
+      "name": "Mask Use",
+      "type": "enum",
+      "default": "Luma",
+      "range": null,
+      "modes": [
+        { "value": "Luma", "description": "The luminance of the RGB channels is used." },
+        { "value": "Alpha", "description": "Only the Alpha channel is used." }
+      ],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input by this amount before using."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "If on, inverts the Matte input so the effect is applied where the Matte is black instead of white."
+    }
+  ],
+  "algorithm": "ColorFuse combines up to three user-supplied 3D LUTs into a single stylized look. The source is first converted from the selected Host Colorspace into the selected Lut Colorspace (default sRGB) using built-in shaper LUTs/matrices for that color-space pair, so the user LUTs always see the color space they were designed for. The three LUTs are applied in sequence, each output blended with the running result by that LUT's Strength (0 leaves the previous result unchanged, 1 applies the LUT fully). The result is converted back to the host colorspace. An optional Mask input, also driven by Mocha (opacity, resize, shift, dilation, blur, invert), restricts where the effect is applied; source pixels outside the mask are left unmodified."
+}

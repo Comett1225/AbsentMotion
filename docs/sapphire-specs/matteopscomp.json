@@ -1,0 +1,170 @@
+{
+  "name": "MatteOpsComp",
+  "url": "https://borisfx.com/documentation/sapphire/ae/matteopscomp/",
+  "params": [
+    {
+      "name": "Mocha Project",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100"
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"]
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"]
+    },
+    {
+      "name": "Shrink- Grow+",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Edge Softness",
+      "type": "float",
+      "default": 1,
+      "range": "0.01 or greater"
+    },
+    {
+      "name": "Post Blur",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Filter",
+      "type": "popup",
+      "default": "Triangle",
+      "modes": ["Box", "Triangle", "Gauss"]
+    },
+    {
+      "name": "Matte Use",
+      "type": "popup",
+      "default": "Alpha",
+      "modes": ["Luma", "Alpha"]
+    },
+    {
+      "name": "Invert Matte",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Soft Borders",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Noise Amplitude",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Noise Width",
+      "type": "float",
+      "default": 0.0224,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 100,
+      "range": "0.1 or greater"
+    },
+    {
+      "name": "Frequency Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0.01 or greater"
+    },
+    {
+      "name": "Octaves",
+      "type": "integer",
+      "default": 1,
+      "range": "1 to 10"
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.23,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Noise Shift",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Jitter Frames",
+      "type": "integer",
+      "default": 1,
+      "range": "0 or greater"
+    }
+  ],
+  "algorithm": "Same matte processing as MatteOps, but the processed matte is used directly to composite the Foreground over the Background instead of being output as a channel. The matte comes from the optional Matte input; when it is absent the Foreground's own alpha is used. It is taken from Alpha (or RGB luminance with Matte Use = Luma) and can be inverted. Shrink- Grow+ erodes or dilates the edge by that many approximate pixels with the selected Filter (Box, Triangle, Gauss), Edge Softness controls the resulting edge softness, and Post Blur adds extra blurring; Soft Borders pads with transparency so soft edges can extend beyond the frame. Optional edge noise (Noise Amplitude, limited to Noise Width around the edge) uses fractal noise at Frequency / Frequency Rel X with Octaves layers, positioned by Noise Shift, made repeatable by Seed, and refreshed every N frames per Jitter Frames. The resulting alpha is then used to key the Foreground over the Background, so a shrunk matte pulls the composite edge inward and a grown matte expands it."
+}

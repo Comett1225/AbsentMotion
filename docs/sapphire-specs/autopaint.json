@@ -1,0 +1,202 @@
+{
+  "name": "AutoPaint",
+  "url": "https://borisfx.com/documentation/sapphire/ae/autopaint/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using. This can soften edges or quantization artifacts of the mask and smooth out time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": false,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied to the effect."
+    },
+    {
+      "name": "Style",
+      "type": "popup",
+      "default": "Van Gogh",
+      "modes": ["Van Gogh", "Hairy Paint", "Pointalize"],
+      "description": "Selects the style of brush strokes: Van Gogh aligns stroke directions with image edges, Hairy Paint makes strokes perpendicular to edges, and Pointalize uses cellular pointy shapes with no direction."
+    },
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 50,
+      "range": "0.1 or greater",
+      "description": "The density of brush strokes in the frame. Increase for smaller strokes."
+    },
+    {
+      "name": "Stroke Length",
+      "type": "float",
+      "default": 2,
+      "range": "any",
+      "description": "Determines the length of the brush strokes along the directions of edges in the source clip. A negative value switches between the Van Gogh and Hairy Paint styles."
+    },
+    {
+      "name": "Stroke Align",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 or greater",
+      "description": "Increase to smooth out the directions of the strokes so nearby strokes are more parallel."
+    },
+    {
+      "name": "Smooth Colors",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the source by this amount before generating the brush strokes. Increase to make the colors of nearby strokes more consistent."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Used to initialize the random number generator. Different seeds give different results; the same value gives a repeatable result."
+    },
+    {
+      "name": "Jitter Frames",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "If 0, stroke locations remain the same for every frame. If 1, locations are re-randomized every frame; if 2, every second frame, and so on."
+    },
+    {
+      "name": "Sharpen",
+      "type": "float",
+      "default": 1,
+      "range": "any",
+      "description": "The amount of post-process sharpening applied."
+    },
+    {
+      "name": "Sharpen Width",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 or greater",
+      "description": "The width at which the post-process sharpening filter is applied, relative to stroke size. Higher values affect wider areas from the edges; lower values only affect areas near sharp edges."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency: all opaque (faster when the input has no transparency), normal processing, or premultiplied processing."
+    },
+    {
+      "name": "Mix With Source",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Interpolates between the result (0) and the original source (1)."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask: the luminance of RGB, or only Alpha."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input by this amount before using, providing a smoother transition between matted and unmatted areas. No effect unless a Matte input is provided."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": false,
+      "description": "If on, inverts the Matte input so the effect is applied where the Matte is black instead of white. No effect unless a Matte input is provided."
+    }
+  ],
+  "algorithm": "Repaints the Source with many short brush strokes. Stroke centers are distributed according to Frequency (higher values give smaller, denser strokes), and each stroke is elongated by Stroke Length along the local image-edge direction; the sign of Stroke Length switches between Van Gogh (strokes along edges) and Hairy Paint (strokes perpendicular to edges), while Pointalize uses non-directional cellular dabs. Stroke Align smooths neighboring stroke directions, and Smooth Colors blurs the source before stroke colors are sampled so nearby strokes share color. Seed fixes the random layout and Jitter Frames > 0 re-randomizes stroke positions every N frames. A post-process Sharpen with Sharpen Width restores edge definition; Mix With Source, the Mask input and the Opacity mode control the final composite."
+}

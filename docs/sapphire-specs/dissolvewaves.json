@@ -1,0 +1,138 @@
+{
+  "name": "DissolveWaves",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolvewaves/",
+  "params": [
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": [
+        "Dissolve Off to Bg",
+        "Dissolve On from Bg"
+      ],
+      "description": "Selects the direction of the transition: from the current layer to the Background, or from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup YES-NO",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If off, the transition is performed manually by animating Dissolve Percent."
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Transition ratio between the Foreground and Background inputs; normally animated from 0 to 100 to perform a complete transition. Auto Trans must be disabled for this parameter to be used. Slow In and Slow Out, if positive, also adjust the transition ratio internally."
+    },
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 3,
+      "range": "0.01 or greater",
+      "description": "The frequency of the waves pattern. Increase for more and smaller elements, decrease for fewer and larger."
+    },
+    {
+      "name": "Amplitude",
+      "type": "float",
+      "default": 0.3,
+      "range": "any",
+      "description": "Scales the amount of warping distortion."
+    },
+    {
+      "name": "Rel Amp2",
+      "type": "float",
+      "default": -1,
+      "range": "any",
+      "description": "The relative amplitude of the second input clip warping distortion. If positive instead of negative, the clip is unwarped from the opposite direction."
+    },
+    {
+      "name": "Angle",
+      "type": "float",
+      "default": 45,
+      "range": "any",
+      "description": "The rotation of the overall waves pattern used for the wipe, in degrees."
+    },
+    {
+      "name": "Displace Angle",
+      "type": "float",
+      "default": 90,
+      "range": "any",
+      "description": "The warping direction in degrees relative to the angle of the waves. 0 gives compression-expansion waves, 90 gives side-to-side waves."
+    },
+    {
+      "name": "Phase Start",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The phase shift of the waves. The wave pattern is translated in the direction of Angle by this amount."
+    },
+    {
+      "name": "Phase Speed",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The phase speed of the waves. If non-zero the wave pattern automatically travels at this rate."
+    },
+    {
+      "name": "Slow In",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "description": "If positive, causes the transition to start more gradually."
+    },
+    {
+      "name": "Slow Out",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "description": "If positive, causes the transition to end more gradually."
+    },
+    {
+      "name": "Wrap",
+      "type": "X & Y popup menu",
+      "default": ["Reflect", "Reflect"],
+      "modes": [
+        "No",
+        "Tile",
+        "Reflect"
+      ],
+      "description": "Determines the method for accessing outside the borders of the source images: No gives black beyond the borders; Tile repeats a copy of the image; Reflect repeats a mirrored copy, which often makes edges less visible."
+    },
+    {
+      "name": "Filter",
+      "type": "checkbox",
+      "default": true,
+      "description": "If enabled, the image is adaptively filtered when it is resampled. Gives a better quality result when parts of the image are warped smaller."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Determines the method used for dealing with opacity/transparency: All Opaque renders slightly faster when the input is fully opaque; Normal processes opacity normally; As Premult processes the image as premultiplied (faster, but the result is premultiplied too)."
+    },
+    {
+      "name": "Crop Input Parameters",
+      "type": "group",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Selects a rectangular subsection of the input image to be processed. If Wrap is set to No the exposed borders are transparent; if Wrap is Tile or Reflect the source image is wrapped on the new cropped borders to fill the frame.",
+      "children": [
+        { "name": "Crop Top", "type": "float", "default": 0, "range": "0 or greater" },
+        { "name": "Crop Bottom", "type": "float", "default": 0, "range": "0 or greater" },
+        { "name": "Crop Left", "type": "float", "default": 0, "range": "0 or greater" },
+        { "name": "Crop Right", "type": "float", "default": 0, "range": "0 or greater" }
+      ]
+    }
+  ],
+  "algorithm": "A transition that displaces both clips with a periodic wave pattern. The Foreground is warped away and faded out while the Background is unwarped into place and faded in. Frequency and Amplitude set the wave spacing and distortion strength, Angle rotates the wave pattern, and Displace Angle sets the warp direction relative to it (0 gives compression-expansion waves, 90 gives side-to-side waves). Phase Start offsets the pattern along Angle and Phase Speed makes it travel over time; Rel Amp2 gives the second clip's relative warp (a negative value unwraps it from the opposite direction). Dissolve Percent (0..1) sets the crossfade ratio shaped by Slow In/Slow Out, with Wrap (No/Tile/Reflect) and optional adaptive Filter controlling sampling beyond the frame."
+}

@@ -1,0 +1,247 @@
+{
+  "name": "DistortChroma",
+  "url": "https://borisfx.com/documentation/sapphire/ae/distortchroma/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Opens the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Opens the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Opens the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before use; softens edges or quantization artifacts and smooths time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Strength of the Mocha mask; lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "bool",
+      "default": false,
+      "description": "Inverts the black and white of the Mocha Mask before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask; 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "vec2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before use."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "enum",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Fast adjusts quickly; High gives a better looking mask shape."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "bool",
+      "default": false,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "bool",
+      "default": false,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "enum",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "How to combine the Mocha Mask and Input Mask when both are supplied."
+    },
+    {
+      "name": "Amount",
+      "type": "float",
+      "default": 1,
+      "range": "any",
+      "description": "Severity of the lens distortions; negative inverts the direction of the distortions."
+    },
+    {
+      "name": "Blur Lens",
+      "type": "float",
+      "default": 0.4,
+      "range": "0 or greater",
+      "description": "Smooths out the edges in the lens image before using it."
+    },
+    {
+      "name": "Rotate Warp Dir",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "unit": "degrees",
+      "description": "Rotates the warping direction; non-zero adds unusual twisting effects to the lens distortion."
+    },
+    {
+      "name": "Warp Red",
+      "type": "float",
+      "default": 0.5,
+      "range": "any",
+      "description": "Magnitude of lens distortion for the red end of the spectrum; negative inverts the direction of the red distortions."
+    },
+    {
+      "name": "Warp Blue",
+      "type": "float",
+      "default": 1,
+      "range": "any",
+      "description": "Magnitude of lens distortion for the blue end of the spectrum; negative inverts the direction of the blue distortions."
+    },
+    {
+      "name": "Steps",
+      "type": "int",
+      "default": 8,
+      "range": "3 to 100",
+      "description": "Number of color samples along the spectrum; more steps give a smoother result but require more processing time."
+    },
+    {
+      "name": "Color1",
+      "type": "rgb",
+      "default": [1, 0, 0],
+      "description": "The color at the 'red' end of the spectrum."
+    },
+    {
+      "name": "Color2",
+      "type": "rgb",
+      "default": [0, 1, 0],
+      "description": "The color in the middle of the spectrum."
+    },
+    {
+      "name": "Color3",
+      "type": "rgb",
+      "default": [0, 0, 1],
+      "description": "The color at the 'blue' end of the spectrum."
+    },
+    {
+      "name": "White Balance",
+      "type": "bool",
+      "default": false,
+      "description": "Adjusts the three colors internally so they sum to white; unwarped regions keep their color and the average color of the result is unchanged."
+    },
+    {
+      "name": "Amount Rel",
+      "type": "vec2",
+      "default": [1, 1],
+      "range": "0 or greater",
+      "description": "Relative amounts of horizontal and vertical distortion; no effect unless Amount is positive."
+    },
+    {
+      "name": "Wrap",
+      "type": "vec2_enum",
+      "default": ["Reflect", "Reflect"],
+      "modes": ["No", "Tile", "Reflect"],
+      "description": "How the image is accessed outside its borders: No gives black, Tile repeats a copy, Reflect repeats a mirrored copy."
+    },
+    {
+      "name": "Filter",
+      "type": "bool",
+      "default": true,
+      "description": "Adaptively filters the image when it is resampled, improving quality where the image is warped smaller."
+    },
+    {
+      "name": "Blur Matte",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input before use; smooths the transition between matted and unmatted areas. No effect without a Matte input."
+    },
+    {
+      "name": "Invert Matte",
+      "type": "bool",
+      "default": false,
+      "description": "Inverts the Matte input so the effect is applied where the Matte is black. No effect without a Matte input."
+    },
+    {
+      "name": "Matte Use",
+      "type": "enum",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "How the Matte input channels are used to make a monochrome matte."
+    },
+    {
+      "name": "Opacity",
+      "type": "enum",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Method used for dealing with opacity/transparency."
+    },
+    {
+      "name": "Crop Top",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Top edge of the rectangular input subsection to process."
+    },
+    {
+      "name": "Crop Bottom",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Bottom edge of the rectangular input subsection to process."
+    },
+    {
+      "name": "Crop Left",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Left edge of the rectangular input subsection to process."
+    },
+    {
+      "name": "Crop Right",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Right edge of the rectangular input subsection to process."
+    }
+  ],
+  "algorithm": "Samples the gradient (local slope) of the Lens input, after optional blur by Blur Lens, and uses it to offset the UV coordinates from which the chroma of the Source is read. Warping is applied per spectral band rather than per RGB channel: a spectrum ramp is built from Color1, Color2 and Color3 with Steps samples, and each band is displaced by an amount interpolated between Warp Red and Warp Blue. Because each band is displaced by a different amount, edges split into colored fringes resembling light bent through an arbitrarily shaped prism. Amount scales all displacements, Amount Rel weights the horizontal and vertical axes, and Rotate Warp Dir rotates the gradient direction. White Balance normalizes the ramp so unwarped areas are unchanged. The result is resampled with adaptive filtering and blended back over the Source through the Matte (blur/invert/Luma-Alpha) and the crop region; Wrap controls sampling outside the frame."
+}

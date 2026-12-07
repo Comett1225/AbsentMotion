@@ -1,0 +1,118 @@
+{
+  "name": "WarpCornerPin",
+  "url": "https://borisfx.com/documentation/sapphire/ae/warpcornerpin/",
+  "params": [
+    {
+      "name": "Corner1",
+      "type": "point",
+      "default": [-0.806, 0.133],
+      "range": "any",
+      "description": "Location of the lower-left corner of the source. This parameter can be adjusted using the Corner1 Widget."
+    },
+    {
+      "name": "Corner2",
+      "type": "point",
+      "default": [0.389, 0.577],
+      "range": "any",
+      "description": "Location of the lower-right corner of the source. This parameter can be adjusted using the Corner2 Widget."
+    },
+    {
+      "name": "Corner3",
+      "type": "point",
+      "default": [-0.556, -0.441],
+      "range": "any",
+      "description": "Location of the upper-right corner of the source. This parameter can be adjusted using the Corner3 Widget."
+    },
+    {
+      "name": "Corner4",
+      "type": "point",
+      "default": [0.611, -0.485],
+      "range": "any",
+      "description": "Location of the upper-left corner of the source. This parameter can be adjusted using the Corner4 Widget."
+    },
+    {
+      "name": "Filter",
+      "type": "checkbox",
+      "default": true,
+      "description": "If enabled, the image is adaptively filtered when it is resampled. This gives a better quality result when parts of the image are warped smaller."
+    },
+    {
+      "name": "Bulge",
+      "type": "point",
+      "default": [0, 0],
+      "range": "-1 to 1",
+      "description": "Distorts the perspective of the warped image, so that it appears to bulge in one direction. The documentation states that a value of 1 gives no distortion, values less than one stretch toward the upper/right corner, and values greater than one stretch to the lower/left corner; this wording is inconsistent with the stated default of 0 and range -1 to 1."
+    },
+    {
+      "name": "Wrap",
+      "type": "X & Y popup menu",
+      "default": ["No", "No"],
+      "modes": ["No", "Tile", "Reflect"],
+      "description": "Determines the method for accessing outside the borders of the source image: No gives black beyond the borders; Tile repeats a copy of the image; Reflect repeats a mirrored copy, which often makes edges less visible."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency: All Opaque renders slightly faster when the input image is fully opaque with no transparency (alpha=1); Normal processes opacity normally; As Premult processes as if the image is already in premultiplied form (colors have been scaled by opacity), rendering slightly faster than Normal but also producing premultiplied results, which is sometimes less correct."
+    },
+    {
+      "name": "Crop Top",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Part of the Crop Input Parameters group: selects a rectangular subsection of the input image to be processed. If Wrap is set to No the exposed borders will be transparent; if Wrap is Tile or Reflect the source image is wrapped on the new cropped borders to fill the frame, helping avoid artifacts due to distorting an image with bad edges."
+    },
+    {
+      "name": "Crop Bottom",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Part of the Crop Input Parameters group; see Crop Top."
+    },
+    {
+      "name": "Crop Left",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Part of the Crop Input Parameters group; see Crop Top."
+    },
+    {
+      "name": "Crop Right",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Part of the Crop Input Parameters group; see Crop Top."
+    },
+    {
+      "name": "Show Corner1",
+      "type": "checkbox",
+      "default": true,
+      "note": "AE/Premiere on-screen widget only",
+      "description": "Turns on or off the screen user interface for adjusting the Corner1 parameter."
+    },
+    {
+      "name": "Show Corner2",
+      "type": "checkbox",
+      "default": true,
+      "note": "AE/Premiere on-screen widget only",
+      "description": "Turns on or off the screen user interface for adjusting the Corner2 parameter."
+    },
+    {
+      "name": "Show Corner3",
+      "type": "checkbox",
+      "default": true,
+      "note": "AE/Premiere on-screen widget only",
+      "description": "Turns on or off the screen user interface for adjusting the Corner3 parameter."
+    },
+    {
+      "name": "Show Corner4",
+      "type": "checkbox",
+      "default": true,
+      "note": "AE/Premiere on-screen widget only",
+      "description": "Turns on or off the screen user interface for adjusting the Corner4 parameter."
+    }
+  ],
+  "algorithm": "Performs a 3D perspective warp of the source image so that its four corners land on the four indicated points, useful for positioning the source over an object in another clip such as a billboard or computer screen. Corner1 maps the lower-left, Corner2 the lower-right, Corner3 the upper-right and Corner4 the upper-left source corner; the four correspondences define a projective (homography) transform and the source is resampled through it with adaptive filtering when Filter is on. Bulge applies an additional perspective distortion that makes the warped image appear to bulge in one direction. Samples outside the source use Wrap (black, tiled copy, or mirrored copy). Opacity selects all-opaque fast path, normal alpha processing, or premultiplied processing. The Crop parameters restrict which rectangular part of the input is processed; with Wrap No the exposed borders are transparent, with Tile/Reflect the source is wrapped onto the new borders."
+}

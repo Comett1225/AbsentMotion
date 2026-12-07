@@ -1,0 +1,172 @@
+{
+  "name": "Sketch",
+  "url": "https://borisfx.com/documentation/sapphire/ae/sketch/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "push-button"
+    },
+    {
+      "name": "Save Preset",
+      "type": "push-button"
+    },
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100"
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"]
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"]
+    },
+    {
+      "name": "Style",
+      "type": "popup",
+      "default": "Sketch",
+      "modes": ["Sketch", "Bumpy Sketch"]
+    },
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 50,
+      "range": "1 or greater"
+    },
+    {
+      "name": "Stroke Length",
+      "type": "float",
+      "default": 2,
+      "range": "any"
+    },
+    {
+      "name": "Stroke Align",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Smooth Colors",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Jitter Frames",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Background Color",
+      "type": "rgb",
+      "default": [0.8, 0.8, 0.8]
+    },
+    {
+      "name": "Line Thickness",
+      "type": "float",
+      "default": 0.04,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Line Strength",
+      "type": "float",
+      "default": 0.3,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"]
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"]
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": "off"
+    }
+  ],
+  "algorithm": "Builds a hand-drawn sketch from the Source. The image is analyzed for edge directions, and short random brush strokes are scattered over the frame; Frequency sets stroke density (higher gives smaller, more numerous strokes), Stroke Length sets how far each stroke runs along the local edge direction, and Stroke Align smooths the direction field so neighboring strokes are more parallel. Style selects whether strokes align with edges (Sketch) or run perpendicular to them (Bumpy Sketch); negative Stroke Length also swaps between the two looks. Smooth Colors pre-blurs the source to make nearby stroke colors more consistent. Seed initializes the random generator (same seed gives repeatable placement), and Jitter Frames controls re-randomization over time: 0 keeps stroke positions fixed every frame, 1 re-randomizes each frame, 2 every second frame, and so on. Lines of Line Thickness and Line Strength are composited over Background Color, then alpha is processed per Opacity. Because results depend on image resolution, test at final resolution. The optional Mask input (Luma or Alpha, blurred by Blur Mask, optionally inverted) interpolates between the sketch result and the Source; the Mocha mask is combined with it per Combine Masks."
+}

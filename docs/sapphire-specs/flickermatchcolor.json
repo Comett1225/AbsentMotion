@@ -1,0 +1,48 @@
+{
+  "name": "FlickerMatchColor",
+  "url": "https://borisfx.com/documentation/sapphire/ae/flickermatchcolor/",
+  "params": [
+    {
+      "name": "Rect Corner1",
+      "type": "point",
+      "components": ["X", "Y"],
+      "default": [-0.583, -0.441],
+      "range": "any",
+      "description": "Upper left corner of the rectangle used to measure the flicker, in screen coordinates."
+    },
+    {
+      "name": "Rect Corner2",
+      "type": "point",
+      "components": ["X", "Y"],
+      "default": [0.583, 0.441],
+      "range": "any",
+      "description": "Lower right corner of the rectangle used to measure the flicker, in screen coordinates."
+    },
+    {
+      "name": "Match Color",
+      "type": "color",
+      "default": [0.5, 0.5, 0.5],
+      "description": "The average Match color in the rectangle for which the Source input is unchanged."
+    },
+    {
+      "name": "Set Match Color",
+      "type": "button",
+      "default": null,
+      "description": "Momentary button. Sets Match Color to the average Match clip color in the rectangle at the current frame, making the output equal the Source at that frame. Retains no value and turns back off immediately."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Method for dealing with opacity/transparency. All Opaque renders slightly faster for fully opaque input; As Premult processes as if the image is already premultiplied and outputs premultiplied results."
+    },
+    {
+      "name": "Show Rect",
+      "type": "checkbox",
+      "default": true,
+      "description": "Turns the on-screen widget for the Rect Corner parameters on or off. AE and Premiere only."
+    }
+  ],
+  "algorithm": "Flicker-matching in color. For each frame, average the Match clip's RGB inside the rectangle (Rect Corner1..Rect Corner2), then divide the reference Match Color by that average to obtain a per-channel gain. Multiply the Source RGB by this gain, so a frame whose average equals Match Color passes through unchanged; frames that are brighter or dimmer than the reference are scaled up or down per channel. The rectangle should sit over a mid/light gray area of the Match clip. Alpha is handled according to the Opacity mode."
+}

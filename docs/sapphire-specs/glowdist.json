@@ -1,0 +1,117 @@
+{
+  "name": "GlowDist",
+  "url": "https://borisfx.com/documentation/sapphire/ae/glowdist/",
+  "params": [
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 0.8,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Color",
+      "type": "color",
+      "default": [1, 1, 1]
+    },
+    {
+      "name": "Threshold",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Threshold Add Color",
+      "type": "color",
+      "default": [0, 0, 0]
+    },
+    {
+      "name": "Glow Width",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Width Red",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Width Green",
+      "type": "float",
+      "default": 1.2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Width Blue",
+      "type": "float",
+      "default": 1.4,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Show",
+      "type": "popup",
+      "default": "Result",
+      "modes": ["Result", "Threshold"]
+    },
+    {
+      "name": "Combine",
+      "type": "popup",
+      "default": "Screen",
+      "modes": ["Mult", "Add", "Screen", "Difference", "Overlay"]
+    },
+    {
+      "name": "Affect Alpha",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Glow From Alpha",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Glow Under Source",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Light Background",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Source Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Bg Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Invert Matte",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"]
+    },
+    {
+      "name": "Show Glow Width",
+      "type": "checkbox",
+      "default": "on"
+    }
+  ],
+  "algorithm": "Detects edges in the Source where brightness crosses Threshold (optionally raised on a specific color by Threshold Add Color) and computes, for pixels on the darker side of each edge, the distance to that edge. The glow value is a distance falloff from the edge with Width Red, Width Green, and Width Blue dividing the distance separately per channel; because the defaults differ (1, 1.2, 1.4) the glow shifts color with distance, and equal widths yield a single Color. Glow Width scales all three distances, Brightness scales intensity, and the falloff is evaluated against the darker side so edge-adjacent shadows light up like an equal-brightness aura. The glow is combined with the Source or Background through Combine (Mult, Add, Screen, Difference, Overlay, bypassed when Light Background is raised), Source Opacity and Glow Under Source control how the source sits over it, Affect Alpha lets the glow contribute opacity, and Show can output the threshold matte."
+}

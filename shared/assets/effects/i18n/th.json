@@ -24,7 +24,10 @@
   "aetone": "สีและโทน",
   "aetime": "เวลาและการเคลื่อนไหว",
   "aenoise": "การสร้างและนอยซ์",
-  "aekey": "แมตต์/มาสก์/คีย์"
+  "aekey": "แมตต์/มาสก์/คีย์",
+  "sapphire": "Sapphire",
+  "aftereffects": "After Effects",
+  "cycore": "CyCoreFX HD"
  },
  "effects": {
   "advancedchromakey": {
@@ -12172,6 +12175,5619 @@
     },
     "freeze": {
      "label": "แช่แข็งเวลา"
+    }
+   }
+  },
+  "sapphire_advanceddefocus": {
+   "name": "Sapphire AdvancedDefocus",
+   "description": "AdvancedDefocus: ภาพเบลอแบบ Edge-Aware แบบ Sapphire พร้อมการควบคุมรัศมี ทิศทาง และเกณฑ์",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    }
+   }
+  },
+  "sapphire_aurora": {
+   "name": "Sapphire Aurora",
+   "description": "Aurora: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_autopaint": {
+   "name": "Sapphire AutoPaint",
+   "description": "AutoPaint: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_bandpass": {
+   "name": "Sapphire BandPass",
+   "description": "BandPass: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_beauty": {
+   "name": "Sapphire Beauty",
+   "description": "Beauty: ภาพเบลอแบบ Edge-Aware แบบ Sapphire พร้อมการควบคุมรัศมี ทิศทาง และเกณฑ์",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    }
+   }
+  },
+  "sapphire_blurchannels": {
+   "name": "Sapphire BlurChannels",
+   "description": "BlurChannels: ภาพเบลอแบบ Edge-Aware แบบ Sapphire พร้อมการควบคุมรัศมี ทิศทาง และเกณฑ์",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    }
+   }
+  },
+  "sapphire_blurchroma": {
+   "name": "Sapphire BlurChroma",
+   "description": "BlurChroma: ภาพเบลอแบบ Edge-Aware แบบ Sapphire พร้อมการควบคุมรัศมี ทิศทาง และเกณฑ์",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    }
+   }
+  },
+  "sapphire_blurmocurves": {
+   "name": "Sapphire BlurMoCurves",
+   "description": "BlurMoCurves: ภาพเบลอแบบ Edge-Aware แบบ Sapphire พร้อมการควบคุมรัศมี ทิศทาง และเกณฑ์",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    }
+   }
+  },
+  "sapphire_blurmotion": {
+   "name": "Sapphire BlurMotion",
+   "description": "BlurMotion: ภาพเบลอแบบ Edge-Aware แบบ Sapphire พร้อมการควบคุมรัศมี ทิศทาง และเกณฑ์",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    }
+   }
+  },
+  "sapphire_bokehlights": {
+   "name": "Sapphire BokehLights",
+   "description": "BokehLights: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_brushchalk": {
+   "name": "Sapphire BrushChalk",
+   "description": "BrushChalk: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_brushoil": {
+   "name": "Sapphire BrushOil",
+   "description": "BrushOil: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_cardflip": {
+   "name": "Sapphire CardFlip",
+   "description": "CardFlip: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_cartoonpaint": {
+   "name": "Sapphire CartoonPaint",
+   "description": "CartoonPaint: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_caustics": {
+   "name": "Sapphire Caustics",
+   "description": "Caustics: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_channelswitcher": {
+   "name": "Sapphire ChannelSwitcher",
+   "description": "ChannelSwitcher: การปรับแต่งสีแบบแซฟไฟร์พร้อมเฉดสี ความอิ่มตัวของสี ความสว่าง และสไตล์โทนสี 5 แบบ",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "hue": {
+     "label": "เฉดสี"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_clampchroma": {
+   "name": "Sapphire ClampChroma",
+   "description": "ClampChroma: การปรับแต่งสีแบบแซฟไฟร์พร้อมเฉดสี ความอิ่มตัวของสี ความสว่าง และสไตล์โทนสี 5 แบบ",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "hue": {
+     "label": "เฉดสี"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_cloudscolorsmooth": {
+   "name": "Sapphire CloudsColorSmooth",
+   "description": "CloudsColorSmooth: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_cloudsmultcolor": {
+   "name": "Sapphire CloudsMultColor",
+   "description": "CloudsMultColor: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_cloudsperspective": {
+   "name": "Sapphire CloudsPerspective",
+   "description": "CloudsPerspective: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_cloudspsyko": {
+   "name": "Sapphire CloudsPsyko",
+   "description": "CloudsPsyko: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_cloudsvortex": {
+   "name": "Sapphire CloudsVortex",
+   "description": "CloudsVortex: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_colorfuse": {
+   "name": "Sapphire ColorFuse",
+   "description": "ColorFuse: การปรับแต่งสีแบบแซฟไฟร์พร้อมเฉดสี ความอิ่มตัวของสี ความสว่าง และสไตล์โทนสี 5 แบบ",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "hue": {
+     "label": "เฉดสี"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_convolve": {
+   "name": "Sapphire Convolve",
+   "description": "Convolve: ภาพเบลอแบบ Edge-Aware แบบ Sapphire พร้อมการควบคุมรัศมี ทิศทาง และเกณฑ์",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    }
+   }
+  },
+  "sapphire_convolvecomp": {
+   "name": "Sapphire ConvolveComp",
+   "description": "ConvolveComp: ภาพเบลอแบบ Edge-Aware แบบ Sapphire พร้อมการควบคุมรัศมี ทิศทาง และเกณฑ์",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    }
+   }
+  },
+  "sapphire_crosshatch": {
+   "name": "Sapphire Crosshatch",
+   "description": "Crosshatch: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_cuttodissolve": {
+   "name": "Sapphire CutToDissolve",
+   "description": "CutToDissolve: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_defocusprism": {
+   "name": "Sapphire DefocusPrism",
+   "description": "DefocusPrism: ภาพเบลอแบบ Edge-Aware แบบ Sapphire พร้อมการควบคุมรัศมี ทิศทาง และเกณฑ์",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    }
+   }
+  },
+  "sapphire_diffuse": {
+   "name": "Sapphire Diffuse",
+   "description": "Diffuse: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_digitaldamage": {
+   "name": "Sapphire DigitalDamage",
+   "description": "DigitalDamage: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_dissolve": {
+   "name": "Sapphire Dissolve",
+   "description": "Dissolve: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_dissolveautopaint": {
+   "name": "Sapphire DissolveAutoPaint",
+   "description": "DissolveAutoPaint: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_dissolvebubble": {
+   "name": "Sapphire DissolveBubble",
+   "description": "DissolveBubble: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_dissolvedefocus": {
+   "name": "Sapphire DissolveDefocus",
+   "description": "DissolveDefocus: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_dissolvediffuse": {
+   "name": "Sapphire DissolveDiffuse",
+   "description": "DissolveDiffuse: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_dissolvedigitaldamage": {
+   "name": "Sapphire DissolveDigitalDamage",
+   "description": "DissolveDigitalDamage: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_dissolvedistort": {
+   "name": "Sapphire DissolveDistort",
+   "description": "DissolveDistort: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_dissolveedgerays": {
+   "name": "Sapphire DissolveEdgeRays",
+   "description": "DissolveEdgeRays: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_dissolvefilm": {
+   "name": "Sapphire DissolveFilm",
+   "description": "DissolveFilm: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_dissolveflashbulbs": {
+   "name": "Sapphire DissolveFlashbulbs",
+   "description": "DissolveFlashbulbs: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_dissolveglare": {
+   "name": "Sapphire DissolveGlare",
+   "description": "DissolveGlare: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_dissolveglint": {
+   "name": "Sapphire DissolveGlint",
+   "description": "DissolveGlint: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_dissolveglintrainbow": {
+   "name": "Sapphire DissolveGlintRainbow",
+   "description": "DissolveGlintRainbow: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_dissolveglow": {
+   "name": "Sapphire DissolveGlow",
+   "description": "DissolveGlow: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_dissolvelensflare": {
+   "name": "Sapphire DissolveLensFlare",
+   "description": "DissolveLensFlare: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_dissolvelightleak": {
+   "name": "Sapphire DissolveLightLeak",
+   "description": "DissolveLightLeak: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_dissolveluma": {
+   "name": "Sapphire DissolveLuma",
+   "description": "DissolveLuma: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_dissolvepixelmosh": {
+   "name": "Sapphire DissolvePixelMosh",
+   "description": "DissolvePixelMosh: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_dissolvepixelsort": {
+   "name": "Sapphire DissolvePixelSort",
+   "description": "DissolvePixelSort: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_dissolvepuddle": {
+   "name": "Sapphire DissolvePuddle",
+   "description": "DissolvePuddle: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_dissolverays": {
+   "name": "Sapphire DissolveRays",
+   "description": "DissolveRays: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_dissolvespeckle": {
+   "name": "Sapphire DissolveSpeckle",
+   "description": "DissolveSpeckle: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_dissolvestatic": {
+   "name": "Sapphire DissolveStatic",
+   "description": "DissolveStatic: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_dissolvetiles": {
+   "name": "Sapphire DissolveTiles",
+   "description": "DissolveTiles: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_dissolveultraglow": {
+   "name": "Sapphire DissolveUltraGlow",
+   "description": "DissolveUltraGlow: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_dissolvevortex": {
+   "name": "Sapphire DissolveVortex",
+   "description": "DissolveVortex: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_dissolvewaves": {
+   "name": "Sapphire DissolveWaves",
+   "description": "DissolveWaves: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_dissolvezap": {
+   "name": "Sapphire DissolveZap",
+   "description": "DissolveZap: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_distort": {
+   "name": "Sapphire Distort",
+   "description": "Distort: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_distortblur": {
+   "name": "Sapphire DistortBlur",
+   "description": "DistortBlur: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_distortchroma": {
+   "name": "Sapphire DistortChroma",
+   "description": "DistortChroma: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_distortrgb": {
+   "name": "Sapphire DistortRGB",
+   "description": "DistortRGB: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_dogvision": {
+   "name": "Sapphire DogVision",
+   "description": "DogVision: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_edgeawareblur": {
+   "name": "Sapphire EdgeAwareBlur",
+   "description": "EdgeAwareBlur: ภาพเบลอแบบ Edge-Aware แบบ Sapphire พร้อมการควบคุมรัศมี ทิศทาง และเกณฑ์",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    }
+   }
+  },
+  "sapphire_edgeblur": {
+   "name": "Sapphire EdgeBlur",
+   "description": "EdgeBlur: ภาพเบลอแบบ Edge-Aware แบบ Sapphire พร้อมการควบคุมรัศมี ทิศทาง และเกณฑ์",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    }
+   }
+  },
+  "sapphire_edgedetect": {
+   "name": "Sapphire EdgeDetect",
+   "description": "EdgeDetect: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_edgedetectdouble": {
+   "name": "Sapphire EdgeDetectDouble",
+   "description": "EdgeDetectDouble: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_edgeflash": {
+   "name": "Sapphire EdgeFlash",
+   "description": "EdgeFlash: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_edgesindirection": {
+   "name": "Sapphire EdgesInDirection",
+   "description": "EdgesInDirection: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_effect": {
+   "name": "Sapphire Effect",
+   "description": "Effect: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_embossdistort": {
+   "name": "Sapphire EmbossDistort",
+   "description": "EmbossDistort: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_embossglass": {
+   "name": "Sapphire EmbossGlass",
+   "description": "EmbossGlass: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_embossshiny": {
+   "name": "Sapphire EmbossShiny",
+   "description": "EmbossShiny: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_etching": {
+   "name": "Sapphire Etching",
+   "description": "Etching: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_feedback": {
+   "name": "Sapphire Feedback",
+   "description": "Feedback: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_feedbackbubble": {
+   "name": "Sapphire FeedbackBubble",
+   "description": "FeedbackBubble: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_feedbackdistort": {
+   "name": "Sapphire FeedbackDistort",
+   "description": "FeedbackDistort: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_fieldremove": {
+   "name": "Sapphire FieldRemove",
+   "description": "FieldRemove: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_filmburn": {
+   "name": "Sapphire FilmBurn",
+   "description": "FilmBurn: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_filmburntransition": {
+   "name": "Sapphire FilmBurnTransition",
+   "description": "FilmBurnTransition: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_filmdamage": {
+   "name": "Sapphire FilmDamage",
+   "description": "FilmDamage: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_filmroll": {
+   "name": "Sapphire FilmRoll",
+   "description": "FilmRoll: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_flashbulbs": {
+   "name": "Sapphire Flashbulbs",
+   "description": "Flashbulbs: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_flickermatch": {
+   "name": "Sapphire FlickerMatch",
+   "description": "FlickerMatch: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_flickermatchcolor": {
+   "name": "Sapphire FlickerMatchColor",
+   "description": "FlickerMatchColor: การปรับแต่งสีแบบแซฟไฟร์พร้อมเฉดสี ความอิ่มตัวของสี ความสว่าง และสไตล์โทนสี 5 แบบ",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "hue": {
+     "label": "เฉดสี"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_flickermatchmatte": {
+   "name": "Sapphire FlickerMatchMatte",
+   "description": "FlickerMatchMatte: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_flickermchmattecolor": {
+   "name": "Sapphire FlickerMchMatteColor",
+   "description": "FlickerMchMatteColor: การปรับแต่งสีแบบแซฟไฟร์พร้อมเฉดสี ความอิ่มตัวของสี ความสว่าง และสไตล์โทนสี 5 แบบ",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "hue": {
+     "label": "เฉดสี"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_flickerremove": {
+   "name": "Sapphire FlickerRemove",
+   "description": "FlickerRemove: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_flickerremovecolor": {
+   "name": "Sapphire FlickerRemoveColor",
+   "description": "FlickerRemoveColor: การปรับแต่งสีแบบแซฟไฟร์พร้อมเฉดสี ความอิ่มตัวของสี ความสว่าง และสไตล์โทนสี 5 แบบ",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "hue": {
+     "label": "เฉดสี"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_flickerremovematte": {
+   "name": "Sapphire FlickerRemoveMatte",
+   "description": "FlickerRemoveMatte: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_flickerrmmattecolor": {
+   "name": "Sapphire FlickerRmMatteColor",
+   "description": "FlickerRmMatteColor: การปรับแต่งสีแบบแซฟไฟร์พร้อมเฉดสี ความอิ่มตัวของสี ความสว่าง และสไตล์โทนสี 5 แบบ",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "hue": {
+     "label": "เฉดสี"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_fluttercut": {
+   "name": "Sapphire FlutterCut",
+   "description": "FlutterCut: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_flyseyecircles": {
+   "name": "Sapphire FlysEyeCircles",
+   "description": "FlysEyeCircles: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_flyseyehex": {
+   "name": "Sapphire FlysEyeHex",
+   "description": "FlysEyeHex: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_flyseyerect": {
+   "name": "Sapphire FlysEyeRect",
+   "description": "FlysEyeRect: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_freelens": {
+   "name": "Sapphire FreeLens",
+   "description": "FreeLens: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_freezeframe": {
+   "name": "Sapphire FreezeFrame",
+   "description": "FreezeFrame: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_getframe": {
+   "name": "Sapphire GetFrame",
+   "description": "GetFrame: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_glare": {
+   "name": "Sapphire Glare",
+   "description": "Glare: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_glintrainbow": {
+   "name": "Sapphire GlintRainbow",
+   "description": "GlintRainbow: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_glowaura": {
+   "name": "Sapphire GlowAura",
+   "description": "GlowAura: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_glowdarks": {
+   "name": "Sapphire GlowDarks",
+   "description": "GlowDarks: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_glowdist": {
+   "name": "Sapphire GlowDist",
+   "description": "GlowDist: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_glownoise": {
+   "name": "Sapphire GlowNoise",
+   "description": "GlowNoise: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_gloworthicon": {
+   "name": "Sapphire GlowOrthicon",
+   "description": "GlowOrthicon: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_glowrainbow": {
+   "name": "Sapphire GlowRainbow",
+   "description": "GlowRainbow: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_glowrings": {
+   "name": "Sapphire GlowRings",
+   "description": "GlowRings: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_gradient": {
+   "name": "Sapphire Gradient",
+   "description": "Gradient: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_gradientmulti": {
+   "name": "Sapphire GradientMulti",
+   "description": "GradientMulti: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_gradientradial": {
+   "name": "Sapphire GradientRadial",
+   "description": "GradientRadial: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_grain": {
+   "name": "Sapphire Grain",
+   "description": "Grain: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_grainremove": {
+   "name": "Sapphire GrainRemove",
+   "description": "GrainRemove: ภาพเบลอแบบ Edge-Aware แบบ Sapphire พร้อมการควบคุมรัศมี ทิศทาง และเกณฑ์",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    }
+   }
+  },
+  "sapphire_grainstatic": {
+   "name": "Sapphire GrainStatic",
+   "description": "GrainStatic: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_grunge": {
+   "name": "Sapphire Grunge",
+   "description": "Grunge: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_halation": {
+   "name": "Sapphire Halation",
+   "description": "Halation: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_halftone": {
+   "name": "Sapphire HalfTone",
+   "description": "HalfTone: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_halftonecolor": {
+   "name": "Sapphire HalfToneColor",
+   "description": "HalfToneColor: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_halftonerings": {
+   "name": "Sapphire HalfToneRings",
+   "description": "HalfToneRings: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_hotspots": {
+   "name": "Sapphire Hotspots",
+   "description": "Hotspots: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_hyperpull": {
+   "name": "Sapphire HyperPull",
+   "description": "HyperPull: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_hyperpush": {
+   "name": "Sapphire HyperPush",
+   "description": "HyperPush: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_jitterframes": {
+   "name": "Sapphire JitterFrames",
+   "description": "JitterFrames: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_jpegdamage": {
+   "name": "Sapphire JpegDamage",
+   "description": "JpegDamage: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_kaleidodiamonds": {
+   "name": "Sapphire KaleidoDiamonds",
+   "description": "KaleidoDiamonds: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_kaleidooct": {
+   "name": "Sapphire KaleidoOct",
+   "description": "KaleidoOct: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_kaleidopolar": {
+   "name": "Sapphire KaleidoPolar",
+   "description": "KaleidoPolar: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_kaleidoradial": {
+   "name": "Sapphire KaleidoRadial",
+   "description": "KaleidoRadial: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_kaleidosquares": {
+   "name": "Sapphire KaleidoSquares",
+   "description": "KaleidoSquares: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_kaleidotriangles": {
+   "name": "Sapphire KaleidoTriangles",
+   "description": "KaleidoTriangles: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_laserbeam": {
+   "name": "Sapphire LaserBeam",
+   "description": "LaserBeam: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_layer": {
+   "name": "Sapphire Layer",
+   "description": "Layer: การปรับแต่งสีแบบแซฟไฟร์พร้อมเฉดสี ความอิ่มตัวของสี ความสว่าง และสไตล์โทนสี 5 แบบ",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "hue": {
+     "label": "เฉดสี"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_lensflare": {
+   "name": "Sapphire LensFlare",
+   "description": "LensFlare: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_lensflareautotrack": {
+   "name": "Sapphire LensFlareAutoTrack",
+   "description": "LensFlareAutoTrack: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_light3d": {
+   "name": "Sapphire Light3D",
+   "description": "Light3D: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_lightleak": {
+   "name": "Sapphire LightLeak",
+   "description": "LightLeak: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_luna": {
+   "name": "Sapphire Luna",
+   "description": "Luna: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_mathops": {
+   "name": "Sapphire MathOps",
+   "description": "MathOps: การปรับแต่งสีแบบแซฟไฟร์พร้อมเฉดสี ความอิ่มตัวของสี ความสว่าง และสไตล์โทนสี 5 แบบ",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "hue": {
+     "label": "เฉดสี"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_matteops": {
+   "name": "Sapphire MatteOps",
+   "description": "MatteOps: การปรับแต่งสีแบบแซฟไฟร์พร้อมเฉดสี ความอิ่มตัวของสี ความสว่าง และสไตล์โทนสี 5 แบบ",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "hue": {
+     "label": "เฉดสี"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_matteopscomp": {
+   "name": "Sapphire MatteOpsComp",
+   "description": "MatteOpsComp: การปรับแต่งสีแบบแซฟไฟร์พร้อมเฉดสี ความอิ่มตัวของสี ความสว่าง และสไตล์โทนสี 5 แบบ",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "hue": {
+     "label": "เฉดสี"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_median": {
+   "name": "Sapphire Median",
+   "description": "Median: ภาพเบลอแบบ Edge-Aware แบบ Sapphire พร้อมการควบคุมรัศมี ทิศทาง และเกณฑ์",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    }
+   }
+  },
+  "sapphire_mochawhip": {
+   "name": "Sapphire MochaWhip",
+   "description": "MochaWhip: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_monochrome": {
+   "name": "Sapphire Monochrome",
+   "description": "Monochrome: การปรับแต่งสีแบบแซฟไฟร์พร้อมเฉดสี ความอิ่มตัวของสี ความสว่าง และสไตล์โทนสี 5 แบบ",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "hue": {
+     "label": "เฉดสี"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_mosaic": {
+   "name": "Sapphire Mosaic",
+   "description": "Mosaic: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_motiondetect": {
+   "name": "Sapphire MotionDetect",
+   "description": "MotionDetect: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_multitone": {
+   "name": "Sapphire MultiTone",
+   "description": "MultiTone: การปรับแต่งสีแบบแซฟไฟร์พร้อมเฉดสี ความอิ่มตัวของสี ความสว่าง และสไตล์โทนสี 5 แบบ",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "hue": {
+     "label": "เฉดสี"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_muzzleflash": {
+   "name": "Sapphire MuzzleFlash",
+   "description": "MuzzleFlash: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_nearestcolor": {
+   "name": "Sapphire NearestColor",
+   "description": "NearestColor: การปรับแต่งสีแบบแซฟไฟร์พร้อมเฉดสี ความอิ่มตัวของสี ความสว่าง และสไตล์โทนสี 5 แบบ",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "hue": {
+     "label": "เฉดสี"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_nightsky": {
+   "name": "Sapphire NightSky",
+   "description": "NightSky: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_ociotransform": {
+   "name": "Sapphire OCIOTransform",
+   "description": "OCIOTransform: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_parallaxstrips": {
+   "name": "Sapphire ParallaxStrips",
+   "description": "ParallaxStrips: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_parallaxstripstransition": {
+   "name": "Sapphire ParallaxStripsTransition",
+   "description": "ParallaxStripsTransition: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_pixelmosh": {
+   "name": "Sapphire PixelMosh",
+   "description": "PixelMosh: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_pixelsort": {
+   "name": "Sapphire PixelSort",
+   "description": "PixelSort: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_posterize": {
+   "name": "Sapphire Posterize",
+   "description": "Posterize: การปรับแต่งสีแบบแซฟไฟร์พร้อมเฉดสี ความอิ่มตัวของสี ความสว่าง และสไตล์โทนสี 5 แบบ",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "hue": {
+     "label": "เฉดสี"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_prismlens": {
+   "name": "Sapphire PrismLens",
+   "description": "PrismLens: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_pseudocolor": {
+   "name": "Sapphire PseudoColor",
+   "description": "PseudoColor: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_psykoblobs": {
+   "name": "Sapphire PsykoBlobs",
+   "description": "PsykoBlobs: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_psykostripes": {
+   "name": "Sapphire PsykoStripes",
+   "description": "PsykoStripes: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_quadtone": {
+   "name": "Sapphire QuadTone",
+   "description": "QuadTone: การปรับแต่งสีแบบแซฟไฟร์พร้อมเฉดสี ความอิ่มตัวของสี ความสว่าง และสไตล์โทนสี 5 แบบ",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "hue": {
+     "label": "เฉดสี"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_rackdfcomp": {
+   "name": "Sapphire RackDfComp",
+   "description": "RackDfComp: ภาพเบลอแบบ Edge-Aware แบบ Sapphire พร้อมการควบคุมรัศมี ทิศทาง และเกณฑ์",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    }
+   }
+  },
+  "sapphire_randomedits": {
+   "name": "Sapphire RandomEdits",
+   "description": "RandomEdits: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_repairframes": {
+   "name": "Sapphire RepairFrames",
+   "description": "RepairFrames: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_retime": {
+   "name": "Sapphire Retime",
+   "description": "Retime: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_reverseclip": {
+   "name": "Sapphire ReverseClip",
+   "description": "ReverseClip: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_reverseedits": {
+   "name": "Sapphire ReverseEdits",
+   "description": "ReverseEdits: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_romantile": {
+   "name": "Sapphire RomanTile",
+   "description": "RomanTile: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_scanlinesmono": {
+   "name": "Sapphire ScanLinesMono",
+   "description": "ScanLinesMono: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_shake": {
+   "name": "Sapphire Shake",
+   "description": "Shake: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_shape": {
+   "name": "Sapphire Shape",
+   "description": "Shape: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_showbadcolors": {
+   "name": "Sapphire ShowBadColors",
+   "description": "ShowBadColors: การปรับแต่งสีแบบแซฟไฟร์พร้อมเฉดสี ความอิ่มตัวของสี ความสว่าง และสไตล์โทนสี 5 แบบ",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "hue": {
+     "label": "เฉดสี"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_sketch": {
+   "name": "Sapphire Sketch",
+   "description": "Sketch: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_softfocus": {
+   "name": "Sapphire SoftFocus",
+   "description": "SoftFocus: ภาพเบลอแบบ Edge-Aware แบบ Sapphire พร้อมการควบคุมรัศมี ทิศทาง และเกณฑ์",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    }
+   }
+  },
+  "sapphire_solarize": {
+   "name": "Sapphire Solarize",
+   "description": "Solarize: การปรับแต่งสีแบบแซฟไฟร์พร้อมเฉดสี ความอิ่มตัวของสี ความสว่าง และสไตล์โทนสี 5 แบบ",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "hue": {
+     "label": "เฉดสี"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_sparkles": {
+   "name": "Sapphire Sparkles",
+   "description": "Sparkles: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_sparklescolor": {
+   "name": "Sapphire SparklesColor",
+   "description": "SparklesColor: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_streaks": {
+   "name": "Sapphire Streaks",
+   "description": "Streaks: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_stretchframeedges": {
+   "name": "Sapphire StretchFrameEdges",
+   "description": "StretchFrameEdges: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_stripslide": {
+   "name": "Sapphire StripSlide",
+   "description": "StripSlide: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_stripslidetransition": {
+   "name": "Sapphire StripSlideTransition",
+   "description": "StripSlideTransition: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_swish3d": {
+   "name": "Sapphire Swish3D",
+   "description": "Swish3D: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_swishpan": {
+   "name": "Sapphire SwishPan",
+   "description": "SwishPan: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_texturecells": {
+   "name": "Sapphire TextureCells",
+   "description": "TextureCells: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_texturechromaspiral": {
+   "name": "Sapphire TextureChromaSpiral",
+   "description": "TextureChromaSpiral: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_textureflux": {
+   "name": "Sapphire TextureFlux",
+   "description": "TextureFlux: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_texturefolded": {
+   "name": "Sapphire TextureFolded",
+   "description": "TextureFolded: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_textureloops": {
+   "name": "Sapphire TextureLoops",
+   "description": "TextureLoops: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_texturemicro": {
+   "name": "Sapphire TextureMicro",
+   "description": "TextureMicro: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_texturemoire": {
+   "name": "Sapphire TextureMoire",
+   "description": "TextureMoire: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_textureneurons": {
+   "name": "Sapphire TextureNeurons",
+   "description": "TextureNeurons: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_texturenoiseemboss": {
+   "name": "Sapphire TextureNoiseEmboss",
+   "description": "TextureNoiseEmboss: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_texturenoisepaint": {
+   "name": "Sapphire TextureNoisePaint",
+   "description": "TextureNoisePaint: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_textureplasma": {
+   "name": "Sapphire TexturePlasma",
+   "description": "TexturePlasma: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_textureridges": {
+   "name": "Sapphire TextureRidges",
+   "description": "TextureRidges: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_texturespots": {
+   "name": "Sapphire TextureSpots",
+   "description": "TextureSpots: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_texturetiles": {
+   "name": "Sapphire TextureTiles",
+   "description": "TextureTiles: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_textureweave": {
+   "name": "Sapphire TextureWeave",
+   "description": "TextureWeave: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_threshold": {
+   "name": "Sapphire Threshold",
+   "description": "Threshold: การปรับแต่งสีแบบแซฟไฟร์พร้อมเฉดสี ความอิ่มตัวของสี ความสว่าง และสไตล์โทนสี 5 แบบ",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "hue": {
+     "label": "เฉดสี"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_tilescramble": {
+   "name": "Sapphire TileScramble",
+   "description": "TileScramble: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_timeaverage": {
+   "name": "Sapphire TimeAverage",
+   "description": "TimeAverage: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_timedisplace": {
+   "name": "Sapphire TimeDisplace",
+   "description": "TimeDisplace: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_timeslice": {
+   "name": "Sapphire TimeSlice",
+   "description": "TimeSlice: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_timewarprgb": {
+   "name": "Sapphire TimeWarpRGB",
+   "description": "TimeWarpRGB: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_tint": {
+   "name": "Sapphire Tint",
+   "description": "Tint: การปรับแต่งสีแบบแซฟไฟร์พร้อมเฉดสี ความอิ่มตัวของสี ความสว่าง และสไตล์โทนสี 5 แบบ",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "hue": {
+     "label": "เฉดสี"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_trails": {
+   "name": "Sapphire Trails",
+   "description": "Trails: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_trailsdiffuse": {
+   "name": "Sapphire TrailsDiffuse",
+   "description": "TrailsDiffuse: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_transition": {
+   "name": "Sapphire Transition",
+   "description": "Transition: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_tvchannelchange": {
+   "name": "Sapphire TVChannelChange",
+   "description": "TVChannelChange: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_tvdamage": {
+   "name": "Sapphire TVDamage",
+   "description": "TVDamage: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_ultraglow": {
+   "name": "Sapphire UltraGlow",
+   "description": "UltraGlow: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
+    }
+   }
+  },
+  "sapphire_ultragrain": {
+   "name": "Sapphire UltraGrain",
+   "description": "UltraGrain: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_ultrazap": {
+   "name": "Sapphire UltraZap",
+   "description": "UltraZap: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_vhsdamage": {
+   "name": "Sapphire VHSDamage",
+   "description": "VHSDamage: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_vintagecolor2strip": {
+   "name": "Sapphire VintageColor2Strip",
+   "description": "VintageColor2Strip: การปรับแต่งสีแบบแซฟไฟร์พร้อมเฉดสี ความอิ่มตัวของสี ความสว่าง และสไตล์โทนสี 5 แบบ",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "hue": {
+     "label": "เฉดสี"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_vintagecolor3strip": {
+   "name": "Sapphire VintageColor3Strip",
+   "description": "VintageColor3Strip: การปรับแต่งสีแบบแซฟไฟร์พร้อมเฉดสี ความอิ่มตัวของสี ความสว่าง และสไตล์โทนสี 5 แบบ",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "hue": {
+     "label": "เฉดสี"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_warpbubble": {
+   "name": "Sapphire WarpBubble",
+   "description": "WarpBubble: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_warpbubble2": {
+   "name": "Sapphire WarpBubble2",
+   "description": "WarpBubble2: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_warpcornerpin": {
+   "name": "Sapphire WarpCornerPin",
+   "description": "WarpCornerPin: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_warpdrops": {
+   "name": "Sapphire WarpDrops",
+   "description": "WarpDrops: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_warpfisheye": {
+   "name": "Sapphire WarpFishEye",
+   "description": "WarpFishEye: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_warpmagnify": {
+   "name": "Sapphire WarpMagnify",
+   "description": "WarpMagnify: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_warpperspective": {
+   "name": "Sapphire WarpPerspective",
+   "description": "WarpPerspective: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_warppuddle": {
+   "name": "Sapphire WarpPuddle",
+   "description": "WarpPuddle: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_warppuff": {
+   "name": "Sapphire WarpPuff",
+   "description": "WarpPuff: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_warprepeat": {
+   "name": "Sapphire WarpRepeat",
+   "description": "WarpRepeat: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_warptransform": {
+   "name": "Sapphire WarpTransform",
+   "description": "WarpTransform: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_warpwaves": {
+   "name": "Sapphire WarpWaves",
+   "description": "WarpWaves: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_warpwaves2": {
+   "name": "Sapphire WarpWaves2",
+   "description": "WarpWaves2: การบิดงอแบบแซฟไฟร์รอบๆ จุดศูนย์กลาง โดยมีรูปแบบระลอกคลื่น หมุนวน เป็นคลื่น และรัศมี",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "center": {
+     "label": "จุดศูนย์กลาง"
+    },
+    "frequency": {
+     "label": "ความถี่"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_whiplash": {
+   "name": "Sapphire WhipLash",
+   "description": "WhipLash: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_wipeblobs": {
+   "name": "Sapphire WipeBlobs",
+   "description": "WipeBlobs: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_wipebubble": {
+   "name": "Sapphire WipeBubble",
+   "description": "WipeBubble: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_wipecells": {
+   "name": "Sapphire WipeCells",
+   "description": "WipeCells: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_wipechecker": {
+   "name": "Sapphire WipeChecker",
+   "description": "WipeChecker: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_wipecircle": {
+   "name": "Sapphire WipeCircle",
+   "description": "WipeCircle: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_wipeclock": {
+   "name": "Sapphire WipeClock",
+   "description": "WipeClock: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_wipeclouds": {
+   "name": "Sapphire WipeClouds",
+   "description": "WipeClouds: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_wipediffuse": {
+   "name": "Sapphire WipeDiffuse",
+   "description": "WipeDiffuse: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_wipedots": {
+   "name": "Sapphire WipeDots",
+   "description": "WipeDots: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_wipedoublewedge": {
+   "name": "Sapphire WipeDoubleWedge",
+   "description": "WipeDoubleWedge: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_wipeflux": {
+   "name": "Sapphire WipeFlux",
+   "description": "WipeFlux: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_wipefourwedges": {
+   "name": "Sapphire WipeFourWedges",
+   "description": "WipeFourWedges: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_wipeline": {
+   "name": "Sapphire WipeLine",
+   "description": "WipeLine: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_wipemoire": {
+   "name": "Sapphire WipeMoire",
+   "description": "WipeMoire: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_wipepixelate": {
+   "name": "Sapphire WipePixelate",
+   "description": "WipePixelate: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_wipeplasma": {
+   "name": "Sapphire WipePlasma",
+   "description": "WipePlasma: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_wipepointalize": {
+   "name": "Sapphire WipePointalize",
+   "description": "WipePointalize: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_wiperectangle": {
+   "name": "Sapphire WipeRectangle",
+   "description": "WipeRectangle: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_wiperings": {
+   "name": "Sapphire WipeRings",
+   "description": "WipeRings: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_wipestar": {
+   "name": "Sapphire WipeStar",
+   "description": "WipeStar: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_wipestripes": {
+   "name": "Sapphire WipeStripes",
+   "description": "WipeStripes: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_wipetiles": {
+   "name": "Sapphire WipeTiles",
+   "description": "WipeTiles: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_wipeweave": {
+   "name": "Sapphire WipeWeave",
+   "description": "WipeWeave: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_wipewedge": {
+   "name": "Sapphire WipeWedge",
+   "description": "WipeWedge: การเปลี่ยนผ่านแบบแซฟไฟร์กับเลเยอร์ด้านล่าง โดยมีรูปแบบการเช็ด รัศมี และสัญญาณรบกวน 5 รูปแบบ",
+   "params": {
+    "progress": {
+     "label": "ความคืบหน้า"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "color": {
+     "label": "สี"
+    }
+   }
+  },
+  "sapphire_zapfrom": {
+   "name": "Sapphire ZapFrom",
+   "description": "ZapFrom: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_zapto": {
+   "name": "Sapphire ZapTo",
+   "description": "ZapTo: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_zcomp": {
+   "name": "Sapphire ZComp",
+   "description": "ZComp: ความเสียหายแบบแซฟไฟร์มีลายเกรน รอยขีดข่วน เส้นสแกน บล็อก และรูปแบบฝุ่น",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "scale": {
+     "label": "ขนาด"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "color": {
+     "label": "สี"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_zconvolve": {
+   "name": "Sapphire ZConvolve",
+   "description": "ZConvolve: ภาพเบลอแบบ Edge-Aware แบบ Sapphire พร้อมการควบคุมรัศมี ทิศทาง และเกณฑ์",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    }
+   }
+  },
+  "sapphire_zdefocus": {
+   "name": "Sapphire ZDefocus",
+   "description": "ZDefocus: ภาพเบลอแบบ Edge-Aware แบบ Sapphire พร้อมการควบคุมรัศมี ทิศทาง และเกณฑ์",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "angle": {
+     "label": "มุม"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    }
+   }
+  },
+  "sapphire_zebrafy": {
+   "name": "Sapphire Zebrafy",
+   "description": "Zebrafy: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_zebrafycolor": {
+   "name": "Sapphire ZebrafyColor",
+   "description": "ZebrafyColor: การปรับแต่งสีแบบแซฟไฟร์พร้อมเฉดสี ความอิ่มตัวของสี ความสว่าง และสไตล์โทนสี 5 แบบ",
+   "params": {
+    "amount": {
+     "label": "ปริมาณ"
+    },
+    "hue": {
+     "label": "เฉดสี"
+    },
+    "saturation": {
+     "label": "ความอิ่มตัว"
+    },
+    "brightness": {
+     "label": "ความสว่าง"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_zfogexponential": {
+   "name": "Sapphire ZFogExponential",
+   "description": "ZFogExponential: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_zfoglinear": {
+   "name": "Sapphire ZFogLinear",
+   "description": "ZFogLinear: พื้นผิวขั้นตอนแบบแซฟไฟร์ที่มีขนาด ความเร็ว ความครอบคลุม และรูปแบบเสียงและรูปแบบหกแบบ",
+   "params": {
+    "scale": {
+     "label": "มาตราส่วน"
+    },
+    "speed": {
+     "label": "ความเร็ว"
+    },
+    "coverage": {
+     "label": "การครอบคลุม"
+    },
+    "color1": {
+     "label": "สี 1"
+    },
+    "color2": {
+     "label": "สี 2"
+    },
+    "style": {
+     "label": "สไตล์"
+    }
+   }
+  },
+  "sapphire_zglow": {
+   "name": "Sapphire ZGlow",
+   "description": "ZGlow: แสงส่องผ่านแบบแซฟไฟร์พร้อมเกณฑ์ รัศมี สี และวงแหวนหลายแบบ สัญญาณรบกวน และสีรุ้ง",
+   "params": {
+    "color": {
+     "label": "สี"
+    },
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "radius": {
+     "label": "รัศมี"
+    },
+    "intensity": {
+     "label": "ความเข้ม"
+    },
+    "style": {
+     "label": "สไตล์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
     }
    }
   }

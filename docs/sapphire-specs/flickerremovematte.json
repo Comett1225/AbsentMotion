@@ -1,0 +1,109 @@
+{
+  "name": "FlickerRemoveMatte",
+  "url": "https://borisfx.com/documentation/sapphire/ae/flickerremovematte/",
+  "params": [
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100"
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"]
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"]
+    },
+    {
+      "name": "Hold Level",
+      "type": "float",
+      "default": 0.5,
+      "range": "0.01 or greater"
+    },
+    {
+      "name": "Set Hold Level",
+      "type": "push-button"
+    },
+    {
+      "name": "Matte Use",
+      "type": "popup",
+      "default": "Alpha",
+      "modes": ["Luma", "Alpha"]
+    },
+    {
+      "name": "Invert Matte",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"]
+    }
+  ],
+  "algorithm": "Like FlickerRemove, but the measurement region is defined by the Matte input (or the Source alpha if no Matte is supplied) instead of a rectangle. The average Source brightness over the matte area is computed each frame and the frame is scaled so that average equals Hold Level. Set Hold Level samples the current frame's matted average, making that frame pass through unchanged; Hold Level can be keyframed for intentional exposure changes."
+}

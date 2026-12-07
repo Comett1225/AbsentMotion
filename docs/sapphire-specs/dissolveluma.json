@@ -1,0 +1,68 @@
+{
+  "name": "DissolveLuma",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolveluma/",
+  "params": [
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": ["Dissolve Off to Bg", "Dissolve On from Bg"],
+      "group": "Transition"
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": ["Yes", "No"],
+      "group": "Transition"
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "min": 0,
+      "max": 1,
+      "group": "Transition"
+    },
+    {
+      "name": "Softness",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 to 1",
+      "min": 0,
+      "max": 1,
+      "group": "Pattern"
+    },
+    {
+      "name": "Use Luma Of",
+      "type": "popup",
+      "default": "Difference",
+      "modes": ["Difference", "Subtract", "Mult", "Screen", "Foreground", "Background"],
+      "group": "Pattern"
+    },
+    {
+      "name": "Invert Pattern",
+      "type": "boolean",
+      "default": false,
+      "group": "Pattern"
+    },
+    {
+      "name": "Smooth Pattern",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Pattern"
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "group": "Output"
+    }
+  ],
+  "algorithm": "A luma-driven dissolve. A per-pixel transition pattern is built from the luminances of the two clips according to Use Luma Of: Difference mixes similar-luminance pixels first and dissimilar ones last; Subtract reveals where the foreground is brighter and delays where the background is brighter; Mult reveals where both are bright and delays where either is dark; Screen reveals where either is bright and delays where both are dark; Foreground ramps directly with foreground luma (dark areas leave first); Background ramps with background luma (bright areas arrive first). Invert Pattern reverses the pattern in time. Dissolve Percent (or Auto Trans time) is expanded into a soft threshold window whose width is set by Softness, and the blurred pattern (Smooth Pattern applies a blur to reduce noise and sharpen transition contours) is compared against that threshold to produce a per-pixel mix weight, so one clip appears to emerge through the other. The two inputs are then blended with that weight, respecting the selected Opacity handling (All Opaque / Normal / As Premult)."
+}

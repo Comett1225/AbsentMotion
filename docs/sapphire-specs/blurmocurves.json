@@ -1,0 +1,258 @@
+{
+  "name": "BlurMoCurves",
+  "url": "https://borisfx.com/documentation/sapphire/ae/blurmocurves/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "push-button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "push-button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mode",
+      "type": "popup menu",
+      "default": "Transform and Blur",
+      "modes": ["Transform and Blur", "Blur Only"],
+      "description": "Allows disabling of the transformation. Transform and Blur transforms the source as well as blurring; Blur Only uses the curves solely to apply the corresponding motion blur in place, with no transformation."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using; softens mask edges or quantization artifacts and smooths time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": false,
+      "range": null,
+      "description": "Inverts the black and white of the Mocha Mask before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "X & Y point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup menu",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": false,
+      "range": null,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": false,
+      "range": null,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup menu",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied."
+    },
+    {
+      "name": "Center",
+      "type": "X & Y point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "The center of rotation and zooming, in screen coordinates relative to the center of the frame. Shift values should be zero for this location to make sense. Adjustable with the Center Widget."
+    },
+    {
+      "name": "Z Dist",
+      "type": "float",
+      "default": 1,
+      "range": "0.001 or greater",
+      "description": "The 'distance' of the image from the camera, about the Center position. Values greater than 1.0 move it farther away and make it smaller; values less than 1.0 move it closer and enlarge it. The rate of change of this parameter drives the motion blur. Adjustable with the Transform Widget."
+    },
+    {
+      "name": "Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Rotates the image by this amount in degrees about the Center. The rate of change drives the motion blur; at high rotation speeds the blur becomes less accurate. Adjustable with the Transform Widget."
+    },
+    {
+      "name": "Shift",
+      "type": "X & Y point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Translates the source image by this amount in screen coordinates (for easy use with tracker data). The rate of change drives the motion blur. Adjustable with the Transform Widget."
+    },
+    {
+      "name": "Shutter Duration",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "The amount of time, in frames, over which the motion blur is applied. Larger values cause more blurring. The curves are sampled at plus and minus half of this value."
+    },
+    {
+      "name": "Shutter Shift",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The time-shift in frames of the motion blur. With Shutter Duration 1.0 and Shutter Shift 0, the blur is calculated between the current frame -0.5 and +0.5; with Shutter Shift 0.5 it is calculated between the current frame and the next frame."
+    },
+    {
+      "name": "Exposure Bias",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "description": "Variable exposure along the path between the From and To transformations: 0 causes more exposure at the From end, 0.5 equal exposure, 1.0 more exposure at the To end."
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the result."
+    },
+    {
+      "name": "Wrap",
+      "type": "X & Y popup menu",
+      "default": ["No", "No"],
+      "modes": ["No", "Tile", "Reflect"],
+      "description": "Determines how pixels outside the source borders are accessed: No gives black beyond the borders, Tile repeats a copy of the image, Reflect repeats a mirrored copy (edges are often less visible)."
+    },
+    {
+      "name": "Blur Res",
+      "type": "popup menu",
+      "default": "Full",
+      "modes": ["Full", "Half", "Quarter"],
+      "description": "Resolution factor for the motion blur. Lower resolutions give faster processing; the blur averages down and interpolates back up."
+    },
+    {
+      "name": "Subpixel",
+      "type": "checkbox",
+      "default": true,
+      "range": null,
+      "description": "Uses a better quality but slightly slower method for performing the blur."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup menu",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Method for dealing with opacity/transparency."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup menu",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask: Luma uses RGB luminance, Alpha uses only the alpha channel."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Blurs the Mask input by this amount before using, providing a smoother transition between matted and unmatted areas. No effect unless a Mask input is provided."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": false,
+      "range": null,
+      "description": "Inverts the Mask input so the effect is applied where the Mask is black instead of white. No effect unless a Mask input is provided."
+    },
+    {
+      "name": "Crop Input Parameters",
+      "type": "group",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Selects a rectangular subsection of the input image to be processed. With Wrap set to No the exposed borders are transparent; with Tile or Reflect the source is wrapped on the cropped borders to fill the frame.",
+      "children": [
+        { "name": "Crop Top", "type": "float", "default": 0, "range": "0 or greater" },
+        { "name": "Crop Bottom", "type": "float", "default": 0, "range": "0 or greater" },
+        { "name": "Crop Left", "type": "float", "default": 0, "range": "0 or greater" },
+        { "name": "Crop Right", "type": "float", "default": 0, "range": "0 or greater" }
+      ]
+    },
+    {
+      "name": "Show Center",
+      "type": "checkbox",
+      "default": true,
+      "range": null,
+      "description": "Turns the on-screen widget for the Center parameter on or off (AE and Premiere only)."
+    },
+    {
+      "name": "Show Transform",
+      "type": "checkbox",
+      "default": true,
+      "range": null,
+      "description": "Turns the on-screen widget for the Z Dist and Rotate parameters on or off (AE and Premiere only)."
+    },
+    {
+      "name": "Show Shift",
+      "type": "checkbox",
+      "default": false,
+      "range": null,
+      "description": "Turns the on-screen widget for the Shift parameter on or off (AE and Premiere only)."
+    }
+  ],
+  "algorithm": "Uses the animated curves of the Z Dist, Rotate and Shift parameters to derive a transformation and its rate of change over time; the rate of change drives a motion blur. The source is transformed about Center and samples are averaged along the transformation path between the current frame minus and plus half the Shutter Duration (offset by Shutter Shift), with Exposure Bias weighting the exposure along the path. Mode can apply the transformation together with the blur or apply the blur only, in place. A Mask input scales the blur amount per destination pixel."
+}

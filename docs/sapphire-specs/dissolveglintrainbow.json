@@ -1,0 +1,279 @@
+{
+  "name": "DissolveGlintRainbow",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolveglintrainbow/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": [
+        "Dissolve Off to Bg",
+        "Dissolve On from Bg"
+      ],
+      "description": "Selects the direction of the transition. Dissolve Off to Bg transitions from the current layer (Foreground) to the Background; Dissolve On from Bg transitions from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If off, the transition is performed manually by animating the Dissolve Percent parameter."
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Auto Trans must be disabled for this parameter to be used. Determines the transition ratio between the Foreground and Background inputs; normally animated from 0 to 100 to perform a complete transition. The curve controlling this parameter can be adjusted for detailed control of the dissolve timing."
+    },
+    {
+      "name": "Dissolve Speed",
+      "type": "float",
+      "default": 3,
+      "range": "1 or greater",
+      "description": "Speed of the dissolve between the From and To clips. At 1 the dissolve takes the entire duration of the effect; higher values shorten the dissolve while the glint ramp-up and ramp-down still take the entire duration. 10 makes the transition snappier, more like a flash-frame cut."
+    },
+    {
+      "name": "Glint Brightness",
+      "type": "float",
+      "default": 1.5,
+      "range": "0 or greater",
+      "description": "The maximum brightness of the glint in the middle of the transition."
+    },
+    {
+      "name": "Glint Threshold",
+      "type": "float",
+      "default": 0.7,
+      "range": "0 or greater",
+      "description": "Glints are generated from locations in the From and To clips that are brighter than this value. 0.9 gives glints at only the brightest spots; 0 gives glints for every non-black area."
+    },
+    {
+      "name": "Glint Threshold Blur",
+      "type": "float",
+      "default": 0.0896,
+      "range": "0 or greater",
+      "description": "Increase to smooth out the areas creating glints; can remove glints from small speckles or soften the glints. Increasing it can push more highlights below the threshold and darken the glints, which can be compensated by lowering Glint Threshold."
+    },
+    {
+      "name": "Glint Scale Colors",
+      "type": "color",
+      "default": [
+        1,
+        1,
+        1
+      ],
+      "description": "Scales the color of the glints. The colors and brightnesses of the glints are also affected by the From and To inputs."
+    },
+    {
+      "name": "Brightness X",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the horizontal glint rays."
+    },
+    {
+      "name": "Brightness Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the vertical glint rays."
+    },
+    {
+      "name": "Brightness Diag1",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the diagonal rays from top right to bottom left."
+    },
+    {
+      "name": "Brightness Diag2",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the diagonal rays from top left to bottom right."
+    },
+    {
+      "name": "Glint Size",
+      "type": "float",
+      "default": 2,
+      "range": "0 or greater",
+      "description": "The maximum size of the glint at the middle of the transition."
+    },
+    {
+      "name": "Glint Shrink",
+      "type": "float",
+      "default": 0.8,
+      "range": "0 to 1",
+      "description": "The fraction by which the glint size is reduced at the beginning and end of the transition."
+    },
+    {
+      "name": "Size X",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the length of the horizontal glint rays."
+    },
+    {
+      "name": "Size Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the length of the vertical glint rays."
+    },
+    {
+      "name": "Size Diag1",
+      "type": "float",
+      "default": 0.75,
+      "range": "0 or greater",
+      "description": "Scales the length of the diagonal rays from top left to bottom right (as documented)."
+    },
+    {
+      "name": "Size Diag2",
+      "type": "float",
+      "default": 0.75,
+      "range": "0 or greater",
+      "description": "Scales the length of the diagonal rays from top right to bottom left (as documented)."
+    },
+    {
+      "name": "Shift Out",
+      "type": "float",
+      "default": 1,
+      "range": "any",
+      "description": "Shifts the glint rays outwards from their source highlights by this amount relative to the glint size."
+    },
+    {
+      "name": "Shift Red",
+      "type": "float",
+      "default": 0.3,
+      "range": "any",
+      "description": "Shifts the red component of the glints in or out relative to the blue. Green is centered between blue and red for a complete spectrum."
+    },
+    {
+      "name": "Shift Blue",
+      "type": "float",
+      "default": -0.3,
+      "range": "any",
+      "description": "Shifts the blue component of the glints in or out relative to the red and green. Can be used with Shift Red to adjust the range of hues in the glints."
+    },
+    {
+      "group": "Rel From Parameters",
+      "name": "Rel From Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Relative brightness of the glint on the outgoing (From) clip."
+    },
+    {
+      "group": "Rel From Parameters",
+      "name": "Rel From Size",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Relative size of the glint on the outgoing (From) clip."
+    },
+    {
+      "group": "Rel From Parameters",
+      "name": "From Offset Threshold",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Extra threshold to apply to the glint on the outgoing (From) clip."
+    },
+    {
+      "group": "Rel From Parameters",
+      "name": "Rel From Color",
+      "type": "color",
+      "default": [
+        1,
+        1,
+        1
+      ],
+      "description": "Relative color of the glint on the outgoing (From) clip."
+    },
+    {
+      "group": "Rel To Parameters",
+      "name": "Rel To Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Relative brightness of the glint on the incoming (To) clip."
+    },
+    {
+      "group": "Rel To Parameters",
+      "name": "Rel To Size",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Relative size of the glint on the incoming (To) clip."
+    },
+    {
+      "group": "Rel To Parameters",
+      "name": "To Offset Threshold",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Extra threshold to apply to the glint on the incoming (To) clip."
+    },
+    {
+      "group": "Rel To Parameters",
+      "name": "Rel To Color",
+      "type": "color",
+      "default": [
+        1,
+        1,
+        1
+      ],
+      "description": "Relative color of the glint on the incoming (To) clip."
+    },
+    {
+      "name": "Affect Alpha",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "If positive, the output Alpha channel includes some opacity from the dissolve. The maximum of the red, green and blue dissolve brightness is scaled by this value and combined with the background Alpha at each pixel."
+    },
+    {
+      "name": "Expand Borders",
+      "type": "checkbox",
+      "default": false,
+      "description": "If enabled, transparent borders are added to the input image before processing so the result can include soft edges beyond the original image size. When off, the effect only occurs within the frame and the result retains an edge at the borders."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Method used for dealing with opacity/transparency. All Opaque renders slightly faster when the input is fully opaque; Normal processes opacity normally; As Premult processes as if the image is already premultiplied (faster, but results are premultiplied and sometimes less correct)."
+    },
+    {
+      "name": "Swap Diagonals",
+      "type": "checkbox",
+      "default": false,
+      "description": "Flips glints vertically if needed to achieve a consistent look."
+    },
+    {
+      "name": "Show Glint Size",
+      "type": "checkbox",
+      "default": true,
+      "description": "Turns the on-screen widget for Glint Size on or off. Only appears on AE and Premiere, where on-screen widgets are supported."
+    }
+  ],
+  "algorithm": "Transition between the current layer (From) and the Background (To). The clip mix follows Dissolve Percent, or an automatic ramp over the layer when Auto Trans is on; Dissolve Speed > 1 shortens the actual cross-dissolve toward the middle of the effect while the glint ramp still spans the whole duration. Independently of the mix, each clip's highlights are extracted as glint sources: luminance above Glint Threshold, with Glint Threshold Blur smoothing the threshold field so small speckles do not sparkle. Each source generates a four-armed star glint (horizontal, vertical and two diagonal rays). Overall glint strength is Glint Brightness, per-arm strength is Brightness X/Y/Diag1/Diag2 and ray length is Glint Size scaled by Size X/Y/Diag1/Diag2. The glint is at maximum brightness and size in the middle of the transition; its size at the start and end is reduced by the Glint Shrink fraction. Rays can be pushed away from their source by Shift Out, and the red and blue components are shifted in or out relative to green (Shift Red, Shift Blue) to spread the rays into a full rainbow spectrum; Glint Scale Colors tints the result. The From and To clips have independent relative glint brightness, size, threshold offset and color (Rel From / Rel To parameters), allowing a different glint look on each side. The two glinted clips are then cross-dissolved and the glints add over the blend, so the picture flashes as the cut happens. Affect Alpha writes the dissolve opacity into the alpha channel; Expand Borders pads transparent borders so the soft glints can extend past the frame; Opacity selects opaque, normal or premultiplied processing; Swap Diagonals flips the glints vertically to keep the diagonal orientation consistent."
+}

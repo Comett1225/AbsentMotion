@@ -1,0 +1,241 @@
+{
+  "name": "WipeCircle",
+  "url": "https://borisfx.com/documentation/sapphire/ae/wipecircle/",
+  "params": [
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Wipe Off to Bg",
+      "modes": [
+        "Wipe Off to Bg",
+        "Wipe On from Bg"
+      ],
+      "description": "Selects the direction of the transition: Wipe Off to Bg transitions from the current layer to the Background; Wipe On from Bg transitions from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If off, the transition is performed manually by animating Wipe Percent."
+    },
+    {
+      "name": "Wipe Percent",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "Transition ratio between the From and To inputs, normally animated from 0 to 100 to perform a complete transition. Auto Trans must be disabled for this parameter to be used. The curve controlling it can be adjusted for detailed control over the timing of the wipe."
+    },
+    {
+      "name": "Wipe Direction",
+      "type": "popup",
+      "default": "Circle In",
+      "modes": [
+        "Circle In",
+        "Circle Out"
+      ],
+      "description": "The direction of the circle wipe: Circle In means the circle contains the first image and shrinks inwards; Circle Out means the circle contains the second image and grows outwards."
+    },
+    {
+      "name": "Edge Softness",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The width of the transition edges. Larger values cause softer, less visible edges in the wipe pattern."
+    },
+    {
+      "name": "Rel Width",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0.1,
+        "max": null
+      },
+      "description": "The relative width of the 'circle' shape. Increase to make a wider oval, decrease to make a taller one."
+    },
+    {
+      "name": "Rotate",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": null,
+        "max": null
+      },
+      "description": "The rotation angle of the 'circle' in degrees. Has no effect if Rel Width is 1.0."
+    },
+    {
+      "name": "Center",
+      "type": "vec2",
+      "default": [
+        0,
+        0
+      ],
+      "range": {
+        "min": null,
+        "max": null
+      },
+      "description": "The location of the circle center in screen coordinates relative to the center of the frame. Can be set by enabling and moving the Center Widget. Moving the circle center can also cause the circle size to change so that the current value of Wipe Percent remains correct."
+    },
+    {
+      "name": "Border Width",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "If positive, a colored border is drawn at the wipe transition edges, using the border color, opacity, softness, and shift parameters below."
+    },
+    {
+      "name": "Border Color",
+      "type": "color",
+      "default": [
+        0.75,
+        0,
+        0
+      ],
+      "description": "The color of the border. Has no effect unless Border Width is positive."
+    },
+    {
+      "name": "Border Opacity",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "The opacity of the border. Decrease to make the border transparent and allow the image under it to show through. Has no effect unless Border Width is positive."
+    },
+    {
+      "name": "Border Softness",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The softness of the border edges. Has no effect unless Border Width is positive."
+    },
+    {
+      "name": "Border Shift",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": null,
+        "max": null
+      },
+      "description": "Shifts the border ahead of or behind the transition edge. Has no effect unless Border Width is positive."
+    },
+    {
+      "name": "Border Glow",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Adds a glow along the border of the wipe. The value determines the brightness of the glow."
+    },
+    {
+      "name": "Glow Width",
+      "type": "float",
+      "default": 0.1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The width of the glowing border."
+    },
+    {
+      "name": "Width Red",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Scales the red glow width. If the red, green, and blue widths are all equal, the glow matches Glow Color; otherwise it has a fringe of varying color."
+    },
+    {
+      "name": "Width Green",
+      "type": "float",
+      "default": 1.2,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Scales the green glow width."
+    },
+    {
+      "name": "Width Blue",
+      "type": "float",
+      "default": 1.4,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Scales the blue glow width."
+    },
+    {
+      "name": "Glow Color",
+      "type": "color",
+      "default": [
+        1,
+        1,
+        1
+      ],
+      "description": "The color of the glowing border."
+    },
+    {
+      "name": "Noise Amp",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The amount of noise to add to the glowing border."
+    },
+    {
+      "name": "Noise Freq",
+      "type": "float",
+      "default": 16,
+      "range": {
+        "min": 0.1,
+        "max": 20
+      },
+      "description": "The spatial frequency of the noise."
+    },
+    {
+      "name": "Noise Speed",
+      "type": "float",
+      "default": 2,
+      "range": {
+        "min": null,
+        "max": null
+      },
+      "description": "The speed with which the noise changes or boils over time."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Method for dealing with opacity/transparency: All Opaque renders slightly faster when the input is fully opaque (alpha=1); Normal processes opacity normally; As Premult treats the image as already premultiplied (also slightly faster, but results are premultiplied and sometimes less correct)."
+    }
+  ],
+  "algorithm": "Computes the distance from each pixel to Center (measured from the frame center), scaled by Rel Width in the rotated coordinate frame given by Rotate so the circle can become an oval. That normalized radius is compared against a threshold derived from Wipe Percent, so animating Wipe Percent 0 to 1 shrinks the circle to reveal the Background inside it (Circle In) or grows it to reveal the incoming clip (Circle Out); the circle's area grows in step with the transition ratio, and moving Center resizes the radius so the current Wipe Percent stays correct. Edge Softness widens the threshold band to soften the circular edge. When Border Width is positive a ring border in Border Color is drawn at the wipe edge with Border Opacity, Border Softness, and Border Shift; Border Glow and Glow Width add a glow whose per-channel widths (Width Red/Green/Blue) can tint its fringe away from Glow Color, and Noise Amp/Freq/Speed add boiling noise to the glow. Transition Dir chooses which clip is treated as From and which as To, and Opacity selects the alpha handling mode."
+}

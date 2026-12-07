@@ -1,0 +1,122 @@
+{
+  "name": "DissolveAutoPaint",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolveautopaint/",
+  "params": [
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": [
+        "Dissolve Off to Bg",
+        "Dissolve On from Bg"
+      ],
+      "description": "Selects the direction of the transition: from the current layer to the Background, or from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If off, the transition is performed manually by animating Dissolve Percent."
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Transition ratio between the Foreground and Background inputs; normally animated from 0 to 100 percent. Auto Trans must be disabled for this parameter to be used. The curve controlling it can be adjusted for detailed timing of the dissolve."
+    },
+    {
+      "name": "Dissolve Speed",
+      "type": "float",
+      "default": 3,
+      "range": "1 or greater",
+      "description": "Speed of the dissolve between the From and To clips. At 1 the dissolve spans the entire duration of the effect; higher values shorten it (the ramp-up and ramp-down still span the full duration). A value of 10 can make the transition snappier, like a flash-frame cut."
+    },
+    {
+      "name": "Paint Fade",
+      "type": "float",
+      "default": 0.25,
+      "range": "0 to 1",
+      "description": "How much time the transition should take at the ends of the transition to fade the painted look in over the starting clip."
+    },
+    {
+      "name": "Style",
+      "type": "popup",
+      "default": "Van Gogh",
+      "modes": [
+        "Van Gogh",
+        "Hairy Paint",
+        "Pointalize"
+      ],
+      "description": "Selects the style of brush strokes: Van Gogh aligns stroke directions with edges in the image; Hairy Paint makes strokes perpendicular to the edges; Pointalize makes cellular pointy shapes with no direction."
+    },
+    {
+      "name": "Min Brush Size",
+      "type": "float",
+      "default": 0.04,
+      "range": "0.0025 to 1",
+      "description": "The size of the paint brush in the middle of the transition."
+    },
+    {
+      "name": "Max Brush Size",
+      "type": "float",
+      "default": 0.4,
+      "range": "0.0025 to 1",
+      "description": "The size of the paint brush at the beginning and end of the transition."
+    },
+    {
+      "name": "Stroke Length",
+      "type": "float",
+      "default": 2,
+      "range": "any",
+      "description": "Determines the length of the brush strokes along the directions of edges in the source clip. If negative, you can switch from Van Gogh to Hairy Paint styles and vice versa."
+    },
+    {
+      "name": "Stroke Align",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 or greater",
+      "description": "Increase to smooth out the directions of the strokes so nearby strokes are more parallel."
+    },
+    {
+      "name": "Smooth Colors",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the source by this amount before generating the brush strokes. Increase to cause the colors of nearby strokes to be more consistent."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Used to initialize the random number generator. The value is not significant, but different seeds give different results and the same value gives a repeatable result."
+    },
+    {
+      "name": "Jitter Frames",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "If 0, stroke locations remain the same for every frame processed. If 1, stroke locations are re-randomized each frame; if 2, every second frame, and so on."
+    },
+    {
+      "name": "Sharpen",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "The amount of post-process sharpening applied."
+    },
+    {
+      "name": "Sharpen Width",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 or greater",
+      "description": "The width at which to apply the post-process sharpening filter, relative to the stroke sizes. Higher values affect wider areas from the edges; lower values only affect areas near sharp edges."
+    }
+  ],
+  "algorithm": "Fade in a paint-brushed version of the starting clip: the clip is progressively replaced by a brush-stroke rendering whose complexity (number of colors/strokes) decreases toward the middle of the transition until only a few colors remain, then rises again as a paint-brushed version of the second clip grows in color and complexity before the second clip itself fades in. Brush size interpolates from Max Brush Size at the transition ends to Min Brush Size at the middle. Paint Fade controls how much time at each end is spent dissolving the painted look in over the clip. Stroke fields follow image edges (Van Gogh), run perpendicular to edges (Hairy Paint), or form directionless cellular points (Pointalize), with Stroke Length, Stroke Align, Smooth Colors, Seed and Jitter Frames shaping the strokes, and Sharpen/Sharpen Width applied as a post-process sharpen relative to stroke size."
+}

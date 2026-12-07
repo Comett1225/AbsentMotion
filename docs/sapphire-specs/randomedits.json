@@ -1,0 +1,111 @@
+{
+  "name": "RandomEdits",
+  "url": "https://borisfx.com/documentation/sapphire/ae/randomedits/",
+  "params": [
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100"
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"]
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"]
+    },
+    {
+      "name": "Edit Frame Length",
+      "type": "float",
+      "default": 2,
+      "range": "1 or greater"
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.123,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"]
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": "off"
+    }
+  ],
+  "algorithm": "Randomly re-edits the whole clip: the source is split into segments of Edit Frame Length frames and those segments are shuffled into a new random order, so playback jumps between pieces of the clip. Seed initializes the random number generator; the actual value is not significant, but different seeds give different shuffles and the same seed repeats the same edit. A Mask input (Mocha or Matte) interpolates between the shuffled result and the untouched Source."
+}

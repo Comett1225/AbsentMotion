@@ -24,7 +24,10 @@
   "aetone": "रंग और टोन",
   "aetime": "समय और गति",
   "aenoise": "जनरेशन और शोर",
-  "aekey": "मैट/मास्क/की"
+  "aekey": "मैट/मास्क/की",
+  "sapphire": "Sapphire",
+  "aftereffects": "After Effects",
+  "cycore": "CyCoreFX HD"
  },
  "effects": {
   "advancedchromakey": {
@@ -12172,6 +12175,5619 @@
     },
     "freeze": {
      "label": "स्थिर समय"
+    }
+   }
+  },
+  "sapphire_advanceddefocus": {
+   "name": "Sapphire AdvancedDefocus",
+   "description": "AdvancedDefocus: त्रिज्या, दिशा और सीमा नियंत्रण के साथ एक नीलमणि शैली का किनारा-जागरूक धुंधलापन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "sapphire_aurora": {
+   "name": "Sapphire Aurora",
+   "description": "Aurora: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_autopaint": {
+   "name": "Sapphire AutoPaint",
+   "description": "AutoPaint: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_bandpass": {
+   "name": "Sapphire BandPass",
+   "description": "BandPass: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_beauty": {
+   "name": "Sapphire Beauty",
+   "description": "Beauty: त्रिज्या, दिशा और सीमा नियंत्रण के साथ एक नीलमणि शैली का किनारा-जागरूक धुंधलापन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "sapphire_blurchannels": {
+   "name": "Sapphire BlurChannels",
+   "description": "BlurChannels: त्रिज्या, दिशा और सीमा नियंत्रण के साथ एक नीलमणि शैली का किनारा-जागरूक धुंधलापन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "sapphire_blurchroma": {
+   "name": "Sapphire BlurChroma",
+   "description": "BlurChroma: त्रिज्या, दिशा और सीमा नियंत्रण के साथ एक नीलमणि शैली का किनारा-जागरूक धुंधलापन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "sapphire_blurmocurves": {
+   "name": "Sapphire BlurMoCurves",
+   "description": "BlurMoCurves: त्रिज्या, दिशा और सीमा नियंत्रण के साथ एक नीलमणि शैली का किनारा-जागरूक धुंधलापन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "sapphire_blurmotion": {
+   "name": "Sapphire BlurMotion",
+   "description": "BlurMotion: त्रिज्या, दिशा और सीमा नियंत्रण के साथ एक नीलमणि शैली का किनारा-जागरूक धुंधलापन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "sapphire_bokehlights": {
+   "name": "Sapphire BokehLights",
+   "description": "BokehLights: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_brushchalk": {
+   "name": "Sapphire BrushChalk",
+   "description": "BrushChalk: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_brushoil": {
+   "name": "Sapphire BrushOil",
+   "description": "BrushOil: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_cardflip": {
+   "name": "Sapphire CardFlip",
+   "description": "CardFlip: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_cartoonpaint": {
+   "name": "Sapphire CartoonPaint",
+   "description": "CartoonPaint: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_caustics": {
+   "name": "Sapphire Caustics",
+   "description": "Caustics: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_channelswitcher": {
+   "name": "Sapphire ChannelSwitcher",
+   "description": "ChannelSwitcher: रंग, संतृप्ति, चमक और पांच टोन शैलियों के साथ एक नीलमणि-शैली रंग समायोजन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_clampchroma": {
+   "name": "Sapphire ClampChroma",
+   "description": "ClampChroma: रंग, संतृप्ति, चमक और पांच टोन शैलियों के साथ एक नीलमणि-शैली रंग समायोजन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_cloudscolorsmooth": {
+   "name": "Sapphire CloudsColorSmooth",
+   "description": "CloudsColorSmooth: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_cloudsmultcolor": {
+   "name": "Sapphire CloudsMultColor",
+   "description": "CloudsMultColor: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_cloudsperspective": {
+   "name": "Sapphire CloudsPerspective",
+   "description": "CloudsPerspective: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_cloudspsyko": {
+   "name": "Sapphire CloudsPsyko",
+   "description": "CloudsPsyko: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_cloudsvortex": {
+   "name": "Sapphire CloudsVortex",
+   "description": "CloudsVortex: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_colorfuse": {
+   "name": "Sapphire ColorFuse",
+   "description": "ColorFuse: रंग, संतृप्ति, चमक और पांच टोन शैलियों के साथ एक नीलमणि-शैली रंग समायोजन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_convolve": {
+   "name": "Sapphire Convolve",
+   "description": "Convolve: त्रिज्या, दिशा और सीमा नियंत्रण के साथ एक नीलमणि शैली का किनारा-जागरूक धुंधलापन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "sapphire_convolvecomp": {
+   "name": "Sapphire ConvolveComp",
+   "description": "ConvolveComp: त्रिज्या, दिशा और सीमा नियंत्रण के साथ एक नीलमणि शैली का किनारा-जागरूक धुंधलापन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "sapphire_crosshatch": {
+   "name": "Sapphire Crosshatch",
+   "description": "Crosshatch: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_cuttodissolve": {
+   "name": "Sapphire CutToDissolve",
+   "description": "CutToDissolve: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_defocusprism": {
+   "name": "Sapphire DefocusPrism",
+   "description": "DefocusPrism: त्रिज्या, दिशा और सीमा नियंत्रण के साथ एक नीलमणि शैली का किनारा-जागरूक धुंधलापन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "sapphire_diffuse": {
+   "name": "Sapphire Diffuse",
+   "description": "Diffuse: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_digitaldamage": {
+   "name": "Sapphire DigitalDamage",
+   "description": "DigitalDamage: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_dissolve": {
+   "name": "Sapphire Dissolve",
+   "description": "Dissolve: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_dissolveautopaint": {
+   "name": "Sapphire DissolveAutoPaint",
+   "description": "DissolveAutoPaint: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_dissolvebubble": {
+   "name": "Sapphire DissolveBubble",
+   "description": "DissolveBubble: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_dissolvedefocus": {
+   "name": "Sapphire DissolveDefocus",
+   "description": "DissolveDefocus: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_dissolvediffuse": {
+   "name": "Sapphire DissolveDiffuse",
+   "description": "DissolveDiffuse: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_dissolvedigitaldamage": {
+   "name": "Sapphire DissolveDigitalDamage",
+   "description": "DissolveDigitalDamage: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_dissolvedistort": {
+   "name": "Sapphire DissolveDistort",
+   "description": "DissolveDistort: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_dissolveedgerays": {
+   "name": "Sapphire DissolveEdgeRays",
+   "description": "DissolveEdgeRays: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_dissolvefilm": {
+   "name": "Sapphire DissolveFilm",
+   "description": "DissolveFilm: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_dissolveflashbulbs": {
+   "name": "Sapphire DissolveFlashbulbs",
+   "description": "DissolveFlashbulbs: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_dissolveglare": {
+   "name": "Sapphire DissolveGlare",
+   "description": "DissolveGlare: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_dissolveglint": {
+   "name": "Sapphire DissolveGlint",
+   "description": "DissolveGlint: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_dissolveglintrainbow": {
+   "name": "Sapphire DissolveGlintRainbow",
+   "description": "DissolveGlintRainbow: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_dissolveglow": {
+   "name": "Sapphire DissolveGlow",
+   "description": "DissolveGlow: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_dissolvelensflare": {
+   "name": "Sapphire DissolveLensFlare",
+   "description": "DissolveLensFlare: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_dissolvelightleak": {
+   "name": "Sapphire DissolveLightLeak",
+   "description": "DissolveLightLeak: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_dissolveluma": {
+   "name": "Sapphire DissolveLuma",
+   "description": "DissolveLuma: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_dissolvepixelmosh": {
+   "name": "Sapphire DissolvePixelMosh",
+   "description": "DissolvePixelMosh: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_dissolvepixelsort": {
+   "name": "Sapphire DissolvePixelSort",
+   "description": "DissolvePixelSort: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_dissolvepuddle": {
+   "name": "Sapphire DissolvePuddle",
+   "description": "DissolvePuddle: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_dissolverays": {
+   "name": "Sapphire DissolveRays",
+   "description": "DissolveRays: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_dissolvespeckle": {
+   "name": "Sapphire DissolveSpeckle",
+   "description": "DissolveSpeckle: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_dissolvestatic": {
+   "name": "Sapphire DissolveStatic",
+   "description": "DissolveStatic: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_dissolvetiles": {
+   "name": "Sapphire DissolveTiles",
+   "description": "DissolveTiles: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_dissolveultraglow": {
+   "name": "Sapphire DissolveUltraGlow",
+   "description": "DissolveUltraGlow: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_dissolvevortex": {
+   "name": "Sapphire DissolveVortex",
+   "description": "DissolveVortex: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_dissolvewaves": {
+   "name": "Sapphire DissolveWaves",
+   "description": "DissolveWaves: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_dissolvezap": {
+   "name": "Sapphire DissolveZap",
+   "description": "DissolveZap: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_distort": {
+   "name": "Sapphire Distort",
+   "description": "Distort: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_distortblur": {
+   "name": "Sapphire DistortBlur",
+   "description": "DistortBlur: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_distortchroma": {
+   "name": "Sapphire DistortChroma",
+   "description": "DistortChroma: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_distortrgb": {
+   "name": "Sapphire DistortRGB",
+   "description": "DistortRGB: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_dogvision": {
+   "name": "Sapphire DogVision",
+   "description": "DogVision: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_edgeawareblur": {
+   "name": "Sapphire EdgeAwareBlur",
+   "description": "EdgeAwareBlur: त्रिज्या, दिशा और सीमा नियंत्रण के साथ एक नीलमणि शैली का किनारा-जागरूक धुंधलापन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "sapphire_edgeblur": {
+   "name": "Sapphire EdgeBlur",
+   "description": "EdgeBlur: त्रिज्या, दिशा और सीमा नियंत्रण के साथ एक नीलमणि शैली का किनारा-जागरूक धुंधलापन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "sapphire_edgedetect": {
+   "name": "Sapphire EdgeDetect",
+   "description": "EdgeDetect: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_edgedetectdouble": {
+   "name": "Sapphire EdgeDetectDouble",
+   "description": "EdgeDetectDouble: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_edgeflash": {
+   "name": "Sapphire EdgeFlash",
+   "description": "EdgeFlash: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_edgesindirection": {
+   "name": "Sapphire EdgesInDirection",
+   "description": "EdgesInDirection: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_effect": {
+   "name": "Sapphire Effect",
+   "description": "Effect: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_embossdistort": {
+   "name": "Sapphire EmbossDistort",
+   "description": "EmbossDistort: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_embossglass": {
+   "name": "Sapphire EmbossGlass",
+   "description": "EmbossGlass: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_embossshiny": {
+   "name": "Sapphire EmbossShiny",
+   "description": "EmbossShiny: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_etching": {
+   "name": "Sapphire Etching",
+   "description": "Etching: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_feedback": {
+   "name": "Sapphire Feedback",
+   "description": "Feedback: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_feedbackbubble": {
+   "name": "Sapphire FeedbackBubble",
+   "description": "FeedbackBubble: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_feedbackdistort": {
+   "name": "Sapphire FeedbackDistort",
+   "description": "FeedbackDistort: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_fieldremove": {
+   "name": "Sapphire FieldRemove",
+   "description": "FieldRemove: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_filmburn": {
+   "name": "Sapphire FilmBurn",
+   "description": "FilmBurn: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_filmburntransition": {
+   "name": "Sapphire FilmBurnTransition",
+   "description": "FilmBurnTransition: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_filmdamage": {
+   "name": "Sapphire FilmDamage",
+   "description": "FilmDamage: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_filmroll": {
+   "name": "Sapphire FilmRoll",
+   "description": "FilmRoll: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_flashbulbs": {
+   "name": "Sapphire Flashbulbs",
+   "description": "Flashbulbs: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_flickermatch": {
+   "name": "Sapphire FlickerMatch",
+   "description": "FlickerMatch: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_flickermatchcolor": {
+   "name": "Sapphire FlickerMatchColor",
+   "description": "FlickerMatchColor: रंग, संतृप्ति, चमक और पांच टोन शैलियों के साथ एक नीलमणि-शैली रंग समायोजन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_flickermatchmatte": {
+   "name": "Sapphire FlickerMatchMatte",
+   "description": "FlickerMatchMatte: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_flickermchmattecolor": {
+   "name": "Sapphire FlickerMchMatteColor",
+   "description": "FlickerMchMatteColor: रंग, संतृप्ति, चमक और पांच टोन शैलियों के साथ एक नीलमणि-शैली रंग समायोजन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_flickerremove": {
+   "name": "Sapphire FlickerRemove",
+   "description": "FlickerRemove: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_flickerremovecolor": {
+   "name": "Sapphire FlickerRemoveColor",
+   "description": "FlickerRemoveColor: रंग, संतृप्ति, चमक और पांच टोन शैलियों के साथ एक नीलमणि-शैली रंग समायोजन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_flickerremovematte": {
+   "name": "Sapphire FlickerRemoveMatte",
+   "description": "FlickerRemoveMatte: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_flickerrmmattecolor": {
+   "name": "Sapphire FlickerRmMatteColor",
+   "description": "FlickerRmMatteColor: रंग, संतृप्ति, चमक और पांच टोन शैलियों के साथ एक नीलमणि-शैली रंग समायोजन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_fluttercut": {
+   "name": "Sapphire FlutterCut",
+   "description": "FlutterCut: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_flyseyecircles": {
+   "name": "Sapphire FlysEyeCircles",
+   "description": "FlysEyeCircles: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_flyseyehex": {
+   "name": "Sapphire FlysEyeHex",
+   "description": "FlysEyeHex: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_flyseyerect": {
+   "name": "Sapphire FlysEyeRect",
+   "description": "FlysEyeRect: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_freelens": {
+   "name": "Sapphire FreeLens",
+   "description": "FreeLens: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_freezeframe": {
+   "name": "Sapphire FreezeFrame",
+   "description": "FreezeFrame: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_getframe": {
+   "name": "Sapphire GetFrame",
+   "description": "GetFrame: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_glare": {
+   "name": "Sapphire Glare",
+   "description": "Glare: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_glintrainbow": {
+   "name": "Sapphire GlintRainbow",
+   "description": "GlintRainbow: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_glowaura": {
+   "name": "Sapphire GlowAura",
+   "description": "GlowAura: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_glowdarks": {
+   "name": "Sapphire GlowDarks",
+   "description": "GlowDarks: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_glowdist": {
+   "name": "Sapphire GlowDist",
+   "description": "GlowDist: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_glownoise": {
+   "name": "Sapphire GlowNoise",
+   "description": "GlowNoise: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_gloworthicon": {
+   "name": "Sapphire GlowOrthicon",
+   "description": "GlowOrthicon: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_glowrainbow": {
+   "name": "Sapphire GlowRainbow",
+   "description": "GlowRainbow: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_glowrings": {
+   "name": "Sapphire GlowRings",
+   "description": "GlowRings: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_gradient": {
+   "name": "Sapphire Gradient",
+   "description": "Gradient: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_gradientmulti": {
+   "name": "Sapphire GradientMulti",
+   "description": "GradientMulti: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_gradientradial": {
+   "name": "Sapphire GradientRadial",
+   "description": "GradientRadial: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_grain": {
+   "name": "Sapphire Grain",
+   "description": "Grain: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_grainremove": {
+   "name": "Sapphire GrainRemove",
+   "description": "GrainRemove: त्रिज्या, दिशा और सीमा नियंत्रण के साथ एक नीलमणि शैली का किनारा-जागरूक धुंधलापन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "sapphire_grainstatic": {
+   "name": "Sapphire GrainStatic",
+   "description": "GrainStatic: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_grunge": {
+   "name": "Sapphire Grunge",
+   "description": "Grunge: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_halation": {
+   "name": "Sapphire Halation",
+   "description": "Halation: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_halftone": {
+   "name": "Sapphire HalfTone",
+   "description": "HalfTone: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_halftonecolor": {
+   "name": "Sapphire HalfToneColor",
+   "description": "HalfToneColor: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_halftonerings": {
+   "name": "Sapphire HalfToneRings",
+   "description": "HalfToneRings: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_hotspots": {
+   "name": "Sapphire Hotspots",
+   "description": "Hotspots: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_hyperpull": {
+   "name": "Sapphire HyperPull",
+   "description": "HyperPull: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_hyperpush": {
+   "name": "Sapphire HyperPush",
+   "description": "HyperPush: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_jitterframes": {
+   "name": "Sapphire JitterFrames",
+   "description": "JitterFrames: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_jpegdamage": {
+   "name": "Sapphire JpegDamage",
+   "description": "JpegDamage: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_kaleidodiamonds": {
+   "name": "Sapphire KaleidoDiamonds",
+   "description": "KaleidoDiamonds: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_kaleidooct": {
+   "name": "Sapphire KaleidoOct",
+   "description": "KaleidoOct: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_kaleidopolar": {
+   "name": "Sapphire KaleidoPolar",
+   "description": "KaleidoPolar: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_kaleidoradial": {
+   "name": "Sapphire KaleidoRadial",
+   "description": "KaleidoRadial: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_kaleidosquares": {
+   "name": "Sapphire KaleidoSquares",
+   "description": "KaleidoSquares: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_kaleidotriangles": {
+   "name": "Sapphire KaleidoTriangles",
+   "description": "KaleidoTriangles: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_laserbeam": {
+   "name": "Sapphire LaserBeam",
+   "description": "LaserBeam: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_layer": {
+   "name": "Sapphire Layer",
+   "description": "Layer: रंग, संतृप्ति, चमक और पांच टोन शैलियों के साथ एक नीलमणि-शैली रंग समायोजन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_lensflare": {
+   "name": "Sapphire LensFlare",
+   "description": "LensFlare: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_lensflareautotrack": {
+   "name": "Sapphire LensFlareAutoTrack",
+   "description": "LensFlareAutoTrack: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_light3d": {
+   "name": "Sapphire Light3D",
+   "description": "Light3D: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_lightleak": {
+   "name": "Sapphire LightLeak",
+   "description": "LightLeak: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_luna": {
+   "name": "Sapphire Luna",
+   "description": "Luna: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_mathops": {
+   "name": "Sapphire MathOps",
+   "description": "MathOps: रंग, संतृप्ति, चमक और पांच टोन शैलियों के साथ एक नीलमणि-शैली रंग समायोजन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_matteops": {
+   "name": "Sapphire MatteOps",
+   "description": "MatteOps: रंग, संतृप्ति, चमक और पांच टोन शैलियों के साथ एक नीलमणि-शैली रंग समायोजन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_matteopscomp": {
+   "name": "Sapphire MatteOpsComp",
+   "description": "MatteOpsComp: रंग, संतृप्ति, चमक और पांच टोन शैलियों के साथ एक नीलमणि-शैली रंग समायोजन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_median": {
+   "name": "Sapphire Median",
+   "description": "Median: त्रिज्या, दिशा और सीमा नियंत्रण के साथ एक नीलमणि शैली का किनारा-जागरूक धुंधलापन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "sapphire_mochawhip": {
+   "name": "Sapphire MochaWhip",
+   "description": "MochaWhip: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_monochrome": {
+   "name": "Sapphire Monochrome",
+   "description": "Monochrome: रंग, संतृप्ति, चमक और पांच टोन शैलियों के साथ एक नीलमणि-शैली रंग समायोजन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_mosaic": {
+   "name": "Sapphire Mosaic",
+   "description": "Mosaic: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_motiondetect": {
+   "name": "Sapphire MotionDetect",
+   "description": "MotionDetect: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_multitone": {
+   "name": "Sapphire MultiTone",
+   "description": "MultiTone: रंग, संतृप्ति, चमक और पांच टोन शैलियों के साथ एक नीलमणि-शैली रंग समायोजन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_muzzleflash": {
+   "name": "Sapphire MuzzleFlash",
+   "description": "MuzzleFlash: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_nearestcolor": {
+   "name": "Sapphire NearestColor",
+   "description": "NearestColor: रंग, संतृप्ति, चमक और पांच टोन शैलियों के साथ एक नीलमणि-शैली रंग समायोजन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_nightsky": {
+   "name": "Sapphire NightSky",
+   "description": "NightSky: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_ociotransform": {
+   "name": "Sapphire OCIOTransform",
+   "description": "OCIOTransform: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_parallaxstrips": {
+   "name": "Sapphire ParallaxStrips",
+   "description": "ParallaxStrips: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_parallaxstripstransition": {
+   "name": "Sapphire ParallaxStripsTransition",
+   "description": "ParallaxStripsTransition: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_pixelmosh": {
+   "name": "Sapphire PixelMosh",
+   "description": "PixelMosh: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_pixelsort": {
+   "name": "Sapphire PixelSort",
+   "description": "PixelSort: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_posterize": {
+   "name": "Sapphire Posterize",
+   "description": "Posterize: रंग, संतृप्ति, चमक और पांच टोन शैलियों के साथ एक नीलमणि-शैली रंग समायोजन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_prismlens": {
+   "name": "Sapphire PrismLens",
+   "description": "PrismLens: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_pseudocolor": {
+   "name": "Sapphire PseudoColor",
+   "description": "PseudoColor: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_psykoblobs": {
+   "name": "Sapphire PsykoBlobs",
+   "description": "PsykoBlobs: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_psykostripes": {
+   "name": "Sapphire PsykoStripes",
+   "description": "PsykoStripes: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_quadtone": {
+   "name": "Sapphire QuadTone",
+   "description": "QuadTone: रंग, संतृप्ति, चमक और पांच टोन शैलियों के साथ एक नीलमणि-शैली रंग समायोजन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_rackdfcomp": {
+   "name": "Sapphire RackDfComp",
+   "description": "RackDfComp: त्रिज्या, दिशा और सीमा नियंत्रण के साथ एक नीलमणि शैली का किनारा-जागरूक धुंधलापन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "sapphire_randomedits": {
+   "name": "Sapphire RandomEdits",
+   "description": "RandomEdits: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_repairframes": {
+   "name": "Sapphire RepairFrames",
+   "description": "RepairFrames: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_retime": {
+   "name": "Sapphire Retime",
+   "description": "Retime: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_reverseclip": {
+   "name": "Sapphire ReverseClip",
+   "description": "ReverseClip: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_reverseedits": {
+   "name": "Sapphire ReverseEdits",
+   "description": "ReverseEdits: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_romantile": {
+   "name": "Sapphire RomanTile",
+   "description": "RomanTile: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_scanlinesmono": {
+   "name": "Sapphire ScanLinesMono",
+   "description": "ScanLinesMono: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_shake": {
+   "name": "Sapphire Shake",
+   "description": "Shake: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_shape": {
+   "name": "Sapphire Shape",
+   "description": "Shape: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_showbadcolors": {
+   "name": "Sapphire ShowBadColors",
+   "description": "ShowBadColors: रंग, संतृप्ति, चमक और पांच टोन शैलियों के साथ एक नीलमणि-शैली रंग समायोजन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_sketch": {
+   "name": "Sapphire Sketch",
+   "description": "Sketch: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_softfocus": {
+   "name": "Sapphire SoftFocus",
+   "description": "SoftFocus: त्रिज्या, दिशा और सीमा नियंत्रण के साथ एक नीलमणि शैली का किनारा-जागरूक धुंधलापन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "sapphire_solarize": {
+   "name": "Sapphire Solarize",
+   "description": "Solarize: रंग, संतृप्ति, चमक और पांच टोन शैलियों के साथ एक नीलमणि-शैली रंग समायोजन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_sparkles": {
+   "name": "Sapphire Sparkles",
+   "description": "Sparkles: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_sparklescolor": {
+   "name": "Sapphire SparklesColor",
+   "description": "SparklesColor: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_streaks": {
+   "name": "Sapphire Streaks",
+   "description": "Streaks: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_stretchframeedges": {
+   "name": "Sapphire StretchFrameEdges",
+   "description": "StretchFrameEdges: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_stripslide": {
+   "name": "Sapphire StripSlide",
+   "description": "StripSlide: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_stripslidetransition": {
+   "name": "Sapphire StripSlideTransition",
+   "description": "StripSlideTransition: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_swish3d": {
+   "name": "Sapphire Swish3D",
+   "description": "Swish3D: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_swishpan": {
+   "name": "Sapphire SwishPan",
+   "description": "SwishPan: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_texturecells": {
+   "name": "Sapphire TextureCells",
+   "description": "TextureCells: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_texturechromaspiral": {
+   "name": "Sapphire TextureChromaSpiral",
+   "description": "TextureChromaSpiral: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_textureflux": {
+   "name": "Sapphire TextureFlux",
+   "description": "TextureFlux: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_texturefolded": {
+   "name": "Sapphire TextureFolded",
+   "description": "TextureFolded: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_textureloops": {
+   "name": "Sapphire TextureLoops",
+   "description": "TextureLoops: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_texturemicro": {
+   "name": "Sapphire TextureMicro",
+   "description": "TextureMicro: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_texturemoire": {
+   "name": "Sapphire TextureMoire",
+   "description": "TextureMoire: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_textureneurons": {
+   "name": "Sapphire TextureNeurons",
+   "description": "TextureNeurons: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_texturenoiseemboss": {
+   "name": "Sapphire TextureNoiseEmboss",
+   "description": "TextureNoiseEmboss: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_texturenoisepaint": {
+   "name": "Sapphire TextureNoisePaint",
+   "description": "TextureNoisePaint: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_textureplasma": {
+   "name": "Sapphire TexturePlasma",
+   "description": "TexturePlasma: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_textureridges": {
+   "name": "Sapphire TextureRidges",
+   "description": "TextureRidges: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_texturespots": {
+   "name": "Sapphire TextureSpots",
+   "description": "TextureSpots: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_texturetiles": {
+   "name": "Sapphire TextureTiles",
+   "description": "TextureTiles: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_textureweave": {
+   "name": "Sapphire TextureWeave",
+   "description": "TextureWeave: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_threshold": {
+   "name": "Sapphire Threshold",
+   "description": "Threshold: रंग, संतृप्ति, चमक और पांच टोन शैलियों के साथ एक नीलमणि-शैली रंग समायोजन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_tilescramble": {
+   "name": "Sapphire TileScramble",
+   "description": "TileScramble: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_timeaverage": {
+   "name": "Sapphire TimeAverage",
+   "description": "TimeAverage: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_timedisplace": {
+   "name": "Sapphire TimeDisplace",
+   "description": "TimeDisplace: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_timeslice": {
+   "name": "Sapphire TimeSlice",
+   "description": "TimeSlice: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_timewarprgb": {
+   "name": "Sapphire TimeWarpRGB",
+   "description": "TimeWarpRGB: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_tint": {
+   "name": "Sapphire Tint",
+   "description": "Tint: रंग, संतृप्ति, चमक और पांच टोन शैलियों के साथ एक नीलमणि-शैली रंग समायोजन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_trails": {
+   "name": "Sapphire Trails",
+   "description": "Trails: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_trailsdiffuse": {
+   "name": "Sapphire TrailsDiffuse",
+   "description": "TrailsDiffuse: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_transition": {
+   "name": "Sapphire Transition",
+   "description": "Transition: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_tvchannelchange": {
+   "name": "Sapphire TVChannelChange",
+   "description": "TVChannelChange: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_tvdamage": {
+   "name": "Sapphire TVDamage",
+   "description": "TVDamage: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_ultraglow": {
+   "name": "Sapphire UltraGlow",
+   "description": "UltraGlow: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
+    }
+   }
+  },
+  "sapphire_ultragrain": {
+   "name": "Sapphire UltraGrain",
+   "description": "UltraGrain: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_ultrazap": {
+   "name": "Sapphire UltraZap",
+   "description": "UltraZap: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_vhsdamage": {
+   "name": "Sapphire VHSDamage",
+   "description": "VHSDamage: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_vintagecolor2strip": {
+   "name": "Sapphire VintageColor2Strip",
+   "description": "VintageColor2Strip: रंग, संतृप्ति, चमक और पांच टोन शैलियों के साथ एक नीलमणि-शैली रंग समायोजन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_vintagecolor3strip": {
+   "name": "Sapphire VintageColor3Strip",
+   "description": "VintageColor3Strip: रंग, संतृप्ति, चमक और पांच टोन शैलियों के साथ एक नीलमणि-शैली रंग समायोजन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_warpbubble": {
+   "name": "Sapphire WarpBubble",
+   "description": "WarpBubble: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_warpbubble2": {
+   "name": "Sapphire WarpBubble2",
+   "description": "WarpBubble2: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_warpcornerpin": {
+   "name": "Sapphire WarpCornerPin",
+   "description": "WarpCornerPin: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_warpdrops": {
+   "name": "Sapphire WarpDrops",
+   "description": "WarpDrops: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_warpfisheye": {
+   "name": "Sapphire WarpFishEye",
+   "description": "WarpFishEye: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_warpmagnify": {
+   "name": "Sapphire WarpMagnify",
+   "description": "WarpMagnify: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_warpperspective": {
+   "name": "Sapphire WarpPerspective",
+   "description": "WarpPerspective: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_warppuddle": {
+   "name": "Sapphire WarpPuddle",
+   "description": "WarpPuddle: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_warppuff": {
+   "name": "Sapphire WarpPuff",
+   "description": "WarpPuff: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_warprepeat": {
+   "name": "Sapphire WarpRepeat",
+   "description": "WarpRepeat: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_warptransform": {
+   "name": "Sapphire WarpTransform",
+   "description": "WarpTransform: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_warpwaves": {
+   "name": "Sapphire WarpWaves",
+   "description": "WarpWaves: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_warpwaves2": {
+   "name": "Sapphire WarpWaves2",
+   "description": "WarpWaves2: एक केंद्र बिंदु के चारों ओर नीलमणि-शैली का ताना-बाना, तरंग, भंवर, लहर और रेडियल शैलियों के साथ।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_whiplash": {
+   "name": "Sapphire WhipLash",
+   "description": "WhipLash: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_wipeblobs": {
+   "name": "Sapphire WipeBlobs",
+   "description": "WipeBlobs: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_wipebubble": {
+   "name": "Sapphire WipeBubble",
+   "description": "WipeBubble: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_wipecells": {
+   "name": "Sapphire WipeCells",
+   "description": "WipeCells: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_wipechecker": {
+   "name": "Sapphire WipeChecker",
+   "description": "WipeChecker: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_wipecircle": {
+   "name": "Sapphire WipeCircle",
+   "description": "WipeCircle: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_wipeclock": {
+   "name": "Sapphire WipeClock",
+   "description": "WipeClock: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_wipeclouds": {
+   "name": "Sapphire WipeClouds",
+   "description": "WipeClouds: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_wipediffuse": {
+   "name": "Sapphire WipeDiffuse",
+   "description": "WipeDiffuse: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_wipedots": {
+   "name": "Sapphire WipeDots",
+   "description": "WipeDots: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_wipedoublewedge": {
+   "name": "Sapphire WipeDoubleWedge",
+   "description": "WipeDoubleWedge: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_wipeflux": {
+   "name": "Sapphire WipeFlux",
+   "description": "WipeFlux: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_wipefourwedges": {
+   "name": "Sapphire WipeFourWedges",
+   "description": "WipeFourWedges: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_wipeline": {
+   "name": "Sapphire WipeLine",
+   "description": "WipeLine: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_wipemoire": {
+   "name": "Sapphire WipeMoire",
+   "description": "WipeMoire: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_wipepixelate": {
+   "name": "Sapphire WipePixelate",
+   "description": "WipePixelate: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_wipeplasma": {
+   "name": "Sapphire WipePlasma",
+   "description": "WipePlasma: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_wipepointalize": {
+   "name": "Sapphire WipePointalize",
+   "description": "WipePointalize: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_wiperectangle": {
+   "name": "Sapphire WipeRectangle",
+   "description": "WipeRectangle: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_wiperings": {
+   "name": "Sapphire WipeRings",
+   "description": "WipeRings: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_wipestar": {
+   "name": "Sapphire WipeStar",
+   "description": "WipeStar: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_wipestripes": {
+   "name": "Sapphire WipeStripes",
+   "description": "WipeStripes: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_wipetiles": {
+   "name": "Sapphire WipeTiles",
+   "description": "WipeTiles: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_wipeweave": {
+   "name": "Sapphire WipeWeave",
+   "description": "WipeWeave: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_wipewedge": {
+   "name": "Sapphire WipeWedge",
+   "description": "WipeWedge: पांच वाइप, रेडियल और शोर पैटर्न के साथ, नीचे की परत के विरुद्ध एक नीलमणि शैली का संक्रमण।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "sapphire_zapfrom": {
+   "name": "Sapphire ZapFrom",
+   "description": "ZapFrom: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_zapto": {
+   "name": "Sapphire ZapTo",
+   "description": "ZapTo: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_zcomp": {
+   "name": "Sapphire ZComp",
+   "description": "ZComp: नीलमणि-शैली क्षति अनाज, खरोंच, स्कैन लाइनों, ब्लॉक और धूल शैलियों के साथ गुजरती है।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "scale": {
+     "label": "साइज़"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "color": {
+     "label": "कलर"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_zconvolve": {
+   "name": "Sapphire ZConvolve",
+   "description": "ZConvolve: त्रिज्या, दिशा और सीमा नियंत्रण के साथ एक नीलमणि शैली का किनारा-जागरूक धुंधलापन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "sapphire_zdefocus": {
+   "name": "Sapphire ZDefocus",
+   "description": "ZDefocus: त्रिज्या, दिशा और सीमा नियंत्रण के साथ एक नीलमणि शैली का किनारा-जागरूक धुंधलापन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "sapphire_zebrafy": {
+   "name": "Sapphire Zebrafy",
+   "description": "Zebrafy: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_zebrafycolor": {
+   "name": "Sapphire ZebrafyColor",
+   "description": "ZebrafyColor: रंग, संतृप्ति, चमक और पांच टोन शैलियों के साथ एक नीलमणि-शैली रंग समायोजन।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_zfogexponential": {
+   "name": "Sapphire ZFogExponential",
+   "description": "ZFogExponential: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_zfoglinear": {
+   "name": "Sapphire ZFogLinear",
+   "description": "ZFogLinear: पैमाने, गति, कवरेज और छह शोर और पैटर्न शैलियों के साथ एक नीलमणि-शैली प्रक्रियात्मक बनावट।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "sapphire_zglow": {
+   "name": "Sapphire ZGlow",
+   "description": "ZGlow: एक नीलमणि-शैली का प्रकाश दहलीज, त्रिज्या, रंग और कई अंगूठी, शोर और इंद्रधनुष शैलियों के साथ गुजरता है।",
+   "params": {
+    "color": {
+     "label": "कलर"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "intensity": {
+     "label": "तीव्रता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "amount": {
+     "label": "राशि"
     }
    }
   }

@@ -1,0 +1,183 @@
+{
+  "name": "HalfToneRings",
+  "url": "https://borisfx.com/documentation/sapphire/ae/halftonerings/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "push-button"
+    },
+    {
+      "name": "Save Preset",
+      "type": "push-button"
+    },
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100"
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"]
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"]
+    },
+    {
+      "name": "Center",
+      "type": "popup",
+      "default": "Black",
+      "modes": ["Black", "White"]
+    },
+    {
+      "name": "Rings Frequency",
+      "type": "float",
+      "default": 20,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Rings Angle",
+      "type": "float",
+      "default": 30,
+      "range": "any"
+    },
+    {
+      "name": "Rings Rel Width",
+      "type": "float",
+      "default": 1,
+      "range": "0.01 or greater"
+    },
+    {
+      "name": "Rings Sharpness",
+      "type": "float",
+      "default": 2,
+      "range": "-1 or greater"
+    },
+    {
+      "name": "Rings Lighten",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Ring Number",
+      "type": "float",
+      "default": 2,
+      "range": "1 or greater"
+    },
+    {
+      "name": "Ring Phase",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Smooth Source",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Color1",
+      "type": "rgb",
+      "default": [1, 1, 1]
+    },
+    {
+      "name": "Color0",
+      "type": "rgb",
+      "default": [0, 0, 0]
+    },
+    {
+      "name": "Rings Shift",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"]
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"]
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": "off"
+    }
+  ],
+  "algorithm": "Converts the Source into a duotone image made of a repeating grid of concentric-ring halftone cells. The Source, optionally blurred by Smooth Source, supplies the tone that controls ring thickness/coverage inside each cell; Ring Number sets how many concentric rings share each cell, Rings Phase shifts the rings within the cell, and Rings Shift translates the whole pattern. Rings Frequency sets cell density (higher means smaller rings), Rings Rel Width stretches the rings horizontally, Rings Angle rotates the grid, and Rings Sharpness controls the hardness of the ring edges, with Rings Lighten lightening the pattern. Areas where rings cover the cell are colored with Color1 and the remaining background with Color0; Center selects whether dark rings sit on a bright background (Black) or bright rings on a dark background (White). The result is composited through the Opacity mode and limited by the mask (Mask Use, Blur Mask, Invert Mask) and Mocha mask."
+}

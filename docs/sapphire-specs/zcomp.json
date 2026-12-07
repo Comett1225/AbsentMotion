@@ -1,0 +1,37 @@
+{
+  "name": "ZComp",
+  "url": "https://borisfx.com/documentation/sapphire/ae/zcomp/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Anti Alias",
+      "type": "float",
+      "default": 0,
+      "range": [0, null],
+      "description": "The amount of depth difference over which to interpolate the source inputs instead of taking just the closer one. Specified as a fraction of the entire depth range: 0 does no antialiasing, 1 interpolates over the entire depth range."
+    },
+    {
+      "name": "Invert Z",
+      "type": "boolean",
+      "default": false,
+      "description": "Normally larger depth values (white) are treated as farther away and smaller values (black) as near. When enabled, these depth values are reversed."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency."
+    }
+  ],
+  "algorithm": "Per-pixel depth compositing of two source images using matching depth maps: DepthA supplies the depth for SourceA and DepthB supplies the depth for SourceB. At each pixel the two depth values are compared and the source whose depth is nearer (smaller value by default, since larger/white values are treated as farther) is placed on top, so objects in one source correctly occlude or are occluded by objects in the other according to their relative depth. Invert Z flips the depth convention so larger values are nearer. Anti Alias specifies, as a fraction of the full depth range, the band of depth difference over which the two sources are interpolated rather than making a hard nearest-surface choice, softening the cutout along silhouettes where the depths are nearly equal. The result is then processed according to the Opacity mode."
+}

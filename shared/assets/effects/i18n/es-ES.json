@@ -24,7 +24,10 @@
   "aetone": "Color y tono",
   "aetime": "Tiempo y movimiento",
   "aenoise": "Generación y ruido",
-  "aekey": "Mate/Máscara/Clave"
+  "aekey": "Mate/Máscara/Clave",
+  "sapphire": "Sapphire",
+  "aftereffects": "After Effects",
+  "cycore": "CyCoreFX HD"
  },
  "effects": {
   "advancedchromakey": {
@@ -12172,6 +12175,5619 @@
     },
     "freeze": {
      "label": "Congelar el tiempo"
+    }
+   }
+  },
+  "sapphire_advanceddefocus": {
+   "name": "Sapphire AdvancedDefocus",
+   "description": "AdvancedDefocus: Un desenfoque con reconocimiento de bordes estilo Zafiro con control de radio, dirección y umbral.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "threshold": {
+     "label": "Umbral"
+    }
+   }
+  },
+  "sapphire_aurora": {
+   "name": "Sapphire Aurora",
+   "description": "Aurora: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_autopaint": {
+   "name": "Sapphire AutoPaint",
+   "description": "AutoPaint: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_bandpass": {
+   "name": "Sapphire BandPass",
+   "description": "BandPass: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_beauty": {
+   "name": "Sapphire Beauty",
+   "description": "Beauty: Un desenfoque con reconocimiento de bordes estilo Zafiro con control de radio, dirección y umbral.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "threshold": {
+     "label": "Umbral"
+    }
+   }
+  },
+  "sapphire_blurchannels": {
+   "name": "Sapphire BlurChannels",
+   "description": "BlurChannels: Un desenfoque con reconocimiento de bordes estilo Zafiro con control de radio, dirección y umbral.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "threshold": {
+     "label": "Umbral"
+    }
+   }
+  },
+  "sapphire_blurchroma": {
+   "name": "Sapphire BlurChroma",
+   "description": "BlurChroma: Un desenfoque con reconocimiento de bordes estilo Zafiro con control de radio, dirección y umbral.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "threshold": {
+     "label": "Umbral"
+    }
+   }
+  },
+  "sapphire_blurmocurves": {
+   "name": "Sapphire BlurMoCurves",
+   "description": "BlurMoCurves: Un desenfoque con reconocimiento de bordes estilo Zafiro con control de radio, dirección y umbral.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "threshold": {
+     "label": "Umbral"
+    }
+   }
+  },
+  "sapphire_blurmotion": {
+   "name": "Sapphire BlurMotion",
+   "description": "BlurMotion: Un desenfoque con reconocimiento de bordes estilo Zafiro con control de radio, dirección y umbral.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "threshold": {
+     "label": "Umbral"
+    }
+   }
+  },
+  "sapphire_bokehlights": {
+   "name": "Sapphire BokehLights",
+   "description": "BokehLights: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_brushchalk": {
+   "name": "Sapphire BrushChalk",
+   "description": "BrushChalk: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_brushoil": {
+   "name": "Sapphire BrushOil",
+   "description": "BrushOil: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_cardflip": {
+   "name": "Sapphire CardFlip",
+   "description": "CardFlip: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_cartoonpaint": {
+   "name": "Sapphire CartoonPaint",
+   "description": "CartoonPaint: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_caustics": {
+   "name": "Sapphire Caustics",
+   "description": "Caustics: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_channelswitcher": {
+   "name": "Sapphire ChannelSwitcher",
+   "description": "ChannelSwitcher: Un ajuste de color estilo Zafiro con tono, saturación, brillo y cinco estilos tonales.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "hue": {
+     "label": "Tono"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_clampchroma": {
+   "name": "Sapphire ClampChroma",
+   "description": "ClampChroma: Un ajuste de color estilo Zafiro con tono, saturación, brillo y cinco estilos tonales.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "hue": {
+     "label": "Tono"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_cloudscolorsmooth": {
+   "name": "Sapphire CloudsColorSmooth",
+   "description": "CloudsColorSmooth: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_cloudsmultcolor": {
+   "name": "Sapphire CloudsMultColor",
+   "description": "CloudsMultColor: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_cloudsperspective": {
+   "name": "Sapphire CloudsPerspective",
+   "description": "CloudsPerspective: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_cloudspsyko": {
+   "name": "Sapphire CloudsPsyko",
+   "description": "CloudsPsyko: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_cloudsvortex": {
+   "name": "Sapphire CloudsVortex",
+   "description": "CloudsVortex: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_colorfuse": {
+   "name": "Sapphire ColorFuse",
+   "description": "ColorFuse: Un ajuste de color estilo Zafiro con tono, saturación, brillo y cinco estilos tonales.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "hue": {
+     "label": "Tono"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_convolve": {
+   "name": "Sapphire Convolve",
+   "description": "Convolve: Un desenfoque con reconocimiento de bordes estilo Zafiro con control de radio, dirección y umbral.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "threshold": {
+     "label": "Umbral"
+    }
+   }
+  },
+  "sapphire_convolvecomp": {
+   "name": "Sapphire ConvolveComp",
+   "description": "ConvolveComp: Un desenfoque con reconocimiento de bordes estilo Zafiro con control de radio, dirección y umbral.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "threshold": {
+     "label": "Umbral"
+    }
+   }
+  },
+  "sapphire_crosshatch": {
+   "name": "Sapphire Crosshatch",
+   "description": "Crosshatch: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_cuttodissolve": {
+   "name": "Sapphire CutToDissolve",
+   "description": "CutToDissolve: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_defocusprism": {
+   "name": "Sapphire DefocusPrism",
+   "description": "DefocusPrism: Un desenfoque con reconocimiento de bordes estilo Zafiro con control de radio, dirección y umbral.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "threshold": {
+     "label": "Umbral"
+    }
+   }
+  },
+  "sapphire_diffuse": {
+   "name": "Sapphire Diffuse",
+   "description": "Diffuse: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_digitaldamage": {
+   "name": "Sapphire DigitalDamage",
+   "description": "DigitalDamage: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_dissolve": {
+   "name": "Sapphire Dissolve",
+   "description": "Dissolve: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_dissolveautopaint": {
+   "name": "Sapphire DissolveAutoPaint",
+   "description": "DissolveAutoPaint: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_dissolvebubble": {
+   "name": "Sapphire DissolveBubble",
+   "description": "DissolveBubble: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_dissolvedefocus": {
+   "name": "Sapphire DissolveDefocus",
+   "description": "DissolveDefocus: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_dissolvediffuse": {
+   "name": "Sapphire DissolveDiffuse",
+   "description": "DissolveDiffuse: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_dissolvedigitaldamage": {
+   "name": "Sapphire DissolveDigitalDamage",
+   "description": "DissolveDigitalDamage: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_dissolvedistort": {
+   "name": "Sapphire DissolveDistort",
+   "description": "DissolveDistort: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_dissolveedgerays": {
+   "name": "Sapphire DissolveEdgeRays",
+   "description": "DissolveEdgeRays: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_dissolvefilm": {
+   "name": "Sapphire DissolveFilm",
+   "description": "DissolveFilm: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_dissolveflashbulbs": {
+   "name": "Sapphire DissolveFlashbulbs",
+   "description": "DissolveFlashbulbs: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_dissolveglare": {
+   "name": "Sapphire DissolveGlare",
+   "description": "DissolveGlare: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_dissolveglint": {
+   "name": "Sapphire DissolveGlint",
+   "description": "DissolveGlint: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_dissolveglintrainbow": {
+   "name": "Sapphire DissolveGlintRainbow",
+   "description": "DissolveGlintRainbow: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_dissolveglow": {
+   "name": "Sapphire DissolveGlow",
+   "description": "DissolveGlow: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_dissolvelensflare": {
+   "name": "Sapphire DissolveLensFlare",
+   "description": "DissolveLensFlare: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_dissolvelightleak": {
+   "name": "Sapphire DissolveLightLeak",
+   "description": "DissolveLightLeak: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_dissolveluma": {
+   "name": "Sapphire DissolveLuma",
+   "description": "DissolveLuma: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_dissolvepixelmosh": {
+   "name": "Sapphire DissolvePixelMosh",
+   "description": "DissolvePixelMosh: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_dissolvepixelsort": {
+   "name": "Sapphire DissolvePixelSort",
+   "description": "DissolvePixelSort: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_dissolvepuddle": {
+   "name": "Sapphire DissolvePuddle",
+   "description": "DissolvePuddle: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_dissolverays": {
+   "name": "Sapphire DissolveRays",
+   "description": "DissolveRays: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_dissolvespeckle": {
+   "name": "Sapphire DissolveSpeckle",
+   "description": "DissolveSpeckle: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_dissolvestatic": {
+   "name": "Sapphire DissolveStatic",
+   "description": "DissolveStatic: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_dissolvetiles": {
+   "name": "Sapphire DissolveTiles",
+   "description": "DissolveTiles: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_dissolveultraglow": {
+   "name": "Sapphire DissolveUltraGlow",
+   "description": "DissolveUltraGlow: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_dissolvevortex": {
+   "name": "Sapphire DissolveVortex",
+   "description": "DissolveVortex: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_dissolvewaves": {
+   "name": "Sapphire DissolveWaves",
+   "description": "DissolveWaves: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_dissolvezap": {
+   "name": "Sapphire DissolveZap",
+   "description": "DissolveZap: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_distort": {
+   "name": "Sapphire Distort",
+   "description": "Distort: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_distortblur": {
+   "name": "Sapphire DistortBlur",
+   "description": "DistortBlur: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_distortchroma": {
+   "name": "Sapphire DistortChroma",
+   "description": "DistortChroma: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_distortrgb": {
+   "name": "Sapphire DistortRGB",
+   "description": "DistortRGB: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_dogvision": {
+   "name": "Sapphire DogVision",
+   "description": "DogVision: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_edgeawareblur": {
+   "name": "Sapphire EdgeAwareBlur",
+   "description": "EdgeAwareBlur: Un desenfoque con reconocimiento de bordes estilo Zafiro con control de radio, dirección y umbral.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "threshold": {
+     "label": "Umbral"
+    }
+   }
+  },
+  "sapphire_edgeblur": {
+   "name": "Sapphire EdgeBlur",
+   "description": "EdgeBlur: Un desenfoque con reconocimiento de bordes estilo Zafiro con control de radio, dirección y umbral.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "threshold": {
+     "label": "Umbral"
+    }
+   }
+  },
+  "sapphire_edgedetect": {
+   "name": "Sapphire EdgeDetect",
+   "description": "EdgeDetect: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_edgedetectdouble": {
+   "name": "Sapphire EdgeDetectDouble",
+   "description": "EdgeDetectDouble: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_edgeflash": {
+   "name": "Sapphire EdgeFlash",
+   "description": "EdgeFlash: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_edgesindirection": {
+   "name": "Sapphire EdgesInDirection",
+   "description": "EdgesInDirection: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_effect": {
+   "name": "Sapphire Effect",
+   "description": "Effect: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_embossdistort": {
+   "name": "Sapphire EmbossDistort",
+   "description": "EmbossDistort: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_embossglass": {
+   "name": "Sapphire EmbossGlass",
+   "description": "EmbossGlass: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_embossshiny": {
+   "name": "Sapphire EmbossShiny",
+   "description": "EmbossShiny: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_etching": {
+   "name": "Sapphire Etching",
+   "description": "Etching: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_feedback": {
+   "name": "Sapphire Feedback",
+   "description": "Feedback: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_feedbackbubble": {
+   "name": "Sapphire FeedbackBubble",
+   "description": "FeedbackBubble: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_feedbackdistort": {
+   "name": "Sapphire FeedbackDistort",
+   "description": "FeedbackDistort: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_fieldremove": {
+   "name": "Sapphire FieldRemove",
+   "description": "FieldRemove: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_filmburn": {
+   "name": "Sapphire FilmBurn",
+   "description": "FilmBurn: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_filmburntransition": {
+   "name": "Sapphire FilmBurnTransition",
+   "description": "FilmBurnTransition: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_filmdamage": {
+   "name": "Sapphire FilmDamage",
+   "description": "FilmDamage: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_filmroll": {
+   "name": "Sapphire FilmRoll",
+   "description": "FilmRoll: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_flashbulbs": {
+   "name": "Sapphire Flashbulbs",
+   "description": "Flashbulbs: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_flickermatch": {
+   "name": "Sapphire FlickerMatch",
+   "description": "FlickerMatch: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_flickermatchcolor": {
+   "name": "Sapphire FlickerMatchColor",
+   "description": "FlickerMatchColor: Un ajuste de color estilo Zafiro con tono, saturación, brillo y cinco estilos tonales.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "hue": {
+     "label": "Tono"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_flickermatchmatte": {
+   "name": "Sapphire FlickerMatchMatte",
+   "description": "FlickerMatchMatte: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_flickermchmattecolor": {
+   "name": "Sapphire FlickerMchMatteColor",
+   "description": "FlickerMchMatteColor: Un ajuste de color estilo Zafiro con tono, saturación, brillo y cinco estilos tonales.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "hue": {
+     "label": "Tono"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_flickerremove": {
+   "name": "Sapphire FlickerRemove",
+   "description": "FlickerRemove: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_flickerremovecolor": {
+   "name": "Sapphire FlickerRemoveColor",
+   "description": "FlickerRemoveColor: Un ajuste de color estilo Zafiro con tono, saturación, brillo y cinco estilos tonales.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "hue": {
+     "label": "Tono"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_flickerremovematte": {
+   "name": "Sapphire FlickerRemoveMatte",
+   "description": "FlickerRemoveMatte: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_flickerrmmattecolor": {
+   "name": "Sapphire FlickerRmMatteColor",
+   "description": "FlickerRmMatteColor: Un ajuste de color estilo Zafiro con tono, saturación, brillo y cinco estilos tonales.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "hue": {
+     "label": "Tono"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_fluttercut": {
+   "name": "Sapphire FlutterCut",
+   "description": "FlutterCut: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_flyseyecircles": {
+   "name": "Sapphire FlysEyeCircles",
+   "description": "FlysEyeCircles: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_flyseyehex": {
+   "name": "Sapphire FlysEyeHex",
+   "description": "FlysEyeHex: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_flyseyerect": {
+   "name": "Sapphire FlysEyeRect",
+   "description": "FlysEyeRect: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_freelens": {
+   "name": "Sapphire FreeLens",
+   "description": "FreeLens: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_freezeframe": {
+   "name": "Sapphire FreezeFrame",
+   "description": "FreezeFrame: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_getframe": {
+   "name": "Sapphire GetFrame",
+   "description": "GetFrame: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_glare": {
+   "name": "Sapphire Glare",
+   "description": "Glare: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_glintrainbow": {
+   "name": "Sapphire GlintRainbow",
+   "description": "GlintRainbow: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_glowaura": {
+   "name": "Sapphire GlowAura",
+   "description": "GlowAura: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_glowdarks": {
+   "name": "Sapphire GlowDarks",
+   "description": "GlowDarks: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_glowdist": {
+   "name": "Sapphire GlowDist",
+   "description": "GlowDist: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_glownoise": {
+   "name": "Sapphire GlowNoise",
+   "description": "GlowNoise: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_gloworthicon": {
+   "name": "Sapphire GlowOrthicon",
+   "description": "GlowOrthicon: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_glowrainbow": {
+   "name": "Sapphire GlowRainbow",
+   "description": "GlowRainbow: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_glowrings": {
+   "name": "Sapphire GlowRings",
+   "description": "GlowRings: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_gradient": {
+   "name": "Sapphire Gradient",
+   "description": "Gradient: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_gradientmulti": {
+   "name": "Sapphire GradientMulti",
+   "description": "GradientMulti: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_gradientradial": {
+   "name": "Sapphire GradientRadial",
+   "description": "GradientRadial: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_grain": {
+   "name": "Sapphire Grain",
+   "description": "Grain: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_grainremove": {
+   "name": "Sapphire GrainRemove",
+   "description": "GrainRemove: Un desenfoque con reconocimiento de bordes estilo Zafiro con control de radio, dirección y umbral.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "threshold": {
+     "label": "Umbral"
+    }
+   }
+  },
+  "sapphire_grainstatic": {
+   "name": "Sapphire GrainStatic",
+   "description": "GrainStatic: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_grunge": {
+   "name": "Sapphire Grunge",
+   "description": "Grunge: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_halation": {
+   "name": "Sapphire Halation",
+   "description": "Halation: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_halftone": {
+   "name": "Sapphire HalfTone",
+   "description": "HalfTone: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_halftonecolor": {
+   "name": "Sapphire HalfToneColor",
+   "description": "HalfToneColor: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_halftonerings": {
+   "name": "Sapphire HalfToneRings",
+   "description": "HalfToneRings: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_hotspots": {
+   "name": "Sapphire Hotspots",
+   "description": "Hotspots: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_hyperpull": {
+   "name": "Sapphire HyperPull",
+   "description": "HyperPull: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_hyperpush": {
+   "name": "Sapphire HyperPush",
+   "description": "HyperPush: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_jitterframes": {
+   "name": "Sapphire JitterFrames",
+   "description": "JitterFrames: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_jpegdamage": {
+   "name": "Sapphire JpegDamage",
+   "description": "JpegDamage: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_kaleidodiamonds": {
+   "name": "Sapphire KaleidoDiamonds",
+   "description": "KaleidoDiamonds: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_kaleidooct": {
+   "name": "Sapphire KaleidoOct",
+   "description": "KaleidoOct: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_kaleidopolar": {
+   "name": "Sapphire KaleidoPolar",
+   "description": "KaleidoPolar: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_kaleidoradial": {
+   "name": "Sapphire KaleidoRadial",
+   "description": "KaleidoRadial: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_kaleidosquares": {
+   "name": "Sapphire KaleidoSquares",
+   "description": "KaleidoSquares: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_kaleidotriangles": {
+   "name": "Sapphire KaleidoTriangles",
+   "description": "KaleidoTriangles: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_laserbeam": {
+   "name": "Sapphire LaserBeam",
+   "description": "LaserBeam: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_layer": {
+   "name": "Sapphire Layer",
+   "description": "Layer: Un ajuste de color estilo Zafiro con tono, saturación, brillo y cinco estilos tonales.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "hue": {
+     "label": "Tono"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_lensflare": {
+   "name": "Sapphire LensFlare",
+   "description": "LensFlare: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_lensflareautotrack": {
+   "name": "Sapphire LensFlareAutoTrack",
+   "description": "LensFlareAutoTrack: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_light3d": {
+   "name": "Sapphire Light3D",
+   "description": "Light3D: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_lightleak": {
+   "name": "Sapphire LightLeak",
+   "description": "LightLeak: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_luna": {
+   "name": "Sapphire Luna",
+   "description": "Luna: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_mathops": {
+   "name": "Sapphire MathOps",
+   "description": "MathOps: Un ajuste de color estilo Zafiro con tono, saturación, brillo y cinco estilos tonales.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "hue": {
+     "label": "Tono"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_matteops": {
+   "name": "Sapphire MatteOps",
+   "description": "MatteOps: Un ajuste de color estilo Zafiro con tono, saturación, brillo y cinco estilos tonales.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "hue": {
+     "label": "Tono"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_matteopscomp": {
+   "name": "Sapphire MatteOpsComp",
+   "description": "MatteOpsComp: Un ajuste de color estilo Zafiro con tono, saturación, brillo y cinco estilos tonales.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "hue": {
+     "label": "Tono"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_median": {
+   "name": "Sapphire Median",
+   "description": "Median: Un desenfoque con reconocimiento de bordes estilo Zafiro con control de radio, dirección y umbral.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "threshold": {
+     "label": "Umbral"
+    }
+   }
+  },
+  "sapphire_mochawhip": {
+   "name": "Sapphire MochaWhip",
+   "description": "MochaWhip: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_monochrome": {
+   "name": "Sapphire Monochrome",
+   "description": "Monochrome: Un ajuste de color estilo Zafiro con tono, saturación, brillo y cinco estilos tonales.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "hue": {
+     "label": "Tono"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_mosaic": {
+   "name": "Sapphire Mosaic",
+   "description": "Mosaic: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_motiondetect": {
+   "name": "Sapphire MotionDetect",
+   "description": "MotionDetect: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_multitone": {
+   "name": "Sapphire MultiTone",
+   "description": "MultiTone: Un ajuste de color estilo Zafiro con tono, saturación, brillo y cinco estilos tonales.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "hue": {
+     "label": "Tono"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_muzzleflash": {
+   "name": "Sapphire MuzzleFlash",
+   "description": "MuzzleFlash: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_nearestcolor": {
+   "name": "Sapphire NearestColor",
+   "description": "NearestColor: Un ajuste de color estilo Zafiro con tono, saturación, brillo y cinco estilos tonales.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "hue": {
+     "label": "Tono"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_nightsky": {
+   "name": "Sapphire NightSky",
+   "description": "NightSky: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_ociotransform": {
+   "name": "Sapphire OCIOTransform",
+   "description": "OCIOTransform: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_parallaxstrips": {
+   "name": "Sapphire ParallaxStrips",
+   "description": "ParallaxStrips: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_parallaxstripstransition": {
+   "name": "Sapphire ParallaxStripsTransition",
+   "description": "ParallaxStripsTransition: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_pixelmosh": {
+   "name": "Sapphire PixelMosh",
+   "description": "PixelMosh: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_pixelsort": {
+   "name": "Sapphire PixelSort",
+   "description": "PixelSort: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_posterize": {
+   "name": "Sapphire Posterize",
+   "description": "Posterize: Un ajuste de color estilo Zafiro con tono, saturación, brillo y cinco estilos tonales.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "hue": {
+     "label": "Tono"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_prismlens": {
+   "name": "Sapphire PrismLens",
+   "description": "PrismLens: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_pseudocolor": {
+   "name": "Sapphire PseudoColor",
+   "description": "PseudoColor: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_psykoblobs": {
+   "name": "Sapphire PsykoBlobs",
+   "description": "PsykoBlobs: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_psykostripes": {
+   "name": "Sapphire PsykoStripes",
+   "description": "PsykoStripes: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_quadtone": {
+   "name": "Sapphire QuadTone",
+   "description": "QuadTone: Un ajuste de color estilo Zafiro con tono, saturación, brillo y cinco estilos tonales.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "hue": {
+     "label": "Tono"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_rackdfcomp": {
+   "name": "Sapphire RackDfComp",
+   "description": "RackDfComp: Un desenfoque con reconocimiento de bordes estilo Zafiro con control de radio, dirección y umbral.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "threshold": {
+     "label": "Umbral"
+    }
+   }
+  },
+  "sapphire_randomedits": {
+   "name": "Sapphire RandomEdits",
+   "description": "RandomEdits: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_repairframes": {
+   "name": "Sapphire RepairFrames",
+   "description": "RepairFrames: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_retime": {
+   "name": "Sapphire Retime",
+   "description": "Retime: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_reverseclip": {
+   "name": "Sapphire ReverseClip",
+   "description": "ReverseClip: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_reverseedits": {
+   "name": "Sapphire ReverseEdits",
+   "description": "ReverseEdits: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_romantile": {
+   "name": "Sapphire RomanTile",
+   "description": "RomanTile: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_scanlinesmono": {
+   "name": "Sapphire ScanLinesMono",
+   "description": "ScanLinesMono: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_shake": {
+   "name": "Sapphire Shake",
+   "description": "Shake: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_shape": {
+   "name": "Sapphire Shape",
+   "description": "Shape: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_showbadcolors": {
+   "name": "Sapphire ShowBadColors",
+   "description": "ShowBadColors: Un ajuste de color estilo Zafiro con tono, saturación, brillo y cinco estilos tonales.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "hue": {
+     "label": "Tono"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_sketch": {
+   "name": "Sapphire Sketch",
+   "description": "Sketch: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_softfocus": {
+   "name": "Sapphire SoftFocus",
+   "description": "SoftFocus: Un desenfoque con reconocimiento de bordes estilo Zafiro con control de radio, dirección y umbral.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "threshold": {
+     "label": "Umbral"
+    }
+   }
+  },
+  "sapphire_solarize": {
+   "name": "Sapphire Solarize",
+   "description": "Solarize: Un ajuste de color estilo Zafiro con tono, saturación, brillo y cinco estilos tonales.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "hue": {
+     "label": "Tono"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_sparkles": {
+   "name": "Sapphire Sparkles",
+   "description": "Sparkles: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_sparklescolor": {
+   "name": "Sapphire SparklesColor",
+   "description": "SparklesColor: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_streaks": {
+   "name": "Sapphire Streaks",
+   "description": "Streaks: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_stretchframeedges": {
+   "name": "Sapphire StretchFrameEdges",
+   "description": "StretchFrameEdges: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_stripslide": {
+   "name": "Sapphire StripSlide",
+   "description": "StripSlide: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_stripslidetransition": {
+   "name": "Sapphire StripSlideTransition",
+   "description": "StripSlideTransition: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_swish3d": {
+   "name": "Sapphire Swish3D",
+   "description": "Swish3D: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_swishpan": {
+   "name": "Sapphire SwishPan",
+   "description": "SwishPan: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_texturecells": {
+   "name": "Sapphire TextureCells",
+   "description": "TextureCells: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_texturechromaspiral": {
+   "name": "Sapphire TextureChromaSpiral",
+   "description": "TextureChromaSpiral: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_textureflux": {
+   "name": "Sapphire TextureFlux",
+   "description": "TextureFlux: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_texturefolded": {
+   "name": "Sapphire TextureFolded",
+   "description": "TextureFolded: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_textureloops": {
+   "name": "Sapphire TextureLoops",
+   "description": "TextureLoops: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_texturemicro": {
+   "name": "Sapphire TextureMicro",
+   "description": "TextureMicro: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_texturemoire": {
+   "name": "Sapphire TextureMoire",
+   "description": "TextureMoire: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_textureneurons": {
+   "name": "Sapphire TextureNeurons",
+   "description": "TextureNeurons: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_texturenoiseemboss": {
+   "name": "Sapphire TextureNoiseEmboss",
+   "description": "TextureNoiseEmboss: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_texturenoisepaint": {
+   "name": "Sapphire TextureNoisePaint",
+   "description": "TextureNoisePaint: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_textureplasma": {
+   "name": "Sapphire TexturePlasma",
+   "description": "TexturePlasma: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_textureridges": {
+   "name": "Sapphire TextureRidges",
+   "description": "TextureRidges: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_texturespots": {
+   "name": "Sapphire TextureSpots",
+   "description": "TextureSpots: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_texturetiles": {
+   "name": "Sapphire TextureTiles",
+   "description": "TextureTiles: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_textureweave": {
+   "name": "Sapphire TextureWeave",
+   "description": "TextureWeave: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_threshold": {
+   "name": "Sapphire Threshold",
+   "description": "Threshold: Un ajuste de color estilo Zafiro con tono, saturación, brillo y cinco estilos tonales.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "hue": {
+     "label": "Tono"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_tilescramble": {
+   "name": "Sapphire TileScramble",
+   "description": "TileScramble: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_timeaverage": {
+   "name": "Sapphire TimeAverage",
+   "description": "TimeAverage: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_timedisplace": {
+   "name": "Sapphire TimeDisplace",
+   "description": "TimeDisplace: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_timeslice": {
+   "name": "Sapphire TimeSlice",
+   "description": "TimeSlice: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_timewarprgb": {
+   "name": "Sapphire TimeWarpRGB",
+   "description": "TimeWarpRGB: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_tint": {
+   "name": "Sapphire Tint",
+   "description": "Tint: Un ajuste de color estilo Zafiro con tono, saturación, brillo y cinco estilos tonales.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "hue": {
+     "label": "Tono"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_trails": {
+   "name": "Sapphire Trails",
+   "description": "Trails: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_trailsdiffuse": {
+   "name": "Sapphire TrailsDiffuse",
+   "description": "TrailsDiffuse: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_transition": {
+   "name": "Sapphire Transition",
+   "description": "Transition: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_tvchannelchange": {
+   "name": "Sapphire TVChannelChange",
+   "description": "TVChannelChange: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_tvdamage": {
+   "name": "Sapphire TVDamage",
+   "description": "TVDamage: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_ultraglow": {
+   "name": "Sapphire UltraGlow",
+   "description": "UltraGlow: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
+    }
+   }
+  },
+  "sapphire_ultragrain": {
+   "name": "Sapphire UltraGrain",
+   "description": "UltraGrain: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_ultrazap": {
+   "name": "Sapphire UltraZap",
+   "description": "UltraZap: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_vhsdamage": {
+   "name": "Sapphire VHSDamage",
+   "description": "VHSDamage: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_vintagecolor2strip": {
+   "name": "Sapphire VintageColor2Strip",
+   "description": "VintageColor2Strip: Un ajuste de color estilo Zafiro con tono, saturación, brillo y cinco estilos tonales.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "hue": {
+     "label": "Tono"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_vintagecolor3strip": {
+   "name": "Sapphire VintageColor3Strip",
+   "description": "VintageColor3Strip: Un ajuste de color estilo Zafiro con tono, saturación, brillo y cinco estilos tonales.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "hue": {
+     "label": "Tono"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warpbubble": {
+   "name": "Sapphire WarpBubble",
+   "description": "WarpBubble: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warpbubble2": {
+   "name": "Sapphire WarpBubble2",
+   "description": "WarpBubble2: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warpcornerpin": {
+   "name": "Sapphire WarpCornerPin",
+   "description": "WarpCornerPin: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warpdrops": {
+   "name": "Sapphire WarpDrops",
+   "description": "WarpDrops: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warpfisheye": {
+   "name": "Sapphire WarpFishEye",
+   "description": "WarpFishEye: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warpmagnify": {
+   "name": "Sapphire WarpMagnify",
+   "description": "WarpMagnify: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warpperspective": {
+   "name": "Sapphire WarpPerspective",
+   "description": "WarpPerspective: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warppuddle": {
+   "name": "Sapphire WarpPuddle",
+   "description": "WarpPuddle: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warppuff": {
+   "name": "Sapphire WarpPuff",
+   "description": "WarpPuff: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warprepeat": {
+   "name": "Sapphire WarpRepeat",
+   "description": "WarpRepeat: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warptransform": {
+   "name": "Sapphire WarpTransform",
+   "description": "WarpTransform: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warpwaves": {
+   "name": "Sapphire WarpWaves",
+   "description": "WarpWaves: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_warpwaves2": {
+   "name": "Sapphire WarpWaves2",
+   "description": "WarpWaves2: Una deformación estilo zafiro alrededor de un punto central, con estilos de ondulación, remolino, onda y radial.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_whiplash": {
+   "name": "Sapphire WhipLash",
+   "description": "WhipLash: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_wipeblobs": {
+   "name": "Sapphire WipeBlobs",
+   "description": "WipeBlobs: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_wipebubble": {
+   "name": "Sapphire WipeBubble",
+   "description": "WipeBubble: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_wipecells": {
+   "name": "Sapphire WipeCells",
+   "description": "WipeCells: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_wipechecker": {
+   "name": "Sapphire WipeChecker",
+   "description": "WipeChecker: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_wipecircle": {
+   "name": "Sapphire WipeCircle",
+   "description": "WipeCircle: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_wipeclock": {
+   "name": "Sapphire WipeClock",
+   "description": "WipeClock: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_wipeclouds": {
+   "name": "Sapphire WipeClouds",
+   "description": "WipeClouds: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_wipediffuse": {
+   "name": "Sapphire WipeDiffuse",
+   "description": "WipeDiffuse: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_wipedots": {
+   "name": "Sapphire WipeDots",
+   "description": "WipeDots: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_wipedoublewedge": {
+   "name": "Sapphire WipeDoubleWedge",
+   "description": "WipeDoubleWedge: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_wipeflux": {
+   "name": "Sapphire WipeFlux",
+   "description": "WipeFlux: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_wipefourwedges": {
+   "name": "Sapphire WipeFourWedges",
+   "description": "WipeFourWedges: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_wipeline": {
+   "name": "Sapphire WipeLine",
+   "description": "WipeLine: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_wipemoire": {
+   "name": "Sapphire WipeMoire",
+   "description": "WipeMoire: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_wipepixelate": {
+   "name": "Sapphire WipePixelate",
+   "description": "WipePixelate: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_wipeplasma": {
+   "name": "Sapphire WipePlasma",
+   "description": "WipePlasma: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_wipepointalize": {
+   "name": "Sapphire WipePointalize",
+   "description": "WipePointalize: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_wiperectangle": {
+   "name": "Sapphire WipeRectangle",
+   "description": "WipeRectangle: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_wiperings": {
+   "name": "Sapphire WipeRings",
+   "description": "WipeRings: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_wipestar": {
+   "name": "Sapphire WipeStar",
+   "description": "WipeStar: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_wipestripes": {
+   "name": "Sapphire WipeStripes",
+   "description": "WipeStripes: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_wipetiles": {
+   "name": "Sapphire WipeTiles",
+   "description": "WipeTiles: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_wipeweave": {
+   "name": "Sapphire WipeWeave",
+   "description": "WipeWeave: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_wipewedge": {
+   "name": "Sapphire WipeWedge",
+   "description": "WipeWedge: Una transición de estilo Zafiro contra la capa inferior, con cinco patrones de barrido, radiales y de ruido.",
+   "params": {
+    "progress": {
+     "label": "Progreso"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "color": {
+     "label": "Color"
+    }
+   }
+  },
+  "sapphire_zapfrom": {
+   "name": "Sapphire ZapFrom",
+   "description": "ZapFrom: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_zapto": {
+   "name": "Sapphire ZapTo",
+   "description": "ZapTo: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_zcomp": {
+   "name": "Sapphire ZComp",
+   "description": "ZComp: Un pase de daño estilo zafiro con estilos de grano, rayones, líneas de escaneo, bloques y polvo.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_zconvolve": {
+   "name": "Sapphire ZConvolve",
+   "description": "ZConvolve: Un desenfoque con reconocimiento de bordes estilo Zafiro con control de radio, dirección y umbral.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "threshold": {
+     "label": "Umbral"
+    }
+   }
+  },
+  "sapphire_zdefocus": {
+   "name": "Sapphire ZDefocus",
+   "description": "ZDefocus: Un desenfoque con reconocimiento de bordes estilo Zafiro con control de radio, dirección y umbral.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "threshold": {
+     "label": "Umbral"
+    }
+   }
+  },
+  "sapphire_zebrafy": {
+   "name": "Sapphire Zebrafy",
+   "description": "Zebrafy: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_zebrafycolor": {
+   "name": "Sapphire ZebrafyColor",
+   "description": "ZebrafyColor: Un ajuste de color estilo Zafiro con tono, saturación, brillo y cinco estilos tonales.",
+   "params": {
+    "amount": {
+     "label": "Importe"
+    },
+    "hue": {
+     "label": "Tono"
+    },
+    "saturation": {
+     "label": "Saturación"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_zfogexponential": {
+   "name": "Sapphire ZFogExponential",
+   "description": "ZFogExponential: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_zfoglinear": {
+   "name": "Sapphire ZFogLinear",
+   "description": "ZFogLinear: Una textura procesal estilo Zafiro con escala, velocidad, cobertura y seis estilos de ruido y patrón.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "speed": {
+     "label": "Velocidad"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "color1": {
+     "label": "Color 1"
+    },
+    "color2": {
+     "label": "Color 2"
+    },
+    "style": {
+     "label": "Estilo"
+    }
+   }
+  },
+  "sapphire_zglow": {
+   "name": "Sapphire ZGlow",
+   "description": "ZGlow: Un pase de luz estilo Zafiro con umbral, radio, color y varios estilos de anillo, ruido y arcoíris.",
+   "params": {
+    "color": {
+     "label": "Color"
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "style": {
+     "label": "Estilo"
+    },
+    "amount": {
+     "label": "Importe"
     }
    }
   }

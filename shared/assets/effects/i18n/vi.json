@@ -24,7 +24,10 @@
   "aetone": "Màu và tông",
   "aetime": "Thời gian và chuyển động",
   "aenoise": "Tạo và nhiễu",
-  "aekey": "Matte/Mặt nạ/Key"
+  "aekey": "Matte/Mặt nạ/Key",
+  "sapphire": "Sapphire",
+  "aftereffects": "After Effects",
+  "cycore": "CyCoreFX HD"
  },
  "effects": {
   "advancedchromakey": {
@@ -12172,6 +12175,5619 @@
     },
     "freeze": {
      "label": "Thời gian đóng băng"
+    }
+   }
+  },
+  "sapphire_advanceddefocus": {
+   "name": "Sapphire AdvancedDefocus",
+   "description": "AdvancedDefocus: Làm mờ nhận biết cạnh theo phong cách Sapphire với khả năng kiểm soát bán kính, hướng và ngưỡng.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    }
+   }
+  },
+  "sapphire_aurora": {
+   "name": "Sapphire Aurora",
+   "description": "Aurora: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_autopaint": {
+   "name": "Sapphire AutoPaint",
+   "description": "AutoPaint: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_bandpass": {
+   "name": "Sapphire BandPass",
+   "description": "BandPass: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_beauty": {
+   "name": "Sapphire Beauty",
+   "description": "Beauty: Làm mờ nhận biết cạnh theo phong cách Sapphire với khả năng kiểm soát bán kính, hướng và ngưỡng.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    }
+   }
+  },
+  "sapphire_blurchannels": {
+   "name": "Sapphire BlurChannels",
+   "description": "BlurChannels: Làm mờ nhận biết cạnh theo phong cách Sapphire với khả năng kiểm soát bán kính, hướng và ngưỡng.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    }
+   }
+  },
+  "sapphire_blurchroma": {
+   "name": "Sapphire BlurChroma",
+   "description": "BlurChroma: Làm mờ nhận biết cạnh theo phong cách Sapphire với khả năng kiểm soát bán kính, hướng và ngưỡng.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    }
+   }
+  },
+  "sapphire_blurmocurves": {
+   "name": "Sapphire BlurMoCurves",
+   "description": "BlurMoCurves: Làm mờ nhận biết cạnh theo phong cách Sapphire với khả năng kiểm soát bán kính, hướng và ngưỡng.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    }
+   }
+  },
+  "sapphire_blurmotion": {
+   "name": "Sapphire BlurMotion",
+   "description": "BlurMotion: Làm mờ nhận biết cạnh theo phong cách Sapphire với khả năng kiểm soát bán kính, hướng và ngưỡng.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    }
+   }
+  },
+  "sapphire_bokehlights": {
+   "name": "Sapphire BokehLights",
+   "description": "BokehLights: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_brushchalk": {
+   "name": "Sapphire BrushChalk",
+   "description": "BrushChalk: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_brushoil": {
+   "name": "Sapphire BrushOil",
+   "description": "BrushOil: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_cardflip": {
+   "name": "Sapphire CardFlip",
+   "description": "CardFlip: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_cartoonpaint": {
+   "name": "Sapphire CartoonPaint",
+   "description": "CartoonPaint: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_caustics": {
+   "name": "Sapphire Caustics",
+   "description": "Caustics: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_channelswitcher": {
+   "name": "Sapphire ChannelSwitcher",
+   "description": "ChannelSwitcher: Điều chỉnh màu theo phong cách Sapphire với màu sắc, độ bão hòa, độ sáng và năm kiểu tông màu.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "hue": {
+     "label": "Tông màu"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_clampchroma": {
+   "name": "Sapphire ClampChroma",
+   "description": "ClampChroma: Điều chỉnh màu theo phong cách Sapphire với màu sắc, độ bão hòa, độ sáng và năm kiểu tông màu.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "hue": {
+     "label": "Tông màu"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_cloudscolorsmooth": {
+   "name": "Sapphire CloudsColorSmooth",
+   "description": "CloudsColorSmooth: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_cloudsmultcolor": {
+   "name": "Sapphire CloudsMultColor",
+   "description": "CloudsMultColor: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_cloudsperspective": {
+   "name": "Sapphire CloudsPerspective",
+   "description": "CloudsPerspective: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_cloudspsyko": {
+   "name": "Sapphire CloudsPsyko",
+   "description": "CloudsPsyko: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_cloudsvortex": {
+   "name": "Sapphire CloudsVortex",
+   "description": "CloudsVortex: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_colorfuse": {
+   "name": "Sapphire ColorFuse",
+   "description": "ColorFuse: Điều chỉnh màu theo phong cách Sapphire với màu sắc, độ bão hòa, độ sáng và năm kiểu tông màu.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "hue": {
+     "label": "Tông màu"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_convolve": {
+   "name": "Sapphire Convolve",
+   "description": "Convolve: Làm mờ nhận biết cạnh theo phong cách Sapphire với khả năng kiểm soát bán kính, hướng và ngưỡng.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    }
+   }
+  },
+  "sapphire_convolvecomp": {
+   "name": "Sapphire ConvolveComp",
+   "description": "ConvolveComp: Làm mờ nhận biết cạnh theo phong cách Sapphire với khả năng kiểm soát bán kính, hướng và ngưỡng.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    }
+   }
+  },
+  "sapphire_crosshatch": {
+   "name": "Sapphire Crosshatch",
+   "description": "Crosshatch: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_cuttodissolve": {
+   "name": "Sapphire CutToDissolve",
+   "description": "CutToDissolve: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_defocusprism": {
+   "name": "Sapphire DefocusPrism",
+   "description": "DefocusPrism: Làm mờ nhận biết cạnh theo phong cách Sapphire với khả năng kiểm soát bán kính, hướng và ngưỡng.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    }
+   }
+  },
+  "sapphire_diffuse": {
+   "name": "Sapphire Diffuse",
+   "description": "Diffuse: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_digitaldamage": {
+   "name": "Sapphire DigitalDamage",
+   "description": "DigitalDamage: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_dissolve": {
+   "name": "Sapphire Dissolve",
+   "description": "Dissolve: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_dissolveautopaint": {
+   "name": "Sapphire DissolveAutoPaint",
+   "description": "DissolveAutoPaint: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_dissolvebubble": {
+   "name": "Sapphire DissolveBubble",
+   "description": "DissolveBubble: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_dissolvedefocus": {
+   "name": "Sapphire DissolveDefocus",
+   "description": "DissolveDefocus: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_dissolvediffuse": {
+   "name": "Sapphire DissolveDiffuse",
+   "description": "DissolveDiffuse: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_dissolvedigitaldamage": {
+   "name": "Sapphire DissolveDigitalDamage",
+   "description": "DissolveDigitalDamage: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_dissolvedistort": {
+   "name": "Sapphire DissolveDistort",
+   "description": "DissolveDistort: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_dissolveedgerays": {
+   "name": "Sapphire DissolveEdgeRays",
+   "description": "DissolveEdgeRays: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_dissolvefilm": {
+   "name": "Sapphire DissolveFilm",
+   "description": "DissolveFilm: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_dissolveflashbulbs": {
+   "name": "Sapphire DissolveFlashbulbs",
+   "description": "DissolveFlashbulbs: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_dissolveglare": {
+   "name": "Sapphire DissolveGlare",
+   "description": "DissolveGlare: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_dissolveglint": {
+   "name": "Sapphire DissolveGlint",
+   "description": "DissolveGlint: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_dissolveglintrainbow": {
+   "name": "Sapphire DissolveGlintRainbow",
+   "description": "DissolveGlintRainbow: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_dissolveglow": {
+   "name": "Sapphire DissolveGlow",
+   "description": "DissolveGlow: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_dissolvelensflare": {
+   "name": "Sapphire DissolveLensFlare",
+   "description": "DissolveLensFlare: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_dissolvelightleak": {
+   "name": "Sapphire DissolveLightLeak",
+   "description": "DissolveLightLeak: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_dissolveluma": {
+   "name": "Sapphire DissolveLuma",
+   "description": "DissolveLuma: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_dissolvepixelmosh": {
+   "name": "Sapphire DissolvePixelMosh",
+   "description": "DissolvePixelMosh: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_dissolvepixelsort": {
+   "name": "Sapphire DissolvePixelSort",
+   "description": "DissolvePixelSort: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_dissolvepuddle": {
+   "name": "Sapphire DissolvePuddle",
+   "description": "DissolvePuddle: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_dissolverays": {
+   "name": "Sapphire DissolveRays",
+   "description": "DissolveRays: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_dissolvespeckle": {
+   "name": "Sapphire DissolveSpeckle",
+   "description": "DissolveSpeckle: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_dissolvestatic": {
+   "name": "Sapphire DissolveStatic",
+   "description": "DissolveStatic: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_dissolvetiles": {
+   "name": "Sapphire DissolveTiles",
+   "description": "DissolveTiles: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_dissolveultraglow": {
+   "name": "Sapphire DissolveUltraGlow",
+   "description": "DissolveUltraGlow: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_dissolvevortex": {
+   "name": "Sapphire DissolveVortex",
+   "description": "DissolveVortex: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_dissolvewaves": {
+   "name": "Sapphire DissolveWaves",
+   "description": "DissolveWaves: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_dissolvezap": {
+   "name": "Sapphire DissolveZap",
+   "description": "DissolveZap: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_distort": {
+   "name": "Sapphire Distort",
+   "description": "Distort: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_distortblur": {
+   "name": "Sapphire DistortBlur",
+   "description": "DistortBlur: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_distortchroma": {
+   "name": "Sapphire DistortChroma",
+   "description": "DistortChroma: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_distortrgb": {
+   "name": "Sapphire DistortRGB",
+   "description": "DistortRGB: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_dogvision": {
+   "name": "Sapphire DogVision",
+   "description": "DogVision: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_edgeawareblur": {
+   "name": "Sapphire EdgeAwareBlur",
+   "description": "EdgeAwareBlur: Làm mờ nhận biết cạnh theo phong cách Sapphire với khả năng kiểm soát bán kính, hướng và ngưỡng.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    }
+   }
+  },
+  "sapphire_edgeblur": {
+   "name": "Sapphire EdgeBlur",
+   "description": "EdgeBlur: Làm mờ nhận biết cạnh theo phong cách Sapphire với khả năng kiểm soát bán kính, hướng và ngưỡng.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    }
+   }
+  },
+  "sapphire_edgedetect": {
+   "name": "Sapphire EdgeDetect",
+   "description": "EdgeDetect: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_edgedetectdouble": {
+   "name": "Sapphire EdgeDetectDouble",
+   "description": "EdgeDetectDouble: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_edgeflash": {
+   "name": "Sapphire EdgeFlash",
+   "description": "EdgeFlash: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_edgesindirection": {
+   "name": "Sapphire EdgesInDirection",
+   "description": "EdgesInDirection: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_effect": {
+   "name": "Sapphire Effect",
+   "description": "Effect: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_embossdistort": {
+   "name": "Sapphire EmbossDistort",
+   "description": "EmbossDistort: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_embossglass": {
+   "name": "Sapphire EmbossGlass",
+   "description": "EmbossGlass: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_embossshiny": {
+   "name": "Sapphire EmbossShiny",
+   "description": "EmbossShiny: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_etching": {
+   "name": "Sapphire Etching",
+   "description": "Etching: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_feedback": {
+   "name": "Sapphire Feedback",
+   "description": "Feedback: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_feedbackbubble": {
+   "name": "Sapphire FeedbackBubble",
+   "description": "FeedbackBubble: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_feedbackdistort": {
+   "name": "Sapphire FeedbackDistort",
+   "description": "FeedbackDistort: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_fieldremove": {
+   "name": "Sapphire FieldRemove",
+   "description": "FieldRemove: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_filmburn": {
+   "name": "Sapphire FilmBurn",
+   "description": "FilmBurn: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_filmburntransition": {
+   "name": "Sapphire FilmBurnTransition",
+   "description": "FilmBurnTransition: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_filmdamage": {
+   "name": "Sapphire FilmDamage",
+   "description": "FilmDamage: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_filmroll": {
+   "name": "Sapphire FilmRoll",
+   "description": "FilmRoll: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_flashbulbs": {
+   "name": "Sapphire Flashbulbs",
+   "description": "Flashbulbs: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_flickermatch": {
+   "name": "Sapphire FlickerMatch",
+   "description": "FlickerMatch: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_flickermatchcolor": {
+   "name": "Sapphire FlickerMatchColor",
+   "description": "FlickerMatchColor: Điều chỉnh màu theo phong cách Sapphire với màu sắc, độ bão hòa, độ sáng và năm kiểu tông màu.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "hue": {
+     "label": "Tông màu"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_flickermatchmatte": {
+   "name": "Sapphire FlickerMatchMatte",
+   "description": "FlickerMatchMatte: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_flickermchmattecolor": {
+   "name": "Sapphire FlickerMchMatteColor",
+   "description": "FlickerMchMatteColor: Điều chỉnh màu theo phong cách Sapphire với màu sắc, độ bão hòa, độ sáng và năm kiểu tông màu.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "hue": {
+     "label": "Tông màu"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_flickerremove": {
+   "name": "Sapphire FlickerRemove",
+   "description": "FlickerRemove: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_flickerremovecolor": {
+   "name": "Sapphire FlickerRemoveColor",
+   "description": "FlickerRemoveColor: Điều chỉnh màu theo phong cách Sapphire với màu sắc, độ bão hòa, độ sáng và năm kiểu tông màu.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "hue": {
+     "label": "Tông màu"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_flickerremovematte": {
+   "name": "Sapphire FlickerRemoveMatte",
+   "description": "FlickerRemoveMatte: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_flickerrmmattecolor": {
+   "name": "Sapphire FlickerRmMatteColor",
+   "description": "FlickerRmMatteColor: Điều chỉnh màu theo phong cách Sapphire với màu sắc, độ bão hòa, độ sáng và năm kiểu tông màu.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "hue": {
+     "label": "Tông màu"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_fluttercut": {
+   "name": "Sapphire FlutterCut",
+   "description": "FlutterCut: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_flyseyecircles": {
+   "name": "Sapphire FlysEyeCircles",
+   "description": "FlysEyeCircles: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_flyseyehex": {
+   "name": "Sapphire FlysEyeHex",
+   "description": "FlysEyeHex: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_flyseyerect": {
+   "name": "Sapphire FlysEyeRect",
+   "description": "FlysEyeRect: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_freelens": {
+   "name": "Sapphire FreeLens",
+   "description": "FreeLens: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_freezeframe": {
+   "name": "Sapphire FreezeFrame",
+   "description": "FreezeFrame: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_getframe": {
+   "name": "Sapphire GetFrame",
+   "description": "GetFrame: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_glare": {
+   "name": "Sapphire Glare",
+   "description": "Glare: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_glintrainbow": {
+   "name": "Sapphire GlintRainbow",
+   "description": "GlintRainbow: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_glowaura": {
+   "name": "Sapphire GlowAura",
+   "description": "GlowAura: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_glowdarks": {
+   "name": "Sapphire GlowDarks",
+   "description": "GlowDarks: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_glowdist": {
+   "name": "Sapphire GlowDist",
+   "description": "GlowDist: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_glownoise": {
+   "name": "Sapphire GlowNoise",
+   "description": "GlowNoise: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_gloworthicon": {
+   "name": "Sapphire GlowOrthicon",
+   "description": "GlowOrthicon: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_glowrainbow": {
+   "name": "Sapphire GlowRainbow",
+   "description": "GlowRainbow: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_glowrings": {
+   "name": "Sapphire GlowRings",
+   "description": "GlowRings: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_gradient": {
+   "name": "Sapphire Gradient",
+   "description": "Gradient: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_gradientmulti": {
+   "name": "Sapphire GradientMulti",
+   "description": "GradientMulti: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_gradientradial": {
+   "name": "Sapphire GradientRadial",
+   "description": "GradientRadial: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_grain": {
+   "name": "Sapphire Grain",
+   "description": "Grain: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_grainremove": {
+   "name": "Sapphire GrainRemove",
+   "description": "GrainRemove: Làm mờ nhận biết cạnh theo phong cách Sapphire với khả năng kiểm soát bán kính, hướng và ngưỡng.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    }
+   }
+  },
+  "sapphire_grainstatic": {
+   "name": "Sapphire GrainStatic",
+   "description": "GrainStatic: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_grunge": {
+   "name": "Sapphire Grunge",
+   "description": "Grunge: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_halation": {
+   "name": "Sapphire Halation",
+   "description": "Halation: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_halftone": {
+   "name": "Sapphire HalfTone",
+   "description": "HalfTone: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_halftonecolor": {
+   "name": "Sapphire HalfToneColor",
+   "description": "HalfToneColor: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_halftonerings": {
+   "name": "Sapphire HalfToneRings",
+   "description": "HalfToneRings: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_hotspots": {
+   "name": "Sapphire Hotspots",
+   "description": "Hotspots: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_hyperpull": {
+   "name": "Sapphire HyperPull",
+   "description": "HyperPull: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_hyperpush": {
+   "name": "Sapphire HyperPush",
+   "description": "HyperPush: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_jitterframes": {
+   "name": "Sapphire JitterFrames",
+   "description": "JitterFrames: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_jpegdamage": {
+   "name": "Sapphire JpegDamage",
+   "description": "JpegDamage: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_kaleidodiamonds": {
+   "name": "Sapphire KaleidoDiamonds",
+   "description": "KaleidoDiamonds: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_kaleidooct": {
+   "name": "Sapphire KaleidoOct",
+   "description": "KaleidoOct: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_kaleidopolar": {
+   "name": "Sapphire KaleidoPolar",
+   "description": "KaleidoPolar: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_kaleidoradial": {
+   "name": "Sapphire KaleidoRadial",
+   "description": "KaleidoRadial: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_kaleidosquares": {
+   "name": "Sapphire KaleidoSquares",
+   "description": "KaleidoSquares: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_kaleidotriangles": {
+   "name": "Sapphire KaleidoTriangles",
+   "description": "KaleidoTriangles: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_laserbeam": {
+   "name": "Sapphire LaserBeam",
+   "description": "LaserBeam: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_layer": {
+   "name": "Sapphire Layer",
+   "description": "Layer: Điều chỉnh màu theo phong cách Sapphire với màu sắc, độ bão hòa, độ sáng và năm kiểu tông màu.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "hue": {
+     "label": "Tông màu"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_lensflare": {
+   "name": "Sapphire LensFlare",
+   "description": "LensFlare: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_lensflareautotrack": {
+   "name": "Sapphire LensFlareAutoTrack",
+   "description": "LensFlareAutoTrack: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_light3d": {
+   "name": "Sapphire Light3D",
+   "description": "Light3D: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_lightleak": {
+   "name": "Sapphire LightLeak",
+   "description": "LightLeak: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_luna": {
+   "name": "Sapphire Luna",
+   "description": "Luna: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_mathops": {
+   "name": "Sapphire MathOps",
+   "description": "MathOps: Điều chỉnh màu theo phong cách Sapphire với màu sắc, độ bão hòa, độ sáng và năm kiểu tông màu.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "hue": {
+     "label": "Tông màu"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_matteops": {
+   "name": "Sapphire MatteOps",
+   "description": "MatteOps: Điều chỉnh màu theo phong cách Sapphire với màu sắc, độ bão hòa, độ sáng và năm kiểu tông màu.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "hue": {
+     "label": "Tông màu"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_matteopscomp": {
+   "name": "Sapphire MatteOpsComp",
+   "description": "MatteOpsComp: Điều chỉnh màu theo phong cách Sapphire với màu sắc, độ bão hòa, độ sáng và năm kiểu tông màu.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "hue": {
+     "label": "Tông màu"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_median": {
+   "name": "Sapphire Median",
+   "description": "Median: Làm mờ nhận biết cạnh theo phong cách Sapphire với khả năng kiểm soát bán kính, hướng và ngưỡng.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    }
+   }
+  },
+  "sapphire_mochawhip": {
+   "name": "Sapphire MochaWhip",
+   "description": "MochaWhip: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_monochrome": {
+   "name": "Sapphire Monochrome",
+   "description": "Monochrome: Điều chỉnh màu theo phong cách Sapphire với màu sắc, độ bão hòa, độ sáng và năm kiểu tông màu.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "hue": {
+     "label": "Tông màu"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_mosaic": {
+   "name": "Sapphire Mosaic",
+   "description": "Mosaic: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_motiondetect": {
+   "name": "Sapphire MotionDetect",
+   "description": "MotionDetect: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_multitone": {
+   "name": "Sapphire MultiTone",
+   "description": "MultiTone: Điều chỉnh màu theo phong cách Sapphire với màu sắc, độ bão hòa, độ sáng và năm kiểu tông màu.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "hue": {
+     "label": "Tông màu"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_muzzleflash": {
+   "name": "Sapphire MuzzleFlash",
+   "description": "MuzzleFlash: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_nearestcolor": {
+   "name": "Sapphire NearestColor",
+   "description": "NearestColor: Điều chỉnh màu theo phong cách Sapphire với màu sắc, độ bão hòa, độ sáng và năm kiểu tông màu.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "hue": {
+     "label": "Tông màu"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_nightsky": {
+   "name": "Sapphire NightSky",
+   "description": "NightSky: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_ociotransform": {
+   "name": "Sapphire OCIOTransform",
+   "description": "OCIOTransform: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_parallaxstrips": {
+   "name": "Sapphire ParallaxStrips",
+   "description": "ParallaxStrips: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_parallaxstripstransition": {
+   "name": "Sapphire ParallaxStripsTransition",
+   "description": "ParallaxStripsTransition: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_pixelmosh": {
+   "name": "Sapphire PixelMosh",
+   "description": "PixelMosh: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_pixelsort": {
+   "name": "Sapphire PixelSort",
+   "description": "PixelSort: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_posterize": {
+   "name": "Sapphire Posterize",
+   "description": "Posterize: Điều chỉnh màu theo phong cách Sapphire với màu sắc, độ bão hòa, độ sáng và năm kiểu tông màu.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "hue": {
+     "label": "Tông màu"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_prismlens": {
+   "name": "Sapphire PrismLens",
+   "description": "PrismLens: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_pseudocolor": {
+   "name": "Sapphire PseudoColor",
+   "description": "PseudoColor: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_psykoblobs": {
+   "name": "Sapphire PsykoBlobs",
+   "description": "PsykoBlobs: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_psykostripes": {
+   "name": "Sapphire PsykoStripes",
+   "description": "PsykoStripes: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_quadtone": {
+   "name": "Sapphire QuadTone",
+   "description": "QuadTone: Điều chỉnh màu theo phong cách Sapphire với màu sắc, độ bão hòa, độ sáng và năm kiểu tông màu.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "hue": {
+     "label": "Tông màu"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_rackdfcomp": {
+   "name": "Sapphire RackDfComp",
+   "description": "RackDfComp: Làm mờ nhận biết cạnh theo phong cách Sapphire với khả năng kiểm soát bán kính, hướng và ngưỡng.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    }
+   }
+  },
+  "sapphire_randomedits": {
+   "name": "Sapphire RandomEdits",
+   "description": "RandomEdits: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_repairframes": {
+   "name": "Sapphire RepairFrames",
+   "description": "RepairFrames: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_retime": {
+   "name": "Sapphire Retime",
+   "description": "Retime: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_reverseclip": {
+   "name": "Sapphire ReverseClip",
+   "description": "ReverseClip: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_reverseedits": {
+   "name": "Sapphire ReverseEdits",
+   "description": "ReverseEdits: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_romantile": {
+   "name": "Sapphire RomanTile",
+   "description": "RomanTile: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_scanlinesmono": {
+   "name": "Sapphire ScanLinesMono",
+   "description": "ScanLinesMono: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_shake": {
+   "name": "Sapphire Shake",
+   "description": "Shake: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_shape": {
+   "name": "Sapphire Shape",
+   "description": "Shape: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_showbadcolors": {
+   "name": "Sapphire ShowBadColors",
+   "description": "ShowBadColors: Điều chỉnh màu theo phong cách Sapphire với màu sắc, độ bão hòa, độ sáng và năm kiểu tông màu.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "hue": {
+     "label": "Tông màu"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_sketch": {
+   "name": "Sapphire Sketch",
+   "description": "Sketch: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_softfocus": {
+   "name": "Sapphire SoftFocus",
+   "description": "SoftFocus: Làm mờ nhận biết cạnh theo phong cách Sapphire với khả năng kiểm soát bán kính, hướng và ngưỡng.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    }
+   }
+  },
+  "sapphire_solarize": {
+   "name": "Sapphire Solarize",
+   "description": "Solarize: Điều chỉnh màu theo phong cách Sapphire với màu sắc, độ bão hòa, độ sáng và năm kiểu tông màu.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "hue": {
+     "label": "Tông màu"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_sparkles": {
+   "name": "Sapphire Sparkles",
+   "description": "Sparkles: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_sparklescolor": {
+   "name": "Sapphire SparklesColor",
+   "description": "SparklesColor: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_streaks": {
+   "name": "Sapphire Streaks",
+   "description": "Streaks: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_stretchframeedges": {
+   "name": "Sapphire StretchFrameEdges",
+   "description": "StretchFrameEdges: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_stripslide": {
+   "name": "Sapphire StripSlide",
+   "description": "StripSlide: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_stripslidetransition": {
+   "name": "Sapphire StripSlideTransition",
+   "description": "StripSlideTransition: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_swish3d": {
+   "name": "Sapphire Swish3D",
+   "description": "Swish3D: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_swishpan": {
+   "name": "Sapphire SwishPan",
+   "description": "SwishPan: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_texturecells": {
+   "name": "Sapphire TextureCells",
+   "description": "TextureCells: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_texturechromaspiral": {
+   "name": "Sapphire TextureChromaSpiral",
+   "description": "TextureChromaSpiral: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_textureflux": {
+   "name": "Sapphire TextureFlux",
+   "description": "TextureFlux: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_texturefolded": {
+   "name": "Sapphire TextureFolded",
+   "description": "TextureFolded: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_textureloops": {
+   "name": "Sapphire TextureLoops",
+   "description": "TextureLoops: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_texturemicro": {
+   "name": "Sapphire TextureMicro",
+   "description": "TextureMicro: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_texturemoire": {
+   "name": "Sapphire TextureMoire",
+   "description": "TextureMoire: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_textureneurons": {
+   "name": "Sapphire TextureNeurons",
+   "description": "TextureNeurons: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_texturenoiseemboss": {
+   "name": "Sapphire TextureNoiseEmboss",
+   "description": "TextureNoiseEmboss: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_texturenoisepaint": {
+   "name": "Sapphire TextureNoisePaint",
+   "description": "TextureNoisePaint: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_textureplasma": {
+   "name": "Sapphire TexturePlasma",
+   "description": "TexturePlasma: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_textureridges": {
+   "name": "Sapphire TextureRidges",
+   "description": "TextureRidges: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_texturespots": {
+   "name": "Sapphire TextureSpots",
+   "description": "TextureSpots: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_texturetiles": {
+   "name": "Sapphire TextureTiles",
+   "description": "TextureTiles: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_textureweave": {
+   "name": "Sapphire TextureWeave",
+   "description": "TextureWeave: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_threshold": {
+   "name": "Sapphire Threshold",
+   "description": "Threshold: Điều chỉnh màu theo phong cách Sapphire với màu sắc, độ bão hòa, độ sáng và năm kiểu tông màu.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "hue": {
+     "label": "Tông màu"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_tilescramble": {
+   "name": "Sapphire TileScramble",
+   "description": "TileScramble: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_timeaverage": {
+   "name": "Sapphire TimeAverage",
+   "description": "TimeAverage: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_timedisplace": {
+   "name": "Sapphire TimeDisplace",
+   "description": "TimeDisplace: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_timeslice": {
+   "name": "Sapphire TimeSlice",
+   "description": "TimeSlice: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_timewarprgb": {
+   "name": "Sapphire TimeWarpRGB",
+   "description": "TimeWarpRGB: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_tint": {
+   "name": "Sapphire Tint",
+   "description": "Tint: Điều chỉnh màu theo phong cách Sapphire với màu sắc, độ bão hòa, độ sáng và năm kiểu tông màu.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "hue": {
+     "label": "Tông màu"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_trails": {
+   "name": "Sapphire Trails",
+   "description": "Trails: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_trailsdiffuse": {
+   "name": "Sapphire TrailsDiffuse",
+   "description": "TrailsDiffuse: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_transition": {
+   "name": "Sapphire Transition",
+   "description": "Transition: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_tvchannelchange": {
+   "name": "Sapphire TVChannelChange",
+   "description": "TVChannelChange: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_tvdamage": {
+   "name": "Sapphire TVDamage",
+   "description": "TVDamage: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_ultraglow": {
+   "name": "Sapphire UltraGlow",
+   "description": "UltraGlow: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
+    }
+   }
+  },
+  "sapphire_ultragrain": {
+   "name": "Sapphire UltraGrain",
+   "description": "UltraGrain: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_ultrazap": {
+   "name": "Sapphire UltraZap",
+   "description": "UltraZap: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_vhsdamage": {
+   "name": "Sapphire VHSDamage",
+   "description": "VHSDamage: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_vintagecolor2strip": {
+   "name": "Sapphire VintageColor2Strip",
+   "description": "VintageColor2Strip: Điều chỉnh màu theo phong cách Sapphire với màu sắc, độ bão hòa, độ sáng và năm kiểu tông màu.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "hue": {
+     "label": "Tông màu"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_vintagecolor3strip": {
+   "name": "Sapphire VintageColor3Strip",
+   "description": "VintageColor3Strip: Điều chỉnh màu theo phong cách Sapphire với màu sắc, độ bão hòa, độ sáng và năm kiểu tông màu.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "hue": {
+     "label": "Tông màu"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_warpbubble": {
+   "name": "Sapphire WarpBubble",
+   "description": "WarpBubble: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_warpbubble2": {
+   "name": "Sapphire WarpBubble2",
+   "description": "WarpBubble2: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_warpcornerpin": {
+   "name": "Sapphire WarpCornerPin",
+   "description": "WarpCornerPin: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_warpdrops": {
+   "name": "Sapphire WarpDrops",
+   "description": "WarpDrops: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_warpfisheye": {
+   "name": "Sapphire WarpFishEye",
+   "description": "WarpFishEye: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_warpmagnify": {
+   "name": "Sapphire WarpMagnify",
+   "description": "WarpMagnify: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_warpperspective": {
+   "name": "Sapphire WarpPerspective",
+   "description": "WarpPerspective: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_warppuddle": {
+   "name": "Sapphire WarpPuddle",
+   "description": "WarpPuddle: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_warppuff": {
+   "name": "Sapphire WarpPuff",
+   "description": "WarpPuff: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_warprepeat": {
+   "name": "Sapphire WarpRepeat",
+   "description": "WarpRepeat: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_warptransform": {
+   "name": "Sapphire WarpTransform",
+   "description": "WarpTransform: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_warpwaves": {
+   "name": "Sapphire WarpWaves",
+   "description": "WarpWaves: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_warpwaves2": {
+   "name": "Sapphire WarpWaves2",
+   "description": "WarpWaves2: Đường cong kiểu Sapphire xung quanh điểm trung tâm, với các kiểu gợn sóng, xoáy, sóng và xuyên tâm.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "frequency": {
+     "label": "Tần số"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_whiplash": {
+   "name": "Sapphire WhipLash",
+   "description": "WhipLash: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_wipeblobs": {
+   "name": "Sapphire WipeBlobs",
+   "description": "WipeBlobs: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_wipebubble": {
+   "name": "Sapphire WipeBubble",
+   "description": "WipeBubble: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_wipecells": {
+   "name": "Sapphire WipeCells",
+   "description": "WipeCells: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_wipechecker": {
+   "name": "Sapphire WipeChecker",
+   "description": "WipeChecker: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_wipecircle": {
+   "name": "Sapphire WipeCircle",
+   "description": "WipeCircle: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_wipeclock": {
+   "name": "Sapphire WipeClock",
+   "description": "WipeClock: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_wipeclouds": {
+   "name": "Sapphire WipeClouds",
+   "description": "WipeClouds: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_wipediffuse": {
+   "name": "Sapphire WipeDiffuse",
+   "description": "WipeDiffuse: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_wipedots": {
+   "name": "Sapphire WipeDots",
+   "description": "WipeDots: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_wipedoublewedge": {
+   "name": "Sapphire WipeDoubleWedge",
+   "description": "WipeDoubleWedge: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_wipeflux": {
+   "name": "Sapphire WipeFlux",
+   "description": "WipeFlux: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_wipefourwedges": {
+   "name": "Sapphire WipeFourWedges",
+   "description": "WipeFourWedges: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_wipeline": {
+   "name": "Sapphire WipeLine",
+   "description": "WipeLine: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_wipemoire": {
+   "name": "Sapphire WipeMoire",
+   "description": "WipeMoire: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_wipepixelate": {
+   "name": "Sapphire WipePixelate",
+   "description": "WipePixelate: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_wipeplasma": {
+   "name": "Sapphire WipePlasma",
+   "description": "WipePlasma: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_wipepointalize": {
+   "name": "Sapphire WipePointalize",
+   "description": "WipePointalize: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_wiperectangle": {
+   "name": "Sapphire WipeRectangle",
+   "description": "WipeRectangle: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_wiperings": {
+   "name": "Sapphire WipeRings",
+   "description": "WipeRings: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_wipestar": {
+   "name": "Sapphire WipeStar",
+   "description": "WipeStar: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_wipestripes": {
+   "name": "Sapphire WipeStripes",
+   "description": "WipeStripes: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_wipetiles": {
+   "name": "Sapphire WipeTiles",
+   "description": "WipeTiles: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_wipeweave": {
+   "name": "Sapphire WipeWeave",
+   "description": "WipeWeave: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_wipewedge": {
+   "name": "Sapphire WipeWedge",
+   "description": "WipeWedge: Chuyển đổi theo phong cách Sapphire so với lớp bên dưới, với năm kiểu lau, hướng tâm và nhiễu.",
+   "params": {
+    "progress": {
+     "label": "Tiến độ"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "color": {
+     "label": "Màu"
+    }
+   }
+  },
+  "sapphire_zapfrom": {
+   "name": "Sapphire ZapFrom",
+   "description": "ZapFrom: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_zapto": {
+   "name": "Sapphire ZapTo",
+   "description": "ZapTo: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_zcomp": {
+   "name": "Sapphire ZComp",
+   "description": "ZComp: Một đường sát thương kiểu Sapphire với các kiểu hạt, vết xước, đường quét, khối và kiểu bụi.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_zconvolve": {
+   "name": "Sapphire ZConvolve",
+   "description": "ZConvolve: Làm mờ nhận biết cạnh theo phong cách Sapphire với khả năng kiểm soát bán kính, hướng và ngưỡng.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    }
+   }
+  },
+  "sapphire_zdefocus": {
+   "name": "Sapphire ZDefocus",
+   "description": "ZDefocus: Làm mờ nhận biết cạnh theo phong cách Sapphire với khả năng kiểm soát bán kính, hướng và ngưỡng.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    }
+   }
+  },
+  "sapphire_zebrafy": {
+   "name": "Sapphire Zebrafy",
+   "description": "Zebrafy: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_zebrafycolor": {
+   "name": "Sapphire ZebrafyColor",
+   "description": "ZebrafyColor: Điều chỉnh màu theo phong cách Sapphire với màu sắc, độ bão hòa, độ sáng và năm kiểu tông màu.",
+   "params": {
+    "amount": {
+     "label": "Số tiền"
+    },
+    "hue": {
+     "label": "Tông màu"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_zfogexponential": {
+   "name": "Sapphire ZFogExponential",
+   "description": "ZFogExponential: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_zfoglinear": {
+   "name": "Sapphire ZFogLinear",
+   "description": "ZFogLinear: Kết cấu thủ tục theo phong cách Sapphire với quy mô, tốc độ, phạm vi bao phủ và sáu kiểu nhiễu và kiểu mẫu.",
+   "params": {
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "speed": {
+     "label": "Tốc độ"
+    },
+    "coverage": {
+     "label": "Bảo hiểm"
+    },
+    "color1": {
+     "label": "Màu 1"
+    },
+    "color2": {
+     "label": "Màu 2"
+    },
+    "style": {
+     "label": "Kiểu"
+    }
+   }
+  },
+  "sapphire_zglow": {
+   "name": "Sapphire ZGlow",
+   "description": "ZGlow: A Sapphire-style light pass with threshold, radius, colour and several ring, noise and rainbow styles.",
+   "params": {
+    "color": {
+     "label": "Màu"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "style": {
+     "label": "Kiểu"
+    },
+    "amount": {
+     "label": "Số tiền"
     }
    }
   }

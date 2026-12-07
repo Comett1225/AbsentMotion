@@ -1,0 +1,30 @@
+{
+  "name": "NearestColor",
+  "url": "https://borisfx.com/documentation/sapphire/ae/nearestcolor/",
+  "params": [
+    {
+      "name": "Steps",
+      "type": "integer",
+      "default": 15,
+      "range": "2 or greater"
+    },
+    {
+      "name": "Match Color",
+      "type": "color",
+      "default": [0, 0, 1]
+    },
+    {
+      "name": "Chroma Weight",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"]
+    }
+  ],
+  "algorithm": "Temporal accumulation that collects, for each pixel, the input colors nearest to Match Color, keeping the closest colors seen so far and replacing them as better matches appear; Steps adjusts the number of input frames from which color is collected. Color distance is weighted between hue and brightness by Chroma Weight: 0 ignores hue and keeps pixels whose brightness is closest to Match Color, while 2 gives hue more influence and brightness less. The collected colors are reinitialized whenever processing is not frame-consecutive (the first frame, a re-rendered frame, or a jump to another frame), so multiple frames must be processed in a row to see the effect and clearing the image cache before rendering is sometimes necessary. Opacity selects all-opaque, normal, or premultiplied alpha handling; the effect has only a Source input and can be used, for example, to build a background-only plate from a clip with objects moving over a blue/green screen, or to accumulate the color of a moving object over an uncolored background."
+}

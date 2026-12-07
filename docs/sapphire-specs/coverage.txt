@@ -1,0 +1,77 @@
+﻿Sapphire spec coverage report
+Generated: 2026-12-07 21:57:13 +04:00
+
+Universe: docs/sapphire-missing.json (262 effects)
+Spec directory: docs/sapphire-specs (232 JSON files)
+Effects with a spec file: 231
+Effects missing a spec: 31
+Specs that fail to parse: 0
+Specs lacking a params key: 0
+Specs with empty params array: 0
+Specs with malformed param entries: 0
+Fully valid specs (parse + non-empty params with name/type): 232
+
+EFFECTS IN sapphire-missing.json WITHOUT A SPEC FILE
+----------------------------------------------------
+- CloudsPerspective
+- CloudsPsyko
+- CutToDissolve
+- DissolveGlint
+- DissolvePixelMosh
+- EdgesInDirection
+- FlysEyeRect
+- Glare
+- GlowNoise
+- GlowOrthicon
+- GrainStatic
+- Grunge
+- Mosaic
+- MotionDetect
+- PsykoStripes
+- QuadTone
+- ReverseClip
+- ReverseEdits
+- StretchFrameEdges
+- TimeSlice
+- TimeWarpRGB
+- WipeCells
+- WipeDots
+- WipeLine
+- WipeMoire
+- WipePixelate
+- WipeStar
+- WipeStripes
+- ZConvolve
+- ZGlow
+- ZebrafyColor
+
+SPEC FILES THAT FAIL TO PARSE
+-----------------------------
+(none)
+
+SPEC FILES LACKING A params KEY
+-------------------------------
+(none)
+
+SPEC FILES WITH AN EMPTY params ARRAY
+-------------------------------------
+(none)
+
+SPEC FILES WITH MALFORMED PARAM ENTRIES
+---------------------------------------
+(none)
+
+SPEC FILES NOT LISTED IN sapphire-missing.json
+----------------------------------------------
+- wipline.json
+
+SPEC name FIELD MISMATCHES
+--------------------------
+(none)
+
+NOTES
+-----
+- Snapshot taken after the directory was stable for 30 seconds (last spec write 21:56:21; report generated 21:57:13).
+- wipline.json parses, has params, and declares name "WipeLine", but its filename is missing the "e" (expected wipeline.json). It is counted as an extra file, so WipeLine still appears above as missing a correctly named spec.
+- All spec params values are JSON arrays; no spec has a top-level array or a non-array params value.
+

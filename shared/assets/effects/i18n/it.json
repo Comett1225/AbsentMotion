@@ -24,7 +24,10 @@
   "aetone": "Colore e tono",
   "aetime": "Tempo e movimento",
   "aenoise": "Generazione e rumore",
-  "aekey": "Matte/Maschera/Chiave"
+  "aekey": "Matte/Maschera/Chiave",
+  "sapphire": "Sapphire",
+  "aftereffects": "After Effects",
+  "cycore": "CyCoreFX HD"
  },
  "effects": {
   "advancedchromakey": {
@@ -12172,6 +12175,5619 @@
     },
     "freeze": {
      "label": "Congelare il tempo"
+    }
+   }
+  },
+  "sapphire_advanceddefocus": {
+   "name": "Sapphire AdvancedDefocus",
+   "description": "AdvancedDefocus: Una sfocatura sensibile ai bordi in stile Sapphire con controllo di raggio, direzione e soglia.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "sapphire_aurora": {
+   "name": "Sapphire Aurora",
+   "description": "Aurora: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_autopaint": {
+   "name": "Sapphire AutoPaint",
+   "description": "AutoPaint: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_bandpass": {
+   "name": "Sapphire BandPass",
+   "description": "BandPass: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_beauty": {
+   "name": "Sapphire Beauty",
+   "description": "Beauty: Una sfocatura sensibile ai bordi in stile Sapphire con controllo di raggio, direzione e soglia.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "sapphire_blurchannels": {
+   "name": "Sapphire BlurChannels",
+   "description": "BlurChannels: Una sfocatura sensibile ai bordi in stile Sapphire con controllo di raggio, direzione e soglia.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "sapphire_blurchroma": {
+   "name": "Sapphire BlurChroma",
+   "description": "BlurChroma: Una sfocatura sensibile ai bordi in stile Sapphire con controllo di raggio, direzione e soglia.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "sapphire_blurmocurves": {
+   "name": "Sapphire BlurMoCurves",
+   "description": "BlurMoCurves: Una sfocatura sensibile ai bordi in stile Sapphire con controllo di raggio, direzione e soglia.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "sapphire_blurmotion": {
+   "name": "Sapphire BlurMotion",
+   "description": "BlurMotion: Una sfocatura sensibile ai bordi in stile Sapphire con controllo di raggio, direzione e soglia.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "sapphire_bokehlights": {
+   "name": "Sapphire BokehLights",
+   "description": "BokehLights: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_brushchalk": {
+   "name": "Sapphire BrushChalk",
+   "description": "BrushChalk: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_brushoil": {
+   "name": "Sapphire BrushOil",
+   "description": "BrushOil: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_cardflip": {
+   "name": "Sapphire CardFlip",
+   "description": "CardFlip: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_cartoonpaint": {
+   "name": "Sapphire CartoonPaint",
+   "description": "CartoonPaint: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_caustics": {
+   "name": "Sapphire Caustics",
+   "description": "Caustics: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_channelswitcher": {
+   "name": "Sapphire ChannelSwitcher",
+   "description": "ChannelSwitcher: Una regolazione del colore in stile Sapphire con tonalità, saturazione, luminosità e cinque stili tonali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_clampchroma": {
+   "name": "Sapphire ClampChroma",
+   "description": "ClampChroma: Una regolazione del colore in stile Sapphire con tonalità, saturazione, luminosità e cinque stili tonali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_cloudscolorsmooth": {
+   "name": "Sapphire CloudsColorSmooth",
+   "description": "CloudsColorSmooth: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_cloudsmultcolor": {
+   "name": "Sapphire CloudsMultColor",
+   "description": "CloudsMultColor: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_cloudsperspective": {
+   "name": "Sapphire CloudsPerspective",
+   "description": "CloudsPerspective: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_cloudspsyko": {
+   "name": "Sapphire CloudsPsyko",
+   "description": "CloudsPsyko: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_cloudsvortex": {
+   "name": "Sapphire CloudsVortex",
+   "description": "CloudsVortex: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_colorfuse": {
+   "name": "Sapphire ColorFuse",
+   "description": "ColorFuse: Una regolazione del colore in stile Sapphire con tonalità, saturazione, luminosità e cinque stili tonali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_convolve": {
+   "name": "Sapphire Convolve",
+   "description": "Convolve: Una sfocatura sensibile ai bordi in stile Sapphire con controllo di raggio, direzione e soglia.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "sapphire_convolvecomp": {
+   "name": "Sapphire ConvolveComp",
+   "description": "ConvolveComp: Una sfocatura sensibile ai bordi in stile Sapphire con controllo di raggio, direzione e soglia.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "sapphire_crosshatch": {
+   "name": "Sapphire Crosshatch",
+   "description": "Crosshatch: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_cuttodissolve": {
+   "name": "Sapphire CutToDissolve",
+   "description": "CutToDissolve: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_defocusprism": {
+   "name": "Sapphire DefocusPrism",
+   "description": "DefocusPrism: Una sfocatura sensibile ai bordi in stile Sapphire con controllo di raggio, direzione e soglia.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "sapphire_diffuse": {
+   "name": "Sapphire Diffuse",
+   "description": "Diffuse: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_digitaldamage": {
+   "name": "Sapphire DigitalDamage",
+   "description": "DigitalDamage: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_dissolve": {
+   "name": "Sapphire Dissolve",
+   "description": "Dissolve: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_dissolveautopaint": {
+   "name": "Sapphire DissolveAutoPaint",
+   "description": "DissolveAutoPaint: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_dissolvebubble": {
+   "name": "Sapphire DissolveBubble",
+   "description": "DissolveBubble: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_dissolvedefocus": {
+   "name": "Sapphire DissolveDefocus",
+   "description": "DissolveDefocus: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_dissolvediffuse": {
+   "name": "Sapphire DissolveDiffuse",
+   "description": "DissolveDiffuse: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_dissolvedigitaldamage": {
+   "name": "Sapphire DissolveDigitalDamage",
+   "description": "DissolveDigitalDamage: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_dissolvedistort": {
+   "name": "Sapphire DissolveDistort",
+   "description": "DissolveDistort: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_dissolveedgerays": {
+   "name": "Sapphire DissolveEdgeRays",
+   "description": "DissolveEdgeRays: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_dissolvefilm": {
+   "name": "Sapphire DissolveFilm",
+   "description": "DissolveFilm: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_dissolveflashbulbs": {
+   "name": "Sapphire DissolveFlashbulbs",
+   "description": "DissolveFlashbulbs: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_dissolveglare": {
+   "name": "Sapphire DissolveGlare",
+   "description": "DissolveGlare: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_dissolveglint": {
+   "name": "Sapphire DissolveGlint",
+   "description": "DissolveGlint: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_dissolveglintrainbow": {
+   "name": "Sapphire DissolveGlintRainbow",
+   "description": "DissolveGlintRainbow: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_dissolveglow": {
+   "name": "Sapphire DissolveGlow",
+   "description": "DissolveGlow: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_dissolvelensflare": {
+   "name": "Sapphire DissolveLensFlare",
+   "description": "DissolveLensFlare: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_dissolvelightleak": {
+   "name": "Sapphire DissolveLightLeak",
+   "description": "DissolveLightLeak: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_dissolveluma": {
+   "name": "Sapphire DissolveLuma",
+   "description": "DissolveLuma: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_dissolvepixelmosh": {
+   "name": "Sapphire DissolvePixelMosh",
+   "description": "DissolvePixelMosh: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_dissolvepixelsort": {
+   "name": "Sapphire DissolvePixelSort",
+   "description": "DissolvePixelSort: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_dissolvepuddle": {
+   "name": "Sapphire DissolvePuddle",
+   "description": "DissolvePuddle: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_dissolverays": {
+   "name": "Sapphire DissolveRays",
+   "description": "DissolveRays: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_dissolvespeckle": {
+   "name": "Sapphire DissolveSpeckle",
+   "description": "DissolveSpeckle: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_dissolvestatic": {
+   "name": "Sapphire DissolveStatic",
+   "description": "DissolveStatic: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_dissolvetiles": {
+   "name": "Sapphire DissolveTiles",
+   "description": "DissolveTiles: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_dissolveultraglow": {
+   "name": "Sapphire DissolveUltraGlow",
+   "description": "DissolveUltraGlow: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_dissolvevortex": {
+   "name": "Sapphire DissolveVortex",
+   "description": "DissolveVortex: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_dissolvewaves": {
+   "name": "Sapphire DissolveWaves",
+   "description": "DissolveWaves: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_dissolvezap": {
+   "name": "Sapphire DissolveZap",
+   "description": "DissolveZap: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_distort": {
+   "name": "Sapphire Distort",
+   "description": "Distort: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_distortblur": {
+   "name": "Sapphire DistortBlur",
+   "description": "DistortBlur: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_distortchroma": {
+   "name": "Sapphire DistortChroma",
+   "description": "DistortChroma: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_distortrgb": {
+   "name": "Sapphire DistortRGB",
+   "description": "DistortRGB: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_dogvision": {
+   "name": "Sapphire DogVision",
+   "description": "DogVision: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_edgeawareblur": {
+   "name": "Sapphire EdgeAwareBlur",
+   "description": "EdgeAwareBlur: Una sfocatura sensibile ai bordi in stile Sapphire con controllo di raggio, direzione e soglia.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "sapphire_edgeblur": {
+   "name": "Sapphire EdgeBlur",
+   "description": "EdgeBlur: Una sfocatura sensibile ai bordi in stile Sapphire con controllo di raggio, direzione e soglia.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "sapphire_edgedetect": {
+   "name": "Sapphire EdgeDetect",
+   "description": "EdgeDetect: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_edgedetectdouble": {
+   "name": "Sapphire EdgeDetectDouble",
+   "description": "EdgeDetectDouble: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_edgeflash": {
+   "name": "Sapphire EdgeFlash",
+   "description": "EdgeFlash: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_edgesindirection": {
+   "name": "Sapphire EdgesInDirection",
+   "description": "EdgesInDirection: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_effect": {
+   "name": "Sapphire Effect",
+   "description": "Effect: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_embossdistort": {
+   "name": "Sapphire EmbossDistort",
+   "description": "EmbossDistort: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_embossglass": {
+   "name": "Sapphire EmbossGlass",
+   "description": "EmbossGlass: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_embossshiny": {
+   "name": "Sapphire EmbossShiny",
+   "description": "EmbossShiny: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_etching": {
+   "name": "Sapphire Etching",
+   "description": "Etching: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_feedback": {
+   "name": "Sapphire Feedback",
+   "description": "Feedback: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_feedbackbubble": {
+   "name": "Sapphire FeedbackBubble",
+   "description": "FeedbackBubble: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_feedbackdistort": {
+   "name": "Sapphire FeedbackDistort",
+   "description": "FeedbackDistort: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_fieldremove": {
+   "name": "Sapphire FieldRemove",
+   "description": "FieldRemove: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_filmburn": {
+   "name": "Sapphire FilmBurn",
+   "description": "FilmBurn: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_filmburntransition": {
+   "name": "Sapphire FilmBurnTransition",
+   "description": "FilmBurnTransition: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_filmdamage": {
+   "name": "Sapphire FilmDamage",
+   "description": "FilmDamage: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_filmroll": {
+   "name": "Sapphire FilmRoll",
+   "description": "FilmRoll: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_flashbulbs": {
+   "name": "Sapphire Flashbulbs",
+   "description": "Flashbulbs: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_flickermatch": {
+   "name": "Sapphire FlickerMatch",
+   "description": "FlickerMatch: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_flickermatchcolor": {
+   "name": "Sapphire FlickerMatchColor",
+   "description": "FlickerMatchColor: Una regolazione del colore in stile Sapphire con tonalità, saturazione, luminosità e cinque stili tonali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_flickermatchmatte": {
+   "name": "Sapphire FlickerMatchMatte",
+   "description": "FlickerMatchMatte: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_flickermchmattecolor": {
+   "name": "Sapphire FlickerMchMatteColor",
+   "description": "FlickerMchMatteColor: Una regolazione del colore in stile Sapphire con tonalità, saturazione, luminosità e cinque stili tonali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_flickerremove": {
+   "name": "Sapphire FlickerRemove",
+   "description": "FlickerRemove: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_flickerremovecolor": {
+   "name": "Sapphire FlickerRemoveColor",
+   "description": "FlickerRemoveColor: Una regolazione del colore in stile Sapphire con tonalità, saturazione, luminosità e cinque stili tonali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_flickerremovematte": {
+   "name": "Sapphire FlickerRemoveMatte",
+   "description": "FlickerRemoveMatte: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_flickerrmmattecolor": {
+   "name": "Sapphire FlickerRmMatteColor",
+   "description": "FlickerRmMatteColor: Una regolazione del colore in stile Sapphire con tonalità, saturazione, luminosità e cinque stili tonali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_fluttercut": {
+   "name": "Sapphire FlutterCut",
+   "description": "FlutterCut: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_flyseyecircles": {
+   "name": "Sapphire FlysEyeCircles",
+   "description": "FlysEyeCircles: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_flyseyehex": {
+   "name": "Sapphire FlysEyeHex",
+   "description": "FlysEyeHex: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_flyseyerect": {
+   "name": "Sapphire FlysEyeRect",
+   "description": "FlysEyeRect: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_freelens": {
+   "name": "Sapphire FreeLens",
+   "description": "FreeLens: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_freezeframe": {
+   "name": "Sapphire FreezeFrame",
+   "description": "FreezeFrame: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_getframe": {
+   "name": "Sapphire GetFrame",
+   "description": "GetFrame: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_glare": {
+   "name": "Sapphire Glare",
+   "description": "Glare: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_glintrainbow": {
+   "name": "Sapphire GlintRainbow",
+   "description": "GlintRainbow: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_glowaura": {
+   "name": "Sapphire GlowAura",
+   "description": "GlowAura: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_glowdarks": {
+   "name": "Sapphire GlowDarks",
+   "description": "GlowDarks: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_glowdist": {
+   "name": "Sapphire GlowDist",
+   "description": "GlowDist: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_glownoise": {
+   "name": "Sapphire GlowNoise",
+   "description": "GlowNoise: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_gloworthicon": {
+   "name": "Sapphire GlowOrthicon",
+   "description": "GlowOrthicon: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_glowrainbow": {
+   "name": "Sapphire GlowRainbow",
+   "description": "GlowRainbow: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_glowrings": {
+   "name": "Sapphire GlowRings",
+   "description": "GlowRings: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_gradient": {
+   "name": "Sapphire Gradient",
+   "description": "Gradient: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_gradientmulti": {
+   "name": "Sapphire GradientMulti",
+   "description": "GradientMulti: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_gradientradial": {
+   "name": "Sapphire GradientRadial",
+   "description": "GradientRadial: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_grain": {
+   "name": "Sapphire Grain",
+   "description": "Grain: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_grainremove": {
+   "name": "Sapphire GrainRemove",
+   "description": "GrainRemove: Una sfocatura sensibile ai bordi in stile Sapphire con controllo di raggio, direzione e soglia.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "sapphire_grainstatic": {
+   "name": "Sapphire GrainStatic",
+   "description": "GrainStatic: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_grunge": {
+   "name": "Sapphire Grunge",
+   "description": "Grunge: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_halation": {
+   "name": "Sapphire Halation",
+   "description": "Halation: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_halftone": {
+   "name": "Sapphire HalfTone",
+   "description": "HalfTone: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_halftonecolor": {
+   "name": "Sapphire HalfToneColor",
+   "description": "HalfToneColor: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_halftonerings": {
+   "name": "Sapphire HalfToneRings",
+   "description": "HalfToneRings: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_hotspots": {
+   "name": "Sapphire Hotspots",
+   "description": "Hotspots: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_hyperpull": {
+   "name": "Sapphire HyperPull",
+   "description": "HyperPull: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_hyperpush": {
+   "name": "Sapphire HyperPush",
+   "description": "HyperPush: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_jitterframes": {
+   "name": "Sapphire JitterFrames",
+   "description": "JitterFrames: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_jpegdamage": {
+   "name": "Sapphire JpegDamage",
+   "description": "JpegDamage: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_kaleidodiamonds": {
+   "name": "Sapphire KaleidoDiamonds",
+   "description": "KaleidoDiamonds: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_kaleidooct": {
+   "name": "Sapphire KaleidoOct",
+   "description": "KaleidoOct: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_kaleidopolar": {
+   "name": "Sapphire KaleidoPolar",
+   "description": "KaleidoPolar: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_kaleidoradial": {
+   "name": "Sapphire KaleidoRadial",
+   "description": "KaleidoRadial: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_kaleidosquares": {
+   "name": "Sapphire KaleidoSquares",
+   "description": "KaleidoSquares: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_kaleidotriangles": {
+   "name": "Sapphire KaleidoTriangles",
+   "description": "KaleidoTriangles: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_laserbeam": {
+   "name": "Sapphire LaserBeam",
+   "description": "LaserBeam: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_layer": {
+   "name": "Sapphire Layer",
+   "description": "Layer: Una regolazione del colore in stile Sapphire con tonalità, saturazione, luminosità e cinque stili tonali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_lensflare": {
+   "name": "Sapphire LensFlare",
+   "description": "LensFlare: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_lensflareautotrack": {
+   "name": "Sapphire LensFlareAutoTrack",
+   "description": "LensFlareAutoTrack: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_light3d": {
+   "name": "Sapphire Light3D",
+   "description": "Light3D: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_lightleak": {
+   "name": "Sapphire LightLeak",
+   "description": "LightLeak: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_luna": {
+   "name": "Sapphire Luna",
+   "description": "Luna: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_mathops": {
+   "name": "Sapphire MathOps",
+   "description": "MathOps: Una regolazione del colore in stile Sapphire con tonalità, saturazione, luminosità e cinque stili tonali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_matteops": {
+   "name": "Sapphire MatteOps",
+   "description": "MatteOps: Una regolazione del colore in stile Sapphire con tonalità, saturazione, luminosità e cinque stili tonali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_matteopscomp": {
+   "name": "Sapphire MatteOpsComp",
+   "description": "MatteOpsComp: Una regolazione del colore in stile Sapphire con tonalità, saturazione, luminosità e cinque stili tonali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_median": {
+   "name": "Sapphire Median",
+   "description": "Median: Una sfocatura sensibile ai bordi in stile Sapphire con controllo di raggio, direzione e soglia.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "sapphire_mochawhip": {
+   "name": "Sapphire MochaWhip",
+   "description": "MochaWhip: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_monochrome": {
+   "name": "Sapphire Monochrome",
+   "description": "Monochrome: Una regolazione del colore in stile Sapphire con tonalità, saturazione, luminosità e cinque stili tonali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_mosaic": {
+   "name": "Sapphire Mosaic",
+   "description": "Mosaic: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_motiondetect": {
+   "name": "Sapphire MotionDetect",
+   "description": "MotionDetect: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_multitone": {
+   "name": "Sapphire MultiTone",
+   "description": "MultiTone: Una regolazione del colore in stile Sapphire con tonalità, saturazione, luminosità e cinque stili tonali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_muzzleflash": {
+   "name": "Sapphire MuzzleFlash",
+   "description": "MuzzleFlash: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_nearestcolor": {
+   "name": "Sapphire NearestColor",
+   "description": "NearestColor: Una regolazione del colore in stile Sapphire con tonalità, saturazione, luminosità e cinque stili tonali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_nightsky": {
+   "name": "Sapphire NightSky",
+   "description": "NightSky: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_ociotransform": {
+   "name": "Sapphire OCIOTransform",
+   "description": "OCIOTransform: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_parallaxstrips": {
+   "name": "Sapphire ParallaxStrips",
+   "description": "ParallaxStrips: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_parallaxstripstransition": {
+   "name": "Sapphire ParallaxStripsTransition",
+   "description": "ParallaxStripsTransition: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_pixelmosh": {
+   "name": "Sapphire PixelMosh",
+   "description": "PixelMosh: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_pixelsort": {
+   "name": "Sapphire PixelSort",
+   "description": "PixelSort: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_posterize": {
+   "name": "Sapphire Posterize",
+   "description": "Posterize: Una regolazione del colore in stile Sapphire con tonalità, saturazione, luminosità e cinque stili tonali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_prismlens": {
+   "name": "Sapphire PrismLens",
+   "description": "PrismLens: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_pseudocolor": {
+   "name": "Sapphire PseudoColor",
+   "description": "PseudoColor: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_psykoblobs": {
+   "name": "Sapphire PsykoBlobs",
+   "description": "PsykoBlobs: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_psykostripes": {
+   "name": "Sapphire PsykoStripes",
+   "description": "PsykoStripes: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_quadtone": {
+   "name": "Sapphire QuadTone",
+   "description": "QuadTone: Una regolazione del colore in stile Sapphire con tonalità, saturazione, luminosità e cinque stili tonali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_rackdfcomp": {
+   "name": "Sapphire RackDfComp",
+   "description": "RackDfComp: Una sfocatura sensibile ai bordi in stile Sapphire con controllo di raggio, direzione e soglia.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "sapphire_randomedits": {
+   "name": "Sapphire RandomEdits",
+   "description": "RandomEdits: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_repairframes": {
+   "name": "Sapphire RepairFrames",
+   "description": "RepairFrames: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_retime": {
+   "name": "Sapphire Retime",
+   "description": "Retime: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_reverseclip": {
+   "name": "Sapphire ReverseClip",
+   "description": "ReverseClip: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_reverseedits": {
+   "name": "Sapphire ReverseEdits",
+   "description": "ReverseEdits: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_romantile": {
+   "name": "Sapphire RomanTile",
+   "description": "RomanTile: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_scanlinesmono": {
+   "name": "Sapphire ScanLinesMono",
+   "description": "ScanLinesMono: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_shake": {
+   "name": "Sapphire Shake",
+   "description": "Shake: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_shape": {
+   "name": "Sapphire Shape",
+   "description": "Shape: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_showbadcolors": {
+   "name": "Sapphire ShowBadColors",
+   "description": "ShowBadColors: Una regolazione del colore in stile Sapphire con tonalità, saturazione, luminosità e cinque stili tonali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_sketch": {
+   "name": "Sapphire Sketch",
+   "description": "Sketch: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_softfocus": {
+   "name": "Sapphire SoftFocus",
+   "description": "SoftFocus: Una sfocatura sensibile ai bordi in stile Sapphire con controllo di raggio, direzione e soglia.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "sapphire_solarize": {
+   "name": "Sapphire Solarize",
+   "description": "Solarize: Una regolazione del colore in stile Sapphire con tonalità, saturazione, luminosità e cinque stili tonali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_sparkles": {
+   "name": "Sapphire Sparkles",
+   "description": "Sparkles: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_sparklescolor": {
+   "name": "Sapphire SparklesColor",
+   "description": "SparklesColor: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_streaks": {
+   "name": "Sapphire Streaks",
+   "description": "Streaks: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_stretchframeedges": {
+   "name": "Sapphire StretchFrameEdges",
+   "description": "StretchFrameEdges: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_stripslide": {
+   "name": "Sapphire StripSlide",
+   "description": "StripSlide: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_stripslidetransition": {
+   "name": "Sapphire StripSlideTransition",
+   "description": "StripSlideTransition: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_swish3d": {
+   "name": "Sapphire Swish3D",
+   "description": "Swish3D: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_swishpan": {
+   "name": "Sapphire SwishPan",
+   "description": "SwishPan: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_texturecells": {
+   "name": "Sapphire TextureCells",
+   "description": "TextureCells: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_texturechromaspiral": {
+   "name": "Sapphire TextureChromaSpiral",
+   "description": "TextureChromaSpiral: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_textureflux": {
+   "name": "Sapphire TextureFlux",
+   "description": "TextureFlux: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_texturefolded": {
+   "name": "Sapphire TextureFolded",
+   "description": "TextureFolded: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_textureloops": {
+   "name": "Sapphire TextureLoops",
+   "description": "TextureLoops: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_texturemicro": {
+   "name": "Sapphire TextureMicro",
+   "description": "TextureMicro: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_texturemoire": {
+   "name": "Sapphire TextureMoire",
+   "description": "TextureMoire: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_textureneurons": {
+   "name": "Sapphire TextureNeurons",
+   "description": "TextureNeurons: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_texturenoiseemboss": {
+   "name": "Sapphire TextureNoiseEmboss",
+   "description": "TextureNoiseEmboss: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_texturenoisepaint": {
+   "name": "Sapphire TextureNoisePaint",
+   "description": "TextureNoisePaint: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_textureplasma": {
+   "name": "Sapphire TexturePlasma",
+   "description": "TexturePlasma: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_textureridges": {
+   "name": "Sapphire TextureRidges",
+   "description": "TextureRidges: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_texturespots": {
+   "name": "Sapphire TextureSpots",
+   "description": "TextureSpots: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_texturetiles": {
+   "name": "Sapphire TextureTiles",
+   "description": "TextureTiles: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_textureweave": {
+   "name": "Sapphire TextureWeave",
+   "description": "TextureWeave: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_threshold": {
+   "name": "Sapphire Threshold",
+   "description": "Threshold: Una regolazione del colore in stile Sapphire con tonalità, saturazione, luminosità e cinque stili tonali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_tilescramble": {
+   "name": "Sapphire TileScramble",
+   "description": "TileScramble: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_timeaverage": {
+   "name": "Sapphire TimeAverage",
+   "description": "TimeAverage: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_timedisplace": {
+   "name": "Sapphire TimeDisplace",
+   "description": "TimeDisplace: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_timeslice": {
+   "name": "Sapphire TimeSlice",
+   "description": "TimeSlice: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_timewarprgb": {
+   "name": "Sapphire TimeWarpRGB",
+   "description": "TimeWarpRGB: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_tint": {
+   "name": "Sapphire Tint",
+   "description": "Tint: Una regolazione del colore in stile Sapphire con tonalità, saturazione, luminosità e cinque stili tonali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_trails": {
+   "name": "Sapphire Trails",
+   "description": "Trails: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_trailsdiffuse": {
+   "name": "Sapphire TrailsDiffuse",
+   "description": "TrailsDiffuse: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_transition": {
+   "name": "Sapphire Transition",
+   "description": "Transition: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_tvchannelchange": {
+   "name": "Sapphire TVChannelChange",
+   "description": "TVChannelChange: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_tvdamage": {
+   "name": "Sapphire TVDamage",
+   "description": "TVDamage: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_ultraglow": {
+   "name": "Sapphire UltraGlow",
+   "description": "UltraGlow: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
+    }
+   }
+  },
+  "sapphire_ultragrain": {
+   "name": "Sapphire UltraGrain",
+   "description": "UltraGrain: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_ultrazap": {
+   "name": "Sapphire UltraZap",
+   "description": "UltraZap: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_vhsdamage": {
+   "name": "Sapphire VHSDamage",
+   "description": "VHSDamage: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_vintagecolor2strip": {
+   "name": "Sapphire VintageColor2Strip",
+   "description": "VintageColor2Strip: Una regolazione del colore in stile Sapphire con tonalità, saturazione, luminosità e cinque stili tonali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_vintagecolor3strip": {
+   "name": "Sapphire VintageColor3Strip",
+   "description": "VintageColor3Strip: Una regolazione del colore in stile Sapphire con tonalità, saturazione, luminosità e cinque stili tonali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_warpbubble": {
+   "name": "Sapphire WarpBubble",
+   "description": "WarpBubble: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_warpbubble2": {
+   "name": "Sapphire WarpBubble2",
+   "description": "WarpBubble2: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_warpcornerpin": {
+   "name": "Sapphire WarpCornerPin",
+   "description": "WarpCornerPin: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_warpdrops": {
+   "name": "Sapphire WarpDrops",
+   "description": "WarpDrops: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_warpfisheye": {
+   "name": "Sapphire WarpFishEye",
+   "description": "WarpFishEye: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_warpmagnify": {
+   "name": "Sapphire WarpMagnify",
+   "description": "WarpMagnify: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_warpperspective": {
+   "name": "Sapphire WarpPerspective",
+   "description": "WarpPerspective: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_warppuddle": {
+   "name": "Sapphire WarpPuddle",
+   "description": "WarpPuddle: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_warppuff": {
+   "name": "Sapphire WarpPuff",
+   "description": "WarpPuff: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_warprepeat": {
+   "name": "Sapphire WarpRepeat",
+   "description": "WarpRepeat: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_warptransform": {
+   "name": "Sapphire WarpTransform",
+   "description": "WarpTransform: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_warpwaves": {
+   "name": "Sapphire WarpWaves",
+   "description": "WarpWaves: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_warpwaves2": {
+   "name": "Sapphire WarpWaves2",
+   "description": "WarpWaves2: Una curvatura in stile Zaffiro attorno a un punto centrale, con stili ondulazione, vortice, onda e radiale.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_whiplash": {
+   "name": "Sapphire WhipLash",
+   "description": "WhipLash: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_wipeblobs": {
+   "name": "Sapphire WipeBlobs",
+   "description": "WipeBlobs: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_wipebubble": {
+   "name": "Sapphire WipeBubble",
+   "description": "WipeBubble: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_wipecells": {
+   "name": "Sapphire WipeCells",
+   "description": "WipeCells: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_wipechecker": {
+   "name": "Sapphire WipeChecker",
+   "description": "WipeChecker: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_wipecircle": {
+   "name": "Sapphire WipeCircle",
+   "description": "WipeCircle: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_wipeclock": {
+   "name": "Sapphire WipeClock",
+   "description": "WipeClock: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_wipeclouds": {
+   "name": "Sapphire WipeClouds",
+   "description": "WipeClouds: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_wipediffuse": {
+   "name": "Sapphire WipeDiffuse",
+   "description": "WipeDiffuse: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_wipedots": {
+   "name": "Sapphire WipeDots",
+   "description": "WipeDots: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_wipedoublewedge": {
+   "name": "Sapphire WipeDoubleWedge",
+   "description": "WipeDoubleWedge: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_wipeflux": {
+   "name": "Sapphire WipeFlux",
+   "description": "WipeFlux: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_wipefourwedges": {
+   "name": "Sapphire WipeFourWedges",
+   "description": "WipeFourWedges: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_wipeline": {
+   "name": "Sapphire WipeLine",
+   "description": "WipeLine: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_wipemoire": {
+   "name": "Sapphire WipeMoire",
+   "description": "WipeMoire: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_wipepixelate": {
+   "name": "Sapphire WipePixelate",
+   "description": "WipePixelate: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_wipeplasma": {
+   "name": "Sapphire WipePlasma",
+   "description": "WipePlasma: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_wipepointalize": {
+   "name": "Sapphire WipePointalize",
+   "description": "WipePointalize: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_wiperectangle": {
+   "name": "Sapphire WipeRectangle",
+   "description": "WipeRectangle: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_wiperings": {
+   "name": "Sapphire WipeRings",
+   "description": "WipeRings: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_wipestar": {
+   "name": "Sapphire WipeStar",
+   "description": "WipeStar: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_wipestripes": {
+   "name": "Sapphire WipeStripes",
+   "description": "WipeStripes: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_wipetiles": {
+   "name": "Sapphire WipeTiles",
+   "description": "WipeTiles: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_wipeweave": {
+   "name": "Sapphire WipeWeave",
+   "description": "WipeWeave: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_wipewedge": {
+   "name": "Sapphire WipeWedge",
+   "description": "WipeWedge: Una transizione in stile Sapphire rispetto allo strato sottostante, con cinque pattern di tendina, radiale e rumore.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "sapphire_zapfrom": {
+   "name": "Sapphire ZapFrom",
+   "description": "ZapFrom: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_zapto": {
+   "name": "Sapphire ZapTo",
+   "description": "ZapTo: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_zcomp": {
+   "name": "Sapphire ZComp",
+   "description": "ZComp: Un danno in stile Zaffiro con grana, graffi, linee di scansione, blocchi e stili di polvere.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_zconvolve": {
+   "name": "Sapphire ZConvolve",
+   "description": "ZConvolve: Una sfocatura sensibile ai bordi in stile Sapphire con controllo di raggio, direzione e soglia.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "sapphire_zdefocus": {
+   "name": "Sapphire ZDefocus",
+   "description": "ZDefocus: Una sfocatura sensibile ai bordi in stile Sapphire con controllo di raggio, direzione e soglia.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "sapphire_zebrafy": {
+   "name": "Sapphire Zebrafy",
+   "description": "Zebrafy: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_zebrafycolor": {
+   "name": "Sapphire ZebrafyColor",
+   "description": "ZebrafyColor: Una regolazione del colore in stile Sapphire con tonalità, saturazione, luminosità e cinque stili tonali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_zfogexponential": {
+   "name": "Sapphire ZFogExponential",
+   "description": "ZFogExponential: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_zfoglinear": {
+   "name": "Sapphire ZFogLinear",
+   "description": "ZFogLinear: Una texture procedurale in stile Sapphire con scala, velocità, copertura e sei stili di rumore e pattern.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "sapphire_zglow": {
+   "name": "Sapphire ZGlow",
+   "description": "ZGlow: Un passaggio di luce in stile Zaffiro con soglia, raggio, colore e diversi stili di anello, rumore e arcobaleno.",
+   "params": {
+    "color": {
+     "label": "Colore"
+    },
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "amount": {
+     "label": "Importo"
     }
    }
   }

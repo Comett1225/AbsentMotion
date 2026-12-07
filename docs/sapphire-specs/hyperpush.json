@@ -1,0 +1,292 @@
+{
+  "name": "HyperPush",
+  "url": "https://borisfx.com/documentation/sapphire/ae/hyperpush/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": ["Dissolve Off to Bg", "Dissolve On from Bg"],
+      "description": "Selects the direction of the transition."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": ["Yes", "No"],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If off, the transition is performed manually by animating Dissolve Percent."
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Transition ratio between the Foreground and Background inputs; normally animated from 0 to 1. Only used when Auto Trans is disabled."
+    },
+    {
+      "name": "Slow In",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "If positive, causes the transition to start more gradually."
+    },
+    {
+      "name": "Slow Out",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "If positive, causes the transition to end more gradually."
+    },
+    {
+      "name": "Dissolve Speed",
+      "type": "float",
+      "default": 5,
+      "range": "1 or greater",
+      "description": "The speed of the dissolve between the foreground and background."
+    },
+    {
+      "name": "Z Dist From",
+      "type": "float",
+      "default": 0.001,
+      "range": "0.001 or greater",
+      "description": "Scales the 'distance' of the foreground. Values greater than 1.0 move it farther away and make it smaller; values less than 1.0 move it closer and enlarge it."
+    },
+    {
+      "name": "Center XY From",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "The center of the fish-eye warping function, in screen coordinates relative to the center of the foreground."
+    },
+    {
+      "name": "Rotate From",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Rotates the foreground about the center location by this many degrees. The angle ramps up to this value as the transition proceeds."
+    },
+    {
+      "name": "Wrap From",
+      "type": "popup",
+      "default": ["Reflect", "Reflect"],
+      "modes": ["No", "Tile", "Reflect"],
+      "description": "X & Y popup menus that determine how pixels outside the borders of the foreground image are accessed: No gives black, Tile repeats the image, Reflect repeats a mirrored copy."
+    },
+    {
+      "name": "Z Dist To",
+      "type": "float",
+      "default": 5,
+      "range": "0.001 or greater",
+      "description": "Scales the 'distance' of the background. Values greater than 1.0 move it farther away and make it smaller; values less than 1.0 move it closer and enlarge it."
+    },
+    {
+      "name": "Center XY To",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "The center of the fish-eye warping function, in screen coordinates relative to the center of the background."
+    },
+    {
+      "name": "Rotate To",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Rotates the background about the center location by this many degrees. The angle ramps up to this value as the transition proceeds."
+    },
+    {
+      "name": "Wrap To",
+      "type": "popup",
+      "default": ["Reflect", "Reflect"],
+      "modes": ["No", "Tile", "Reflect"],
+      "description": "X & Y popup menus that determine how pixels outside the borders of the background image are accessed: No gives black, Tile repeats the image, Reflect repeats a mirrored copy."
+    },
+    {
+      "name": "Motion Blur",
+      "type": "checkbox",
+      "default": true,
+      "description": "Enables motion blur."
+    },
+    {
+      "name": "Blur From Z Dist",
+      "type": "float",
+      "default": 0.7,
+      "range": "0.001 or greater",
+      "description": "The 'distance' of the From transformation. Increase to zoom out, decrease to zoom in."
+    },
+    {
+      "name": "Blur From Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The rotation angle of the From transformation, in degrees, about the center."
+    },
+    {
+      "name": "Blur To Z Dist",
+      "type": "float",
+      "default": 0.9,
+      "range": "0.001 or greater",
+      "description": "The 'distance' of the To transformation. Increase to zoom out, or decrease to zoom in."
+    },
+    {
+      "name": "Blur To Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The rotation angle of the To transformation, in degrees, about the center. If the From and To Rotate angles are very different, the interpolation between them becomes less accurate."
+    },
+    {
+      "name": "Camera Shake",
+      "type": "checkbox",
+      "default": false,
+      "description": "Enables camera shake."
+    },
+    {
+      "name": "Amplitude",
+      "type": "float",
+      "default": 2,
+      "range": "0 or greater",
+      "description": "Scales the amplitude of the shaking motion."
+    },
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 2,
+      "range": "0 or greater",
+      "description": "Increase for faster shaking, decrease for slower shaking."
+    },
+    {
+      "name": "Glow Brights",
+      "type": "checkbox",
+      "default": true,
+      "description": "Enables glow brights."
+    },
+    {
+      "name": "Glow Brightness",
+      "type": "float",
+      "default": 3,
+      "range": "0 or greater",
+      "description": "Overall maximum brightness of the glow."
+    },
+    {
+      "name": "Glow Threshold",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 or greater",
+      "description": "Parts of the source clip brighter than this value get glowed; 0.9 glows only the brightest spots, 0 glows every non-black area."
+    },
+    {
+      "name": "Glow Width",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "The width of the glow."
+    },
+    {
+      "name": "Width X",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the horizontal glow width. Set to 0 for vertical only."
+    },
+    {
+      "name": "Width Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the vertical glow width. Set to 0 for horizontal only."
+    },
+    {
+      "name": "Glow Darks",
+      "type": "checkbox",
+      "default": false,
+      "description": "Enables glow darks."
+    },
+    {
+      "name": "Darkness",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater",
+      "description": "The magnitude of the dark glows."
+    },
+    {
+      "name": "Dark Threshold",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater",
+      "description": "Parts of the source clip brighter than this value get glowed; 0.9 glows only the brightest spots, 0 glows every non-black area."
+    },
+    {
+      "name": "Dark Width",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Scales the dark glow distance. A zero glow width still affects dark areas; set Darkness to zero to pass the Source through unchanged."
+    },
+    {
+      "name": "Dark Width X",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the horizontal dark width. Set to 0 for vertical only."
+    },
+    {
+      "name": "Dark Width Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the vertical dark width. Set to 0 for horizontal only."
+    },
+    {
+      "name": "Warp Chroma",
+      "type": "checkbox",
+      "default": true,
+      "description": "Enables warp chroma."
+    },
+    {
+      "name": "Warp Amount",
+      "type": "float",
+      "default": 0.6,
+      "range": "0 or greater",
+      "description": "Adjusts the overall amount of chroma warping of the result. The warping ramps up to this value as the transition proceeds; zero leaves the image chroma unchanged."
+    },
+    {
+      "name": "Steps",
+      "type": "integer",
+      "default": 10,
+      "range": "3 to 100",
+      "description": "The number of color samples along the chroma warp spectrum. More steps give a smoother result but require more processing time."
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the result."
+    },
+    {
+      "name": "Distortion Amount",
+      "type": "float",
+      "default": -1,
+      "range": "any",
+      "description": "The amplitude of the fish-eye warping."
+    },
+    {
+      "name": "Distort RGB Amount",
+      "type": "float",
+      "default": 0.2,
+      "range": "any",
+      "description": "Scales the magnitude of the lens distortion for all channels. Make negative to invert the direction of the distortions."
+    }
+  ],
+  "algorithm": "A stylistic push transition: the Foreground is fisheye-warpscaled toward the camera before cross-dissolving to the Background. Per-input zoom (Z Dist), fisheye center (Center XY) and rotation (Rotate) are interpolated from the From values to the To values as the transition advances, with Wrap controlling out-of-bounds pixels. Dissolve Percent (or Auto Trans timing, eased by Slow In/Slow Out and Dissolve Speed) controls the cross-dissolve ratio. Optional motion blur re-samples the moving image using the Blur From/To Z Dist and Rotate transforms; Camera Shake adds amplitude/frequency-driven shake; Glow Brights and Glow Darks add thresholded bright and dark glows with independent X/Y widths; Warp Chroma shifts chroma along a spectrum sampled with Steps colors by Warp Amount; Brightness, Distortion Amount and Distort RGB Amount scale the final luminance, fisheye and per-channel lens distortion."
+}

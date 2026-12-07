@@ -1,0 +1,199 @@
+{
+  "name": "EdgeAwareBlur",
+  "url": "https://borisfx.com/documentation/sapphire/ae/edgeawareblur/",
+  "params": [
+    {
+      "name": "Mocha Project",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using. This can be used to soften the edges or quantization artifacts of the mask, and smooth out the time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "boolean",
+      "default": false,
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "vec2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "enum",
+      "default": "Fast",
+      "modes": [
+        { "name": "Fast", "description": "Dilate Mocha in Fast mode for quick adjustments." },
+        { "name": "High", "description": "Dilate Mocha in High quality mode for a better looking mask shape." }
+      ],
+      "description": "Selects whether Dilate Mocha adjusts quickly in default Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "boolean",
+      "default": false,
+      "description": "Ignore the Mocha Mask and apply the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "boolean",
+      "default": false,
+      "description": "Bypass the effect and show the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "enum",
+      "default": "Union",
+      "modes": [
+        { "name": "Union", "description": "Uses the area covered by both masks together." },
+        { "name": "Intersect", "description": "Uses the area that overlaps between the two masks." },
+        { "name": "Mocha Only", "description": "Ignore the Input Mask and only use the Mocha Mask." }
+      ],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied to the effect."
+    },
+    {
+      "name": "Blur Amount",
+      "type": "float",
+      "default": 0.4,
+      "range": "0 or greater",
+      "description": "Scales the width of the blur. This parameter can be adjusted using the Blur Amount Widget."
+    },
+    {
+      "name": "Blur Rel",
+      "type": "vec2",
+      "default": [1, 1],
+      "range": "0 or greater",
+      "description": "The relative horizontal and vertical blur widths. Set Blur Rel X to 0 for a vertical-only blur, or set Blur Rel Y to 0 for a horizontal-only blur. This parameter can be adjusted using the Blur Amount Widget.",
+      "components": ["Blur Rel X", "Blur Rel Y"]
+    },
+    {
+      "name": "Edge Threshold",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 or greater",
+      "description": "Color regions separated by an edge larger than this value will not blur into each other."
+    },
+    {
+      "name": "Edge Smooth",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blur the Edge Source by this amount before calculating edge strength."
+    },
+    {
+      "name": "Use Alpha Edges",
+      "type": "boolean",
+      "default": false,
+      "description": "Include the alpha channel when calculating edge strength."
+    },
+    {
+      "name": "Blur Type",
+      "type": "enum",
+      "default": "Sharp Edges",
+      "modes": [
+        { "name": "Sharp Edges", "description": "Reinforces strong edges, producing a watercolor- or cartoon-like effect." },
+        { "name": "Soft Edges", "description": "Doesn't emphasize edges, producing a more natural blur effect." },
+        { "name": "Softer Edges", "description": "Blurs pixels near edges a little, producing a soft-focus-like effect." }
+      ],
+      "description": "Determines the style of blur effect."
+    },
+    {
+      "name": "Filter",
+      "type": "enum",
+      "default": "Gauss",
+      "modes": [
+        { "name": "Box", "description": "Uses a rectangular shaped filter." },
+        { "name": "Triangle", "description": "Smoother, uses a pyramid shaped filter." },
+        { "name": "Gauss", "description": "Smoothest, uses a gaussian shaped filter." },
+        { "name": "Smooth", "description": "Repeatedly applies gaussian filter to eliminate artifacts from edges." }
+      ],
+      "description": "The type of convolution filter to blur with."
+    },
+    {
+      "name": "Subpixel",
+      "type": "boolean",
+      "default": true,
+      "description": "Enables blurring by subpixel amounts. Use this for smoother animation of the Blur Amount or Blur Rel parameters. Only affects the Sharp Edges blur type."
+    },
+    {
+      "name": "Invert Matte",
+      "type": "boolean",
+      "default": false,
+      "description": "If on, inverts the Matte input so the effect is applied to areas where the Matte is black instead of white. This has no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Matte Use",
+      "type": "enum",
+      "default": "Luma",
+      "modes": [
+        { "name": "Luma", "description": "The luminance of the RGB channels is used." },
+        { "name": "Alpha", "description": "Only the Alpha channel is used." }
+      ],
+      "description": "Determines how the Matte input channels are used to make a monochrome matte."
+    },
+    {
+      "name": "Opacity",
+      "type": "enum",
+      "default": "Normal",
+      "modes": [
+        { "name": "All Opaque", "description": "Use this option to render slightly faster when the input image is fully opaque with no transparency (alpha=1)." },
+        { "name": "Normal", "description": "Process opacity normally." },
+        { "name": "As Premult", "description": "Process as if the image is already in premultiplied form (colors have been scaled by opacity). Renders slightly faster than Normal, but results are in premultiplied form which is sometimes less correct." }
+      ],
+      "description": "Determines the method used for dealing with opacity/transparency."
+    },
+    {
+      "name": "Show Blur Amount",
+      "type": "boolean",
+      "default": true,
+      "description": "Turns on or off the screen user interface for adjusting the blur amount parameters. Only appears in AE and Premiere, where on-screen widgets are supported."
+    }
+  ],
+  "algorithm": "Edge-aware / anisotropic blur. Edge strength is computed from the Edge_Source (defaults to Source, optionally including alpha via Use Alpha Edges), after first smoothing that image with Edge Smooth. Blur weights are modulated by the local edge gradient: pixels whose edge magnitude exceeds Edge Threshold are treated as boundaries, so similar-colored regions blur within themselves but do not bleed across strong edges. 'Sharp Edges' reinforces the strong edges (giving a watercolor/cartoon look), 'Soft Edges' applies a plain edge-limited blur, and 'Softer Edges' additionally blurs pixels near edges. The blur is a separable convolution whose kernel is chosen by Filter (box / triangle / gaussian / iterated gaussian), with radii scaled by Blur Amount and Blur Rel. When Subpixel is on, the sharp-edge path supports fractional kernel radii for smooth animation. Matte and Mocha inputs restrict the effect to bright mask regions."
+}

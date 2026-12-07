@@ -1,0 +1,143 @@
+{
+  "name": "StripSlideTransition",
+  "url": "https://borisfx.com/documentation/sapphire/ae/stripslidetransition/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Wipe Off to Bg",
+      "modes": ["Wipe Off to Bg", "Wipe On from Bg"],
+      "description": "Selects the direction of the transition: Wipe Off to Bg transitions from the current layer to the Background; Wipe On from Bg transitions from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": ["Yes", "No"],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If this is off, the transition is performed manually by animating the Strip Percent parameter."
+    },
+    {
+      "name": "Amount",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Auto Trans must be disabled for this parameter to be used. It determines the transition ratio between the From and To inputs, and would normally be animated from 0 to 100 to perform a complete transition. The curve controlling this parameter can be adjusted for more detailed control over the timing of the wipe."
+    },
+    {
+      "name": "Style",
+      "type": "popup",
+      "default": "Slide Off",
+      "modes": ["Slide Off", "Slide On", "Side by Side"],
+      "description": "Controls which clip the slide is applied to: Slide Off has the outgoing clip slide off to reveal the incoming clip; Slide On has the incoming clip slide on over the outgoing clip; Side by Side has the outgoing clip slide off while the incoming clip slides on next to it."
+    },
+    {
+      "name": "Motion Blur",
+      "type": "float",
+      "default": 0.3,
+      "range": "0 or greater",
+      "description": "Scales the amount of motion blur to use."
+    },
+    {
+      "name": "Strip Size",
+      "type": "float",
+      "default": 0.1,
+      "range": "0.01 or greater",
+      "description": "The width of the strips. This parameter can affect the timing of the strips, so animating it is not recommended."
+    },
+    {
+      "name": "Randomize Size",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Makes some strips larger and some smaller, at random."
+    },
+    {
+      "name": "Strip Angle",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Controls the angle along which the strips are divided, and also the direction in which they slide. This parameter can affect the timing of the strips, so animating it is not recommended."
+    },
+    {
+      "name": "Strip Shift",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Adjusts the position of the strip boundaries. This parameter can affect the timing of the strips, so animating it is not recommended."
+    },
+    {
+      "name": "Speed",
+      "type": "float",
+      "default": 10,
+      "range": "1 or greater",
+      "description": "The speed at which each strip moves. As speed increases, the delay between strips becomes larger. If the speed is low, many strips will be in motion at the same time, creating a wave or ripple effect. This parameter affects the timing of the strips, so animating it is not recommended."
+    },
+    {
+      "name": "Slow Start",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the acceleration of each strip as it moves. If set to zero, the strip will start moving at full speed. With larger values, the strip will start moving more slowly and accelerate up to its full speed, resulting in smoother motion."
+    },
+    {
+      "name": "Order",
+      "type": "popup",
+      "default": "Top Down",
+      "modes": ["Top Down", "Bottom Up", "Random", "Center Out", "Edges In"],
+      "description": "Controls the order in which the strips slide off screen: Top Down from top to bottom; Bottom Up from bottom to top; Random in random order; Center Out outward from the center, alternating strips above and below the center; Edges In inward from the edges, alternating strips above and below the center."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.123,
+      "range": "0 or greater",
+      "description": "Initializes the random number generator for random strip sizes and order. The actual seed value is not significant, but different seeds give different results and the same value should give a repeatable result."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency: All Opaque renders slightly faster when the input image is fully opaque (alpha=1); Normal processes opacity normally; As Premult processes as if the image is already premultiplied (colors scaled by opacity), which also renders slightly faster but the results are also premultiplied and sometimes less correct."
+    },
+    {
+      "name": "Crop Top",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Selects the top edge of a rectangular subsection of the input image to be processed. Exposed borders are transparent when no wrap mode fills them."
+    },
+    {
+      "name": "Crop Bottom",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Selects the bottom edge of a rectangular subsection of the input image to be processed. Exposed borders are transparent when no wrap mode fills them."
+    },
+    {
+      "name": "Crop Left",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Selects the left edge of a rectangular subsection of the input image to be processed. Exposed borders are transparent when no wrap mode fills them."
+    },
+    {
+      "name": "Crop Right",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Selects the right edge of a rectangular subsection of the input image to be processed. Exposed borders are transparent when no wrap mode fills them."
+    }
+  ],
+  "algorithm": "Transitions between the outgoing and incoming clips by cutting them into parallel strips and sliding the strips off one at a time, revealing the other clip. Transition Dir determines which input is outgoing (current layer to Background, or the reverse), and Amount drives the transition from 0 to 1. Style selects the composite behavior: Slide Off slides the outgoing strips away to reveal the incoming clip; Slide On slides the incoming strips over the outgoing clip; Side by Side slides the outgoing strips off while the incoming strips slide in alongside. Strip Size, Strip Angle, and Strip Shift define the strip layout; Randomize Size varies strip widths using Seed. Order sets the sequence in which strips leave (Top Down, Bottom Up, Random, Center Out, Edges In), Speed sets the stagger or overlap between strips, and Slow Start adds acceleration so each strip eases into motion. Motion Blur scales blur along the strip motion, and Opacity chooses opaque fast-path, normal, or premultiplied alpha handling. With Auto Trans enabled the progress is driven automatically across the layer's first and last frames; otherwise Amount is animated manually."
+}

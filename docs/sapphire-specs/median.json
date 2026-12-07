@@ -1,0 +1,218 @@
+{
+  "name": "Median",
+  "url": "https://borisfx.com/documentation/sapphire/ae/median/",
+  "params": [
+    {
+      "name": "Mode",
+      "type": "popup",
+      "default": "Median",
+      "modes": [
+        "Median",
+        "MedianChannels"
+      ],
+      "description": "Selects whether to apply the same median filter to all channels, or a separate median filter per channel. Median applies the same filter to each channel; MedianChannels applies different median sizes to the r, g, and b channels."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using. This can soften the edges or quantization artifacts of the mask, and smooth out time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "float (X & Y)",
+      "default": "[0 0]",
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": [
+        "Fast",
+        "High"
+      ],
+      "description": "Selects whether Dilate Mocha adjusts quickly in default Fast mode or looks better in High quality mode. Fast dilates for quick adjustments; High produces a better looking mask shape."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Ignore the Mocha Mask and apply the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Bypass the effect and show the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": [
+        "Union",
+        "Intersect",
+        "Mocha Only"
+      ],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied to the effect. Union uses the area covered by both masks together; Intersect uses the area that overlaps between the two masks; Mocha Only ignores the Input Mask and only uses the Mocha Mask."
+    },
+    {
+      "name": "Size",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 to 40",
+      "description": "Size of the median filter."
+    },
+    {
+      "name": "Subpixel",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Enables subpixel-width filtering. Use this for smoother animation of the Size parameter."
+    },
+    {
+      "name": "Size Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 to 5",
+      "description": "The relative horizontal size of the filter."
+    },
+    {
+      "name": "Size Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 to 5",
+      "description": "The relative vertical size of the filter."
+    },
+    {
+      "name": "Red Rel Size X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the filter in the red channel."
+    },
+    {
+      "name": "Red Rel Size Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the filter in the red channel."
+    },
+    {
+      "name": "Green Rel Size X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the filter in the green channel."
+    },
+    {
+      "name": "Green Rel Size Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the filter in the green channel."
+    },
+    {
+      "name": "Blue Rel Size X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the filter in the blue channel."
+    },
+    {
+      "name": "Blue Rel Size Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the filter in the blue channel."
+    },
+    {
+      "name": "Alpha Rel Size X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the filter in the alpha channel."
+    },
+    {
+      "name": "Alpha Rel Size Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the filter in the alpha channel."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": [
+        "Luma",
+        "Alpha"
+      ],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask. Luma uses the luminance of the RGB channels; Alpha uses only the Alpha channel."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input by this amount before using. This can provide a smoother transition between the matted and unmatted areas. It has no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If on, inverts the Matte input so the effect is applied to areas where the Matte is black instead of white. This has no effect unless the Matte input is provided."
+    }
+  ],
+  "algorithm": "Replaces each pixel with the median (rank) value of a rectangular neighborhood whose dimensions are Size times Size Rel X horizontally and Size times Size Rel Y vertically, scaled relative to the frame. Unlike a linear blur, the median is an order statistic, so isolated bright or dark spots and salt-and-pepper noise are removed while edges are largely retained. Subpixel enables fractional-width filtering so animating Size changes smoothly instead of jumping between integer window sizes. In Median mode one filter size is applied identically to every channel; in MedianChannels the per-channel Red/Green/Blue/Alpha Rel Size X and Y multipliers give each channel its own filter size, which can suppress chroma noise but introduces color fringes. The Mocha mask (Blur, Opacity, Invert, Resize, Resize Rel X/Y, Shift, Dilate, Dilation Quality) is combined with the input Mask according to Combine Masks (Union, Intersect, Mocha Only); the resulting matte interpolates between the filtered result in white areas and the original Source in black areas, with Mask Use choosing luma or alpha and Blur Mask / Invert Mask shaping the matte."
+}

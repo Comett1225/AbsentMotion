@@ -1,0 +1,39 @@
+{
+  "name": "FlickerMchMatteColor",
+  "url": "https://borisfx.com/documentation/sapphire/ae/flickermchmattecolor/",
+  "params": [
+    {
+      "name": "Match Color",
+      "type": "color",
+      "default": [0.5, 0.5, 0.5],
+      "description": "The average Match color in the Matte for which the Source input is unchanged."
+    },
+    {
+      "name": "Set Match Color",
+      "type": "button",
+      "default": null,
+      "description": "Momentary button. Sets Match Color to the average Match clip color within the Matte at the current frame, making the output equal the Source at that frame. Retains no value and turns back off immediately."
+    },
+    {
+      "name": "Matte Use",
+      "type": "popup",
+      "default": "Alpha",
+      "modes": ["Luma", "Alpha"],
+      "description": "How the Matte input channels form the monochrome matte: Luma uses the luminance of RGB; Alpha uses only the alpha channel."
+    },
+    {
+      "name": "Invert Matte",
+      "type": "checkbox",
+      "default": false,
+      "description": "Inverts the Matte input so the effect applies where the matte is black instead of white. No effect unless a Matte input is provided."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Method for dealing with opacity/transparency. All Opaque renders slightly faster for fully opaque input; As Premult processes as if the image is already premultiplied and outputs premultiplied results."
+    }
+  ],
+  "algorithm": "Color flicker matching inside a matte. Average the Match clip's RGB over the matte region (Matte input; if absent, the Match alpha; Luma or Alpha per Matte Use, optionally inverted), then divide the reference Match Color by that average to obtain a per-channel gain. Multiply the Source RGB by the gain, so the reference frame is unchanged and other frames are scaled per channel to reproduce the Match clip's color fluctuations only within the matte. Alpha is handled per the Opacity mode. In the Sapphire Time effects submenu."
+}

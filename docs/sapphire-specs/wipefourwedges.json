@@ -1,0 +1,231 @@
+{
+  "name": "WipeFourWedges",
+  "url": "https://borisfx.com/documentation/sapphire/ae/wipefourwedges/",
+  "params": [
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Wipe Off to Bg",
+      "modes": [
+        "Wipe Off to Bg",
+        "Wipe On from Bg"
+      ],
+      "description": "Selects the direction of the transition: from the current layer to the Background, or from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, the transition is performed automatically between the first and last frames of the layer. If off, the transition is performed manually by animating Wipe Percent."
+    },
+    {
+      "name": "Wipe Percent",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "Transition ratio between the From and To inputs, normally animated from 0 to 100 to perform a complete transition. Auto Trans must be disabled for this parameter to be used. Its curve can be adjusted for detailed timing control."
+    },
+    {
+      "name": "Wipe Direction",
+      "type": "popup",
+      "default": "Wedge In",
+      "modes": [
+        "Wedge In",
+        "Wedge Out"
+      ],
+      "description": "Selects the direction of motion of the wedges: Wedge In has the wedges contain the first image and shrink inwards; Wedge Out has them contain the second image and grow outwards."
+    },
+    {
+      "name": "Edge Softness",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The width of the transition edges. Larger values cause softer, less visible edges in the wipe pattern."
+    },
+    {
+      "name": "Angle",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The rotation angle of the wedge pattern in degrees."
+    },
+    {
+      "name": "Aspect Scale",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0.01,
+        "max": null
+      },
+      "description": "Scales the aspect ratio of the wedge pattern. Increase to stretch the shapes in the horizontal direction."
+    },
+    {
+      "name": "Border Width",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "If positive, a colored border is drawn at the wipe transition edges, using the border color, opacity, softness and shift parameters below."
+    },
+    {
+      "name": "Border Color",
+      "type": "color",
+      "default": [
+        0.75,
+        0,
+        0
+      ],
+      "description": "The color of the border. Has no effect unless Border Width is positive."
+    },
+    {
+      "name": "Border Opacity",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "The opacity of the border. Decrease to make the border transparent and let the image under it show through. Has no effect unless Border Width is positive."
+    },
+    {
+      "name": "Border Softness",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The softness of the border edges. Has no effect unless Border Width is positive."
+    },
+    {
+      "name": "Border Shift",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Shifts the border ahead of or behind the transition edge. Has no effect unless Border Width is positive."
+    },
+    {
+      "name": "Border Glow",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Adds a glow along the border of the wipe. The value determines the brightness of the glow."
+    },
+    {
+      "name": "Glow Width",
+      "type": "float",
+      "default": 0.1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The width of the glowing border."
+    },
+    {
+      "name": "Width Red",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Scales the red glow width. If the red, green and blue widths are all equal the glow matches Glow Color; otherwise it has a fringe of varying color."
+    },
+    {
+      "name": "Width Green",
+      "type": "float",
+      "default": 1.2,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Scales the green glow width."
+    },
+    {
+      "name": "Width Blue",
+      "type": "float",
+      "default": 1.4,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Scales the blue glow width."
+    },
+    {
+      "name": "Glow Color",
+      "type": "color",
+      "default": [
+        1,
+        1,
+        1
+      ],
+      "description": "The color of the glowing border."
+    },
+    {
+      "name": "Noise Amp",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The amount of noise to add to the glowing border."
+    },
+    {
+      "name": "Noise Freq",
+      "type": "float",
+      "default": 16,
+      "range": {
+        "min": 0.1,
+        "max": 20
+      },
+      "description": "The spatial frequency of the noise."
+    },
+    {
+      "name": "Noise Speed",
+      "type": "float",
+      "default": 2,
+      "range": "any",
+      "description": "The speed with which the noise changes or boils over time."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Method for dealing with opacity/transparency: All Opaque renders slightly faster when the input is fully opaque; Normal processes opacity normally; As Premult treats the image as premultiplied (faster, sometimes less correct)."
+    },
+    {
+      "name": "Show Angle",
+      "type": "checkbox",
+      "default": false,
+      "description": "Turns the on-screen widget for adjusting Angle on or off (AE and Premiere only)."
+    },
+    {
+      "name": "Show Glow Width",
+      "type": "checkbox",
+      "default": false,
+      "description": "Turns the on-screen widget for adjusting Glow Width on or off (AE and Premiere only)."
+    }
+  ],
+  "algorithm": "Builds a wipe mask from four wedge sectors arranged around the image center so that as they open they merge into an 'X' shape. The pattern is evaluated in polar coordinates: Angle rotates the whole pattern, Aspect Scale stretches the sampling space horizontally (values above 1 widen the shapes), and the sector boundaries define the wedge edges. Wipe Percent thresholds this pattern, so animating it makes the wedges sweep outward or inward across the frame, and Edge Softness widens the threshold into a smooth ramp for anti-aliased edges. Wipe Direction selects whether the wedges contain the Foreground (first image, shrinking inwards) or the Background (second image, growing outwards), while Transition Dir sets which input is From vs To. Along the moving boundary an optional Border of Border Color is drawn with Border Opacity, softened by Border Softness and displaced along the edge normal by Border Shift; Border Glow adds a glow of Glow Width with per-channel widths (Width Red/Green/Blue) that tint its fringe, colored by Glow Color, and Noise Amp/Freq/Speed add animated spatial noise. The mask then blends Foreground with Background (Background defaults to none/transparent) according to the selected Opacity mode."
+}

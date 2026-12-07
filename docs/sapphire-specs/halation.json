@@ -1,0 +1,161 @@
+{
+  "name": "Halation",
+  "url": "https://borisfx.com/documentation/sapphire/ae/halation/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "button",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "slider",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using, softening edges or quantization artifacts and smoothing time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask; lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Inverts the black and white of the Mocha Mask before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask; 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "slider",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Fast adjusts quickly; High gives a better looking mask shape."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": false,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Halo Strength",
+      "type": "slider",
+      "default": 3,
+      "range": "0 or greater",
+      "description": "Brightness of the halation."
+    },
+    {
+      "name": "Halo Width",
+      "type": "slider",
+      "default": 0.24,
+      "range": "0 or greater",
+      "description": "Scales the halation distance."
+    },
+    {
+      "name": "Halo Color Spread",
+      "type": "slider",
+      "default": 2,
+      "range": "0 or greater",
+      "description": "Adjusts the color of the halation, from red for low values, through orange to yellow for high values."
+    },
+    {
+      "name": "Threshold",
+      "type": "slider",
+      "default": 1.7,
+      "range": "0 or greater",
+      "description": "Areas of the source clip that are brighter than this threshold are halated."
+    },
+    {
+      "name": "Inside Softness",
+      "type": "slider",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Smooths the brightened inner edge of the bright areas of the source clip."
+    },
+    {
+      "name": "Edge Band Width",
+      "type": "slider",
+      "default": 0.006,
+      "range": "0 or greater",
+      "description": "Increase for thicker and smoother edges."
+    },
+    {
+      "name": "Edge Band Falloff",
+      "type": "slider",
+      "default": 0.06,
+      "range": "0 or greater",
+      "description": "Increase to dim the brightness of the edges."
+    },
+    {
+      "name": "Show",
+      "type": "popup",
+      "default": "Result",
+      "modes": ["Result", "Threshold", "Edges"],
+      "description": "Selects the output: the final halation result, the thresholded image used to generate the halation, or the edge image before halation is applied."
+    },
+    {
+      "name": "Combine",
+      "type": "popup",
+      "default": "Screen",
+      "modes": ["Screen", "Add", "Halation Only"],
+      "description": "Determines how the halation image is combined with the source image."
+    }
+  ],
+  "algorithm": "Thresholds the source at the Threshold level to isolate bright areas, smooths the brightened inner edge with Inside Softness, and builds an edge band whose thickness is Edge Band Width and whose brightness falls off with Edge Band Falloff. This band is spread outward by Halo Width to simulate light bleeding through the film base, colored from red through orange to yellow by Halo Color Spread, and scaled by Halo Strength. The halation is then combined with the source by Screen, by Add, or output alone. Effect color is most predictable in a linear color space."
+}

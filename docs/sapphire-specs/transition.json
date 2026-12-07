@@ -1,0 +1,14 @@
+{
+  "name": "Transition",
+  "url": "https://borisfx.com/documentation/sapphire/ae/transition/",
+  "params": [
+    { "group": "Preset", "name": "Load Preset", "type": "push-button", "default": null, "description": "Brings up the Preset Browser to browse all available presets for this effect, including presets from any transition." },
+    { "group": "Preset", "name": "Save Preset", "type": "push-button", "default": null, "description": "Brings up the Preset Save dialog to save a preset for this effect." },
+    { "group": "Builder", "name": "Edit Effect", "type": "push-button", "default": null, "description": "Brings up the Effect Builder to modify this effect." }
+  ],
+  "inputs": [
+    { "name": "Foreground", "default": "The current layer", "description": "The current layer. Starts the transition with this clip." },
+    { "name": "Background", "default": "None", "description": "Ends the transition with this clip." }
+  ],
+  "algorithm": "S_Transition is a Transition Builder container rather than a fixed image operator. It lets you combine multiple Sapphire effects into a custom transition and can load presets from any transition. Rendering evaluates the user-assembled transition graph between the two inputs: the Foreground clip (the current layer) is the starting image and the Background clip is the ending image, so the built effect animates from Foreground to Background over the effect duration. The builder UI itself (Load Preset, Save Preset, Edit Effect) is an editor on top of the standard Sapphire plugin chrome; the effect exposes no fixed numeric parameters of its own because all controls come from the effects placed inside the builder. With no effects added there is no built transition; the documented inputs and builder buttons are the complete parameter surface."
+}

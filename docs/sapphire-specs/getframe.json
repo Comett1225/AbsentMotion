@@ -1,0 +1,28 @@
+{
+  "name": "GetFrame",
+  "url": "https://borisfx.com/documentation/sapphire/ae/getframe/",
+  "params": [
+    { "name": "Load Preset", "type": "button", "default": null, "range": null, "description": "Opens the Preset Browser (UI only, no render effect)." },
+    { "name": "Save Preset", "type": "button", "default": null, "range": null, "description": "Opens the Preset Save dialog (UI only, no render effect)." },
+    { "name": "Mocha Project", "type": "integer", "default": 0, "range": "0 or greater", "description": "Opens the Mocha window for tracking footage and generating masks." },
+    { "name": "Blur Mocha", "type": "float", "default": 0, "range": "0 or greater", "description": "Blurs the Mocha Mask by this amount before use; softens edges and quantization artifacts and smooths out time displacements." },
+    { "name": "Mocha Opacity", "type": "float", "default": 1, "range": "0 to 1", "description": "Strength of the Mocha mask; lower values reduce the intensity of the effect." },
+    { "name": "Invert Mocha", "type": "bool", "default": false, "range": null, "description": "Inverts the black and white of the Mocha Mask before applying the effect." },
+    { "name": "Resize Mocha", "type": "float", "default": 1, "range": "0 to 2", "description": "Scales the Mocha Mask; 1.0 is original size." },
+    { "name": "Resize Rel X", "type": "float", "default": 1, "range": "0 to 2", "description": "Relative horizontal size of the Mocha Mask." },
+    { "name": "Resize Rel Y", "type": "float", "default": 1, "range": "0 to 2", "description": "Relative vertical size of the Mocha Mask." },
+    { "name": "Shift Mocha", "type": "vec2", "default": [0, 0], "range": "any", "description": "Offsets the position of the Mocha Mask." },
+    { "name": "Dilate Mocha", "type": "float", "default": 0, "range": "-100 to 100", "description": "Dilates or erodes the Mocha Mask by this pixel amount." },
+    { "name": "Dilation Quality", "type": "enum", "default": "Fast", "modes": ["Fast", "High"], "description": "Quality of Dilate Mocha: Fast for quick adjustments, High for a better mask shape." },
+    { "name": "Bypass Mocha", "type": "bool", "default": false, "range": null, "description": "Ignores the Mocha Mask and applies the effect to the entire source." },
+    { "name": "Show Mocha Only", "type": "bool", "default": false, "range": null, "description": "Bypasses the effect and shows the Mocha Mask itself." },
+    { "name": "Combine Masks", "type": "enum", "default": "Union", "modes": ["Union", "Intersect", "Mocha Only"], "description": "How to combine Mocha Mask and Input Mask when both are supplied." },
+    { "name": "Get Frame", "type": "float", "default": 0, "range": "0 or greater", "description": "Frame number of the source clip to access; animate it to speed up, slow down or reverse the clip. If left unanimated it outputs a single still frame for the entire clip." },
+    { "name": "Interp Frames", "type": "bool", "default": false, "range": null, "description": "Method for non-integer frame references: off uses the nearest integer frame, on blends the two nearest integer frames for smoother slow motion." },
+    { "name": "Opacity", "type": "enum", "default": "Normal", "modes": ["All Opaque", "Normal", "As Premult"], "description": "Method for handling opacity/transparency: All Opaque is faster for fully opaque input, Normal processes opacity, As Premult treats the image as premultiplied (faster, sometimes less correct)." },
+    { "name": "Mask Use", "type": "enum", "default": "Luma", "modes": ["Luma", "Alpha"], "description": "How the Mask input channels are used to make a monochrome mask: luminance of RGB, or alpha only." },
+    { "name": "Blur Mask", "type": "float", "default": 0.05, "range": "0 or greater", "description": "Blurs the Matte input before use for a smoother transition; no effect unless a Matte is supplied." },
+    { "name": "Invert Mask", "type": "bool", "default": false, "range": null, "description": "Inverts the Matte input so the effect applies where the Matte is black; no effect unless a Matte is supplied." }
+  ],
+  "algorithm": "For each destination (output) frame, samples the source clip at the time given by the animated Get Frame value instead of the current time, implementing arbitrary time remapping. If Get Frame is constant, every output frame shows that same source frame, giving a still frame. Non-integer frame positions are resolved by Interp Frames: when off, the nearest integer frame is used (no interpolation, so motion stutters); when on, the two nearest integer frames are fetched and blended with a weight equal to the fractional part, giving smoother slow motion at the cost of double exposure on moving content. The fetched frames are then merged with the Source using the Mask input (white uses the retimed result, black uses the original), with Mask Use choosing luma or alpha and Blur Mask / Invert Mask shaping the matte, while the Mocha mask can further restrict the region. Opacity selects how alpha is processed (All Opaque, Normal or As Premult)."
+}

@@ -1,0 +1,282 @@
+{
+  "name": "WarpDrops",
+  "url": "https://borisfx.com/documentation/sapphire/ae/warpdrops/",
+  "params": [
+    {
+      "name": "Mocha Project",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using. This can be used to soften the edges or quantization artifacts of the mask, and smooth out the time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in default Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Ignore the Mocha Mask and apply the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": false,
+      "description": "Bypass the effect and show the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied to the effect: Union uses the area covered by both masks together; Intersect uses the area that overlaps between the two masks; Mocha Only ignores the Input Mask and only uses the Mocha Mask."
+    },
+    {
+      "name": "Amplitude",
+      "type": "float",
+      "default": 1,
+      "range": "any",
+      "description": "Scales the amount of warping distortion. Increase for more severe distortion."
+    },
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 8,
+      "range": "0.01 or greater",
+      "description": "The frequency of the waves. Increase for more waves, decrease for fewer. This parameter can be adjusted using the Frequency Widget."
+    },
+    {
+      "name": "Rel Height",
+      "type": "float",
+      "default": 1,
+      "range": "0.01 or greater",
+      "description": "The relative height of the concentric wave pattern."
+    },
+    {
+      "name": "Rotate Rel H",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Rotation in degrees of the wave patterns, about each center. This has no effect if the Rel Height parameter is 1.0. This parameter can be adjusted using the Rotate Rel H Widget."
+    },
+    {
+      "name": "Threshold Cntrs",
+      "type": "float",
+      "default": 0.6,
+      "range": "0 or greater",
+      "description": "Areas brighter than this value are used as centers for the waves. A center is generated from the centroid of each set of connected pixels above this value."
+    },
+    {
+      "name": "Max Centers",
+      "type": "integer",
+      "default": 20,
+      "range": "1 or greater",
+      "description": "The maximum total number of centers to use. This can be used for testing or to avoid overly large numbers of centers."
+    },
+    {
+      "name": "Phase Start",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The phase shift of the waves."
+    },
+    {
+      "name": "Phase Speed",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The speed of the waves. If this is positive the waves automatically travel outwards from the center at this rate."
+    },
+    {
+      "name": "Inner Radius",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The distance from the puddle center where the wave distortion is phased in. No waves are generated inside this radius. This parameter can be adjusted using the Inner Radius Widget."
+    },
+    {
+      "name": "Inner Softness",
+      "type": "float",
+      "default": 0.1,
+      "range": "0.0028 or greater",
+      "description": "The width of the region at the Inner Radius over which the wave distortion is phased in."
+    },
+    {
+      "name": "Outer Radius",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater",
+      "description": "The distance from the puddle center where the wave distortion is phased out. No waves are generated outside this radius. This parameter can be adjusted using the Outer Radius Widget."
+    },
+    {
+      "name": "Outer Softness",
+      "type": "float",
+      "default": 0.5,
+      "range": "0.0056 or greater",
+      "description": "The width of the region at the Outer Radius over which the wave distortion is phased out."
+    },
+    {
+      "name": "Z Dist",
+      "type": "float",
+      "default": 1,
+      "range": "0.001 or greater",
+      "description": "Scales the 'distance' of the image. Values greater than 1.0 move it farther away and make it smaller. Values less than 1.0 move the image closer and enlarge it. Zooming in slightly can sometimes be used to hide edge artifacts."
+    },
+    {
+      "name": "Wrap",
+      "type": "X & Y popup menu",
+      "default": ["Reflect", "Reflect"],
+      "modes": ["No", "Tile", "Reflect"],
+      "description": "Determines the method for accessing outside the borders of the source image: No gives black beyond the borders; Tile repeats a copy of the image; Reflect repeats a mirrored copy, which often makes edges less visible."
+    },
+    {
+      "name": "Filter",
+      "type": "checkbox",
+      "default": true,
+      "description": "If enabled, the image is adaptively filtered when it is resampled. This gives a better quality result when parts of the image are warped smaller."
+    },
+    {
+      "name": "Blur Matte",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input by this amount before using. This can provide a smoother transition between the matted and unmatted areas. It has no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Invert Matte",
+      "type": "checkbox",
+      "default": false,
+      "description": "If on, inverts the Matte input so the effect is applied to areas where the Matte is black instead of white. This has no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Matte Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Matte input channels are used to make a monochrome matte: Luma uses the luminance of the RGB channels; Alpha uses only the Alpha channel."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency: All Opaque renders slightly faster when the input image is fully opaque with no transparency (alpha=1); Normal processes opacity normally; As Premult processes as if the image is already in premultiplied form (colors have been scaled by opacity), rendering slightly faster than Normal but also producing premultiplied results, which is sometimes less correct."
+    },
+    {
+      "name": "Crop Top",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Part of the Crop Input Parameters group: selects a rectangular subsection of the input image to be processed. If Wrap is set to No the exposed borders will be transparent; if Wrap is Tile or Reflect the source image is wrapped on the new cropped borders to fill the frame, helping avoid artifacts due to distorting an image with bad edges."
+    },
+    {
+      "name": "Crop Bottom",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Part of the Crop Input Parameters group; see Crop Top."
+    },
+    {
+      "name": "Crop Left",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Part of the Crop Input Parameters group; see Crop Top."
+    },
+    {
+      "name": "Crop Right",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Part of the Crop Input Parameters group; see Crop Top."
+    },
+    {
+      "name": "Show Frequency",
+      "type": "checkbox",
+      "default": true,
+      "note": "AE/Premiere on-screen widget only",
+      "description": "Turns on or off the screen user interface for adjusting the Frequency parameter."
+    },
+    {
+      "name": "Show Outer Radius",
+      "type": "checkbox",
+      "default": true,
+      "note": "AE/Premiere on-screen widget only; documentation describes it as adjusting Rel Height",
+      "description": "Turns on or off the screen user interface for adjusting the Outer Radius parameter."
+    },
+    {
+      "name": "Show Inner Radius",
+      "type": "checkbox",
+      "default": true,
+      "note": "AE/Premiere on-screen widget only; widget is visible only when Inner Radius is positive",
+      "description": "Turns on or off the screen interface parameter for adjusting the Inner Radius."
+    },
+    {
+      "name": "Show Rotate Rel H",
+      "type": "checkbox",
+      "default": true,
+      "note": "AE/Premiere on-screen widget only",
+      "description": "Turns on or off the screen user interface for adjusting the Rotate Rel H parameter."
+    }
+  ],
+  "algorithm": "Warps the source by multiple patterns of concentric waves emanating from multiple center locations. Connected areas of the Centers input brighter than Threshold Cntrs each become one center, taken at the centroid of the connected region, and the total brightness of the area (brightness times area) scales that pattern's warping magnitude; Max Centers limits how many are used, so complex Centers images make the number and placement of centers sensitive to the threshold. Each center emits concentric waves at Frequency, with Rel Height making the pattern elliptical and Rotate Rel H rotating it about the center (no effect at Rel Height 1). Phase Start offsets the wave phase and Phase Speed animates it, positive values traveling outward over time. The distortion is phased in over Inner Softness around Inner Radius (none inside) and phased out over Outer Softness around Outer Radius (none outside). Amplitude scales overall warp severity, Z Dist zooms the image to hide edge artifacts, and the Matte input scales warp amplitude by its gray values (Blur Matte, Invert Matte, Matte Use), while the Mocha mask is combined with the Input Mask. Distorted sampling outside the image uses Wrap (black, tile, or mirror), Filter enables adaptive resampling, Opacity selects the alpha handling mode, and the Crop parameters restrict processing to a sub-rectangle, wrapping or leaving transparent borders as configured."
+}

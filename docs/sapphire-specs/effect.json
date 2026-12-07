@@ -1,0 +1,25 @@
+{
+  "name": "Effect",
+  "url": "https://borisfx.com/documentation/sapphire/ae/effect/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "push-button",
+      "default": null,
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "push-button",
+      "default": null,
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Edit Effect",
+      "type": "push-button",
+      "default": null,
+      "description": "Brings up the Effect Builder to modify this effect."
+    }
+  ],
+  "algorithm": "S_Effect is the Sapphire Effect Builder container rather than a fixed image operator. It holds a user-assembled chain of multiple Sapphire effects (each with its own full parameter set) and can load presets created for any Sapphire effect. Rendering evaluates the configured effect graph on the Source input; the Source is the current layer. The Mask input defaults to None and interpolates between the result and Source, so white areas take the built effect result and black areas take the untouched Source clip. Builder effects that need a second image read it from the Background input (default None). With no effects added the output is a pass-through of Source. The Load Preset, Save Preset and Edit Effect controls are push-buttons that open the Preset Browser, the Preset Save dialog and the Effect Builder UI respectively."
+}

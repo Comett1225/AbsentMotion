@@ -1,0 +1,260 @@
+{
+  "name": "Etching",
+  "url": "https://borisfx.com/documentation/sapphire/ae/etching/",
+  "params": [
+    {
+      "name": "Lines Frequency",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 50.0,
+      "description": "The frequency of the etched lines. Increase for a finer line pattern, decrease for fewer lines."
+    },
+    {
+      "name": "Lines1 Frequency",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 1.0,
+      "description": "Scales the frequency of the first set of etched lines. Increase for a finer line pattern."
+    },
+    {
+      "name": "Lines2 Frequency",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 1.0,
+      "description": "Scales the frequency of the second set of etched lines."
+    },
+    {
+      "name": "Lines Angle",
+      "type": "float",
+      "range": "any",
+      "default": 0.0,
+      "description": "Rotation of the etched lines pattern in degrees."
+    },
+    {
+      "name": "Lines1 Angle",
+      "type": "float",
+      "range": "any",
+      "default": 30.0,
+      "description": "The relative angle of the first set of etched lines in degrees."
+    },
+    {
+      "name": "Lines2 Angle",
+      "type": "float",
+      "range": "any",
+      "default": -20.0,
+      "description": "The relative angle of the second set of etched lines in degrees."
+    },
+    {
+      "name": "Lines Shift",
+      "type": "X & Y",
+      "range": "any",
+      "default": [0.0, 0.0],
+      "description": "Shifts the pattern of lines. This location is also the center of rotation when the line angle parameters are adjusted."
+    },
+    {
+      "name": "Lines Sharpness",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 4.0,
+      "description": "The sharpness of the etched lines. Decrease for softer edges."
+    },
+    {
+      "name": "Lines Add Width",
+      "type": "float",
+      "range": "any",
+      "default": 0.0,
+      "description": "Increase for thicker lines."
+    },
+    {
+      "name": "Smooth Source",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 0.0,
+      "description": "If positive, the source is blurred by this amount before the etching is applied, removing detail and making the lines more evenly shaped."
+    },
+    {
+      "name": "Color1",
+      "type": "RGB color",
+      "default": [1.0, 1.0, 1.0],
+      "description": "The 'brighter' color of the lines pattern."
+    },
+    {
+      "name": "Color0",
+      "type": "RGB color",
+      "default": [0.0, 0.0, 0.0],
+      "description": "The 'darker' color of the lines pattern."
+    },
+    {
+      "name": "Wave Amp",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 0.1,
+      "description": "The amplitude of the waviness of the sets of etched lines."
+    },
+    {
+      "name": "Wave Frequency",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 2.0,
+      "description": "The frequency of the waviness of the etched lines. Increase for more waves."
+    },
+    {
+      "name": "Warp Amp",
+      "type": "float",
+      "range": "any",
+      "default": 0.04,
+      "description": "The amount the output is warped using the source brightness."
+    },
+    {
+      "name": "Warp Smooth",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 0.044,
+      "description": "The smoothness of the warping. No effect if Warp Amp is 0."
+    },
+    {
+      "name": "Edges Scale",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 0.5,
+      "description": "Adjusts the amount of source edges included in the result. If positive, edges in the source image are found and added to the etching pattern."
+    },
+    {
+      "name": "Edges Threshold",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 0.3,
+      "description": "Determines which edges are included. Increase to remove minor edges and speckles. No effect unless Edges Scale is positive."
+    },
+    {
+      "name": "Edges Width",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 0.0,
+      "description": "The width of the edges added to the result. Increase for wider edges. No effect unless Edges Scale is positive."
+    },
+    {
+      "name": "Edges Sharpness",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 3.0,
+      "description": "Increase for sharper edges, decrease for softer edges. No effect unless Edges Scale is positive."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup menu",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency. All Opaque: faster when the input is fully opaque (alpha=1). Normal: process opacity normally. As Premult: process as if already premultiplied; slightly faster but results are premultiplied."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup menu",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask. Luma: the luminance of the RGB channels is used. Alpha: only the Alpha channel is used."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 0.05,
+      "description": "Blurs the Mask input by this amount before using, providing a smoother transition between the matted and unmatted areas."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If on, inverts the Mask input so the effect is applied to areas where the Mask is black instead of white."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "push-button / float",
+      "range": "0 or greater",
+      "default": 0,
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 0.0,
+      "description": "Blurs the Mocha Mask by this amount before using; softens edges or quantization artifacts and smooths time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "range": "0 to 1",
+      "default": 1.0,
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "range": "0 to 2",
+      "default": 1.0,
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "range": "0 to 2",
+      "default": 1.0,
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "range": "0 to 2",
+      "default": 1.0,
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "X & Y",
+      "range": "any",
+      "default": [0.0, 0.0],
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "range": "-100 to 100",
+      "default": 0.0,
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup menu",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup menu",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied. Union: uses the area covered by both masks together. Intersect: uses the area that overlaps. Mocha Only: ignores the Input Mask."
+    }
+  ],
+  "algorithm": "Builds two overlapping sets of periodic lines to create an 'etching' or 'lithograph' look. Each line set is a sine/periodic pattern evaluated at Lines Frequency times Lines1 or Lines2 Frequency, rotated by Lines Angle plus Lines1/Lines2 Angle about the Lines Shift point, with sinusoidal 'waviness' from Wave Amp/Wave Frequency and thickness bias from Lines Add Width. The pattern is raised to a power (Lines Sharpness) to make soft or hard line edges and mapped between the dark Color0 and bright Color1. The line field is then displaced by the source: source brightness (optionally smoothed by Smooth Source) drives Warp Amp, with Warp Smooth controlling the displacement smoothness, so lines bend and thicken around details. Source edge detection adds extra edge strokes scaled by Edges Scale, gated by Edges Threshold, with Edges Width and Edges Sharpness shaping them. The etched result replaces the source in white areas of the Mask input and the Source shows through in black areas."
+}

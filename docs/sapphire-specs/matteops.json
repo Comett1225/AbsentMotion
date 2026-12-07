@@ -1,0 +1,176 @@
+{
+  "name": "MatteOps",
+  "url": "https://borisfx.com/documentation/sapphire/ae/matteops/",
+  "params": [
+    {
+      "name": "Mocha Project",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100"
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"]
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"]
+    },
+    {
+      "name": "Shrink- Grow+",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Edge Softness",
+      "type": "float",
+      "default": 1,
+      "range": "0.01 or greater"
+    },
+    {
+      "name": "Post Blur",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Filter",
+      "type": "popup",
+      "default": "Triangle",
+      "modes": ["Box", "Triangle", "Gauss"]
+    },
+    {
+      "name": "Matte Use",
+      "type": "popup",
+      "default": "Alpha",
+      "modes": ["Luma", "Alpha"]
+    },
+    {
+      "name": "Invert Matte",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Soft Borders",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Output",
+      "type": "popup",
+      "default": "RGBA",
+      "modes": ["Matte", "RGBA", "RGBA Premult", "Matte Premult"]
+    },
+    {
+      "name": "Noise Amplitude",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Noise Width",
+      "type": "float",
+      "default": 0.0224,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 100,
+      "range": "0.1 or greater"
+    },
+    {
+      "name": "Frequency Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0.01 or greater"
+    },
+    {
+      "name": "Octaves",
+      "type": "integer",
+      "default": 1,
+      "range": "1 to 10"
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.23,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Noise Shift",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Jitter Frames",
+      "type": "integer",
+      "default": 1,
+      "range": "0 or greater"
+    }
+  ],
+  "algorithm": "Processes the alpha channel as a matte, assuming anti-aliased but hard edges. The matte is derived from the Alpha channel (or RGB luminance with Matte Use = Luma) and optionally inverted. Shrink- Grow+ erodes or dilates the matte edge by that many approximate pixels using the selected Filter (Box rectangular, Triangle pyramid, Gauss gaussian); Edge Softness sets the softness of the resulting edge, and a positive Post Blur additionally blurs the result as an alternative softening method. Soft Borders pads the image with transparency before processing so soft edges can extend past the frame. Optional fractal noise (Noise Amplitude, with Noise Width limiting how far from the matte edge the noise reaches) is added to the edges; noise Frequency and Frequency Rel X set grain fineness and horizontal/vertical stretching, Octaves sum successively doubled-frequency, half-amplitude layers, Seed makes results repeatable and Noise Shift translates the texture, while Jitter Frames changes the noise every N frames (0 = frozen). Output selects the result format: Matte (processed matte in all channels), RGBA (matte in alpha, original RGB), RGBA Premult (matte in alpha, RGB multiplied by the new matte), or Matte Premult (processed matte as premultiplied color)."
+}

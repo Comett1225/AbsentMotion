@@ -1,0 +1,61 @@
+{
+  "name": "SwishPan",
+  "url": "https://borisfx.com/documentation/sapphire/ae/swishpan/",
+  "params": [
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Wipe Off to Bg",
+      "modes": ["Wipe Off to Bg", "Wipe On from Bg"]
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": ["Yes", "No"]
+    },
+    {
+      "name": "Wipe Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Direction",
+      "type": "popup",
+      "default": "Left",
+      "modes": ["Left", "Right", "Up", "Down"]
+    },
+    {
+      "name": "Blur Amount",
+      "type": "float",
+      "default": 2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Overlap",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Slow In",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Slow Out",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"]
+    }
+  ],
+  "algorithm": "Slides the outgoing clip off the frame while sliding the incoming clip on, with directional motion blur so a short transition reads as a fast pan. Wipe Percent sets the transition position: the outgoing clip is offset by the percent of the frame in Direction and the incoming clip enters from the opposite edge. Transition Dir picks which input is outgoing (Foreground to Background or the reverse); with Auto Trans on, the percent is driven automatically across the layer's first and last frames. Blur Amount applies motion blur along the transition axis only (horizontal for Left/Right, vertical for Up/Down), growing toward the middle of the move. Negative Overlap pulls the clips past each other so both are on screen and their overlap is screen-composited, hiding bad edges. Slow In and Slow Out shape the timing curve so the move eases in and out rather than running linearly. Opacity selects opaque fast-path, normal, or premultiplied alpha handling."
+}

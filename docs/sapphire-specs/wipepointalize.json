@@ -1,0 +1,100 @@
+{
+  "name": "WipePointalize",
+  "url": "https://borisfx.com/documentation/sapphire/ae/wipepointalize/",
+  "params": [
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Wipe Off to Bg",
+      "modes": [
+        "Wipe Off to Bg",
+        "Wipe On from Bg"
+      ],
+      "description": "Selects the direction of the transition: Wipe Off to Bg transitions from the current layer to the Background, Wipe On from Bg transitions from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup YES-NO",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If off, the transition is performed manually by animating Wipe Percent."
+    },
+    {
+      "name": "Wipe Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Transition ratio between the From and To inputs, normally animated from 0 to 100 to perform a complete transition. Auto Trans must be disabled for this parameter to be used. The curve controlling it can be adjusted for more detailed control over the timing of the wipe."
+    },
+    {
+      "name": "Edge Width",
+      "type": "float",
+      "default": 2,
+      "range": "0.05 or greater",
+      "description": "The width of the transition area."
+    },
+    {
+      "name": "Angle",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The angle of the wipe direction in degrees. Use 0 for a wipe from left to right, 90 or -90 for a vertical wipe, 180 for a wipe from right to left."
+    },
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 20,
+      "range": "5 or greater",
+      "description": "Increase for smaller and more polygon shapes, decrease for fewer and larger."
+    },
+    {
+      "name": "Chunky",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Increase to cause the shapes to be added with a more clustered ordering."
+    },
+    {
+      "name": "Stroke Length",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Determines the length of the brush stroke shapes. A zero value gives regular polygon shapes; increase for longer, more random shapes. Negative values cause the strokes to orient in the other direction. When non-zero, the stroke shapes also vary over time as if being re-painted."
+    },
+    {
+      "name": "Stroke Align",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater",
+      "description": "Increase to smooth out the directions of the strokes so nearby strokes are more parallel."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.23,
+      "range": "0 or greater",
+      "description": "Used to initialize the random number generator. The actual seed value is not significant, but different seeds give different results and the same value should give a repeatable result."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Determines the method used for dealing with opacity/transparency: All Opaque renders slightly faster when the input is fully opaque; Normal processes opacity normally; As Premult processes as if the image is already premultiplied (faster, but results are also premultiplied and sometimes less correct)."
+    },
+    {
+      "name": "Show Wipe",
+      "type": "checkbox",
+      "default": "on",
+      "description": "Turns on or off the screen user interface widget for adjusting the wipe. This parameter only appears on AE and Premiere, where on-screen widgets are supported."
+    }
+  ],
+  "algorithm": "A wipe transition that reveals the incoming clip by stamping brush-like polygon shapes over the outgoing clip in a semi-random order. Wipe Percent sets how far the stamping has progressed; pixels are assigned to the From or To input by comparing a noisy, seed-based pattern against that ratio, with Edge Width defining the soft transition band around each shape edge. Frequency scales the polygon size (more, smaller shapes at higher values), Chunky biases the random ordering so shapes cluster rather than distribute evenly, and Angle orients the overall wipe direction. Stroke Length stretches the shapes into brush strokes along a locally coherent direction, negative values reversing the direction, and Stroke Align smooths those directions so nearby strokes are more parallel; non-zero stroke length also animates the shapes over time. The pattern is deterministic for a given Seed, and opacity is combined according to the Opacity mode."
+}

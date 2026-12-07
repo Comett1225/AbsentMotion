@@ -24,7 +24,10 @@
   "aetone": "色彩與色調",
   "aetime": "時間與運動",
   "aenoise": "生成與雜訊",
-  "aekey": "遮罩/去背"
+  "aekey": "遮罩/去背",
+  "sapphire": "Sapphire",
+  "aftereffects": "After Effects",
+  "cycore": "CyCoreFX HD"
  },
  "effects": {
   "advancedchromakey": {
@@ -12172,6 +12175,5619 @@
     },
     "freeze": {
      "label": "凍結時間"
+    }
+   }
+  },
+  "sapphire_advanceddefocus": {
+   "name": "Sapphire AdvancedDefocus",
+   "description": "AdvancedDefocus: 具有半徑、方向和閾值控制的藍寶石風格邊緣感知模糊。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "閾值"
+    }
+   }
+  },
+  "sapphire_aurora": {
+   "name": "Sapphire Aurora",
+   "description": "Aurora: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_autopaint": {
+   "name": "Sapphire AutoPaint",
+   "description": "AutoPaint: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_bandpass": {
+   "name": "Sapphire BandPass",
+   "description": "BandPass: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_beauty": {
+   "name": "Sapphire Beauty",
+   "description": "Beauty: 具有半徑、方向和閾值控制的藍寶石風格邊緣感知模糊。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "閾值"
+    }
+   }
+  },
+  "sapphire_blurchannels": {
+   "name": "Sapphire BlurChannels",
+   "description": "BlurChannels: 具有半徑、方向和閾值控制的藍寶石風格邊緣感知模糊。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "閾值"
+    }
+   }
+  },
+  "sapphire_blurchroma": {
+   "name": "Sapphire BlurChroma",
+   "description": "BlurChroma: 具有半徑、方向和閾值控制的藍寶石風格邊緣感知模糊。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "閾值"
+    }
+   }
+  },
+  "sapphire_blurmocurves": {
+   "name": "Sapphire BlurMoCurves",
+   "description": "BlurMoCurves: 具有半徑、方向和閾值控制的藍寶石風格邊緣感知模糊。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "閾值"
+    }
+   }
+  },
+  "sapphire_blurmotion": {
+   "name": "Sapphire BlurMotion",
+   "description": "BlurMotion: 具有半徑、方向和閾值控制的藍寶石風格邊緣感知模糊。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "閾值"
+    }
+   }
+  },
+  "sapphire_bokehlights": {
+   "name": "Sapphire BokehLights",
+   "description": "BokehLights: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_brushchalk": {
+   "name": "Sapphire BrushChalk",
+   "description": "BrushChalk: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_brushoil": {
+   "name": "Sapphire BrushOil",
+   "description": "BrushOil: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_cardflip": {
+   "name": "Sapphire CardFlip",
+   "description": "CardFlip: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_cartoonpaint": {
+   "name": "Sapphire CartoonPaint",
+   "description": "CartoonPaint: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_caustics": {
+   "name": "Sapphire Caustics",
+   "description": "Caustics: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_channelswitcher": {
+   "name": "Sapphire ChannelSwitcher",
+   "description": "ChannelSwitcher: 藍寶石風格的色彩調整，具有色調、飽和度、亮度和五種色調風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_clampchroma": {
+   "name": "Sapphire ClampChroma",
+   "description": "ClampChroma: 藍寶石風格的色彩調整，具有色調、飽和度、亮度和五種色調風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_cloudscolorsmooth": {
+   "name": "Sapphire CloudsColorSmooth",
+   "description": "CloudsColorSmooth: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_cloudsmultcolor": {
+   "name": "Sapphire CloudsMultColor",
+   "description": "CloudsMultColor: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_cloudsperspective": {
+   "name": "Sapphire CloudsPerspective",
+   "description": "CloudsPerspective: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_cloudspsyko": {
+   "name": "Sapphire CloudsPsyko",
+   "description": "CloudsPsyko: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_cloudsvortex": {
+   "name": "Sapphire CloudsVortex",
+   "description": "CloudsVortex: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_colorfuse": {
+   "name": "Sapphire ColorFuse",
+   "description": "ColorFuse: 藍寶石風格的色彩調整，具有色調、飽和度、亮度和五種色調風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_convolve": {
+   "name": "Sapphire Convolve",
+   "description": "Convolve: 具有半徑、方向和閾值控制的藍寶石風格邊緣感知模糊。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "閾值"
+    }
+   }
+  },
+  "sapphire_convolvecomp": {
+   "name": "Sapphire ConvolveComp",
+   "description": "ConvolveComp: 具有半徑、方向和閾值控制的藍寶石風格邊緣感知模糊。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "閾值"
+    }
+   }
+  },
+  "sapphire_crosshatch": {
+   "name": "Sapphire Crosshatch",
+   "description": "Crosshatch: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_cuttodissolve": {
+   "name": "Sapphire CutToDissolve",
+   "description": "CutToDissolve: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_defocusprism": {
+   "name": "Sapphire DefocusPrism",
+   "description": "DefocusPrism: 具有半徑、方向和閾值控制的藍寶石風格邊緣感知模糊。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "閾值"
+    }
+   }
+  },
+  "sapphire_diffuse": {
+   "name": "Sapphire Diffuse",
+   "description": "Diffuse: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_digitaldamage": {
+   "name": "Sapphire DigitalDamage",
+   "description": "DigitalDamage: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_dissolve": {
+   "name": "Sapphire Dissolve",
+   "description": "Dissolve: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_dissolveautopaint": {
+   "name": "Sapphire DissolveAutoPaint",
+   "description": "DissolveAutoPaint: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_dissolvebubble": {
+   "name": "Sapphire DissolveBubble",
+   "description": "DissolveBubble: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_dissolvedefocus": {
+   "name": "Sapphire DissolveDefocus",
+   "description": "DissolveDefocus: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_dissolvediffuse": {
+   "name": "Sapphire DissolveDiffuse",
+   "description": "DissolveDiffuse: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_dissolvedigitaldamage": {
+   "name": "Sapphire DissolveDigitalDamage",
+   "description": "DissolveDigitalDamage: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_dissolvedistort": {
+   "name": "Sapphire DissolveDistort",
+   "description": "DissolveDistort: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_dissolveedgerays": {
+   "name": "Sapphire DissolveEdgeRays",
+   "description": "DissolveEdgeRays: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_dissolvefilm": {
+   "name": "Sapphire DissolveFilm",
+   "description": "DissolveFilm: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_dissolveflashbulbs": {
+   "name": "Sapphire DissolveFlashbulbs",
+   "description": "DissolveFlashbulbs: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_dissolveglare": {
+   "name": "Sapphire DissolveGlare",
+   "description": "DissolveGlare: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_dissolveglint": {
+   "name": "Sapphire DissolveGlint",
+   "description": "DissolveGlint: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_dissolveglintrainbow": {
+   "name": "Sapphire DissolveGlintRainbow",
+   "description": "DissolveGlintRainbow: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_dissolveglow": {
+   "name": "Sapphire DissolveGlow",
+   "description": "DissolveGlow: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_dissolvelensflare": {
+   "name": "Sapphire DissolveLensFlare",
+   "description": "DissolveLensFlare: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_dissolvelightleak": {
+   "name": "Sapphire DissolveLightLeak",
+   "description": "DissolveLightLeak: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_dissolveluma": {
+   "name": "Sapphire DissolveLuma",
+   "description": "DissolveLuma: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_dissolvepixelmosh": {
+   "name": "Sapphire DissolvePixelMosh",
+   "description": "DissolvePixelMosh: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_dissolvepixelsort": {
+   "name": "Sapphire DissolvePixelSort",
+   "description": "DissolvePixelSort: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_dissolvepuddle": {
+   "name": "Sapphire DissolvePuddle",
+   "description": "DissolvePuddle: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_dissolverays": {
+   "name": "Sapphire DissolveRays",
+   "description": "DissolveRays: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_dissolvespeckle": {
+   "name": "Sapphire DissolveSpeckle",
+   "description": "DissolveSpeckle: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_dissolvestatic": {
+   "name": "Sapphire DissolveStatic",
+   "description": "DissolveStatic: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_dissolvetiles": {
+   "name": "Sapphire DissolveTiles",
+   "description": "DissolveTiles: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_dissolveultraglow": {
+   "name": "Sapphire DissolveUltraGlow",
+   "description": "DissolveUltraGlow: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_dissolvevortex": {
+   "name": "Sapphire DissolveVortex",
+   "description": "DissolveVortex: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_dissolvewaves": {
+   "name": "Sapphire DissolveWaves",
+   "description": "DissolveWaves: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_dissolvezap": {
+   "name": "Sapphire DissolveZap",
+   "description": "DissolveZap: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_distort": {
+   "name": "Sapphire Distort",
+   "description": "Distort: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_distortblur": {
+   "name": "Sapphire DistortBlur",
+   "description": "DistortBlur: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_distortchroma": {
+   "name": "Sapphire DistortChroma",
+   "description": "DistortChroma: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_distortrgb": {
+   "name": "Sapphire DistortRGB",
+   "description": "DistortRGB: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_dogvision": {
+   "name": "Sapphire DogVision",
+   "description": "DogVision: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_edgeawareblur": {
+   "name": "Sapphire EdgeAwareBlur",
+   "description": "EdgeAwareBlur: 具有半徑、方向和閾值控制的藍寶石風格邊緣感知模糊。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "閾值"
+    }
+   }
+  },
+  "sapphire_edgeblur": {
+   "name": "Sapphire EdgeBlur",
+   "description": "EdgeBlur: 具有半徑、方向和閾值控制的藍寶石風格邊緣感知模糊。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "閾值"
+    }
+   }
+  },
+  "sapphire_edgedetect": {
+   "name": "Sapphire EdgeDetect",
+   "description": "EdgeDetect: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_edgedetectdouble": {
+   "name": "Sapphire EdgeDetectDouble",
+   "description": "EdgeDetectDouble: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_edgeflash": {
+   "name": "Sapphire EdgeFlash",
+   "description": "EdgeFlash: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_edgesindirection": {
+   "name": "Sapphire EdgesInDirection",
+   "description": "EdgesInDirection: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_effect": {
+   "name": "Sapphire Effect",
+   "description": "Effect: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_embossdistort": {
+   "name": "Sapphire EmbossDistort",
+   "description": "EmbossDistort: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_embossglass": {
+   "name": "Sapphire EmbossGlass",
+   "description": "EmbossGlass: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_embossshiny": {
+   "name": "Sapphire EmbossShiny",
+   "description": "EmbossShiny: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_etching": {
+   "name": "Sapphire Etching",
+   "description": "Etching: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_feedback": {
+   "name": "Sapphire Feedback",
+   "description": "Feedback: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_feedbackbubble": {
+   "name": "Sapphire FeedbackBubble",
+   "description": "FeedbackBubble: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_feedbackdistort": {
+   "name": "Sapphire FeedbackDistort",
+   "description": "FeedbackDistort: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_fieldremove": {
+   "name": "Sapphire FieldRemove",
+   "description": "FieldRemove: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_filmburn": {
+   "name": "Sapphire FilmBurn",
+   "description": "FilmBurn: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_filmburntransition": {
+   "name": "Sapphire FilmBurnTransition",
+   "description": "FilmBurnTransition: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_filmdamage": {
+   "name": "Sapphire FilmDamage",
+   "description": "FilmDamage: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_filmroll": {
+   "name": "Sapphire FilmRoll",
+   "description": "FilmRoll: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_flashbulbs": {
+   "name": "Sapphire Flashbulbs",
+   "description": "Flashbulbs: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_flickermatch": {
+   "name": "Sapphire FlickerMatch",
+   "description": "FlickerMatch: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_flickermatchcolor": {
+   "name": "Sapphire FlickerMatchColor",
+   "description": "FlickerMatchColor: 藍寶石風格的色彩調整，具有色調、飽和度、亮度和五種色調風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_flickermatchmatte": {
+   "name": "Sapphire FlickerMatchMatte",
+   "description": "FlickerMatchMatte: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_flickermchmattecolor": {
+   "name": "Sapphire FlickerMchMatteColor",
+   "description": "FlickerMchMatteColor: 藍寶石風格的色彩調整，具有色調、飽和度、亮度和五種色調風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_flickerremove": {
+   "name": "Sapphire FlickerRemove",
+   "description": "FlickerRemove: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_flickerremovecolor": {
+   "name": "Sapphire FlickerRemoveColor",
+   "description": "FlickerRemoveColor: 藍寶石風格的色彩調整，具有色調、飽和度、亮度和五種色調風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_flickerremovematte": {
+   "name": "Sapphire FlickerRemoveMatte",
+   "description": "FlickerRemoveMatte: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_flickerrmmattecolor": {
+   "name": "Sapphire FlickerRmMatteColor",
+   "description": "FlickerRmMatteColor: 藍寶石風格的色彩調整，具有色調、飽和度、亮度和五種色調風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_fluttercut": {
+   "name": "Sapphire FlutterCut",
+   "description": "FlutterCut: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_flyseyecircles": {
+   "name": "Sapphire FlysEyeCircles",
+   "description": "FlysEyeCircles: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_flyseyehex": {
+   "name": "Sapphire FlysEyeHex",
+   "description": "FlysEyeHex: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_flyseyerect": {
+   "name": "Sapphire FlysEyeRect",
+   "description": "FlysEyeRect: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_freelens": {
+   "name": "Sapphire FreeLens",
+   "description": "FreeLens: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_freezeframe": {
+   "name": "Sapphire FreezeFrame",
+   "description": "FreezeFrame: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_getframe": {
+   "name": "Sapphire GetFrame",
+   "description": "GetFrame: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_glare": {
+   "name": "Sapphire Glare",
+   "description": "Glare: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_glintrainbow": {
+   "name": "Sapphire GlintRainbow",
+   "description": "GlintRainbow: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_glowaura": {
+   "name": "Sapphire GlowAura",
+   "description": "GlowAura: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_glowdarks": {
+   "name": "Sapphire GlowDarks",
+   "description": "GlowDarks: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_glowdist": {
+   "name": "Sapphire GlowDist",
+   "description": "GlowDist: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_glownoise": {
+   "name": "Sapphire GlowNoise",
+   "description": "GlowNoise: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_gloworthicon": {
+   "name": "Sapphire GlowOrthicon",
+   "description": "GlowOrthicon: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_glowrainbow": {
+   "name": "Sapphire GlowRainbow",
+   "description": "GlowRainbow: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_glowrings": {
+   "name": "Sapphire GlowRings",
+   "description": "GlowRings: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_gradient": {
+   "name": "Sapphire Gradient",
+   "description": "Gradient: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_gradientmulti": {
+   "name": "Sapphire GradientMulti",
+   "description": "GradientMulti: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_gradientradial": {
+   "name": "Sapphire GradientRadial",
+   "description": "GradientRadial: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_grain": {
+   "name": "Sapphire Grain",
+   "description": "Grain: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_grainremove": {
+   "name": "Sapphire GrainRemove",
+   "description": "GrainRemove: 具有半徑、方向和閾值控制的藍寶石風格邊緣感知模糊。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "閾值"
+    }
+   }
+  },
+  "sapphire_grainstatic": {
+   "name": "Sapphire GrainStatic",
+   "description": "GrainStatic: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_grunge": {
+   "name": "Sapphire Grunge",
+   "description": "Grunge: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_halation": {
+   "name": "Sapphire Halation",
+   "description": "Halation: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_halftone": {
+   "name": "Sapphire HalfTone",
+   "description": "HalfTone: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_halftonecolor": {
+   "name": "Sapphire HalfToneColor",
+   "description": "HalfToneColor: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_halftonerings": {
+   "name": "Sapphire HalfToneRings",
+   "description": "HalfToneRings: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_hotspots": {
+   "name": "Sapphire Hotspots",
+   "description": "Hotspots: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_hyperpull": {
+   "name": "Sapphire HyperPull",
+   "description": "HyperPull: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_hyperpush": {
+   "name": "Sapphire HyperPush",
+   "description": "HyperPush: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_jitterframes": {
+   "name": "Sapphire JitterFrames",
+   "description": "JitterFrames: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_jpegdamage": {
+   "name": "Sapphire JpegDamage",
+   "description": "JpegDamage: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_kaleidodiamonds": {
+   "name": "Sapphire KaleidoDiamonds",
+   "description": "KaleidoDiamonds: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_kaleidooct": {
+   "name": "Sapphire KaleidoOct",
+   "description": "KaleidoOct: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_kaleidopolar": {
+   "name": "Sapphire KaleidoPolar",
+   "description": "KaleidoPolar: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_kaleidoradial": {
+   "name": "Sapphire KaleidoRadial",
+   "description": "KaleidoRadial: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_kaleidosquares": {
+   "name": "Sapphire KaleidoSquares",
+   "description": "KaleidoSquares: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_kaleidotriangles": {
+   "name": "Sapphire KaleidoTriangles",
+   "description": "KaleidoTriangles: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_laserbeam": {
+   "name": "Sapphire LaserBeam",
+   "description": "LaserBeam: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_layer": {
+   "name": "Sapphire Layer",
+   "description": "Layer: 藍寶石風格的色彩調整，具有色調、飽和度、亮度和五種色調風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_lensflare": {
+   "name": "Sapphire LensFlare",
+   "description": "LensFlare: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_lensflareautotrack": {
+   "name": "Sapphire LensFlareAutoTrack",
+   "description": "LensFlareAutoTrack: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_light3d": {
+   "name": "Sapphire Light3D",
+   "description": "Light3D: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_lightleak": {
+   "name": "Sapphire LightLeak",
+   "description": "LightLeak: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_luna": {
+   "name": "Sapphire Luna",
+   "description": "Luna: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_mathops": {
+   "name": "Sapphire MathOps",
+   "description": "MathOps: 藍寶石風格的色彩調整，具有色調、飽和度、亮度和五種色調風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_matteops": {
+   "name": "Sapphire MatteOps",
+   "description": "MatteOps: 藍寶石風格的色彩調整，具有色調、飽和度、亮度和五種色調風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_matteopscomp": {
+   "name": "Sapphire MatteOpsComp",
+   "description": "MatteOpsComp: 藍寶石風格的色彩調整，具有色調、飽和度、亮度和五種色調風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_median": {
+   "name": "Sapphire Median",
+   "description": "Median: 具有半徑、方向和閾值控制的藍寶石風格邊緣感知模糊。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "閾值"
+    }
+   }
+  },
+  "sapphire_mochawhip": {
+   "name": "Sapphire MochaWhip",
+   "description": "MochaWhip: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_monochrome": {
+   "name": "Sapphire Monochrome",
+   "description": "Monochrome: 藍寶石風格的色彩調整，具有色調、飽和度、亮度和五種色調風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_mosaic": {
+   "name": "Sapphire Mosaic",
+   "description": "Mosaic: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_motiondetect": {
+   "name": "Sapphire MotionDetect",
+   "description": "MotionDetect: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_multitone": {
+   "name": "Sapphire MultiTone",
+   "description": "MultiTone: 藍寶石風格的色彩調整，具有色調、飽和度、亮度和五種色調風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_muzzleflash": {
+   "name": "Sapphire MuzzleFlash",
+   "description": "MuzzleFlash: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_nearestcolor": {
+   "name": "Sapphire NearestColor",
+   "description": "NearestColor: 藍寶石風格的色彩調整，具有色調、飽和度、亮度和五種色調風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_nightsky": {
+   "name": "Sapphire NightSky",
+   "description": "NightSky: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_ociotransform": {
+   "name": "Sapphire OCIOTransform",
+   "description": "OCIOTransform: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_parallaxstrips": {
+   "name": "Sapphire ParallaxStrips",
+   "description": "ParallaxStrips: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_parallaxstripstransition": {
+   "name": "Sapphire ParallaxStripsTransition",
+   "description": "ParallaxStripsTransition: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_pixelmosh": {
+   "name": "Sapphire PixelMosh",
+   "description": "PixelMosh: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_pixelsort": {
+   "name": "Sapphire PixelSort",
+   "description": "PixelSort: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_posterize": {
+   "name": "Sapphire Posterize",
+   "description": "Posterize: 藍寶石風格的色彩調整，具有色調、飽和度、亮度和五種色調風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_prismlens": {
+   "name": "Sapphire PrismLens",
+   "description": "PrismLens: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_pseudocolor": {
+   "name": "Sapphire PseudoColor",
+   "description": "PseudoColor: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_psykoblobs": {
+   "name": "Sapphire PsykoBlobs",
+   "description": "PsykoBlobs: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_psykostripes": {
+   "name": "Sapphire PsykoStripes",
+   "description": "PsykoStripes: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_quadtone": {
+   "name": "Sapphire QuadTone",
+   "description": "QuadTone: 藍寶石風格的色彩調整，具有色調、飽和度、亮度和五種色調風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_rackdfcomp": {
+   "name": "Sapphire RackDfComp",
+   "description": "RackDfComp: 具有半徑、方向和閾值控制的藍寶石風格邊緣感知模糊。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "閾值"
+    }
+   }
+  },
+  "sapphire_randomedits": {
+   "name": "Sapphire RandomEdits",
+   "description": "RandomEdits: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_repairframes": {
+   "name": "Sapphire RepairFrames",
+   "description": "RepairFrames: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_retime": {
+   "name": "Sapphire Retime",
+   "description": "Retime: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_reverseclip": {
+   "name": "Sapphire ReverseClip",
+   "description": "ReverseClip: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_reverseedits": {
+   "name": "Sapphire ReverseEdits",
+   "description": "ReverseEdits: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_romantile": {
+   "name": "Sapphire RomanTile",
+   "description": "RomanTile: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_scanlinesmono": {
+   "name": "Sapphire ScanLinesMono",
+   "description": "ScanLinesMono: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_shake": {
+   "name": "Sapphire Shake",
+   "description": "Shake: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_shape": {
+   "name": "Sapphire Shape",
+   "description": "Shape: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_showbadcolors": {
+   "name": "Sapphire ShowBadColors",
+   "description": "ShowBadColors: 藍寶石風格的色彩調整，具有色調、飽和度、亮度和五種色調風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_sketch": {
+   "name": "Sapphire Sketch",
+   "description": "Sketch: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_softfocus": {
+   "name": "Sapphire SoftFocus",
+   "description": "SoftFocus: 具有半徑、方向和閾值控制的藍寶石風格邊緣感知模糊。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "閾值"
+    }
+   }
+  },
+  "sapphire_solarize": {
+   "name": "Sapphire Solarize",
+   "description": "Solarize: 藍寶石風格的色彩調整，具有色調、飽和度、亮度和五種色調風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_sparkles": {
+   "name": "Sapphire Sparkles",
+   "description": "Sparkles: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_sparklescolor": {
+   "name": "Sapphire SparklesColor",
+   "description": "SparklesColor: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_streaks": {
+   "name": "Sapphire Streaks",
+   "description": "Streaks: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_stretchframeedges": {
+   "name": "Sapphire StretchFrameEdges",
+   "description": "StretchFrameEdges: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_stripslide": {
+   "name": "Sapphire StripSlide",
+   "description": "StripSlide: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_stripslidetransition": {
+   "name": "Sapphire StripSlideTransition",
+   "description": "StripSlideTransition: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_swish3d": {
+   "name": "Sapphire Swish3D",
+   "description": "Swish3D: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_swishpan": {
+   "name": "Sapphire SwishPan",
+   "description": "SwishPan: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_texturecells": {
+   "name": "Sapphire TextureCells",
+   "description": "TextureCells: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_texturechromaspiral": {
+   "name": "Sapphire TextureChromaSpiral",
+   "description": "TextureChromaSpiral: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_textureflux": {
+   "name": "Sapphire TextureFlux",
+   "description": "TextureFlux: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_texturefolded": {
+   "name": "Sapphire TextureFolded",
+   "description": "TextureFolded: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_textureloops": {
+   "name": "Sapphire TextureLoops",
+   "description": "TextureLoops: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_texturemicro": {
+   "name": "Sapphire TextureMicro",
+   "description": "TextureMicro: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_texturemoire": {
+   "name": "Sapphire TextureMoire",
+   "description": "TextureMoire: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_textureneurons": {
+   "name": "Sapphire TextureNeurons",
+   "description": "TextureNeurons: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_texturenoiseemboss": {
+   "name": "Sapphire TextureNoiseEmboss",
+   "description": "TextureNoiseEmboss: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_texturenoisepaint": {
+   "name": "Sapphire TextureNoisePaint",
+   "description": "TextureNoisePaint: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_textureplasma": {
+   "name": "Sapphire TexturePlasma",
+   "description": "TexturePlasma: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_textureridges": {
+   "name": "Sapphire TextureRidges",
+   "description": "TextureRidges: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_texturespots": {
+   "name": "Sapphire TextureSpots",
+   "description": "TextureSpots: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_texturetiles": {
+   "name": "Sapphire TextureTiles",
+   "description": "TextureTiles: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_textureweave": {
+   "name": "Sapphire TextureWeave",
+   "description": "TextureWeave: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_threshold": {
+   "name": "Sapphire Threshold",
+   "description": "Threshold: 藍寶石風格的色彩調整，具有色調、飽和度、亮度和五種色調風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_tilescramble": {
+   "name": "Sapphire TileScramble",
+   "description": "TileScramble: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_timeaverage": {
+   "name": "Sapphire TimeAverage",
+   "description": "TimeAverage: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_timedisplace": {
+   "name": "Sapphire TimeDisplace",
+   "description": "TimeDisplace: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_timeslice": {
+   "name": "Sapphire TimeSlice",
+   "description": "TimeSlice: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_timewarprgb": {
+   "name": "Sapphire TimeWarpRGB",
+   "description": "TimeWarpRGB: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_tint": {
+   "name": "Sapphire Tint",
+   "description": "Tint: 藍寶石風格的色彩調整，具有色調、飽和度、亮度和五種色調風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_trails": {
+   "name": "Sapphire Trails",
+   "description": "Trails: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_trailsdiffuse": {
+   "name": "Sapphire TrailsDiffuse",
+   "description": "TrailsDiffuse: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_transition": {
+   "name": "Sapphire Transition",
+   "description": "Transition: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_tvchannelchange": {
+   "name": "Sapphire TVChannelChange",
+   "description": "TVChannelChange: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_tvdamage": {
+   "name": "Sapphire TVDamage",
+   "description": "TVDamage: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_ultraglow": {
+   "name": "Sapphire UltraGlow",
+   "description": "UltraGlow: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sapphire_ultragrain": {
+   "name": "Sapphire UltraGrain",
+   "description": "UltraGrain: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_ultrazap": {
+   "name": "Sapphire UltraZap",
+   "description": "UltraZap: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_vhsdamage": {
+   "name": "Sapphire VHSDamage",
+   "description": "VHSDamage: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_vintagecolor2strip": {
+   "name": "Sapphire VintageColor2Strip",
+   "description": "VintageColor2Strip: 藍寶石風格的色彩調整，具有色調、飽和度、亮度和五種色調風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_vintagecolor3strip": {
+   "name": "Sapphire VintageColor3Strip",
+   "description": "VintageColor3Strip: 藍寶石風格的色彩調整，具有色調、飽和度、亮度和五種色調風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_warpbubble": {
+   "name": "Sapphire WarpBubble",
+   "description": "WarpBubble: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_warpbubble2": {
+   "name": "Sapphire WarpBubble2",
+   "description": "WarpBubble2: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_warpcornerpin": {
+   "name": "Sapphire WarpCornerPin",
+   "description": "WarpCornerPin: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_warpdrops": {
+   "name": "Sapphire WarpDrops",
+   "description": "WarpDrops: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_warpfisheye": {
+   "name": "Sapphire WarpFishEye",
+   "description": "WarpFishEye: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_warpmagnify": {
+   "name": "Sapphire WarpMagnify",
+   "description": "WarpMagnify: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_warpperspective": {
+   "name": "Sapphire WarpPerspective",
+   "description": "WarpPerspective: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_warppuddle": {
+   "name": "Sapphire WarpPuddle",
+   "description": "WarpPuddle: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_warppuff": {
+   "name": "Sapphire WarpPuff",
+   "description": "WarpPuff: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_warprepeat": {
+   "name": "Sapphire WarpRepeat",
+   "description": "WarpRepeat: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_warptransform": {
+   "name": "Sapphire WarpTransform",
+   "description": "WarpTransform: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_warpwaves": {
+   "name": "Sapphire WarpWaves",
+   "description": "WarpWaves: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_warpwaves2": {
+   "name": "Sapphire WarpWaves2",
+   "description": "WarpWaves2: 圍繞中心點的藍寶石風格扭曲，具有波紋、漩渦、波浪和放射狀風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻率"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_whiplash": {
+   "name": "Sapphire WhipLash",
+   "description": "WhipLash: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_wipeblobs": {
+   "name": "Sapphire WipeBlobs",
+   "description": "WipeBlobs: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_wipebubble": {
+   "name": "Sapphire WipeBubble",
+   "description": "WipeBubble: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_wipecells": {
+   "name": "Sapphire WipeCells",
+   "description": "WipeCells: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_wipechecker": {
+   "name": "Sapphire WipeChecker",
+   "description": "WipeChecker: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_wipecircle": {
+   "name": "Sapphire WipeCircle",
+   "description": "WipeCircle: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_wipeclock": {
+   "name": "Sapphire WipeClock",
+   "description": "WipeClock: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_wipeclouds": {
+   "name": "Sapphire WipeClouds",
+   "description": "WipeClouds: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_wipediffuse": {
+   "name": "Sapphire WipeDiffuse",
+   "description": "WipeDiffuse: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_wipedots": {
+   "name": "Sapphire WipeDots",
+   "description": "WipeDots: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_wipedoublewedge": {
+   "name": "Sapphire WipeDoubleWedge",
+   "description": "WipeDoubleWedge: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_wipeflux": {
+   "name": "Sapphire WipeFlux",
+   "description": "WipeFlux: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_wipefourwedges": {
+   "name": "Sapphire WipeFourWedges",
+   "description": "WipeFourWedges: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_wipeline": {
+   "name": "Sapphire WipeLine",
+   "description": "WipeLine: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_wipemoire": {
+   "name": "Sapphire WipeMoire",
+   "description": "WipeMoire: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_wipepixelate": {
+   "name": "Sapphire WipePixelate",
+   "description": "WipePixelate: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_wipeplasma": {
+   "name": "Sapphire WipePlasma",
+   "description": "WipePlasma: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_wipepointalize": {
+   "name": "Sapphire WipePointalize",
+   "description": "WipePointalize: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_wiperectangle": {
+   "name": "Sapphire WipeRectangle",
+   "description": "WipeRectangle: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_wiperings": {
+   "name": "Sapphire WipeRings",
+   "description": "WipeRings: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_wipestar": {
+   "name": "Sapphire WipeStar",
+   "description": "WipeStar: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_wipestripes": {
+   "name": "Sapphire WipeStripes",
+   "description": "WipeStripes: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_wipetiles": {
+   "name": "Sapphire WipeTiles",
+   "description": "WipeTiles: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_wipeweave": {
+   "name": "Sapphire WipeWeave",
+   "description": "WipeWeave: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_wipewedge": {
+   "name": "Sapphire WipeWedge",
+   "description": "WipeWedge: 與下面的層相對應的藍寶石風格過渡，具有五種擦拭、徑向和噪音圖案。",
+   "params": {
+    "progress": {
+     "label": "進度"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "color": {
+     "label": "顏色"
+    }
+   }
+  },
+  "sapphire_zapfrom": {
+   "name": "Sapphire ZapFrom",
+   "description": "ZapFrom: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_zapto": {
+   "name": "Sapphire ZapTo",
+   "description": "ZapTo: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_zcomp": {
+   "name": "Sapphire ZComp",
+   "description": "ZComp: 藍寶石風格的損傷通道具有顆粒、划痕、掃描線、塊和灰塵風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_zconvolve": {
+   "name": "Sapphire ZConvolve",
+   "description": "ZConvolve: 具有半徑、方向和閾值控制的藍寶石風格邊緣感知模糊。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "閾值"
+    }
+   }
+  },
+  "sapphire_zdefocus": {
+   "name": "Sapphire ZDefocus",
+   "description": "ZDefocus: 具有半徑、方向和閾值控制的藍寶石風格邊緣感知模糊。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "閾值"
+    }
+   }
+  },
+  "sapphire_zebrafy": {
+   "name": "Sapphire Zebrafy",
+   "description": "Zebrafy: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_zebrafycolor": {
+   "name": "Sapphire ZebrafyColor",
+   "description": "ZebrafyColor: 藍寶石風格的色彩調整，具有色調、飽和度、亮度和五種色調風格。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "飽和度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_zfogexponential": {
+   "name": "Sapphire ZFogExponential",
+   "description": "ZFogExponential: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_zfoglinear": {
+   "name": "Sapphire ZFogLinear",
+   "description": "ZFogLinear: 藍寶石風格的程式紋理，具有比例、速度、覆蓋範圍以及六種噪音和圖案樣式。",
+   "params": {
+    "scale": {
+     "label": "縮放"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "覆蓋範圍"
+    },
+    "color1": {
+     "label": "顏色1"
+    },
+    "color2": {
+     "label": "顏色2"
+    },
+    "style": {
+     "label": "樣式"
+    }
+   }
+  },
+  "sapphire_zglow": {
+   "name": "Sapphire ZGlow",
+   "description": "ZGlow: 藍寶石風格的光通道，具有閾值、半徑、顏色和多種環、噪音和彩虹樣式。",
+   "params": {
+    "color": {
+     "label": "顏色"
+    },
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "style": {
+     "label": "樣式"
+    },
+    "amount": {
+     "label": "數量"
     }
    }
   }

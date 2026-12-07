@@ -38,6 +38,7 @@
 #include <mutex>
 #include <optional>
 #include <string_view>
+#include <unordered_map>
 #include <vector>
 
 namespace am {
@@ -698,10 +699,6 @@ SkM44 TurnOf(float x, float y, float z) {
 SkM44 SpinOf(float degrees) {
     const float a = degrees * 3.14159265f / 180;
     return Columns3(std::cos(a), -std::sin(a), 0, std::sin(a), std::cos(a), 0, 0, 0, 1);
-}
-
-std::vector<float> columns3(const SkM44& m) {
-    return {m.rc(0, 0), m.rc(1, 0), m.rc(2, 0), m.rc(0, 1), m.rc(1, 1), m.rc(2, 1), m.rc(0, 2), m.rc(1, 2), m.rc(2, 2)};
 }
 
 sk_sp<SkImageFilter> BoxPass(sk_sp<SkImageFilter> input, float reach, SkV2 dir, SkV2 shift) {
@@ -1559,7 +1556,6 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
         return *shape;
     };
     const auto fromLayer = [&] { return SkMatrix::Translate(-area.left(), -area.top()) * placed * SkMatrix::Translate(own().left(), own().top()); };
-    const auto columns = [](const SkMatrix& m) { return std::vector<float>{m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]}; };
     const bool withBackdrop = content != nullptr;
     sk_sp<SkImageFilter> f = std::move(content);
     bool any = false;
@@ -1619,6 +1615,27 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
             if (!shown.isEmpty() && !shown.intersect(ShapePath(layer, t).getBounds())) shown = SkRect::MakeEmpty();
             const SkRect& tiled = shown.isFinite() && !shown.isEmpty() ? shown : own();
             const SkMatrix fromTile = SkMatrix::Translate(-area.left(), -area.top()) * placed * SkMatrix::Translate(tiled.left(), tiled.top());
+            std::unordered_map<std::string_view, const Property*> propIndex;
+            propIndex.reserve(e.props.size());
+            for (const Property& p : e.props) propIndex.emplace(p.name, &p);
+            std::unordered_map<std::string_view, const Anim*> defaultIndex;
+            if (defaults) {
+                defaultIndex.reserve(defaults->size());
+                for (const auto& [name, anim] : *defaults) defaultIndex.emplace(name, &anim);
+            }
+            const auto valueOf = [&](const Property* prop, std::string_view name, int i, float time, float fallback) {
+                if (defaults) {
+                    const auto d = defaultIndex.find(name);
+                    if (d != defaultIndex.end()) fallback = d->second->get(i, time, fallback);
+                }
+                if (!prop) return fallback;
+                const float v = prop->anim.get(i, time, fallback);
+                return std::isfinite(v) ? v : fallback;
+            };
+            const auto value = [&](std::string_view name, int i, float fallback) {
+                const auto p = propIndex.find(name);
+                return valueOf(p == propIndex.end() ? nullptr : p->second, name, i, t, fallback);
+            };
             SkRuntimeShaderBuilder b(d->shader);
             const std::shared_ptr<const Palette> colors = d->palette ? this->palette(e, d, t) : nullptr;
             if (colors) {
@@ -1635,38 +1652,51 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
                 zoom = std::sqrt(std::fabs(m.getScaleX() * m.getScaleY() - m.getSkewX() * m.getSkewY()));
                 if (!std::isfinite(zoom) || zoom < 0.01f) zoom = 1;
             }
-            const std::shared_ptr<const GlyphAtlas> letters = d->glyphs ? AtlasFor(Characters(e, defaults, d->texts, t), Value(e, defaults, "cell", 0, t, 12) * zoom) : nullptr;
+            const std::shared_ptr<const GlyphAtlas> letters = d->glyphs ? AtlasFor(Characters(e, defaults, d->texts, t), value("cell", 0, 12) * zoom) : nullptr;
             if (sk_sp<SkImage> sheet = letters ? OnGpu(letters->image) : nullptr) b.child("glyphs") = sheet->makeShader(SkSamplingOptions(SkFilterMode::kLinear));
             std::optional<particles::Beat> beat;
             const auto beatNow = [&]() -> const particles::Beat& {
-                if (!beat) beat = particles::LastBeat(scene.beats, timeMs / 1000.0, 1 << std::clamp((int)std::lround(Value(e, defaults, "beats", 0, t, 0)), 0, 2),
-                                                      Value(e, defaults, "offset", 0, t, 0), Value(e, defaults, "bpm", 0, t, 120));
+                if (!beat) beat = particles::LastBeat(scene.beats, timeMs / 1000.0, 1 << std::clamp((int)std::lround(value("beats", 0, 0)), 0, 2),
+                                                      value("offset", 0, 0), value("bpm", 0, 120));
                 return *beat;
             };
+            std::vector<float> uniformValues;
+            std::vector<int> uniformInts;
             const auto fill = [&](SkRuntimeShaderBuilder& b, float s) {
                 const SkMatrix toShader = SkMatrix::Scale(s, s) * (backdropTiles ? SkMatrix::I() : fromTile);
                 for (const SkRuntimeEffect::Uniform& u : b.effect()->uniforms()) {
-                    const std::string name(u.name);
+                    const std::string_view name(u.name);
                     const int n = (int)(u.sizeInBytes() / 4);
-                    std::vector<float> v(n);
-                    const bool automatic = !(defaults && defaults->count(name));
+                    const Property* prop = nullptr;
+                    const auto property = propIndex.find(name);
+                    if (property != propIndex.end()) prop = property->second;
+                    std::vector<float>& v = uniformValues;
+                    v.assign(n, 0.0f);
+                    const bool automatic = defaultIndex.find(name) == defaultIndex.end();
                     if (automatic && name == "size") v = {shaderArea.width() * s, shaderArea.height() * s};
                     else if (automatic && name == "time") v = {e.owner ? (float)((layer.steppedMs(timeMs) - e.ownerStart) / 1000.0) : seconds};
                     else if (automatic && name == "layer") v = {std::max(tiled.width(), 1.0f), std::max(tiled.height(), 1.0f)};
                     else if (automatic && name == "cropped") v = {!backdropTiles && layer.kind != "embedScene" && CroppedBefore(layer, t, at) ? 1.0f : 0.0f};
-                    else if (automatic && name == "fromLayer") v = columns(toShader);
+                    else if (automatic && name == "fromLayer") v = {toShader[0], toShader[3], toShader[6], toShader[1], toShader[4], toShader[7], toShader[2], toShader[5], toShader[8]};
                     else if (automatic && name == "toLayer") {
                         SkMatrix inverse;
-                        v = columns(!backdropTiles && toShader.invert(&inverse) ? inverse : SkMatrix::I());
+                        const SkMatrix m = !backdropTiles && toShader.invert(&inverse) ? inverse : SkMatrix::I();
+                        v = {m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]};
                     }
                     else if (automatic && name == "duration") v = {(float)((layer.endTime - layer.startTime) / 1000.0)};
                     else if (automatic && name == "cycles") {
                         const double span = std::max((double)(layer.endTime - layer.startTime), 1.0);
+                        const Property* frequency = nullptr;
+                        const auto found = propIndex.find("frequency");
+                        if (found != propIndex.end()) frequency = found->second;
                         double sum = 0;
-                        for (int k = 0; k < 64; k++) sum += Value(e, defaults, "frequency", 0, (float)(seconds * (k + 0.5) / 64 * 1000.0 / span), 0);
+                        for (int k = 0; k < 64; k++) sum += valueOf(frequency, "frequency", 0, (float)(seconds * (k + 0.5) / 64 * 1000.0 / span), 0);
                         v = {(float)(sum * seconds / 64)};
                     }
-                    else if (automatic && name == "orient") v = columns3(Orientation(layer, timeMs));
+                    else if (automatic && name == "orient") {
+                        const SkM44 m = Orientation(layer, timeMs);
+                        v = {m.rc(0, 0), m.rc(1, 0), m.rc(2, 0), m.rc(0, 1), m.rc(1, 1), m.rc(2, 1), m.rc(0, 2), m.rc(1, 2), m.rc(2, 2)};
+                    }
                     else if (automatic && name == "paletteSize") v = {colors ? (float)colors->colors.size() : 0.0f};
                     else if (automatic && name == "paletteSpread") v = {colors ? colors->spread : 1.0f};
                     else if (automatic && name == "swatches" && colors) {
@@ -1685,19 +1715,20 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
                     else if (automatic && name == "pixel") v = {tPixel > 0 ? tPixel : 1.0f};
                     else if (automatic && name == "sourceInset" && (e.id == "absent.box" || e.id == "absent.flip")) v = {any ? 0.0f : sourceInset};
                     else if (automatic && name == "screen") v = {-area.left() * s, -area.top() * s, scene.width * s, scene.height * s};
-                    else if (automatic && name == "beat") v = {particles::Envelope(beatNow().since, Value(e, defaults, "decay", 0, t, 0.4f))};
+                    else if (automatic && name == "beat") v = {particles::Envelope(beatNow().since, value("decay", 0, 0.4f))};
                     else if (automatic && name == "beatTime") v = {(float)beatNow().since};
                     else if (automatic && name == "beatIndex") v = {(float)beatNow().index};
-                    else if (u.isColor() && n == 4) v = {Value(e, defaults, name, 1, t, 0), Value(e, defaults, name, 2, t, 0),
-                                                         Value(e, defaults, name, 3, t, 0), Value(e, defaults, name, 0, t, 1)};
+                    else if (u.isColor() && n == 4) v = {valueOf(prop, name, 1, t, 0), valueOf(prop, name, 2, t, 0),
+                                                          valueOf(prop, name, 3, t, 0), valueOf(prop, name, 0, t, 1)};
                     else {
                         const float paramScale = e.id == "absent.flip" && (name == "position" || name == "pivot") ? tEffectScale : 1;
-                        for (int i = 0; i < n; i++) v[i] = Value(e, defaults, name, i, t, 0) * paramScale;
+                        for (int i = 0; i < n; i++) v[i] = valueOf(prop, name, i, t, 0) * paramScale;
                     }
                     v.resize(n);
                     if (u.type >= SkRuntimeEffect::Uniform::Type::kInt) {
-                        std::vector<int> ints(v.begin(), v.end());
-                        b.uniform(u.name).set(ints.data(), n);
+                        uniformInts.resize(n);
+                        for (int i = 0; i < n; i++) uniformInts[i] = (int)v[i];
+                        b.uniform(u.name).set(uniformInts.data(), n);
                     } else {
                         b.uniform(u.name).set(v.data(), n);
                     }

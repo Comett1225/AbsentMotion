@@ -1,0 +1,429 @@
+{
+  "name": "TextureLoops",
+  "url": "https://borisfx.com/documentation/sapphire/ae/textureloops/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "button",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "slider",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using; softens edges or quantization artifacts of the mask and smooths out time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask; lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Inverts the black and white of the Mocha Mask before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask; 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "slider",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": false,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied: Union uses the area covered by both together, Intersect uses the overlapping area, Mocha Only ignores the Input Mask."
+    },
+    {
+      "name": "Frequency",
+      "type": "slider",
+      "default": 3,
+      "range": "0.01 or greater",
+      "description": "The spatial frequency of the texture. Increase to zoom out, decrease to zoom in."
+    },
+    {
+      "name": "Frequency Rel X",
+      "type": "slider",
+      "default": 1,
+      "range": "0.01 or greater",
+      "description": "The relative horizontal frequency of the texture. Increase to stretch it vertically or decrease to stretch it horizontally."
+    },
+    {
+      "name": "Loop Freq",
+      "type": "slider",
+      "default": 4,
+      "range": "1 or greater",
+      "description": "Frequency of the loops within the noise patterns. Increase for more concentric loops, decrease for fewer."
+    },
+    {
+      "name": "Phase Start",
+      "type": "slider",
+      "default": 0,
+      "range": "any",
+      "description": "The phase of the ring loops; shifts them inwards or outwards."
+    },
+    {
+      "name": "Phase Speed",
+      "type": "slider",
+      "default": 0.1,
+      "range": "any",
+      "description": "The automatic change in phase over time."
+    },
+    {
+      "name": "Seed",
+      "type": "slider",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Initializes the random number generator; different seeds give different results and the same value gives a repeatable result."
+    },
+    {
+      "name": "Thickness",
+      "type": "slider",
+      "default": 0.1,
+      "range": "-1 to 2",
+      "description": "Controls the thickness of the loops."
+    },
+    {
+      "name": "Softness",
+      "type": "slider",
+      "default": 0.2,
+      "range": "0.01 or greater",
+      "description": "The softness of the edges of the loop shapes; increase for smoother edges or to reduce aliasing."
+    },
+    {
+      "name": "Smooth",
+      "type": "slider",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Amount to blur the loop shapes before combining; increase for a defocus look or to help remove aliasing artifacts."
+    },
+    {
+      "name": "Shift",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Translation offset of the texture; since it is procedurally generated it can be shifted with no repeating units or seams."
+    },
+    {
+      "name": "Pre Scale Lights",
+      "type": "slider",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the noise pattern by this value before applying the color parameters."
+    },
+    {
+      "name": "Pre Offset Darks",
+      "type": "slider",
+      "default": 0,
+      "range": "any",
+      "description": "Offsets the darker regions of the noise pattern before applying the color parameters."
+    },
+    {
+      "name": "Brightness1",
+      "type": "slider",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of Color1; increase for more contrast."
+    },
+    {
+      "name": "Color1",
+      "type": "color",
+      "default": [1, 1, 1],
+      "range": "any",
+      "description": "The color of the 'brighter' parts of the texture; result colors are interpolated between Color0 and Color1."
+    },
+    {
+      "name": "Mid Color1 Enable",
+      "type": "checkbox",
+      "default": false,
+      "description": "Turns the Mid Color1 parameter on or off."
+    },
+    {
+      "name": "Mid Color1",
+      "type": "color",
+      "default": [0.7, 0.7, 0.7],
+      "range": "any",
+      "description": "'Darker' mid color between Color1 and Color0."
+    },
+    {
+      "name": "Mid Color2 Enable",
+      "type": "checkbox",
+      "default": false,
+      "description": "Turns the Mid Color2 parameter on or off."
+    },
+    {
+      "name": "Mid Color2",
+      "type": "color",
+      "default": [0.5, 0.5, 0.5],
+      "range": "any",
+      "description": "Mid color between Color1 and Color0."
+    },
+    {
+      "name": "Mid Color3 Enable",
+      "type": "checkbox",
+      "default": false,
+      "description": "Turns the Mid Color3 parameter on or off."
+    },
+    {
+      "name": "Mid Color3",
+      "type": "color",
+      "default": [0.2, 0.2, 0.2],
+      "range": "any",
+      "description": "'Lighter' mid color between Color1 and Color0."
+    },
+    {
+      "name": "Color0",
+      "type": "color",
+      "default": [0, 0, 0],
+      "range": "any",
+      "description": "The color of the 'darker' parts of the texture."
+    },
+    {
+      "name": "Offset0",
+      "type": "slider",
+      "default": 0,
+      "range": "any",
+      "description": "Adds this value to Color0; decrease to a negative value for more contrast."
+    },
+    {
+      "name": "Scale Lights",
+      "type": "slider",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the result after the colors are applied to the image."
+    },
+    {
+      "name": "Offset Darks",
+      "type": "slider",
+      "default": 0,
+      "range": "any",
+      "description": "Adds this gray value to the darker regions of the result; can be negative to increase contrast."
+    },
+    {
+      "name": "Hue Shift",
+      "type": "slider",
+      "default": 0,
+      "range": "any",
+      "description": "Shifts the hue of the texture, in revolutions from red to green to blue to red."
+    },
+    {
+      "name": "Saturation",
+      "type": "slider",
+      "default": 1,
+      "range": "any",
+      "description": "Scales color saturation; increase for more intense colors, set to 0 for monochrome."
+    },
+    {
+      "name": "Loops1 Freq",
+      "type": "slider",
+      "default": 1,
+      "range": "0.01 or greater",
+      "description": "Relative frequency of the first set of loops."
+    },
+    {
+      "name": "Loops2 Freq",
+      "type": "slider",
+      "default": 1,
+      "range": "0.01 or greater",
+      "description": "Relative frequency of the second set of loops."
+    },
+    {
+      "name": "Loops3 Freq",
+      "type": "slider",
+      "default": 1,
+      "range": "0.01 or greater",
+      "description": "Relative frequency of the third set of loops."
+    },
+    {
+      "name": "Loops1 Thick",
+      "type": "slider",
+      "default": 0,
+      "range": "-1 to 1",
+      "description": "Adds this amount to the thickness of the first set of loops."
+    },
+    {
+      "name": "Loops2 Thick",
+      "type": "slider",
+      "default": 0,
+      "range": "-1 to 1",
+      "description": "Adds this amount to the thickness of the second set of loops."
+    },
+    {
+      "name": "Loops3 Thick",
+      "type": "slider",
+      "default": 0,
+      "range": "-1 to 1",
+      "description": "Adds this amount to the thickness of the third set of loops."
+    },
+    {
+      "name": "Loops1 Bright",
+      "type": "slider",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the first set of loops; set to zero to remove them."
+    },
+    {
+      "name": "Loops2 Bright",
+      "type": "slider",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the second set of loops; set to zero to remove them."
+    },
+    {
+      "name": "Loops3 Bright",
+      "type": "slider",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the third set of loops; set to zero to remove them."
+    },
+    {
+      "name": "Loops1 Color",
+      "type": "color",
+      "default": [1, 1, 1],
+      "range": "any",
+      "description": "Color of the first set of loops."
+    },
+    {
+      "name": "Loops2 Color",
+      "type": "color",
+      "default": [1, 1, 1],
+      "range": "any",
+      "description": "Color of the second set of loops."
+    },
+    {
+      "name": "Loops3 Color",
+      "type": "color",
+      "default": [1, 1, 1],
+      "range": "any",
+      "description": "Color of the third set of loops."
+    },
+    {
+      "name": "Invert",
+      "type": "checkbox",
+      "default": false,
+      "description": "Inverts the resulting texture colors; similar to swapping Color0 and Color1."
+    },
+    {
+      "name": "Combine Loops",
+      "type": "popup",
+      "default": "Diff",
+      "modes": ["Add", "Screen", "Diff", "Comp"],
+      "description": "Operation used to combine the colors of the three sets of loops: Add adds them, Screen uses a screen transfer mode, Diff uses a difference operator, Comp composites the second over the third and the first over that."
+    },
+    {
+      "name": "Bg Brightness",
+      "type": "slider",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "The background brightness is scaled by this value before being combined with the texture."
+    },
+    {
+      "name": "Combine",
+      "type": "popup",
+      "default": "Texture Only",
+      "modes": ["Texture Only", "Mult", "Add", "Screen", "Difference", "Overlay"],
+      "description": "Determines how the texture is combined with the Background: Texture Only gives only the texture, Mult multiplies, Add adds, Screen blends with a screen operation, Difference takes the difference, Overlay uses an overlay function."
+    },
+    {
+      "name": "Input Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency of the input."
+    },
+    {
+      "name": "Output Opacity",
+      "type": "popup",
+      "default": "Copy From Input",
+      "modes": ["All Opaque", "Copy From Input"],
+      "description": "Determines the opacity/transparency of the result: All Opaque makes it fully opaque, Copy From Input copies opacity from the current layer."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask: the luminance of RGB or only the Alpha channel."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "slider",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input by this amount before using; provides a smoother transition between matted and unmatted areas, and has no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": false,
+      "description": "Inverts the Matte input so the effect is applied to areas where the Matte is black instead of white; has no effect unless the Matte input is provided."
+    }
+  ],
+  "algorithm": "Builds a procedural noise field at Frequency/Frequency Rel X (seeded by Seed, offset by Shift) and uses it to drive periodic ring/loop shapes: the noise value changes the phase (scaled by Loop Freq, offset by Phase Start, advanced over time by Phase Speed), which is shaped into concentric loops whose thickness is set by Thickness and whose edges are softened by Softness; the shapes are optionally blurred by Smooth. Three independent loop sets are produced, each with a relative frequency (Loops1/2/3 Freq), thickness offset (Loops1/2/3 Thick), brightness (Loops1/2/3 Bright) and color (Loops1/2/3 Color), and are combined by Combine Loops (Add, Screen, Diff or Comp). The combined pattern is pre-scaled and remapped through a color ramp interpolating Color0 through the optional Mid Colors to Color1, then adjusted by Scale Lights, Offset Darks, Hue Shift, Saturation and optional Invert. The texture is finally combined with the Background via Combine (default Texture Only) and masked via the Mask input; opacity is copied from the input or forced opaque."
+}

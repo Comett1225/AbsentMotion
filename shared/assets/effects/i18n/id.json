@@ -24,7 +24,10 @@
   "aetone": "Warna dan nada",
   "aetime": "Waktu dan gerakan",
   "aenoise": "Pembuatan dan noise",
-  "aekey": "Matte/Mask/Key"
+  "aekey": "Matte/Mask/Key",
+  "sapphire": "Sapphire",
+  "aftereffects": "After Effects",
+  "cycore": "CyCoreFX HD"
  },
  "effects": {
   "advancedchromakey": {
@@ -12172,6 +12175,5619 @@
     },
     "freeze": {
      "label": "Waktu Beku"
+    }
+   }
+  },
+  "sapphire_advanceddefocus": {
+   "name": "Sapphire AdvancedDefocus",
+   "description": "AdvancedDefocus: Kekaburan tepi bergaya Safir dengan kontrol radius, arah, dan ambang batas.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_aurora": {
+   "name": "Sapphire Aurora",
+   "description": "Aurora: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_autopaint": {
+   "name": "Sapphire AutoPaint",
+   "description": "AutoPaint: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_bandpass": {
+   "name": "Sapphire BandPass",
+   "description": "BandPass: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_beauty": {
+   "name": "Sapphire Beauty",
+   "description": "Beauty: Kekaburan tepi bergaya Safir dengan kontrol radius, arah, dan ambang batas.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_blurchannels": {
+   "name": "Sapphire BlurChannels",
+   "description": "BlurChannels: Kekaburan tepi bergaya Safir dengan kontrol radius, arah, dan ambang batas.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_blurchroma": {
+   "name": "Sapphire BlurChroma",
+   "description": "BlurChroma: Kekaburan tepi bergaya Safir dengan kontrol radius, arah, dan ambang batas.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_blurmocurves": {
+   "name": "Sapphire BlurMoCurves",
+   "description": "BlurMoCurves: Kekaburan tepi bergaya Safir dengan kontrol radius, arah, dan ambang batas.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_blurmotion": {
+   "name": "Sapphire BlurMotion",
+   "description": "BlurMotion: Kekaburan tepi bergaya Safir dengan kontrol radius, arah, dan ambang batas.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_bokehlights": {
+   "name": "Sapphire BokehLights",
+   "description": "BokehLights: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_brushchalk": {
+   "name": "Sapphire BrushChalk",
+   "description": "BrushChalk: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_brushoil": {
+   "name": "Sapphire BrushOil",
+   "description": "BrushOil: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_cardflip": {
+   "name": "Sapphire CardFlip",
+   "description": "CardFlip: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_cartoonpaint": {
+   "name": "Sapphire CartoonPaint",
+   "description": "CartoonPaint: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_caustics": {
+   "name": "Sapphire Caustics",
+   "description": "Caustics: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_channelswitcher": {
+   "name": "Sapphire ChannelSwitcher",
+   "description": "ChannelSwitcher: Penyesuaian warna gaya Safir dengan rona, saturasi, kecerahan, dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_clampchroma": {
+   "name": "Sapphire ClampChroma",
+   "description": "ClampChroma: Penyesuaian warna gaya Safir dengan rona, saturasi, kecerahan, dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_cloudscolorsmooth": {
+   "name": "Sapphire CloudsColorSmooth",
+   "description": "CloudsColorSmooth: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_cloudsmultcolor": {
+   "name": "Sapphire CloudsMultColor",
+   "description": "CloudsMultColor: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_cloudsperspective": {
+   "name": "Sapphire CloudsPerspective",
+   "description": "CloudsPerspective: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_cloudspsyko": {
+   "name": "Sapphire CloudsPsyko",
+   "description": "CloudsPsyko: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_cloudsvortex": {
+   "name": "Sapphire CloudsVortex",
+   "description": "CloudsVortex: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_colorfuse": {
+   "name": "Sapphire ColorFuse",
+   "description": "ColorFuse: Penyesuaian warna gaya Safir dengan rona, saturasi, kecerahan, dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_convolve": {
+   "name": "Sapphire Convolve",
+   "description": "Convolve: Kekaburan tepi bergaya Safir dengan kontrol radius, arah, dan ambang batas.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_convolvecomp": {
+   "name": "Sapphire ConvolveComp",
+   "description": "ConvolveComp: Kekaburan tepi bergaya Safir dengan kontrol radius, arah, dan ambang batas.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_crosshatch": {
+   "name": "Sapphire Crosshatch",
+   "description": "Crosshatch: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_cuttodissolve": {
+   "name": "Sapphire CutToDissolve",
+   "description": "CutToDissolve: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_defocusprism": {
+   "name": "Sapphire DefocusPrism",
+   "description": "DefocusPrism: Kekaburan tepi bergaya Safir dengan kontrol radius, arah, dan ambang batas.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_diffuse": {
+   "name": "Sapphire Diffuse",
+   "description": "Diffuse: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_digitaldamage": {
+   "name": "Sapphire DigitalDamage",
+   "description": "DigitalDamage: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_dissolve": {
+   "name": "Sapphire Dissolve",
+   "description": "Dissolve: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolveautopaint": {
+   "name": "Sapphire DissolveAutoPaint",
+   "description": "DissolveAutoPaint: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolvebubble": {
+   "name": "Sapphire DissolveBubble",
+   "description": "DissolveBubble: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolvedefocus": {
+   "name": "Sapphire DissolveDefocus",
+   "description": "DissolveDefocus: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolvediffuse": {
+   "name": "Sapphire DissolveDiffuse",
+   "description": "DissolveDiffuse: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolvedigitaldamage": {
+   "name": "Sapphire DissolveDigitalDamage",
+   "description": "DissolveDigitalDamage: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolvedistort": {
+   "name": "Sapphire DissolveDistort",
+   "description": "DissolveDistort: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolveedgerays": {
+   "name": "Sapphire DissolveEdgeRays",
+   "description": "DissolveEdgeRays: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_dissolvefilm": {
+   "name": "Sapphire DissolveFilm",
+   "description": "DissolveFilm: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolveflashbulbs": {
+   "name": "Sapphire DissolveFlashbulbs",
+   "description": "DissolveFlashbulbs: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_dissolveglare": {
+   "name": "Sapphire DissolveGlare",
+   "description": "DissolveGlare: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_dissolveglint": {
+   "name": "Sapphire DissolveGlint",
+   "description": "DissolveGlint: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_dissolveglintrainbow": {
+   "name": "Sapphire DissolveGlintRainbow",
+   "description": "DissolveGlintRainbow: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_dissolveglow": {
+   "name": "Sapphire DissolveGlow",
+   "description": "DissolveGlow: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_dissolvelensflare": {
+   "name": "Sapphire DissolveLensFlare",
+   "description": "DissolveLensFlare: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_dissolvelightleak": {
+   "name": "Sapphire DissolveLightLeak",
+   "description": "DissolveLightLeak: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_dissolveluma": {
+   "name": "Sapphire DissolveLuma",
+   "description": "DissolveLuma: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolvepixelmosh": {
+   "name": "Sapphire DissolvePixelMosh",
+   "description": "DissolvePixelMosh: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolvepixelsort": {
+   "name": "Sapphire DissolvePixelSort",
+   "description": "DissolvePixelSort: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolvepuddle": {
+   "name": "Sapphire DissolvePuddle",
+   "description": "DissolvePuddle: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolverays": {
+   "name": "Sapphire DissolveRays",
+   "description": "DissolveRays: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_dissolvespeckle": {
+   "name": "Sapphire DissolveSpeckle",
+   "description": "DissolveSpeckle: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolvestatic": {
+   "name": "Sapphire DissolveStatic",
+   "description": "DissolveStatic: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolvetiles": {
+   "name": "Sapphire DissolveTiles",
+   "description": "DissolveTiles: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolveultraglow": {
+   "name": "Sapphire DissolveUltraGlow",
+   "description": "DissolveUltraGlow: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_dissolvevortex": {
+   "name": "Sapphire DissolveVortex",
+   "description": "DissolveVortex: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolvewaves": {
+   "name": "Sapphire DissolveWaves",
+   "description": "DissolveWaves: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolvezap": {
+   "name": "Sapphire DissolveZap",
+   "description": "DissolveZap: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_distort": {
+   "name": "Sapphire Distort",
+   "description": "Distort: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_distortblur": {
+   "name": "Sapphire DistortBlur",
+   "description": "DistortBlur: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_distortchroma": {
+   "name": "Sapphire DistortChroma",
+   "description": "DistortChroma: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_distortrgb": {
+   "name": "Sapphire DistortRGB",
+   "description": "DistortRGB: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_dogvision": {
+   "name": "Sapphire DogVision",
+   "description": "DogVision: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_edgeawareblur": {
+   "name": "Sapphire EdgeAwareBlur",
+   "description": "EdgeAwareBlur: Kekaburan tepi bergaya Safir dengan kontrol radius, arah, dan ambang batas.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_edgeblur": {
+   "name": "Sapphire EdgeBlur",
+   "description": "EdgeBlur: Kekaburan tepi bergaya Safir dengan kontrol radius, arah, dan ambang batas.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_edgedetect": {
+   "name": "Sapphire EdgeDetect",
+   "description": "EdgeDetect: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_edgedetectdouble": {
+   "name": "Sapphire EdgeDetectDouble",
+   "description": "EdgeDetectDouble: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_edgeflash": {
+   "name": "Sapphire EdgeFlash",
+   "description": "EdgeFlash: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_edgesindirection": {
+   "name": "Sapphire EdgesInDirection",
+   "description": "EdgesInDirection: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_effect": {
+   "name": "Sapphire Effect",
+   "description": "Effect: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_embossdistort": {
+   "name": "Sapphire EmbossDistort",
+   "description": "EmbossDistort: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_embossglass": {
+   "name": "Sapphire EmbossGlass",
+   "description": "EmbossGlass: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_embossshiny": {
+   "name": "Sapphire EmbossShiny",
+   "description": "EmbossShiny: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_etching": {
+   "name": "Sapphire Etching",
+   "description": "Etching: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_feedback": {
+   "name": "Sapphire Feedback",
+   "description": "Feedback: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_feedbackbubble": {
+   "name": "Sapphire FeedbackBubble",
+   "description": "FeedbackBubble: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_feedbackdistort": {
+   "name": "Sapphire FeedbackDistort",
+   "description": "FeedbackDistort: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_fieldremove": {
+   "name": "Sapphire FieldRemove",
+   "description": "FieldRemove: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_filmburn": {
+   "name": "Sapphire FilmBurn",
+   "description": "FilmBurn: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_filmburntransition": {
+   "name": "Sapphire FilmBurnTransition",
+   "description": "FilmBurnTransition: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_filmdamage": {
+   "name": "Sapphire FilmDamage",
+   "description": "FilmDamage: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_filmroll": {
+   "name": "Sapphire FilmRoll",
+   "description": "FilmRoll: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_flashbulbs": {
+   "name": "Sapphire Flashbulbs",
+   "description": "Flashbulbs: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_flickermatch": {
+   "name": "Sapphire FlickerMatch",
+   "description": "FlickerMatch: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_flickermatchcolor": {
+   "name": "Sapphire FlickerMatchColor",
+   "description": "FlickerMatchColor: Penyesuaian warna gaya Safir dengan rona, saturasi, kecerahan, dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_flickermatchmatte": {
+   "name": "Sapphire FlickerMatchMatte",
+   "description": "FlickerMatchMatte: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_flickermchmattecolor": {
+   "name": "Sapphire FlickerMchMatteColor",
+   "description": "FlickerMchMatteColor: Penyesuaian warna gaya Safir dengan rona, saturasi, kecerahan, dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_flickerremove": {
+   "name": "Sapphire FlickerRemove",
+   "description": "FlickerRemove: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_flickerremovecolor": {
+   "name": "Sapphire FlickerRemoveColor",
+   "description": "FlickerRemoveColor: Penyesuaian warna gaya Safir dengan rona, saturasi, kecerahan, dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_flickerremovematte": {
+   "name": "Sapphire FlickerRemoveMatte",
+   "description": "FlickerRemoveMatte: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_flickerrmmattecolor": {
+   "name": "Sapphire FlickerRmMatteColor",
+   "description": "FlickerRmMatteColor: Penyesuaian warna gaya Safir dengan rona, saturasi, kecerahan, dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_fluttercut": {
+   "name": "Sapphire FlutterCut",
+   "description": "FlutterCut: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_flyseyecircles": {
+   "name": "Sapphire FlysEyeCircles",
+   "description": "FlysEyeCircles: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_flyseyehex": {
+   "name": "Sapphire FlysEyeHex",
+   "description": "FlysEyeHex: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_flyseyerect": {
+   "name": "Sapphire FlysEyeRect",
+   "description": "FlysEyeRect: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_freelens": {
+   "name": "Sapphire FreeLens",
+   "description": "FreeLens: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_freezeframe": {
+   "name": "Sapphire FreezeFrame",
+   "description": "FreezeFrame: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_getframe": {
+   "name": "Sapphire GetFrame",
+   "description": "GetFrame: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_glare": {
+   "name": "Sapphire Glare",
+   "description": "Glare: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_glintrainbow": {
+   "name": "Sapphire GlintRainbow",
+   "description": "GlintRainbow: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_glowaura": {
+   "name": "Sapphire GlowAura",
+   "description": "GlowAura: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_glowdarks": {
+   "name": "Sapphire GlowDarks",
+   "description": "GlowDarks: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_glowdist": {
+   "name": "Sapphire GlowDist",
+   "description": "GlowDist: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_glownoise": {
+   "name": "Sapphire GlowNoise",
+   "description": "GlowNoise: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_gloworthicon": {
+   "name": "Sapphire GlowOrthicon",
+   "description": "GlowOrthicon: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_glowrainbow": {
+   "name": "Sapphire GlowRainbow",
+   "description": "GlowRainbow: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_glowrings": {
+   "name": "Sapphire GlowRings",
+   "description": "GlowRings: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_gradient": {
+   "name": "Sapphire Gradient",
+   "description": "Gradient: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_gradientmulti": {
+   "name": "Sapphire GradientMulti",
+   "description": "GradientMulti: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_gradientradial": {
+   "name": "Sapphire GradientRadial",
+   "description": "GradientRadial: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_grain": {
+   "name": "Sapphire Grain",
+   "description": "Grain: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_grainremove": {
+   "name": "Sapphire GrainRemove",
+   "description": "GrainRemove: Kekaburan tepi bergaya Safir dengan kontrol radius, arah, dan ambang batas.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_grainstatic": {
+   "name": "Sapphire GrainStatic",
+   "description": "GrainStatic: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_grunge": {
+   "name": "Sapphire Grunge",
+   "description": "Grunge: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_halation": {
+   "name": "Sapphire Halation",
+   "description": "Halation: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_halftone": {
+   "name": "Sapphire HalfTone",
+   "description": "HalfTone: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_halftonecolor": {
+   "name": "Sapphire HalfToneColor",
+   "description": "HalfToneColor: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_halftonerings": {
+   "name": "Sapphire HalfToneRings",
+   "description": "HalfToneRings: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_hotspots": {
+   "name": "Sapphire Hotspots",
+   "description": "Hotspots: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_hyperpull": {
+   "name": "Sapphire HyperPull",
+   "description": "HyperPull: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_hyperpush": {
+   "name": "Sapphire HyperPush",
+   "description": "HyperPush: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_jitterframes": {
+   "name": "Sapphire JitterFrames",
+   "description": "JitterFrames: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_jpegdamage": {
+   "name": "Sapphire JpegDamage",
+   "description": "JpegDamage: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_kaleidodiamonds": {
+   "name": "Sapphire KaleidoDiamonds",
+   "description": "KaleidoDiamonds: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_kaleidooct": {
+   "name": "Sapphire KaleidoOct",
+   "description": "KaleidoOct: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_kaleidopolar": {
+   "name": "Sapphire KaleidoPolar",
+   "description": "KaleidoPolar: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_kaleidoradial": {
+   "name": "Sapphire KaleidoRadial",
+   "description": "KaleidoRadial: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_kaleidosquares": {
+   "name": "Sapphire KaleidoSquares",
+   "description": "KaleidoSquares: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_kaleidotriangles": {
+   "name": "Sapphire KaleidoTriangles",
+   "description": "KaleidoTriangles: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_laserbeam": {
+   "name": "Sapphire LaserBeam",
+   "description": "LaserBeam: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_layer": {
+   "name": "Sapphire Layer",
+   "description": "Layer: Penyesuaian warna gaya Safir dengan rona, saturasi, kecerahan, dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_lensflare": {
+   "name": "Sapphire LensFlare",
+   "description": "LensFlare: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_lensflareautotrack": {
+   "name": "Sapphire LensFlareAutoTrack",
+   "description": "LensFlareAutoTrack: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_light3d": {
+   "name": "Sapphire Light3D",
+   "description": "Light3D: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_lightleak": {
+   "name": "Sapphire LightLeak",
+   "description": "LightLeak: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_luna": {
+   "name": "Sapphire Luna",
+   "description": "Luna: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_mathops": {
+   "name": "Sapphire MathOps",
+   "description": "MathOps: Penyesuaian warna gaya Safir dengan rona, saturasi, kecerahan, dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_matteops": {
+   "name": "Sapphire MatteOps",
+   "description": "MatteOps: Penyesuaian warna gaya Safir dengan rona, saturasi, kecerahan, dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_matteopscomp": {
+   "name": "Sapphire MatteOpsComp",
+   "description": "MatteOpsComp: Penyesuaian warna gaya Safir dengan rona, saturasi, kecerahan, dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_median": {
+   "name": "Sapphire Median",
+   "description": "Median: Kekaburan tepi bergaya Safir dengan kontrol radius, arah, dan ambang batas.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_mochawhip": {
+   "name": "Sapphire MochaWhip",
+   "description": "MochaWhip: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_monochrome": {
+   "name": "Sapphire Monochrome",
+   "description": "Monochrome: Penyesuaian warna gaya Safir dengan rona, saturasi, kecerahan, dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_mosaic": {
+   "name": "Sapphire Mosaic",
+   "description": "Mosaic: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_motiondetect": {
+   "name": "Sapphire MotionDetect",
+   "description": "MotionDetect: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_multitone": {
+   "name": "Sapphire MultiTone",
+   "description": "MultiTone: Penyesuaian warna gaya Safir dengan rona, saturasi, kecerahan, dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_muzzleflash": {
+   "name": "Sapphire MuzzleFlash",
+   "description": "MuzzleFlash: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_nearestcolor": {
+   "name": "Sapphire NearestColor",
+   "description": "NearestColor: Penyesuaian warna gaya Safir dengan rona, saturasi, kecerahan, dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_nightsky": {
+   "name": "Sapphire NightSky",
+   "description": "NightSky: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_ociotransform": {
+   "name": "Sapphire OCIOTransform",
+   "description": "OCIOTransform: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_parallaxstrips": {
+   "name": "Sapphire ParallaxStrips",
+   "description": "ParallaxStrips: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_parallaxstripstransition": {
+   "name": "Sapphire ParallaxStripsTransition",
+   "description": "ParallaxStripsTransition: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_pixelmosh": {
+   "name": "Sapphire PixelMosh",
+   "description": "PixelMosh: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_pixelsort": {
+   "name": "Sapphire PixelSort",
+   "description": "PixelSort: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_posterize": {
+   "name": "Sapphire Posterize",
+   "description": "Posterize: Penyesuaian warna gaya Safir dengan rona, saturasi, kecerahan, dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_prismlens": {
+   "name": "Sapphire PrismLens",
+   "description": "PrismLens: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_pseudocolor": {
+   "name": "Sapphire PseudoColor",
+   "description": "PseudoColor: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_psykoblobs": {
+   "name": "Sapphire PsykoBlobs",
+   "description": "PsykoBlobs: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_psykostripes": {
+   "name": "Sapphire PsykoStripes",
+   "description": "PsykoStripes: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_quadtone": {
+   "name": "Sapphire QuadTone",
+   "description": "QuadTone: Penyesuaian warna gaya Safir dengan rona, saturasi, kecerahan, dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_rackdfcomp": {
+   "name": "Sapphire RackDfComp",
+   "description": "RackDfComp: Kekaburan tepi bergaya Safir dengan kontrol radius, arah, dan ambang batas.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_randomedits": {
+   "name": "Sapphire RandomEdits",
+   "description": "RandomEdits: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_repairframes": {
+   "name": "Sapphire RepairFrames",
+   "description": "RepairFrames: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_retime": {
+   "name": "Sapphire Retime",
+   "description": "Retime: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_reverseclip": {
+   "name": "Sapphire ReverseClip",
+   "description": "ReverseClip: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_reverseedits": {
+   "name": "Sapphire ReverseEdits",
+   "description": "ReverseEdits: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_romantile": {
+   "name": "Sapphire RomanTile",
+   "description": "RomanTile: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_scanlinesmono": {
+   "name": "Sapphire ScanLinesMono",
+   "description": "ScanLinesMono: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_shake": {
+   "name": "Sapphire Shake",
+   "description": "Shake: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_shape": {
+   "name": "Sapphire Shape",
+   "description": "Shape: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_showbadcolors": {
+   "name": "Sapphire ShowBadColors",
+   "description": "ShowBadColors: Penyesuaian warna gaya Safir dengan rona, saturasi, kecerahan, dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_sketch": {
+   "name": "Sapphire Sketch",
+   "description": "Sketch: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_softfocus": {
+   "name": "Sapphire SoftFocus",
+   "description": "SoftFocus: Kekaburan tepi bergaya Safir dengan kontrol radius, arah, dan ambang batas.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_solarize": {
+   "name": "Sapphire Solarize",
+   "description": "Solarize: Penyesuaian warna gaya Safir dengan rona, saturasi, kecerahan, dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_sparkles": {
+   "name": "Sapphire Sparkles",
+   "description": "Sparkles: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_sparklescolor": {
+   "name": "Sapphire SparklesColor",
+   "description": "SparklesColor: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_streaks": {
+   "name": "Sapphire Streaks",
+   "description": "Streaks: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_stretchframeedges": {
+   "name": "Sapphire StretchFrameEdges",
+   "description": "StretchFrameEdges: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_stripslide": {
+   "name": "Sapphire StripSlide",
+   "description": "StripSlide: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_stripslidetransition": {
+   "name": "Sapphire StripSlideTransition",
+   "description": "StripSlideTransition: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_swish3d": {
+   "name": "Sapphire Swish3D",
+   "description": "Swish3D: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_swishpan": {
+   "name": "Sapphire SwishPan",
+   "description": "SwishPan: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_texturecells": {
+   "name": "Sapphire TextureCells",
+   "description": "TextureCells: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_texturechromaspiral": {
+   "name": "Sapphire TextureChromaSpiral",
+   "description": "TextureChromaSpiral: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_textureflux": {
+   "name": "Sapphire TextureFlux",
+   "description": "TextureFlux: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_texturefolded": {
+   "name": "Sapphire TextureFolded",
+   "description": "TextureFolded: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_textureloops": {
+   "name": "Sapphire TextureLoops",
+   "description": "TextureLoops: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_texturemicro": {
+   "name": "Sapphire TextureMicro",
+   "description": "TextureMicro: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_texturemoire": {
+   "name": "Sapphire TextureMoire",
+   "description": "TextureMoire: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_textureneurons": {
+   "name": "Sapphire TextureNeurons",
+   "description": "TextureNeurons: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_texturenoiseemboss": {
+   "name": "Sapphire TextureNoiseEmboss",
+   "description": "TextureNoiseEmboss: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_texturenoisepaint": {
+   "name": "Sapphire TextureNoisePaint",
+   "description": "TextureNoisePaint: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_textureplasma": {
+   "name": "Sapphire TexturePlasma",
+   "description": "TexturePlasma: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_textureridges": {
+   "name": "Sapphire TextureRidges",
+   "description": "TextureRidges: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_texturespots": {
+   "name": "Sapphire TextureSpots",
+   "description": "TextureSpots: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_texturetiles": {
+   "name": "Sapphire TextureTiles",
+   "description": "TextureTiles: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_textureweave": {
+   "name": "Sapphire TextureWeave",
+   "description": "TextureWeave: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_threshold": {
+   "name": "Sapphire Threshold",
+   "description": "Threshold: Penyesuaian warna gaya Safir dengan rona, saturasi, kecerahan, dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_tilescramble": {
+   "name": "Sapphire TileScramble",
+   "description": "TileScramble: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_timeaverage": {
+   "name": "Sapphire TimeAverage",
+   "description": "TimeAverage: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_timedisplace": {
+   "name": "Sapphire TimeDisplace",
+   "description": "TimeDisplace: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_timeslice": {
+   "name": "Sapphire TimeSlice",
+   "description": "TimeSlice: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_timewarprgb": {
+   "name": "Sapphire TimeWarpRGB",
+   "description": "TimeWarpRGB: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_tint": {
+   "name": "Sapphire Tint",
+   "description": "Tint: Penyesuaian warna gaya Safir dengan rona, saturasi, kecerahan, dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_trails": {
+   "name": "Sapphire Trails",
+   "description": "Trails: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_trailsdiffuse": {
+   "name": "Sapphire TrailsDiffuse",
+   "description": "TrailsDiffuse: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_transition": {
+   "name": "Sapphire Transition",
+   "description": "Transition: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_tvchannelchange": {
+   "name": "Sapphire TVChannelChange",
+   "description": "TVChannelChange: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_tvdamage": {
+   "name": "Sapphire TVDamage",
+   "description": "TVDamage: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_ultraglow": {
+   "name": "Sapphire UltraGlow",
+   "description": "UltraGlow: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_ultragrain": {
+   "name": "Sapphire UltraGrain",
+   "description": "UltraGrain: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_ultrazap": {
+   "name": "Sapphire UltraZap",
+   "description": "UltraZap: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_vhsdamage": {
+   "name": "Sapphire VHSDamage",
+   "description": "VHSDamage: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_vintagecolor2strip": {
+   "name": "Sapphire VintageColor2Strip",
+   "description": "VintageColor2Strip: Penyesuaian warna gaya Safir dengan rona, saturasi, kecerahan, dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_vintagecolor3strip": {
+   "name": "Sapphire VintageColor3Strip",
+   "description": "VintageColor3Strip: Penyesuaian warna gaya Safir dengan rona, saturasi, kecerahan, dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warpbubble": {
+   "name": "Sapphire WarpBubble",
+   "description": "WarpBubble: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warpbubble2": {
+   "name": "Sapphire WarpBubble2",
+   "description": "WarpBubble2: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warpcornerpin": {
+   "name": "Sapphire WarpCornerPin",
+   "description": "WarpCornerPin: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warpdrops": {
+   "name": "Sapphire WarpDrops",
+   "description": "WarpDrops: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warpfisheye": {
+   "name": "Sapphire WarpFishEye",
+   "description": "WarpFishEye: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warpmagnify": {
+   "name": "Sapphire WarpMagnify",
+   "description": "WarpMagnify: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warpperspective": {
+   "name": "Sapphire WarpPerspective",
+   "description": "WarpPerspective: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warppuddle": {
+   "name": "Sapphire WarpPuddle",
+   "description": "WarpPuddle: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warppuff": {
+   "name": "Sapphire WarpPuff",
+   "description": "WarpPuff: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warprepeat": {
+   "name": "Sapphire WarpRepeat",
+   "description": "WarpRepeat: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warptransform": {
+   "name": "Sapphire WarpTransform",
+   "description": "WarpTransform: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warpwaves": {
+   "name": "Sapphire WarpWaves",
+   "description": "WarpWaves: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warpwaves2": {
+   "name": "Sapphire WarpWaves2",
+   "description": "WarpWaves2: Lengkungan gaya Safir di sekitar titik pusat, dengan gaya riak, pusaran, gelombang, dan radial.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_whiplash": {
+   "name": "Sapphire WhipLash",
+   "description": "WhipLash: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipeblobs": {
+   "name": "Sapphire WipeBlobs",
+   "description": "WipeBlobs: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipebubble": {
+   "name": "Sapphire WipeBubble",
+   "description": "WipeBubble: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipecells": {
+   "name": "Sapphire WipeCells",
+   "description": "WipeCells: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipechecker": {
+   "name": "Sapphire WipeChecker",
+   "description": "WipeChecker: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipecircle": {
+   "name": "Sapphire WipeCircle",
+   "description": "WipeCircle: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipeclock": {
+   "name": "Sapphire WipeClock",
+   "description": "WipeClock: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipeclouds": {
+   "name": "Sapphire WipeClouds",
+   "description": "WipeClouds: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipediffuse": {
+   "name": "Sapphire WipeDiffuse",
+   "description": "WipeDiffuse: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipedots": {
+   "name": "Sapphire WipeDots",
+   "description": "WipeDots: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipedoublewedge": {
+   "name": "Sapphire WipeDoubleWedge",
+   "description": "WipeDoubleWedge: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipeflux": {
+   "name": "Sapphire WipeFlux",
+   "description": "WipeFlux: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipefourwedges": {
+   "name": "Sapphire WipeFourWedges",
+   "description": "WipeFourWedges: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipeline": {
+   "name": "Sapphire WipeLine",
+   "description": "WipeLine: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipemoire": {
+   "name": "Sapphire WipeMoire",
+   "description": "WipeMoire: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipepixelate": {
+   "name": "Sapphire WipePixelate",
+   "description": "WipePixelate: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipeplasma": {
+   "name": "Sapphire WipePlasma",
+   "description": "WipePlasma: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipepointalize": {
+   "name": "Sapphire WipePointalize",
+   "description": "WipePointalize: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wiperectangle": {
+   "name": "Sapphire WipeRectangle",
+   "description": "WipeRectangle: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wiperings": {
+   "name": "Sapphire WipeRings",
+   "description": "WipeRings: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipestar": {
+   "name": "Sapphire WipeStar",
+   "description": "WipeStar: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipestripes": {
+   "name": "Sapphire WipeStripes",
+   "description": "WipeStripes: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipetiles": {
+   "name": "Sapphire WipeTiles",
+   "description": "WipeTiles: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipeweave": {
+   "name": "Sapphire WipeWeave",
+   "description": "WipeWeave: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipewedge": {
+   "name": "Sapphire WipeWedge",
+   "description": "WipeWedge: Transisi gaya Safir terhadap lapisan di bawahnya, dengan lima pola wipe, radial, dan noise.",
+   "params": {
+    "progress": {
+     "label": "Progres"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_zapfrom": {
+   "name": "Sapphire ZapFrom",
+   "description": "ZapFrom: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_zapto": {
+   "name": "Sapphire ZapTo",
+   "description": "ZapTo: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_zcomp": {
+   "name": "Sapphire ZComp",
+   "description": "ZComp: Kerusakan gaya Safir dengan butiran, goresan, garis pindai, balok, dan gaya debu.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_zconvolve": {
+   "name": "Sapphire ZConvolve",
+   "description": "ZConvolve: Kekaburan tepi bergaya Safir dengan kontrol radius, arah, dan ambang batas.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_zdefocus": {
+   "name": "Sapphire ZDefocus",
+   "description": "ZDefocus: Kekaburan tepi bergaya Safir dengan kontrol radius, arah, dan ambang batas.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_zebrafy": {
+   "name": "Sapphire Zebrafy",
+   "description": "Zebrafy: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_zebrafycolor": {
+   "name": "Sapphire ZebrafyColor",
+   "description": "ZebrafyColor: Penyesuaian warna gaya Safir dengan rona, saturasi, kecerahan, dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Hue"
+    },
+    "saturation": {
+     "label": "Saturasi"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_zfogexponential": {
+   "name": "Sapphire ZFogExponential",
+   "description": "ZFogExponential: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_zfoglinear": {
+   "name": "Sapphire ZFogLinear",
+   "description": "ZFogLinear: Tekstur prosedural bergaya Safir dengan skala, kecepatan, cakupan, dan enam gaya derau dan pola.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kecepatan"
+    },
+    "coverage": {
+     "label": "Cakupan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_zglow": {
+   "name": "Sapphire ZGlow",
+   "description": "ZGlow: Jalur cahaya bergaya Safir dengan ambang batas, radius, warna, dan beberapa gaya cincin, derau, dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
     }
    }
   }

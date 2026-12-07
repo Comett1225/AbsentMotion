@@ -1,0 +1,189 @@
+{
+  "name": "Tint",
+  "url": "https://borisfx.com/documentation/sapphire/ae/tint/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using. This can be used to soften the edges or quantization artifacts of the mask, and smooth out the time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "vec2",
+      "default": [
+        0,
+        0
+      ],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "enum",
+      "default": "Fast",
+      "modes": [
+        "Fast",
+        "High"
+      ],
+      "description": "Selects whether Dilate Mocha adjusts quickly in default Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Ignore the Mocha Mask and apply the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Bypass the effect and show the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "enum",
+      "default": "Union",
+      "modes": [
+        "Union",
+        "Intersect",
+        "Mocha Only"
+      ],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied to the effect."
+    },
+    {
+      "name": "Tint Lights",
+      "type": "color",
+      "default": [
+        1,
+        1,
+        1
+      ],
+      "range": null,
+      "description": "Scales the result by this color, thus tinting the lighter regions."
+    },
+    {
+      "name": "Tint Darks",
+      "type": "color",
+      "default": [
+        0,
+        0,
+        0
+      ],
+      "range": null,
+      "description": "Adds this color to the darker regions of the source."
+    },
+    {
+      "name": "Source Saturation",
+      "type": "float",
+      "default": 1,
+      "range": "-2 to 8",
+      "description": "Scales the chroma saturation of the source. If this is zero you will see only color from the given tint colors."
+    },
+    {
+      "name": "Scale Lights",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the result by this gray value. Increase for a brighter result."
+    },
+    {
+      "name": "Offset Darks",
+      "type": "float",
+      "default": 0,
+      "range": "-8 to 2",
+      "description": "Adds this gray value to the darker regions of the source. This can be negative to increase contrast."
+    },
+    {
+      "name": "Mask Use",
+      "type": "enum",
+      "default": "Luma",
+      "modes": [
+        "Luma",
+        "Alpha"
+      ],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask: Luma uses the luminance of the RGB channels, Alpha uses only the Alpha channel."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input by this amount before using. This can provide a smoother transition between the matted and unmatted areas. It has no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "If on, inverts the Matte input so the effect is applied to areas where the Matte is black instead of white. This has no effect unless the Matte input is provided."
+    }
+  ],
+  "algorithm": "A two-point color grade. The source chroma is first scaled about its luminance by Source Saturation, so at zero only the tint colors remain. The lighter (brighter) regions are then scaled multiplicatively by Tint Lights and by the gray Scale Lights, which tints the highlights and controls overall exposure. The darker (shadow) regions receive an additive offset of Tint Darks (a color) plus Offset Darks (a gray amount), which lifts or crushes the shadows and can be negative to increase contrast. The resulting graded image is then blended back over the Source through the mask (Mocha mask combined with the input Mask via Union, Intersect or Mocha Only), so white mask areas take the tinted result and black areas keep the original."
+}

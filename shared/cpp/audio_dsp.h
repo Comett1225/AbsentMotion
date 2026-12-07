@@ -10,13 +10,25 @@ namespace dsp {
 namespace detail {
 
 struct Ramp {
+    struct View {
+        double origin = 0.0;
+        double step = 0.0;
+        int base = 1;
+        double at(int offset) const noexcept { return origin + step * static_cast<double>(base + offset); }
+    };
+
     double value = 0.0;
     double target = 0.0;
     double step = 0.0;
+    double origin = 0.0;
     int remaining = 0;
+    int elapsed = 0;
     void reset(double next) noexcept;
     void set(double next, int samples) noexcept;
-    double next() noexcept;
+    void ramp(double next, int samples) noexcept;
+    void advance(int samples) noexcept;
+    View view() const noexcept { return {origin, step, elapsed + 1}; }
+    int blockLimit(int max) const noexcept { return remaining > 0 && remaining < max ? remaining : max; }
 };
 
 enum class Shape { LowShelf, Peak, HighShelf, LowPass, HighPass };
@@ -28,8 +40,17 @@ struct Biquad {
     bool configured = false;
     void set(Shape shape, double sampleRate, double frequency, double gain, double q, int samples) noexcept;
     void clear() noexcept;
-    void tick() noexcept;
+    void beginBlock(int frames) noexcept;
+    void sample(int offset) noexcept;
+    void advanceBlock(int samples) noexcept;
+    bool ramping() const noexcept { return coefficients[0].remaining > 0; }
+    int blockLimit(int max) const noexcept { return coefficients[0].blockLimit(max); }
     double run(double input, int channel) noexcept;
+
+private:
+    std::array<Ramp::View, 5> view_{};
+    std::array<double, 5> current_{};
+    bool active_ = false;
 };
 
 struct StereoBuffer {
@@ -222,7 +243,7 @@ private:
     std::array<Head, 2> heads_;
     detail::Ramp ratio_;
     void configure(int samples) noexcept;
-    void restart(Head& head, const Head& other) noexcept;
+    void restart(Head& head, const Head& other, double ratio) noexcept;
     double read(double position, std::size_t channel) const noexcept;
 };
 

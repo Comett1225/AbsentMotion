@@ -18,6 +18,7 @@ import java.io.FileDescriptor
 import java.io.FileOutputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.nio.channels.Channels
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
@@ -99,6 +100,7 @@ internal fun flacStreamHeader(config: ByteArray, totalSamples: Long, minFrame: I
 
 internal class FlacSink(private val fd: FileDescriptor, private val totalSamples: Long) : SampleSink {
     private val out = BufferedOutputStream(FileOutputStream(fd), 1 shl 16)
+    private val channel = Channels.newChannel(out)
     private var header = ByteArray(0)
     private var minFrame = Int.MAX_VALUE
     private var maxFrame = 0
@@ -112,9 +114,8 @@ internal class FlacSink(private val fd: FileDescriptor, private val totalSamples
     override fun start() = out.write(header)
 
     override fun write(track: Int, data: ByteBuffer, info: MediaCodec.BufferInfo) {
-        val bytes = ByteArray(info.size)
-        data.duplicate().apply { position(info.offset); limit(info.offset + info.size) }.get(bytes)
-        out.write(bytes)
+        val view = data.duplicate().apply { position(info.offset); limit(info.offset + info.size) }
+        while (view.hasRemaining()) channel.write(view)
         minFrame = minOf(minFrame, info.size)
         maxFrame = maxOf(maxFrame, info.size)
     }

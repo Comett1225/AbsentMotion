@@ -1,0 +1,228 @@
+{
+  "name": "Shape",
+  "url": "https://borisfx.com/documentation/sapphire/ae/shape/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "push-button"
+    },
+    {
+      "name": "Save Preset",
+      "type": "push-button"
+    },
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100"
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"]
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"]
+    },
+    {
+      "name": "Center",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Size",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Rel Width",
+      "type": "float",
+      "default": 1.4,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Rel Height",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Points",
+      "type": "integer",
+      "default": 5,
+      "range": "3 to 500"
+    },
+    {
+      "name": "Pointiness",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Roundness",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Swirl",
+      "type": "float",
+      "default": 0,
+      "range": "-5 to 5"
+    },
+    {
+      "name": "Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Rotate Pre Scale",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Blur",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Brightness1",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Color1",
+      "type": "rgb",
+      "default": [1, 1, 1]
+    },
+    {
+      "name": "Color0",
+      "type": "rgb",
+      "default": [0, 0, 0]
+    },
+    {
+      "name": "Offset0",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Bg Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Combine",
+      "type": "popup",
+      "default": "Over",
+      "modes": ["Shape Only", "Mult", "Add", "Screen", "Difference", "Overlay", "Over"]
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"]
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"]
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Show Size",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Show Rotate",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Show Center",
+      "type": "checkbox",
+      "default": "on"
+    }
+  ],
+  "algorithm": "Renders a procedural shape image and composites it with the Background. Points (3-500) are placed around a circle; Pointiness scales the radius between points and between vertices: 0 gives a circle (when Roundness is 1), 1 a regular polygon, values above 1 star-like spikes, and negative values flower-like outward lobes. Roundness (0-1) interpolates the edge between straight lines and smooth curves and has no effect when Pointiness is 1. Size sets overall scale, Rel Width/Rel Height stretch the figure after Rotate Pre Scale, and Swirl rotates the outer edge more than the center to form a vortex. The shape is drawn in Color1 scaled by Brightness1 over a background of Color0 plus Offset0, the whole shape image is blurred by Blur, and Bg Brightness scales the background before combining. Combine selects Shape Only, Mult, Add, Screen, Difference, Overlay, or Over against the Background. The optional Mask input (Luma or Alpha, blurred by Blur Mask, optionally inverted) interpolates between the effect result and the Source, and the Mocha mask is combined with it per Combine Masks."
+}

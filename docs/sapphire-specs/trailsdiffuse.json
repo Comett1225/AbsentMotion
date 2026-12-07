@@ -1,0 +1,253 @@
+{
+  "name": "TrailsDiffuse",
+  "url": "https://borisfx.com/documentation/sapphire/ae/trailsdiffuse/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using. This can be used to soften the edges or quantization artifacts of the mask, and smooth out the time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "vec2",
+      "default": [
+        0,
+        0
+      ],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "enum",
+      "default": "Fast",
+      "modes": [
+        "Fast",
+        "High"
+      ],
+      "description": "Selects whether Dilate Mocha adjusts quickly in default Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Ignore the Mocha Mask and apply the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Bypass the effect and show the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "enum",
+      "default": "Union",
+      "modes": [
+        "Union",
+        "Intersect",
+        "Mocha Only"
+      ],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied to the effect."
+    },
+    {
+      "name": "Max Steps",
+      "type": "integer",
+      "default": 15,
+      "range": "2 or greater",
+      "description": "Adjusts the number of feedback cycles that are rendered."
+    },
+    {
+      "name": "Prev Brightness",
+      "type": "float",
+      "default": 0.8,
+      "range": "0 or greater",
+      "description": "For each frame, the previous output is scaled by this amount before it is combined with the new input frame. Normally this value should be less than 1.0 which causes previous frames to fade out over time. A value of 1.0 causes no fading, and values greater than 1.0 cause previous frames to become brighter over time."
+    },
+    {
+      "name": "Prev Color",
+      "type": "color",
+      "default": [
+        1,
+        1,
+        1
+      ],
+      "range": null,
+      "description": "For each frame, the previous output is scaled by this color before it is combined with the new input frame. This is similar to Prev Brightness but affects the colors of the previous frames instead of just the brightness."
+    },
+    {
+      "name": "Prev Hue Shift",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Shifts the hue of the previous frames' colors, for each new frame."
+    },
+    {
+      "name": "Combine New",
+      "type": "enum",
+      "default": "Ave",
+      "modes": [
+        "Ave",
+        "Max",
+        "Screen",
+        "Add",
+        "Over",
+        "Under",
+        "Min"
+      ],
+      "description": "Selects the method for combining previous frames with the current frame. Ave: weighted average (output scaled by Fade, input by 1.0-Fade), smears moving objects over time without affecting stationary brightness. Max: maximum of current and previous colors, keeps output at least as bright as the current frame (bright trails on dark backgrounds). Screen: blend that accumulates a moving clip's colors, non-black regions brighten each frame. Add: adds current and previous colors, also accumulating and brightening. Over: composites the current frame over the previous frames using its Alpha (luminance if no Alpha), pre-multiplied. Under: composites the current frame under the previous frames. Min: minimum of current and previous colors, so output is never brighter than the current frame and often fades quickly to black."
+    },
+    {
+      "name": "New Color",
+      "type": "color",
+      "default": [
+        1,
+        1,
+        1
+      ],
+      "range": null,
+      "description": "Scales the color of the current frame. Set this to the complement of Old Color to offset overly colored trails."
+    },
+    {
+      "name": "New Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 10",
+      "description": "Scales the opacity and brightness of the current frame."
+    },
+    {
+      "name": "Diffuse Amount",
+      "type": "float",
+      "default": 0.028,
+      "range": "0 or greater",
+      "description": "The previous frames are passed through a pixel-diffusion process of this magnitude, for each new frame. This has no effect unless it is positive."
+    },
+    {
+      "name": "Diffuse Rel",
+      "type": "X & Y",
+      "default": [
+        1,
+        1
+      ],
+      "range": "0 or greater",
+      "description": "The relative horizontal and vertical amounts of the pixel diffusion process. This has no effect unless Diffuse Amount is positive."
+    },
+    {
+      "name": "Wrap",
+      "type": "X & Y popup menu",
+      "default": [
+        "Reflect",
+        "Reflect"
+      ],
+      "modes": [
+        "No",
+        "Tile",
+        "Reflect"
+      ],
+      "description": "Determines how pixels outside the borders of the source image are accessed. No gives black beyond the borders, Tile repeats a copy of the image, Reflect repeats a mirrored copy (edges are often less visible with this method)."
+    },
+    {
+      "name": "Opacity",
+      "type": "enum",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Determines the method used for dealing with opacity/transparency. All Opaque renders slightly faster when the input is fully opaque (alpha=1). Normal processes opacity normally. As Premult processes as if the image is already premultiplied (colors scaled by opacity), also slightly faster but sometimes less correct."
+    },
+    {
+      "name": "Mask Use",
+      "type": "enum",
+      "default": "Luma",
+      "modes": [
+        "Luma",
+        "Alpha"
+      ],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask: Luma uses the luminance of the RGB channels, Alpha uses only the Alpha channel."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input by this amount before using. This can provide a smoother transition between the matted and unmatted areas. It has no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "If on, inverts the Matte input so the effect is applied to areas where the Matte is black instead of white. This has no effect unless the Matte input is provided."
+    }
+  ],
+  "algorithm": "Temporal feedback with a per-frame diffusion pass. The output of each processed frame is stored and reused as the previous output on the next consecutive frame; state resets on the first frame, on reprocessing, or when jumping to a non-consecutive frame, so frames must be rendered in sequence. For each new frame the stored previous output is scaled by Prev Brightness, multiplied by Prev Color, hue-shifted by Prev Hue Shift, and passed through a pixel-diffusion process of Diffuse Amount (anisotropic via Diffuse Rel), with image edges fetched according to Wrap (No, Tile or Reflect). The current frame, scaled by New Color and New Opacity, is merged with that diffused history using Combine New (Ave, Max, Screen, Add, Over, Under or Min); Max Steps caps the number of feedback cycles rendered. The result is blended against the Source through the mask (Mocha mask combined with input Mask, Mask Use / Blur Mask / Invert Mask) and composited per the Opacity mode (All Opaque / Normal / As Premult)."
+}

@@ -1,0 +1,258 @@
+{
+  "name": "EmbossGlass",
+  "url": "https://borisfx.com/documentation/sapphire/ae/embossglass/",
+  "params": [
+    {
+      "name": "Light Dir",
+      "type": "point",
+      "range": "any",
+      "default": [-0.5, 0.361],
+      "description": "The direction vector for the light source. Surface shading is calculated using light from this direction shining onto the Bumps input. Can be adjusted with the on-screen Light Dir widget."
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 1,
+      "description": "Scales the brightness of the result."
+    },
+    {
+      "name": "Light Color",
+      "type": "color",
+      "default": [1, 1, 1],
+      "description": "The color of the light source that creates the embossed result."
+    },
+    {
+      "name": "Bumps Scale",
+      "type": "float",
+      "range": "any",
+      "default": 1,
+      "description": "Scales the amplitude of the bump map."
+    },
+    {
+      "name": "Bumps Threshold",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 0,
+      "description": "This value is subtracted from the Bumps input before it is used."
+    },
+    {
+      "name": "Bumps Smooth",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 0.1,
+      "description": "If positive, the Bumps input is blurred by this amount before being used. Increase for a softer emboss effect."
+    },
+    {
+      "name": "Subpixel Smooth",
+      "type": "checkbox",
+      "default": "on",
+      "description": "If enabled, the pre-smoothing of the Bumps input is performed at subpixel accuracy. Helpful if Bumps Smooth is very small or animated. Has no effect unless Bumps Smooth is positive."
+    },
+    {
+      "name": "Hilight Brightness",
+      "type": "float",
+      "range": "0 to 1",
+      "default": 0.5,
+      "description": "Scales the brightness of the specular highlights."
+    },
+    {
+      "name": "Hilight Size",
+      "type": "float",
+      "range": "0.1 or greater",
+      "default": 0.5,
+      "description": "Adjusts the size of the specular highlights."
+    },
+    {
+      "name": "Distort Amount",
+      "type": "float",
+      "range": "any",
+      "default": 1,
+      "description": "The severity of the lens warping distortion. Make negative to invert the direction of the distortions."
+    },
+    {
+      "name": "Filter",
+      "type": "checkbox",
+      "default": "on",
+      "description": "If enabled, the image is adaptively filtered when it is resampled. Gives a better quality result when parts of the image are warped smaller."
+    },
+    {
+      "name": "Wrap",
+      "type": "popup",
+      "default": ["Reflect", "Reflect"],
+      "modes": ["No", "Tile", "Reflect"],
+      "description": "X & Y popup determining the method for accessing outside the borders of the source image. No: black beyond the borders. Tile: repeats a copy of the image. Reflect: repeats a mirrored copy; edges are often less visible with this method."
+    },
+    {
+      "name": "Warp Red",
+      "type": "float",
+      "range": "any",
+      "default": 0.5,
+      "description": "The magnitude of lens distortion for the red end of the spectrum. Make negative to invert the direction of the red distortions."
+    },
+    {
+      "name": "Warp Blue",
+      "type": "float",
+      "range": "any",
+      "default": 1,
+      "description": "The magnitude of lens distortion for the blue end of the spectrum. Make negative to invert the direction of the blue distortions."
+    },
+    {
+      "name": "Steps",
+      "type": "integer",
+      "range": "3 to 100",
+      "default": 5,
+      "description": "The number of color samples along the spectrum to include. More steps give a smoother result, but require more time to process."
+    },
+    {
+      "name": "Blur Matte",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 0,
+      "description": "Blurs the Matte input by this amount before using. Provides a smoother transition between the matted and unmatted areas. No effect unless the Matte input is provided."
+    },
+    {
+      "name": "Invert Matte",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If on, inverts the Matte input so the effect is applied to areas where the Matte is black instead of white. No effect unless the Matte input is provided."
+    },
+    {
+      "name": "Matte Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Matte input channels are used to make a monochrome matte. Luma: luminance of the RGB channels. Alpha: only the Alpha channel."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency. All Opaque: faster when the input is fully opaque (alpha=1). Normal: process opacity normally. As Premult: process as if already premultiplied (colors scaled by opacity); slightly faster but results are premultiplied."
+    },
+    {
+      "name": "Crop Top",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 0,
+      "description": "Crop input parameter: selects the top of a rectangular subsection of the input image. With Wrap set to No the exposed borders are transparent; with Tile or Reflect the source is wrapped to fill the frame."
+    },
+    {
+      "name": "Crop Bottom",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 0,
+      "description": "Crop input parameter: bottom edge of the rectangular subsection; see Crop Top."
+    },
+    {
+      "name": "Crop Left",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 0,
+      "description": "Crop input parameter: left edge of the rectangular subsection; see Crop Top."
+    },
+    {
+      "name": "Crop Right",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 0,
+      "description": "Crop input parameter: right edge of the rectangular subsection; see Crop Top."
+    },
+    {
+      "name": "Show Light Dir",
+      "type": "checkbox",
+      "default": "on",
+      "description": "Turns the on-screen Light Dir widget on or off. Appears only on AE and Premiere, where on-screen widgets are supported."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "push-button",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "range": "0 or greater",
+      "default": 0,
+      "description": "Blurs the Mocha Mask by this amount before using; softens edges or quantization artifacts and smooths time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "range": "0 to 1",
+      "default": 1,
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If enabled, black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "range": "0 to 2",
+      "default": 1,
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "range": "0 to 2",
+      "default": 1,
+      "description": "Relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "range": "0 to 2",
+      "default": 1,
+      "description": "Relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "range": "any",
+      "default": [0, 0],
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "range": "-100 to 100",
+      "default": 0,
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Ignore the Mocha Mask and apply the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Bypass the effect and show the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied. Union: both areas together. Intersect: only the overlap. Mocha Only: ignore the Input Mask."
+    }
+  ],
+  "algorithm": "Shares the EmbossDistort core: the Bumps input is thresholded, amplitude-scaled and optionally subpixel-blurred into a height field, normals are shaded from Light Dir with diffuse (Light Color x Brightness) and specular (Hilight Brightness/Size) terms, and the smoothed Bumps also warps the Source as a lens with Distort Amount, adaptive Filter and Wrap addressing. EmbossGlass then adds a prismatic chromatic dispersion: rather than one warped sample, it takes Steps color samples across the spectrum, each at a lens distortion magnitude ramped between Warp Red (red end, default 0.5) and Warp Blue (blue end, default 1.0), and accumulates them into separated R/G/B contributions, producing glassy rainbow fringing that scales with Distort Amount. The prismatic emboss is finally blended against Source using the Matte or Mocha mask, with blending, opacity/alpha handling and the crop rectangle."
+}

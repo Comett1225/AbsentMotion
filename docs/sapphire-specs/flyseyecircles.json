@@ -1,0 +1,282 @@
+{
+  "name": "FlysEyeCircles",
+  "url": "https://borisfx.com/documentation/sapphire/ae/flyseyecircles/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "group": "Mocha",
+      "default": 0,
+      "range": [0, null],
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "group": "Mocha",
+      "default": 0,
+      "range": [0, null],
+      "description": "Blurs the Mocha Mask by this amount before using, softening mask edges or quantization artifacts and smoothing time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 1],
+      "description": "Controls the strength of the Mocha mask; lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "boolean",
+      "group": "Mocha",
+      "default": false,
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 2],
+      "description": "Scales the Mocha Mask; 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 2],
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 2],
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "vec2",
+      "group": "Mocha",
+      "default": [0, 0],
+      "range": null,
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "group": "Mocha",
+      "default": 0,
+      "range": [-100, 100],
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "group": "Mocha",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "boolean",
+      "group": "Mocha",
+      "default": false,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "boolean",
+      "group": "Mocha",
+      "default": false,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "group": "Mocha",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied: Union uses both areas, Intersect uses their overlap, Mocha Only ignores the Input Mask."
+    },
+    {
+      "name": "Tile Frequency",
+      "type": "float",
+      "group": "Tiles",
+      "default": 12,
+      "range": [0.1, null],
+      "description": "The frequency of the tile pattern; increase for more and smaller tiles. Adjustable with the Tile Freq Widget."
+    },
+    {
+      "name": "Tile Rel Height",
+      "type": "float",
+      "group": "Tiles",
+      "default": 1,
+      "range": [0.01, null],
+      "description": "The relative height of the tile shapes; increase for taller tiles."
+    },
+    {
+      "name": "Tile Shift",
+      "type": "vec2",
+      "group": "Tiles",
+      "default": [0, 0],
+      "range": null,
+      "description": "Translates the tile pattern. Adjustable with the Tile Shift Widget."
+    },
+    {
+      "name": "Circle Overlap",
+      "type": "popup",
+      "group": "Tiles",
+      "default": "Ave",
+      "modes": ["Ave", "Screen", "Max", "Min", "Mult"],
+      "description": "Determines how overlapping circle regions are combined: Ave uses a weighted average across the overlap for a smooth transition, Screen uses a screen operation, Max uses the lighter, Min uses the darker, and Mult uses a multiply operation."
+    },
+    {
+      "name": "Circle Radius",
+      "type": "float",
+      "group": "Tiles",
+      "default": 1,
+      "range": [0, 1],
+      "description": "The radius of the circles relative to each other. Below 1.0 leaves empty spaces between circles; their color is transparent, black, or white depending on the combine mode."
+    },
+    {
+      "name": "Edge Softness",
+      "type": "float",
+      "group": "Tiles",
+      "default": 0,
+      "range": [0, 1],
+      "description": "The softness of the circle edges. Increasing it may require lowering Circle Radius to avoid rectangular artifacts where soft edges overlap."
+    },
+    {
+      "name": "Inside Zdist",
+      "type": "float",
+      "group": "Tiles",
+      "default": 2,
+      "range": [0, null],
+      "description": "The zoom factor of the image inside each tile. Values greater than 1 zoom out, values less than 1 zoom in; 1 with Inside Rotate 0 and Overall Zdist 1 reproduces the input image."
+    },
+    {
+      "name": "Inside Rotate",
+      "type": "float",
+      "group": "Tiles",
+      "default": 0,
+      "range": null,
+      "description": "The rotation angle of the image inside each tile, in degrees."
+    },
+    {
+      "name": "Overall Zdist",
+      "type": "float",
+      "group": "Tiles",
+      "default": 1,
+      "range": null,
+      "description": "Creates an overall zoom by making each tile look toward or away from the image center. Decrease to zoom in, increase to zoom out; at 0 all tiles contain identical images."
+    },
+    {
+      "name": "Wrap",
+      "type": "popup",
+      "group": "Tiles",
+      "default": "Reflect",
+      "modes": ["No", "Tile", "Reflect"],
+      "description": "Determines how pixels outside the source borders are accessed: No gives black beyond the borders, Tile repeats a copy of the image, Reflect repeats a mirrored copy (edges are often less visible)."
+    },
+    {
+      "name": "Filter",
+      "type": "boolean",
+      "group": "Tiles",
+      "default": true,
+      "description": "If enabled, the Source is resampled using pixel averaging, removing aliasing and giving higher quality, especially when Inside Zdist is large. May be unnecessary for smooth input or small Inside Zdist."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "group": "Output",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency: All Opaque renders slightly faster for fully opaque inputs, Normal processes opacity normally, As Premult treats the image as already premultiplied."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "group": "Mask",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask: Luma uses the luminance of RGB, Alpha uses only the alpha channel."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "group": "Mask",
+      "default": 0.05,
+      "range": [0, null],
+      "description": "Blurs the Mask input by this amount before using, providing a smoother transition between matted and unmatted areas. Has no effect unless a Mask input is provided."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "boolean",
+      "group": "Mask",
+      "default": false,
+      "description": "If on, inverts the Mask input so the effect is applied where the Mask is black instead of white. Has no effect unless a Mask input is provided."
+    },
+    {
+      "name": "Crop Top",
+      "type": "float",
+      "group": "Crop Input",
+      "default": 0,
+      "range": [0, null],
+      "description": "Selects the top edge of a rectangular subsection of the input image to process. Exposed borders are transparent with Wrap No, or filled by wrapping with Tile or Reflect."
+    },
+    {
+      "name": "Crop Bottom",
+      "type": "float",
+      "group": "Crop Input",
+      "default": 0,
+      "range": [0, null],
+      "description": "Selects the bottom edge of a rectangular subsection of the input image to process. Exposed borders are transparent with Wrap No, or filled by wrapping with Tile or Reflect."
+    },
+    {
+      "name": "Crop Left",
+      "type": "float",
+      "group": "Crop Input",
+      "default": 0,
+      "range": [0, null],
+      "description": "Selects the left edge of a rectangular subsection of the input image to process. Exposed borders are transparent with Wrap No, or filled by wrapping with Tile or Reflect."
+    },
+    {
+      "name": "Crop Right",
+      "type": "float",
+      "group": "Crop Input",
+      "default": 0,
+      "range": [0, null],
+      "description": "Selects the right edge of a rectangular subsection of the input image to process. Exposed borders are transparent with Wrap No, or filled by wrapping with Tile or Reflect."
+    },
+    {
+      "name": "Show Tile Freq",
+      "type": "boolean",
+      "group": "Tiles",
+      "default": false,
+      "description": "Turns on or off the on-screen widget for adjusting Tile Frequency (AE and Premiere only)."
+    },
+    {
+      "name": "Show Tile Shift",
+      "type": "boolean",
+      "group": "Tiles",
+      "default": false,
+      "description": "Turns on or off the on-screen widget for adjusting Tile Shift (AE and Premiere only)."
+    }
+  ],
+  "algorithm": "Breaks the Source into a grid of circle-shaped tiles to create a fly's-eye view. The tiling pattern is generated from Tile Frequency (higher gives more, smaller circles), Tile Rel Height (taller tiles), and Tile Shift. Inside each circle the source is resampled with its own transform: Inside Zdist sets per-tile zoom (greater than 1 zooms out, less than 1 zooms in; 1 with Inside Rotate 0 and Overall Zdist 1 reproduces the input), Inside Rotate sets per-tile rotation in degrees, and Overall Zdist applies a radial zoom so each tile looks toward or away from the image center (at 0 all tiles contain identical images). Overlapping circles are combined with Circle Overlap (Ave weighted average for smooth blending, Screen, Max/lighter, Min/darker, Mult); Circle Radius sets coverage (below 1 leaves gaps whose color is transparent, black, or white depending on combine mode) and Edge Softness feathers circle borders. Out-of-bounds sampling follows Wrap (No = black, Tile = repeated, Reflect = mirrored), and Filter enables pixel-averaging resampling to reduce aliasing. The result is blended with the Source through the Mask input (Luma or Alpha, optionally blurred and inverted), and optional Mocha masks are combined via Combine Masks."
+}

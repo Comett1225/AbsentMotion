@@ -38,8 +38,16 @@ class GifFrameCoder(private val width: Int, private val height: Int) {
     private val want = IntArray(3)
     private val count = IntArray(KEYS)
     private val sum = Array(3) { IntArray(KEYS) }
+    private val frame = ByteArrayOutputStream(width * height / 2 + 1024)
+    private val keys = IntArray(HASH)
+    private val codes = IntArray(HASH)
+    private val stamps = IntArray(HASH)
 
-    fun encode(rgba: ByteArray, delay: Int): ByteArray = ByteArrayOutputStream(width * height / 2 + 1024).also { encode(rgba, delay, it) }.toByteArray()
+    fun encode(rgba: ByteArray, delay: Int): ByteArray {
+        frame.reset()
+        encode(rgba, delay, frame)
+        return frame.toByteArray()
+    }
 
     fun encode(rgba: ByteArray, delay: Int, out: OutputStream) {
         val n = width * height
@@ -80,7 +88,7 @@ class GifFrameCoder(private val width: Int, private val height: Int) {
         out.write(0x2C); short(out, 0); short(out, 0); short(out, width); short(out, height)
         out.write(0x87)
         for (c in palette) { out.write(c shr 16); out.write(c shr 8); out.write(c) }
-        Lzw(out).encode(indices)
+        Lzw(out, keys, codes, stamps).encode(indices)
     }
 
     private fun short(out: OutputStream, v: Int) { out.write(v and 255); out.write(v shr 8 and 255) }
@@ -129,7 +137,7 @@ class GifFrameCoder(private val width: Int, private val height: Int) {
         return palette
     }
 
-    private class Lzw(private val out: OutputStream) {
+    private class Lzw(private val out: OutputStream, private val keys: IntArray, private val codes: IntArray, private val stamps: IntArray) {
         private val block = ByteArray(255)
         private var blockSize = 0
         private var acc = 0
@@ -138,25 +146,34 @@ class GifFrameCoder(private val width: Int, private val height: Int) {
         private var maxCode = 511
         private var free = 258
         private var clearing = false
+        private var generation = 0
+
+        private fun nextStamp(): Int {
+            if (++generation == Int.MAX_VALUE) {
+                stamps.fill(0)
+                generation = 1
+            }
+            return generation
+        }
 
         fun encode(data: ByteArray) {
             out.write(8)
-            val keys = IntArray(HASH) { -1 }
-            val codes = IntArray(HASH)
+            var stamp = nextStamp()
             put(256)
             var prefix = data[0].toInt() and 255
             for (i in 1 until data.size) {
                 val c = data[i].toInt() and 255
                 val key = (prefix shl 8) or c
                 var h = (key * -1640531535) ushr 18
-                while (keys[h] != -1 && keys[h] != key) h = (h + 1) and (HASH - 1)
-                if (keys[h] == key) { prefix = codes[h]; continue }
+                while (stamps[h] == stamp && keys[h] != key) h = (h + 1) and (HASH - 1)
+                if (stamps[h] == stamp && keys[h] == key) { prefix = codes[h]; continue }
                 put(prefix)
                 prefix = c
                 if (free < 4096) {
-                    keys[h] = key; codes[h] = free++
+                    stamps[h] = stamp; keys[h] = key; codes[h] = free++
                 } else {
-                    keys.fill(-1); free = 258; clearing = true
+                    free = 258; clearing = true
+                    stamp = nextStamp()
                     put(256)
                 }
             }

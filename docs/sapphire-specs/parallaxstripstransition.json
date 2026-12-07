@@ -1,0 +1,202 @@
+{
+  "name": "ParallaxStripsTransition",
+  "url": "https://borisfx.com/documentation/sapphire/ae/parallaxstripstransition/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mode",
+      "type": "enum",
+      "default": "Rectangular Strips",
+      "modes": [
+        { "name": "Rectangular Strips", "description": "Strips shift across the transition and dissolve into the secondary clip." },
+        { "name": "Linear Strips", "description": "Full-height strips grow to reveal the secondary clip." }
+      ],
+      "description": "Selects between several variations of ParallaxStripsTransition."
+    },
+    {
+      "name": "Dissolve Speed",
+      "type": "float",
+      "default": 3,
+      "range": "1 or greater",
+      "description": "The speed of the dissolve between the From and To clips in Panning Strips."
+    },
+    {
+      "name": "Transition Dir",
+      "type": "enum",
+      "default": "Transition Off to Bg",
+      "modes": [
+        { "name": "Transition Off to Bg", "description": "Transitions from the current layer to the Background." },
+        { "name": "Transition On from Bg", "description": "Transitions from the Background to the current layer." }
+      ],
+      "description": "Selects the direction of the transition."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "enum",
+      "default": "No",
+      "modes": ["No", "Yes"],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If off, the transition is performed manually by animating the Trans Amount parameter."
+    },
+    {
+      "name": "Trans Amount",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "description": "The transition ratio between the From and To inputs. 0 gives only the From input, 1 gives only the To input. By default this parameter automatically animates from 0 to 1 to perform a complete transition."
+    },
+    {
+      "name": "Ensure Full Coverage",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Pressing this button adjusts the number of strips to the minimum needed to fully cover the last frame."
+    },
+    {
+      "name": "N Strips",
+      "type": "integer",
+      "default": 50,
+      "range": "1 to 1000",
+      "description": "Number of refracting strips to apply. The strips are positioned randomly all over the image."
+    },
+    {
+      "name": "Size",
+      "type": "float",
+      "default": 0.35,
+      "range": "0 or greater",
+      "description": "Size of the strips, in image-widths."
+    },
+    {
+      "name": "Rel Height",
+      "type": "float",
+      "default": 0.3,
+      "range": "0.001 or greater",
+      "description": "Height of the strips, relative to their width. Increase to make the strips taller."
+    },
+    {
+      "name": "Size Vary",
+      "type": "vec2",
+      "default": [0.1, 0.1],
+      "range": "0 to 1",
+      "description": "Increase to make each strip randomly larger or smaller."
+    },
+    {
+      "name": "Angle",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Angle of the strips; 0 is horizontal. The strips move along their angle, and also shift the image along the same angle."
+    },
+    {
+      "name": "Depth",
+      "type": "float",
+      "default": 2,
+      "range": "0 or greater",
+      "description": "Make the frontmost strips larger and move faster, so it appears they're in front, giving a 3D look."
+    },
+    {
+      "name": "Strip Speed",
+      "type": "float",
+      "default": 0.4,
+      "range": "any",
+      "description": "Sets how fast the strips move along their major axis. Does not affect how the image refracts or shifts within the strip, just how fast the strip itself moves."
+    },
+    {
+      "name": "Strip Speed Vary",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Increase to give each strip a bit of randomness in its speed."
+    },
+    {
+      "name": "Shift Amount",
+      "type": "float",
+      "default": 0.6,
+      "range": "any",
+      "description": "Sets how much the image shifts, or refracts, within each strip. Shifting is always along the major axis of the strip. As the effect progresses the shift amount progressively goes to zero, seamlessly transitioning to the original clip. See Fade and Slow Fade."
+    },
+    {
+      "name": "Shift Vary",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Increase to make the amount of shift in each strip more random."
+    },
+    {
+      "name": "All Strips Shift",
+      "type": "vec2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Move all strips around on the screen."
+    },
+    {
+      "name": "Z Dist",
+      "type": "float",
+      "default": 1,
+      "range": "0.001 or greater",
+      "description": "Zoom in or out on the source image, before applying the parallax strips."
+    },
+    {
+      "name": "Show",
+      "type": "enum",
+      "default": "Result",
+      "modes": [
+        { "name": "Result", "description": "Show the result of the effect." },
+        { "name": "Strips Over Source", "description": "Show each strip as a gray rectangle, with brightness set by depth. Uncovered areas show the source image." },
+        { "name": "Strips Over Black", "description": "Show each strip as a gray rectangle, with brightness set by depth. Uncovered areas show as black." }
+      ],
+      "description": "Show the effect result, or the strips themselves, which is useful during effect setup."
+    },
+    {
+      "name": "Slow Fade",
+      "type": "float",
+      "default": 0.9,
+      "range": "0 to 2",
+      "description": "Increase to make the fade in or out slower. Set to 0 for a linear fade."
+    },
+    {
+      "name": "Slow Grow",
+      "type": "float",
+      "default": 0.9,
+      "range": "0 to 2",
+      "description": "Increase to make the strips start growing more slowly, for a nicer look. Set to 0 for a linear growth rate through the effect."
+    },
+    {
+      "name": "Wrap",
+      "type": "enum",
+      "default": "Reflect",
+      "modes": [
+        { "name": "No", "description": "Gives black beyond the borders." },
+        { "name": "Tile", "description": "Repeats a copy of the image." },
+        { "name": "Reflect", "description": "Repeats a mirrored copy. Edges are often less visible with this method." }
+      ],
+      "description": "Determines the method for accessing outside the borders of the source images."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.123,
+      "range": "0 or greater",
+      "description": "Used to initialize the random number generator. The actual seed value is not significant, but different seeds give different results and the same value should give a repeatable result."
+    },
+    {
+      "name": "Flip Tiles",
+      "type": "boolean",
+      "default": false,
+      "description": "Flips tiles vertically if needed to achieve a consistent look."
+    }
+  ],
+  "algorithm": "Transition between the From (Foreground) and To (Background) clips using a field of N randomly placed 3D refracting glass strips. Each strip's position, size (Size in image-widths times Rel Height, jittered by Size Vary) and speed (Strip Speed plus Strip Speed Vary) is seeded; Depth makes frontmost strips larger and faster for a parallax/camera-depth look, and Angle orients both the strip rectangles and their motion. Within each strip the source is shifted along the strip's major axis by Shift Amount (jittered by Shift Vary) and offset by Z Dist zoom; this refraction offset ramps to zero as Trans Amount goes 0->1 so the image converges back to the unshifted clip. Trans Amount is the From/To mix: Auto Trans animates it 0->1 across the layer's first/last frames, otherwise it is keyframed manually. In Rectangular Strips mode strips slide across the frame and dissolve into the secondary clip at Dissolve Speed; in Linear Strips mode full-height strips grow in place to reveal the secondary clip. Slow Fade and Slow Grow reshape the fade-out and strip-growth curves (0 = linear, up to 2 = slower start). Ensure Full Coverage raises N Strips to the minimum count that fully covers the last frame, preventing the back clip from leaking through. Out-of-frame lookups use the Wrap mode (No/Tile/Reflect), with Flip Tiles flipping vertical tiles for continuity; Show can overlay the strip layout for setup."
+}

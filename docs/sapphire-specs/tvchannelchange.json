@@ -1,0 +1,220 @@
+{
+  "name": "TVChannelChange",
+  "url": "https://borisfx.com/documentation/sapphire/ae/tvchannelchange/",
+  "params": [
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": ["Dissolve Off to Bg", "Dissolve On from Bg"]
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": ["Yes", "No"]
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Reception",
+      "type": "float",
+      "default": 1.6,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Dead Time Style",
+      "type": "popup",
+      "default": "Static Over Black",
+      "modes": ["Black", "Static Over Black", "Static Over Dissolve"]
+    },
+    {
+      "name": "Dead Time Duration",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Dead Time Start",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Interference Amp",
+      "type": "float",
+      "default": 0.6,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Ghosting",
+      "type": "float",
+      "default": 0.6,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Horizontal Hold",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vertical Hold",
+      "type": "float",
+      "default": 0.8,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Bars Brightness",
+      "type": "float",
+      "default": 0.3,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Color Stripes Amplitude",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Static Amplitude",
+      "type": "float",
+      "default": 0.8,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Static Density",
+      "type": "float",
+      "default": 0.7,
+      "range": "0.01 to 1"
+    },
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 1.28,
+      "range": "0 to 500"
+    },
+    {
+      "name": "Dots Speed",
+      "type": "point",
+      "default": [100, -10],
+      "range": "any"
+    },
+    {
+      "name": "Jitter Amount",
+      "type": "float",
+      "default": 10,
+      "range": "0 to 1000"
+    },
+    {
+      "name": "H Frequency",
+      "type": "float",
+      "default": 1.25,
+      "range": "0 or greater"
+    },
+    {
+      "name": "H Time Vary",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "H Octaves",
+      "type": "integer",
+      "default": 3,
+      "range": "1 to 10"
+    },
+    {
+      "name": "Border Width",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater"
+    },
+    {
+      "name": "V Frequency",
+      "type": "float",
+      "default": 2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "V Speed",
+      "type": "float",
+      "default": 1,
+      "range": "any"
+    },
+    {
+      "name": "V Random",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Border Height",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Border Data",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 10"
+    },
+    {
+      "name": "Hue Shift",
+      "type": "float",
+      "default": 0,
+      "range": "-1 to 1"
+    },
+    {
+      "name": "Saturation",
+      "type": "float",
+      "default": 1,
+      "range": "any"
+    },
+    {
+      "name": "Scale Lights",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Offset Darks",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Tint Lights",
+      "type": "color",
+      "default": [1, 1, 1]
+    },
+    {
+      "name": "Tint Darks",
+      "type": "color",
+      "default": [0, 0, 0]
+    },
+    {
+      "name": "Tv Pixels",
+      "type": "float",
+      "default": 720,
+      "range": "1 or greater"
+    },
+    {
+      "name": "Downsample",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.123,
+      "range": "0 or greater"
+    }
+  ],
+  "algorithm": "Cross-dissolves Foreground to Background the way an old TV changes channels: the outgoing clip degrades into bad reception, passes through a dead-air interval, then the incoming clip resolves out of bad reception. Dissolve Percent is the transition position (or is driven automatically over the layer when Auto Trans is on); Transition Dir chooses which input is outgoing. Reception is a master multiplier over all reception artifacts, so zero gives a clean dissolve. Around the transition midpoint a dead-air window of Dead Time Duration (fraction of the transition) is inserted after Dead Time Start; Dead Time Style renders it as black, as artifacts over black, or keeps dissolving while artifacts cover both clips. Reception artifacts are: static noise (Static Amplitude and Static Density on a TV-pixel grid), interference color dots (Interference Amp, Frequency, animated at Dots Speed with Jitter Amount), multipath ghost copies (Ghosting), semi-random horizontal shifts (Horizontal Hold with H Frequency, H Time Vary, H Octaves and a Border Width black edge), vertical rolling/jumping (Vertical Hold with V Frequency, V Speed, V Random and Border Height showing Border Data in the blanking interval), rolling hum bars (Bars Brightness) and chroma phase stripes (Color Stripes Amplitude). Reception worsens on the outgoing clip and improves on the incoming clip as the transition progresses. Results are then hue-shifted, saturation-scaled and gray-scaled/tinted via Scale Lights, Offset Darks, Tint Lights and Tint Darks; TV Pixels sets the artifact grid and Downsample optionally lowers output resolution to match; Seed makes the random noise repeatable."
+}

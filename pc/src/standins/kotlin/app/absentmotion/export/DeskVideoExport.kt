@@ -100,6 +100,9 @@ internal object EncoderTrouble {
 internal object DeskEncoders {
     private const val HardwareSide = 4096
     private const val SoftwareSide = 8192
+    private const val ProbeSide = 256
+    private const val MinProbeSide = 64
+    private const val ProbeRetryNanos = 60_000_000_000L
 
     val available: Set<String> by lazy { MediaEngine.current.encoders() }
 
@@ -124,14 +127,35 @@ internal object DeskEncoders {
         AudioCodec.Pcm -> return listOf("pcm_s16le")
     }.filter { it in available }
 
-    private val channelBits = mapOf("libopus" to 256_000, "opus" to 255_000, "aac_at" to 256_000, "aac" to 264_600)
+    private val channelBits = mapOf("libopus" to 256_000, "opus" to 255_000, "aac_at" to 256_000, "aac_mf" to 192_000, "aac" to 264_600)
 
     fun side(name: String): Int = if (hardware(name)) HardwareSide else SoftwareSide
 
-    private val working = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
+    private data class Probe(val works: Boolean, val at: Long)
 
-    fun works(name: String, s: ExportSettings, width: Int, height: Int): Boolean = (name != "av1_amf" || width % 64 == 0 && height % 16 == 0) && working.getOrPut("$name ${width}x$height ${s.fps} ${s.codec} ${videoBitrate(width, height, s)}") {
-        MediaEngine.current.encoderWorks(name, s, width, height)
+    private val probes = java.util.concurrent.ConcurrentHashMap<String, Probe>()
+
+    /**
+     * Probe with a small frame: opening a full-size 4K encoder and feeding it black frames is
+     * only a capability check, so its allocation and setup should not scale with the export.
+     */
+    internal fun probeSize(width: Int, height: Int): Pair<Int, Int> {
+        val w = (minOf(width, ProbeSide).coerceAtLeast(MinProbeSide) + 1) and 1.inv()
+        val h = (minOf(height, ProbeSide).coerceAtLeast(MinProbeSide) + 1) and 1.inv()
+        return w to h
+    }
+
+    @Synchronized
+    fun works(name: String, s: ExportSettings, width: Int, height: Int): Boolean {
+        if (name !in available) return false
+        if (name == "av1_amf" && (width % 64 != 0 || height % 16 != 0)) return false
+        val key = "$name ${width}x$height ${s.fps} ${s.codec} ${videoBitrate(width, height, s)}"
+        val now = System.nanoTime()
+        probes[key]?.let { old -> if (old.works || now - old.at < ProbeRetryNanos) return old.works }
+        val (pw, ph) = probeSize(width, height)
+        val works = runCatching { MediaEngine.current.encoderWorks(name, s, pw, ph) }.getOrDefault(false)
+        probes[key] = Probe(works, now)
+        return works
     }
 
     private val seeded = AtomicBoolean()
@@ -148,7 +172,10 @@ internal object DeskEncoders {
                     EncoderCaps(name, codec.mime, hardware(name), 2..side, 2..side, 2, 2, listOf(SizePoint(side, side, 240.0)), 10_000..800_000_000)
                 }
             }
-            val sound = AudioCodec.entries.flatMap { codec -> audio(codec).map { EncoderCaps(it, codec.mime, false, maxChannels = 2, channelBits = channelBits[it] ?: 0) } } +
+            val sound = AudioCodec.entries.flatMap { codec ->
+                val bitrates = if (codec == AudioCodec.Aac) listOf(128, 192) else listOf(0)
+                bitrates.flatMap { kbps -> audio(codec, kbps).map { EncoderCaps(it, codec.mime, false, maxChannels = 2, channelBits = channelBits[it] ?: 0) } }
+            }.distinctBy { it.name } +
                 listOf("flac").filter { it in available }.map { EncoderCaps(it, "audio/flac", false, maxChannels = 2) }
             val report = DeviceReport(caps.key, video + sound, old?.takeIf { it.key == caps.key }?.probe, android.os.Build.VERSION.SDK_INT)
             prefs.edit().putString("report", report.toJson().toString()).apply()
@@ -191,16 +218,19 @@ internal suspend fun writePcm(mix: AudioMix, totalUs: Long, rate: Int, file: Fil
     val totalFrames = totalUs * rate / 1_000_000
     val space = tempExportSpace(file)
     if (space.availableBytes?.let { it < totalFrames * 4 + MinFreeBytes } == true) throw StorageFullException(space)
+    val chunk = (rate / 2).coerceAtLeast(1)
+    val bytes = ByteBuffer.allocate(chunk * 4).order(ByteOrder.LITTLE_ENDIAN)
+    val shorts = bytes.asShortBuffer()
     file.outputStream().buffered(1 shl 16).use { out ->
         var frame = 0L
         while (frame < totalFrames) {
             currentCoroutineContext().ensureActive()
-            val next = minOf(totalFrames, frame + rate / 2)
+            val next = minOf(totalFrames, frame + chunk)
             val pcm = mix(frame * 1_000_000 / rate, next * 1_000_000 / rate)
             val wanted = ((next - frame) * 2).toInt()
-            val bytes = ByteBuffer.allocate(wanted * 2).order(ByteOrder.LITTLE_ENDIAN)
-            bytes.asShortBuffer().put(pcm, 0, minOf(pcm.size, wanted))
-            out.write(bytes.array())
+            shorts.clear()
+            shorts.put(pcm, 0, minOf(pcm.size, wanted))
+            out.write(bytes.array(), 0, wanted * 2)
             frame = next
             progress(frame.toFloat() / totalFrames)
         }
@@ -220,10 +250,33 @@ internal suspend fun exportVideo(
     val log = exportTemp("log")
     val pcm = audio?.let { exportTemp("pcm") }
     var sink: MediaSink? = null
+    val frameBytes = width * height * 4
+    val buffers = frameBufferCount(width, height)
+    val queue = ArrayBlockingQueue<ByteBuffer>(buffers)
+    val free = ArrayBlockingQueue<ByteBuffer>(buffers)
+    val end = ByteBuffer.allocate(0)
+    var lastProgress = -1f
+    var lastProgressAt = 0L
+    fun report(value: Float) {
+        val now = System.nanoTime()
+        if (value >= lastProgress && value - lastProgress < 0.001f && now - lastProgressAt < 100_000_000L) return
+        lastProgress = value
+        lastProgressAt = now
+        progress(value)
+    }
+    var storage = tempExportSpace(result)
+    var storageAt = System.nanoTime()
+    fun checkExportStorage(force: Boolean = false) {
+        val now = System.nanoTime()
+        if (!force && now - storageAt < 5_000_000_000L) return
+        storage = tempExportSpace(result)
+        storage.requireStorage()
+        storageAt = now
+    }
     ExportPriority.enter()
     try {
         val mixed = if (pcm != null) 0.05f else 0f
-        if (audio != null && pcm != null) writePcm(audio, (scene.totalTime + 1) * 1000L, s.audio.effectiveRate, pcm) { progress(it * mixed) }
+        if (audio != null && pcm != null) writePcm(audio, (scene.totalTime + 1) * 1000L, s.audio.effectiveRate, pcm) { report(it * mixed) }
         var trouble: Throwable? = null
         while (true) {
             val encoder = withContext(Dispatchers.IO) { names.firstOrNull { DeskEncoders.works(it, s, width, height) } }
@@ -233,10 +286,9 @@ internal suspend fun exportVideo(
             EncoderTrouble.last = encoder
             Log.i("AMExport", "encoding ${width}x$height at ${s.fps} fps with $encoder")
             val running = ExportPriority.lowered { MediaEngine.current.videoExport(encoder, s, width, height, pcm, result, log) }.also { sink = it }
-            val buffers = frameBufferCount(width, height)
-            val queue = ArrayBlockingQueue<ByteArray>(buffers)
-            val free = ArrayBlockingQueue<ByteArray>(buffers)
-            val end = ByteArray(0)
+            checkExportStorage(force = true)
+            queue.clear()
+            while (free.size < buffers) free.add(ByteBuffer.allocateDirect(frameBytes))
             val failure = AtomicReference<Throwable>()
             val written = AtomicInteger()
             val writing = java.util.concurrent.atomic.AtomicLong(0L)
@@ -255,11 +307,20 @@ internal suspend fun exportVideo(
                 try {
                     DesktopNative.lowerThread()
                     val stdin = running.output
+                    val writeFrame: (ByteBuffer) -> Unit = { pixels ->
+                        if (running.acceptsDirect) {
+                            if (!running.direct(pixels)) throw java.io.IOException("the encoder did not take the frame")
+                        } else {
+                            val copy = ByteArray(frameBytes)
+                            pixels.duplicate().get(copy)
+                            stdin.write(copy)
+                        }
+                    }
                     while (true) {
                         val pixels = queue.take()
                         if (pixels === end) break
                         writing.set(System.nanoTime())
-                        stdin.write(pixels)
+                        writeFrame(pixels)
                         writing.set(0L)
                         free.offer(pixels)
                         written.incrementAndGet()
@@ -276,10 +337,9 @@ internal suspend fun exportVideo(
             var drawnLooks: FrameLooks? = null
             val ok = try {
                 try {
-                    repeat(buffers) { free.add(ByteArray(width * height * 4)) }
                     engine.exportSession(scene, s.smoothing, s.fps) {
                         suspend fun buffer() = runInterruptible(Dispatchers.IO) { waitFor { free.poll(50, java.util.concurrent.TimeUnit.MILLISECONDS) } }
-                        suspend fun send(pixels: ByteArray) { runInterruptible(Dispatchers.IO) { waitFor { pixels.takeIf { queue.offer(it, 50, java.util.concurrent.TimeUnit.MILLISECONDS) } } } }
+                        suspend fun send(pixels: ByteBuffer) { runInterruptible(Dispatchers.IO) { waitFor { pixels.takeIf { queue.offer(it, 50, java.util.concurrent.TimeUnit.MILLISECONDS) } } } }
                         try {
                             val count = sample?.size ?: frames
                             for (i in 0 until count) {
@@ -287,7 +347,7 @@ internal suspend fun exportVideo(
                                 currentCoroutineContext().ensureActive()
                                 failure.get()?.let { throw ExportError(txt(R.string.library_text_value, running.problem()), it) }
                                 val pixels = buffer() ?: continue
-                                when (frameInto(frameTimeMs(scene, s.fps, k), width, height, pixels)) {
+                                when (frameIntoDirect(frameTimeMs(scene, s.fps, k), width, height, pixels)) {
                                     1 -> send(pixels)
                                     0 -> free.offer(pixels)
                                     else -> throw ExportError(txt(R.string.export_error_draw_frame, k.toString()))
@@ -297,12 +357,12 @@ internal suspend fun exportVideo(
                                     if (k == 0) drawnFirst = seen
                                     if (k == frames / 2) drawnFirst?.let { drawnLooks = FrameLooks(k * 1_000_000L / s.fps, it, seen) }
                                 }
-                                progress(mixed + (i + 1f) / count * (0.98f - mixed))
-                                if (i % 30 == 0) tempExportSpace(result).requireStorage()
+                                report(mixed + (i + 1f) / count * (0.98f - mixed))
+                                if (i % 30 == 0) checkExportStorage()
                                 pauseMs().takeIf { it > 0 }?.let { delay(it) }
                             }
                             buffer()?.let { pixels ->
-                                if (lastFrameInto(pixels) != 1) throw ExportError(txt(R.string.export_error_draw_frame, (frames - 1).toString()))
+                                if (lastFrameIntoDirect(pixels) != 1) throw ExportError(txt(R.string.export_error_draw_frame, (frames - 1).toString()))
                                 send(pixels)
                             }
                         } finally {

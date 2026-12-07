@@ -1,0 +1,29 @@
+{
+  "name": "TimeDisplace",
+  "url": "https://borisfx.com/documentation/sapphire/ae/timedisplace/",
+  "params": [
+    { "name": "Load Preset", "type": "button", "default": null, "range": null, "description": "Opens the Preset Browser (UI only, no render effect)." },
+    { "name": "Save Preset", "type": "button", "default": null, "range": null, "description": "Opens the Preset Save dialog (UI only, no render effect)." },
+    { "name": "Mocha Project", "type": "integer", "default": 0, "range": "0 or greater", "description": "Opens the Mocha window for tracking footage and generating masks." },
+    { "name": "Blur Mocha", "type": "float", "default": 0, "range": "0 or greater", "description": "Blurs the Mocha Mask by this amount before use; softens edges and quantization artifacts and smooths time displacements." },
+    { "name": "Mocha Opacity", "type": "float", "default": 1, "range": "0 to 1", "description": "Strength of the Mocha mask." },
+    { "name": "Invert Mocha", "type": "bool", "default": false, "range": null, "description": "Inverts the black and white of the Mocha Mask before applying the effect." },
+    { "name": "Resize Mocha", "type": "float", "default": 1, "range": "0 to 2", "description": "Scales the Mocha Mask; 1.0 is original size." },
+    { "name": "Resize Rel X", "type": "float", "default": 1, "range": "0 to 2", "description": "Relative horizontal size of the Mocha Mask." },
+    { "name": "Resize Rel Y", "type": "float", "default": 1, "range": "0 to 2", "description": "Relative vertical size of the Mocha Mask." },
+    { "name": "Shift Mocha", "type": "vec2", "default": [0, 0], "range": "any", "description": "Offsets the position of the Mocha Mask." },
+    { "name": "Dilate Mocha", "type": "float", "default": 0, "range": "-100 to 100", "description": "Dilates or erodes the Mocha Mask by this pixel amount." },
+    { "name": "Dilation Quality", "type": "popup", "default": "Fast", "modes": ["Fast", "High"], "description": "Quality of Dilate Mocha: Fast for quick adjustments, High for a better mask shape." },
+    { "name": "Bypass Mocha", "type": "bool", "default": false, "range": null, "description": "Ignores the Mocha Mask and applies the effect to the entire source." },
+    { "name": "Show Mocha Only", "type": "bool", "default": false, "range": null, "description": "Bypasses the effect and shows the Mocha Mask itself." },
+    { "name": "Combine Masks", "type": "popup", "default": "Union", "modes": ["Union", "Intersect", "Mocha Only"], "description": "How to combine Mocha Mask and Input Mask when both are supplied." },
+    { "name": "Black Time Shift", "type": "float", "default": -10, "range": "any", "description": "Time shift in frames where the Matte is black." },
+    { "name": "White Time Shift", "type": "float", "default": 10, "range": "any", "description": "Time shift in frames where the Matte is white." },
+    { "name": "Shift Relative To", "type": "popup", "default": "Current Frame", "modes": ["Frame 0", "Current Frame"], "description": "Frame 0 shifts to an absolute frame number relative to the first frame; Current Frame shifts relative to the current frame." },
+    { "name": "Interp Frames", "type": "bool", "default": false, "range": null, "description": "If off, non-integer frame references use the nearest integer with visible time-slice edges; if on, weighted interpolation between the two nearest integer frames smooths the result." },
+    { "name": "Matte Use", "type": "popup", "default": "Luma", "modes": ["Luma", "Alpha"], "description": "Channels used to make the monochrome matte: RGB luminance or Alpha only." },
+    { "name": "Blur Matte", "type": "float", "default": 0.224, "range": "0 or greater", "description": "Blurs the Matte input before use; softens edges and quantization artifacts and smooths the time displacements." },
+    { "name": "Opacity", "type": "popup", "default": "Normal", "modes": ["All Opaque", "Normal", "As Premult"], "description": "Opacity/transparency processing mode: All Opaque is faster for fully opaque input, Normal processes opacity correctly, As Premult treats colors as already scaled by opacity." }
+  ],
+  "algorithm": "Time-warp effect that displaces each pixel of the Source to a different time based on the luminance/alpha of a Matte input: pixels are time-shifted by Black Time Shift frames where the Matte is black and White Time Shift frames where it is white, with gray values interpolating between the two amounts. Shift Relative To chooses whether shifts are absolute (Frame 0, relative to the first frame) or relative to the current frame. Non-integer frame positions resolve to the nearest integer frame unless Interp Frames is enabled, in which case a weighted blend of the two nearest frames smooths the time slices. The Matte is optionally blurred by Blur Matte and interpreted via Matte Use; if no Matte is supplied, the Source itself is used. Mocha mask controls combine with the input mask via Combine Masks, and Opacity selects alpha processing."
+}

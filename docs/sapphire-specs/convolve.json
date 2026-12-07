@@ -1,0 +1,226 @@
+{
+  "name": "Convolve",
+  "url": "https://borisfx.com/documentation/sapphire/ae/convolve/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Kernel Size",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Resizes the kernel larger or smaller. 1.0 is the original size. Adjustable using the Kernel Size Widget."
+    },
+    {
+      "name": "Kernel Rel Width",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Increase to make the kernel fatter or wider without changing its height; decrease to shrink it horizontally, making it thinner."
+    },
+    {
+      "name": "Kernel Rel Height",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Increase to make the kernel taller without changing its width; decrease to shrink it vertically, making it flatter."
+    },
+    {
+      "name": "Kernel Center",
+      "type": "vec2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "The center point of the kernel; where the stamp aligns with the source pixels. Moving the center right shifts the result left, and similarly up and down. Ignored if Autocenter is on."
+    },
+    {
+      "name": "Autocenter",
+      "type": "bool",
+      "default": true,
+      "range": null,
+      "description": "Automatically finds the center of the kernel image. Turning this on makes the effect ignore the Kernel Center parameter."
+    },
+    {
+      "name": "Use Color Kernel",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Use each color channel of the kernel independently. Turn on if the kernel is not just black and white and you want its colors used in the convolution. Turn off for fastest rendering."
+    },
+    {
+      "name": "Show Kernel",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Show the kernel over the result, for easier adjustment of kernel parameters. Turn off for final rendering."
+    },
+    {
+      "name": "Use Gamma",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 or greater",
+      "description": "Values above 1 cause highlights in the source clip to keep their brightness after the convolution filter is applied."
+    },
+    {
+      "name": "Boost Highlights",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "The amount to increase the luma of the highlights in the source clip. Increase to blow out the highlights without affecting the darks or mid-tones."
+    },
+    {
+      "name": "Hilight Threshold",
+      "type": "float",
+      "default": 0.9,
+      "range": "0 or greater",
+      "description": "The minimum luma value for highlights. Pixels brighter than this will be brightened according to the Boost Highlights parameter."
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the result."
+    },
+    {
+      "name": "Chroma Distort",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Adds chromatic aberration around the edges of the image; red and blue wavelengths refract differently, producing color fringes where rays strike the lens at oblique angles."
+    },
+    {
+      "name": "Threshold",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Any source value below this will be treated as black. Increase to only convolve bright areas of the source; typically combine with Screen or Add for a glare-like effect."
+    },
+    {
+      "name": "Threshold Add Color",
+      "type": "rgb",
+      "default": [0, 0, 0],
+      "range": null,
+      "description": "Raises the threshold on a specific color, thereby reducing the convolved result generated on areas of the source clip containing that color."
+    },
+    {
+      "name": "Combine",
+      "type": "enum",
+      "default": "Convolve Only",
+      "range": null,
+      "modes": [
+        { "value": "Convolve Only", "description": "Only show the convolved image. Use for a blur or defocus-like effect." },
+        { "value": "Screen", "description": "Screen the convolved image with the original source. Use for a glow or glare-like effect." },
+        { "value": "Add", "description": "Add the convolved image to the original source." },
+        { "value": "Difference", "description": "Show the difference between the convolved image and the source." }
+      ],
+      "description": "Determines how the convolved image is combined with the original source."
+    },
+    {
+      "name": "Mix With Source",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Interpolates between the convolved result (0) and the original source (1)."
+    },
+    {
+      "name": "Edge Mode",
+      "type": "enum",
+      "default": ["Transparent", "Transparent"],
+      "range": null,
+      "modes": [
+        { "value": "Transparent", "description": "Areas outside the source image are treated as transparent; can produce transparency around the edges. Fastest rendering." },
+        { "value": "Repeat", "description": "Repeats the last pixel outside the border of the image." },
+        { "value": "Reflect", "description": "Reflects the image outside the border." }
+      ],
+      "description": "X & Y behavior when accessing areas outside the source image."
+    },
+    {
+      "name": "Kernel Threshold",
+      "type": "float",
+      "default": 0.001,
+      "range": "0 or greater",
+      "description": "Any kernel value below this will be treated as black. Important for kernel edges to be completely black, otherwise the result has a grayish cast."
+    },
+    {
+      "name": "Clamp Below Thresh",
+      "type": "bool",
+      "default": true,
+      "range": null,
+      "description": "When on, values below the threshold are clamped to zero. Usually gives the best result; turning it off gives flexibility for partially-negative kernels."
+    },
+    {
+      "name": "Kernel Crop1",
+      "type": "vec2",
+      "default": [-0.997, -0.747],
+      "range": "any",
+      "description": "The upper left corner of the kernel area. Parts of the kernel image outside the rectangle defined by Kernel Crop1 and Kernel Crop2 are assumed to be black."
+    },
+    {
+      "name": "Kernel Crop2",
+      "type": "vec2",
+      "default": [0.997, 0.747],
+      "range": "any",
+      "description": "The lower right corner of the kernel area."
+    },
+    {
+      "name": "Autoscale Mode",
+      "type": "enum",
+      "default": "Max Channel",
+      "range": null,
+      "modes": [
+        { "value": "Max Channel", "description": "Autoscales the kernel by summing the elements of each channel, and uses the brightest channel sum as the overall scale factor. Normalizes a dim kernel to full brightness and generally preserves the kernel color." },
+        { "value": "Luma", "description": "Autoscales the kernel by summing the luminances of each kernel pixel. Preserves hue changes but normalizes luma, so a brighter or darker kernel has no effect." },
+        { "value": "Indep Channels", "description": "Independently normalizes each color channel of the kernel. A colored kernel gives a white/gray result." },
+        { "value": "Count Nonzero", "description": "Counts how many kernel pixels are nonzero (brighter than black), ignoring how bright they are. Kernel hue/luma variations show in the result, but blurring the kernel gives a dimmer result." },
+        { "value": "Kernel Size", "description": "Ignores pixel values entirely; only the size of the kernel rectangle is used to auto-scale. Do not use if animating Kernel Crop1/Crop2." }
+      ],
+      "description": "Method used to auto-scale or normalize the kernel so the result is, on average, as bright as the input."
+    },
+    {
+      "name": "Soft Borders",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "If enabled, transparent borders are added to the input image before processing, allowing soft edges beyond the original image size."
+    },
+    {
+      "name": "Opacity",
+      "type": "enum",
+      "default": "Normal",
+      "range": null,
+      "modes": [
+        { "value": "All Opaque", "description": "Render slightly faster when the input image is fully opaque with no transparency (alpha=1)." },
+        { "value": "Normal", "description": "Process opacity normally." },
+        { "value": "As Premult", "description": "Process as if the image is already premultiplied; faster, but the result is also premultiplied." }
+      ],
+      "description": "Determines the method used for dealing with opacity/transparency."
+    },
+    {
+      "name": "Show Kernel Size",
+      "type": "bool",
+      "default": true,
+      "range": null,
+      "description": "Turns on or off the screen user interface for adjusting the Kernel Size parameter (AE/Premiere only)."
+    },
+    {
+      "name": "Show Kernel Crop",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Turns on or off the screen user interface for adjusting the Kernel Crop1 parameter (AE/Premiere only)."
+    }
+  ],
+  "algorithm": "Convolves the source with the Kernel input image: each source pixel stamps the kernel scaled by that pixel's brightness, so a copy of the kernel appears over every bright spot of the source. The kernel is first resized by Kernel Size, Kernel Rel Width and Kernel Rel Height, centered automatically (Autocenter) or at Kernel Center, cropped to the rectangle spanned by Kernel Crop1/Kernel Crop2, thresholded by Kernel Threshold (values below treated as black, optionally clamped to zero), and normalized by the chosen Autoscale Mode (Max Channel, Luma, Indep Channels, Count Nonzero, or Kernel Size) so the result averages the input's brightness. Per-channel kernel colors are used when Use Color Kernel is on. Use Gamma above 1 preserves highlight intensity after convolution; Boost Highlights brightens pixels above Hilight Threshold; Chroma Distort adds radial per-channel offsets for lens-like fringing; Threshold and Threshold Add Color restrict which source areas generate convolution (commonly screened or added back for glares). The convolved image is combined with the original per Combine (Convolve Only, Screen, Add, Difference) and blended by Mix With Source, then scaled by Brightness."
+}

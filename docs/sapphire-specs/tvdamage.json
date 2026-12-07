@@ -1,0 +1,516 @@
+{
+  "name": "TVDamage",
+  "url": "https://borisfx.com/documentation/sapphire/ae/tvdamage/",
+  "params": [
+    {
+      "name": "Mode",
+      "type": "popup",
+      "default": "TVDamage Color",
+      "modes": ["TVDamage Color", "TVDamage Mono"]
+    },
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100"
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"]
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"]
+    },
+    {
+      "name": "Reception Master",
+      "type": "float",
+      "default": 0.4,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Interference Amp",
+      "type": "float",
+      "default": 0.6,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Ghost Amp",
+      "type": "float",
+      "default": 0.6,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Horizontal Hold",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vertical Hold",
+      "type": "float",
+      "default": 0.8,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Bars Brightness",
+      "type": "float",
+      "default": 0.3,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Color Stripes Amplitude",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Fast Forward Amount",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Tape Dropout Brightness",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vignette Darkness",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Static Amplitude",
+      "type": "float",
+      "default": 0.8,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Static Density",
+      "type": "float",
+      "default": 0.7,
+      "range": "0.01 to 1"
+    },
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 1.28,
+      "range": "0 to 500"
+    },
+    {
+      "name": "Dots Speed",
+      "type": "point",
+      "default": [100, -10],
+      "range": "any"
+    },
+    {
+      "name": "Jitter Amount",
+      "type": "float",
+      "default": 10,
+      "range": "0 to 1000"
+    },
+    {
+      "name": "Num Ghosts",
+      "type": "integer",
+      "default": 5,
+      "range": "0 to 30"
+    },
+    {
+      "name": "Negative Ghosts",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Spacing",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vary Position",
+      "type": "float",
+      "default": 0.3,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Shift",
+      "type": "float",
+      "default": 0.5,
+      "range": "-1 to 1"
+    },
+    {
+      "name": "Blur",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "H Frequency",
+      "type": "float",
+      "default": 1.25,
+      "range": "0 or greater"
+    },
+    {
+      "name": "H Time Vary",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "H Octaves",
+      "type": "integer",
+      "default": 3,
+      "range": "1 to 10"
+    },
+    {
+      "name": "Border Width",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater"
+    },
+    {
+      "name": "V Frequency",
+      "type": "float",
+      "default": 2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "V Speed",
+      "type": "float",
+      "default": 2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "V Random",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Border Height",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Border Data",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 10"
+    },
+    {
+      "name": "Bar Roll Speed",
+      "type": "float",
+      "default": 0.5,
+      "range": "-10 to 10"
+    },
+    {
+      "name": "Bar Sharpness",
+      "type": "float",
+      "default": 0.5,
+      "range": "0.1 to 10"
+    },
+    {
+      "name": "Bar Frequency",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 or greater"
+    },
+    {
+      "name": "Bar1 Width",
+      "type": "float",
+      "default": 0.35,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Bar2 Rel Frequency",
+      "type": "float",
+      "default": 6,
+      "range": "1 or greater"
+    },
+    {
+      "name": "Bar2 Sharpness",
+      "type": "float",
+      "default": 0.5,
+      "range": "0.01 to 10"
+    },
+    {
+      "name": "Color Frequency",
+      "type": "float",
+      "default": 10,
+      "range": "1 to 40"
+    },
+    {
+      "name": "Color Angle",
+      "type": "float",
+      "default": 160,
+      "range": "any"
+    },
+    {
+      "name": "Roll Speed",
+      "type": "float",
+      "default": 3,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Band Frequency",
+      "type": "float",
+      "default": 4,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Band Shift",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Band Height",
+      "type": "float",
+      "default": 0.16,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Dropout Length",
+      "type": "float",
+      "default": 0.25,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Dropout Gap Length",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Dropout Y Freq",
+      "type": "float",
+      "default": 5,
+      "range": "0 to 50"
+    },
+    {
+      "name": "Dropout Y Threshold",
+      "type": "float",
+      "default": 0.75,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Dropouts Always",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Vignette Radius",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vignette Edge Softness",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vignette Rel Height",
+      "type": "float",
+      "default": 0.75,
+      "range": "0.1 or greater"
+    },
+    {
+      "name": "Scanlines",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Scanlines Rel Freq",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Orthicon",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Threshold",
+      "type": "float",
+      "default": 0.7,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Darks Width",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Hue Shift",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Saturation",
+      "type": "float",
+      "default": 1,
+      "range": "any"
+    },
+    {
+      "name": "Scale Lights",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Offset Darks",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Tint Lights",
+      "type": "color",
+      "default": [1, 1, 1]
+    },
+    {
+      "name": "Tint Darks",
+      "type": "color",
+      "default": [0, 0, 0]
+    },
+    {
+      "name": "Turn Off",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Flare Width",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Flare Brightness",
+      "type": "float",
+      "default": 2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Fade Out Time",
+      "type": "float",
+      "default": 0.7,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Fish Eye",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Tv Pixels",
+      "type": "float",
+      "default": 720,
+      "range": "1 or greater"
+    },
+    {
+      "name": "Downsample",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.123,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"]
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": "off"
+    }
+  ],
+  "algorithm": "Runs the Source through a chain that imitates an old television with transmission, VCR and hardware faults, then color-corrects and masks the result. Mode selects color or black-and-white TV. Reception Master scales all reception artifacts together (static, interference, ghosting, horizontal/vertical hold, hum bars, color stripes); zero yields a clean image. Reception artifacts: static noise (Static Amplitude, Static Density), semi-regular interference color dots (Interference Amp, Frequency, Dots Speed, Jitter Amount), multipath ghosts (Ghost Amp with Num Ghosts, Negative Ghosts, Spacing, Vary Position, Shift, Blur), horizontal hold shifts (Horizontal Hold with H Frequency, H Time Vary, H Octaves and a Border Width black edge), vertical rolling/jumping (Vertical Hold with V Frequency, V Speed, V Random and Border Height showing Border Data in the blanking interval), rolling hum bars (Bars Brightness shaped by Bar Roll Speed, Bar Sharpness, Bar Frequency, Bar1 Width, Bar2 Rel Frequency, Bar2 Sharpness), and rolling chroma stripes (Color Stripes Amplitude with Color Frequency, Color Angle, Roll Speed). VCR simulation adds Fast Forward Amount with torn bands (Band Frequency, Band Shift, Band Height) and Tape Dropout Brightness with random scanline dropouts (Dropout Length/Gap Length/Y Freq/Y Threshold, Dropouts Always). TV hardware adds corner darkening (Vignette Darkness, Radius, Edge Softness, Rel Height), visible scanlines (Scanlines, Scanlines Rel Freq), orthicon-style dark glows around areas brighter than Threshold (Orthicon, Darks Width), fisheye rounding (Fish Eye), and an animated power-off (Turn Off driving white shrink-to-dot with a Flare Width/Brightness flash and Fade Out Time). Artifact feature sizes follow Tv Pixels, and Downsample optionally reduces output resolution to that grid. Finally Hue Shift, Saturation, Scale Lights, Offset Darks, Tint Lights and Tint Darks grade the image, and the effect is blended against the Source by the Mask input or Mocha mask (Mask Use, Blur Mask, Invert Mask, and the Mocha family of controls); Seed makes the random noise repeatable."
+}

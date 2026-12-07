@@ -24,7 +24,10 @@
   "aetone": "Warna dan nada",
   "aetime": "Masa dan gerakan",
   "aenoise": "Penjanaan dan hingar",
-  "aekey": "Matte/Mask/Kunci"
+  "aekey": "Matte/Mask/Kunci",
+  "sapphire": "Sapphire",
+  "aftereffects": "After Effects",
+  "cycore": "CyCoreFX HD"
  },
  "effects": {
   "advancedchromakey": {
@@ -12172,6 +12175,5619 @@
     },
     "freeze": {
      "label": "Masa Beku"
+    }
+   }
+  },
+  "sapphire_advanceddefocus": {
+   "name": "Sapphire AdvancedDefocus",
+   "description": "AdvancedDefocus: Kabur kesedaran tepi gaya Nilam dengan jejari, arah dan kawalan ambang.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_aurora": {
+   "name": "Sapphire Aurora",
+   "description": "Aurora: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_autopaint": {
+   "name": "Sapphire AutoPaint",
+   "description": "AutoPaint: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_bandpass": {
+   "name": "Sapphire BandPass",
+   "description": "BandPass: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_beauty": {
+   "name": "Sapphire Beauty",
+   "description": "Beauty: Kabur kesedaran tepi gaya Nilam dengan jejari, arah dan kawalan ambang.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_blurchannels": {
+   "name": "Sapphire BlurChannels",
+   "description": "BlurChannels: Kabur kesedaran tepi gaya Nilam dengan jejari, arah dan kawalan ambang.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_blurchroma": {
+   "name": "Sapphire BlurChroma",
+   "description": "BlurChroma: Kabur kesedaran tepi gaya Nilam dengan jejari, arah dan kawalan ambang.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_blurmocurves": {
+   "name": "Sapphire BlurMoCurves",
+   "description": "BlurMoCurves: Kabur kesedaran tepi gaya Nilam dengan jejari, arah dan kawalan ambang.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_blurmotion": {
+   "name": "Sapphire BlurMotion",
+   "description": "BlurMotion: Kabur kesedaran tepi gaya Nilam dengan jejari, arah dan kawalan ambang.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_bokehlights": {
+   "name": "Sapphire BokehLights",
+   "description": "BokehLights: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_brushchalk": {
+   "name": "Sapphire BrushChalk",
+   "description": "BrushChalk: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_brushoil": {
+   "name": "Sapphire BrushOil",
+   "description": "BrushOil: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_cardflip": {
+   "name": "Sapphire CardFlip",
+   "description": "CardFlip: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_cartoonpaint": {
+   "name": "Sapphire CartoonPaint",
+   "description": "CartoonPaint: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_caustics": {
+   "name": "Sapphire Caustics",
+   "description": "Caustics: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_channelswitcher": {
+   "name": "Sapphire ChannelSwitcher",
+   "description": "ChannelSwitcher: Pelarasan warna gaya nilam dengan rona, ketepuan, kecerahan dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Rona"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_clampchroma": {
+   "name": "Sapphire ClampChroma",
+   "description": "ClampChroma: Pelarasan warna gaya nilam dengan rona, ketepuan, kecerahan dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Rona"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_cloudscolorsmooth": {
+   "name": "Sapphire CloudsColorSmooth",
+   "description": "CloudsColorSmooth: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_cloudsmultcolor": {
+   "name": "Sapphire CloudsMultColor",
+   "description": "CloudsMultColor: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_cloudsperspective": {
+   "name": "Sapphire CloudsPerspective",
+   "description": "CloudsPerspective: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_cloudspsyko": {
+   "name": "Sapphire CloudsPsyko",
+   "description": "CloudsPsyko: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_cloudsvortex": {
+   "name": "Sapphire CloudsVortex",
+   "description": "CloudsVortex: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_colorfuse": {
+   "name": "Sapphire ColorFuse",
+   "description": "ColorFuse: Pelarasan warna gaya nilam dengan rona, ketepuan, kecerahan dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Rona"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_convolve": {
+   "name": "Sapphire Convolve",
+   "description": "Convolve: Kabur kesedaran tepi gaya Nilam dengan jejari, arah dan kawalan ambang.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_convolvecomp": {
+   "name": "Sapphire ConvolveComp",
+   "description": "ConvolveComp: Kabur kesedaran tepi gaya Nilam dengan jejari, arah dan kawalan ambang.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_crosshatch": {
+   "name": "Sapphire Crosshatch",
+   "description": "Crosshatch: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_cuttodissolve": {
+   "name": "Sapphire CutToDissolve",
+   "description": "CutToDissolve: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_defocusprism": {
+   "name": "Sapphire DefocusPrism",
+   "description": "DefocusPrism: Kabur kesedaran tepi gaya Nilam dengan jejari, arah dan kawalan ambang.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_diffuse": {
+   "name": "Sapphire Diffuse",
+   "description": "Diffuse: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_digitaldamage": {
+   "name": "Sapphire DigitalDamage",
+   "description": "DigitalDamage: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_dissolve": {
+   "name": "Sapphire Dissolve",
+   "description": "Dissolve: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolveautopaint": {
+   "name": "Sapphire DissolveAutoPaint",
+   "description": "DissolveAutoPaint: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolvebubble": {
+   "name": "Sapphire DissolveBubble",
+   "description": "DissolveBubble: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolvedefocus": {
+   "name": "Sapphire DissolveDefocus",
+   "description": "DissolveDefocus: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolvediffuse": {
+   "name": "Sapphire DissolveDiffuse",
+   "description": "DissolveDiffuse: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolvedigitaldamage": {
+   "name": "Sapphire DissolveDigitalDamage",
+   "description": "DissolveDigitalDamage: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolvedistort": {
+   "name": "Sapphire DissolveDistort",
+   "description": "DissolveDistort: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolveedgerays": {
+   "name": "Sapphire DissolveEdgeRays",
+   "description": "DissolveEdgeRays: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_dissolvefilm": {
+   "name": "Sapphire DissolveFilm",
+   "description": "DissolveFilm: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolveflashbulbs": {
+   "name": "Sapphire DissolveFlashbulbs",
+   "description": "DissolveFlashbulbs: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_dissolveglare": {
+   "name": "Sapphire DissolveGlare",
+   "description": "DissolveGlare: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_dissolveglint": {
+   "name": "Sapphire DissolveGlint",
+   "description": "DissolveGlint: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_dissolveglintrainbow": {
+   "name": "Sapphire DissolveGlintRainbow",
+   "description": "DissolveGlintRainbow: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_dissolveglow": {
+   "name": "Sapphire DissolveGlow",
+   "description": "DissolveGlow: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_dissolvelensflare": {
+   "name": "Sapphire DissolveLensFlare",
+   "description": "DissolveLensFlare: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_dissolvelightleak": {
+   "name": "Sapphire DissolveLightLeak",
+   "description": "DissolveLightLeak: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_dissolveluma": {
+   "name": "Sapphire DissolveLuma",
+   "description": "DissolveLuma: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolvepixelmosh": {
+   "name": "Sapphire DissolvePixelMosh",
+   "description": "DissolvePixelMosh: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolvepixelsort": {
+   "name": "Sapphire DissolvePixelSort",
+   "description": "DissolvePixelSort: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolvepuddle": {
+   "name": "Sapphire DissolvePuddle",
+   "description": "DissolvePuddle: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolverays": {
+   "name": "Sapphire DissolveRays",
+   "description": "DissolveRays: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_dissolvespeckle": {
+   "name": "Sapphire DissolveSpeckle",
+   "description": "DissolveSpeckle: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolvestatic": {
+   "name": "Sapphire DissolveStatic",
+   "description": "DissolveStatic: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolvetiles": {
+   "name": "Sapphire DissolveTiles",
+   "description": "DissolveTiles: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolveultraglow": {
+   "name": "Sapphire DissolveUltraGlow",
+   "description": "DissolveUltraGlow: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_dissolvevortex": {
+   "name": "Sapphire DissolveVortex",
+   "description": "DissolveVortex: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolvewaves": {
+   "name": "Sapphire DissolveWaves",
+   "description": "DissolveWaves: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_dissolvezap": {
+   "name": "Sapphire DissolveZap",
+   "description": "DissolveZap: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_distort": {
+   "name": "Sapphire Distort",
+   "description": "Distort: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_distortblur": {
+   "name": "Sapphire DistortBlur",
+   "description": "DistortBlur: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_distortchroma": {
+   "name": "Sapphire DistortChroma",
+   "description": "DistortChroma: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_distortrgb": {
+   "name": "Sapphire DistortRGB",
+   "description": "DistortRGB: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_dogvision": {
+   "name": "Sapphire DogVision",
+   "description": "DogVision: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_edgeawareblur": {
+   "name": "Sapphire EdgeAwareBlur",
+   "description": "EdgeAwareBlur: Kabur kesedaran tepi gaya Nilam dengan jejari, arah dan kawalan ambang.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_edgeblur": {
+   "name": "Sapphire EdgeBlur",
+   "description": "EdgeBlur: Kabur kesedaran tepi gaya Nilam dengan jejari, arah dan kawalan ambang.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_edgedetect": {
+   "name": "Sapphire EdgeDetect",
+   "description": "EdgeDetect: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_edgedetectdouble": {
+   "name": "Sapphire EdgeDetectDouble",
+   "description": "EdgeDetectDouble: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_edgeflash": {
+   "name": "Sapphire EdgeFlash",
+   "description": "EdgeFlash: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_edgesindirection": {
+   "name": "Sapphire EdgesInDirection",
+   "description": "EdgesInDirection: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_effect": {
+   "name": "Sapphire Effect",
+   "description": "Effect: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_embossdistort": {
+   "name": "Sapphire EmbossDistort",
+   "description": "EmbossDistort: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_embossglass": {
+   "name": "Sapphire EmbossGlass",
+   "description": "EmbossGlass: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_embossshiny": {
+   "name": "Sapphire EmbossShiny",
+   "description": "EmbossShiny: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_etching": {
+   "name": "Sapphire Etching",
+   "description": "Etching: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_feedback": {
+   "name": "Sapphire Feedback",
+   "description": "Feedback: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_feedbackbubble": {
+   "name": "Sapphire FeedbackBubble",
+   "description": "FeedbackBubble: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_feedbackdistort": {
+   "name": "Sapphire FeedbackDistort",
+   "description": "FeedbackDistort: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_fieldremove": {
+   "name": "Sapphire FieldRemove",
+   "description": "FieldRemove: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_filmburn": {
+   "name": "Sapphire FilmBurn",
+   "description": "FilmBurn: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_filmburntransition": {
+   "name": "Sapphire FilmBurnTransition",
+   "description": "FilmBurnTransition: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_filmdamage": {
+   "name": "Sapphire FilmDamage",
+   "description": "FilmDamage: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_filmroll": {
+   "name": "Sapphire FilmRoll",
+   "description": "FilmRoll: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_flashbulbs": {
+   "name": "Sapphire Flashbulbs",
+   "description": "Flashbulbs: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_flickermatch": {
+   "name": "Sapphire FlickerMatch",
+   "description": "FlickerMatch: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_flickermatchcolor": {
+   "name": "Sapphire FlickerMatchColor",
+   "description": "FlickerMatchColor: Pelarasan warna gaya nilam dengan rona, ketepuan, kecerahan dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Rona"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_flickermatchmatte": {
+   "name": "Sapphire FlickerMatchMatte",
+   "description": "FlickerMatchMatte: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_flickermchmattecolor": {
+   "name": "Sapphire FlickerMchMatteColor",
+   "description": "FlickerMchMatteColor: Pelarasan warna gaya nilam dengan rona, ketepuan, kecerahan dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Rona"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_flickerremove": {
+   "name": "Sapphire FlickerRemove",
+   "description": "FlickerRemove: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_flickerremovecolor": {
+   "name": "Sapphire FlickerRemoveColor",
+   "description": "FlickerRemoveColor: Pelarasan warna gaya nilam dengan rona, ketepuan, kecerahan dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Rona"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_flickerremovematte": {
+   "name": "Sapphire FlickerRemoveMatte",
+   "description": "FlickerRemoveMatte: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_flickerrmmattecolor": {
+   "name": "Sapphire FlickerRmMatteColor",
+   "description": "FlickerRmMatteColor: Pelarasan warna gaya nilam dengan rona, ketepuan, kecerahan dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Rona"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_fluttercut": {
+   "name": "Sapphire FlutterCut",
+   "description": "FlutterCut: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_flyseyecircles": {
+   "name": "Sapphire FlysEyeCircles",
+   "description": "FlysEyeCircles: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_flyseyehex": {
+   "name": "Sapphire FlysEyeHex",
+   "description": "FlysEyeHex: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_flyseyerect": {
+   "name": "Sapphire FlysEyeRect",
+   "description": "FlysEyeRect: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_freelens": {
+   "name": "Sapphire FreeLens",
+   "description": "FreeLens: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_freezeframe": {
+   "name": "Sapphire FreezeFrame",
+   "description": "FreezeFrame: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_getframe": {
+   "name": "Sapphire GetFrame",
+   "description": "GetFrame: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_glare": {
+   "name": "Sapphire Glare",
+   "description": "Glare: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_glintrainbow": {
+   "name": "Sapphire GlintRainbow",
+   "description": "GlintRainbow: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_glowaura": {
+   "name": "Sapphire GlowAura",
+   "description": "GlowAura: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_glowdarks": {
+   "name": "Sapphire GlowDarks",
+   "description": "GlowDarks: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_glowdist": {
+   "name": "Sapphire GlowDist",
+   "description": "GlowDist: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_glownoise": {
+   "name": "Sapphire GlowNoise",
+   "description": "GlowNoise: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_gloworthicon": {
+   "name": "Sapphire GlowOrthicon",
+   "description": "GlowOrthicon: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_glowrainbow": {
+   "name": "Sapphire GlowRainbow",
+   "description": "GlowRainbow: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_glowrings": {
+   "name": "Sapphire GlowRings",
+   "description": "GlowRings: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_gradient": {
+   "name": "Sapphire Gradient",
+   "description": "Gradient: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_gradientmulti": {
+   "name": "Sapphire GradientMulti",
+   "description": "GradientMulti: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_gradientradial": {
+   "name": "Sapphire GradientRadial",
+   "description": "GradientRadial: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_grain": {
+   "name": "Sapphire Grain",
+   "description": "Grain: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_grainremove": {
+   "name": "Sapphire GrainRemove",
+   "description": "GrainRemove: Kabur kesedaran tepi gaya Nilam dengan jejari, arah dan kawalan ambang.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_grainstatic": {
+   "name": "Sapphire GrainStatic",
+   "description": "GrainStatic: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_grunge": {
+   "name": "Sapphire Grunge",
+   "description": "Grunge: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_halation": {
+   "name": "Sapphire Halation",
+   "description": "Halation: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_halftone": {
+   "name": "Sapphire HalfTone",
+   "description": "HalfTone: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_halftonecolor": {
+   "name": "Sapphire HalfToneColor",
+   "description": "HalfToneColor: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_halftonerings": {
+   "name": "Sapphire HalfToneRings",
+   "description": "HalfToneRings: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_hotspots": {
+   "name": "Sapphire Hotspots",
+   "description": "Hotspots: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_hyperpull": {
+   "name": "Sapphire HyperPull",
+   "description": "HyperPull: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_hyperpush": {
+   "name": "Sapphire HyperPush",
+   "description": "HyperPush: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_jitterframes": {
+   "name": "Sapphire JitterFrames",
+   "description": "JitterFrames: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_jpegdamage": {
+   "name": "Sapphire JpegDamage",
+   "description": "JpegDamage: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_kaleidodiamonds": {
+   "name": "Sapphire KaleidoDiamonds",
+   "description": "KaleidoDiamonds: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_kaleidooct": {
+   "name": "Sapphire KaleidoOct",
+   "description": "KaleidoOct: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_kaleidopolar": {
+   "name": "Sapphire KaleidoPolar",
+   "description": "KaleidoPolar: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_kaleidoradial": {
+   "name": "Sapphire KaleidoRadial",
+   "description": "KaleidoRadial: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_kaleidosquares": {
+   "name": "Sapphire KaleidoSquares",
+   "description": "KaleidoSquares: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_kaleidotriangles": {
+   "name": "Sapphire KaleidoTriangles",
+   "description": "KaleidoTriangles: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_laserbeam": {
+   "name": "Sapphire LaserBeam",
+   "description": "LaserBeam: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_layer": {
+   "name": "Sapphire Layer",
+   "description": "Layer: Pelarasan warna gaya nilam dengan rona, ketepuan, kecerahan dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Rona"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_lensflare": {
+   "name": "Sapphire LensFlare",
+   "description": "LensFlare: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_lensflareautotrack": {
+   "name": "Sapphire LensFlareAutoTrack",
+   "description": "LensFlareAutoTrack: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_light3d": {
+   "name": "Sapphire Light3D",
+   "description": "Light3D: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_lightleak": {
+   "name": "Sapphire LightLeak",
+   "description": "LightLeak: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_luna": {
+   "name": "Sapphire Luna",
+   "description": "Luna: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_mathops": {
+   "name": "Sapphire MathOps",
+   "description": "MathOps: Pelarasan warna gaya nilam dengan rona, ketepuan, kecerahan dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Rona"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_matteops": {
+   "name": "Sapphire MatteOps",
+   "description": "MatteOps: Pelarasan warna gaya nilam dengan rona, ketepuan, kecerahan dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Rona"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_matteopscomp": {
+   "name": "Sapphire MatteOpsComp",
+   "description": "MatteOpsComp: Pelarasan warna gaya nilam dengan rona, ketepuan, kecerahan dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Rona"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_median": {
+   "name": "Sapphire Median",
+   "description": "Median: Kabur kesedaran tepi gaya Nilam dengan jejari, arah dan kawalan ambang.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_mochawhip": {
+   "name": "Sapphire MochaWhip",
+   "description": "MochaWhip: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_monochrome": {
+   "name": "Sapphire Monochrome",
+   "description": "Monochrome: Pelarasan warna gaya nilam dengan rona, ketepuan, kecerahan dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Rona"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_mosaic": {
+   "name": "Sapphire Mosaic",
+   "description": "Mosaic: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_motiondetect": {
+   "name": "Sapphire MotionDetect",
+   "description": "MotionDetect: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_multitone": {
+   "name": "Sapphire MultiTone",
+   "description": "MultiTone: Pelarasan warna gaya nilam dengan rona, ketepuan, kecerahan dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Rona"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_muzzleflash": {
+   "name": "Sapphire MuzzleFlash",
+   "description": "MuzzleFlash: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_nearestcolor": {
+   "name": "Sapphire NearestColor",
+   "description": "NearestColor: Pelarasan warna gaya nilam dengan rona, ketepuan, kecerahan dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Rona"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_nightsky": {
+   "name": "Sapphire NightSky",
+   "description": "NightSky: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_ociotransform": {
+   "name": "Sapphire OCIOTransform",
+   "description": "OCIOTransform: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_parallaxstrips": {
+   "name": "Sapphire ParallaxStrips",
+   "description": "ParallaxStrips: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_parallaxstripstransition": {
+   "name": "Sapphire ParallaxStripsTransition",
+   "description": "ParallaxStripsTransition: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_pixelmosh": {
+   "name": "Sapphire PixelMosh",
+   "description": "PixelMosh: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_pixelsort": {
+   "name": "Sapphire PixelSort",
+   "description": "PixelSort: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_posterize": {
+   "name": "Sapphire Posterize",
+   "description": "Posterize: Pelarasan warna gaya nilam dengan rona, ketepuan, kecerahan dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Rona"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_prismlens": {
+   "name": "Sapphire PrismLens",
+   "description": "PrismLens: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_pseudocolor": {
+   "name": "Sapphire PseudoColor",
+   "description": "PseudoColor: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_psykoblobs": {
+   "name": "Sapphire PsykoBlobs",
+   "description": "PsykoBlobs: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_psykostripes": {
+   "name": "Sapphire PsykoStripes",
+   "description": "PsykoStripes: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_quadtone": {
+   "name": "Sapphire QuadTone",
+   "description": "QuadTone: Pelarasan warna gaya nilam dengan rona, ketepuan, kecerahan dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Rona"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_rackdfcomp": {
+   "name": "Sapphire RackDfComp",
+   "description": "RackDfComp: Kabur kesedaran tepi gaya Nilam dengan jejari, arah dan kawalan ambang.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_randomedits": {
+   "name": "Sapphire RandomEdits",
+   "description": "RandomEdits: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_repairframes": {
+   "name": "Sapphire RepairFrames",
+   "description": "RepairFrames: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_retime": {
+   "name": "Sapphire Retime",
+   "description": "Retime: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_reverseclip": {
+   "name": "Sapphire ReverseClip",
+   "description": "ReverseClip: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_reverseedits": {
+   "name": "Sapphire ReverseEdits",
+   "description": "ReverseEdits: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_romantile": {
+   "name": "Sapphire RomanTile",
+   "description": "RomanTile: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_scanlinesmono": {
+   "name": "Sapphire ScanLinesMono",
+   "description": "ScanLinesMono: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_shake": {
+   "name": "Sapphire Shake",
+   "description": "Shake: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_shape": {
+   "name": "Sapphire Shape",
+   "description": "Shape: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_showbadcolors": {
+   "name": "Sapphire ShowBadColors",
+   "description": "ShowBadColors: Pelarasan warna gaya nilam dengan rona, ketepuan, kecerahan dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Rona"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_sketch": {
+   "name": "Sapphire Sketch",
+   "description": "Sketch: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_softfocus": {
+   "name": "Sapphire SoftFocus",
+   "description": "SoftFocus: Kabur kesedaran tepi gaya Nilam dengan jejari, arah dan kawalan ambang.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_solarize": {
+   "name": "Sapphire Solarize",
+   "description": "Solarize: Pelarasan warna gaya nilam dengan rona, ketepuan, kecerahan dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Rona"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_sparkles": {
+   "name": "Sapphire Sparkles",
+   "description": "Sparkles: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_sparklescolor": {
+   "name": "Sapphire SparklesColor",
+   "description": "SparklesColor: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_streaks": {
+   "name": "Sapphire Streaks",
+   "description": "Streaks: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_stretchframeedges": {
+   "name": "Sapphire StretchFrameEdges",
+   "description": "StretchFrameEdges: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_stripslide": {
+   "name": "Sapphire StripSlide",
+   "description": "StripSlide: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_stripslidetransition": {
+   "name": "Sapphire StripSlideTransition",
+   "description": "StripSlideTransition: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_swish3d": {
+   "name": "Sapphire Swish3D",
+   "description": "Swish3D: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_swishpan": {
+   "name": "Sapphire SwishPan",
+   "description": "SwishPan: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_texturecells": {
+   "name": "Sapphire TextureCells",
+   "description": "TextureCells: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_texturechromaspiral": {
+   "name": "Sapphire TextureChromaSpiral",
+   "description": "TextureChromaSpiral: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_textureflux": {
+   "name": "Sapphire TextureFlux",
+   "description": "TextureFlux: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_texturefolded": {
+   "name": "Sapphire TextureFolded",
+   "description": "TextureFolded: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_textureloops": {
+   "name": "Sapphire TextureLoops",
+   "description": "TextureLoops: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_texturemicro": {
+   "name": "Sapphire TextureMicro",
+   "description": "TextureMicro: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_texturemoire": {
+   "name": "Sapphire TextureMoire",
+   "description": "TextureMoire: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_textureneurons": {
+   "name": "Sapphire TextureNeurons",
+   "description": "TextureNeurons: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_texturenoiseemboss": {
+   "name": "Sapphire TextureNoiseEmboss",
+   "description": "TextureNoiseEmboss: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_texturenoisepaint": {
+   "name": "Sapphire TextureNoisePaint",
+   "description": "TextureNoisePaint: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_textureplasma": {
+   "name": "Sapphire TexturePlasma",
+   "description": "TexturePlasma: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_textureridges": {
+   "name": "Sapphire TextureRidges",
+   "description": "TextureRidges: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_texturespots": {
+   "name": "Sapphire TextureSpots",
+   "description": "TextureSpots: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_texturetiles": {
+   "name": "Sapphire TextureTiles",
+   "description": "TextureTiles: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_textureweave": {
+   "name": "Sapphire TextureWeave",
+   "description": "TextureWeave: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_threshold": {
+   "name": "Sapphire Threshold",
+   "description": "Threshold: Pelarasan warna gaya nilam dengan rona, ketepuan, kecerahan dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Rona"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_tilescramble": {
+   "name": "Sapphire TileScramble",
+   "description": "TileScramble: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_timeaverage": {
+   "name": "Sapphire TimeAverage",
+   "description": "TimeAverage: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_timedisplace": {
+   "name": "Sapphire TimeDisplace",
+   "description": "TimeDisplace: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_timeslice": {
+   "name": "Sapphire TimeSlice",
+   "description": "TimeSlice: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_timewarprgb": {
+   "name": "Sapphire TimeWarpRGB",
+   "description": "TimeWarpRGB: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_tint": {
+   "name": "Sapphire Tint",
+   "description": "Tint: Pelarasan warna gaya nilam dengan rona, ketepuan, kecerahan dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Rona"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_trails": {
+   "name": "Sapphire Trails",
+   "description": "Trails: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_trailsdiffuse": {
+   "name": "Sapphire TrailsDiffuse",
+   "description": "TrailsDiffuse: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_transition": {
+   "name": "Sapphire Transition",
+   "description": "Transition: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_tvchannelchange": {
+   "name": "Sapphire TVChannelChange",
+   "description": "TVChannelChange: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_tvdamage": {
+   "name": "Sapphire TVDamage",
+   "description": "TVDamage: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_ultraglow": {
+   "name": "Sapphire UltraGlow",
+   "description": "UltraGlow: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sapphire_ultragrain": {
+   "name": "Sapphire UltraGrain",
+   "description": "UltraGrain: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_ultrazap": {
+   "name": "Sapphire UltraZap",
+   "description": "UltraZap: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_vhsdamage": {
+   "name": "Sapphire VHSDamage",
+   "description": "VHSDamage: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_vintagecolor2strip": {
+   "name": "Sapphire VintageColor2Strip",
+   "description": "VintageColor2Strip: Pelarasan warna gaya nilam dengan rona, ketepuan, kecerahan dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Rona"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_vintagecolor3strip": {
+   "name": "Sapphire VintageColor3Strip",
+   "description": "VintageColor3Strip: Pelarasan warna gaya nilam dengan rona, ketepuan, kecerahan dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Rona"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warpbubble": {
+   "name": "Sapphire WarpBubble",
+   "description": "WarpBubble: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warpbubble2": {
+   "name": "Sapphire WarpBubble2",
+   "description": "WarpBubble2: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warpcornerpin": {
+   "name": "Sapphire WarpCornerPin",
+   "description": "WarpCornerPin: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warpdrops": {
+   "name": "Sapphire WarpDrops",
+   "description": "WarpDrops: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warpfisheye": {
+   "name": "Sapphire WarpFishEye",
+   "description": "WarpFishEye: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warpmagnify": {
+   "name": "Sapphire WarpMagnify",
+   "description": "WarpMagnify: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warpperspective": {
+   "name": "Sapphire WarpPerspective",
+   "description": "WarpPerspective: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warppuddle": {
+   "name": "Sapphire WarpPuddle",
+   "description": "WarpPuddle: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warppuff": {
+   "name": "Sapphire WarpPuff",
+   "description": "WarpPuff: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warprepeat": {
+   "name": "Sapphire WarpRepeat",
+   "description": "WarpRepeat: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warptransform": {
+   "name": "Sapphire WarpTransform",
+   "description": "WarpTransform: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warpwaves": {
+   "name": "Sapphire WarpWaves",
+   "description": "WarpWaves: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_warpwaves2": {
+   "name": "Sapphire WarpWaves2",
+   "description": "WarpWaves2: Ledingan gaya nilam mengelilingi titik tengah, dengan gaya riak, pusaran, gelombang dan jejari.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "frequency": {
+     "label": "Kekerapan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_whiplash": {
+   "name": "Sapphire WhipLash",
+   "description": "WhipLash: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipeblobs": {
+   "name": "Sapphire WipeBlobs",
+   "description": "WipeBlobs: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipebubble": {
+   "name": "Sapphire WipeBubble",
+   "description": "WipeBubble: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipecells": {
+   "name": "Sapphire WipeCells",
+   "description": "WipeCells: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipechecker": {
+   "name": "Sapphire WipeChecker",
+   "description": "WipeChecker: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipecircle": {
+   "name": "Sapphire WipeCircle",
+   "description": "WipeCircle: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipeclock": {
+   "name": "Sapphire WipeClock",
+   "description": "WipeClock: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipeclouds": {
+   "name": "Sapphire WipeClouds",
+   "description": "WipeClouds: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipediffuse": {
+   "name": "Sapphire WipeDiffuse",
+   "description": "WipeDiffuse: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipedots": {
+   "name": "Sapphire WipeDots",
+   "description": "WipeDots: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipedoublewedge": {
+   "name": "Sapphire WipeDoubleWedge",
+   "description": "WipeDoubleWedge: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipeflux": {
+   "name": "Sapphire WipeFlux",
+   "description": "WipeFlux: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipefourwedges": {
+   "name": "Sapphire WipeFourWedges",
+   "description": "WipeFourWedges: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipeline": {
+   "name": "Sapphire WipeLine",
+   "description": "WipeLine: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipemoire": {
+   "name": "Sapphire WipeMoire",
+   "description": "WipeMoire: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipepixelate": {
+   "name": "Sapphire WipePixelate",
+   "description": "WipePixelate: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipeplasma": {
+   "name": "Sapphire WipePlasma",
+   "description": "WipePlasma: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipepointalize": {
+   "name": "Sapphire WipePointalize",
+   "description": "WipePointalize: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wiperectangle": {
+   "name": "Sapphire WipeRectangle",
+   "description": "WipeRectangle: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wiperings": {
+   "name": "Sapphire WipeRings",
+   "description": "WipeRings: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipestar": {
+   "name": "Sapphire WipeStar",
+   "description": "WipeStar: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipestripes": {
+   "name": "Sapphire WipeStripes",
+   "description": "WipeStripes: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipetiles": {
+   "name": "Sapphire WipeTiles",
+   "description": "WipeTiles: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipeweave": {
+   "name": "Sapphire WipeWeave",
+   "description": "WipeWeave: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_wipewedge": {
+   "name": "Sapphire WipeWedge",
+   "description": "WipeWedge: Peralihan gaya nilam terhadap lapisan di bawah, dengan lima corak lap, jejari dan hingar.",
+   "params": {
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "color": {
+     "label": "Warna"
+    }
+   }
+  },
+  "sapphire_zapfrom": {
+   "name": "Sapphire ZapFrom",
+   "description": "ZapFrom: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_zapto": {
+   "name": "Sapphire ZapTo",
+   "description": "ZapTo: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_zcomp": {
+   "name": "Sapphire ZComp",
+   "description": "ZComp: Pas kerosakan gaya nilam dengan butiran, calar, garis imbasan, blok dan gaya habuk.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_zconvolve": {
+   "name": "Sapphire ZConvolve",
+   "description": "ZConvolve: Kabur kesedaran tepi gaya Nilam dengan jejari, arah dan kawalan ambang.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_zdefocus": {
+   "name": "Sapphire ZDefocus",
+   "description": "ZDefocus: Kabur kesedaran tepi gaya Nilam dengan jejari, arah dan kawalan ambang.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "sapphire_zebrafy": {
+   "name": "Sapphire Zebrafy",
+   "description": "Zebrafy: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_zebrafycolor": {
+   "name": "Sapphire ZebrafyColor",
+   "description": "ZebrafyColor: Pelarasan warna gaya nilam dengan rona, ketepuan, kecerahan dan lima gaya tonal.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "hue": {
+     "label": "Rona"
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_zfogexponential": {
+   "name": "Sapphire ZFogExponential",
+   "description": "ZFogExponential: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_zfoglinear": {
+   "name": "Sapphire ZFogLinear",
+   "description": "ZFogLinear: Tekstur prosedur gaya nilam dengan skala, kelajuan, liputan dan enam gaya bunyi dan corak.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Kelajuan"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "color1": {
+     "label": "Warna 1"
+    },
+    "color2": {
+     "label": "Warna 2"
+    },
+    "style": {
+     "label": "Gaya"
+    }
+   }
+  },
+  "sapphire_zglow": {
+   "name": "Sapphire ZGlow",
+   "description": "ZGlow: Pas cahaya gaya nilam dengan ambang, jejari, warna dan beberapa gaya cincin, bunyi dan pelangi.",
+   "params": {
+    "color": {
+     "label": "Warna"
+    },
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "style": {
+     "label": "Gaya"
+    },
+    "amount": {
+     "label": "Jumlah"
     }
    }
   }

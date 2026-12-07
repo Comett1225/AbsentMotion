@@ -1,0 +1,176 @@
+{
+  "name": "KaleidoRadial",
+  "url": "https://borisfx.com/documentation/sapphire/ae/kaleidoradial/",
+  "params": [
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100"
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"]
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"]
+    },
+    {
+      "name": "Apply Mask",
+      "type": "popup",
+      "default": "Post-effect",
+      "modes": ["Post-effect", "Pre-effect"]
+    },
+    {
+      "name": "Center",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Z Dist",
+      "type": "float",
+      "default": 1,
+      "range": "0.001 or greater"
+    },
+    {
+      "name": "Slices",
+      "type": "float",
+      "default": 6,
+      "range": "0.01 or greater"
+    },
+    {
+      "name": "Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Rotate Kaleido",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Rotate Inside",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Rotate Inside Speed",
+      "type": "float",
+      "default": 30,
+      "range": "any"
+    },
+    {
+      "name": "Shift Inside",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Kaleido Amount",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Wrap",
+      "type": "popup",
+      "default": "Reflect",
+      "modes": ["No", "Tile", "Reflect"]
+    },
+    {
+      "name": "Filter",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"]
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"]
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": "off"
+    }
+  ],
+  "algorithm": "Simulates a 2- or 3-mirror kaleidoscope. For each output pixel, the vector from Center is converted to polar coordinates; Z Dist scales the radius. The angle is divided into 2*pi/Slices sectors and folded back into a single pie slice by mirror reflection, so the slice content is repeated around the center (a fractional Slices value produces one narrower partial slice at the seam). Rotate Kaleido spins the sector pattern, Rotate rotates the whole result, and Rotate Inside plus Shift Inside move/rotate the source image seen inside the mirrors, with Rotate Inside Speed auto-rotating it in degrees per second. The sampled source value is fetched with the Wrap mode (black, tiled, or mirrored) and optionally adaptively filtered. The kaleidoscope result is blended with the untouched source by Kaleido Amount and the combined Mocha/input mask."
+}

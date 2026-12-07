@@ -1,0 +1,153 @@
+{
+  "name": "ClampChroma",
+  "url": "https://borisfx.com/documentation/sapphire/ae/clampchroma/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "push-button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "push-button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "number",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "number",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using. This can be used to soften the edges or quantization artifacts of the mask, and smooth out the time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "number",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "number",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "number",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "number",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "xy",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "number",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in default Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Ignore the Mocha Mask and apply the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Bypass the effect and show the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied to the effect."
+    },
+    {
+      "name": "Clamp Chroma",
+      "type": "number",
+      "default": 0.5,
+      "range": "0 to 1",
+      "description": "The maximum chrominance value. 1 is fully saturated and 0 is with no color. Source chrominance values below this will not be affected, but those above it will be reduced to it."
+    },
+    {
+      "name": "Scale Chroma",
+      "type": "number",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the chrominance of all pixels. If this is 1 it will have no effect."
+    },
+    {
+      "name": "Clamp Luma",
+      "type": "number",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "The maximum luminance value. Source pixels brighter than this limit will be reduced to it. Values below it will not be affected. If this is 1 it will have no effect."
+    },
+    {
+      "name": "Scale Luma",
+      "type": "number",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of all pixels. If this is 1 it will have no effect."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask. Luma uses the luminance of the RGB channels; Alpha uses only the alpha channel."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "number",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input by this amount before using. This can provide a smoother transition between the matted and unmatted areas. It has no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If on, inverts the Matte input so the effect is applied to areas where the Matte is black instead of white. This has no effect unless the Matte input is provided."
+    }
+  ],
+  "algorithm": "Converts each pixel to luminance/chrominance, scales chrominance by Scale Chroma, then clamps chrominance to the maximum given by Clamp Chroma (values below the limit pass unchanged, values above are reduced to it). Luminance is likewise clamped to the maximum given by Clamp Luma and scaled by Scale Luma, producing broadcast-safe colors. The result is converted back to RGB, then masked by the Mask/Mocha matte (Mask Use, Blur Mask, Invert Mask)."
+}

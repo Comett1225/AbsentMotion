@@ -1,0 +1,322 @@
+{
+  "name": "Sparkles",
+  "url": "https://borisfx.com/documentation/sapphire/ae/sparkles/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Opens the Preset Browser (UI only, no render effect)."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Opens the Preset Save dialog (UI only, no render effect)."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Opens the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before use; softens edges and quantization artifacts and smooths time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Strength of the Mocha mask; lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Inverts the black and white of the Mocha Mask before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask; 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "vec2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before use."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": [
+        "Fast",
+        "High"
+      ],
+      "description": "Fast adjusts Dilate Mocha quickly; High produces a better looking mask shape."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": [
+        "Union",
+        "Intersect",
+        "Mocha Only"
+      ],
+      "description": "How to combine the Mocha Mask and the Mask input when both are supplied: Union uses both areas together, Intersect uses their overlap, Mocha Only ignores the Mask input."
+    },
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 25,
+      "range": "0.01 or greater",
+      "description": "Frequency of the sparkles; increase to zoom out, decrease to zoom in."
+    },
+    {
+      "name": "Density",
+      "type": "float",
+      "default": 0.65,
+      "range": "0 to 1",
+      "description": "Increase to add more sparkles."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.23,
+      "range": "0 or greater",
+      "description": "Initializes the random number generator; the value itself is not significant, but different seeds give different repeatable results."
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of all the sparkles."
+    },
+    {
+      "name": "Color",
+      "type": "color",
+      "default": [1, 1, 1],
+      "range": null,
+      "description": "Scales the color of all the sparkles."
+    },
+    {
+      "name": "Brightness X",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the horizontal glint rays."
+    },
+    {
+      "name": "Brightness Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the vertical glint rays."
+    },
+    {
+      "name": "Brightness Diag1",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the diagonal rays from top right to bottom left."
+    },
+    {
+      "name": "Brightness Diag2",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the diagonal rays from top left to bottom right."
+    },
+    {
+      "name": "Size",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the length of all the glint rays; this and the per-ray sizes can be adjusted with the Size widget."
+    },
+    {
+      "name": "Size X",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the length of the horizontal glint rays."
+    },
+    {
+      "name": "Size Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the length of the vertical glint rays."
+    },
+    {
+      "name": "Size Diag1",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater",
+      "description": "Scales the length of the diagonal rays from top left to bottom right."
+    },
+    {
+      "name": "Size Diag2",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater",
+      "description": "Scales the length of the diagonal rays from top right to bottom left."
+    },
+    {
+      "name": "Size Red",
+      "type": "float",
+      "default": 0.6,
+      "range": "0 or greater",
+      "description": "Scales the length of the red component of the rays; equal red, green and blue sizes give monochrome sparkles."
+    },
+    {
+      "name": "Size Green",
+      "type": "float",
+      "default": 0.8,
+      "range": "0 or greater",
+      "description": "Scales the length of the green component of the rays."
+    },
+    {
+      "name": "Size Blue",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the length of the blue component of the rays."
+    },
+    {
+      "name": "Shift Start",
+      "type": "vec2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Translation offset of the result."
+    },
+    {
+      "name": "Shift Speed",
+      "type": "vec2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Translation speed of the result; non-zero auto-animates a constant shift, so for variable speed it is usually better to animate Shift Start instead."
+    },
+    {
+      "name": "Sparkle Speed",
+      "type": "vec2",
+      "default": [0.1, 0],
+      "range": "any",
+      "description": "If non-zero, the sparkles automatically twinkle on and off at this rate."
+    },
+    {
+      "name": "Affect Alpha",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "If positive, the output alpha includes opacity from the sparkles: the maximum of the red, green and blue sparkle brightness is scaled by this value and combined with the background alpha."
+    },
+    {
+      "name": "Bg Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the background before combining with the sparkles; at 0 the result contains only the sparkle image over black."
+    },
+    {
+      "name": "Smooth Anim",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Enable for steadier animation, especially at high Frequency values."
+    },
+    {
+      "name": "Invert Matte",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Inverts the Matte input so the effect applies where the Matte is black instead of white; no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Matte Use",
+      "type": "popup",
+      "default": "RGB",
+      "modes": [
+        "RGB",
+        "Alpha"
+      ],
+      "description": "How the Matte input channels form a monochrome matte: RGB uses the red, green and blue channels, Alpha uses only the alpha channel."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Opacity handling: All Opaque renders slightly faster for fully opaque input, Normal processes opacity normally, As Premult treats the image as premultiplied (faster but sometimes less correct)."
+    },
+    {
+      "name": "Swap Diagonals",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Flips sparkles vertically if needed to achieve a consistent look."
+    },
+    {
+      "name": "Show Size",
+      "type": "bool",
+      "default": true,
+      "range": null,
+      "description": "Turns the on-screen Size widget on or off. AE and Premiere only."
+    }
+  ],
+  "algorithm": "A seeded procedural noise field is evaluated at the scaled image coordinates (Frequency sets its scale, so higher values zoom out and produce smaller, denser sparkles; Seed initializes the repeatable random generator), and Density thresholds that field so only a fraction of cells spawn a sparkle. Each sparkle center emits four anisotropic glint rays, horizontal, vertical and two diagonals, whose lengths are Size scaled by Size X/Y/Diag1/Diag2 and whose color components are stretched by Size Red/Green/Blue so unequal sizes give colored fringes; brightness per ray is scaled by Brightness and Brightness X/Y/Diag1/Diag2 and tinted by Color. Shift Start/Speed translate the whole field, Sparkle Speed makes sparkles twinkle on and off over time, and Smooth Anim steadies the motion at high frequencies; Swap Diagonals flips the pattern vertically for consistency. The generated sparkles are added over the Background after Bg Brightness scaling, the optional Matte scales sparkle colors before rays are generated (so it does not clip the resulting rays, with Matte Use, Invert Matte and Mocha controls shaping it), Affect Alpha injects sparkle opacity into the output alpha, and the Opacity popup chooses the alpha processing mode."
+}

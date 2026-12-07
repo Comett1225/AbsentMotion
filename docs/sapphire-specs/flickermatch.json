@@ -1,0 +1,15 @@
+{
+  "name": "FlickerMatch",
+  "url": "https://borisfx.com/documentation/sapphire/ae/flickermatch/",
+  "params": [
+    { "group": "Preset", "name": "Load Preset", "type": "push-button" },
+    { "group": "Preset", "name": "Save Preset", "type": "push-button" },
+    { "group": "Flicker Match", "name": "Rect Corner1", "type": "xy", "default": [-0.583, -0.441], "range": "any" },
+    { "group": "Flicker Match", "name": "Rect Corner2", "type": "xy", "default": [0.583, 0.441], "range": "any" },
+    { "group": "Flicker Match", "name": "Match Level", "type": "number", "default": 0.5, "range": "0.01 or greater" },
+    { "group": "Flicker Match", "name": "Set Match Level", "type": "push-button" },
+    { "group": "Other", "name": "Opacity", "type": "popup", "default": "Normal", "modes": ["All Opaque", "Normal", "As Premult"] },
+    { "group": "Other", "name": "Show Rect", "type": "checkbox", "default": "on" }
+  ],
+  "algorithm": "Measures the average brightness of the Match clip inside the rectangle defined by Rect Corner1 and Rect Corner2 for each frame, divides it by Match Level, and scales the Source clip colors by that ratio, transferring the Match clip's brightness flicker onto Source. Match Level is the Match brightness at which the Source is unchanged; the Set Match Level button samples the current frame's rectangle average into that parameter. Color is preserved (uniform brightness scaling), and alpha/transparency follows the selected Opacity mode."
+}

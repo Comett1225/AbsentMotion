@@ -35,6 +35,7 @@ import java.io.FileOutputStream
 import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.nio.ShortBuffer
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
@@ -63,6 +64,7 @@ private const val BASE_US = 1_000_000L
 
 internal const val PrimingKey = "absentmotion-priming-frames"
 private const val OpusLookaheadFrames = 312
+private const val AudioInputWaitUs = 100_000L
 
 internal suspend fun exportVideo(
     engine: EngineThread, scene: Scene, s: ExportSettings, out: FileDescriptor, audio: AudioMix?,
@@ -247,6 +249,7 @@ private suspend fun encode(
             suspend fun eachFrame(flush: () -> Unit = {}, draw: suspend (k: Int, presentNs: Long) -> Unit) {
                 val started = System.nanoTime()
                 val count = sample?.size ?: frames
+                var reported = -1f
                 for (i in 0 until count) {
                     val k = sample?.get(i) ?: i
                     currentCoroutineContext().ensureActive()
@@ -255,10 +258,15 @@ private suspend fun encode(
                     draw(k, (BASE_US + i * 1_000_000L / s.fps) * 1000)
                     spent[0] += System.nanoTime() - drawing
                     if (sample == null && (k == 0 || k == frames / 2)) look(k)
-                    progress((i + 1f) / count * drawnShare)
+                    val done = (i + 1f) / count * drawnShare
+                    if (i == count - 1 || done - reported >= 0.005f) {
+                        reported = done
+                        progress(done)
+                    }
                     if (i % 30 == 0) checkStorage()
                     pauseMs().takeIf { it > 0 }?.let { delay(it) }
                 }
+                if (reported < drawnShare) progress(drawnShare)
                 flush()
                 encoder.signalEndOfInputStream()
                 spent[2] = System.nanoTime() - started
@@ -426,7 +434,8 @@ internal fun drain(codec: MediaCodec, mux: Mux, stop: AtomicBoolean, ptsShift: L
                     if (timestamp != null && timestamp < totalUs) {
                         info.presentationTimeUs = timestamp
                         val output = codec.getOutputBuffer(index)!!
-                        val cropped = if (videoCrop != null && info.flags and MediaCodec.BUFFER_FLAG_KEY_FRAME != 0) {
+                        val cropped = if (videoCrop != null && info.flags and MediaCodec.BUFFER_FLAG_KEY_FRAME != 0 &&
+                            hasAvcParameterSets(output, info.offset, info.size)) {
                             val bytes = ByteArray(info.size)
                             output.duplicate().apply { position(info.offset); limit(info.offset + info.size) }.get(bytes)
                             cropAvcParameterSets(bytes, videoCrop.first, videoCrop.second)
@@ -451,14 +460,31 @@ internal fun drain(codec: MediaCodec, mux: Mux, stop: AtomicBoolean, ptsShift: L
 internal fun feedAudio(codec: MediaCodec, mix: AudioMix, totalUs: Long, stop: AtomicBoolean, delay: EncoderDelay,
                        rate: Int = ExportAudio.SAMPLE_RATE, channels: Int = ExportAudio.CHANNELS, onFed: (Long) -> Unit = {}) {
     val totalFrames = totalUs * rate / 1_000_000
+    val blockFrames = (rate / 2).coerceAtLeast(1)
+    val block = ShortArray(blockFrames * channels)
+    val inputBytes = arrayOfNulls<ByteBuffer>(16)
+    val cachedShorts = arrayOfNulls<ShortBuffer>(16)
     var fed = 0L
-    fun queue(flags: Int, pcm: ShortArray, from: Int): Int {
+    fun inputBuffer(index: Int): ByteBuffer {
+        if (index < inputBytes.size) inputBytes[index]?.let { return it }
+        val fresh = codec.getInputBuffer(index)!!.apply { order(ByteOrder.LITTLE_ENDIAN) }
+        if (index < inputBytes.size) inputBytes[index] = fresh
+        return fresh
+    }
+    fun inputShorts(index: Int, buffer: ByteBuffer): ShortBuffer {
+        if (index < cachedShorts.size) cachedShorts[index]?.let { return it }
+        val fresh = buffer.asShortBuffer()
+        if (index < cachedShorts.size) cachedShorts[index] = fresh
+        return fresh
+    }
+    fun queue(flags: Int, pcm: ShortArray, from: Int, samples: Int): Int {
         while (!stop.get()) {
-            val index = codec.dequeueInputBuffer(10_000)
+            val index = codec.dequeueInputBuffer(AudioInputWaitUs)
             if (index < 0) continue
-            val buffer = codec.getInputBuffer(index)!!.apply { clear(); order(ByteOrder.LITTLE_ENDIAN) }
-            val n = minOf(pcm.size - from, buffer.remaining() / 2) / channels * channels
-            if (n > 0) buffer.asShortBuffer().put(pcm, from, n)
+            val buffer = inputBuffer(index).apply { clear() }
+            val shorts = inputShorts(index, buffer).apply { clear() }
+            val n = minOf(samples, shorts.remaining()) / channels * channels
+            if (n > 0) shorts.put(pcm, from, n)
             codec.queueInputBuffer(index, 0, n * 2, fed * 1_000_000 / rate, flags)
             fed += n / channels
             onFed(fed)
@@ -470,15 +496,29 @@ internal fun feedAudio(codec: MediaCodec, mix: AudioMix, totalUs: Long, stop: At
         while (fed < aacInputFrames(totalUs, delay.get(), rate) && !stop.get()) {
             val want = minOf(rate / 2L, aacInputFrames(totalUs, delay.get(), rate) - fed).toInt()
             val real = minOf(want.toLong(), (totalFrames - fed).coerceAtLeast(0)).toInt()
-            val pcm = if (real == 0) ShortArray(want * channels)
-                else toChannels(mix(fed * 1_000_000 / rate, (fed + real) * 1_000_000 / rate), channels).copyOf(want * channels)
+            val samples = want * channels
+            if (real == 0) block.fill(0, 0, samples)
+            else fillAudioBlock(mix(fed * 1_000_000 / rate, (fed + real) * 1_000_000 / rate), channels, want, block)
             var offset = 0
-            while (offset < pcm.size && !stop.get()) offset += queue(0, pcm, offset)
+            while (offset < samples && !stop.get()) offset += queue(0, block, offset, samples - offset)
         }
     }
     feedAll()
     if (delay.await(stop)) feedAll()
-    queue(MediaCodec.BUFFER_FLAG_END_OF_STREAM, ShortArray(0), 0)
+    queue(MediaCodec.BUFFER_FLAG_END_OF_STREAM, block, 0, 0)
+}
+
+internal fun fillAudioBlock(mixed: ShortArray, channels: Int, frames: Int, dest: ShortArray) {
+    val samples = frames * channels
+    if (channels == 1) {
+        val used = minOf(frames, mixed.size / 2)
+        for (i in 0 until used) dest[i] = ((mixed[2 * i] + mixed[2 * i + 1]) / 2).toShort()
+        dest.fill(0, used, samples)
+    } else {
+        val used = minOf(samples, mixed.size)
+        mixed.copyInto(dest, 0, 0, used)
+        dest.fill(0, used, samples)
+    }
 }
 
 internal fun toChannels(stereo: ShortArray, channels: Int): ShortArray =

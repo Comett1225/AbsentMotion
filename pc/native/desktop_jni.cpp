@@ -7,6 +7,7 @@
 #include <clocale>
 #include <cmath>
 #include <cstdlib>
+#include <cstring>
 #include <map>
 #include <memory>
 #include <mutex>
@@ -143,6 +144,25 @@ struct Desktop {
         const size_t stride = read->pixels->rowBytes(0);
         if (stride == row) e->SetByteArrayRegion(out, 0, (jsize)(row * read->height), from);
         else for (int y = 0; y < read->height; ++y) e->SetByteArrayRegion(out, (jsize)(y * row), (jsize)row, from + y * stride);
+        return true;
+    }
+    bool takeDirect(JNIEnv* e, jobject out) {
+        const std::shared_ptr<ExportRead> read = std::move(exportPending);
+        if (!read) return false;
+        GrDirectContext* context = gpu ? gpu->context() : nullptr;
+        if (!read->done && context) {
+            context->submit(GrSyncCpu::kYes);
+            context->checkAsyncWorkCompletion();
+        }
+        if (lost()) return false;
+        const size_t row = (size_t)read->width * 4;
+        auto* to = out ? static_cast<uint8_t*>(e->GetDirectBufferAddress(out)) : nullptr;
+        if (!out || !to || !read->pixels || read->pixels->count() != 1 || read->pixels->rowBytes(0) < row ||
+            e->GetDirectBufferCapacity(out) < (jlong)row * read->height) return false;
+        const auto* from = static_cast<const uint8_t*>(read->pixels->data(0));
+        const size_t stride = read->pixels->rowBytes(0);
+        if (stride == row) std::memcpy(to, from, row * read->height);
+        else for (int y = 0; y < read->height; ++y) std::memcpy(to + (size_t)y * row, from + (size_t)y * stride, row);
         return true;
     }
     bool lost() const { return gpu && gpu->context() && gpu->context()->abandoned(); }
@@ -545,6 +565,22 @@ JNIEXPORT jboolean JNICALL JNI(stillInto)(JNIEnv* e, jobject, jlong h, jdouble t
     if (ok) e->SetByteArrayRegion(out, 0, (jsize)d->frameBytes.size(), (const jbyte*)d->frameBytes.data());
     return ok;
 }
+JNIEXPORT jboolean JNICALL JNI(stillIntoDirect)(JNIEnv* e, jobject, jlong h, jdouble time, jint w, jint height, jobject out) {
+    Desktop* d = ptr(h);
+    const size_t row = w > 0 ? (size_t)w * 4 : 0;
+    auto* to = out ? static_cast<uint8_t*>(e->GetDirectBufferAddress(out)) : nullptr;
+    if (d->scene.width <= 0 || d->scene.height <= 0 || w <= 0 || height <= 0 || !to ||
+        e->GetDirectBufferCapacity(out) < (jlong)row * height) return false;
+    const auto info = SkImageInfo::Make(w, height, kRGBA_8888_SkColorType, kPremul_SkAlphaType, SkColorSpace::MakeSRGB());
+    const sk_sp<SkSurface> surface = d->surface(info);
+    if (!surface) return false;
+    surface->getCanvas()->clear(SK_ColorTRANSPARENT);
+    surface->getCanvas()->scale((float)w / d->scene.width, (float)height / d->scene.height);
+    am::SetCameraView(true);
+    const am::LayerEffects fx = d->effects();
+    DrawCounted(surface->getCanvas(), d, time, fx);
+    return surface->readPixels(info, to, row, 0, 0);
+}
 JNIEXPORT jint JNICALL JNI(exportFrame)(JNIEnv* e, jobject, jlong h, jdouble time, jint w, jint height, jbyteArray out) {
     Desktop* d = ptr(h);
     if (d->scene.width <= 0 || d->scene.height <= 0 || w <= 0 || height <= 0) return -1;
@@ -579,11 +615,55 @@ JNIEXPORT jint JNICALL JNI(exportFrame)(JNIEnv* e, jobject, jlong h, jdouble tim
     }
     return !had ? 0 : took ? 1 : -1;
 }
+JNIEXPORT jint JNICALL JNI(exportFrameDirect)(JNIEnv* e, jobject, jlong h, jdouble time, jint w, jint height, jobject out) {
+    Desktop* d = ptr(h);
+    if (d->scene.width <= 0 || d->scene.height <= 0 || w <= 0 || height <= 0) return -1;
+    const auto info = SkImageInfo::Make(w, height, kRGBA_8888_SkColorType, kPremul_SkAlphaType, SkColorSpace::MakeSRGB());
+    if (!d->exportSurface || d->exportSurface->width() != w || d->exportSurface->height() != height) d->exportSurface = d->surface(info);
+    const sk_sp<SkSurface> surface = d->exportSurface;
+    if (!surface) return -1;
+    {
+        SkCanvas* c = surface->getCanvas();
+        SkAutoCanvasRestore restore(c, true);
+        c->clear(SK_ColorTRANSPARENT);
+        c->scale((float)w / d->scene.width, (float)height / d->scene.height);
+        am::SetCameraView(true);
+        const am::LayerEffects fx = d->effects();
+        DrawCounted(c, d, time, fx);
+    }
+    const bool had = d->exportPending != nullptr;
+    const bool took = had && d->takeDirect(e, out);
+    auto read = std::make_shared<ExportRead>();
+    read->width = w;
+    read->height = height;
+    d->exportPending = read;
+    surface->asyncRescaleAndReadPixels(info, SkIRect::MakeWH(w, height), SkImage::RescaleGamma::kSrc, SkImage::RescaleMode::kNearest,
+        [](void* context, std::unique_ptr<const SkImage::AsyncReadResult> pixels) {
+            const std::unique_ptr<std::shared_ptr<ExportRead>> held(static_cast<std::shared_ptr<ExportRead>*>(context));
+            (*held)->pixels = std::move(pixels);
+            (*held)->done = true;
+        }, new std::shared_ptr<ExportRead>(read));
+    if (GrDirectContext* context = d->gpu ? d->gpu->context() : nullptr) {
+        context->submit(GrSyncCpu::kNo);
+        if (++d->exportFrames % 30 == 0) context->performDeferredCleanup(std::chrono::seconds(5));
+    }
+    return !had ? 0 : took ? 1 : -1;
+}
 JNIEXPORT jlong JNICALL JNI(worked)(JNIEnv*, jobject) { return (jlong)Worked.load(std::memory_order_relaxed); }
 JNIEXPORT jint JNICALL JNI(exportFlush)(JNIEnv* e, jobject, jlong h, jbyteArray out) {
     Desktop* d = ptr(h);
     const bool had = d->exportPending != nullptr;
     const bool took = had && d->take(e, out);
+    d->exportPending.reset();
+    d->exportSurface.reset();
+    d->exportFrames = 0;
+    if (GrDirectContext* context = DesktopContext(h)) context->freeGpuResources();
+    return !had || !out ? 0 : took ? 1 : -1;
+}
+JNIEXPORT jint JNICALL JNI(exportFlushDirect)(JNIEnv* e, jobject, jlong h, jobject out) {
+    Desktop* d = ptr(h);
+    const bool had = d->exportPending != nullptr;
+    const bool took = had && d->takeDirect(e, out);
     d->exportPending.reset();
     d->exportSurface.reset();
     d->exportFrames = 0;

@@ -1,0 +1,290 @@
+{
+  "name": "WarpRepeat",
+  "url": "https://borisfx.com/documentation/sapphire/ae/warprepeat/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "group": "Mocha",
+      "default": 0,
+      "range": [0, null],
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "group": "Mocha",
+      "default": 0,
+      "range": [0, null],
+      "description": "Blurs the Mocha Mask by this amount before using. This can be used to soften the edges or quantization artifacts of the mask, and smooth out the time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 1],
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "boolean",
+      "group": "Mocha",
+      "default": false,
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 2],
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 2],
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 2],
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "vec2",
+      "group": "Mocha",
+      "default": [0, 0],
+      "range": null,
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "group": "Mocha",
+      "default": 0,
+      "range": [-100, 100],
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "group": "Mocha",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in default Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "boolean",
+      "group": "Mocha",
+      "default": false,
+      "description": "Ignore the Mocha Mask and apply the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "boolean",
+      "group": "Mocha",
+      "default": false,
+      "description": "Bypass the effect and show the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "group": "Mocha",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied to the effect."
+    },
+    {
+      "name": "Apply Mask",
+      "type": "popup",
+      "default": "Post-effect",
+      "modes": ["Post-effect", "Pre-effect"],
+      "description": "Controls where in the effect the mask is applied; this affects both the input mask and the Mocha mask. Post-effect applies the masks after all the effect has been rendered; Pre-effect applies the mask to the source before processing the effect."
+    },
+    {
+      "name": "Steps",
+      "type": "integer",
+      "group": "Warp",
+      "default": 3,
+      "range": [2, 100],
+      "description": "The number of times the input image is sampled along the path between the From and To transformations. More steps require more processing time."
+    },
+    {
+      "name": "Center",
+      "type": "vec2",
+      "group": "Warp",
+      "default": [0, 0],
+      "range": null,
+      "description": "The center of rotation and zooming, in screen coordinates relative to the center of the frame. The shift values should be zero for this location to make sense. This parameter can be adjusted using the Center Widget."
+    },
+    {
+      "name": "From Z Dist",
+      "type": "float",
+      "group": "Warp",
+      "default": 1.5,
+      "range": [0.001, null],
+      "description": "The 'distance' of the From transformation. This zooms about the Center location when Shift is 0. Increase to zoom out, decrease to zoom in. This parameter can be adjusted using the From Transfm Widget."
+    },
+    {
+      "name": "From Rotate",
+      "type": "float",
+      "group": "Warp",
+      "default": 0,
+      "range": null,
+      "description": "The rotation angle of the From transformation, in degrees, about the center. This parameter can be adjusted using the From Transfm Widget."
+    },
+    {
+      "name": "From Shift",
+      "type": "vec2",
+      "group": "Warp",
+      "default": [0, 0],
+      "range": null,
+      "description": "The horizontal and vertical translations of the From transformation. This can be used for directional motion. If it is non-zero the center location becomes less meaningful. This parameter can be adjusted using the From Transfm Widget."
+    },
+    {
+      "name": "To Z Dist",
+      "type": "float",
+      "group": "Warp",
+      "default": 1,
+      "range": [0.001, null],
+      "description": "The 'distance' of the To transformation. Increase to zoom out, or decrease to zoom in. This parameter can be adjusted using the To Transform Widget."
+    },
+    {
+      "name": "To Rotate",
+      "type": "float",
+      "group": "Warp",
+      "default": 0,
+      "range": null,
+      "description": "The rotation angle of the To transformation, in degrees, about the center. Note that if the From and To Rotate angles are very different, the interpolation between them will become less accurate. This parameter can be adjusted using the To Transform Widget."
+    },
+    {
+      "name": "To Shift",
+      "type": "vec2",
+      "group": "Warp",
+      "default": [0, 0],
+      "range": null,
+      "description": "The horizontal and vertical translations of the To transformation. This can be used for directional motion. If it is non-zero the center location becomes less meaningful. This parameter can be adjusted using the To Transform Widget."
+    },
+    {
+      "name": "Warp Amount",
+      "type": "float",
+      "group": "Warp",
+      "default": 1,
+      "range": [0, null],
+      "description": "Adjusts the overall amount of warping by scaling the From and To transformations. Setting this to zero disables both transforms and leaves the image unchanged."
+    },
+    {
+      "name": "Exposure Bias",
+      "type": "float",
+      "group": "Warp",
+      "default": 0.5,
+      "range": [0, 1],
+      "description": "Determines the variable amount of exposure along the path between the From and To transformations. A value of 0 causes more exposure at the From end, 0.5 causes equal exposure along the path, and 1.0 causes more exposure at the To end."
+    },
+    {
+      "name": "Wrap",
+      "type": "vec2choice",
+      "group": "Warp",
+      "default": ["No", "No"],
+      "modes": ["No", "Tile", "Reflect"],
+      "description": "Determines the method for accessing outside the borders of the source image. No gives black beyond the borders; Tile repeats a copy of the image; Reflect repeats a mirrored copy, which often makes edges less visible."
+    },
+    {
+      "name": "Filter",
+      "type": "boolean",
+      "group": "Warp",
+      "default": false,
+      "description": "If enabled, the image is adaptively filtered when it is resampled. This gives a better quality result when parts of the image are warped smaller."
+    },
+    {
+      "name": "Blur Matte",
+      "type": "float",
+      "default": 0,
+      "range": [0, null],
+      "description": "Blurs the Matte input by this amount before using. This can provide a smoother transition between the matted and unmatted areas. It has no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Invert Matte",
+      "type": "boolean",
+      "default": false,
+      "description": "If on, inverts the Matte input so the effect is applied to areas where the Matte is black instead of white. This has no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Matte Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Matte input channels are used to make a monochrome matte. Luma uses the luminance of the RGB channels; Alpha uses only the Alpha channel."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency: All Opaque renders slightly faster for fully opaque input, Normal processes opacity normally, As Premult processes as if the image is already premultiplied (faster but sometimes less correct)."
+    },
+    {
+      "name": "Crop Input Parameters",
+      "type": "group",
+      "default": 0,
+      "range": [0, null],
+      "description": "Selects a rectangular subsection of the input image to be processed. With Wrap set to No the exposed borders are transparent; with Tile or Reflect the source is wrapped on the cropped borders to fill the frame.",
+      "children": [
+        {"name": "Crop Top", "type": "float", "default": 0, "range": [0, null]},
+        {"name": "Crop Bottom", "type": "float", "default": 0, "range": [0, null]},
+        {"name": "Crop Left", "type": "float", "default": 0, "range": [0, null]},
+        {"name": "Crop Right", "type": "float", "default": 0, "range": [0, null]}
+      ]
+    },
+    {
+      "name": "Show Center",
+      "type": "boolean",
+      "default": true,
+      "description": "Turns on or off the screen user interface for adjusting the Center parameter. This parameter only appears on AE and Premiere, where on-screen widgets are supported."
+    },
+    {
+      "name": "Show From Transfm",
+      "type": "boolean",
+      "default": true,
+      "description": "Turns on or off the screen user interface for adjusting the From Z Dist and From Rotate parameters. This parameter only appears on AE and Premiere, where on-screen widgets are supported."
+    },
+    {
+      "name": "Show To Transform",
+      "type": "boolean",
+      "default": true,
+      "description": "Turns on or off the screen user interface for adjusting the To Z Dist and To Rotate parameters. This parameter only appears on AE and Premiere, where on-screen widgets are supported."
+    },
+    {
+      "name": "Show From Shift",
+      "type": "boolean",
+      "default": false,
+      "description": "Turns on or off the screen user interface for adjusting the From Shift parameter. This parameter only appears on AE and Premiere, where on-screen widgets are supported."
+    },
+    {
+      "name": "Show To Shift",
+      "type": "boolean",
+      "default": false,
+      "description": "Turns on or off the screen user interface for adjusting the To Shift parameter. This parameter only appears on AE and Premiere, where on-screen widgets are supported."
+    }
+  ],
+  "algorithm": "Transforms the source input multiple times along a spatial path and averages the results, producing repeated/echoed warps of each frame. From and To do not refer to time; they define two spatial transformations (Z Dist zoom about Center, Rotate and Shift). The transformation is interpolated between From and To, and the input is resampled at Steps positions along that path (2 to 100; more steps cost more time but give smoother trails). Warp Amount scales the From and To transforms, and 0 disables them so the image is unchanged. Each sample is weighted by Exposure Bias, which varies the exposure along the path: 0 favors the From end, 0.5 gives equal exposure, and 1.0 favors the To end, so bright spots fade from one end of the trail to the other. Samples are fetched using Wrap for out-of-bounds access (default No, i.e. black borders) and optional adaptive Filter, then accumulated and averaged. The Matte input (Luma or Alpha, optionally blurred or inverted) scales the warping amplitude, and Apply Mask selects whether masks are applied before or after rendering; the result is composited according to the Opacity handling mode."
+}

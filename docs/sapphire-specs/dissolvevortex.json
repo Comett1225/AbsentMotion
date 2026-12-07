@@ -1,0 +1,124 @@
+{
+  "name": "DissolveVortex",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolvevortex/",
+  "params": [
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": [
+        "Dissolve Off to Bg",
+        "Dissolve On from Bg"
+      ],
+      "description": "Selects the direction of the transition: from the current layer to the Background, or from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup YES-NO",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If off, the transition is performed manually by animating Dissolve Percent."
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Transition ratio between the Foreground and Background inputs; normally animated from 0 to 100 to perform a complete transition. Auto Trans must be disabled for this parameter to be used. Slow In and Slow Out, if positive, also adjust the transition ratio internally."
+    },
+    {
+      "name": "Center",
+      "type": "X & Y point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "The location of the vortex center in screen coordinates relative to the center of the frame. Can be set with the Center Widget. Moving the vortex center can also change the vortex size so that the current value of Wipe Amt remains correct."
+    },
+    {
+      "name": "Vortex Amount",
+      "type": "float",
+      "default": 72,
+      "range": "any",
+      "description": "The amount of vortex rotation, in approximate degrees at the edge of the frame."
+    },
+    {
+      "name": "Rel Amount2",
+      "type": "float",
+      "default": -1,
+      "range": "any",
+      "description": "The relative amount of the second clip vortex rotation. If positive instead of negative, the second clip is unvortexed from the opposite direction."
+    },
+    {
+      "name": "Rotate Amount",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "If non-zero, a rotation is also added to the warping. Make negative to rotate the inner and outer regions in different directions."
+    },
+    {
+      "name": "Inner Radius",
+      "type": "float",
+      "default": 0.04,
+      "range": "0 or greater",
+      "description": "The radius from the center at which the vortexing is phased in. Reduces excessive distortion and aliasing at the very center of the vortex."
+    },
+    {
+      "name": "Slow In",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "description": "If positive, causes the transition to start more gradually."
+    },
+    {
+      "name": "Slow Out",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "description": "If positive, causes the transition to end more gradually."
+    },
+    {
+      "name": "Wrap",
+      "type": "X & Y popup menu",
+      "default": ["Reflect", "Reflect"],
+      "modes": [
+        "No",
+        "Tile",
+        "Reflect"
+      ],
+      "description": "Determines the method for accessing outside the borders of the source images: No gives black beyond the borders; Tile repeats a copy of the image; Reflect repeats a mirrored copy, which often makes edges less visible."
+    },
+    {
+      "name": "Filter",
+      "type": "checkbox",
+      "default": true,
+      "description": "If enabled, the image is adaptively filtered when it is resampled. Gives a better quality result when parts of the image are warped smaller."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Determines the method used for dealing with opacity/transparency: All Opaque renders slightly faster when the input is fully opaque; Normal processes opacity normally; As Premult processes the image as premultiplied (faster, but the result is premultiplied too)."
+    },
+    {
+      "name": "Crop Input Parameters",
+      "type": "group",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Selects a rectangular subsection of the input image to be processed. If Wrap is set to No the exposed borders are transparent; if Wrap is Tile or Reflect the source image is wrapped on the new cropped borders to fill the frame.",
+      "children": [
+        { "name": "Crop Top", "type": "float", "default": 0, "range": "0 or greater" },
+        { "name": "Crop Bottom", "type": "float", "default": 0, "range": "0 or greater" },
+        { "name": "Crop Left", "type": "float", "default": 0, "range": "0 or greater" },
+        { "name": "Crop Right", "type": "float", "default": 0, "range": "0 or greater" }
+      ]
+    }
+  ],
+  "algorithm": "A transition that warps both clips with a vortex swirl centered at Center. The Foreground is vortexed away and faded out while the Background is unvortexed into place and faded in. Rotation increases with distance from the center and is scaled by Vortex Amount (approximate degrees at the frame edge); Rel Amount2 gives the second clip's relative rotation (a negative value unwarps it from the opposite direction), Rotate Amount adds overall rotation (negative rotates inner and outer regions oppositely), and Inner Radius phases the vortex in so the center stays undistorted. Dissolve Percent (0..1) sets the crossfade ratio, shaped by Slow In/Slow Out; sampling beyond the frame follows Wrap (No/Tile/Reflect) with optional adaptive Filter."
+}

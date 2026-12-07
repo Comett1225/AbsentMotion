@@ -1,0 +1,261 @@
+{
+  "name": "DissolvePuddle",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolvepuddle/",
+  "params": [
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": [
+        "Dissolve Off to Bg",
+        "Dissolve On from Bg"
+      ],
+      "description": "Selects the direction of the transition: from the current layer to the Background, or from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup YES-NO",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, the transition is performed automatically between the first and last frames of the layer; if off, Dissolve Percent must be animated manually."
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "Transition ratio between the Foreground and Background inputs; normally animated from 0 to 100 to perform a complete transition. Auto Trans must be disabled for this parameter to be used. Positive Slow In and Slow Out also adjust the ratio internally for a smoother start and end."
+    },
+    {
+      "name": "Center",
+      "type": "vec2",
+      "default": [
+        0,
+        0
+      ],
+      "range": "any",
+      "description": "Location of the puddle center in screen coordinates relative to the center of the frame; can be set with the on-screen Center widget. Moving the center can also change the puddle size so that the current transition amount stays correct."
+    },
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 5,
+      "range": {
+        "min": 0.01,
+        "max": null
+      },
+      "description": "Frequency of the puddle pattern. Increase for more and smaller elements, or decrease for fewer and larger ones."
+    },
+    {
+      "name": "Rel Height",
+      "type": "float",
+      "default": 0.75,
+      "range": {
+        "min": 0.01,
+        "max": null
+      },
+      "description": "Relative height of the concentric wave pattern."
+    },
+    {
+      "name": "Amplitude",
+      "type": "float",
+      "default": 0.2,
+      "range": "any",
+      "description": "Scales the amount of warping distortion."
+    },
+    {
+      "name": "Rel Amp2",
+      "type": "float",
+      "default": -1,
+      "range": "any",
+      "description": "Relative amplitude of the second input clip's warping distortion. If positive instead of negative, the clip is unwarped from the opposite direction."
+    },
+    {
+      "name": "Rotate Puddle",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "unit": "degrees",
+      "description": "Rotates the puddle pattern by this many degrees after the Rel Height stretching has been applied. Has no effect when Rel Height is 1."
+    },
+    {
+      "name": "Phase Start",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The phase shift of the waves."
+    },
+    {
+      "name": "Phase Speed",
+      "type": "float",
+      "default": 1,
+      "range": "any",
+      "description": "Speed of the waves. If positive, the waves automatically travel outwards from the center at this rate."
+    },
+    {
+      "name": "Inner Radius",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Distance from the puddle center where the wave distortion is phased in. No waves are generated inside this radius."
+    },
+    {
+      "name": "Inner Softness",
+      "type": "float",
+      "default": 0.1,
+      "range": {
+        "min": 0.0056,
+        "max": null
+      },
+      "description": "Width of the region at the Inner Radius over which the wave distortion is phased in."
+    },
+    {
+      "name": "Outer Radius",
+      "type": "float",
+      "default": 1.4,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Distance from the puddle center where the wave distortion is phased out. No waves are generated outside this radius."
+    },
+    {
+      "name": "Outer Softness",
+      "type": "float",
+      "default": 0.42,
+      "range": {
+        "min": 0.0056,
+        "max": null
+      },
+      "description": "Width of the region at the Outer Radius over which the wave distortion is phased out."
+    },
+    {
+      "name": "Slow In",
+      "type": "float",
+      "default": 0.2,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "If positive, causes the transition to start more gradually."
+    },
+    {
+      "name": "Slow Out",
+      "type": "float",
+      "default": 0.2,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "If positive, causes the transition to end more gradually."
+    },
+    {
+      "name": "Wrap",
+      "type": "X & Y popup menu",
+      "default": [
+        "Reflect",
+        "Reflect"
+      ],
+      "modes": [
+        "No",
+        "Tile",
+        "Reflect"
+      ],
+      "description": "Determines how pixels outside the borders of the source images are accessed: No gives black beyond the borders, Tile repeats a copy of the image, and Reflect repeats a mirrored copy, which often makes edges less visible."
+    },
+    {
+      "name": "Filter",
+      "type": "boolean",
+      "default": true,
+      "description": "If enabled, the image is adaptively filtered when it is resampled, giving better quality when parts of the image are warped smaller."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Determines how opacity/transparency is handled: All Opaque renders slightly faster for fully opaque input; Normal processes opacity normally; As Premult treats the image as premultiplied (faster, sometimes less correct)."
+    },
+    {
+      "name": "Crop Top",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Part of the Crop Input Parameters group: selects the top edge of a rectangular subsection of the input image to process. With Wrap set to No, exposed borders are transparent; with Tile or Reflect, the source is wrapped on the new cropped borders to fill the frame."
+    },
+    {
+      "name": "Crop Bottom",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Part of the Crop Input Parameters group; selects the bottom edge of the processed subsection."
+    },
+    {
+      "name": "Crop Left",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Part of the Crop Input Parameters group; selects the left edge of the processed subsection."
+    },
+    {
+      "name": "Crop Right",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Part of the Crop Input Parameters group; selects the right edge of the processed subsection."
+    },
+    {
+      "name": "Show Outer Radius",
+      "type": "boolean",
+      "default": true,
+      "description": "Turns the on-screen widget for Outer Radius on or off. Only appears in After Effects and Premiere, where on-screen widgets are supported."
+    },
+    {
+      "name": "Show Inner Radius",
+      "type": "boolean",
+      "default": true,
+      "description": "Turns the on-screen widget for Inner Radius on or off; the Inner Radius value must be positive for the widget to be visible. Only appears in After Effects and Premiere."
+    },
+    {
+      "name": "Show Center",
+      "type": "boolean",
+      "default": true,
+      "description": "Turns the on-screen widget for Center on or off. Only appears in After Effects and Premiere."
+    },
+    {
+      "name": "Show Rotate Puddle",
+      "type": "boolean",
+      "default": true,
+      "description": "Turns the on-screen widget for Rotate Puddle on or off. Only appears in After Effects and Premiere."
+    },
+    {
+      "name": "Show Frequency",
+      "type": "boolean",
+      "default": true,
+      "description": "Turns the on-screen widget for Frequency on or off. Only appears in After Effects and Premiere."
+    }
+  ],
+  "algorithm": "Warps both clips with a circular wave field while cross-dissolving them. The pattern is centered at Center (screen coordinates relative to frame center), stretched vertically by Rel Height, rotated by Rotate Puddle, and sampled at Frequency; the phase advances from Phase Start at Phase Speed, so positive speeds make waves travel radially outward. Amplitude scales the displacement. A radial envelope formed by Inner Radius/Inner Softness and Outer Radius/Outer Softness confines the waves to an annulus, feathering the distortion in at the inner edge and out at the outer edge so none occurs inside the inner radius or beyond the outer radius. As the transition advances (Dissolve Percent, or time when Auto Trans is on, with Slow In/Slow Out easing the ratio at the ends), the outgoing Foreground clip is warped away and faded out while the incoming Background clip is unwarped into place and faded in; Rel Amp2 sets the second clip's relative warp amplitude (negative warps it in the opposite direction, positive unwraps it from the other side). Distorted samples outside the frame use the X/Y Wrap modes (black, tile or mirror); Filter enables adaptive filtering when minified; Opacity selects the alpha handling; the four Crop parameters restrict processing to a sub-rectangle, with wrapped or transparent borders as configured."
+}

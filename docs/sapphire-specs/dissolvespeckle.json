@@ -1,0 +1,98 @@
+{
+  "name": "DissolveSpeckle",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolvespeckle/",
+  "params": [
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": [
+        "Dissolve Off to Bg",
+        "Dissolve On from Bg"
+      ],
+      "description": "Selects the direction of the transition: from the current layer to the Background, or from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, the transition runs automatically between the first and last frames of the layer; if off, Dissolve Percent must be animated manually."
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "Transition ratio between Foreground and Background; normally animated from 0 to 100. Only used when Auto Trans is disabled."
+    },
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 40,
+      "range": {
+        "min": 0.01,
+        "max": null
+      },
+      "description": "Frequency of the speckle pattern. Increase for smaller speckles, decrease for larger."
+    },
+    {
+      "name": "Frequency Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0.01,
+        "max": null
+      },
+      "description": "Relative vertical frequency of the speckle pattern. Increase for wider speckles, decrease for taller speckles."
+    },
+    {
+      "name": "Octaves",
+      "type": "integer",
+      "default": 1,
+      "range": {
+        "min": 1,
+        "max": 10
+      },
+      "description": "Number of summed layers of noise. Each octave is twice the frequency and half the amplitude of the previous; more octaves approach fractal (1/f) noise."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.23,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Initializes the random number generator; the same value gives a repeatable result."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Method for dealing with opacity/transparency: All Opaque renders slightly faster for fully opaque input; Normal processes opacity normally; As Premult treats the image as premultiplied (faster, sometimes less correct)."
+    },
+    {
+      "name": "Edge Softness",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Width of the transition edges; larger values give softer, less visible edges in the wipe pattern."
+    }
+  ],
+  "algorithm": "Builds a procedural speckle field by summing Octaves of noise at Frequency (scaled vertically by Frequency Rel Y), seeded by Seed, so the pattern is stable in frame space rather than randomizing per frame. The noise value is ramped against Dissolve Percent and widened by Edge Softness to form a per-pixel mix mask, which cross-fades the Foreground and Background clips. Because the mask is fixed, animating Dissolve Percent makes the transition sweep through the speckle threshold, producing speckle-shaped fades rather than a uniform blend."
+}

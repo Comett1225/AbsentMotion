@@ -223,8 +223,33 @@ class FolderExport(private val dir: File) : ExportStore {
 
 fun freeSpace(): Long = ExportDebug.fakeFreeBytes.takeIf { it >= 0 } ?: StatFs(Environment.getExternalStorageDirectory().path).availableBytes
 
+internal class ExportStorageProbe {
+    private var stat: StatFs? = null
+    private var readAt = 0L
+    private var bytes = 0L
+
+    @Synchronized fun available(): Long {
+        ExportDebug.fakeFreeBytes.takeIf { it >= 0 }?.let { return it }
+        val now = System.nanoTime()
+        if (stat == null || now - readAt >= StorageRefreshNs) {
+            val path = Environment.getExternalStorageDirectory().path
+            val probe = stat ?: StatFs(path).also { stat = it }
+            runCatching { probe.restat(path) }
+            bytes = probe.availableBytes
+            readAt = now
+        }
+        return bytes
+    }
+
+    private companion object {
+        const val StorageRefreshNs = 1_000_000_000L
+    }
+}
+
+private val exportStorage = ExportStorageProbe()
+
 fun ensureStorage() {
-    if (freeSpace() < MinFreeBytes) throw StorageFullException()
+    if (exportStorage.available() < MinFreeBytes) throw StorageFullException()
 }
 
 internal fun needsSeek(mime: String) = mime !in setOf("application/octet-stream", "audio/mpeg", "image/gif")

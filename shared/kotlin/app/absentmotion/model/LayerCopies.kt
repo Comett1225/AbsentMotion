@@ -37,10 +37,8 @@ internal fun XmlNode.layerIds(): List<Long> = buildList {
     collect(this@layerIds)
 }
 
-internal fun XmlNode.duplicateLayerIds(): Boolean = layerIds().filter { it != 0L }.let { it.size != it.toHashSet().size }
-
-internal fun XmlNode.withUniqueLayerIds(taken: Set<Long> = emptySet()): XmlNode {
-    val used = HashSet(taken).apply { addAll(layerIds()) }
+internal fun XmlNode.withUniqueLayerIds(taken: Set<Long> = emptySet(), ids: Set<Long>? = null): XmlNode {
+    val used = HashSet(taken).apply { if (ids == null) addAll(layerIds()) else addAll(ids) }
     val seen = HashSet(taken)
     var next = used.maxOrNull() ?: 9_999_999L
     fun scene(node: XmlNode): XmlNode {

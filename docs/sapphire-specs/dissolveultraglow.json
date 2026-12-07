@@ -1,0 +1,306 @@
+{
+  "name": "DissolveUltraGlow",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolveultraglow/",
+  "params": [
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": [
+        "Dissolve Off to Bg",
+        "Dissolve On from Bg"
+      ],
+      "description": "Selects the direction of the transition: from the current layer to the Background, or from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup YES-NO",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If off, the transition is performed manually by animating Dissolve Percent."
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Transition ratio between the Foreground and Background inputs; normally animated from 0 to 100. Auto Trans must be disabled for this parameter to be used. The curve controlling this parameter can be adjusted for more detailed control over the timing of the dissolve."
+    },
+    {
+      "name": "Dissolve Speed",
+      "type": "float",
+      "default": 3,
+      "range": "1 or greater",
+      "description": "The speed of the dissolve between the From and To clips. At 1 the dissolve takes place over the entire duration of the effect; higher values make the dissolve shorter, although the glow ramp-up and ramp-down still take the entire duration. Setting this to 10 can make the transition snappier and more like a flash-frame cut."
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 1.7,
+      "range": "0 or greater",
+      "description": "Scales the brightness of all the glows."
+    },
+    {
+      "name": "Color",
+      "type": "rgb",
+      "default": [1, 1, 1],
+      "description": "Scales the color of the primary glow."
+    },
+    {
+      "name": "Threshold",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 or greater",
+      "description": "Glows are generated from locations in the source clip that are brighter than this value. A value of 0.9 causes glows at only the brightest spots; a value of 0 causes glows for every non-black area."
+    },
+    {
+      "name": "Threshold Add Color",
+      "type": "rgb",
+      "default": [0, 0, 0],
+      "description": "Can be used to raise the threshold on a specific color and thereby reduce the glows generated on areas of the source clip containing that color."
+    },
+    {
+      "name": "Glow Width",
+      "type": "float",
+      "default": 0.371,
+      "range": "0 or greater",
+      "description": "The width of the glowing border."
+    },
+    {
+      "name": "Glow Falloff",
+      "type": "float",
+      "default": 0.35,
+      "range": "-2 to 2",
+      "description": "Boost or cut the distance that the glow extends."
+    },
+    {
+      "name": "Glow Bias",
+      "type": "float",
+      "default": 0,
+      "range": "-3 to 3",
+      "description": "Amount to grow the outskirts of the thresholded result, or shrink if negative."
+    },
+    {
+      "name": "Glow From Alpha",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Set to 1 to generate glows from the alpha channel of the source input instead of the RGB channels; the glows then pick up no color from the source and are typically brighter. Values between 0 and 1 interpolate between RGB and alpha."
+    },
+    {
+      "name": "Width X",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the horizontal glow width. Set to 0 for vertical only."
+    },
+    {
+      "name": "Width Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the vertical glow width. Set to 0 for horizontal only."
+    },
+    {
+      "name": "Width Red",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the red glow width. If the red, green and blue widths are all equal the glow matches Glow Color; otherwise it has a fringe of varying color."
+    },
+    {
+      "name": "Width Green",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the green glow width."
+    },
+    {
+      "name": "Width Blue",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the blue glow width."
+    },
+    {
+      "name": "Show",
+      "type": "popup",
+      "default": "Result",
+      "modes": [
+        "Result",
+        "Threshold"
+      ],
+      "description": "Selects the type of output: Result shows the final result of combining the glow, source and background; Threshold shows the thresholded image used to generate the glow."
+    },
+    {
+      "name": "After Glow Width",
+      "type": "float",
+      "default": 1.8,
+      "range": "0 or greater",
+      "description": "Scales the glow distance for the secondary glow."
+    },
+    {
+      "name": "After Glow Color",
+      "type": "rgb",
+      "default": [1, 1, 1],
+      "description": "Scales the color of the secondary glow."
+    },
+    {
+      "name": "After Glow Stretch X",
+      "type": "float",
+      "default": 0.3,
+      "range": "0 or greater",
+      "description": "Scales the horizontal secondary glow width."
+    },
+    {
+      "name": "After Glow Stretch Y",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 or greater",
+      "description": "Scales the vertical secondary glow width."
+    },
+    {
+      "name": "Horizontal Streaks",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Scales the appearance of narrow trails in the horizontal direction."
+    },
+    {
+      "name": "Vertical Streaks",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Scales the appearance of narrow trails in the vertical direction."
+    },
+    {
+      "name": "Edge Detect",
+      "type": "checkbox",
+      "default": false,
+      "description": "Enables edge detection."
+    },
+    {
+      "name": "Edge Combine",
+      "type": "popup",
+      "default": "Edges Only",
+      "modes": [
+        "Screen",
+        "Add",
+        "Edges Only"
+      ],
+      "description": "Determines how the detected edges are combined with the Source: Screen blends edges with the source using a screen operation; Add adds them to the source; Edges Only gives only the detected edges with no source."
+    },
+    {
+      "name": "Edge Smooth",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Increase for thicker and smoother edges."
+    },
+    {
+      "name": "Edge Mode",
+      "type": "popup",
+      "default": "Transparent",
+      "modes": [
+        "Transparent",
+        "Reflect"
+      ],
+      "description": "Determines the behavior when accessing areas outside the source image: Transparent treats them as transparent (fastest rendering, can produce transparency around image edges); Reflect reflects the image outside the border."
+    },
+    {
+      "name": "Edge Fill",
+      "type": "checkbox",
+      "default": true,
+      "description": "Make areas within detected edges opaque."
+    },
+    {
+      "name": "Edge Thin",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 or greater",
+      "description": "Subtracts this value from the detected edge result. Increase to remove unwanted noise from minor edges."
+    },
+    {
+      "name": "Atmosphere",
+      "type": "checkbox",
+      "default": false,
+      "description": "Gives the effect of the glow shining through a dusty atmosphere and picking up light or getting shadowed."
+    },
+    {
+      "name": "Atmosphere Amp",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Adjusts the amount, or amplitude, of the atmospheric effect. Zero gives a smooth glow; higher values give a more dusty look."
+    },
+    {
+      "name": "Atmosphere Freq",
+      "type": "float",
+      "default": 11.6,
+      "range": "0.1 to 20",
+      "description": "Controls the spatial frequency of the atmospheric noise. Turn up for finer details, down for broader overall variation."
+    },
+    {
+      "name": "Atmosphere Detail",
+      "type": "float",
+      "default": 0.506,
+      "range": "0 to 1",
+      "description": "Controls the amount of fine detail in the atmosphere simulation. Decrease for smoother atmosphere, increase for a more crunchy or grainy look."
+    },
+    {
+      "name": "Atmosphere Speed",
+      "type": "float",
+      "default": 1,
+      "range": "any",
+      "description": "Controls how fast the cloudy noise pattern changes over time. Set to zero for a static pattern."
+    },
+    {
+      "name": "Atmosphere Lights",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater",
+      "description": "Scales the atmosphere layer by this value. Increase for a more intense result."
+    },
+    {
+      "name": "Atmosphere Darks",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Adds this gray value to the darker regions of the atmosphere layer. Can be negative to increase contrast."
+    },
+    {
+      "name": "Atmosphere Seed",
+      "type": "float",
+      "default": 0.123,
+      "range": "0 or greater",
+      "description": "Initializes the random number generator for the atmospheric noise. Different seeds give different results; the same value gives a repeatable result."
+    },
+    {
+      "name": "Apply Pre-Glow",
+      "type": "checkbox",
+      "default": false,
+      "description": "Enables combining atmosphere with the Source prior to any glows."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Determines the method used for dealing with opacity/transparency: All Opaque renders slightly faster when the input is fully opaque; Normal processes opacity normally; As Premult processes the image as premultiplied (faster, but the result is premultiplied too)."
+    },
+    {
+      "name": "Show Glow Width",
+      "type": "checkbox",
+      "default": true,
+      "description": "Turns on or off the screen user interface for adjusting the Glow Width parameter. Only appears on AE and Premiere, where on-screen widgets are supported."
+    }
+  ],
+  "algorithm": "A transition that dissolves between two clips while applying a glow that ramps up and down over the effect duration. Areas brighter than Threshold (optionally biased away from Threshold Add Color) form the glow source; that result is spread to Glow Width with Glow Falloff and Glow Bias shaping the falloff, scaled by Brightness, Color, per-axis Width X/Y and per-channel Width Red/Green/Blue, and optionally elongated into horizontal/vertical streaks. The primary glow is then re-glowed by the After Glow stage using its own width, color and X/Y stretch. Dissolve Speed controls how quickly the crossfade completes relative to the full-length glow ramp, while Slow In/Slow Out shape the dissolve curve. Optional edge detection (Edge Combine: Screen/Add/Edges Only, with Edge Fill/Thin/Smooth) and atmospheric noise (Atmosphere Amp/Freq/Detail/Speed/Lights/Darks/Seed, applied before or after the glow via Apply Pre-Glow) can be layered on."
+}

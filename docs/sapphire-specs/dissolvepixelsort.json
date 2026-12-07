@@ -1,0 +1,297 @@
+{
+  "name": "DissolvePixelSort",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolvepixelsort/",
+  "params": [
+    {
+      "name": "Mode",
+      "type": "popup",
+      "default": "DissolvePixelSortLinear",
+      "modes": [
+        "DissolvePixelSortLinear",
+        "DissolvePixelSortRadial",
+        "DissolvePixelSortCircular"
+      ],
+      "description": "Selects the sort pattern: Linear sorts pixels along parallel lines, Radial sorts along lines emanating from a point, and Circular sorts along concentric circles."
+    },
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": [
+        "Dissolve Off to Bg",
+        "Dissolve On from Bg"
+      ],
+      "description": "Selects the direction of the transition: from the current layer to the Background, or from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup YES-NO",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, the transition is performed automatically between the first and last frames of the layer; if off, Dissolve Percent must be animated manually."
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "Transition ratio between the Foreground and Background inputs; normally animated from 0 to 100 to perform a complete transition. Auto Trans must be disabled for this parameter to be used."
+    },
+    {
+      "name": "Dissolve Speed",
+      "type": "float",
+      "default": 5,
+      "range": {
+        "min": 1,
+        "max": null
+      },
+      "description": "Speed of the dissolve between the From and To clips. At 1 the dissolve spans the entire effect; higher values shorten the mix, while the pixel-sort ramp-up and ramp-down still span the entire duration. Values near 10 make the transition snappier, like a flash-frame cut."
+    },
+    {
+      "name": "Max Percentage",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The threshold at the point in the transition of the maximum or full sort. Set to 1 for maximum sort at the height of the transition."
+    },
+    {
+      "name": "Sort Angle",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "unit": "degrees",
+      "description": "The angle at which to sort the parallel lines in Linear mode."
+    },
+    {
+      "name": "Center",
+      "type": "vec2",
+      "default": [
+        0,
+        0
+      ],
+      "range": "any",
+      "description": "The center from which the radial sort lines emanate in Radial mode, in screen coordinates relative to the center of the frame."
+    },
+    {
+      "name": "Start Angle",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "unit": "degrees",
+      "description": "The angle at which to start sorting in Radial mode."
+    },
+    {
+      "name": "Degrees Sorted",
+      "type": "float",
+      "default": 360,
+      "range": {
+        "min": 0,
+        "max": 360
+      },
+      "unit": "degrees",
+      "description": "How many degrees around the center are sorted in Radial mode."
+    },
+    {
+      "name": "Inner Radius",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The radius of unsorted pixels around the center in Radial mode."
+    },
+    {
+      "name": "Ray Length",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The length of the sorted pixel chunks in Radial mode."
+    },
+    {
+      "name": "Vary Radius",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "How much to vary the starting pixel of the radiating lines in Radial mode."
+    },
+    {
+      "name": "Start Angle",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "unit": "degrees",
+      "description": "The angle at which to start sorting in Circular mode."
+    },
+    {
+      "name": "Degrees Sorted",
+      "type": "float",
+      "default": 360,
+      "range": {
+        "min": 0,
+        "max": 360
+      },
+      "unit": "degrees",
+      "description": "How many degrees around the center are sorted in Circular mode."
+    },
+    {
+      "name": "Circle Center",
+      "type": "vec2",
+      "default": [
+        0,
+        0
+      ],
+      "range": "any",
+      "description": "The center of the concentric circles in Circular mode, in screen coordinates relative to the center of the frame."
+    },
+    {
+      "name": "Vary Start",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "How much to vary the start of the sort in Circular mode."
+    },
+    {
+      "name": "Inner Radius",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The minimum circle to sort in Circular mode."
+    },
+    {
+      "name": "Thickness",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The number of concentric circles to sort in Circular mode."
+    },
+    {
+      "name": "Sort Direction",
+      "type": "popup",
+      "default": "sort above threshold",
+      "modes": [
+        "sort below threshold",
+        "sort above threshold"
+      ],
+      "description": "Controls whether pixels with a value over or under the threshold are sorted."
+    },
+    {
+      "name": "Reverse Sort Direction",
+      "type": "boolean",
+      "default": false,
+      "description": "Determines whether the pixels are sorted in ascending or descending order."
+    },
+    {
+      "name": "Randomly Restart Sort",
+      "type": "float",
+      "default": 100,
+      "range": {
+        "min": 0,
+        "max": 1000
+      },
+      "description": "How often to break up the sorted pixel chunks."
+    },
+    {
+      "name": "Sort Type",
+      "type": "popup",
+      "default": "monochrome",
+      "modes": [
+        "monochrome",
+        "average",
+        "minimum",
+        "maximum",
+        "red",
+        "green",
+        "blue",
+        "hue",
+        "saturation",
+        "brightness"
+      ],
+      "description": "Determines how the colors of the pixels are analyzed for sorting: the monochrome value, the average of the color channels, the smallest or largest channel, an individual red/green/blue channel, or the hue, saturation or brightness."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.273,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Initializes the random number generator used for the sort restarts."
+    },
+    {
+      "name": "Soften Threshold Mask",
+      "type": "float",
+      "default": 0.1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Blurs the mask generated by thresholding the image."
+    },
+    {
+      "name": "Downsample",
+      "type": "boolean",
+      "default": false,
+      "description": "If checked, reduces the output resolution according to Sort Resolution."
+    },
+    {
+      "name": "Sort Resolution",
+      "type": "integer",
+      "default": 720,
+      "range": {
+        "min": 1,
+        "max": null
+      },
+      "description": "Target output resolution in pixels when Downsample is checked."
+    },
+    {
+      "name": "Mix With Dissolve",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "Softens the look of the pixel sort by interpolating the raw dissolve with the pixel-sorted result."
+    },
+    {
+      "name": "Show",
+      "type": "popup",
+      "default": "Result",
+      "modes": [
+        "Result",
+        "Raw Sort Values",
+        "Threshold Mask",
+        "Random Restart Noise",
+        "Combined Mask"
+      ],
+      "description": "Selects the output: the pixel-sorted result, the raw values used for sorting, the threshold mask of pixels to sort, the pixels that restart the sort lines, or the combined mask."
+    }
+  ],
+  "algorithm": "Cross-dissolves Foreground into Background while sorting pixels of the composite. The mix ratio comes from Dissolve Percent, or from time when Auto Trans is on; Dissolve Speed remaps it so the mix completes early while the sort strength still ramps up and down over the whole effect, peaking at Max Percentage. Sort Type converts each pixel to a scalar key (monochrome, average/min/max channel, R/G/B, hue, saturation or brightness), and pixels on the chosen side of an internal threshold become sortable (Sort Direction); Soften Threshold Mask blurs that mask. Mode selects the scan geometry: Linear scans parallel lines at Sort Angle; Radial scans rays from Center within Degrees Sorted, outside Inner Radius, with each sorted run limited by Ray Length; Circular scans concentric rings around Circle Center within Degrees Sorted, from Inner Radius outward for Thickness rings. Vary Radius and Vary Start randomly jitter where individual lines or rings begin. Each contiguous sortable run is sorted ascending or descending (Reverse Sort Direction); Randomly Restart Sort, seeded by Seed, inserts random breaks so runs become short local chunks instead of full-frame streaks. Downsample performs the sort at Sort Resolution, Mix With Dissolve blends the raw dissolve back with the sorted result, and Show exposes diagnostic passes (sort keys, threshold mask, restart noise, combined mask)."
+}

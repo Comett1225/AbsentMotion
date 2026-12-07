@@ -1,0 +1,143 @@
+{
+  "name": "FlutterCut",
+  "url": "https://borisfx.com/documentation/sapphire/ae/fluttercut/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "From Start Frames",
+      "type": "integer",
+      "group": "Timing",
+      "default": 2,
+      "range": [1, null],
+      "description": "The number of frames of the From clip in the first cycle of the transition."
+    },
+    {
+      "name": "From End Frames",
+      "type": "integer",
+      "group": "Timing",
+      "default": 2,
+      "range": [1, null],
+      "description": "The number of frames of the From clip in the last cycle of the transition."
+    },
+    {
+      "name": "From Acceleration",
+      "type": "float",
+      "group": "Timing",
+      "default": 1,
+      "range": [1, null],
+      "description": "The speed at which From cut lengths change. At 1 the lengths change gradually between From Start Frames and From End Frames, reaching the final value on the last cycle; larger values change and reach the final value sooner."
+    },
+    {
+      "name": "To Start Frames",
+      "type": "integer",
+      "group": "Timing",
+      "default": 2,
+      "range": [1, null],
+      "description": "The number of frames of the To clip in the first cycle of the transition."
+    },
+    {
+      "name": "To End Frames",
+      "type": "integer",
+      "group": "Timing",
+      "default": 2,
+      "range": [1, null],
+      "description": "The number of frames of the To clip in the last cycle of the transition."
+    },
+    {
+      "name": "To Acceleration",
+      "type": "float",
+      "group": "Timing",
+      "default": 1,
+      "range": [1, null],
+      "description": "The speed at which To cut lengths change. At 1 the lengths change gradually between To Start Frames and To End Frames, reaching the final value on the last cycle; larger values change and reach the final value sooner."
+    },
+    {
+      "name": "Color1",
+      "type": "color",
+      "group": "Colored Frames",
+      "default": [0, 0, 0],
+      "description": "A solid color added to the pattern."
+    },
+    {
+      "name": "Color1 Frames",
+      "type": "integer",
+      "group": "Colored Frames",
+      "default": 0,
+      "range": [0, null],
+      "description": "The number of Color1 frames in each cycle; stays constant throughout the transition."
+    },
+    {
+      "name": "Color1 Position",
+      "type": "popup",
+      "group": "Colored Frames",
+      "default": "After Both",
+      "modes": ["Before From", "After From", "After To", "After Both"],
+      "description": "The position of the Color1 frames within the pattern: at the beginning of the cycle (Before From), between From and To (After From), at the end of the cycle (After To), or both mid-cycle and at the cycle end but not after the final cycle (After Both)."
+    },
+    {
+      "name": "Color2",
+      "type": "color",
+      "group": "Colored Frames",
+      "default": [1, 1, 1],
+      "description": "Another solid color added to the pattern."
+    },
+    {
+      "name": "Color2 Frames",
+      "type": "integer",
+      "group": "Colored Frames",
+      "default": 0,
+      "range": [0, null],
+      "description": "The number of Color2 frames in each cycle; stays constant throughout the transition."
+    },
+    {
+      "name": "Color2 Position",
+      "type": "popup",
+      "group": "Colored Frames",
+      "default": "After Both",
+      "modes": ["Before From", "After From", "After To", "After Both"],
+      "description": "The position of the Color2 frames within the pattern: at the beginning of the cycle (Before From), between From and To (After From), at the end of the cycle (After To), or both mid-cycle and at the cycle end but not after the final cycle (After Both)."
+    },
+    {
+      "name": "Invert",
+      "type": "popup",
+      "group": "Invert",
+      "default": "None",
+      "modes": ["None", "From Clip", "To Clip", "Both Clips", "Custom Pattern"],
+      "description": "Inverts frames: None inverts nothing, From Clip inverts only From frames, To Clip inverts only To frames, Both Clips inverts From and To frames but not solid color frames, and Custom Pattern overlays an independent pattern of inverted frames controlled by Invert Length, Normal Before, and Normal After."
+    },
+    {
+      "name": "Invert Length",
+      "type": "integer",
+      "group": "Invert Pattern",
+      "default": 1,
+      "range": [0, null],
+      "description": "The number of consecutive frames to invert in the custom pattern. Its cycle is controlled by Invert Length, Normal Before, and Normal After and is independent of the From/To/Color cycle. Has no effect unless Invert is Custom Pattern."
+    },
+    {
+      "name": "Normal Before",
+      "type": "integer",
+      "group": "Invert Pattern",
+      "default": 1,
+      "range": [0, null],
+      "description": "Leaves this number of normal, non-inverted frames before each group of inverted frames. Has no effect unless Invert is Custom Pattern."
+    },
+    {
+      "name": "Normal After",
+      "type": "integer",
+      "group": "Invert Pattern",
+      "default": 0,
+      "range": [0, null],
+      "description": "Leaves this number of normal, non-inverted frames after each group of inverted frames. Has no effect unless Invert is Custom Pattern."
+    }
+  ],
+  "algorithm": "Transitions from the Foreground (From) clip to the Background (To) clip by rapidly cutting back and forth between them. The transition is built from cycles, each containing a run of From frames and a run of To frames, plus optional runs of solid Color1 and Color2 frames inserted at their chosen positions (Before From, After From, After To, or After Both, which repeats the color block mid-cycle and at the cycle end but not after the final cycle). From and To run lengths interpolate from their Start Frames to their End Frames over the transition; each follows an acceleration curve where 1 changes lengths gradually and reaches the final value on the last cycle, while larger values reach it sooner. Color frame counts remain constant. Inversion can be applied to From frames, To frames, both clips (excluding color frames), or as a Custom Pattern overlay whose cycle of Invert Length inverted frames, preceded by Normal Before and followed by Normal After normal frames, runs independently of the From/To/color pattern."
+}

@@ -1,0 +1,340 @@
+{
+  "name": "MuzzleFlash",
+  "url": "https://borisfx.com/documentation/sapphire/ae/muzzleflash/",
+  "params": [
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100"
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"]
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"]
+    },
+    {
+      "name": "Location",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Location Uses Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Smooth Location Track",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Elevation",
+      "type": "float",
+      "default": 0,
+      "range": "-360 to 360"
+    },
+    {
+      "name": "Rotation",
+      "type": "float",
+      "default": 0,
+      "range": "-360 to 360"
+    },
+    {
+      "name": "Radius",
+      "type": "float",
+      "default": 0.2,
+      "range": "0.05 or greater"
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Shift Out",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Gun",
+      "type": "popup",
+      "default": "M16",
+      "modes": ["AK47", "Beretta", "Colt45", "M16", "12Gauge"]
+    },
+    {
+      "name": "Variant",
+      "type": "popup",
+      "default": "Two",
+      "modes": ["One", "Two", "Three", "Random"]
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.123,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Animate Seed",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Octaves",
+      "type": "integer",
+      "default": 3,
+      "range": "1 to 6"
+    },
+    {
+      "name": "Blur",
+      "type": "float",
+      "default": 0.0015,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Mid Density",
+      "type": "float",
+      "default": 0.4,
+      "range": "0.01 to 0.99"
+    },
+    {
+      "name": "Mid Color",
+      "type": "color",
+      "default": [1, 0.792, 0.6]
+    },
+    {
+      "name": "Affect Alpha",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Combine",
+      "type": "popup",
+      "default": "Screen",
+      "modes": ["Screen", "Add", "MuzzleFlash Only"]
+    },
+    {
+      "name": "Primary Length",
+      "type": "float",
+      "default": 0.21,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Primary Width",
+      "type": "float",
+      "default": 0.035,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Primary Brightness",
+      "type": "float",
+      "default": 0.6,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Primary Puff",
+      "type": "float",
+      "default": 0.8,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Primary Detail",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Secondary Number",
+      "type": "integer",
+      "default": 6,
+      "range": "0 to 10"
+    },
+    {
+      "name": "Secondary Angle",
+      "type": "float",
+      "default": 66,
+      "range": "0 to 89"
+    },
+    {
+      "name": "Secondary Length",
+      "type": "float",
+      "default": 0.11,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Secondary Width",
+      "type": "float",
+      "default": 0.02,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Secondary Brightness",
+      "type": "float",
+      "default": 0.6,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Secondary Puff",
+      "type": "float",
+      "default": 0.7,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Secondary Detail",
+      "type": "float",
+      "default": 0.8,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Time Mode",
+      "type": "popup",
+      "default": "Always",
+      "modes": ["Always", "Repeat", "Repeat+Fade"]
+    },
+    {
+      "name": "Start Time",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Duration",
+      "type": "integer",
+      "default": 10,
+      "range": "0 to 500"
+    },
+    {
+      "name": "Gap Time",
+      "type": "integer",
+      "default": 3,
+      "range": "1 to 50"
+    },
+    {
+      "name": "Fade Time",
+      "type": "integer",
+      "default": 1,
+      "range": "1 to 5"
+    },
+    {
+      "name": "Glow Color",
+      "type": "color",
+      "default": [0.1, 0.1, 1]
+    },
+    {
+      "name": "Glow Bright",
+      "type": "float",
+      "default": 3,
+      "range": "0 to 8"
+    },
+    {
+      "name": "Glow Width",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Glow Threshold",
+      "type": "float",
+      "default": 0.1,
+      "range": "0.01 to 1"
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"]
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"]
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Show MuzzleFlash",
+      "type": "checkbox",
+      "default": "on"
+    }
+  ],
+  "algorithm": "Procedurally renders the flash and smoke of a gun firing over the Background, with all time units in frames. Location positions the end of the barrel (or follows a Mocha point track when Location Uses Mocha is on, optionally averaged over Smooth Location Track points); Elevation and Rotation orient the barrel, Radius scales the whole blast, Brightness scales intensity and Shift Out moves the flash away from the barrel end. The Gun menu supplies the shape/detail of the primary flash and, for suppressed guns, evenly spaced secondary flashes around the suppressor; Variant selects one of three patterns or a random one per shot, driven by Seed (keyframe or enable Animate Seed to vary the shape over time). Octaves add smoke detail; Blur softens the flash; Mid Density and Mid Color set the density and color at half the flash radius; Primary/Secondary Length, Width, Brightness, Puff and Detail shape the two flash components. Time Mode controls firing: Always draws the flash every frame (animate the controls to fire manually), Repeat fires at Gap Time intervals within Start Time + Duration, and Repeat+Fade additionally fades out over Fade Time frames. An optional Glow (color, brightness, width, threshold) is added around bright parts, Affect Alpha lets the flash contribute opacity, and Combine selects Screen, Add or MuzzleFlash Only. Opacity chooses all-opaque, normal or premultiplied processing; the optional Mask input (luma or alpha, with blur and invert) limits the effect, and a Mocha mask can be combined with it or used alone. Show MuzzleFlash toggles the AE/Premiere on-screen widget for adjusting Location."
+}

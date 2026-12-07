@@ -1,0 +1,398 @@
+{
+  "name": "DissolveRays",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolverays/",
+  "params": [
+    {
+      "name": "Mode",
+      "type": "popup",
+      "default": "Light Rays",
+      "modes": [
+        "Light Rays",
+        "Dark Rays"
+      ],
+      "description": "Selects between light and dark rays. Light Rays generates beams of light emitting from the bright areas of the source; Dark Rays generates beams of darkness emitting from the dark areas."
+    },
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": [
+        "Dissolve Off to Bg",
+        "Dissolve On from Bg"
+      ],
+      "description": "Selects the direction of the transition: from the current layer to the Background, or from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup YES-NO",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, the transition is performed automatically between the first and last frames of the layer; if off, Dissolve Percent must be animated manually."
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "Transition ratio between the Foreground and Background inputs; normally animated from 0 to 100 to perform a complete transition. Auto Trans must be disabled for this parameter to be used."
+    },
+    {
+      "name": "Dissolve Speed",
+      "type": "float",
+      "default": 3,
+      "range": {
+        "min": 1,
+        "max": null
+      },
+      "description": "Speed of the dissolve between the From and To clips. At 1 the dissolve spans the entire effect; higher values shorten the mix, while the ray ramp-up and ramp-down still span the entire duration. Values near 10 make the transition snappier, like a flash-frame cut."
+    },
+    {
+      "name": "Rays Center",
+      "type": "vec2",
+      "default": [
+        0,
+        0
+      ],
+      "range": "any",
+      "description": "The location from which the rays beam outwards at the midpoint of the transition, in screen coordinates relative to the center of the frame."
+    },
+    {
+      "name": "Rays Center Speed",
+      "type": "float",
+      "default": 0.2,
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "description": "The speed at which the rays center moves across the screen."
+    },
+    {
+      "name": "Rays Center Angle",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "unit": "degrees",
+      "description": "The angle at which the rays center moves across the screen."
+    },
+    {
+      "name": "Rays Length",
+      "type": "float",
+      "default": 0.75,
+      "range": {
+        "min": null,
+        "max": 2
+      },
+      "description": "The maximum length of the rays at the midpoint of the transition."
+    },
+    {
+      "name": "Length Red",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The relative length of the red channel of the rays. Adjust along with Length Green and Length Blue to create color fringing effects."
+    },
+    {
+      "name": "Length Green",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The relative length of the green channel of the rays."
+    },
+    {
+      "name": "Length Blue",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The relative length of the blue channel of the rays."
+    },
+    {
+      "name": "Reverse Rays",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Extends rays inward as well as outward. The length of the reversed rays is controlled by Rays Length as well as this parameter."
+    },
+    {
+      "name": "Rays Shrink",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "The fraction by which the length of the rays is reduced at the beginning and end of the transition."
+    },
+    {
+      "name": "Rays Brightness",
+      "type": "float",
+      "default": 8,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The maximum brightness of the rays at the midpoint of the transition."
+    },
+    {
+      "name": "Rays Darkness",
+      "type": "float",
+      "default": 8,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Scales the intensity of the dark ray beams."
+    },
+    {
+      "name": "Rays Fade",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "The fraction by which the rays' brightness is reduced at the beginning and end of the transition."
+    },
+    {
+      "name": "Blur Rays",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Blurs the rays only, before they are applied to the source image."
+    },
+    {
+      "name": "Blur Rays Rel",
+      "type": "vec2",
+      "default": [
+        1,
+        1
+      ],
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Relative horizontal and vertical blur widths applied to the rays. Set X to 0 for a vertical-only blur, or Y to 0 for a horizontal-only blur."
+    },
+    {
+      "name": "Rays Color",
+      "type": "rgb",
+      "default": [
+        1,
+        1,
+        1
+      ],
+      "description": "Scales the color of the ray beams (light-ray color)."
+    },
+    {
+      "name": "Rays Color",
+      "type": "rgb",
+      "default": [
+        0,
+        0,
+        0
+      ],
+      "description": "Scales the color of the ray beams. The documentation lists the name twice with different defaults; this second entry has a black default and appears to be the dark-ray color."
+    },
+    {
+      "name": "Bias Outer Bright",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "Determines the variable amount of brightness along the rays: normally near 0 so rays fade away at their outer ends, 0.5 gives equal brightness along the rays, and 1.0 gives maximum brightness at the ends."
+    },
+    {
+      "name": "Rays Res",
+      "type": "popup",
+      "default": "Full",
+      "modes": [
+        "Full",
+        "Half",
+        "Quarter"
+      ],
+      "description": "Resolution factor for the rays. Higher resolutions give sharper rays; lower resolutions give smoother rays and faster processing. Only the rays are affected; the background is combined at full resolution."
+    },
+    {
+      "name": "Threshold",
+      "type": "float",
+      "default": 0.5,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Rays are generated from locations in the source clip brighter than this value. A value of 0.9 causes rays at only the brightest spots; a value of 0 causes rays for every non-black area."
+    },
+    {
+      "name": "Threshold Add Color",
+      "type": "rgb",
+      "default": [
+        0,
+        0,
+        0
+      ],
+      "description": "Raises the threshold on a specific color, reducing the rays generated on areas of the source clip containing that color."
+    },
+    {
+      "name": "Shimmer Amp",
+      "type": "float",
+      "default": 0.5,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Modulates the ray source image with this amount of noise texture to give the rays a shimmering look."
+    },
+    {
+      "name": "Shimmer Freq",
+      "type": "float",
+      "default": 40,
+      "range": {
+        "min": 0.1,
+        "max": null
+      },
+      "description": "Frequency of the shimmer texture. Increase for a finer-grained shimmer, decrease for larger, softer shimmer. Has no effect unless Shimmer Amp is positive."
+    },
+    {
+      "name": "Shimmer Seed",
+      "type": "float",
+      "default": 0.123,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Initializes the random number generator for the shimmer texture; the same value gives a repeatable result."
+    },
+    {
+      "name": "Shimmer Shift",
+      "type": "vec2",
+      "default": [
+        0,
+        0
+      ],
+      "range": "any",
+      "description": "Translation of the shimmer texture. Has no effect unless Shimmer Amp is positive."
+    },
+    {
+      "name": "Shimmer Speed",
+      "type": "vec2",
+      "default": [
+        0,
+        0
+      ],
+      "range": "any",
+      "description": "Translation speed of the shimmer texture. If non-zero, the shimmer is automatically animated to shift at this rate."
+    },
+    {
+      "name": "Atmosphere Amp",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Amount of atmospheric effect, as if the rays shine through dusty air and pick up light or get shadowed. Zero gives smooth rays; higher values give a dustier look."
+    },
+    {
+      "name": "Atmosphere Freq",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0.1,
+        "max": 20
+      },
+      "description": "Spatial frequency of the atmospheric noise. Higher values give finer details; lower values give broader overall variation."
+    },
+    {
+      "name": "Atmosphere Detail",
+      "type": "float",
+      "default": 0.6,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "Amount of fine detail in the atmosphere simulation. Decrease for smoother atmosphere, increase for a more crunchy or grainy look."
+    },
+    {
+      "name": "Atmosphere Speed",
+      "type": "float",
+      "default": 1,
+      "range": "any",
+      "description": "How fast the cloudy atmospheric noise evolves over time. Set to zero for a static pattern."
+    },
+    {
+      "name": "Affect Alpha",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "If positive, the output alpha includes opacity from the rays: the maximum of the red, green and blue ray brightness is scaled by this value and combined with the background alpha at each pixel."
+    },
+    {
+      "name": "Rays From Alpha",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "Set to 1 to generate rays from the edges of the source's alpha channel instead of its RGB channels, typically reducing rays from internal edges. Values between 0 and 1 interpolate between RGB and alpha."
+    },
+    {
+      "name": "Source Opacity",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "Scales the opacity of the Source input when combined with the rays. Does not affect the generation of the rays themselves."
+    },
+    {
+      "name": "Use Source Chroma",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "At 1 the chroma of the Source input affects the chroma of the resulting rays; at 0 only source brightness affects ray brightness and rendering is faster. Intermediate values interpolate."
+    },
+    {
+      "name": "Show Rays Length",
+      "type": "boolean",
+      "default": true,
+      "description": "Turns the on-screen widget for ray length on or off. Only appears in After Effects and Premiere, where on-screen widgets are supported."
+    },
+    {
+      "name": "Show Rays Center Angle",
+      "type": "boolean",
+      "default": true,
+      "description": "Turns the on-screen widget for the rays center angle on or off. Only appears in After Effects and Premiere."
+    }
+  ],
+  "algorithm": "Adds animated light or dark rays to a cross-dissolve between two clips. The mix ratio comes from Dissolve Percent (or time when Auto Trans is on), with Dissolve Speed shortening the mix while the ray animation still spans the whole effect. Ray emission is derived from the source image: pixels brighter (Light Rays) or darker (Dark Rays) than Threshold generate beams; Threshold Add Color raises the threshold for a chosen color, Rays From Alpha blends toward using alpha edges instead of RGB, and Use Source Chroma controls whether source chroma tints the rays. Rays radiate from Rays Center, which sits at Rays Center at the midpoint and travels along a line at Rays Center Angle at Rays Center Speed. Rays Length is the maximum radial length at the midpoint, scaled per channel by Length Red/Green/Blue for color fringing, optionally extended inward by Reverse Rays, and reduced at the start and end by Rays Shrink and Rays Fade. Rays Brightness (light mode) or Rays Darkness (dark mode) sets peak intensity, Rays Color tints, and Bias Outer Bright varies brightness along each ray (0 fades at the tips, 0.5 is uniform, 1 is brightest at the tips). Blur Rays and Blur Rays Rel soften the ray layer only, Rays Res computes the rays at full/half/quarter resolution, Shimmer modulates the ray source with animated seeded noise (Amp/Freq/Seed/Shift/Speed), and Atmosphere Amp/Freq/Detail/Speed multiplies the rays by evolving dust noise. The rays are added to the dissolved result; Source Opacity scales the source before combining, and Affect Alpha merges the maximum RGB ray intensity, scaled by Affect Alpha, into the output alpha."
+}

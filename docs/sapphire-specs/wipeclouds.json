@@ -1,0 +1,107 @@
+{
+  "name": "WipeClouds",
+  "url": "https://borisfx.com/documentation/sapphire/ae/wipeclouds/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Transition Dir",
+      "type": "popup menu",
+      "default": "Wipe Off to Bg",
+      "modes": ["Wipe Off to Bg", "Wipe On from Bg"],
+      "description": "Selects the direction of the transition: from the current layer to the Background, or from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup YES-NO",
+      "default": "No",
+      "modes": ["Yes", "No"],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If off, the transition is performed manually by animating Wipe Percent."
+    },
+    {
+      "name": "Wipe Percent",
+      "type": "float",
+      "default": 0,
+      "range": [0, 1],
+      "description": "Transition ratio between the From and To inputs, normally animated from 0 to 1 to perform a complete transition. Auto Trans must be disabled for this parameter to be used. The curve controlling it can be adjusted for detailed timing of the wipe."
+    },
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 2,
+      "range": "0.1 or greater",
+      "description": "The frequency of the clouds pattern. Increase for more and smaller elements, decrease for fewer and larger ones."
+    },
+    {
+      "name": "Frequency Rel X",
+      "type": "float",
+      "default": 0.4,
+      "range": "0.01 or greater",
+      "description": "The relative horizontal frequency of the texture. Increase to stretch it vertically, decrease to stretch it horizontally."
+    },
+    {
+      "name": "Octaves",
+      "type": "integer",
+      "default": 8,
+      "range": [1, 10],
+      "description": "The number of summed layers of noise. Each octave is twice the frequency and half the amplitude of the previous. A single octave gives a smooth texture; adding octaves approaches fractal (1/f) noise."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.23,
+      "range": "0 or greater",
+      "description": "Initializes the random number generator. The value is not significant, but different seeds give different results and the same value gives a repeatable result."
+    },
+    {
+      "name": "Shift Start",
+      "type": "vec2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Translation offset of the texture. Since the texture is procedurally generated it can be shifted with no repeating units or seams."
+    },
+    {
+      "name": "Shift Speed",
+      "type": "vec2",
+      "default": [2, 0],
+      "range": "any",
+      "description": "Translation speed of the texture. If non-zero the result is automatically animated to shift at this rate. Animated Speed values may not be intuitive, so for variable-speed motion it is usually best to set this to 0 and animate Shift Start instead."
+    },
+    {
+      "name": "Grad Add",
+      "type": "float",
+      "default": 0,
+      "range": [-10, 10],
+      "description": "If positive, a gradient is added to the timing of the transition pattern so it moves across the screen during the wipe. Adjustable with the Wipe Widget, but the value must be positive for that widget to be visible."
+    },
+    {
+      "name": "Grad Angle",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The direction of the wipe gradient in degrees. No effect unless Grad Add is positive. Also adjustable with the Wipe Widget."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup menu",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Method for dealing with opacity/transparency. All Opaque renders slightly faster for fully opaque input; As Premult processes as if the image is already premultiplied and produces premultiplied output."
+    },
+    {
+      "name": "Show Wipe",
+      "type": "checkbox",
+      "default": true,
+      "description": "Turns the on-screen widget for adjusting Grad Add, Grad Angle and Wipe Percent on or off; Grad Add must be positive for the widget to be visible (AE and Premiere only)."
+    }
+  ],
+  "algorithm": "Transitions from the Foreground to the Background using a moving fractal cloud texture as the transition pattern. A 2-D noise field is generated procedurally at Frequency, scaled horizontally by Frequency Rel X, and summed over Octaves layers with each successive octave doubling frequency and halving amplitude to approach 1/f fractal noise; Seed sets the random number generator for repeatable variation. The texture is translated by Shift Start plus Shift Speed times time (so a non-zero speed auto-animates the pattern), producing endless seamless motion because the field is generated rather than sampled. The cloud value at each pixel is compared against a wipe threshold derived from Wipe Percent (or from the layer's first-to-last frame position when Auto Trans is on): cloud values below the threshold show one clip and values above show the other, so as the threshold rises through the noise range the Background appears in ragged cloud-shaped patches that grow and merge instead of along a straight edge. Grad Add adds a linear ramp across the frame in the Grad Angle direction to the wipe timing, biasing the threshold so the cloud transition sweeps across the screen rather than appearing everywhere at once; at 0 there is no directional bias. Transition Dir swaps which clip is From and which is To, and if no Background is supplied a fully transparent one is used. The result's alpha is processed according to the Opacity mode."
+}

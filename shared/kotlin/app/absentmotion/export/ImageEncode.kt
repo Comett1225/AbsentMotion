@@ -12,9 +12,19 @@ object ImageEncode {
         var i = 0
         while (i + 3 < rgba.size) {
             val a = rgba[i + 3].toInt() and 255
-            for (c in 0 until 3) {
-                val v = rgba[i + c].toInt() and 255
-                into[i + c] = if (a == 255) v.toByte() else ((v * a + bg[c] * (255 - a) + 127) / 255).toByte()
+            if (a == 255) {
+                into[i] = rgba[i]
+                into[i + 1] = rgba[i + 1]
+                into[i + 2] = rgba[i + 2]
+            } else if (a == 0) {
+                into[i] = bg[0].toByte()
+                into[i + 1] = bg[1].toByte()
+                into[i + 2] = bg[2].toByte()
+            } else {
+                for (c in 0 until 3) {
+                    val v = rgba[i + c].toInt() and 255
+                    into[i + c] = ((v * a + bg[c] * (255 - a) + 127) / 255).toByte()
+                }
             }
             into[i + 3] = -1
             i += 4

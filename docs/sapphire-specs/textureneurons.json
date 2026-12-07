@@ -1,0 +1,302 @@
+{
+  "name": "TextureNeurons",
+  "url": "https://borisfx.com/documentation/sapphire/ae/textureneurons/",
+  "params": [
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 3,
+      "range": {
+        "min": 0.01,
+        "max": null
+      },
+      "description": "The spatial frequency of the texture. Increase to zoom out, decrease to zoom in."
+    },
+    {
+      "name": "Frequency Rel X",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0.01,
+        "max": null
+      },
+      "description": "The relative horizontal frequency of the texture. Increase to stretch it vertically or decrease to stretch it horizontally."
+    },
+    {
+      "name": "Arms",
+      "type": "integer",
+      "default": 9,
+      "range": {
+        "min": 0,
+        "max": 50
+      },
+      "description": "The number of tendrils emanating from each center point in the texture."
+    },
+    {
+      "name": "Softness",
+      "type": "float",
+      "default": 0.5,
+      "range": {
+        "min": 0.01,
+        "max": null
+      },
+      "description": "Decrease for sharper line edges. Increase for smoother line edges or to reduce aliasing."
+    },
+    {
+      "name": "Thickness",
+      "type": "float",
+      "default": 1.1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Decrease for thinner lines. Increase for stronger brighter lines."
+    },
+    {
+      "name": "Outer Bright",
+      "type": "float",
+      "default": 0.4,
+      "range": {
+        "min": 0.01,
+        "max": 1
+      },
+      "description": "Scales the brightness of the regions away from the neuron centers. Decrease to remove the connecting lines and leave only the star shapes at the centers."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Initializes the random number generator. Different seeds give different results; the same value gives a repeatable result."
+    },
+    {
+      "name": "Shift",
+      "type": "vec2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Translation offset of the texture. Since the texture is procedurally generated it can be shifted with no repeating units or seams."
+    },
+    {
+      "name": "Phase Start",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Amount to rotate the arms about their centers."
+    },
+    {
+      "name": "Phase Speed",
+      "type": "float",
+      "default": 0.05,
+      "range": "any",
+      "description": "Speed to automatically rotate the arms and move the lines over time."
+    },
+    {
+      "name": "Morph Speed",
+      "type": "float",
+      "default": 0.05,
+      "range": "any",
+      "description": "Speed to automatically undulate the underlying noise pattern over time."
+    },
+    {
+      "name": "Morph",
+      "type": "vec2",
+      "default": [1, 0],
+      "range": "any",
+      "description": "The horizontal and vertical directions to undulate the underlying noise pattern, when using Morph Speed."
+    },
+    {
+      "name": "Twist",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Amount to rotate the centers to cause a twisting effect."
+    },
+    {
+      "name": "Wiggle Amp",
+      "type": "float",
+      "default": 0.1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Amount of additional noise to apply along the pattern of lines. Turn down to get smoother lines."
+    },
+    {
+      "name": "Wiggle Freq Rel",
+      "type": "float",
+      "default": 2,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Frequency of the additional noise."
+    },
+    {
+      "name": "Wiggle Octaves",
+      "type": "integer",
+      "default": 4,
+      "range": {
+        "min": 1,
+        "max": 10
+      },
+      "description": "The number of octaves to use for the additional noise."
+    },
+    {
+      "name": "Smooth",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Amount to blur the line pattern. Increase for a defocus look, or to help remove aliasing artifacts."
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Brightness of the result."
+    },
+    {
+      "name": "Color",
+      "type": "rgb",
+      "default": [1, 1, 1],
+      "description": "Scales the color of the result."
+    },
+    {
+      "name": "Glow Brightness",
+      "type": "float",
+      "default": 2,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Brightness of the glow applied to the texture."
+    },
+    {
+      "name": "Glow Color",
+      "type": "rgb",
+      "default": [1, 0.8, 0.8],
+      "description": "Color of the glow applied to the texture."
+    },
+    {
+      "name": "Glow Width",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The width of the glow applied to the texture."
+    },
+    {
+      "name": "Glow Width Red",
+      "type": "float",
+      "default": 0.4,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The relative red width of the glow."
+    },
+    {
+      "name": "Glow Width Grn",
+      "type": "float",
+      "default": 0.6,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The relative green width of the glow."
+    },
+    {
+      "name": "Glow Width Blue",
+      "type": "float",
+      "default": 0.8,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The relative blue width of the glow."
+    },
+    {
+      "name": "Bg Brightness",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The background brightness is scaled by this value before being combined with the texture."
+    },
+    {
+      "name": "Combine",
+      "type": "popup",
+      "default": "Texture Only",
+      "modes": [
+        "Texture Only",
+        "Mult",
+        "Add",
+        "Screen",
+        "Difference",
+        "Overlay"
+      ],
+      "description": "Determines how the texture is combined with the Background. Texture Only gives only the texture image with no Background."
+    },
+    {
+      "name": "Input Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Method for dealing with opacity/transparency of the input."
+    },
+    {
+      "name": "Output Opacity",
+      "type": "popup",
+      "default": "Copy From Input",
+      "modes": [
+        "All Opaque",
+        "Copy From Input"
+      ],
+      "description": "Determines the opacity of the result: fully opaque, or copied from the current layer."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": [
+        "Luma",
+        "Alpha"
+      ],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Blurs the Mask input by this amount before using; smooths the transition between matted and unmatted areas."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If on, inverts the Mask input so the effect is applied to areas where the Mask is black instead of white."
+    }
+  ],
+  "algorithm": "A cellular procedural texture. A seeded point set (jittered cells spaced by Frequency, with Frequency Rel X anisotropic scaling and Shift translation) forms neuron centers. For each pixel, the direction to the nearest center is computed; Arms determines how many angular tendrils radiate from each center (a periodic angular wave with Arms lobes), and Phase Start / Phase Speed rotate that angular pattern over time. Thickness controls line falloff and Softness controls edge sharpness, so the lobes render as tendrils whose intensity is high along the arms and reduced to Outer Bright away from the centers, giving the connecting star/neuron look. Twisting rotates the centers with distance, breaking straight radial symmetry. A fractal value-noise field (Wiggle Freq Rel, Wiggle Octaves, seeded by Seed) is advected by Morph Speed along the Morph direction and added with Wiggle Amp to make the tendrils undulate and wiggle; Morph Speed animates the noise so the pattern continuously changes. Smooth blurs the resulting line pattern to soften or antialias it. The texture is scaled by Brightness and Color, a glow (colored by Glow Color, with per-channel Glow Width Red/Grn/Blue relative to Glow Width) is added at Glow Brightness, and the result is combined with the Background per Combine (with Bg Brightness) and the opacity options."
+}

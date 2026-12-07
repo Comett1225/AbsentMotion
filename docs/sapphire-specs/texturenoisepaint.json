@@ -1,0 +1,215 @@
+{
+  "name": "TextureNoisePaint",
+  "url": "https://borisfx.com/documentation/sapphire/ae/texturenoisepaint/",
+  "params": [
+    {
+      "name": "Noise Frequency",
+      "type": "float",
+      "default": 5,
+      "range": {
+        "min": 0.1,
+        "max": null
+      },
+      "description": "The spatial frequency of the initial noise texture. Increase to zoom out, decrease to zoom in."
+    },
+    {
+      "name": "Noise Freq Rel X",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0.01,
+        "max": null
+      },
+      "description": "The relative horizontal frequency of the initial noise texture. Increase to stretch it vertically or decrease to stretch it horizontally."
+    },
+    {
+      "name": "Noise Octaves",
+      "type": "integer",
+      "default": 1,
+      "range": {
+        "min": 1,
+        "max": 10
+      },
+      "description": "The number of summed layers of noise. Each octave is twice the frequency and half the amplitude of the previous. A single octave gives a smooth texture; more octaves approach a fractal (1/f) noise texture."
+    },
+    {
+      "name": "Noise Seed",
+      "type": "float",
+      "default": 0.23,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Initializes the random number generator. Different seeds give different results; the same value gives a repeatable result."
+    },
+    {
+      "name": "Noise Shift",
+      "type": "vec2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Translation offset of the initial noise texture."
+    },
+    {
+      "name": "Stroke Frequency",
+      "type": "float",
+      "default": 30,
+      "range": {
+        "min": 0.1,
+        "max": null
+      },
+      "description": "The density of brush strokes in the frame. Increase for smaller strokes."
+    },
+    {
+      "name": "Stroke Length",
+      "type": "float",
+      "default": -5,
+      "range": "any",
+      "description": "Determines the length of the brush strokes along the directions of edges in the source clip. If negative, the strokes align perpendicular to the edges for a HairyPaint style."
+    },
+    {
+      "name": "Stroke Align",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Increase to smooth out the directions of the strokes so nearby strokes are more parallel."
+    },
+    {
+      "name": "Sharpen",
+      "type": "float",
+      "default": 2,
+      "range": "any",
+      "description": "The amount of post-process sharpening applied."
+    },
+    {
+      "name": "Sharpen Width",
+      "type": "float",
+      "default": 0.1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The width at which to apply the post-process sharpening filter, relative to the stroke sizes. Higher values affect wider areas from the edges; lower values only affect areas near sharp edges."
+    },
+    {
+      "name": "Jitter Frames",
+      "type": "integer",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "If 0, the locations of the strokes remain the same for every frame processed. If 1, the locations of the strokes are re-randomized for each frame; 2 re-randomizes every second frame, and so on."
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Scales the brightness of the result."
+    },
+    {
+      "name": "Color",
+      "type": "rgb",
+      "default": [1, 1, 1],
+      "description": "Scales the color of the result. For example, if it is yellow [1 1 0], the blue of the result will be 0."
+    },
+    {
+      "name": "Saturation",
+      "type": "float",
+      "default": 0.8,
+      "range": {
+        "min": 0,
+        "max": 10
+      },
+      "description": "Scales the color saturation. Increase for more intense colors. Set to 0 for monochrome."
+    },
+    {
+      "name": "Offset",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": -8,
+        "max": 2
+      },
+      "description": "Adds this gray value to the result (or subtracts if negative). 0 has no effect, 0.5 is middle gray, and 1 is white."
+    },
+    {
+      "name": "Bg Brightness",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The background brightness is scaled by this value before being combined with the texture."
+    },
+    {
+      "name": "Combine",
+      "type": "popup",
+      "default": "Texture Only",
+      "modes": [
+        "Texture Only",
+        "Mult",
+        "Add",
+        "Screen",
+        "Difference",
+        "Overlay"
+      ],
+      "description": "Determines how the texture is combined with the Background. Texture Only gives only the texture image with no Background."
+    },
+    {
+      "name": "Input Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Method for dealing with opacity/transparency of the input."
+    },
+    {
+      "name": "Output Opacity",
+      "type": "popup",
+      "default": "Copy From Input",
+      "modes": [
+        "All Opaque",
+        "Copy From Input"
+      ],
+      "description": "Determines the opacity of the result: fully opaque or copied from the current layer."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": [
+        "Luma",
+        "Alpha"
+      ],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Blurs the Mask input by this amount before using; smooths the transition between matted and unmatted areas."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If on, inverts the Mask input so the effect is applied to areas where the Mask is black instead of white."
+    }
+  ],
+  "algorithm": "Generates a procedural noise image (sum of Noise Octaves layers of value noise, each at twice the frequency and half the amplitude, seeded by Noise Seed, scaled by Noise Frequency with Noise Freq Rel X anisotropy and offset by Noise Shift), then runs that noise through an AutoPaint-style brush renderer instead of a photograph. Edge directions are estimated from the noise field; brush strokes are distributed over the frame at a density set by Stroke Frequency (higher frequency = smaller strokes), each oriented along the local edge direction with length set by Stroke Length (negative lengths orient strokes perpendicular to edges, giving a HairyPaint look). Stroke Align averages neighboring stroke directions so nearby strokes become more parallel, and each stroke picks up the noise color under its center, painting a stylized, painterly version of the texture. The painted result is post-sharpened by Sharpen, with Sharpen Width controlling how far from the edges the sharpening filter reaches relative to stroke size. Jitter Frames re-randomizes stroke positions every N frames (0 keeps them fixed, 1 changes them each frame), so higher values boil the painting. Tonal controls then apply: Brightness, Color scaling, Saturation and Offset; the texture is combined with the Background per Combine after Bg Brightness, and a Mask input (Mask Use, Blur Mask, Invert Mask) limits where the paint result replaces the source."
+}

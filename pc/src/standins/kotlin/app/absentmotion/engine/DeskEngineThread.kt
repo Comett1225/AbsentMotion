@@ -674,6 +674,9 @@ class EngineThread(private val background: Int, private val context: Context? = 
         suspend fun stillInto(timeMs: Int, width: Int, height: Int, out: ByteArray): Boolean = withContext(dispatcher) {
             applyFonts(timeMs); syncVideo(document, timeMs, strict = true); interpolation?.apply(document, timeMs, engine()); engine().stillInto(timeMs.toDouble(), width, height, out)
         }
+        suspend fun stillIntoDirect(timeMs: Int, width: Int, height: Int, out: java.nio.ByteBuffer): Boolean = withContext(dispatcher) {
+            applyFonts(timeMs); syncVideo(document, timeMs, strict = true); interpolation?.apply(document, timeMs, engine()); engine().stillInto(timeMs.toDouble(), width, height, out)
+        }
         private var drawn: Triple<Int, Int, Int>? = null
         private var renewed = false
         internal var processor = false
@@ -692,7 +695,29 @@ class EngineThread(private val background: Int, private val context: Context? = 
             }
             back
         }
+        suspend fun frameIntoDirect(timeMs: Int, width: Int, height: Int, out: java.nio.ByteBuffer): Int = withContext(dispatcher) {
+            applyFonts(timeMs); syncVideo(document, timeMs, strict = true); interpolation?.apply(document, timeMs, engine())
+            val got = engine().exportFrame(timeMs.toDouble(), width, height, out).let { if (it == 1 && ExportDebug.lostReads.getAndUpdate { n -> maxOf(n - 1, 0) } > 0) -1 else it }
+            val before = drawn.also { drawn = Triple(timeMs, width, height) }
+            if (got >= 0 || before == null) return@withContext got
+            var fresh = renew()
+            var back = redraw(before, out)
+            if (back != 1 && renew(processor = true)) { fresh = true; back = redraw(before, out) }
+            if (fresh && back == 1) {
+                applyFonts(timeMs); syncVideo(document, timeMs, strict = true); interpolation?.apply(document, timeMs, engine())
+                engine().exportFrame(timeMs.toDouble(), width, height, out)
+            }
+            back
+        }
         suspend fun lastFrameInto(out: ByteArray?): Int = withContext(NonCancellable + dispatcher) {
+            val got = engine?.exportFlush(out) ?: 0
+            val before = drawn.also { drawn = null }
+            if (got >= 0 || out == null || before == null) return@withContext got
+            renew()
+            val back = redraw(before, out)
+            if (back == 1 || !renew(processor = true)) back else redraw(before, out)
+        }
+        suspend fun lastFrameIntoDirect(out: java.nio.ByteBuffer?): Int = withContext(NonCancellable + dispatcher) {
             val got = engine?.exportFlush(out) ?: 0
             val before = drawn.also { drawn = null }
             if (got >= 0 || out == null || before == null) return@withContext got
@@ -718,6 +743,12 @@ class EngineThread(private val background: Int, private val context: Context? = 
             return true
         }
         private suspend fun redraw(frame: Triple<Int, Int, Int>, out: ByteArray): Int {
+            val (timeMs, width, height) = frame
+            android.util.Log.w("AMExport", "the frame at $timeMs ms could not be read back, drawing it again")
+            applyFonts(timeMs); syncVideo(document, timeMs, strict = true); interpolation?.apply(document, timeMs, engine())
+            return if (engine().stillInto(timeMs.toDouble(), width, height, out) && ExportDebug.lostDraws.getAndUpdate { maxOf(it - 1, 0) } == 0) 1 else -1
+        }
+        private suspend fun redraw(frame: Triple<Int, Int, Int>, out: java.nio.ByteBuffer): Int {
             val (timeMs, width, height) = frame
             android.util.Log.w("AMExport", "the frame at $timeMs ms could not be read back, drawing it again")
             applyFonts(timeMs); syncVideo(document, timeMs, strict = true); interpolation?.apply(document, timeMs, engine())

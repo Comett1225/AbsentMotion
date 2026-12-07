@@ -1,0 +1,1379 @@
+{
+  "source": "CycoreFX HD 1.8.9 Manual (Cycore Systems AB, 2024) and the Adobe After Effects Effects Reference",
+  "sources": [
+    "https://cycorefx.com/downloads/cfx_hd_std/CycoreFX%20HD%201.8.9%20Manual.pdf",
+    "https://www.cycorefx.com/popups/pluginlist.html",
+    "https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/effects-and-animation-presets/effect-list.html",
+    "https://ae-scripting.docsforadobe.dev/matchnames/effects/firstparty"
+  ],
+  "generated": "2026-12-07",
+  "count": 75,
+  "currentCount": 71,
+  "legacyCount": 4,
+  "legacyNote": "The 1.8.9 manual documents 73 effects. CC PS Classic and CC PS LE Classic are obsolete legacy particle plug-ins that complete the official 75-effect package; their key controls are inferred from the legacy particle UI.",
+  "parameterNote": "Key controls only; menu choices and supervised sub-controls are abbreviated.",
+  "effects": [
+    {
+      "name": "CC Cross Blur",
+      "category": "Blur & Sharpen",
+      "parameters": [
+        "Radius X",
+        "Radius Y",
+        "Transfer Mode",
+        "Repeat Edge Pixels"
+      ],
+      "nativeEquivalent": [
+        "Directional Blur",
+        "Gaussian Blur"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Two axis blurs composited with a transfer mode; native Directional Blur covers one axis at a time."
+    },
+    {
+      "name": "CC Radial Blur",
+      "category": "Blur & Sharpen",
+      "parameters": [
+        "Type",
+        "Amount",
+        "Quality",
+        "Center"
+      ],
+      "nativeEquivalent": [
+        "Radial Blur"
+      ],
+      "nativeQuality": "close",
+      "nativeNote": "Native Radial Blur offers Spin and Zoom; CC adds fading, centered and scratch modes."
+    },
+    {
+      "name": "CC Radial Fast Blur",
+      "category": "Blur & Sharpen",
+      "parameters": [
+        "Center",
+        "Amount",
+        "Zoom"
+      ],
+      "nativeEquivalent": [
+        "Radial Blur",
+        "Fast Box Blur"
+      ],
+      "nativeQuality": "close",
+      "nativeNote": "Faster approximate radial blur; native Radial Blur is the closest single effect."
+    },
+    {
+      "name": "CC Vector Blur",
+      "category": "Blur & Sharpen",
+      "parameters": [
+        "Type",
+        "Amount",
+        "Angle Offset",
+        "Vector Map",
+        "Map Softness",
+        "Ridge Smoothness"
+      ],
+      "nativeEquivalent": [
+        "Displacement Map",
+        "Directional Blur"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Vector-map driven blur; AE has no native vector-field blur."
+    },
+    {
+      "name": "CC Composite",
+      "category": "Channel",
+      "parameters": [
+        "Opacity",
+        "Composite Original",
+        "RGB Only"
+      ],
+      "nativeEquivalent": [
+        "Blend",
+        "Set Matte"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Composites the effect result with the source layer; native Blend composites layers."
+    },
+    {
+      "name": "CC Color Neutralizer",
+      "category": "Color Correction",
+      "parameters": [
+        "Shadows Unbalance",
+        "Midtones Unbalance",
+        "Highlights Unbalance",
+        "Pinning",
+        "Blend w. Original"
+      ],
+      "nativeEquivalent": [
+        "Color Balance",
+        "Auto Color"
+      ],
+      "nativeQuality": "close",
+      "nativeNote": "Three-way neutralizer with color pickers and RGB sliders; Color Balance is the closest native effect."
+    },
+    {
+      "name": "CC Color Offset",
+      "category": "Color Correction",
+      "parameters": [
+        "Red Phase",
+        "Green Phase",
+        "Blue Phase",
+        "Overflow"
+      ],
+      "nativeEquivalent": [
+        "Shift Channels",
+        "Channel Mixer"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Rotates channel values through a phase angle; Shift Channels only approximates the result."
+    },
+    {
+      "name": "CC Kernel",
+      "category": "Color Correction",
+      "parameters": [
+        "Line 1",
+        "Line 2",
+        "Line 3",
+        "Divider",
+        "Absolute Values",
+        "Blend w. Original"
+      ],
+      "nativeEquivalent": [],
+      "nativeQuality": "none",
+      "nativeNote": "Custom 3x3 convolution matrix; AE has no native convolution-kernel effect."
+    },
+    {
+      "name": "CC Toner",
+      "category": "Color Correction",
+      "parameters": [
+        "Tones",
+        "Highlights",
+        "Brights",
+        "Midtones",
+        "Darktones",
+        "Shadows",
+        "Blend w. Original"
+      ],
+      "nativeEquivalent": [
+        "Tint",
+        "Tritone"
+      ],
+      "nativeQuality": "close",
+      "nativeNote": "Duotone, tritone or pentone luminance mapping; Tint and Tritone cover two and three colors."
+    },
+    {
+      "name": "CC Bend It",
+      "category": "Distort",
+      "parameters": [
+        "Bend",
+        "Start and End",
+        "Render Prestart",
+        "Distort"
+      ],
+      "nativeEquivalent": [
+        "Bezier Warp",
+        "Wave Warp"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Two-point bend; AE has no native Bend effect, so Bezier Warp or Wave Warp is needed."
+    },
+    {
+      "name": "CC Bender",
+      "category": "Distort",
+      "parameters": [
+        "Amount",
+        "Style",
+        "Base and Top points",
+        "Adjust To Distance"
+      ],
+      "nativeEquivalent": [
+        "Bezier Warp",
+        "Wave Warp"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Four bend styles (Bend, Marilyn, Sharp, Boxer); no native equivalent."
+    },
+    {
+      "name": "CC Blobbylize",
+      "category": "Distort",
+      "parameters": [
+        "Blob Layer",
+        "Property",
+        "Softness",
+        "Cut Away",
+        "Light",
+        "Shading"
+      ],
+      "nativeEquivalent": [
+        "Liquify",
+        "Displacement Map"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Blobby cutout driven by another layer; Liquify is the closest native distortion."
+    },
+    {
+      "name": "CC Flo Motion",
+      "category": "Distort",
+      "parameters": [
+        "Knots 1 & 2",
+        "Amount 1 & 2",
+        "Tile Edges",
+        "Antialiasing",
+        "Falloff"
+      ],
+      "nativeEquivalent": [
+        "Liquify",
+        "Mesh Warp"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Two-knot warp; Liquify or Mesh Warp approximates."
+    },
+    {
+      "name": "CC Griddler",
+      "category": "Distort",
+      "parameters": [
+        "Horizontal and Vertical Scale",
+        "Tile Size",
+        "Rotation",
+        "Cut Tiles"
+      ],
+      "nativeEquivalent": [
+        "Motion Tile",
+        "Grid"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Tiles the layer into a grid; Motion Tile plus Grid approximates."
+    },
+    {
+      "name": "CC Lens",
+      "category": "Distort",
+      "parameters": [
+        "Center",
+        "Size",
+        "Convergence"
+      ],
+      "nativeEquivalent": [
+        "Bulge",
+        "Spherize"
+      ],
+      "nativeQuality": "close",
+      "nativeNote": "Radial lens refraction; Bulge is the closest native effect."
+    },
+    {
+      "name": "CC Page Turn",
+      "category": "Distort",
+      "parameters": [
+        "Fold Position",
+        "Fold Direction",
+        "Fold Radius",
+        "Light Direction",
+        "Render",
+        "Back Page",
+        "Back Opacity",
+        "Paper Color"
+      ],
+      "nativeEquivalent": [
+        "Card Wipe",
+        "Basic 3D"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "No native page turn; Card Wipe or the legacy Basic 3D effect approximates."
+    },
+    {
+      "name": "CC Power Pin",
+      "category": "Distort",
+      "parameters": [
+        "Top Left",
+        "Top Right",
+        "Bottom Left",
+        "Bottom Right",
+        "Perspective",
+        "Unstretch",
+        "Expansion"
+      ],
+      "nativeEquivalent": [
+        "Corner Pin"
+      ],
+      "nativeQuality": "close",
+      "nativeNote": "Corner Pin is the native four-corner pin; CC adds perspective, unstretch and expansion."
+    },
+    {
+      "name": "CC Ripple Pulse",
+      "category": "Distort",
+      "parameters": [
+        "Center",
+        "Pulse Level",
+        "Time Span",
+        "Amplitude",
+        "Render Bump Map"
+      ],
+      "nativeEquivalent": [
+        "Ripple"
+      ],
+      "nativeQuality": "close",
+      "nativeNote": "Animated radial pulse; native Ripple is the closest effect."
+    },
+    {
+      "name": "CC Slant",
+      "category": "Distort",
+      "parameters": [
+        "Slant",
+        "Stretching",
+        "Height",
+        "Floor",
+        "Set Color",
+        "Color"
+      ],
+      "nativeEquivalent": [
+        "Transform"
+      ],
+      "nativeQuality": "close",
+      "nativeNote": "Transform's skew controls approximate; AE has no separate native Slant effect."
+    },
+    {
+      "name": "CC Smear",
+      "category": "Distort",
+      "parameters": [
+        "From and To",
+        "Reach",
+        "Radius"
+      ],
+      "nativeEquivalent": [
+        "Smear"
+      ],
+      "nativeQuality": "close",
+      "nativeNote": "Native Smear has the same two-point smear idea."
+    },
+    {
+      "name": "CC Split",
+      "category": "Distort",
+      "parameters": [
+        "Point A and Point B",
+        "Split"
+      ],
+      "nativeEquivalent": [
+        "Liquify",
+        "Offset"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Splits and offsets the image at a line; Liquify or Offset approximates."
+    },
+    {
+      "name": "CC Split 2",
+      "category": "Distort",
+      "parameters": [
+        "Point A and Point B",
+        "Split 1 and Split 2",
+        "Profile"
+      ],
+      "nativeEquivalent": [
+        "Liquify",
+        "Offset"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Two-axis split with a profile; no native split effect."
+    },
+    {
+      "name": "CC Tiler",
+      "category": "Distort",
+      "parameters": [
+        "Scale",
+        "Center",
+        "Blend w. Original"
+      ],
+      "nativeEquivalent": [
+        "Motion Tile"
+      ],
+      "nativeQuality": "close",
+      "nativeNote": "Native Motion Tile is the closest tile/reflection effect."
+    },
+    {
+      "name": "CC Glue Gun",
+      "category": "Generate",
+      "parameters": [
+        "Brush Position",
+        "Stroke Width",
+        "Density",
+        "Time Span",
+        "Reflection",
+        "Strength",
+        "Paint Style",
+        "Light",
+        "Shading"
+      ],
+      "nativeEquivalent": [
+        "Vegas",
+        "Stroke"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Animated glue stroke with lighting; Vegas or Stroke approximates."
+    },
+    {
+      "name": "CC Light Burst 2.5",
+      "category": "Generate",
+      "parameters": [
+        "Center",
+        "Intensity",
+        "Ray Length",
+        "Burst",
+        "Halo Alpha",
+        "Replace Colors",
+        "Color"
+      ],
+      "nativeEquivalent": [
+        "Glow",
+        "Lens Flare"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Radial light burst; Glow or Lens Flare approximates but does not match the ray behavior."
+    },
+    {
+      "name": "CC Light Rays",
+      "category": "Generate",
+      "parameters": [
+        "Intensity",
+        "Center",
+        "Radius",
+        "Warp Softness",
+        "Shape",
+        "Direction",
+        "Color from Source",
+        "Allow Brightening",
+        "Transfer Mode"
+      ],
+      "nativeEquivalent": [
+        "Glow",
+        "Lens Flare"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Radiating light streaks; no native light-rays effect."
+    },
+    {
+      "name": "CC Light Sweep",
+      "category": "Generate",
+      "parameters": [
+        "Center",
+        "Direction",
+        "Shape",
+        "Width",
+        "Sweep Intensity",
+        "Edge Intensity",
+        "Edge Thickness",
+        "Light Color",
+        "Light Reception"
+      ],
+      "nativeEquivalent": [
+        "Lens Flare",
+        "Gradient Ramp"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Moving light streak with optional edge emboss; Lens Flare or an animated Gradient Ramp approximates."
+    },
+    {
+      "name": "CC Threads",
+      "category": "Generate",
+      "parameters": [
+        "Width and Height",
+        "Overlaps",
+        "Direction",
+        "Center",
+        "Coverage",
+        "Shadowing",
+        "Texture"
+      ],
+      "nativeEquivalent": [
+        "Wave Warp",
+        "Turbulent Displace"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Interleaved thread pattern; no native thread generator."
+    },
+    {
+      "name": "CC Simple Wire Removal",
+      "category": "Keying",
+      "parameters": [
+        "Point A and Point B",
+        "Removal Style",
+        "Fade",
+        "Frame Offset",
+        "Displace",
+        "Displace Horizontal",
+        "Thickness",
+        "Slope",
+        "Mirror Blend"
+      ],
+      "nativeEquivalent": [
+        "Dust & Scratches",
+        "Median"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "No native wire removal; Dust & Scratches or Median can hide a thin wire."
+    },
+    {
+      "name": "CC Cylinder",
+      "category": "Perspective",
+      "parameters": [
+        "Position",
+        "Rotation",
+        "Radius",
+        "Render",
+        "Light",
+        "Shading"
+      ],
+      "nativeEquivalent": [
+        "Basic 3D",
+        "Spherize"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Wraps the layer onto a 3D cylinder; Basic 3D or Spherize only approximates."
+    },
+    {
+      "name": "CC Environment",
+      "category": "Perspective",
+      "parameters": [
+        "Environment",
+        "Mapping",
+        "Horizontal Pan",
+        "Filter Environment"
+      ],
+      "nativeEquivalent": [],
+      "nativeQuality": "none",
+      "nativeNote": "Generates a spherical, probe or vertical-cross environment for CC Sphere; no native equivalent."
+    },
+    {
+      "name": "CC Sphere",
+      "category": "Perspective",
+      "parameters": [
+        "Rotation X",
+        "Rotation Y",
+        "Rotation Z",
+        "Radius",
+        "Offset",
+        "Render",
+        "Light",
+        "Shading",
+        "Reflective",
+        "Reflection Map",
+        "Internal Shadows",
+        "Transparency Falloff"
+      ],
+      "nativeEquivalent": [
+        "Spherize",
+        "Basic 3D"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Maps the layer onto a lit 3D sphere; Spherize is only a 2D approximation."
+    },
+    {
+      "name": "CC Spotlight",
+      "category": "Perspective",
+      "parameters": [
+        "From and To",
+        "Height",
+        "Cone Angle",
+        "Edge Softness",
+        "Color",
+        "Intensity",
+        "Render"
+      ],
+      "nativeEquivalent": [
+        "Radial Shadow"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Casts a 3D light cone; Radial Shadow or an AE Light layer approximates."
+    },
+    {
+      "name": "CC Ball Action",
+      "category": "Simulation",
+      "parameters": [
+        "Grid Spacing",
+        "Ball Size",
+        "Coloring",
+        "Shading",
+        "Scatter",
+        "Scatter Motion",
+        "Displace",
+        "Spherize",
+        "Twist Angle",
+        "Twist Property",
+        "Center",
+        "Radius",
+        "Random",
+        "Rotation"
+      ],
+      "nativeEquivalent": [
+        "Shatter",
+        "Card Dance"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Samples the grid into 3D balls; Shatter or Card Dance approximates the 3D pieces."
+    },
+    {
+      "name": "CC Bubbles",
+      "category": "Simulation",
+      "parameters": [
+        "Bubble Amount",
+        "Bubble Speed",
+        "Wobble Amplitude",
+        "Wobble Frequency",
+        "Bubble Size",
+        "Reflection Type",
+        "Shading Type"
+      ],
+      "nativeEquivalent": [
+        "Foam",
+        "Particle Playground"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Foam is the closest native bubble generator."
+    },
+    {
+      "name": "CC Drizzle",
+      "category": "Simulation",
+      "parameters": [
+        "Drip Rate",
+        "Longevity",
+        "Rippling",
+        "Displacement",
+        "Ripple Height",
+        "Spreading",
+        "Light",
+        "Shading"
+      ],
+      "nativeEquivalent": [
+        "Liquify",
+        "Ripple"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Particle ripple distortion; Liquify or Ripple approximates."
+    },
+    {
+      "name": "CC Hair",
+      "category": "Simulation",
+      "parameters": [
+        "Length",
+        "Thickness",
+        "Weight",
+        "Density",
+        "Hairfall Map",
+        "Add Noise",
+        "Hair Color",
+        "Opacity",
+        "Light",
+        "Shading"
+      ],
+      "nativeEquivalent": [
+        "Stroke",
+        "Vegas"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Procedural hair strands; Stroke or Vegas approximates the strokes."
+    },
+    {
+      "name": "CC Mr. Mercury",
+      "category": "Simulation",
+      "parameters": [
+        "Radius X",
+        "Radius Y",
+        "Producer",
+        "Direction",
+        "Velocity",
+        "Birth Rate",
+        "Longevity",
+        "Resistance",
+        "Gravity",
+        "Animation",
+        "Blob Influence",
+        "Blob Birth Size",
+        "Blob Death Size",
+        "Light",
+        "Shading"
+      ],
+      "nativeEquivalent": [
+        "Liquify",
+        "Particle Playground"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Metaball particle system; no native metaball engine, so Liquify plus Particle Playground is the closest."
+    },
+    {
+      "name": "CC Particle Systems II",
+      "category": "Simulation",
+      "parameters": [
+        "Birth Rate",
+        "Longevity",
+        "Producer Position",
+        "Radius X",
+        "Radius Y",
+        "Physics",
+        "Particle Type",
+        "Birth Size",
+        "Death Size",
+        "Size Variation",
+        "Opacity Map",
+        "Max Opacity",
+        "Color Map",
+        "Transfer Mode"
+      ],
+      "nativeEquivalent": [
+        "Particle Playground"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "2D particle system; Particle Playground is the native particle system."
+    },
+    {
+      "name": "CC Particle World",
+      "category": "Simulation",
+      "parameters": [
+        "Birth Rate",
+        "Longevity",
+        "Producer",
+        "Physics",
+        "Particle Type",
+        "Texture",
+        "Birth Size",
+        "Death Size",
+        "Max Opacity",
+        "Color Map",
+        "Camera",
+        "Floor",
+        "Rendering",
+        "Extras"
+      ],
+      "nativeEquivalent": [
+        "Particle Playground",
+        "Card Dance"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Full 3D particle world with camera and floor; no native equivalent."
+    },
+    {
+      "name": "CC Pixel Polly",
+      "category": "Simulation",
+      "parameters": [
+        "Force",
+        "Gravity",
+        "Spinning",
+        "Force Center",
+        "Direction Randomness",
+        "Speed Randomness",
+        "Grid Spacing",
+        "Object",
+        "Enable Depth Sort"
+      ],
+      "nativeEquivalent": [
+        "Shatter"
+      ],
+      "nativeQuality": "close",
+      "nativeNote": "Shatter is the closest native 3D shatter effect."
+    },
+    {
+      "name": "CC Rain",
+      "category": "Simulation",
+      "parameters": [
+        "Amount",
+        "Speed",
+        "Angle",
+        "Angle Variation",
+        "Drop Size",
+        "Source Depth",
+        "Opacity"
+      ],
+      "nativeEquivalent": [
+        "Particle Playground",
+        "Fractal Noise"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Rain particle layer; no native rain effect."
+    },
+    {
+      "name": "CC Rainfall",
+      "category": "Simulation",
+      "parameters": [
+        "Drops",
+        "Size",
+        "Scene Depth",
+        "Speed",
+        "Wind",
+        "Spread",
+        "Color",
+        "Opacity",
+        "Background Reflection",
+        "Extras"
+      ],
+      "nativeEquivalent": [
+        "Particle Playground",
+        "Fractal Noise"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "3D rain volume; no native rainfall effect."
+    },
+    {
+      "name": "CC Scatterize",
+      "category": "Simulation",
+      "parameters": [
+        "Amount",
+        "Right Twist",
+        "Left Twist",
+        "Transfer Mode"
+      ],
+      "nativeEquivalent": [
+        "Scatter"
+      ],
+      "nativeQuality": "close",
+      "nativeNote": "Native Scatter is the closest pixel-scatter effect."
+    },
+    {
+      "name": "CC Snow",
+      "category": "Simulation",
+      "parameters": [
+        "Amount",
+        "Speed",
+        "Amplitude",
+        "Frequency",
+        "Flake Size",
+        "Source Depth",
+        "Opacity"
+      ],
+      "nativeEquivalent": [
+        "Particle Playground",
+        "Fractal Noise"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Snow particle layer; no native snow effect."
+    },
+    {
+      "name": "CC Snowfall",
+      "category": "Simulation",
+      "parameters": [
+        "Flakes",
+        "Size",
+        "Scene Depth",
+        "Speed",
+        "Wind",
+        "Spread",
+        "Wiggle",
+        "Color",
+        "Opacity",
+        "Background Illumination",
+        "Extras"
+      ],
+      "nativeEquivalent": [
+        "Particle Playground",
+        "Fractal Noise"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "3D snow volume; no native snowfall effect."
+    },
+    {
+      "name": "CC Star Burst",
+      "category": "Simulation",
+      "parameters": [
+        "Grid Spacing",
+        "Size",
+        "Shading",
+        "Scatter",
+        "Speed",
+        "Phase",
+        "Blend w. Original"
+      ],
+      "nativeEquivalent": [
+        "Particle Playground",
+        "Shatter"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "3D star particles; Particle Playground or Shatter approximates."
+    },
+    {
+      "name": "CC Block Load",
+      "category": "Stylize",
+      "parameters": [
+        "Completion",
+        "Scans",
+        "Start Cleared",
+        "Bilinear"
+      ],
+      "nativeEquivalent": [
+        "Block Dissolve"
+      ],
+      "nativeQuality": "close",
+      "nativeNote": "Block Dissolve is the closest native progressive block reveal."
+    },
+    {
+      "name": "CC Burn Film",
+      "category": "Stylize",
+      "parameters": [
+        "Burn",
+        "Center",
+        "Random Seed"
+      ],
+      "nativeEquivalent": [
+        "Gradient Wipe",
+        "Glow"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Film burn/melt; Gradient Wipe plus Glow approximates."
+    },
+    {
+      "name": "CC Glass",
+      "category": "Stylize",
+      "parameters": [
+        "Bump Map",
+        "Property",
+        "Softness",
+        "Height",
+        "Displacement",
+        "Light",
+        "Shading"
+      ],
+      "nativeEquivalent": [
+        "Displacement Map",
+        "Turbulent Displace"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Bump-mapped glass shading; Displacement Map or Turbulent Displace approximates."
+    },
+    {
+      "name": "CC HexTile",
+      "category": "Stylize",
+      "parameters": [
+        "Render",
+        "Radius",
+        "Center",
+        "Lock Center Tile",
+        "Rotate",
+        "Smearing"
+      ],
+      "nativeEquivalent": [
+        "Grid",
+        "Motion Tile"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Honeycomb tiling; Grid or Motion Tile approximates the repeat."
+    },
+    {
+      "name": "CC Kaleida",
+      "category": "Stylize",
+      "parameters": [
+        "Center",
+        "Size",
+        "Mirroring",
+        "Rotation",
+        "Floating Center"
+      ],
+      "nativeEquivalent": [
+        "Mirror",
+        "Polar Coordinates"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Kaleidoscope; Mirror plus Polar Coordinates approximates."
+    },
+    {
+      "name": "CC Mr. Smoothie",
+      "category": "Stylize",
+      "parameters": [
+        "Flow Layer",
+        "Property",
+        "Smoothness",
+        "Sample A and Sample B",
+        "Phase",
+        "Color Loop"
+      ],
+      "nativeEquivalent": [
+        "Smart Blur",
+        "Median"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Flow-guided color smoothing; Smart Blur or Median approximates."
+    },
+    {
+      "name": "CC Plastic",
+      "category": "Stylize",
+      "parameters": [
+        "Bump Layer",
+        "Property",
+        "Softness",
+        "Height",
+        "Cut Min",
+        "Cut Max",
+        "Light",
+        "Shading"
+      ],
+      "nativeEquivalent": [
+        "Bevel Alpha",
+        "Drop Shadow"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Bump-mapped plastic shading; Bevel Alpha plus Drop Shadow approximates."
+    },
+    {
+      "name": "CC RepeTile",
+      "category": "Stylize",
+      "parameters": [
+        "Expand Right",
+        "Expand Left",
+        "Expand Down",
+        "Expand Up",
+        "Tiling",
+        "Blend Borders"
+      ],
+      "nativeEquivalent": [
+        "Motion Tile"
+      ],
+      "nativeQuality": "close",
+      "nativeNote": "Motion Tile is the native repeat/tile effect."
+    },
+    {
+      "name": "CC Threshold",
+      "category": "Stylize",
+      "parameters": [
+        "Threshold",
+        "Channel",
+        "Invert",
+        "Blend w. Original"
+      ],
+      "nativeEquivalent": [
+        "Threshold"
+      ],
+      "nativeQuality": "close",
+      "nativeNote": "Native Threshold is luminance-only; CC adds channel selection and blend."
+    },
+    {
+      "name": "CC Threshold RGB",
+      "category": "Stylize",
+      "parameters": [
+        "Red Threshold",
+        "Green Threshold",
+        "Blue Threshold",
+        "Invert Red",
+        "Invert Green",
+        "Invert Blue",
+        "Blend w. Original"
+      ],
+      "nativeEquivalent": [
+        "Threshold",
+        "Shift Channels"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Per-channel threshold; combine native Threshold with Shift Channels."
+    },
+    {
+      "name": "CC Vignette",
+      "category": "Stylize",
+      "parameters": [
+        "Amount",
+        "Angle of View",
+        "Center",
+        "Pin Highlights"
+      ],
+      "nativeEquivalent": [
+        "Gradient Ramp",
+        "Curves"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "No native Vignette effect; a radial Gradient Ramp multiplied over the image approximates."
+    },
+    {
+      "name": "CC Force Motion Blur",
+      "category": "Time",
+      "parameters": [
+        "Motion Blur Samples",
+        "Override Shutter Settings",
+        "Shutter Angle",
+        "Shutter Phase",
+        "Native Motion Blur"
+      ],
+      "nativeEquivalent": [
+        "Pixel Motion Blur"
+      ],
+      "nativeQuality": "close",
+      "nativeNote": "Temporal frame blending; Pixel Motion Blur is the native temporal blur."
+    },
+    {
+      "name": "CC Time Blend",
+      "category": "Time",
+      "parameters": [
+        "Clear",
+        "Transfer",
+        "Blend",
+        "Composite Over",
+        "Composite Under",
+        "Accumulation",
+        "Clear To"
+      ],
+      "nativeEquivalent": [
+        "Echo"
+      ],
+      "nativeQuality": "approximate",
+      "legacy": true,
+      "nativeNote": "Legacy accumulation-buffer echo; Echo approximates. Obsolete and hidden from the AE menu."
+    },
+    {
+      "name": "CC Time Blend FX",
+      "category": "Time",
+      "parameters": [
+        "Clear",
+        "Instance",
+        "Transfer",
+        "Blend",
+        "Composite Over",
+        "Composite Under",
+        "Accumulation",
+        "Clear To"
+      ],
+      "nativeEquivalent": [
+        "Echo",
+        "Time Displacement"
+      ],
+      "nativeQuality": "approximate",
+      "legacy": true,
+      "nativeNote": "Legacy copy/paste accumulation buffer; Echo approximates. Obsolete and hidden from the AE menu."
+    },
+    {
+      "name": "CC Wide Time",
+      "category": "Time",
+      "parameters": [
+        "Forward Steps",
+        "Backward Steps",
+        "Native Motion Blur"
+      ],
+      "nativeEquivalent": [
+        "Echo"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Temporal blur from neighboring frames; Echo approximates."
+    },
+    {
+      "name": "CC Glass Wipe",
+      "category": "Transition",
+      "parameters": [
+        "Completion",
+        "Layer to Reveal",
+        "Gradient Layer",
+        "Softness",
+        "Displacement Amount"
+      ],
+      "nativeEquivalent": [
+        "Gradient Wipe",
+        "Displacement Map"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Glassy melt wipe; no native glass wipe, so Gradient Wipe plus Displacement Map approximates."
+    },
+    {
+      "name": "CC Grid Wipe",
+      "category": "Transition",
+      "parameters": [
+        "Completion",
+        "Center",
+        "Rotation",
+        "Border",
+        "Tiles",
+        "Shape",
+        "Reverse Transition"
+      ],
+      "nativeEquivalent": [
+        "Linear Wipe",
+        "Venetian Blinds"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Grid-tile wipe; no native grid wipe."
+    },
+    {
+      "name": "CC Image Wipe",
+      "category": "Transition",
+      "parameters": [
+        "Completion",
+        "Border Softness",
+        "Auto Softness",
+        "Gradient Layer",
+        "Property",
+        "Inverse Gradient"
+      ],
+      "nativeEquivalent": [
+        "Gradient Wipe"
+      ],
+      "nativeQuality": "close",
+      "nativeNote": "Gradient Wipe is the native image-driven wipe."
+    },
+    {
+      "name": "CC Jaws",
+      "category": "Transition",
+      "parameters": [
+        "Completion",
+        "Center",
+        "Direction",
+        "Height and Width",
+        "Shape",
+        "Spikes",
+        "Reverse Transition"
+      ],
+      "nativeEquivalent": [
+        "Linear Wipe",
+        "Venetian Blinds"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Jagged jaw wipe; no native equivalent."
+    },
+    {
+      "name": "CC Light Wipe",
+      "category": "Transition",
+      "parameters": [
+        "Completion",
+        "Center",
+        "Intensity",
+        "Shape",
+        "Direction",
+        "Color from Source",
+        "Color",
+        "Reverse Transition"
+      ],
+      "nativeEquivalent": [
+        "Gradient Wipe",
+        "Glow"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Light-edged wipe; Gradient Wipe plus Glow approximates."
+    },
+    {
+      "name": "CC Line Sweep",
+      "category": "Transition",
+      "parameters": [
+        "Completion",
+        "Direction",
+        "Thickness",
+        "Slant",
+        "Flip Direction"
+      ],
+      "nativeEquivalent": [
+        "Linear Wipe"
+      ],
+      "nativeQuality": "close",
+      "nativeNote": "Line sweep wipe; native Linear Wipe is the closest."
+    },
+    {
+      "name": "CC Radial Scale Wipe",
+      "category": "Transition",
+      "parameters": [
+        "Completion",
+        "Center",
+        "Reverse Transition"
+      ],
+      "nativeEquivalent": [
+        "Radial Wipe",
+        "Iris Wipe"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Radial scale wipe; Radial Wipe or Iris Wipe approximates."
+    },
+    {
+      "name": "CC Scale Wipe",
+      "category": "Transition",
+      "parameters": [
+        "Scale",
+        "Center",
+        "Direction"
+      ],
+      "nativeEquivalent": [
+        "Iris Wipe",
+        "Transform"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Scale/zoom wipe; Iris Wipe plus Transform approximates."
+    },
+    {
+      "name": "CC Twister",
+      "category": "Transition",
+      "parameters": [
+        "Completion",
+        "Backside",
+        "Shading",
+        "Center",
+        "Axis"
+      ],
+      "nativeEquivalent": [
+        "Twirl"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "3D twist transition; native Twirl approximates the distortion."
+    },
+    {
+      "name": "CC WarpoMatic",
+      "category": "Transition",
+      "parameters": [
+        "Completion",
+        "Layer to Reveal",
+        "Reactor",
+        "Smoothness",
+        "Warp Amount",
+        "Warp Direction",
+        "Joint",
+        "Opposing",
+        "Twisting",
+        "Blend Span"
+      ],
+      "nativeEquivalent": [
+        "Mesh Warp",
+        "Liquify"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Organic warp transition; Mesh Warp or Liquify approximates."
+    },
+    {
+      "name": "CC Overbrights",
+      "category": "Utility",
+      "parameters": [
+        "Channels",
+        "Clip Color"
+      ],
+      "nativeEquivalent": [
+        "HDR Highlight Compression",
+        "Levels"
+      ],
+      "nativeQuality": "approximate",
+      "nativeNote": "Visualizes overbright values in 32-bpc projects; HDR Highlight Compression or Levels can clamp them."
+    },
+    {
+      "name": "CC PS Classic",
+      "category": "Simulation",
+      "parameters": [
+        "Birth Rate",
+        "Longevity",
+        "Producer",
+        "Velocity",
+        "Gravity",
+        "Particle Type",
+        "Birth Size",
+        "Death Size",
+        "Max Opacity",
+        "Random Seed"
+      ],
+      "nativeEquivalent": [
+        "Particle Playground"
+      ],
+      "nativeQuality": "approximate",
+      "legacy": true,
+      "nativeNote": "Obsolete predecessor of CC Particle Systems II; Particle Playground is the native particle system."
+    },
+    {
+      "name": "CC PS LE Classic",
+      "category": "Simulation",
+      "parameters": [
+        "Birth Rate",
+        "Longevity",
+        "Producer",
+        "Velocity",
+        "Gravity",
+        "Particle Type",
+        "Birth Size",
+        "Death Size",
+        "Max Opacity",
+        "Random Seed"
+      ],
+      "nativeEquivalent": [
+        "Particle Playground"
+      ],
+      "nativeQuality": "approximate",
+      "legacy": true,
+      "nativeNote": "Obsolete light edition of CC PS Classic; use CC Particle Systems II. Particle Playground is the native equivalent."
+    }
+  ]
+}

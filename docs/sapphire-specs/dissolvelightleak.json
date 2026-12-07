@@ -1,0 +1,675 @@
+{
+  "name": "DissolveLightLeak",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolvelightleak/",
+  "params": [
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": ["Dissolve Off to Bg", "Dissolve On from Bg"],
+      "group": "Transition"
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": ["Yes", "No"],
+      "group": "Transition"
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "min": 0,
+      "max": 1,
+      "group": "Transition"
+    },
+    {
+      "name": "Slow In",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 to 1",
+      "min": 0,
+      "max": 1,
+      "group": "Transition"
+    },
+    {
+      "name": "Slow Out",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 to 1",
+      "min": 0,
+      "max": 1,
+      "group": "Transition"
+    },
+    {
+      "name": "Dissolve Speed",
+      "type": "float",
+      "default": 11,
+      "range": "1 or greater",
+      "min": 1,
+      "max": null,
+      "group": "Transition"
+    },
+    {
+      "name": "Transition Brightness",
+      "type": "float",
+      "default": 1.5,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Light Leak"
+    },
+    {
+      "name": "Transition Scale Mode",
+      "type": "popup",
+      "default": "Size Up",
+      "modes": ["No", "Size Up Down", "Size Up", "Size Down"],
+      "group": "Light Leak"
+    },
+    {
+      "name": "Elements Min Size",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Light Leak"
+    },
+    {
+      "name": "Elements Max Size",
+      "type": "float",
+      "default": 4.9,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Light Leak"
+    },
+    {
+      "name": "Scale Lights",
+      "type": "float",
+      "default": 1.1,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Light Leak"
+    },
+    {
+      "name": "Offset Darks",
+      "type": "float",
+      "default": 0,
+      "range": "-8 to 2",
+      "min": -8,
+      "max": 2,
+      "group": "Light Leak"
+    },
+    {
+      "name": "Color",
+      "type": "rgb",
+      "default": [1, 1, 1],
+      "group": "Light Leak"
+    },
+    {
+      "name": "Hue Shift",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "unit": "revolutions",
+      "group": "Light Leak"
+    },
+    {
+      "name": "Saturation",
+      "type": "float",
+      "default": 1,
+      "range": "-2 to 8",
+      "min": -2,
+      "max": 8,
+      "group": "Light Leak"
+    },
+    {
+      "name": "Gamma",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 or greater",
+      "min": 0.1,
+      "max": null,
+      "group": "Light Leak"
+    },
+    {
+      "name": "Speed",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Light Leak"
+    },
+    {
+      "name": "Shift",
+      "type": "point2",
+      "default": [0, 0],
+      "range": "any",
+      "group": "Light Leak"
+    },
+    {
+      "name": "Flicker Amp",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Light Leak"
+    },
+    {
+      "name": "Flicker Freq",
+      "type": "float",
+      "default": 4,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Light Leak"
+    },
+    {
+      "name": "Random Motion",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Light Leak"
+    },
+    {
+      "name": "Random Frequency",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Light Leak"
+    },
+    {
+      "name": "Seed",
+      "type": "integer",
+      "default": 1,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Light Leak"
+    },
+    {
+      "name": "Bg Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Output"
+    },
+    {
+      "name": "Combine",
+      "type": "popup",
+      "default": "Screen",
+      "modes": ["Screen", "Add", "Leaks Only"],
+      "group": "Output"
+    },
+    {
+      "name": "Affect Alpha",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Output"
+    },
+    {
+      "name": "Glow Brightness",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Glow"
+    },
+    {
+      "name": "Glow Width",
+      "type": "float",
+      "default": 0.4,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Glow"
+    },
+    {
+      "name": "Glow Threshold",
+      "type": "float",
+      "default": 0.8,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Glow"
+    },
+    {
+      "name": "Element1 Enable",
+      "type": "boolean",
+      "default": true,
+      "group": "Element 1"
+    },
+    {
+      "name": "Size1",
+      "type": "float",
+      "default": 2,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 1"
+    },
+    {
+      "name": "Rel Height1",
+      "type": "float",
+      "default": 2,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 1"
+    },
+    {
+      "name": "Brightness1",
+      "type": "float",
+      "default": 2.4,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 1"
+    },
+    {
+      "name": "Speed1",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 1"
+    },
+    {
+      "name": "Angle1",
+      "type": "float",
+      "default": -30,
+      "range": "any",
+      "unit": "degrees",
+      "group": "Element 1"
+    },
+    {
+      "name": "Center1",
+      "type": "point2",
+      "default": [0, -0.1],
+      "range": "any",
+      "group": "Element 1"
+    },
+    {
+      "name": "Outer Color1",
+      "type": "rgb",
+      "default": [1, 1, 1],
+      "group": "Element 1"
+    },
+    {
+      "name": "Mid Color1",
+      "type": "rgb",
+      "default": [0, 0.15, 1],
+      "group": "Element 1"
+    },
+    {
+      "name": "Center Color1",
+      "type": "rgb",
+      "default": [1, 0.1, 0],
+      "group": "Element 1"
+    },
+    {
+      "name": "Midpoint1",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "min": 0,
+      "max": 1,
+      "group": "Element 1"
+    },
+    {
+      "name": "Softness1",
+      "type": "float",
+      "default": 0.4,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 1"
+    },
+    {
+      "name": "Noise Amp1",
+      "type": "float",
+      "default": 2,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 1"
+    },
+    {
+      "name": "Noise Freq1",
+      "type": "float",
+      "default": 1.5,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 1"
+    },
+    {
+      "name": "Noise Freq Rel Y1",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 1"
+    },
+    {
+      "name": "Noise Detail1",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "min": 0,
+      "max": 1,
+      "group": "Element 1"
+    },
+    {
+      "name": "Noise Boil Speed1",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 1"
+    },
+    {
+      "name": "Element2 Enable",
+      "type": "boolean",
+      "default": true,
+      "group": "Element 2"
+    },
+    {
+      "name": "Size2",
+      "type": "float",
+      "default": 2,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 2"
+    },
+    {
+      "name": "Rel Height2",
+      "type": "float",
+      "default": 2,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 2"
+    },
+    {
+      "name": "Brightness2",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 2"
+    },
+    {
+      "name": "Speed2",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 2"
+    },
+    {
+      "name": "Angle2",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "unit": "degrees",
+      "group": "Element 2"
+    },
+    {
+      "name": "Center2",
+      "type": "point2",
+      "default": [0, 0],
+      "range": "any",
+      "group": "Element 2"
+    },
+    {
+      "name": "Outer Color2",
+      "type": "rgb",
+      "default": [0.25, 0.15, 0.1],
+      "group": "Element 2"
+    },
+    {
+      "name": "Mid Color2",
+      "type": "rgb",
+      "default": [0.7, 0.12, 0.22],
+      "group": "Element 2"
+    },
+    {
+      "name": "Center Color2",
+      "type": "rgb",
+      "default": [1, 1, 1],
+      "group": "Element 2"
+    },
+    {
+      "name": "Midpoint2",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "min": 0,
+      "max": 1,
+      "group": "Element 2"
+    },
+    {
+      "name": "Softness2",
+      "type": "float",
+      "default": 0.4,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 2"
+    },
+    {
+      "name": "Noise Amp2",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 2"
+    },
+    {
+      "name": "Noise Freq2",
+      "type": "float",
+      "default": 3,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 2"
+    },
+    {
+      "name": "Noise Freq Rel Y2",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 2"
+    },
+    {
+      "name": "Noise Detail2",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "min": 0,
+      "max": 1,
+      "group": "Element 2"
+    },
+    {
+      "name": "Noise Boil Speed2",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 2"
+    },
+    {
+      "name": "Element3 Enable",
+      "type": "boolean",
+      "default": false,
+      "group": "Element 3"
+    },
+    {
+      "name": "Size3",
+      "type": "float",
+      "default": 0.4,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 3"
+    },
+    {
+      "name": "Rel Height3",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 3"
+    },
+    {
+      "name": "Brightness3",
+      "type": "float",
+      "default": 1.6,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 3"
+    },
+    {
+      "name": "Speed3",
+      "type": "float",
+      "default": 4.4,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 3"
+    },
+    {
+      "name": "Angle3",
+      "type": "float",
+      "default": 173,
+      "range": "any",
+      "unit": "degrees",
+      "group": "Element 3"
+    },
+    {
+      "name": "Center3",
+      "type": "point2",
+      "default": [-0.1, -0.4],
+      "range": "any",
+      "group": "Element 3"
+    },
+    {
+      "name": "Outer Color3",
+      "type": "rgb",
+      "default": [1, 1, 1],
+      "group": "Element 3"
+    },
+    {
+      "name": "Mid Color3",
+      "type": "rgb",
+      "default": [1, 0, 0],
+      "group": "Element 3"
+    },
+    {
+      "name": "Center Color3",
+      "type": "rgb",
+      "default": [0.05, 0, 1],
+      "group": "Element 3"
+    },
+    {
+      "name": "Midpoint3",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "min": 0,
+      "max": 1,
+      "group": "Element 3"
+    },
+    {
+      "name": "Softness3",
+      "type": "float",
+      "default": 1.8,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 3"
+    },
+    {
+      "name": "Noise Amp3",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 3"
+    },
+    {
+      "name": "Noise Freq3",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 3"
+    },
+    {
+      "name": "Noise Freq Rel Y3",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 3"
+    },
+    {
+      "name": "Noise Detail3",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "min": 0,
+      "max": 1,
+      "group": "Element 3"
+    },
+    {
+      "name": "Noise Boil Speed3",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Element 3"
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "group": "Output"
+    }
+  ],
+  "algorithm": "A transition effect that overlays animated light leaks on a dissolve. The foreground/background mix is driven by Dissolve Percent (or time when Auto Trans is on), with Slow In/Slow Out applying an ease at the start/end and Dissolve Speed remapping the fraction so the mix completes quickly while the leak ramp still spans the full effect. Three procedural leak elements (enabled individually) are each a soft radial/elliptical blob built from a three-stop color gradient (Outer, Mid at Midpoint, Center) blurred by Softness, modulated by fractal noise (Noise Amp/Freq/Rel Y/Detail, boiling at Noise Boil Speed). Each element travels along a straight line at its own Angle through its Center, reaching the center at the clip midpoint, with Speed controlling travel distance; global Speed and Shift offset all motion. Element sizes animate according to Transition Scale Mode (No / Size Up Down / Size Up / Size Down) between Elements Min and Max Size. Global Brightness, Gamma, Color, Hue Shift, Saturation, Offset Darks and Scale Lights tune the leak, while Flicker Amp/Freq add random brightness variation and Random Motion/Frequency add jittered movement, seeded for repeatability. The leak is combined with the dissolved image by Screen, Add, or shown alone (Leaks Only); Bg Brightness scales the mix and Affect Alpha adds leak opacity to the alpha. Finally a thresholded glow (Glow Threshold, Width, Brightness) is applied to the whole result."
+}

@@ -477,7 +477,10 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
                 else -> catalog.listed(category).sortedWith(compareBy({ it.isAdded }, { it.name.lowercase() }))
             }
             val actions = if (app.absentmotion.platform.PlatformFeatures.ai && (searching || category == "ai")) AiAction.entries.filter { it.offered && (!audio || it == AiAction.Noise) && matchesSearch(query, stringResource(it.title)) } else emptyList()
-            val aeGroups = if (!searching && category == "ae") catalog.aeGroups() else emptyList()
+            val aeVendors = if (!searching && category == "ae") catalog.aeVendors() else emptyList()
+            var aeVendor by remember { mutableStateOf<String?>(null) }
+            val chosenVendor = aeVendor?.takeIf { key -> aeVendors.any { it.first == key } } ?: aeVendors.firstOrNull()?.first
+            val aeGroups = if (chosenVendor != null) catalog.aeGroups(chosenVendor) else emptyList()
             var aeGroup by remember { mutableStateOf<String?>(null) }
             val chosen = aeGroup?.takeIf { key -> aeGroups.any { it.first == key } } ?: aeGroups.firstOrNull()?.first
             val resultGrid = grids.getOrPut(if (searching) "search:$query" else creatorPage?.let { CreatorCategoryPrefix + it } ?: category.orEmpty()) { androidx.compose.foundation.lazy.grid.LazyGridState() }
@@ -502,6 +505,13 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
                     if (creators.isEmpty()) item(key = "added-empty", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) { AddedEffectsEmpty() }
                 }
                 items(actions, key = { "ai-${it.name}" }) { action -> AiTile(action, layer, ai) }
+                if (aeVendors.isNotEmpty()) {
+                    item(key = "ae-vendors", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) {
+                        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            for ((key, label) in aeVendors) DeskTab(label, chosenVendor == key) { aeVendor = key }
+                        }
+                    }
+                }
                 if (aeGroups.isNotEmpty()) {
                     item(key = "ae-tabs", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) {
                         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -509,7 +519,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
                         }
                     }
                 }
-                items(if (aeGroups.isEmpty()) results else results.filter { it.group == chosen }, key = { it.shortcut ?: it.id }) { effect ->
+                items(if (aeVendors.isEmpty()) results else results.filter { it.vendor == chosenVendor && it.group == chosen }, key = { it.shortcut ?: it.id }) { effect ->
                     EffectTile(catalog, effect, 100f, { if (effect in byPreset) detail = effect else pick(effect) }, { detail = effect }, effect.id in favourites,
                         target = "effect_choice".takeIf { deskLayout && searching && effect.key == "vignette" && effect !in byPreset })
                 }

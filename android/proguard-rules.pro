@@ -1,6 +1,5 @@
--dontobfuscate
--dontoptimize
--keepclasseswithmembers class * {
+-allowaccessmodification
+-keepclasseswithmembers class app.absentmotion.** {
     native <methods>;
 }
 -dontwarn androidx.window.extensions.**

@@ -1,0 +1,369 @@
+{
+  "name": "GradientRadial",
+  "url": "https://borisfx.com/documentation/sapphire/ae/gradientradial/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "group": "Mocha",
+      "default": 0,
+      "range": [0, null],
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "group": "Mocha",
+      "default": 0,
+      "range": [0, null],
+      "description": "Blurs the Mocha Mask by this amount before using, softening mask edges or quantization artifacts and smoothing out time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 1],
+      "description": "Controls the strength of the Mocha mask; lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "boolean",
+      "group": "Mocha",
+      "default": false,
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 2],
+      "description": "Scales the Mocha Mask; 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 2],
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 2],
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "vec2",
+      "group": "Mocha",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "group": "Mocha",
+      "default": 0,
+      "range": [-100, 100],
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "group": "Mocha",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "boolean",
+      "group": "Mocha",
+      "default": false,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "boolean",
+      "group": "Mocha",
+      "default": false,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "group": "Mocha",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied: Union uses the area covered by both, Intersect uses only their overlap, Mocha Only ignores the Input Mask."
+    },
+    {
+      "name": "Center",
+      "type": "vec2",
+      "group": "Gradient",
+      "default": [0, 0],
+      "range": "any",
+      "description": "The center location of the ellipse shape."
+    },
+    {
+      "name": "Inner Radius",
+      "type": "float",
+      "group": "Gradient",
+      "default": 0.14,
+      "range": [0, null],
+      "description": "Distance from the center that the gradient starts. Adjustable with the Inner Radius Widget."
+    },
+    {
+      "name": "Outer Radius",
+      "type": "float",
+      "group": "Gradient",
+      "default": 1,
+      "range": [0, null],
+      "description": "Distance from the center that the gradient ends. Adjustable with the Outer Radius Widget."
+    },
+    {
+      "name": "Rel Height",
+      "type": "float",
+      "group": "Gradient",
+      "default": 0.75,
+      "range": [0.1, null],
+      "description": "The relative vertical size of the ellipse shape; increase for a taller ellipse, decrease for a wider one."
+    },
+    {
+      "name": "Rel Width",
+      "type": "float",
+      "group": "Gradient",
+      "default": 1,
+      "range": [0.1, null],
+      "description": "The relative horizontal size of the ellipse shape; increase for a wider ellipse, decrease for a taller one."
+    },
+    {
+      "name": "Rotate",
+      "type": "float",
+      "group": "Gradient",
+      "default": 0,
+      "range": "any",
+      "description": "Rotation in degrees of the ellipse; has no visible effect when Rel Width and Rel Height are equal (a perfect circle). Adjustable with the Rotate Widget."
+    },
+    {
+      "name": "Pre Scale Lights",
+      "type": "float",
+      "group": "Gradient",
+      "default": 1,
+      "range": [0, null],
+      "description": "Scales the gradient/noise pattern by this value before applying the color parameters."
+    },
+    {
+      "name": "Pre Offset Darks",
+      "type": "float",
+      "group": "Gradient",
+      "default": 0,
+      "range": "any",
+      "description": "Offsets the darker regions of the gradient/noise pattern before applying the color parameters."
+    },
+    {
+      "name": "Inner Color",
+      "type": "color",
+      "group": "Color",
+      "default": [1, 1, 1],
+      "description": "The gradient color at the Inner Radius."
+    },
+    {
+      "name": "Mid Color1 Enable",
+      "type": "boolean",
+      "group": "Color",
+      "default": false,
+      "description": "Turns the Mid Color1 parameter on or off."
+    },
+    {
+      "name": "Mid Color1",
+      "type": "color",
+      "group": "Color",
+      "default": [0.7, 0.7, 0.7],
+      "description": "The darker mid color between Inner Color and Outer Color."
+    },
+    {
+      "name": "Mid Color2 Enable",
+      "type": "boolean",
+      "group": "Color",
+      "default": false,
+      "description": "Turns the Mid Color2 parameter on or off."
+    },
+    {
+      "name": "Mid Color2",
+      "type": "color",
+      "group": "Color",
+      "default": [0.5, 0.5, 0.5],
+      "description": "Mid color between Inner Color and Outer Color."
+    },
+    {
+      "name": "Mid Color3 Enable",
+      "type": "boolean",
+      "group": "Color",
+      "default": false,
+      "description": "Turns the Mid Color3 parameter on or off."
+    },
+    {
+      "name": "Mid Color3",
+      "type": "color",
+      "group": "Color",
+      "default": [0.2, 0.2, 0.2],
+      "description": "The lighter mid color between Inner Color and Outer Color."
+    },
+    {
+      "name": "Outer Color",
+      "type": "color",
+      "group": "Color",
+      "default": [0, 0, 0],
+      "description": "The gradient color at the Outer Radius."
+    },
+    {
+      "name": "Swap Colors",
+      "type": "boolean",
+      "group": "Color",
+      "default": false,
+      "description": "Reverses the direction of the gradient by swapping the Inner and Outer colors."
+    },
+    {
+      "name": "Scale Lights",
+      "type": "float",
+      "group": "Color",
+      "default": 1,
+      "range": [0, null],
+      "description": "Scales the result after the colors are applied to the image."
+    },
+    {
+      "name": "Offset Darks",
+      "type": "float",
+      "group": "Color",
+      "default": 0,
+      "range": [-8, 2],
+      "description": "Adds this gray value to the darker regions of the result; negative values increase contrast."
+    },
+    {
+      "name": "Hue Shift",
+      "type": "float",
+      "group": "Color",
+      "default": 0,
+      "range": "any",
+      "description": "Shifts the hue of the texture in revolutions from red to green to blue to red."
+    },
+    {
+      "name": "Saturation",
+      "type": "float",
+      "group": "Color",
+      "default": 1,
+      "range": [-2, 8],
+      "description": "Scales color saturation; increase for more intense colors, 0 for monochrome."
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "group": "Color",
+      "default": 1,
+      "range": [0, null],
+      "description": "Scales the brightness of the gradient image (both Inner Color and Outer Color)."
+    },
+    {
+      "name": "Add Noise",
+      "type": "float",
+      "group": "Color",
+      "default": 0,
+      "range": [0, null],
+      "description": "Adds this amount of noise to the gradient to create a grainy effect and eliminate banding from quantization; 1.0 enables effective debanding for 8-bit results."
+    },
+    {
+      "name": "Smooth Curve",
+      "type": "float",
+      "group": "Gradient",
+      "default": 0,
+      "range": [0, 1],
+      "description": "At 0 a linear interpolation is used across the screen between the start and end colors; higher values use a smoother S-shaped curve that reduces the visual perception of the gradient's start and end locations."
+    },
+    {
+      "name": "Bg Brightness",
+      "type": "float",
+      "group": "Background",
+      "default": 1,
+      "range": [0, null],
+      "description": "Scales the brightness of the background before combining it with the gradient."
+    },
+    {
+      "name": "Combine",
+      "type": "popup",
+      "group": "Background",
+      "default": "Grad Only",
+      "modes": ["Grad Only", "Mult", "Add", "Screen", "Difference", "Overlay"],
+      "description": "Determines how the gradient is combined with the background: Grad Only gives the gradient alone, Mult multiplies, Add adds, Screen screens, Difference takes the difference, and Overlay uses an overlay function."
+    },
+    {
+      "name": "Input Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines how opacity/transparency is handled; All Opaque renders slightly faster for fully opaque input, As Premult treats the image as already premultiplied."
+    },
+    {
+      "name": "Output Opacity",
+      "type": "popup",
+      "default": "Copy From Input",
+      "modes": ["All Opaque", "Copy From Input"],
+      "description": "Determines the opacity/transparency of the result: All Opaque makes it fully opaque, Copy From Input copies the current layer's opacity."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": [0, null],
+      "description": "Blurs the Matte input by this amount before using, for a smoother transition between matted and unmatted areas."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "boolean",
+      "default": false,
+      "description": "If on, inverts the Matte input so the effect is applied where the Matte is black instead of white."
+    },
+    {
+      "name": "Show Outer Radius",
+      "type": "boolean",
+      "default": true,
+      "description": "Turns the on-screen widget for adjusting the Outer Radius on or off (AE and Premiere only)."
+    },
+    {
+      "name": "Show Inner Radius",
+      "type": "boolean",
+      "default": true,
+      "description": "Turns the on-screen widget for adjusting the Inner Radius on or off (AE and Premiere only)."
+    },
+    {
+      "name": "Show Rotate",
+      "type": "boolean",
+      "default": true,
+      "description": "Turns the on-screen widget for adjusting the Rotate parameter on or off (AE and Premiere only)."
+    }
+  ],
+  "algorithm": "Builds a smooth radial color gradient inside an elliptical shape. For each pixel, the normalized elliptical distance from Center is computed using Rel Width, Rel Height and Rotate, then mapped against Inner Radius (where the gradient starts) and Outer Radius (where it ends). Color is interpolated from Inner Color through the optional Mid Color1, Mid Color2 and Mid Color3 stops to Outer Color; when Smooth Curve is 0 the ramp is linear, and increasing it bends the interpolation toward a smoother S-shaped curve so the start and end locations are less visually obvious. Swap Colors reverses the ramp by exchanging Inner and Outer colors, while Pre Scale Lights and Pre Offset Darks adjust the underlying field before coloring. After coloring, Scale Lights and Offset Darks remap luminance, Hue Shift rotates hue in revolutions, Saturation scales chroma, and Brightness scales overall intensity; Add Noise injects random noise to break up banding caused by 8-bit quantization. The gradient is then combined with the optional Background input (scaled by Bg Brightness) using Combine (Grad Only, Mult, Add, Screen, Difference, Overlay), and the final result is interpolated with the Source through the Mask input."
+}

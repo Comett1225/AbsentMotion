@@ -1,0 +1,233 @@
+{
+  "name": "Grain",
+  "url": "https://borisfx.com/documentation/sapphire/ae/grain/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "group": "Mocha",
+      "default": 0,
+      "range": [0, null],
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "group": "Mocha",
+      "default": 0,
+      "range": [0, null],
+      "description": "Blurs the Mocha Mask by this amount before using, softening mask edges or quantization artifacts and smoothing out time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 1],
+      "description": "Controls the strength of the Mocha mask; lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "boolean",
+      "group": "Mocha",
+      "default": false,
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 2],
+      "description": "Scales the Mocha Mask; 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 2],
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 2],
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "vec2",
+      "group": "Mocha",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "group": "Mocha",
+      "default": 0,
+      "range": [-100, 100],
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "group": "Mocha",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "boolean",
+      "group": "Mocha",
+      "default": false,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "boolean",
+      "group": "Mocha",
+      "default": false,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "group": "Mocha",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied: Union uses the area covered by both, Intersect uses only their overlap, Mocha Only ignores the Input Mask."
+    },
+    {
+      "name": "Color Scale",
+      "type": "color",
+      "group": "Color Grain",
+      "default": [1, 1, 1],
+      "description": "Scales the color of the grain by this value; the grain includes both positive and negative values of this color."
+    },
+    {
+      "name": "Color Amplitude",
+      "type": "float",
+      "group": "Color Grain",
+      "default": 0.1,
+      "range": [0, null],
+      "description": "The amplitude of color grain to include."
+    },
+    {
+      "name": "Color Frequency",
+      "type": "float",
+      "group": "Color Grain",
+      "default": 100,
+      "range": [0.1, null],
+      "description": "The frequency of the color grain; increase for finer color grain, decrease for coarser color grain."
+    },
+    {
+      "name": "Red Freq",
+      "type": "float",
+      "group": "Color Grain",
+      "default": 1,
+      "range": [0.01, null],
+      "description": "The relative frequency of the red channel grain."
+    },
+    {
+      "name": "Green Freq",
+      "type": "float",
+      "group": "Color Grain",
+      "default": 1,
+      "range": [0.01, null],
+      "description": "The relative frequency of the green channel grain."
+    },
+    {
+      "name": "Blue Freq",
+      "type": "float",
+      "group": "Color Grain",
+      "default": 1,
+      "range": [0.01, null],
+      "description": "The relative frequency of the blue channel grain."
+    },
+    {
+      "name": "Color Octaves",
+      "type": "integer",
+      "group": "Color Grain",
+      "default": 1,
+      "range": [1, 10],
+      "description": "The number of octaves of color grain to include; each octave is twice the frequency and half the amplitude of the previous."
+    },
+    {
+      "name": "Bw Amplitude",
+      "type": "float",
+      "group": "Bw Grain",
+      "default": 0,
+      "range": [0, null],
+      "description": "The amplitude of black and white grain to include."
+    },
+    {
+      "name": "Bw Frequency",
+      "type": "float",
+      "group": "Bw Grain",
+      "default": 100,
+      "range": [0.1, null],
+      "description": "The frequency of the black and white grain; increase for finer grain, decrease for coarser grain."
+    },
+    {
+      "name": "Bw Octaves",
+      "type": "integer",
+      "group": "Bw Grain",
+      "default": 1,
+      "range": [1, 10],
+      "description": "The number of octaves of black and white grain to include; each octave is twice the frequency and half the amplitude of the previous."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "group": "Randomize",
+      "default": 0.123,
+      "range": [0, null],
+      "description": "Initializes the random number generator; the actual value is not significant, but different seeds give different results and the same value gives a repeatable result."
+    },
+    {
+      "name": "Jitter Frames",
+      "type": "integer",
+      "group": "Randomize",
+      "default": 1,
+      "range": [0, null],
+      "description": "0 keeps the noise texture the same for every frame; 1 uses a new noise texture each frame; 2 uses a new texture every other frame, and so on."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": [0, null],
+      "description": "Blurs the Matte input by this amount before using, for a smoother transition between matted and unmatted areas."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "boolean",
+      "default": false,
+      "description": "If on, inverts the Matte input so the effect is applied where the Matte is black instead of white."
+    }
+  ],
+  "algorithm": "Adds synthetic film grain to the Source, combining a color grain layer and an optional monochrome (black and white) grain layer. The color grain is fractal noise generated at Color Frequency with Color Octaves octaves, each octave doubling the frequency and halving the amplitude; Red Freq, Green Freq and Blue Freq independently scale the noise frequency per channel so the three channels can have differently sized grain. Color Scale tints that noise, and Color Amplitude sets its strength; the grain is added as both positive and negative excursions of the tint color around the original pixel values. A separate monochrome layer is generated at Bw Frequency with Bw Octaves and scaled by Bw Amplitude (0 disables it). Seed initializes the random number generator so results are repeatable, and Jitter Frames controls the temporal behavior: 0 freezes the pattern for all frames, 1 generates new grain every frame, and N changes the texture every N frames. The combined grain is added to the source, then the result is interpolated with the Source through the Mask input."
+}

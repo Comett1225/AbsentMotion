@@ -73,8 +73,11 @@ data class EffectCatalog(
         (EffectCategories.take(Categories.size) + (if (definitions.any(::isNew)) listOf("new" to "New") else emptyList()) + EffectCategories.drop(Categories.size))
             .map { (k, v) -> k to (categoryNames[k] ?: v) }
 
-    fun aeGroups(): List<Pair<String, String>> = AeGroups.filterKeys { key -> definitions.any { it.category == "ae" && it.group == key } }
-        .map { (key, name) -> key to (categoryNames[key] ?: name) }
+    fun aeVendors(): List<Pair<String, String>> = AeVendors.map { (key, name) -> key to (categoryNames[key] ?: name) }
+
+    fun aeGroups(vendor: String? = null): List<Pair<String, String>> = AeGroups.filterKeys { key ->
+        definitions.any { it.category == "ae" && it.group == key && (vendor == null || it.vendor == vendor) }
+    }.map { (key, name) -> key to (categoryNames[key] ?: name) }
 
     internal fun withAdded(store: AddedEffectStore): EffectCatalog {
         val pictures = mutableMapOf<String, java.io.File>()
@@ -116,6 +119,8 @@ data class EffectCatalog(
             "opacity" to "Opacity/Visibility", "text" to "Text", "other" to "Other")
 
         val AeGroups = linkedMapOf("aecolor" to "Color Correction", "aetone" to "Color & Tone", "aeshake" to "Shakes", "aeblur" to "Blur & Glow", "aeglow" to "Glow & Lighting", "aedistort" to "Distort & Warp", "aetime" to "Time & Motion", "aestylize" to "Stylize", "aenoise" to "Generate & Noise", "aekey" to "Keying")
+
+        val AeVendors = linkedMapOf("sapphire" to "Sapphire", "aftereffects" to "After Effects", "cycore" to "CyCoreFX HD")
 
         fun read(context: Context): EffectCatalog {
             val tag = currentLanguage(context).tag

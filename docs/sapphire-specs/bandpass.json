@@ -1,0 +1,186 @@
+{
+  "name": "BandPass",
+  "url": "https://borisfx.com/documentation/sapphire/ae/bandpass/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "button",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "slider",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using, softening edges or quantization artifacts and smoothing time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Inverts the black and white of the Mocha Mask before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask; 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "slider",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Fast adjusts quickly; High gives a better looking mask shape."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": false,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied."
+    },
+    {
+      "name": "Blur Amount1",
+      "type": "slider",
+      "default": 0.112,
+      "range": "0 or greater",
+      "description": "The width for the first blur; sets the low frequency cutoff. Adjustable via the Blur Amount1 widget."
+    },
+    {
+      "name": "Blur Amount2",
+      "type": "slider",
+      "default": 0.224,
+      "range": "0 or greater",
+      "description": "The width for the second blur; sets the high frequency cutoff. Adjustable via the Blur Amount2 widget."
+    },
+    {
+      "name": "Blur Rel",
+      "type": "point",
+      "default": [1, 1],
+      "range": "0 or greater",
+      "description": "Relative horizontal and vertical blur widths; set X to 0 for a vertical-only blur, or Y to 0 for a horizontal-only blur."
+    },
+    {
+      "name": "Brightness",
+      "type": "slider",
+      "default": 3,
+      "range": "any",
+      "description": "Scales the brightness of the result."
+    },
+    {
+      "name": "Saturation",
+      "type": "slider",
+      "default": 1,
+      "range": "any",
+      "description": "Scales the color saturation; 0 gives monochrome."
+    },
+    {
+      "name": "Offset Darks",
+      "type": "slider",
+      "default": 0.5,
+      "range": "any",
+      "description": "Adds this gray value to the darker regions; negative values increase contrast."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "slider",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input by this amount before using; has no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": false,
+      "description": "Inverts the Matte input so the effect is applied to black instead of white areas."
+    },
+    {
+      "name": "Show Blur Amount1",
+      "type": "checkbox",
+      "default": true,
+      "description": "Turns the on-screen widget for Blur Amount1 on or off (AE and Premiere only)."
+    },
+    {
+      "name": "Show Blur Amount2",
+      "type": "checkbox",
+      "default": true,
+      "description": "Turns the on-screen widget for Blur Amount2 on or off (AE and Premiere only)."
+    }
+  ],
+  "algorithm": "Applies two gaussian blurs of different widths to the source (Blur Amount1 sets the low frequency cutoff, Blur Amount2 the high frequency cutoff) and uses their difference, scaled by Brightness and offset by Offset Darks, so frequencies above and below the cutoffs are attenuated. The result is a gray, X-ray-like band-pass image emphasizing mid-range detail; Saturation scales chroma and Brightness/Offset Darks normalize the contrast."
+}

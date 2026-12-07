@@ -1,0 +1,205 @@
+{
+  "name": "WarpPuff",
+  "url": "https://borisfx.com/documentation/sapphire/ae/warppuff/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "group": "Mocha",
+      "default": 0,
+      "range": [0, null],
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "group": "Mocha",
+      "default": 0,
+      "range": [0, null],
+      "description": "Blurs the Mocha Mask by this amount before using. This can be used to soften the edges or quantization artifacts of the mask, and smooth out the time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 1],
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "boolean",
+      "group": "Mocha",
+      "default": false,
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 2],
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 2],
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "group": "Mocha",
+      "default": 1,
+      "range": [0, 2],
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "vec2",
+      "group": "Mocha",
+      "default": [0, 0],
+      "range": null,
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "group": "Mocha",
+      "default": 0,
+      "range": [-100, 100],
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "group": "Mocha",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in default Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "boolean",
+      "group": "Mocha",
+      "default": false,
+      "description": "Ignore the Mocha Mask and apply the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "boolean",
+      "group": "Mocha",
+      "default": false,
+      "description": "Bypass the effect and show the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "group": "Mocha",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied to the effect."
+    },
+    {
+      "name": "Direction",
+      "type": "popup",
+      "group": "Warp",
+      "default": "Puff",
+      "modes": ["Puff", "Shrivel"],
+      "description": "Determines which type of areas of the source clip are puffed. Puff expands brighter areas and shrinks darker ones; Shrivel shrinks brighter areas and expands darker ones."
+    },
+    {
+      "name": "Amount",
+      "type": "float",
+      "group": "Warp",
+      "default": 0.5,
+      "range": null,
+      "description": "Scales the amount of distortion. This can also be negative to turn puffs into shrivels and vice versa."
+    },
+    {
+      "name": "Smoothness",
+      "type": "float",
+      "group": "Warp",
+      "default": 0.4,
+      "range": [0, null],
+      "description": "Blurs the source clip by this amount before determining the warp directions and amounts."
+    },
+    {
+      "name": "Rotate Warp Dir",
+      "type": "float",
+      "group": "Warp",
+      "default": 0,
+      "range": null,
+      "description": "Rotates the direction of the warping, in degrees. This can cause areas of similar brightness to be twisted instead of just expanded or shrunk."
+    },
+    {
+      "name": "Wrap",
+      "type": "vec2choice",
+      "group": "Warp",
+      "default": ["Reflect", "Reflect"],
+      "modes": ["No", "Tile", "Reflect"],
+      "description": "Determines the method for accessing outside the borders of the source image. No gives black beyond the borders; Tile repeats a copy of the image; Reflect repeats a mirrored copy, which often makes edges less visible."
+    },
+    {
+      "name": "Filter",
+      "type": "boolean",
+      "group": "Warp",
+      "default": true,
+      "description": "If enabled, the image is adaptively filtered when it is resampled. This gives a better quality result when parts of the image are warped smaller."
+    },
+    {
+      "name": "Blur Matte",
+      "type": "float",
+      "default": 0,
+      "range": [0, null],
+      "description": "Blurs the Matte input by this amount before using. This can provide a smoother transition between the matted and unmatted areas. It has no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Invert Matte",
+      "type": "boolean",
+      "default": false,
+      "description": "If on, inverts the Matte input so the effect is applied to areas where the Matte is black instead of white. This has no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Matte Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Matte input channels are used to make a monochrome matte. Luma uses the luminance of the RGB channels; Alpha uses only the Alpha channel."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency: All Opaque renders slightly faster for fully opaque input, Normal processes opacity normally, As Premult processes as if the image is already premultiplied (faster but sometimes less correct)."
+    },
+    {
+      "name": "Crop Input Parameters",
+      "type": "group",
+      "default": 0,
+      "range": [0, null],
+      "description": "Selects a rectangular subsection of the input image to be processed. With Wrap set to No the exposed borders are transparent; with Tile or Reflect the source is wrapped on the cropped borders to fill the frame.",
+      "children": [
+        {"name": "Crop Top", "type": "float", "default": 0, "range": [0, null]},
+        {"name": "Crop Bottom", "type": "float", "default": 0, "range": [0, null]},
+        {"name": "Crop Left", "type": "float", "default": 0, "range": [0, null]},
+        {"name": "Crop Right", "type": "float", "default": 0, "range": [0, null]}
+      ]
+    }
+  ],
+  "algorithm": "Warps the source clip based on its own image content, similar to applying a Distort effect using the image as the lens. The source is first blurred by Smoothness, then a warp field is derived from the local brightness gradient: by default (Direction Puff) brighter areas expand outward and darker areas contract inward, while Shrivel reverses this so brighter areas shrink and darker areas expand. Amount scales the distortion (negative values swap puff and shrivel), and Rotate Warp Dir rotates the displacement vectors, twisting regions of similar brightness instead of only expanding or shrinking them. The displaced coordinates are resampled from Source using Wrap for out-of-bounds access and adaptive Filter when minifying. The optional Matte input (Luma or Alpha, optionally blurred or inverted) scales the warp amplitude continuously rather than cross-fading between warped and original images, giving smoother results at matte edges, and the result is composited according to the Opacity handling mode."
+}

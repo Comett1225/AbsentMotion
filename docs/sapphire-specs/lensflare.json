@@ -1,0 +1,477 @@
+{
+  "name": "LensFlare",
+  "url": "https://borisfx.com/documentation/sapphire/ae/lensflare/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "push-button"
+    },
+    {
+      "name": "Save Preset",
+      "type": "push-button"
+    },
+    {
+      "name": "Mode",
+      "type": "popup",
+      "default": "2D",
+      "modes": ["2D", "3D"]
+    },
+    {
+      "name": "Lens",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100"
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"]
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"]
+    },
+    {
+      "name": "Scale Widths",
+      "type": "float",
+      "default": 1.15,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Rel Heights",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Rays Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Hotspot",
+      "type": "point",
+      "default": [-0.444, 0.176],
+      "range": "any"
+    },
+    {
+      "name": "Hotspot Uses Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Smooth Hotspot Track",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Hotspots",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Pivot",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Pivot Uses Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Smooth Pivot Track",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Color",
+      "type": "color",
+      "default": [1, 1, 1]
+    },
+    {
+      "name": "Gamma",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 or greater"
+    },
+    {
+      "name": "Saturation",
+      "type": "float",
+      "default": 1,
+      "range": "-2 to 8"
+    },
+    {
+      "name": "Hue Shift",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Hotspot Bright",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Hotspot Color",
+      "type": "color",
+      "default": [1, 1, 1]
+    },
+    {
+      "name": "Rays Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Rays Num Scale",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Rays Length",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Rays Thickness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Other Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Other Color",
+      "type": "color",
+      "default": [1, 1, 1]
+    },
+    {
+      "name": "Other Width",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Atmosphere Amp",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Atmosphere Freq",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 to 20"
+    },
+    {
+      "name": "Atmosphere Detail",
+      "type": "float",
+      "default": 0.6,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Atmosphere Seed",
+      "type": "float",
+      "default": 0.123,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Atmosphere Speed",
+      "type": "float",
+      "default": 1,
+      "range": "any"
+    },
+    {
+      "name": "Flicker Amp",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Flicker Speed",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Flicker Randomness",
+      "type": "float",
+      "default": 0.6,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Blur Flare",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Bg Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Combine",
+      "type": "popup",
+      "default": "Screen",
+      "modes": ["Screen", "Add", "Flare Only"]
+    },
+    {
+      "name": "Tint Bg Whites",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Affect Alpha",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Edge Width",
+      "type": "float",
+      "default": 0.3,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Edge Falloff",
+      "type": "float",
+      "default": 2,
+      "range": "0.01 or greater"
+    },
+    {
+      "name": "Shift Out",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "One Way",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Edge Scale Brightness",
+      "type": "float",
+      "default": 1.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Edge Scale Widths",
+      "type": "float",
+      "default": 1.2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Show Edge Zones",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Center Radius",
+      "type": "float",
+      "default": 0.3,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Center Falloff",
+      "type": "float",
+      "default": 1,
+      "range": "0.01 or greater"
+    },
+    {
+      "name": "Center Scale Brightness",
+      "type": "float",
+      "default": 1.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Center Scale Widths",
+      "type": "float",
+      "default": 1.2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Show Center Zone",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Occlusion Softness",
+      "type": "float",
+      "default": 0.0224,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Occlusion From",
+      "type": "popup",
+      "default": "Alpha",
+      "modes": ["None", "Luma", "Alpha"]
+    },
+    {
+      "name": "Invert Occlusion",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Use Color",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Diffraction Glow",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Glow Width",
+      "type": "float",
+      "default": 0.4,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Glow Color",
+      "type": "color",
+      "default": [1, 1, 1]
+    },
+    {
+      "name": "Glow Radius",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Occlusion Scale Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Occlusion Scale Widths",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Occlusion Layers",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Performance",
+      "type": "popup",
+      "default": "full flare",
+      "modes": ["full flare", "priority only"]
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"]
+    },
+    {
+      "name": "Show Scale Widths",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Show Hotspot",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Show Pivot",
+      "type": "checkbox",
+      "default": "on"
+    }
+  ],
+  "algorithm": "Procedurally renders a lens flare (selected by the Lens index, editable in the Flare Designer) and composites it over the Background. The flare's elements are laid out along the line joining the Hotspot (the brightest point, tracked manually, from a Mocha track, or from an AE light in 3D mode) and the Pivot, scaled by Scale Widths and Rel Heights; ray elements are rotated by Rays Rotate and controlled by Rays Num Scale/Length/Thickness. Element brightness/color are modulated by Brightness, Color, Gamma, Saturation and Hue Shift, with separate Hotspot, Rays and Other (non-hotspot) gain controls. Atmosphere adds evolving fractal noise (amount, spatial frequency, detail, seed, speed) to selected elements, and Flicker applies random temporal brightness variation. Edge and Center trigger zones ramp brightness and width up or down as the hotspot approaches the frame edge or the pivot. The Occlusion input (Luma or Alpha, invertible, optionally colorizing the flare) darkens the flare where the hotspot is hidden, with adjustable softness that also nudges the hotspot toward unoccluded areas, optional Diffraction Glow around occluder edges, and occlusion-driven brightness/width triggers. The finished flare is optionally blurred, then combined with the Background at Bg Brightness using Screen, Add, or Flare Only, optionally tinting white backgrounds and adding flare opacity to the alpha channel."
+}

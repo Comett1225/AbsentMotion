@@ -1,0 +1,210 @@
+{
+  "name": "BlurChroma",
+  "url": "https://borisfx.com/documentation/sapphire/ae/blurchroma/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "push-button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "push-button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using; softens mask edges or quantization artifacts and smooths time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": false,
+      "range": null,
+      "description": "Inverts the black and white of the Mocha Mask before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "X & Y point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup menu",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": false,
+      "range": null,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": false,
+      "range": null,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup menu",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied."
+    },
+    {
+      "name": "Blur Chroma",
+      "type": "float",
+      "default": 0.4,
+      "range": "0 or greater",
+      "description": "The amount to blur the chrominance. Adjustable with the Blur Chroma Widget."
+    },
+    {
+      "name": "Blur Luminance",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "The amount to blur the luminance. Adjustable with the Blur Luminance Widget."
+    },
+    {
+      "name": "Blur Rel",
+      "type": "X & Y point",
+      "default": [1, 1],
+      "range": "0 or greater",
+      "description": "Relative horizontal and vertical blur widths. Blur Rel X = 0 gives a vertical-only blur; Blur Rel Y = 0 gives a horizontal-only blur. Adjustable with the Blur Chroma Widget."
+    },
+    {
+      "name": "Scale Chroma",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the chrominance. Increase for more intense colors, decrease for muted colors."
+    },
+    {
+      "name": "Scale Luminance",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the result."
+    },
+    {
+      "name": "Offset Result",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Adds this gray value to the result (subtracts if negative). 0 has no effect, .5 is middle gray, 1 is white."
+    },
+    {
+      "name": "Mix With Source",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Interpolates between the blurred result (0) and the original source (1). A value of 0.1 can give a nice misty effect."
+    },
+    {
+      "name": "Filter",
+      "type": "popup menu",
+      "default": "Gauss",
+      "modes": ["Box", "Triangle", "Gauss"],
+      "description": "The type of convolution filter to blur with: Box (rectangular), Triangle (pyramid, smoother), Gauss (smoothest)."
+    },
+    {
+      "name": "Subpixel",
+      "type": "checkbox",
+      "default": true,
+      "range": null,
+      "description": "Enables blurring by subpixel amounts; use for smoother animation of the Blur Chroma or Blur Luminance parameters."
+    },
+    {
+      "name": "Invert Matte",
+      "type": "checkbox",
+      "default": false,
+      "range": null,
+      "description": "Inverts the Matte input so the effect is applied where the Matte is black instead of white. No effect unless a Matte input is provided."
+    },
+    {
+      "name": "Matte Use",
+      "type": "popup menu",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Matte input channels are used to make a monochrome matte: Luma uses RGB luminance, Alpha uses only the alpha channel."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup menu",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Method for dealing with opacity/transparency."
+    },
+    {
+      "name": "Show Blur Chroma",
+      "type": "checkbox",
+      "default": true,
+      "range": null,
+      "description": "Turns the on-screen widget for the Blur Chroma parameter on or off (AE and Premiere only)."
+    },
+    {
+      "name": "Show Blur Luminance",
+      "type": "checkbox",
+      "default": true,
+      "range": null,
+      "description": "Turns the on-screen widget for the Blur Luminance parameter on or off (AE and Premiere only)."
+    }
+  ],
+  "algorithm": "Separates the source into luminance and chrominance components, blurs the chrominance and/or luminance independently with a separable convolution filter (Box, Triangle or Gauss), optionally scales luma and chroma to enhance or remove either, then recombines the components. A matte input limits the blur to the bright regions of the matte, and Mix With Source interpolates between the blurred result and the original."
+}

@@ -1,0 +1,41 @@
+{
+  "name": "FlickerMatchMatte",
+  "url": "https://borisfx.com/documentation/sapphire/ae/flickermatchmatte/",
+  "params": [
+    {
+      "name": "Match Level",
+      "type": "float",
+      "default": 0.5,
+      "min": 0.01,
+      "range": "0.01 or greater",
+      "description": "The average Match brightness in the Matte for which the Source input is unchanged."
+    },
+    {
+      "name": "Set Match Level",
+      "type": "button",
+      "default": null,
+      "description": "Momentary button. Sets Match Level to the average Match clip brightness within the Matte at the current frame, making the output equal the Source at that frame. Retains no value and turns back off immediately."
+    },
+    {
+      "name": "Matte Use",
+      "type": "popup",
+      "default": "Alpha",
+      "modes": ["Luma", "Alpha"],
+      "description": "How the Matte input channels form the monochrome matte: Luma uses the luminance of RGB; Alpha uses only the alpha channel."
+    },
+    {
+      "name": "Invert Matte",
+      "type": "checkbox",
+      "default": false,
+      "description": "Inverts the Matte input so the effect applies where the matte is black instead of white. No effect unless a Matte input is provided."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Method for dealing with opacity/transparency. All Opaque renders slightly faster for fully opaque input; As Premult processes as if the image is already premultiplied and outputs premultiplied results."
+    }
+  ],
+  "algorithm": "Flicker matching restricted by a matte. Compute the average luminance of the Match clip over the matte region (Matte input; if absent, the Match alpha; Luma or Alpha per Matte Use, optionally inverted). Divide the reference Match Level by that average to get a scalar gain, and multiply the Source RGB by it. At the frame where Set Match Level was pressed the gain is 1 and the Source is unchanged; other frames are brightened or darkened to follow the Match clip's flicker. Alpha is handled per the Opacity mode. In the Sapphire Time effects submenu."
+}

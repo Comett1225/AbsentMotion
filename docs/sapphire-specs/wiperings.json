@@ -1,0 +1,234 @@
+{
+  "name": "WipeRings",
+  "url": "https://borisfx.com/documentation/sapphire/ae/wiperings/",
+  "params": [
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Wipe Off to Bg",
+      "modes": [
+        "Wipe Off to Bg",
+        "Wipe On from Bg"
+      ],
+      "description": "Selects the direction of the transition: Wipe Off to Bg transitions from the current layer to the Background, Wipe On from Bg transitions from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup YES-NO",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If off, the transition is performed manually by animating Wipe Percent."
+    },
+    {
+      "name": "Wipe Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Transition ratio between the From and To inputs, normally animated from 0 to 100 to perform a complete transition. Auto Trans must be disabled for this parameter to be used. The curve controlling it can be adjusted for more detailed control over the timing of the wipe."
+    },
+    {
+      "name": "Edge Softness",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "The width of the transition edges. Larger values cause softer, less visible edges in the wipe pattern."
+    },
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 4,
+      "range": "0.1 or greater",
+      "description": "The frequency of the rings pattern. Increase for more and smaller elements, or decrease for fewer and larger."
+    },
+    {
+      "name": "Rel Width",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 or greater",
+      "description": "The relative horizontal size of the rings. Increase for wider rings, decrease for taller ones."
+    },
+    {
+      "name": "Shift Stripes",
+      "type": "float",
+      "default": 0,
+      "range": "-5 to 5",
+      "description": "Translation of the stripe pattern."
+    },
+    {
+      "name": "Center",
+      "type": "vec2",
+      "default": [
+        0,
+        0
+      ],
+      "range": "any",
+      "description": "The center location of the ring pattern."
+    },
+    {
+      "name": "Bulge",
+      "type": "float",
+      "default": 0,
+      "range": "-1 to 1",
+      "description": "Increase to make the inner rings thicker than the outer rings, or set negative to make the outer rings thicker."
+    },
+    {
+      "name": "Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The rotation angle of the ring pattern in degrees. No rotation is noticeable when Rel Width is 1."
+    },
+    {
+      "name": "Grad Add",
+      "type": "float",
+      "default": 0,
+      "range": "-10 to 10",
+      "description": "If positive, a gradient is added to the timing of the transition pattern so it moves across the screen during the wipe. Can be adjusted with the Wipe Widget if enabled, but the value must be positive to make the widget visible."
+    },
+    {
+      "name": "Grad Angle",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The direction of the wipe gradient in degrees. Has no effect unless Grad Add is positive. The Wipe Widget also allows adjusting this parameter."
+    },
+    {
+      "name": "Radial Grad",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "If non-zero, a radial gradient is added to the timing of the rings pattern so it moves outwards from the center during the wipe. If negative, it moves inwards towards the center."
+    },
+    {
+      "name": "Border Width",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "If positive, a colored border is drawn at the wipe transition edges using the border color, opacity, softness, and shift parameters below."
+    },
+    {
+      "name": "Border Color",
+      "type": "color",
+      "default": [
+        0.75,
+        0,
+        0
+      ],
+      "description": "The color of the border. Has no effect unless Border Width is positive."
+    },
+    {
+      "name": "Border Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "The opacity of the border. Decrease to make the border transparent and allow the image under it to show through. Has no effect unless Border Width is positive."
+    },
+    {
+      "name": "Border Softness",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "The softness of the border edges. Has no effect unless Border Width is positive."
+    },
+    {
+      "name": "Border Shift",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Shifts the border ahead of or behind the transition edge. Has no effect unless Border Width is positive."
+    },
+    {
+      "name": "Border Glow",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Adds a glow along the border of the wipe. The value determines the brightness of the glow."
+    },
+    {
+      "name": "Glow Width",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 or greater",
+      "description": "The width of the glowing border."
+    },
+    {
+      "name": "Width Red",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the red glow width. If the red, green, and blue widths are all equal the glow matches Glow Color; otherwise it has a fringe of varying color."
+    },
+    {
+      "name": "Width Green",
+      "type": "float",
+      "default": 1.2,
+      "range": "0 or greater",
+      "description": "Scales the green glow width."
+    },
+    {
+      "name": "Width Blue",
+      "type": "float",
+      "default": 1.4,
+      "range": "0 or greater",
+      "description": "Scales the blue glow width."
+    },
+    {
+      "name": "Glow Color",
+      "type": "color",
+      "default": [
+        1,
+        1,
+        1
+      ],
+      "description": "The color of the glowing border."
+    },
+    {
+      "name": "Noise Amp",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "The amount of noise to add to the glowing border."
+    },
+    {
+      "name": "Noise Freq",
+      "type": "float",
+      "default": 16,
+      "range": "0.1 to 20",
+      "description": "The spatial frequency of the noise."
+    },
+    {
+      "name": "Noise Speed",
+      "type": "float",
+      "default": 2,
+      "range": "any",
+      "description": "The speed with which the noise changes or boils over time."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Determines the method used for dealing with opacity/transparency: All Opaque renders slightly faster when the input is fully opaque; Normal processes opacity normally; As Premult processes as if the image is already premultiplied (faster, but results are also premultiplied and sometimes less correct)."
+    },
+    {
+      "name": "Show Wipe",
+      "type": "checkbox",
+      "default": "on",
+      "description": "Turns on or off the screen user interface widget for adjusting the Grad Add, Grad Angle, and Wipe Percent parameters. The value of Grad Add must first be positive for this widget to be visible. This parameter only appears on AE and Premiere, where on-screen widgets are supported."
+    },
+    {
+      "name": "Show Glow Width",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Turns on or off the screen user interface for adjusting the Glow Width parameter. This parameter only appears on AE and Premiere, where on-screen widgets are supported."
+    }
+  ],
+  "algorithm": "A wipe transition driven by a concentric ring pattern. A radial distance field is computed from Center, scaled horizontally by Rel Width, rotated by Rotate, and offset in phase by Shift Stripes; taking the sine/fractal of that field at Frequency produces the rings, and Bulge biases ring thickness so positive values thicken inner rings and negative values thicken outer rings. Wipe Percent is compared against the ring field, assigning pixels progressively to the From or To clip, with Edge Softness widening the transition band. Grad Add adds a linear gradient to the wipe timing so the reveal sweeps across the screen in the Grad Angle direction, and Radial Grad adds a radial timing gradient that expands the wipe outward from the center (or inward when negative); both make the transition progress unevenly in space and time. Optionally a border of Border Width is drawn along the transition edge, colored by Border Color, blended at Border Opacity, softened by Border Softness and offset by Border Shift. Border Glow adds a glow whose brightness, width and per-channel fringe are controlled by Glow Width, Width Red/Green/Blue and Glow Color, with animated procedural noise from Noise Amp, Noise Freq and Noise Speed. The two clips are combined according to the Opacity mode."
+}

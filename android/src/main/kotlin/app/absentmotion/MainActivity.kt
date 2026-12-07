@@ -150,7 +150,15 @@ class MainActivity : ComponentActivity() {
     internal lateinit var store: ProjectStore
     internal lateinit var settings: AppSettings
     private lateinit var templates: TemplateStore
-    internal val engine by lazy { EngineThread(background = Am.PreviewBg.toArgb(), context = applicationContext) { settings.openGl } }
+    private val engineDelegate = lazy {
+        EngineThread(background = Am.PreviewBg.toArgb(), context = applicationContext) { settings.openGl }.also { engine ->
+            lifecycleScope.launch {
+                engine.fonts?.revision?.collect { settings.uiFont?.takeIf { FontName.parse(it).source == "imported" && engine.fonts?.localFile(it) == null }?.let { settings.uiFont = null } }
+            }
+        }
+    }
+    internal val engine by engineDelegate
+    private val engineStarted: Boolean get() = engineDelegate.isInitialized()
     private val addedEffects by lazy { AddedEffectImport(applicationContext) { engine } }
     private var addedEffectsOnHome by mutableStateOf(false)
     internal var editor by mutableStateOf<EditorState?>(null)
@@ -300,11 +308,9 @@ class MainActivity : ComponentActivity() {
         app.absentmotion.ui.home.DeviceSend.importer = { file -> importProjectFiles(listOf(Uri.fromFile(file)), quiet = true) }
         app.absentmotion.ui.home.DeviceSend.opener = ::open
         app.absentmotion.ui.home.DeviceSend.changed = { projectsChanged++ }
-        lifecycleScope.launch { androidx.compose.runtime.snapshotFlow { settings.openGl }.drop(1).collect { engine.restart() } }
-        engine.fonts?.let { fonts -> lifecycleScope.launch { fonts.revision.collect { settings.uiFont?.takeIf { FontName.parse(it).source == "imported" && fonts.localFile(it) == null }?.let { settings.uiFont = null } } } }
+        lifecycleScope.launch { androidx.compose.runtime.snapshotFlow { settings.openGl }.drop(1).collect { if (engineStarted) engine.restart() } }
         Updater.calm = ::updateCalm
         Updater.atLaunch(applicationContext, open = intent.action == UpdateService.OpenUpdate)
-        lifecycleScope.launch { engineWorks() }
         firstRun = FirstRun.of(settings, TestHooks.onboarding(intent).takeIf { savedInstanceState == null })
         whatsNew = app.absentmotion.ui.home.WhatsNewNotes.pending(this, settings)
         window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(Am.HomeBg.toArgb()))
@@ -338,56 +344,61 @@ class MainActivity : ComponentActivity() {
                 LaunchedEffect(screen) { CrashLogs.onScreen(screen) }
                 if (open == null && first != null) {
                     Onboarding(settings, first, { engine }) { firstRun = null; app.absentmotion.ui.tutorial.Tutorial.firstRunFinished(settings) }
-                } else if (open == null) {
-                    LaunchedEffect(settings.autoUpdateCheck) { if (settings.autoUpdateCheck) Updates.atStart(applicationContext, settings) }
-                    val returning = remember { cameFromEditor }
-                    Box(Modifier.fillMaxSize().then(if (returning) Modifier.enterFade() else Modifier)) {
-                        val config = LocalConfiguration.current
-                        CompositionLocalProvider(LocalWide provides tabletEditor(config.smallestScreenWidthDp, config.screenWidthDp), LocalTablet provides isTablet(config.smallestScreenWidthDp)) {
-                            if (app.absentmotion.ui.adaptive.deskLayout) Column(Modifier.fillMaxSize().background(Am.HomeBg).windowInsetsPadding(WindowInsets.safeDrawing)) {
-                                DeskMenuRow(Am.HomeBg) { app.absentmotion.desk.DeskBurger(Am.HomeBg.luminance() > 0.5f) { app.absentmotion.desk.deskMenus(deskMenu) } }
-                                Box(Modifier.fillMaxWidth().weight(1f)) {
-                                    app.absentmotion.desk.DeskTyping.Track {
-                                        app.absentmotion.ui.home.DeskHome(
-                                            store, settings, onOpen = ::open, onExport = ::exportFromList,
-                                            imported = if (projectLinkInput == null) imported else emptyList(), onImportShown = { imported = emptyList() },
-                                            onImportFiles = { importUris(it) }, onHomeImport = ::importHomeFiles,
-                                            onTemplate = ::openTemplate, onTemplateProject = ::projectFromTemplate,
-                                            onHistory = { historyFor = Triple(it.id, it.title, it.damaged) }, onSettings = deskMenu::openSettings, changes = projectsChanged,
-                                            newTick = deskNewTick, onCollect = ::collectMedia, engine = { engine },
-                                            onImportLink = { if (!opening && !openingProject) projectLinkInput = "" },
-                                            dropEnabled = projectLinkInput == null && editingTemplate == null && exportingFromList == null && !opening && deskSheet == null,
-                                        )
-                                    }
-                                }
-                            } else HomeScreen(
-                                store, settings, onOpen = ::open, onExport = ::exportFromList,
-                                imported = if (projectLinkInput == null) imported else emptyList(), onImportShown = { imported = emptyList() },
-                                onImportFile = { importUris(listOf(it)) }, onHomeImport = ::importHomeFiles,
-                                onTemplate = ::openTemplate, onTemplateProject = ::projectFromTemplate,
-                                onHistory = { historyFor = Triple(it.id, it.title, it.damaged) }, onCollect = ::collectMedia, changes = projectsChanged, engine = { engine },
-                                onImportLink = { if (!opening && !openingProject) projectLinkInput = "" },
-                                dropEnabled = projectLinkInput == null && editingTemplate == null && exportingFromList == null && !opening,
-                            )
-                        }
-                        editingTemplate?.let { id ->
-                            CompositionLocalProvider(LocalDensity provides dense) { TemplateEditor(id, engine, settings, onClose = { editingTemplate = null }, onContinue = ::projectFromTemplate) }
-                        }
-                        exportingFromList?.let { ExportScreen(it, 0, engine, settings, fromProjectList = true, outdated) { exportingFromList = null } }
-                        app.absentmotion.ui.export.PresetSharing.preset?.let { app.absentmotion.ui.export.PresetShareScreen(it, engine, settings) { app.absentmotion.ui.export.PresetSharing.preset = null } }
-                        LowMemoryNotice()
-                    }
                 } else {
-                    Box(Modifier.fillMaxSize().enterZoom().editorDrop(open)) {
-                        val embed = EmbedRequest.templateId
-                        if (embed != null) CompositionLocalProvider(LocalDensity provides dense) { TemplateEditor(embed, engine, settings, onClose = { endEmbed(open) }) { scene -> embedTemplate(open, scene) } }
-                        else {
-                            val screen = LocalConfiguration.current
-                            CompositionLocalProvider(LocalWide provides tabletEditor(screen.smallestScreenWidthDp, screen.screenWidthDp), LocalTablet provides isTablet(screen.smallestScreenWidthDp), app.absentmotion.ui.editor.panels.LocalVibration provides settings.vibration, LocalDensity provides dense) {
-                                key(open) { Ltr { app.absentmotion.desk.DeskTyping.Track { CompositionLocalProvider(app.absentmotion.ui.home.LocalImportLink provides { if (!opening && !openingProject) projectLinkInput = "" }, app.absentmotion.desk.LocalDeskMenu provides deskBurger) { EditorScreen(open, onExit = ::closeEditor) } } } }
+                    Box(Modifier.fillMaxSize()) {
+                        if (open == null || cameFromEditor) {
+                            LaunchedEffect(settings.autoUpdateCheck) { if (settings.autoUpdateCheck) Updates.atStart(applicationContext, settings) }
+                            val returning = remember { cameFromEditor }
+                            Box(Modifier.fillMaxSize().then(if (returning) Modifier.enterFade() else Modifier)) {
+                                val config = LocalConfiguration.current
+                                CompositionLocalProvider(LocalWide provides tabletEditor(config.smallestScreenWidthDp, config.screenWidthDp), LocalTablet provides isTablet(config.smallestScreenWidthDp)) {
+                                    if (app.absentmotion.ui.adaptive.deskLayout) Column(Modifier.fillMaxSize().background(Am.HomeBg).windowInsetsPadding(WindowInsets.safeDrawing)) {
+                                        DeskMenuRow(Am.HomeBg) { app.absentmotion.desk.DeskBurger(Am.HomeBg.luminance() > 0.5f) { app.absentmotion.desk.deskMenus(deskMenu) } }
+                                        Box(Modifier.fillMaxWidth().weight(1f)) {
+                                            app.absentmotion.desk.DeskTyping.Track {
+                                                app.absentmotion.ui.home.DeskHome(
+                                                    store, settings, onOpen = ::open, onExport = ::exportFromList,
+                                                    imported = if (projectLinkInput == null) imported else emptyList(), onImportShown = { imported = emptyList() },
+                                                    onImportFiles = { importUris(it) }, onHomeImport = ::importHomeFiles,
+                                                    onTemplate = ::openTemplate, onTemplateProject = ::projectFromTemplate,
+                                                    onHistory = { historyFor = Triple(it.id, it.title, it.damaged) }, onSettings = deskMenu::openSettings, changes = projectsChanged,
+                                                    newTick = deskNewTick, onCollect = ::collectMedia, engine = { engine },
+                                                    onImportLink = { if (!opening && !openingProject) projectLinkInput = "" },
+                                                    dropEnabled = projectLinkInput == null && editingTemplate == null && exportingFromList == null && !opening && deskSheet == null,
+                                                )
+                                            }
+                                        }
+                                    } else HomeScreen(
+                                        store, settings, onOpen = ::open, onExport = ::exportFromList,
+                                        imported = if (projectLinkInput == null) imported else emptyList(), onImportShown = { imported = emptyList() },
+                                        onImportFile = { importUris(listOf(it)) }, onHomeImport = ::importHomeFiles,
+                                        onTemplate = ::openTemplate, onTemplateProject = ::projectFromTemplate,
+                                        onHistory = { historyFor = Triple(it.id, it.title, it.damaged) }, onCollect = ::collectMedia, changes = projectsChanged, engine = { engine },
+                                        onImportLink = { if (!opening && !openingProject) projectLinkInput = "" },
+                                        dropEnabled = projectLinkInput == null && editingTemplate == null && exportingFromList == null && !opening,
+                                    )
+                                }
+                                editingTemplate?.let { id ->
+                                    CompositionLocalProvider(LocalDensity provides dense) { TemplateEditor(id, engine, settings, onClose = { editingTemplate = null }, onContinue = ::projectFromTemplate) }
+                                }
+                                exportingFromList?.let { ExportScreen(it, 0, engine, settings, fromProjectList = true, outdated) { exportingFromList = null } }
+                                app.absentmotion.ui.export.PresetSharing.preset?.let { app.absentmotion.ui.export.PresetShareScreen(it, engine, settings) { app.absentmotion.ui.export.PresetSharing.preset = null } }
+                                LowMemoryNotice()
                             }
                         }
-                        if (open.exportOpen) ExportScreen(open.project, open.exportFrame, engine, settings, fromProjectList = false, outdated) { open.exportOpen = false }
+                        if (open != null) {
+                            Box(Modifier.fillMaxSize().enterZoom().editorDrop(open)) {
+                                val embed = EmbedRequest.templateId
+                                if (embed != null) CompositionLocalProvider(LocalDensity provides dense) { TemplateEditor(embed, engine, settings, onClose = { endEmbed(open) }) { scene -> embedTemplate(open, scene) } }
+                                else {
+                                    val screen = LocalConfiguration.current
+                                    CompositionLocalProvider(LocalWide provides tabletEditor(screen.smallestScreenWidthDp, screen.screenWidthDp), LocalTablet provides isTablet(screen.smallestScreenWidthDp), app.absentmotion.ui.editor.panels.LocalVibration provides settings.vibration, LocalDensity provides dense) {
+                                        key(open) { Ltr { app.absentmotion.desk.DeskTyping.Track { CompositionLocalProvider(app.absentmotion.ui.home.LocalImportLink provides { if (!opening && !openingProject) projectLinkInput = "" }, app.absentmotion.desk.LocalDeskMenu provides deskBurger) { EditorScreen(open, onExit = ::closeEditor) } } } }
+                                    }
+                                }
+                                if (open.exportOpen) ExportScreen(open.project, open.exportFrame, engine, settings, fromProjectList = false, outdated) { open.exportOpen = false }
+                            }
+                        }
                     }
                 }
                 if ((opening || openingProject) && !addedEffects.handlingProject) OpeningOverlay { openJob?.cancel() }
@@ -460,7 +471,7 @@ class MainActivity : ComponentActivity() {
                         if (Tutorial.running || Tutorial.offerDismissed || settings.tutorialAsk != Tutorial.ASK) {
                             SharedMediaDialog(sharedMedia, store, projectsChanged, { openShared(null) }, ::openShared) { sharedMedia = emptyList() }
                         }
-                    } else if (settings.updatesAsked) { UpdateDialog(); app.absentmotion.ui.home.PackUpdateAlert(settings) { engine } } else UpdateAskDialog(settings)
+                    } else if (settings.updatesAsked) { UpdateDialog(); app.absentmotion.ui.home.PackUpdateAlert(settings, if (engineStarted) ({ engine }) else null) } else UpdateAskDialog(settings)
                 }
                 app.absentmotion.ui.tutorial.TutorialHost(
                     open, store, settings,
@@ -759,7 +770,8 @@ class MainActivity : ComponentActivity() {
     }
 
     private suspend fun engineWorks(): Boolean {
-        val problem = (kotlinx.coroutines.withTimeoutOrNull(30_000) { engine.startProblem().await() ?: "" } ?: "engine start timed out").ifEmpty { return true }
+        val start = withContext(Dispatchers.IO) { engine.startProblem() }
+        val problem = (kotlinx.coroutines.withTimeoutOrNull(30_000) { start.await() ?: "" } ?: "engine start timed out").ifEmpty { return true }
         engineProblem = problem
         problemShown = true
         return false
@@ -895,7 +907,7 @@ class MainActivity : ComponentActivity() {
         super.onConfigurationChanged(newConfig)
         app.absentmotion.i18n.AppText.install(this)
         val language = app.absentmotion.i18n.currentLanguage(this).tag
-        if (effectLanguage.isNotEmpty() && language != effectLanguage) engine.relabelEffects(this)
+        if (engineStarted && effectLanguage.isNotEmpty() && language != effectLanguage) engine.relabelEffects(this)
         effectLanguage = language
         followScreenSize(newConfig)
         app.absentmotion.platform.DeskDetect.refresh(this)
@@ -979,7 +991,7 @@ class MainActivity : ComponentActivity() {
         app.absentmotion.platform.LinkedMediaTrees.release(this)
         crashSaver?.current = { null }
         if (Updater.calm == ::updateCalm) Updater.calm = { false }
-        app.absentmotion.export.ExportEngine.release(engine)
+        if (engineStarted) app.absentmotion.export.ExportEngine.release(engine)
     }
 
     private fun watchMemory() {
@@ -1017,7 +1029,7 @@ class MainActivity : ComponentActivity() {
         dropThumbnails()
         dropVideoThumbnails()
         dropShapeIcons()
-        engine.trimMemory()
+        if (engineStarted) engine.trimMemory()
         app.absentmotion.ai.BackgroundRemoval.release()
     }
 
@@ -1025,7 +1037,7 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         Updater.resumed(this)
         androidx.core.app.NotificationManagerCompat.from(this).cancel(app.absentmotion.ui.home.UPDATED_NOTIFICATION_ID)
-        engine.refreshMedia()
+        if (editor != null || editingTemplate != null || exportingFromList != null) engine.refreshMedia()
         lifecycleScope.launch { recheckVideoThumbnails(applicationContext) }
     }
 

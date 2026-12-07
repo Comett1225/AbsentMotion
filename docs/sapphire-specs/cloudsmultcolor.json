@@ -1,0 +1,276 @@
+{
+  "name": "CloudsMultColor",
+  "url": "https://borisfx.com/documentation/sapphire/ae/cloudsmultcolor/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "push-button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "push-button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "number",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "number",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using. This can be used to soften the edges or quantization artifacts of the mask, and smooth out the time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "number",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "number",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "number",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "number",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "xy",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "number",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in default Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Ignore the Mocha Mask and apply the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Bypass the effect and show the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied to the effect."
+    },
+    {
+      "name": "Frequency",
+      "type": "number",
+      "default": 2,
+      "range": "0.01 or greater",
+      "description": "The spatial frequency of the clouds. Increase to zoom out, decrease to zoom in. Very high values are clamped internally so the grain size is no smaller than a few pixels."
+    },
+    {
+      "name": "Frequency Rel X",
+      "type": "number",
+      "default": 0.4,
+      "range": "0.01 or greater",
+      "description": "The relative horizontal frequency of the texture. Increase to stretch it vertically or decrease to stretch it horizontally."
+    },
+    {
+      "name": "Octaves",
+      "type": "integer",
+      "default": 8,
+      "range": "1 to 10",
+      "description": "The number of summed layers of noise. Each octave is twice the frequency and half the amplitude of the previous. A single octave gives a smooth texture; adding octaves approaches a fractal (1/f) noise texture."
+    },
+    {
+      "name": "Seed",
+      "type": "number",
+      "default": 0.234,
+      "range": "0 or greater",
+      "description": "Used to initialize the random number generator. Different seeds give different results and the same value gives a repeatable result."
+    },
+    {
+      "name": "Boiling Mode",
+      "type": "checkbox",
+      "default": "off",
+      "description": "When enabled, the clouds will boil, or evolve, over time. This mode takes slightly more computation but usually looks better."
+    },
+    {
+      "name": "Boil Details",
+      "type": "number",
+      "default": 0.55,
+      "range": "0 to 1",
+      "description": "Increases or decreases the amount of fine detail in the clouds. Decrease for a smoother look, increase for a more high-frequency, noisy look. Only used when Boiling Mode is enabled."
+    },
+    {
+      "name": "Boil Speed",
+      "type": "number",
+      "default": 1,
+      "range": "any",
+      "description": "Sets the speed of the cloud boiling. Zero gives no boiling at all. Only used when Boiling Mode is enabled."
+    },
+    {
+      "name": "Color Amount",
+      "type": "number",
+      "default": 0.5,
+      "range": "0 or greater",
+      "description": "The amplitude of the color tinting."
+    },
+    {
+      "name": "Color Freq",
+      "type": "number",
+      "default": 1,
+      "range": "0.01 or greater",
+      "description": "The frequency of the colors. Increase for finer color variation, decrease for softer color changes."
+    },
+    {
+      "name": "Color Freq Relx",
+      "type": "number",
+      "default": 0.4,
+      "range": "0.01 or greater",
+      "description": "The relative horizontal frequency of the colors. Increase to stretch vertically, decrease to stretch horizontally."
+    },
+    {
+      "name": "Color Octaves",
+      "type": "integer",
+      "default": 1,
+      "range": "1 to 10",
+      "description": "The number of octaves of color noise to include. Each octave is twice the frequency and half the amplitude of the previous."
+    },
+    {
+      "name": "Color Seed",
+      "type": "number",
+      "default": 0.345,
+      "range": "0 or greater",
+      "description": "The random number generator seed to use for the color noise. Different values give different results."
+    },
+    {
+      "name": "Shift Start",
+      "type": "xy",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Translation offset of the texture. Since the texture is procedurally generated it can be shifted with no repeating units or seams occurring."
+    },
+    {
+      "name": "Shift Speed",
+      "type": "xy",
+      "default": [0.5, 0],
+      "range": "any",
+      "description": "Translation speed of the texture. If non-zero, the result is automatically animated to shift at this rate. For variable speed motion it is usually best to set this to 0 and animate Shift Start instead."
+    },
+    {
+      "name": "Brightness",
+      "type": "number",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the result."
+    },
+    {
+      "name": "Color",
+      "type": "rgb",
+      "default": [1, 1, 1],
+      "description": "Scales the color of the result."
+    },
+    {
+      "name": "Color Noise Color",
+      "type": "rgb",
+      "default": [1, 1, 1],
+      "description": "Scales the color of the noise used for tinting."
+    },
+    {
+      "name": "Offset",
+      "type": "number",
+      "default": 0,
+      "range": "any",
+      "description": "Adds this gray value to the result (or subtracts if negative). 0 has no effect, .5 is middle gray, and 1 is white."
+    },
+    {
+      "name": "Bg Brightness",
+      "type": "number",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "The background brightness is scaled by this value before being combined with the clouds."
+    },
+    {
+      "name": "Combine",
+      "type": "popup",
+      "default": "Clouds Only",
+      "modes": ["Clouds Only", "Mult", "Add", "Screen", "Difference", "Overlay"],
+      "description": "Determines how the texture is combined with the Background. Clouds Only gives only the clouds texture; Mult multiplies; Add adds; Screen blends with a screen operation; Difference takes the difference; Overlay uses an overlay function."
+    },
+    {
+      "name": "Input Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency. All Opaque renders slightly faster for fully opaque inputs; Normal processes opacity normally; As Premult processes the image as already premultiplied."
+    },
+    {
+      "name": "Output Opacity",
+      "type": "popup",
+      "default": "Copy From Input",
+      "modes": ["All Opaque", "Copy From Input"],
+      "description": "Determines the opacity/transparency of the result. All Opaque makes the result fully opaque; Copy From Input copies the opacity/transparency from the current layer. This effect does not process the input alpha channel."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask. Luma uses the luminance of the RGB channels; Alpha uses only the alpha channel."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "number",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input by this amount before using. This can provide a smoother transition between the matted and unmatted areas. It has no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If on, inverts the Matte input so the effect is applied to areas where the Matte is black instead of white. This has no effect unless the Matte input is provided."
+    }
+  ],
+  "algorithm": "Generates a procedural luminance fractal cloud texture and tints the colors using an additional color noise texture. The base clouds are summed octaves of smooth value noise: Frequency sets the base spatial scale (Frequency Rel X stretches horizontally/vertically), Octaves (1-10) adds successively doubled frequencies at halved amplitudes toward 1/f fractal noise, and Seed initializes the deterministic generator. A separate color noise field, controlled by Color Freq, Color Freq Relx, Color Octaves and Color Seed, is scaled by Color Noise Color and applied to the clouds with an amplitude given by Color Amount to produce the tinted clouds. When Boiling Mode is enabled the noise evolves over time instead of merely translating: Boil Speed sets the rate of the evolution and Boil Details (0-1) adjusts the amount of fine, high-frequency detail. The texture is translated by Shift Start plus Shift Speed accumulated over time. Brightness and Color scale the result and Offset adds a gray level; the clouds are then combined with the Background (scaled by Bg Brightness) using the Combine mode (Clouds Only, Mult, Add, Screen, Difference, Overlay), processed per the Input/Output opacity modes, and blended with the source through the mask (Luma or Alpha with optional Blur Mask and Invert Mask) and the Mocha mask."
+}

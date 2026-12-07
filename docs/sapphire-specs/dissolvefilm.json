@@ -1,0 +1,63 @@
+{
+  "name": "DissolveFilm",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolvefilm/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "push-button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "push-button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Transition Dir",
+      "type": "popup menu",
+      "default": "Dissolve Off to Bg",
+      "modes": [
+        "Dissolve Off to Bg",
+        "Dissolve On from Bg"
+      ],
+      "description": "Selects the direction of the transition. Dissolve Off to Bg: transitions from the current layer to the Background. Dissolve On from Bg: transitions from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup YES-NO",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If this is off, the transition is performed manually by animating the Dissolve Percent parameter."
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Auto Trans must be disabled for this parameter to be used. It determines the transition ratio between the Foreground and Background inputs, and would normally be animated from 0 to 100 to perform a complete transition. The curve controlling this parameter can be adjusted for more detailed control over the timing of the dissolve.",
+      "note": "The page prose says it would normally be animated from 0 to 100, while the Range line states 0 to 1."
+    },
+    {
+      "name": "Gamma",
+      "type": "float",
+      "default": 2,
+      "range": "0.1 or greater",
+      "description": "The film gamma to use for the dissolve. Higher values preserve more highlights."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup menu",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Determines the method used for dealing with opacity/transparency. All Opaque: use this option to render slightly faster when the input image is fully opaque with no transparency (alpha=1). Normal: process opacity normally. As Premult: process as if the image is already in premultiplied form; this renders slightly faster than Normal but the results are also in premultiplied form, which is sometimes less correct."
+    }
+  ],
+  "algorithm": "A gamma-corrected (film) crossfade. The Foreground and Background are raised to the Gamma power, interpolated by the Dissolve Percent ratio p, and returned to the display domain, i.e. out = ((1-p) * From^Gamma + p * To^Gamma)^(1/Gamma). With the default Gamma of 2 the midpoint of the blend sits above a plain linear mix, so highlights are preserved longer and the image stays richer as the clips cross over. The ratio is either animated manually on Dissolve Percent (whose curve controls timing) or generated automatically across the layer with Auto Trans, and the result is composited according to the Opacity mode (All Opaque for a faster opaque-only path, Normal for full alpha handling, As Premult for a faster premultiplied path)."
+}

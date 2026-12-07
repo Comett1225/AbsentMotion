@@ -24,7 +24,10 @@
   "aetone": "색상과 톤",
   "aetime": "시간과 모션",
   "aenoise": "생성과 노이즈",
-  "aekey": "매트/마스크/키"
+  "aekey": "매트/마스크/키",
+  "sapphire": "Sapphire",
+  "aftereffects": "After Effects",
+  "cycore": "CyCoreFX HD"
  },
  "effects": {
   "advancedchromakey": {
@@ -12172,6 +12175,5619 @@
     },
     "freeze": {
      "label": "동결 시간"
+    }
+   }
+  },
+  "sapphire_advanceddefocus": {
+   "name": "Sapphire AdvancedDefocus",
+   "description": "AdvancedDefocus: 반경, 방향 및 임계값 제어 기능을 갖춘 사파이어 스타일의 가장자리 인식 블러입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "threshold": {
+     "label": "임계값"
+    }
+   }
+  },
+  "sapphire_aurora": {
+   "name": "Sapphire Aurora",
+   "description": "Aurora: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_autopaint": {
+   "name": "Sapphire AutoPaint",
+   "description": "AutoPaint: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_bandpass": {
+   "name": "Sapphire BandPass",
+   "description": "BandPass: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_beauty": {
+   "name": "Sapphire Beauty",
+   "description": "Beauty: 반경, 방향 및 임계값 제어 기능을 갖춘 사파이어 스타일의 가장자리 인식 블러입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "threshold": {
+     "label": "임계값"
+    }
+   }
+  },
+  "sapphire_blurchannels": {
+   "name": "Sapphire BlurChannels",
+   "description": "BlurChannels: 반경, 방향 및 임계값 제어 기능을 갖춘 사파이어 스타일의 가장자리 인식 블러입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "threshold": {
+     "label": "임계값"
+    }
+   }
+  },
+  "sapphire_blurchroma": {
+   "name": "Sapphire BlurChroma",
+   "description": "BlurChroma: 반경, 방향 및 임계값 제어 기능을 갖춘 사파이어 스타일의 가장자리 인식 블러입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "threshold": {
+     "label": "임계값"
+    }
+   }
+  },
+  "sapphire_blurmocurves": {
+   "name": "Sapphire BlurMoCurves",
+   "description": "BlurMoCurves: 반경, 방향 및 임계값 제어 기능을 갖춘 사파이어 스타일의 가장자리 인식 블러입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "threshold": {
+     "label": "임계값"
+    }
+   }
+  },
+  "sapphire_blurmotion": {
+   "name": "Sapphire BlurMotion",
+   "description": "BlurMotion: 반경, 방향 및 임계값 제어 기능을 갖춘 사파이어 스타일의 가장자리 인식 블러입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "threshold": {
+     "label": "임계값"
+    }
+   }
+  },
+  "sapphire_bokehlights": {
+   "name": "Sapphire BokehLights",
+   "description": "BokehLights: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_brushchalk": {
+   "name": "Sapphire BrushChalk",
+   "description": "BrushChalk: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_brushoil": {
+   "name": "Sapphire BrushOil",
+   "description": "BrushOil: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_cardflip": {
+   "name": "Sapphire CardFlip",
+   "description": "CardFlip: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_cartoonpaint": {
+   "name": "Sapphire CartoonPaint",
+   "description": "CartoonPaint: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_caustics": {
+   "name": "Sapphire Caustics",
+   "description": "Caustics: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_channelswitcher": {
+   "name": "Sapphire ChannelSwitcher",
+   "description": "ChannelSwitcher: 색조, 채도, 밝기 및 5가지 색조 스타일을 사용한 사파이어 스타일의 색상 조정입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "hue": {
+     "label": "색조"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_clampchroma": {
+   "name": "Sapphire ClampChroma",
+   "description": "ClampChroma: 색조, 채도, 밝기 및 5가지 색조 스타일을 사용한 사파이어 스타일의 색상 조정입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "hue": {
+     "label": "색조"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_cloudscolorsmooth": {
+   "name": "Sapphire CloudsColorSmooth",
+   "description": "CloudsColorSmooth: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_cloudsmultcolor": {
+   "name": "Sapphire CloudsMultColor",
+   "description": "CloudsMultColor: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_cloudsperspective": {
+   "name": "Sapphire CloudsPerspective",
+   "description": "CloudsPerspective: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_cloudspsyko": {
+   "name": "Sapphire CloudsPsyko",
+   "description": "CloudsPsyko: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_cloudsvortex": {
+   "name": "Sapphire CloudsVortex",
+   "description": "CloudsVortex: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_colorfuse": {
+   "name": "Sapphire ColorFuse",
+   "description": "ColorFuse: 색조, 채도, 밝기 및 5가지 색조 스타일을 사용한 사파이어 스타일의 색상 조정입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "hue": {
+     "label": "색조"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_convolve": {
+   "name": "Sapphire Convolve",
+   "description": "Convolve: 반경, 방향 및 임계값 제어 기능을 갖춘 사파이어 스타일의 가장자리 인식 블러입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "threshold": {
+     "label": "임계값"
+    }
+   }
+  },
+  "sapphire_convolvecomp": {
+   "name": "Sapphire ConvolveComp",
+   "description": "ConvolveComp: 반경, 방향 및 임계값 제어 기능을 갖춘 사파이어 스타일의 가장자리 인식 블러입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "threshold": {
+     "label": "임계값"
+    }
+   }
+  },
+  "sapphire_crosshatch": {
+   "name": "Sapphire Crosshatch",
+   "description": "Crosshatch: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_cuttodissolve": {
+   "name": "Sapphire CutToDissolve",
+   "description": "CutToDissolve: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_defocusprism": {
+   "name": "Sapphire DefocusPrism",
+   "description": "DefocusPrism: 반경, 방향 및 임계값 제어 기능을 갖춘 사파이어 스타일의 가장자리 인식 블러입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "threshold": {
+     "label": "임계값"
+    }
+   }
+  },
+  "sapphire_diffuse": {
+   "name": "Sapphire Diffuse",
+   "description": "Diffuse: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_digitaldamage": {
+   "name": "Sapphire DigitalDamage",
+   "description": "DigitalDamage: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_dissolve": {
+   "name": "Sapphire Dissolve",
+   "description": "Dissolve: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_dissolveautopaint": {
+   "name": "Sapphire DissolveAutoPaint",
+   "description": "DissolveAutoPaint: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_dissolvebubble": {
+   "name": "Sapphire DissolveBubble",
+   "description": "DissolveBubble: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_dissolvedefocus": {
+   "name": "Sapphire DissolveDefocus",
+   "description": "DissolveDefocus: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_dissolvediffuse": {
+   "name": "Sapphire DissolveDiffuse",
+   "description": "DissolveDiffuse: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_dissolvedigitaldamage": {
+   "name": "Sapphire DissolveDigitalDamage",
+   "description": "DissolveDigitalDamage: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_dissolvedistort": {
+   "name": "Sapphire DissolveDistort",
+   "description": "DissolveDistort: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_dissolveedgerays": {
+   "name": "Sapphire DissolveEdgeRays",
+   "description": "DissolveEdgeRays: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_dissolvefilm": {
+   "name": "Sapphire DissolveFilm",
+   "description": "DissolveFilm: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_dissolveflashbulbs": {
+   "name": "Sapphire DissolveFlashbulbs",
+   "description": "DissolveFlashbulbs: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_dissolveglare": {
+   "name": "Sapphire DissolveGlare",
+   "description": "DissolveGlare: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_dissolveglint": {
+   "name": "Sapphire DissolveGlint",
+   "description": "DissolveGlint: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_dissolveglintrainbow": {
+   "name": "Sapphire DissolveGlintRainbow",
+   "description": "DissolveGlintRainbow: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_dissolveglow": {
+   "name": "Sapphire DissolveGlow",
+   "description": "DissolveGlow: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_dissolvelensflare": {
+   "name": "Sapphire DissolveLensFlare",
+   "description": "DissolveLensFlare: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_dissolvelightleak": {
+   "name": "Sapphire DissolveLightLeak",
+   "description": "DissolveLightLeak: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_dissolveluma": {
+   "name": "Sapphire DissolveLuma",
+   "description": "DissolveLuma: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_dissolvepixelmosh": {
+   "name": "Sapphire DissolvePixelMosh",
+   "description": "DissolvePixelMosh: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_dissolvepixelsort": {
+   "name": "Sapphire DissolvePixelSort",
+   "description": "DissolvePixelSort: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_dissolvepuddle": {
+   "name": "Sapphire DissolvePuddle",
+   "description": "DissolvePuddle: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_dissolverays": {
+   "name": "Sapphire DissolveRays",
+   "description": "DissolveRays: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_dissolvespeckle": {
+   "name": "Sapphire DissolveSpeckle",
+   "description": "DissolveSpeckle: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_dissolvestatic": {
+   "name": "Sapphire DissolveStatic",
+   "description": "DissolveStatic: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_dissolvetiles": {
+   "name": "Sapphire DissolveTiles",
+   "description": "DissolveTiles: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_dissolveultraglow": {
+   "name": "Sapphire DissolveUltraGlow",
+   "description": "DissolveUltraGlow: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_dissolvevortex": {
+   "name": "Sapphire DissolveVortex",
+   "description": "DissolveVortex: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_dissolvewaves": {
+   "name": "Sapphire DissolveWaves",
+   "description": "DissolveWaves: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_dissolvezap": {
+   "name": "Sapphire DissolveZap",
+   "description": "DissolveZap: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_distort": {
+   "name": "Sapphire Distort",
+   "description": "Distort: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_distortblur": {
+   "name": "Sapphire DistortBlur",
+   "description": "DistortBlur: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_distortchroma": {
+   "name": "Sapphire DistortChroma",
+   "description": "DistortChroma: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_distortrgb": {
+   "name": "Sapphire DistortRGB",
+   "description": "DistortRGB: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_dogvision": {
+   "name": "Sapphire DogVision",
+   "description": "DogVision: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_edgeawareblur": {
+   "name": "Sapphire EdgeAwareBlur",
+   "description": "EdgeAwareBlur: 반경, 방향 및 임계값 제어 기능을 갖춘 사파이어 스타일의 가장자리 인식 블러입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "threshold": {
+     "label": "임계값"
+    }
+   }
+  },
+  "sapphire_edgeblur": {
+   "name": "Sapphire EdgeBlur",
+   "description": "EdgeBlur: 반경, 방향 및 임계값 제어 기능을 갖춘 사파이어 스타일의 가장자리 인식 블러입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "threshold": {
+     "label": "임계값"
+    }
+   }
+  },
+  "sapphire_edgedetect": {
+   "name": "Sapphire EdgeDetect",
+   "description": "EdgeDetect: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_edgedetectdouble": {
+   "name": "Sapphire EdgeDetectDouble",
+   "description": "EdgeDetectDouble: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_edgeflash": {
+   "name": "Sapphire EdgeFlash",
+   "description": "EdgeFlash: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_edgesindirection": {
+   "name": "Sapphire EdgesInDirection",
+   "description": "EdgesInDirection: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_effect": {
+   "name": "Sapphire Effect",
+   "description": "Effect: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_embossdistort": {
+   "name": "Sapphire EmbossDistort",
+   "description": "EmbossDistort: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_embossglass": {
+   "name": "Sapphire EmbossGlass",
+   "description": "EmbossGlass: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_embossshiny": {
+   "name": "Sapphire EmbossShiny",
+   "description": "EmbossShiny: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_etching": {
+   "name": "Sapphire Etching",
+   "description": "Etching: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_feedback": {
+   "name": "Sapphire Feedback",
+   "description": "Feedback: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_feedbackbubble": {
+   "name": "Sapphire FeedbackBubble",
+   "description": "FeedbackBubble: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_feedbackdistort": {
+   "name": "Sapphire FeedbackDistort",
+   "description": "FeedbackDistort: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_fieldremove": {
+   "name": "Sapphire FieldRemove",
+   "description": "FieldRemove: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_filmburn": {
+   "name": "Sapphire FilmBurn",
+   "description": "FilmBurn: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_filmburntransition": {
+   "name": "Sapphire FilmBurnTransition",
+   "description": "FilmBurnTransition: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_filmdamage": {
+   "name": "Sapphire FilmDamage",
+   "description": "FilmDamage: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_filmroll": {
+   "name": "Sapphire FilmRoll",
+   "description": "FilmRoll: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_flashbulbs": {
+   "name": "Sapphire Flashbulbs",
+   "description": "Flashbulbs: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_flickermatch": {
+   "name": "Sapphire FlickerMatch",
+   "description": "FlickerMatch: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_flickermatchcolor": {
+   "name": "Sapphire FlickerMatchColor",
+   "description": "FlickerMatchColor: 색조, 채도, 밝기 및 5가지 색조 스타일을 사용한 사파이어 스타일의 색상 조정입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "hue": {
+     "label": "색조"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_flickermatchmatte": {
+   "name": "Sapphire FlickerMatchMatte",
+   "description": "FlickerMatchMatte: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_flickermchmattecolor": {
+   "name": "Sapphire FlickerMchMatteColor",
+   "description": "FlickerMchMatteColor: 색조, 채도, 밝기 및 5가지 색조 스타일을 사용한 사파이어 스타일의 색상 조정입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "hue": {
+     "label": "색조"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_flickerremove": {
+   "name": "Sapphire FlickerRemove",
+   "description": "FlickerRemove: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_flickerremovecolor": {
+   "name": "Sapphire FlickerRemoveColor",
+   "description": "FlickerRemoveColor: 색조, 채도, 밝기 및 5가지 색조 스타일을 사용한 사파이어 스타일의 색상 조정입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "hue": {
+     "label": "색조"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_flickerremovematte": {
+   "name": "Sapphire FlickerRemoveMatte",
+   "description": "FlickerRemoveMatte: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_flickerrmmattecolor": {
+   "name": "Sapphire FlickerRmMatteColor",
+   "description": "FlickerRmMatteColor: 색조, 채도, 밝기 및 5가지 색조 스타일을 사용한 사파이어 스타일의 색상 조정입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "hue": {
+     "label": "색조"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_fluttercut": {
+   "name": "Sapphire FlutterCut",
+   "description": "FlutterCut: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_flyseyecircles": {
+   "name": "Sapphire FlysEyeCircles",
+   "description": "FlysEyeCircles: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_flyseyehex": {
+   "name": "Sapphire FlysEyeHex",
+   "description": "FlysEyeHex: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_flyseyerect": {
+   "name": "Sapphire FlysEyeRect",
+   "description": "FlysEyeRect: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_freelens": {
+   "name": "Sapphire FreeLens",
+   "description": "FreeLens: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_freezeframe": {
+   "name": "Sapphire FreezeFrame",
+   "description": "FreezeFrame: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_getframe": {
+   "name": "Sapphire GetFrame",
+   "description": "GetFrame: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_glare": {
+   "name": "Sapphire Glare",
+   "description": "Glare: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_glintrainbow": {
+   "name": "Sapphire GlintRainbow",
+   "description": "GlintRainbow: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_glowaura": {
+   "name": "Sapphire GlowAura",
+   "description": "GlowAura: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_glowdarks": {
+   "name": "Sapphire GlowDarks",
+   "description": "GlowDarks: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_glowdist": {
+   "name": "Sapphire GlowDist",
+   "description": "GlowDist: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_glownoise": {
+   "name": "Sapphire GlowNoise",
+   "description": "GlowNoise: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_gloworthicon": {
+   "name": "Sapphire GlowOrthicon",
+   "description": "GlowOrthicon: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_glowrainbow": {
+   "name": "Sapphire GlowRainbow",
+   "description": "GlowRainbow: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_glowrings": {
+   "name": "Sapphire GlowRings",
+   "description": "GlowRings: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_gradient": {
+   "name": "Sapphire Gradient",
+   "description": "Gradient: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_gradientmulti": {
+   "name": "Sapphire GradientMulti",
+   "description": "GradientMulti: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_gradientradial": {
+   "name": "Sapphire GradientRadial",
+   "description": "GradientRadial: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_grain": {
+   "name": "Sapphire Grain",
+   "description": "Grain: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_grainremove": {
+   "name": "Sapphire GrainRemove",
+   "description": "GrainRemove: 반경, 방향 및 임계값 제어 기능을 갖춘 사파이어 스타일의 가장자리 인식 블러입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "threshold": {
+     "label": "임계값"
+    }
+   }
+  },
+  "sapphire_grainstatic": {
+   "name": "Sapphire GrainStatic",
+   "description": "GrainStatic: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_grunge": {
+   "name": "Sapphire Grunge",
+   "description": "Grunge: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_halation": {
+   "name": "Sapphire Halation",
+   "description": "Halation: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_halftone": {
+   "name": "Sapphire HalfTone",
+   "description": "HalfTone: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_halftonecolor": {
+   "name": "Sapphire HalfToneColor",
+   "description": "HalfToneColor: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_halftonerings": {
+   "name": "Sapphire HalfToneRings",
+   "description": "HalfToneRings: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_hotspots": {
+   "name": "Sapphire Hotspots",
+   "description": "Hotspots: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_hyperpull": {
+   "name": "Sapphire HyperPull",
+   "description": "HyperPull: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_hyperpush": {
+   "name": "Sapphire HyperPush",
+   "description": "HyperPush: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_jitterframes": {
+   "name": "Sapphire JitterFrames",
+   "description": "JitterFrames: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_jpegdamage": {
+   "name": "Sapphire JpegDamage",
+   "description": "JpegDamage: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_kaleidodiamonds": {
+   "name": "Sapphire KaleidoDiamonds",
+   "description": "KaleidoDiamonds: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_kaleidooct": {
+   "name": "Sapphire KaleidoOct",
+   "description": "KaleidoOct: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_kaleidopolar": {
+   "name": "Sapphire KaleidoPolar",
+   "description": "KaleidoPolar: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_kaleidoradial": {
+   "name": "Sapphire KaleidoRadial",
+   "description": "KaleidoRadial: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_kaleidosquares": {
+   "name": "Sapphire KaleidoSquares",
+   "description": "KaleidoSquares: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_kaleidotriangles": {
+   "name": "Sapphire KaleidoTriangles",
+   "description": "KaleidoTriangles: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_laserbeam": {
+   "name": "Sapphire LaserBeam",
+   "description": "LaserBeam: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_layer": {
+   "name": "Sapphire Layer",
+   "description": "Layer: 색조, 채도, 밝기 및 5가지 색조 스타일을 사용한 사파이어 스타일의 색상 조정입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "hue": {
+     "label": "색조"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_lensflare": {
+   "name": "Sapphire LensFlare",
+   "description": "LensFlare: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_lensflareautotrack": {
+   "name": "Sapphire LensFlareAutoTrack",
+   "description": "LensFlareAutoTrack: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_light3d": {
+   "name": "Sapphire Light3D",
+   "description": "Light3D: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_lightleak": {
+   "name": "Sapphire LightLeak",
+   "description": "LightLeak: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_luna": {
+   "name": "Sapphire Luna",
+   "description": "Luna: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_mathops": {
+   "name": "Sapphire MathOps",
+   "description": "MathOps: 색조, 채도, 밝기 및 5가지 색조 스타일을 사용한 사파이어 스타일의 색상 조정입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "hue": {
+     "label": "색조"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_matteops": {
+   "name": "Sapphire MatteOps",
+   "description": "MatteOps: 색조, 채도, 밝기 및 5가지 색조 스타일을 사용한 사파이어 스타일의 색상 조정입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "hue": {
+     "label": "색조"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_matteopscomp": {
+   "name": "Sapphire MatteOpsComp",
+   "description": "MatteOpsComp: 색조, 채도, 밝기 및 5가지 색조 스타일을 사용한 사파이어 스타일의 색상 조정입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "hue": {
+     "label": "색조"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_median": {
+   "name": "Sapphire Median",
+   "description": "Median: 반경, 방향 및 임계값 제어 기능을 갖춘 사파이어 스타일의 가장자리 인식 블러입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "threshold": {
+     "label": "임계값"
+    }
+   }
+  },
+  "sapphire_mochawhip": {
+   "name": "Sapphire MochaWhip",
+   "description": "MochaWhip: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_monochrome": {
+   "name": "Sapphire Monochrome",
+   "description": "Monochrome: 색조, 채도, 밝기 및 5가지 색조 스타일을 사용한 사파이어 스타일의 색상 조정입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "hue": {
+     "label": "색조"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_mosaic": {
+   "name": "Sapphire Mosaic",
+   "description": "Mosaic: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_motiondetect": {
+   "name": "Sapphire MotionDetect",
+   "description": "MotionDetect: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_multitone": {
+   "name": "Sapphire MultiTone",
+   "description": "MultiTone: 색조, 채도, 밝기 및 5가지 색조 스타일을 사용한 사파이어 스타일의 색상 조정입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "hue": {
+     "label": "색조"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_muzzleflash": {
+   "name": "Sapphire MuzzleFlash",
+   "description": "MuzzleFlash: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_nearestcolor": {
+   "name": "Sapphire NearestColor",
+   "description": "NearestColor: 색조, 채도, 밝기 및 5가지 색조 스타일을 사용한 사파이어 스타일의 색상 조정입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "hue": {
+     "label": "색조"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_nightsky": {
+   "name": "Sapphire NightSky",
+   "description": "NightSky: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_ociotransform": {
+   "name": "Sapphire OCIOTransform",
+   "description": "OCIOTransform: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_parallaxstrips": {
+   "name": "Sapphire ParallaxStrips",
+   "description": "ParallaxStrips: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_parallaxstripstransition": {
+   "name": "Sapphire ParallaxStripsTransition",
+   "description": "ParallaxStripsTransition: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_pixelmosh": {
+   "name": "Sapphire PixelMosh",
+   "description": "PixelMosh: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_pixelsort": {
+   "name": "Sapphire PixelSort",
+   "description": "PixelSort: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_posterize": {
+   "name": "Sapphire Posterize",
+   "description": "Posterize: 색조, 채도, 밝기 및 5가지 색조 스타일을 사용한 사파이어 스타일의 색상 조정입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "hue": {
+     "label": "색조"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_prismlens": {
+   "name": "Sapphire PrismLens",
+   "description": "PrismLens: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_pseudocolor": {
+   "name": "Sapphire PseudoColor",
+   "description": "PseudoColor: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_psykoblobs": {
+   "name": "Sapphire PsykoBlobs",
+   "description": "PsykoBlobs: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_psykostripes": {
+   "name": "Sapphire PsykoStripes",
+   "description": "PsykoStripes: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_quadtone": {
+   "name": "Sapphire QuadTone",
+   "description": "QuadTone: 색조, 채도, 밝기 및 5가지 색조 스타일을 사용한 사파이어 스타일의 색상 조정입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "hue": {
+     "label": "색조"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_rackdfcomp": {
+   "name": "Sapphire RackDfComp",
+   "description": "RackDfComp: 반경, 방향 및 임계값 제어 기능을 갖춘 사파이어 스타일의 가장자리 인식 블러입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "threshold": {
+     "label": "임계값"
+    }
+   }
+  },
+  "sapphire_randomedits": {
+   "name": "Sapphire RandomEdits",
+   "description": "RandomEdits: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_repairframes": {
+   "name": "Sapphire RepairFrames",
+   "description": "RepairFrames: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_retime": {
+   "name": "Sapphire Retime",
+   "description": "Retime: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_reverseclip": {
+   "name": "Sapphire ReverseClip",
+   "description": "ReverseClip: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_reverseedits": {
+   "name": "Sapphire ReverseEdits",
+   "description": "ReverseEdits: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_romantile": {
+   "name": "Sapphire RomanTile",
+   "description": "RomanTile: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_scanlinesmono": {
+   "name": "Sapphire ScanLinesMono",
+   "description": "ScanLinesMono: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_shake": {
+   "name": "Sapphire Shake",
+   "description": "Shake: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_shape": {
+   "name": "Sapphire Shape",
+   "description": "Shape: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_showbadcolors": {
+   "name": "Sapphire ShowBadColors",
+   "description": "ShowBadColors: 색조, 채도, 밝기 및 5가지 색조 스타일을 사용한 사파이어 스타일의 색상 조정입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "hue": {
+     "label": "색조"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_sketch": {
+   "name": "Sapphire Sketch",
+   "description": "Sketch: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_softfocus": {
+   "name": "Sapphire SoftFocus",
+   "description": "SoftFocus: 반경, 방향 및 임계값 제어 기능을 갖춘 사파이어 스타일의 가장자리 인식 블러입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "threshold": {
+     "label": "임계값"
+    }
+   }
+  },
+  "sapphire_solarize": {
+   "name": "Sapphire Solarize",
+   "description": "Solarize: 색조, 채도, 밝기 및 5가지 색조 스타일을 사용한 사파이어 스타일의 색상 조정입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "hue": {
+     "label": "색조"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_sparkles": {
+   "name": "Sapphire Sparkles",
+   "description": "Sparkles: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_sparklescolor": {
+   "name": "Sapphire SparklesColor",
+   "description": "SparklesColor: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_streaks": {
+   "name": "Sapphire Streaks",
+   "description": "Streaks: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_stretchframeedges": {
+   "name": "Sapphire StretchFrameEdges",
+   "description": "StretchFrameEdges: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_stripslide": {
+   "name": "Sapphire StripSlide",
+   "description": "StripSlide: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_stripslidetransition": {
+   "name": "Sapphire StripSlideTransition",
+   "description": "StripSlideTransition: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_swish3d": {
+   "name": "Sapphire Swish3D",
+   "description": "Swish3D: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_swishpan": {
+   "name": "Sapphire SwishPan",
+   "description": "SwishPan: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_texturecells": {
+   "name": "Sapphire TextureCells",
+   "description": "TextureCells: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_texturechromaspiral": {
+   "name": "Sapphire TextureChromaSpiral",
+   "description": "TextureChromaSpiral: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_textureflux": {
+   "name": "Sapphire TextureFlux",
+   "description": "TextureFlux: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_texturefolded": {
+   "name": "Sapphire TextureFolded",
+   "description": "TextureFolded: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_textureloops": {
+   "name": "Sapphire TextureLoops",
+   "description": "TextureLoops: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_texturemicro": {
+   "name": "Sapphire TextureMicro",
+   "description": "TextureMicro: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_texturemoire": {
+   "name": "Sapphire TextureMoire",
+   "description": "TextureMoire: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_textureneurons": {
+   "name": "Sapphire TextureNeurons",
+   "description": "TextureNeurons: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_texturenoiseemboss": {
+   "name": "Sapphire TextureNoiseEmboss",
+   "description": "TextureNoiseEmboss: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_texturenoisepaint": {
+   "name": "Sapphire TextureNoisePaint",
+   "description": "TextureNoisePaint: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_textureplasma": {
+   "name": "Sapphire TexturePlasma",
+   "description": "TexturePlasma: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_textureridges": {
+   "name": "Sapphire TextureRidges",
+   "description": "TextureRidges: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_texturespots": {
+   "name": "Sapphire TextureSpots",
+   "description": "TextureSpots: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_texturetiles": {
+   "name": "Sapphire TextureTiles",
+   "description": "TextureTiles: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_textureweave": {
+   "name": "Sapphire TextureWeave",
+   "description": "TextureWeave: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_threshold": {
+   "name": "Sapphire Threshold",
+   "description": "Threshold: 색조, 채도, 밝기 및 5가지 색조 스타일을 사용한 사파이어 스타일의 색상 조정입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "hue": {
+     "label": "색조"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_tilescramble": {
+   "name": "Sapphire TileScramble",
+   "description": "TileScramble: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_timeaverage": {
+   "name": "Sapphire TimeAverage",
+   "description": "TimeAverage: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_timedisplace": {
+   "name": "Sapphire TimeDisplace",
+   "description": "TimeDisplace: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_timeslice": {
+   "name": "Sapphire TimeSlice",
+   "description": "TimeSlice: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_timewarprgb": {
+   "name": "Sapphire TimeWarpRGB",
+   "description": "TimeWarpRGB: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_tint": {
+   "name": "Sapphire Tint",
+   "description": "Tint: 색조, 채도, 밝기 및 5가지 색조 스타일을 사용한 사파이어 스타일의 색상 조정입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "hue": {
+     "label": "색조"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_trails": {
+   "name": "Sapphire Trails",
+   "description": "Trails: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_trailsdiffuse": {
+   "name": "Sapphire TrailsDiffuse",
+   "description": "TrailsDiffuse: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_transition": {
+   "name": "Sapphire Transition",
+   "description": "Transition: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_tvchannelchange": {
+   "name": "Sapphire TVChannelChange",
+   "description": "TVChannelChange: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_tvdamage": {
+   "name": "Sapphire TVDamage",
+   "description": "TVDamage: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_ultraglow": {
+   "name": "Sapphire UltraGlow",
+   "description": "UltraGlow: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
+    }
+   }
+  },
+  "sapphire_ultragrain": {
+   "name": "Sapphire UltraGrain",
+   "description": "UltraGrain: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_ultrazap": {
+   "name": "Sapphire UltraZap",
+   "description": "UltraZap: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_vhsdamage": {
+   "name": "Sapphire VHSDamage",
+   "description": "VHSDamage: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_vintagecolor2strip": {
+   "name": "Sapphire VintageColor2Strip",
+   "description": "VintageColor2Strip: 색조, 채도, 밝기 및 5가지 색조 스타일을 사용한 사파이어 스타일의 색상 조정입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "hue": {
+     "label": "색조"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_vintagecolor3strip": {
+   "name": "Sapphire VintageColor3Strip",
+   "description": "VintageColor3Strip: 색조, 채도, 밝기 및 5가지 색조 스타일을 사용한 사파이어 스타일의 색상 조정입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "hue": {
+     "label": "색조"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_warpbubble": {
+   "name": "Sapphire WarpBubble",
+   "description": "WarpBubble: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_warpbubble2": {
+   "name": "Sapphire WarpBubble2",
+   "description": "WarpBubble2: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_warpcornerpin": {
+   "name": "Sapphire WarpCornerPin",
+   "description": "WarpCornerPin: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_warpdrops": {
+   "name": "Sapphire WarpDrops",
+   "description": "WarpDrops: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_warpfisheye": {
+   "name": "Sapphire WarpFishEye",
+   "description": "WarpFishEye: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_warpmagnify": {
+   "name": "Sapphire WarpMagnify",
+   "description": "WarpMagnify: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_warpperspective": {
+   "name": "Sapphire WarpPerspective",
+   "description": "WarpPerspective: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_warppuddle": {
+   "name": "Sapphire WarpPuddle",
+   "description": "WarpPuddle: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_warppuff": {
+   "name": "Sapphire WarpPuff",
+   "description": "WarpPuff: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_warprepeat": {
+   "name": "Sapphire WarpRepeat",
+   "description": "WarpRepeat: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_warptransform": {
+   "name": "Sapphire WarpTransform",
+   "description": "WarpTransform: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_warpwaves": {
+   "name": "Sapphire WarpWaves",
+   "description": "WarpWaves: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_warpwaves2": {
+   "name": "Sapphire WarpWaves2",
+   "description": "WarpWaves2: 잔물결, 소용돌이, 파도 및 방사형 스타일을 사용하여 중심점을 중심으로 한 사파이어 스타일 워프입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "frequency": {
+     "label": "빈도"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_whiplash": {
+   "name": "Sapphire WhipLash",
+   "description": "WhipLash: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_wipeblobs": {
+   "name": "Sapphire WipeBlobs",
+   "description": "WipeBlobs: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_wipebubble": {
+   "name": "Sapphire WipeBubble",
+   "description": "WipeBubble: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_wipecells": {
+   "name": "Sapphire WipeCells",
+   "description": "WipeCells: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_wipechecker": {
+   "name": "Sapphire WipeChecker",
+   "description": "WipeChecker: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_wipecircle": {
+   "name": "Sapphire WipeCircle",
+   "description": "WipeCircle: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_wipeclock": {
+   "name": "Sapphire WipeClock",
+   "description": "WipeClock: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_wipeclouds": {
+   "name": "Sapphire WipeClouds",
+   "description": "WipeClouds: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_wipediffuse": {
+   "name": "Sapphire WipeDiffuse",
+   "description": "WipeDiffuse: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_wipedots": {
+   "name": "Sapphire WipeDots",
+   "description": "WipeDots: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_wipedoublewedge": {
+   "name": "Sapphire WipeDoubleWedge",
+   "description": "WipeDoubleWedge: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_wipeflux": {
+   "name": "Sapphire WipeFlux",
+   "description": "WipeFlux: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_wipefourwedges": {
+   "name": "Sapphire WipeFourWedges",
+   "description": "WipeFourWedges: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_wipeline": {
+   "name": "Sapphire WipeLine",
+   "description": "WipeLine: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_wipemoire": {
+   "name": "Sapphire WipeMoire",
+   "description": "WipeMoire: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_wipepixelate": {
+   "name": "Sapphire WipePixelate",
+   "description": "WipePixelate: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_wipeplasma": {
+   "name": "Sapphire WipePlasma",
+   "description": "WipePlasma: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_wipepointalize": {
+   "name": "Sapphire WipePointalize",
+   "description": "WipePointalize: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_wiperectangle": {
+   "name": "Sapphire WipeRectangle",
+   "description": "WipeRectangle: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_wiperings": {
+   "name": "Sapphire WipeRings",
+   "description": "WipeRings: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_wipestar": {
+   "name": "Sapphire WipeStar",
+   "description": "WipeStar: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_wipestripes": {
+   "name": "Sapphire WipeStripes",
+   "description": "WipeStripes: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_wipetiles": {
+   "name": "Sapphire WipeTiles",
+   "description": "WipeTiles: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_wipeweave": {
+   "name": "Sapphire WipeWeave",
+   "description": "WipeWeave: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_wipewedge": {
+   "name": "Sapphire WipeWedge",
+   "description": "WipeWedge: 5개의 와이프, 방사형 및 노이즈 패턴을 사용하여 아래 레이어에 대한 사파이어 스타일 전환입니다.",
+   "params": {
+    "progress": {
+     "label": "진행도"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "color": {
+     "label": "색상"
+    }
+   }
+  },
+  "sapphire_zapfrom": {
+   "name": "Sapphire ZapFrom",
+   "description": "ZapFrom: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_zapto": {
+   "name": "Sapphire ZapTo",
+   "description": "ZapTo: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_zcomp": {
+   "name": "Sapphire ZComp",
+   "description": "ZComp: 결, 긁힘, 스캔 라인, 블록 및 먼지 스타일이 포함된 사파이어 스타일 손상 패스입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_zconvolve": {
+   "name": "Sapphire ZConvolve",
+   "description": "ZConvolve: 반경, 방향 및 임계값 제어 기능을 갖춘 사파이어 스타일의 가장자리 인식 블러입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "threshold": {
+     "label": "임계값"
+    }
+   }
+  },
+  "sapphire_zdefocus": {
+   "name": "Sapphire ZDefocus",
+   "description": "ZDefocus: 반경, 방향 및 임계값 제어 기능을 갖춘 사파이어 스타일의 가장자리 인식 블러입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "threshold": {
+     "label": "임계값"
+    }
+   }
+  },
+  "sapphire_zebrafy": {
+   "name": "Sapphire Zebrafy",
+   "description": "Zebrafy: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_zebrafycolor": {
+   "name": "Sapphire ZebrafyColor",
+   "description": "ZebrafyColor: 색조, 채도, 밝기 및 5가지 색조 스타일을 사용한 사파이어 스타일의 색상 조정입니다.",
+   "params": {
+    "amount": {
+     "label": "금액"
+    },
+    "hue": {
+     "label": "색조"
+    },
+    "saturation": {
+     "label": "채도"
+    },
+    "brightness": {
+     "label": "밝기"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_zfogexponential": {
+   "name": "Sapphire ZFogExponential",
+   "description": "ZFogExponential: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_zfoglinear": {
+   "name": "Sapphire ZFogLinear",
+   "description": "ZFogLinear: 규모, 속도, 적용 범위, 6가지 노이즈 및 패턴 스타일을 갖춘 사파이어 스타일의 절차적 텍스처입니다.",
+   "params": {
+    "scale": {
+     "label": "크기"
+    },
+    "speed": {
+     "label": "속도"
+    },
+    "coverage": {
+     "label": "보도"
+    },
+    "color1": {
+     "label": "색상 1"
+    },
+    "color2": {
+     "label": "색상 2"
+    },
+    "style": {
+     "label": "스타일"
+    }
+   }
+  },
+  "sapphire_zglow": {
+   "name": "Sapphire ZGlow",
+   "description": "ZGlow: 임계값, 반경, 색상 및 여러 링, 노이즈 및 무지개 스타일을 갖춘 사파이어 스타일 라이트 패스입니다.",
+   "params": {
+    "color": {
+     "label": "색상"
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "style": {
+     "label": "스타일"
+    },
+    "amount": {
+     "label": "금액"
     }
    }
   }

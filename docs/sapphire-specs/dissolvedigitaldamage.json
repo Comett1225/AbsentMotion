@@ -1,0 +1,433 @@
+{
+  "name": "DissolveDigitalDamage",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolvedigitaldamage/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": [
+        "Dissolve Off to Bg",
+        "Dissolve On from Bg"
+      ],
+      "description": "Selects the direction of the transition. Dissolve Off to Bg: transitions from the current layer to the Background. Dissolve On from Bg: transitions from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If this is off, the transition is performed manually by animating the Dissolve Percent parameter."
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Auto Trans must be disabled for this parameter to be used. Determines the transition ratio between the Foreground and Background inputs; normally animated from 0 to 100 to perform a complete transition. The range line states 0 to 1. The curve controlling this parameter can be adjusted for more detailed control over the timing of the dissolve."
+    },
+    {
+      "name": "Dissolve Speed",
+      "type": "float",
+      "default": 1,
+      "range": "1 or greater",
+      "description": "The speed of the dissolve between the From and To clips. When set to 1, the dissolve takes place over the entire duration of the effect. When set higher, the dissolve is shorter, although the digital damage ramp-up and ramp-down still takes the entire duration. Setting this to 10 can make the transition snappier and more like a flash-frame cut."
+    },
+    {
+      "name": "Slow In",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 to 1",
+      "description": "If positive, causes the transition to start more gradually."
+    },
+    {
+      "name": "Slow Out",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 to 1",
+      "description": "If positive, causes the transition to end more gradually."
+    },
+    {
+      "name": "Intensity",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Overall spatial intensity of the damage. Turn up to get more damage on each frame."
+    },
+    {
+      "name": "Time Intensity",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Temporal intensity. Normally, not all damage types are applied to each frame. Turning this up will damage more frames with each damage type."
+    },
+    {
+      "name": "Damage Size",
+      "type": "float",
+      "default": 1,
+      "range": "0.001 or greater",
+      "description": "Turn up to increase the average size of the damage areas."
+    },
+    {
+      "name": "Damage Size Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0.001 or greater",
+      "description": "Turn up to elongate the damage areas horizontally. This doesn't stretch the image, just changes the aspect ratio of the damage areas and noise patterns."
+    },
+    {
+      "name": "Freeze",
+      "type": "checkbox",
+      "default": true,
+      "description": "Enable freeze-frame damage."
+    },
+    {
+      "name": "Freeze Threshold",
+      "type": "float",
+      "default": 0.09,
+      "range": "0 to 1",
+      "description": "Decrease for more frozen areas on each frame."
+    },
+    {
+      "name": "Freeze Saturation",
+      "type": "float",
+      "default": 2.5,
+      "range": "0 or greater",
+      "description": "Boost the saturation of frozen areas, for a more damaged look."
+    },
+    {
+      "name": "Freeze Quality",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 or greater",
+      "description": "Reduce to give the frozen areas a JPEG-quantized look."
+    },
+    {
+      "name": "Freeze Errs",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Adds JPEG quantization errors to the frozen areas."
+    },
+    {
+      "name": "Freeze Frames",
+      "type": "integer",
+      "default": 10,
+      "range": "0 to 20",
+      "description": "Freeze every N frames. This doesn't freeze the whole image, but when there is freeze-damage present, it uses every Nth frame. Turn this up for a more extreme look. Turn it to 1 to get no freezing."
+    },
+    {
+      "name": "Freeze Blink Freq",
+      "type": "float",
+      "default": 15,
+      "range": "0.1 or greater",
+      "description": "Controls how fast this type of damage blinks on and off."
+    },
+    {
+      "name": "Freeze Always",
+      "type": "float",
+      "default": 0.3,
+      "range": "0 to 1",
+      "description": "Controls how often this type of damage occurs."
+    },
+    {
+      "name": "Shift",
+      "type": "checkbox",
+      "default": true,
+      "description": "Enable block-shifting damage."
+    },
+    {
+      "name": "Shift Amount",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 or greater",
+      "description": "Controls the intensity or amount of the block-shifting damage."
+    },
+    {
+      "name": "Shift Threshold",
+      "type": "float",
+      "default": 0.3,
+      "range": "0 to 1",
+      "description": "Decrease for more block-shifted areas on each frame."
+    },
+    {
+      "name": "Shift Blink Freq",
+      "type": "float",
+      "default": 10,
+      "range": "0.1 or greater",
+      "description": "Controls how fast this type of damage blinks on and off."
+    },
+    {
+      "name": "Shift Always",
+      "type": "float",
+      "default": 0.3,
+      "range": "0 to 1",
+      "description": "Controls how often this type of damage occurs."
+    },
+    {
+      "name": "Brights Noise",
+      "type": "checkbox",
+      "default": true,
+      "description": "Enable noise that appears in the bright areas of the image."
+    },
+    {
+      "name": "Brights Threshold",
+      "type": "float",
+      "default": 0.6,
+      "range": "0 to 1",
+      "description": "Areas brighter than this will be subject to brights-noise."
+    },
+    {
+      "name": "Brights Band Threshold",
+      "type": "float",
+      "default": 0.4,
+      "range": "0 to 1",
+      "description": "This damage type occurs in bands; increase this param to make more damage bands, and thus increase the amount of overall damage."
+    },
+    {
+      "name": "Brights Band Freq",
+      "type": "float",
+      "default": 6,
+      "range": "0.1 or greater",
+      "description": "Controls the average height of the damage bands; decrease for larger bands, increase for shorter, finer bands."
+    },
+    {
+      "name": "Brights Blink Freq",
+      "type": "float",
+      "default": 10,
+      "range": "0.1 or greater",
+      "description": "Controls how fast this type of damage blinks on and off."
+    },
+    {
+      "name": "Brights Always",
+      "type": "float",
+      "default": 0.23,
+      "range": "0 to 1",
+      "description": "Controls how often this type of damage occurs."
+    },
+    {
+      "name": "Pixelate",
+      "type": "checkbox",
+      "default": true,
+      "description": "Enable pixelation damage."
+    },
+    {
+      "name": "Pixelate Frequency",
+      "type": "float",
+      "default": 40,
+      "range": "1 or greater",
+      "description": "Controls the size of the blocky pixels. Increase for more, smaller pixels; decrease for fewer, larger pixels."
+    },
+    {
+      "name": "Pixelate Hold",
+      "type": "float",
+      "default": 0.95,
+      "range": "0 to 1",
+      "description": "Controls how the pixelate damage areas move. Increase to make the damage areas stay in one place over more frames; decrease to make it more random."
+    },
+    {
+      "name": "Pixelate Threshold",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 to 1",
+      "description": "Decrease for more overall pixelation per frame; increase for less."
+    },
+    {
+      "name": "Pixelate Overdrive",
+      "type": "float",
+      "default": 1.6,
+      "range": "0 or greater",
+      "description": "Pixelate damage can invert and distort the damaged area; increase this param to make it look more damaged."
+    },
+    {
+      "name": "Pixelate Blink Freq",
+      "type": "float",
+      "default": 10,
+      "range": "0.1 or greater",
+      "description": "Controls how fast this type of damage blinks on and off."
+    },
+    {
+      "name": "Pixelate Always",
+      "type": "float",
+      "default": 0.15,
+      "range": "0 to 1",
+      "description": "Controls how often this type of damage occurs."
+    },
+    {
+      "name": "Block Noise",
+      "type": "checkbox",
+      "default": true,
+      "description": "Enable blocky-noise damage; this is commonly seen with bad satellite TV transmission. Bands and blocks of noise overlay and interact with the source footage."
+    },
+    {
+      "name": "Blocks Intensity",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Increase the intensity of the block damage."
+    },
+    {
+      "name": "Blocks Threshold",
+      "type": "float",
+      "default": 0.4,
+      "range": "0 to 1",
+      "description": "Decrease for more overall damage per frame; increase for less."
+    },
+    {
+      "name": "Blocks Softness",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 or greater",
+      "description": "This param softens the damage pattern as it's increased."
+    },
+    {
+      "name": "Blocks Chroma",
+      "type": "float",
+      "default": 0.95,
+      "range": "0 to 1",
+      "description": "Increase to overdrive the chroma of the block noise and make it look more damaged."
+    },
+    {
+      "name": "Blocks Blink Freq",
+      "type": "float",
+      "default": 10,
+      "range": "0.1 or greater",
+      "description": "Controls how fast this type of damage blinks on and off."
+    },
+    {
+      "name": "Blocks Always",
+      "type": "float",
+      "default": 0.15,
+      "range": "0 to 1",
+      "description": "Controls how often this type of damage occurs."
+    },
+    {
+      "name": "Blocks Affect Alpha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Controls whether the blocky noise affects the alpha channel of the output. Normally you should set this to zero when using on a text layer or a key, so the blocks don't appear all over the image in the final result, but stay within the text."
+    },
+    {
+      "name": "Invert",
+      "type": "checkbox",
+      "default": true,
+      "description": "Enable image-inverting damage that inverts and recolors bands of the image."
+    },
+    {
+      "name": "Invert Threshold",
+      "type": "float",
+      "default": 0.35,
+      "range": "0 to 1",
+      "description": "Decrease for more overall damage per frame; increase for less."
+    },
+    {
+      "name": "Invert Darken",
+      "type": "float",
+      "default": 0.4,
+      "range": "0 or greater",
+      "description": "Increase to darken the inverted areas more; makes them stand out more and look more damaged."
+    },
+    {
+      "name": "Invert Pattern Freq",
+      "type": "float",
+      "default": 2,
+      "range": "0.1 or greater",
+      "description": "Controls the spatial frequency of the invert damage pattern. Increase to make the inverted area pattern finer; decrease for larger areas of damage."
+    },
+    {
+      "name": "Invert Blink Freq",
+      "type": "float",
+      "default": 10,
+      "range": "0.1 or greater",
+      "description": "Controls how fast this type of damage blinks on and off."
+    },
+    {
+      "name": "Invert Always",
+      "type": "float",
+      "default": 0.21,
+      "range": "0 to 1",
+      "description": "Controls how often this type of damage occurs."
+    },
+    {
+      "name": "Flow",
+      "type": "checkbox",
+      "default": true,
+      "description": "Enable image-flow damage, similar to MPEG loss of I frames. Areas of the image sometimes freeze and start moving as a block."
+    },
+    {
+      "name": "Flow Block Freq",
+      "type": "float",
+      "default": 4,
+      "range": "0.1 or greater",
+      "description": "Controls the spatial frequency of the flow damage pattern. Increase to make the flow areas smaller; decrease for larger areas of damage."
+    },
+    {
+      "name": "Flow Damage Amount",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Controls the amount of chroma damage in the flowed areas."
+    },
+    {
+      "name": "Flow Threshold",
+      "type": "float",
+      "default": 0.6,
+      "range": "0 to 1",
+      "description": "Decrease for more overall damage per frame; increase for less."
+    },
+    {
+      "name": "Flow Speed",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Controls the motion speed of the flowed areas."
+    },
+    {
+      "name": "Flow Blink Freq",
+      "type": "float",
+      "default": 8,
+      "range": "0.1 or greater",
+      "description": "Controls how fast this type of damage blinks on and off."
+    },
+    {
+      "name": "Flow Always",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 to 1",
+      "description": "Controls how often this type of damage occurs."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 1.23,
+      "range": "0 or greater",
+      "description": "Used to initialize the random number generator. The actual seed value is not significant, but different seeds give different results and the same value should give a repeatable result."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Determines the method used for dealing with opacity/transparency. All Opaque: render slightly faster when the input is fully opaque (alpha=1). Normal: process opacity normally. As Premult: process as if the image is already premultiplied (colors scaled by opacity); slightly faster but results are premultiplied, which is sometimes less correct."
+    }
+  ],
+  "algorithm": "Cross-dissolve between two clips with a stack of independently switchable digital-video damage effects layered on top. Damage strength ramps up and down over the transition while Dissolve Percent moves from 0 to 1. The damage types are freeze-frame holds with JPEG-style quantization (Freeze), block shifting (Shift), banded noise in bright areas (Brights Noise), pixelation (Pixelate), blocky satellite-TV noise (Block Noise), band inversion/recoloring (Invert), and MPEG-like flow/frozen-block damage (Flow). Intensity and Time Intensity scale how much damage appears spatially and how many frames are affected; Damage Size and Damage Size Rel X scale feature size and aspect ratio. Each type has a threshold, a blink frequency, and an 'Always' probability, plus type-specific controls. Dissolve Speed, Slow In and Slow Out shape the underlying dissolve independently of the damage envelope, Seed makes the random pattern repeatable, and Opacity selects the alpha handling mode."
+}

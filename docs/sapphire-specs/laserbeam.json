@@ -1,0 +1,279 @@
+{
+  "name": "LaserBeam",
+  "url": "https://borisfx.com/documentation/sapphire/ae/laserbeam/",
+  "params": [
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100"
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"]
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"]
+    },
+    {
+      "name": "Start",
+      "type": "point",
+      "default": [-0.444, -0.287],
+      "range": "any"
+    },
+    {
+      "name": "Stop",
+      "type": "point",
+      "default": [0.111, 0.33],
+      "range": "any"
+    },
+    {
+      "name": "Shift",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Position",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Length",
+      "type": "float",
+      "default": 0.5,
+      "range": "0.001 or greater"
+    },
+    {
+      "name": "Width",
+      "type": "float",
+      "default": 0.01,
+      "range": "0.001 or greater"
+    },
+    {
+      "name": "Core Color",
+      "type": "color",
+      "default": [1, 1, 0]
+    },
+    {
+      "name": "Edge Color",
+      "type": "color",
+      "default": [1, 0, 0]
+    },
+    {
+      "name": "Color Balance",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Softness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Fade Back",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Fade Front",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Start Time",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Duration",
+      "type": "float",
+      "default": 10,
+      "range": "0 to 500"
+    },
+    {
+      "name": "Laser Shape",
+      "type": "popup",
+      "default": "Forward",
+      "modes": ["Smooth", "Spear", "Forward", "Backward"]
+    },
+    {
+      "name": "Perspective",
+      "type": "float",
+      "default": 0,
+      "range": "-1 to 1"
+    },
+    {
+      "name": "Use Time",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Breakup",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Smooth",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Atmosphere Amp",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Atmosphere Freq",
+      "type": "float",
+      "default": 4,
+      "range": "0.1 to 20"
+    },
+    {
+      "name": "Atmosphere Detail",
+      "type": "float",
+      "default": 0.8,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Atmosphere Seed",
+      "type": "float",
+      "default": 0.123,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Atmosphere Speed",
+      "type": "float",
+      "default": 1,
+      "range": "any"
+    },
+    {
+      "name": "Affect Alpha",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Combine",
+      "type": "popup",
+      "default": "Screen",
+      "modes": ["Screen", "Add", "Beam Only"]
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"]
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"]
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Show Start",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Show Stop",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Show Shift",
+      "type": "checkbox",
+      "default": "off"
+    }
+  ],
+  "algorithm": "Builds a beam along the line from Start to Stop (both displaced by Shift). Position places the drawn segment's center along that trajectory, where 0 is before the source, 1 is past the target, and intermediate values slide the segment across; when Use Time is on, Position is instead derived from the current frame relative to Start Time and Duration. Length sets the segment extent and Width its thickness, tapered by Laser Shape (circular Smooth profile, symmetric Spear, leading-wide Forward, trailing-wide Backward). Across the width the color ramps from Core Color at the center to Edge Color at the edge per Color Balance. The profile is multiplied by Brightness, softened by Softness/Smooth, faded toward the tails by Fade Back and Fade Front, and roughened by Breakup noise. Perspective biases the segment toward the target (positive) or source (negative) along the trajectory. Atmosphere Amp adds advected fractal noise whose frequency, fine detail, seed, and temporal evolution are set by Atmosphere Freq, Atmosphere Detail, Atmosphere Seed, and Atmosphere Speed. The beam is composited over the Background using Screen, Add, or isolated on black (Beam Only); Affect Alpha optionally adds beam luminosity to the alpha, and the result is blended through the mask."
+}

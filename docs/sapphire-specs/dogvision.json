@@ -1,0 +1,209 @@
+{
+  "name": "DogVision",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dogvision/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Opens the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Opens the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Opens the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before use; softens edges or quantization artifacts and smooths time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Strength of the Mocha mask; lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "bool",
+      "default": false,
+      "description": "Inverts the black and white of the Mocha Mask before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask; 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "vec2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before use."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "enum",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Fast adjusts quickly; High gives a better looking mask shape."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "bool",
+      "default": false,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "bool",
+      "default": false,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "enum",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "How to combine the Mocha Mask and Input Mask when both are supplied."
+    },
+    {
+      "name": "Channels",
+      "type": "enum",
+      "default": "Yellow-Blue",
+      "modes": ["Yellow-Blue", "Cyan-Red", "Magenta-Green"],
+      "description": "Selects which two complementary color channels to use."
+    },
+    {
+      "name": "Rotate Channels",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Hue-shifts the two selected color channels; when non-zero the channels may no longer match the name selected."
+    },
+    {
+      "name": "Blur Channel1",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Smooths the first color channel by this amount."
+    },
+    {
+      "name": "Blur Channel2",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Smooths the second color channel by this amount."
+    },
+    {
+      "name": "Mix Original",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Interpolates between the 2-color result and the original source; 1 gives the original, negative values exaggerate the dog vision effect."
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the result."
+    },
+    {
+      "name": "Offset Darks",
+      "type": "float",
+      "default": 0,
+      "range": "-8 to 2",
+      "description": "Adds this gray value to the darker regions of the result; negative increases contrast."
+    },
+    {
+      "name": "Saturation",
+      "type": "float",
+      "default": 1,
+      "range": "-2 to 8",
+      "description": "Scales color saturation; increase for more intense colors, 0 for monochrome."
+    },
+    {
+      "name": "Weight Source R",
+      "type": "float",
+      "default": 1,
+      "range": "any",
+      "description": "Scales the red of the input clip before processing."
+    },
+    {
+      "name": "Weight Source G",
+      "type": "float",
+      "default": 1,
+      "range": "any",
+      "description": "Scales the green of the input clip before processing."
+    },
+    {
+      "name": "Weight Source B",
+      "type": "float",
+      "default": 1,
+      "range": "any",
+      "description": "Scales the blue of the input clip before processing."
+    },
+    {
+      "name": "Opacity",
+      "type": "enum",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Method used for dealing with opacity/transparency."
+    },
+    {
+      "name": "Mask Use",
+      "type": "enum",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "How the Mask input channels are used to make a monochrome mask."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input before use; smooths the transition between matted and unmatted areas. No effect without a Matte input."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "bool",
+      "default": false,
+      "description": "Inverts the Matte input so the effect is applied where the Matte is black. No effect without a Matte input."
+    }
+  ],
+  "algorithm": "Projects the (source-weighted) RGB input into two opponent color axes instead of three: the pair chosen by Channels is yellow/blue, cyan/red or magenta/green, with Rotate Channels rotating that pair in hue. The two components are optionally low-pass filtered (Blur Channel1/2) and recombined through the complementary color pair, discarding the third axis of color information and yielding the reduced dichromatic gamut attributed to dogs. Brightness and Offset Darks remap tone, Saturation scales the remaining color difference, and Mix Original blends back toward the untouched Source (values above 1 or below 0 exaggerate the effect). The result is composited over the Source through the Mask input, using the Mask Use channel selection, Blur Mask and Invert Mask."
+}

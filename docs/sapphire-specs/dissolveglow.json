@@ -1,0 +1,204 @@
+{
+  "name": "DissolveGlow",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolveglow/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": [
+        "Dissolve Off to Bg",
+        "Dissolve On from Bg"
+      ],
+      "description": "Selects the direction of the transition. Dissolve Off to Bg transitions from the current layer (Foreground) to the Background; Dissolve On from Bg transitions from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If off, the transition is performed manually by animating the Dissolve Percent parameter."
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Auto Trans must be disabled for this parameter to be used. Determines the transition ratio between the Foreground and Background inputs; normally animated from 0 to 100 to perform a complete transition. The curve controlling this parameter can be adjusted for detailed control of the dissolve timing."
+    },
+    {
+      "name": "Dissolve Speed",
+      "type": "float",
+      "default": 3,
+      "range": "1 or greater",
+      "description": "Speed of the dissolve between the From and To clips. At 1 the dissolve takes the entire duration of the effect; higher values shorten the dissolve while the glow ramp-up and ramp-down still take the entire duration. 10 makes the transition snappier, more like a flash-frame cut."
+    },
+    {
+      "name": "Glow Brightness",
+      "type": "float",
+      "default": 6,
+      "range": "0 or greater",
+      "description": "Overall maximum brightness of the glow."
+    },
+    {
+      "name": "Glow Threshold",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 or greater",
+      "description": "Parts of the source clip brighter than this value get glowed. 0.9 makes only the brightest spots glow; 0 makes every non-black area glow."
+    },
+    {
+      "name": "Glow Color",
+      "type": "color",
+      "default": [
+        1,
+        1,
+        1
+      ],
+      "description": "Overall color of the glow."
+    },
+    {
+      "name": "Glow Width",
+      "type": "float",
+      "default": 0.4,
+      "range": "0 or greater",
+      "description": "The width of the glow. This and all the width parameters can be adjusted with the Width widget. A zero glow width still enhances the bright areas; set Glow Brightness to zero to pass the sources through unchanged."
+    },
+    {
+      "name": "Width X",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the horizontal glow width. Set to 0 for vertical only."
+    },
+    {
+      "name": "Width Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the vertical glow width. Set to 0 for horizontal only."
+    },
+    {
+      "name": "Width Red",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the red glow width. If the red, green and blue widths are equal the glows match the color of the source; if not equal, the glows vary in color with distance."
+    },
+    {
+      "name": "Width Green",
+      "type": "float",
+      "default": 1.2,
+      "range": "0 or greater",
+      "description": "Scales the green glow width."
+    },
+    {
+      "name": "Width Blue",
+      "type": "float",
+      "default": 1.4,
+      "range": "0 or greater",
+      "description": "Scales the blue glow width."
+    },
+    {
+      "group": "Rel From Parameters",
+      "name": "Rel From Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Relative brightness of the glow on the outgoing (From) clip."
+    },
+    {
+      "group": "Rel From Parameters",
+      "name": "Rel From Width",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Relative width of the glow on the outgoing (From) clip."
+    },
+    {
+      "group": "Rel From Parameters",
+      "name": "From Offset Threshold",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Extra threshold to apply to the glow on the outgoing (From) clip."
+    },
+    {
+      "group": "Rel From Parameters",
+      "name": "Rel From Color",
+      "type": "color",
+      "default": [
+        1,
+        1,
+        1
+      ],
+      "description": "Relative color of the glow on the outgoing (From) clip."
+    },
+    {
+      "group": "Rel To Parameters",
+      "name": "Rel To Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Relative brightness of the glow on the incoming (To) clip."
+    },
+    {
+      "group": "Rel To Parameters",
+      "name": "Rel To Width",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Relative width of the glow on the incoming (To) clip (documentation text says 'brightness', range 0 or greater)."
+    },
+    {
+      "group": "Rel To Parameters",
+      "name": "To Offset Threshold",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Extra threshold to apply to the glow on the incoming (To) clip."
+    },
+    {
+      "group": "Rel To Parameters",
+      "name": "Rel To Color",
+      "type": "color",
+      "default": [
+        1,
+        1,
+        1
+      ],
+      "description": "Relative color of the glow on the incoming (To) clip."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Method used for dealing with opacity/transparency. All Opaque renders slightly faster when the input is fully opaque; Normal processes opacity normally; As Premult processes as if the image is already premultiplied (faster, but results are premultiplied and sometimes less correct)."
+    },
+    {
+      "name": "Show Glow Width",
+      "type": "checkbox",
+      "default": true,
+      "description": "Turns the on-screen widget for Glow Width on or off. Only appears on AE and Premiere, where on-screen widgets are supported."
+    }
+  ],
+  "algorithm": "Cross-dissolve between the current layer (From) and the Background (To) driven by Dissolve Percent, or by an automatic ramp when Auto Trans is on; Dissolve Speed compresses the actual dissolve toward the middle of the effect while the glow ramp spans the whole duration. Each clip is glowed before the mix: pixels brighter than Glow Threshold (a luminance level; 0 glows everything non-black, 0.9 only the brightest spots) are isolated and spread into a soft glow whose width is Glow Width, scaled horizontally and vertically by Width X and Width Y (0 disables that direction) and per channel by Width Red/Green/Blue. Unequal channel widths make the glow change color with distance from the source; equal widths keep the source color. The glow is tinted by Glow Color and scaled by Glow Brightness. Glow intensity ramps up from the start, peaks at the middle of the transition and ramps back down at the end, producing a bright flash through the cut. Rel From Brightness/Width/From Offset Threshold/Rel From Color and Rel To Brightness/Width/To Offset Threshold/Rel To Color give each side independent glow strength, width, threshold bias and tint, so the outgoing and incoming clips can bloom differently. A zero glow width still enhances bright areas; set Glow Brightness to 0 for an unchanged pass-through. Opacity selects All Opaque, Normal or As Premult processing for the transparency of the result."
+}

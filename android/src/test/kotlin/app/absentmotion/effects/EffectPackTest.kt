@@ -193,6 +193,31 @@ class EffectPackTest {
         assertEquals(listOf("aecolor", "aetone", "aeshake", "aeblur", "aeglow", "aedistort", "aetime", "aestylize", "aenoise", "aekey"), catalog.aeGroups().map { it.first })
     }
 
+    @Test fun afterEffectsEffectsAreSplitByVendor() {
+        val ae = catalog.definitions.filter { it.category == "ae" }
+        assertEquals(listOf("sapphire" to "Sapphire", "aftereffects" to "After Effects", "cycore" to "CyCoreFX HD"), catalog.aeVendors())
+        for (effect in ae) {
+            val expected = when {
+                effect.key.startsWith("sapphire_") -> "sapphire"
+                effect.name.startsWith("CC") -> "cycore"
+                else -> "aftereffects"
+            }
+            assertEquals(effect.key, expected, effect.vendor)
+        }
+        for ((vendor, _) in catalog.aeVendors()) {
+            val groups = catalog.aeGroups(vendor).map { it.first }
+            assertEquals(vendor, groups.distinct(), groups)
+            assertEquals(vendor, ae.filter { it.vendor == vendor }.mapNotNull { it.group }.distinct().toSet(), groups.toSet())
+            assertTrue(vendor, groups.isNotEmpty())
+            assertTrue(vendor, ae.filter { it.vendor == vendor }.all { it.group in groups })
+        }
+        assertEquals("aftereffects", EffectDefinition("absent.x", "x", "X", "ae", "", emptyList(), native = true).vendor)
+        val cc = EffectDefinition.parse(JSONObject("""{"id":"ccdemo","name":"CC Demo","category":"ae","group":"aeglow","native":true}"""))
+        assertEquals("cycore", cc.vendor)
+        val sapphire = EffectDefinition.parse(JSONObject("""{"id":"sapphiredemo","name":"Sapphire Demo","category":"ae","group":"aeglow","vendor":"sapphire","native":true}"""))
+        assertEquals("sapphire", sapphire.vendor)
+    }
+
     @Test fun thumbnailsStaySmallAndMovingEffectsAnimate() {
         val thumbs = File(pack, "thumb").listFiles()!!.filter { it.extension == "webp" }
         for (thumb in thumbs) assertTrue("${thumb.name} is ${thumb.length()} bytes", thumb.length() <= 400_000)

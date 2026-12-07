@@ -1,0 +1,24 @@
+{
+  "name": "CardFlip",
+  "url": "https://borisfx.com/documentation/sapphire/ae/cardflip/",
+  "params": [
+    { "name": "Load Preset", "type": "button", "default": null, "range": null, "description": "Brings up the Preset Browser to browse all available presets for this effect." },
+    { "name": "Save Preset", "type": "button", "default": null, "range": null, "description": "Brings up the Preset Save dialog to save a preset for this effect." },
+    { "name": "Transition Dir", "type": "enum", "default": "Wipe Off to Bg", "range": null, "modes": ["Wipe Off to Bg", "Wipe On from Bg"], "description": "Selects the direction of the transition." },
+    { "name": "Auto Trans", "type": "enum", "default": "No", "range": null, "modes": ["Yes", "No"], "description": "If enabled, a transition is performed automatically between the first and last frames of the layer; if off, the transition is performed manually by animating Amount." },
+    { "name": "Amount", "type": "float", "default": 0, "range": "0 to 1", "description": "Transition ratio between the Foreground (from) and Background (to) inputs, normally animated from 0 to 1. Only used when Auto Trans is disabled." },
+    { "name": "Slow In", "type": "float", "default": 0.5, "range": "0 to 1", "description": "If positive, causes the transition to start more gradually." },
+    { "name": "Slow Out", "type": "float", "default": 0.5, "range": "0 to 1", "description": "If positive, causes the transition to end more gradually." },
+    { "name": "Revolutions", "type": "integer", "default": 1, "range": "0 or greater", "description": "Number of times the clip flips over during the transition: 1 for a simple flip, 2 or more for a spinning transition, 0 for a slide/shuffle." },
+    { "name": "Spin Direction", "type": "enum", "default": "Left", "range": null, "modes": ["Left", "Right", "Up", "Down"], "description": "Direction of the spin: horizontal left, horizontal right, vertical up, or vertical down." },
+    { "name": "Shift", "type": "float", "default": 0, "range": "0 or greater", "description": "Slides the clips horizontally or vertically apart during the first half of the transition, then toward each other in the second half. Values of 1 or greater prevent overlap at the midpoint." },
+    { "name": "Shift Direction", "type": "enum", "default": "Left", "range": null, "modes": ["Left", "Right", "Up", "Down"], "description": "Direction of the shift; the outgoing and incoming clips move in opposite directions." },
+    { "name": "Perspective Amount", "type": "float", "default": 1, "range": "0.25 to 4", "description": "Controls the amount of lens telescoping while the clips are flipping over. Increase for more 3D perspective." },
+    { "name": "Shadow Color", "type": "color", "default": [0, 0, 0], "range": null, "description": "Color of the drop shadow cast from the front clip onto the back clip." },
+    { "name": "Shadow Opacity", "type": "float", "default": 2, "range": "0 or greater", "description": "Opacity of the shadow; values near 0 give subtle transparent shadows, values near 1.0 give stronger shadows." },
+    { "name": "Shadow Blur", "type": "float", "default": 0.088, "range": "0 or greater", "description": "Determines the softness of the shadow." },
+    { "name": "Shadow Shift", "type": "vec2", "default": [0, 0], "range": "any", "description": "Horizontal and vertical offset of the shadow." },
+    { "name": "Opacity", "type": "enum", "default": "Normal", "range": null, "modes": ["All Opaque", "Normal", "As Premult"], "description": "Determines the method used for dealing with opacity/transparency." }
+  ],
+  "algorithm": "Transitions between the Foreground (outgoing) and Background (incoming) clips by warping the outgoing clip as a flat card that rotates about the selected horizontal or vertical axis in 3D while the incoming clip is revealed behind it. Amount drives the transition progress; Revolutions sets how many flips occur (0 produces a slide/shuffle instead of a spin); Shift translates the two clips apart during the first half and back together during the second; Perspective Amount modulates a virtual lens projection for the 3D telescoping look. A soft drop shadow (color, opacity, blur, offset) is cast from the front card onto the back clip. Slow In/Slow Out ease the transition ends. If no Background input is supplied, a fully transparent background is used, showing whatever lies behind."
+}

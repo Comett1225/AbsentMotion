@@ -1,0 +1,332 @@
+{
+  "name": "TextureFolded",
+  "url": "https://borisfx.com/documentation/sapphire/ae/texturefolded/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "button",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "slider",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using; softens edges or quantization artifacts of the mask and smooths out time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask; lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Inverts the black and white of the Mocha Mask before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask; 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "slider",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "slider",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": false,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied: Union uses the area covered by both together, Intersect uses the overlapping area, Mocha Only ignores the Input Mask."
+    },
+    {
+      "name": "Frequency",
+      "type": "slider",
+      "default": 4,
+      "range": "0.01 or greater",
+      "description": "The spatial frequency of the texture. Increase to zoom out, decrease to zoom in."
+    },
+    {
+      "name": "Frequency Rel X",
+      "type": "slider",
+      "default": 1,
+      "range": "0.01 or greater",
+      "description": "The relative horizontal frequency of the texture. Increase to stretch it vertically or decrease to stretch it horizontally."
+    },
+    {
+      "name": "Octaves",
+      "type": "integer",
+      "default": 1,
+      "range": "1 to 10",
+      "description": "The number of summed layers of noise. Each octave is twice the frequency and half the amplitude of the previous; a single octave gives a smooth texture, adding octaves approaches fractal (1/f) noise."
+    },
+    {
+      "name": "Seed",
+      "type": "slider",
+      "default": 0.432,
+      "range": "0 or greater",
+      "description": "Initializes the random number generator; different seeds give different results and the same value gives a repeatable result."
+    },
+    {
+      "name": "Fold Amp",
+      "type": "slider",
+      "default": 72,
+      "range": "any",
+      "description": "The angle of the folding distortions."
+    },
+    {
+      "name": "Fold Freq",
+      "type": "slider",
+      "default": 0.5,
+      "range": "0.01 or greater",
+      "description": "The frequency of the noise used for the folding distortions."
+    },
+    {
+      "name": "Fold Octaves",
+      "type": "integer",
+      "default": 1,
+      "range": "1 to 10",
+      "description": "The number of octaves of noise used for the folding distortions."
+    },
+    {
+      "name": "Shift",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Translation offset of the texture; since it is procedurally generated it can be shifted with no repeating units or seams."
+    },
+    {
+      "name": "Fold Start",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "The offset of the folding effect."
+    },
+    {
+      "name": "Fold Speed",
+      "type": "point",
+      "default": [1, 0],
+      "range": "any",
+      "description": "The speed of the animated folding effect; if non-zero, the folding automatically undulates at this rate."
+    },
+    {
+      "name": "Pre Scale Lights",
+      "type": "slider",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the noise pattern by this value before applying the color parameters."
+    },
+    {
+      "name": "Pre Offset Darks",
+      "type": "slider",
+      "default": 0,
+      "range": "any",
+      "description": "Offsets the darker regions of the noise pattern before applying the color parameters."
+    },
+    {
+      "name": "Brightness1",
+      "type": "slider",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of Color1; increase for more contrast."
+    },
+    {
+      "name": "Color1",
+      "type": "color",
+      "default": [1, 1, 1],
+      "range": "any",
+      "description": "The color of the 'brighter' parts of the texture; result colors are interpolated between Color0 and Color1."
+    },
+    {
+      "name": "Mid Color1 Enable",
+      "type": "checkbox",
+      "default": false,
+      "description": "Turns the Mid Color1 parameter on or off."
+    },
+    {
+      "name": "Mid Color1",
+      "type": "color",
+      "default": [0.7, 0.7, 0.7],
+      "range": "any",
+      "description": "'Darker' mid color between Color1 and Color0."
+    },
+    {
+      "name": "Mid Color2 Enable",
+      "type": "checkbox",
+      "default": false,
+      "description": "Turns the Mid Color2 parameter on or off."
+    },
+    {
+      "name": "Mid Color2",
+      "type": "color",
+      "default": [0.5, 0.5, 0.5],
+      "range": "any",
+      "description": "Mid color between Color1 and Color0."
+    },
+    {
+      "name": "Mid Color3 Enable",
+      "type": "checkbox",
+      "default": false,
+      "description": "Turns the Mid Color3 parameter on or off."
+    },
+    {
+      "name": "Mid Color3",
+      "type": "color",
+      "default": [0.2, 0.2, 0.2],
+      "range": "any",
+      "description": "'Lighter' mid color between Color1 and Color0."
+    },
+    {
+      "name": "Color0",
+      "type": "color",
+      "default": [0, 0, 0],
+      "range": "any",
+      "description": "The color of the 'darker' parts of the texture."
+    },
+    {
+      "name": "Offset0",
+      "type": "slider",
+      "default": 0,
+      "range": "any",
+      "description": "Adds this value to Color0; decrease to a negative value for more contrast."
+    },
+    {
+      "name": "Scale Lights",
+      "type": "slider",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the result after the colors are applied to the image."
+    },
+    {
+      "name": "Offset Darks",
+      "type": "slider",
+      "default": 0,
+      "range": "-8 to 2",
+      "description": "Adds this gray value to the darker regions of the result; can be negative to increase contrast."
+    },
+    {
+      "name": "Hue Shift",
+      "type": "slider",
+      "default": 0,
+      "range": "any",
+      "description": "Shifts the hue of the texture, in revolutions from red to green to blue to red."
+    },
+    {
+      "name": "Saturation",
+      "type": "slider",
+      "default": 1,
+      "range": "-2 to 8",
+      "description": "Scales color saturation; increase for more intense colors, set to 0 for monochrome."
+    },
+    {
+      "name": "Bg Brightness",
+      "type": "slider",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "The background brightness is scaled by this value before being combined with the texture."
+    },
+    {
+      "name": "Combine",
+      "type": "popup",
+      "default": "Texture Only",
+      "modes": ["Texture Only", "Mult", "Add", "Screen", "Difference", "Overlay"],
+      "description": "Determines how the texture is combined with the Background: Texture Only gives only the texture, Mult multiplies, Add adds, Screen blends with a screen operation, Difference takes the difference, Overlay uses an overlay function."
+    },
+    {
+      "name": "Input Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency of the input."
+    },
+    {
+      "name": "Output Opacity",
+      "type": "popup",
+      "default": "Copy From Input",
+      "modes": ["All Opaque", "Copy From Input"],
+      "description": "Determines the opacity/transparency of the result: All Opaque makes it fully opaque, Copy From Input copies opacity from the current layer."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask: the luminance of RGB or only the Alpha channel."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "slider",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input by this amount before using; provides a smoother transition between matted and unmatted areas, and has no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": false,
+      "description": "Inverts the Matte input so the effect is applied to areas where the Matte is black instead of white; has no effect unless the Matte input is provided."
+    }
+  ],
+  "algorithm": "Generates a procedural fractal noise field at Frequency/Frequency Rel X summed over Octaves (each octave doubling frequency and halving amplitude), offset by Shift and seeded by Seed. A second noise field (Fold Freq/Fold Octaves, offset by Fold Start, animated by Fold Speed) provides a distortion angle scaled by Fold Amp that warps the texture coordinates, producing the appearance of folded cloth or liquid that undulates over time. The resulting pattern is pre-scaled (Pre Scale Lights, Pre Offset Darks), then mapped through a color ramp interpolating Color0 through the optional Mid Colors to Color1 (Brightness1 scales Color1, Offset0 offsets Color0), followed by Scale Lights, Offset Darks, Hue Shift and Saturation. The texture is finally combined with the Background using Combine (default Texture Only) and masked via the Mask input; opacity is either copied from the input or forced opaque."
+}

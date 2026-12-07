@@ -1,0 +1,160 @@
+{
+  "name": "Monochrome",
+  "url": "https://borisfx.com/documentation/sapphire/ae/monochrome/",
+  "params": [
+    {
+      "name": "Mocha Project",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using. This can soften the edges or quantization artifacts of the mask, and smooth out time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "float (X & Y)",
+      "default": "[0 0]",
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": [
+        "Fast",
+        "High"
+      ],
+      "description": "Selects whether Dilate Mocha adjusts quickly in default Fast mode or looks better in High quality mode. Fast dilates for quick adjustments; High produces a better looking mask shape."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Ignore the Mocha Mask and apply the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Bypass the effect and show the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": [
+        "Union",
+        "Intersect",
+        "Mocha Only"
+      ],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied to the effect. Union uses the area covered by both masks together; Intersect uses the area that overlaps between the two masks; Mocha Only ignores the Input Mask and only uses the Mocha Mask."
+    },
+    {
+      "name": "Weight Red",
+      "type": "float",
+      "default": 0.3,
+      "range": "-1 to 1",
+      "description": "The relative contribution of the source's red channel. To simulate a black and white exposure using a red filter, set this to 1 and set the green and blue weights to 0."
+    },
+    {
+      "name": "Weight Green",
+      "type": "float",
+      "default": 0.5,
+      "range": "-1 to 1",
+      "description": "The relative contribution of the source's green channel."
+    },
+    {
+      "name": "Weight Blue",
+      "type": "float",
+      "default": 0.2,
+      "range": "-1 to 1",
+      "description": "The relative contribution of the source's blue channel."
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the result."
+    },
+    {
+      "name": "Mix With Source",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Interpolates between the result (0) and the original source (1)."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": [
+        "Luma",
+        "Alpha"
+      ],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask. Luma uses the luminance of the RGB channels; Alpha uses only the Alpha channel."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input by this amount before using. This can provide a smoother transition between the matted and unmatted areas. It has no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If on, inverts the Matte input so the effect is applied to areas where the Matte is black instead of white. This has no effect unless the Matte input is provided."
+    }
+  ],
+  "algorithm": "Generates a monochrome version of the source clip as a weighted sum of its red, green and blue channels using Weight Red, Weight Green and Weight Blue. The three weights are normalized to sum to 1 before use, so overall brightness stays roughly constant while the color response changes; this simulates a color filter in front of a black-and-white camera (for example, a high red weight darkens blue sky). The result is multiplied by Brightness and then interpolated with the original source using Mix With Source (0 = monochrome result, 1 = original). The Mocha mask (blur, opacity, invert, resize, shift, dilate, dilation quality) is combined with the input Mask using Combine Masks (Union, Intersect, Mocha Only), and the resulting matte blends the effect with the Source; Mask Use selects luma or alpha for the input Mask, while Blur Mask and Invert Mask shape that matte."
+}

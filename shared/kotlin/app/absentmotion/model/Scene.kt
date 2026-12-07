@@ -221,13 +221,53 @@ value class Scene(val node: XmlNode) {
 
         fun parse(xml: String) = parse(xml.reader())
 
-        fun parse(source: java.io.Reader) = Scene(XmlNode.parse(source).withoutAnyValueLinks().withoutStrayBlends().uniqueIds())
+        fun parse(source: java.io.Reader) = Scene(XmlNode.parse(source).normalised())
 
-        fun parseForEngine(xml: String): Pair<Scene, String> = XmlNode.parse(xml).withoutAnyValueLinks().withoutStrayBlends().let { raw ->
-            raw.uniqueIds().let { node -> Scene(node) to if (node === raw) xml else node.toXml() }
+        fun header(source: java.io.Reader) = Scene(XmlNode.parseRoot(source))
+
+        fun parseForEngine(xml: String): Pair<Scene, String> = XmlNode.parse(xml).let { raw ->
+            val node = raw.normalised()
+            Scene(node) to if (node === raw) xml else node.toXml()
         }
 
-        private fun XmlNode.uniqueIds(): XmlNode = if (duplicateLayerIds()) withUniqueLayerIds() else this
+        private fun XmlNode.normalised(): XmlNode {
+            val foundIds = HashSet<Long>()
+            var duplicate = false
+            fun clean(node: XmlNode, blends: Boolean): XmlNode {
+                if (node.name in LAYER_TAGS) node["id"]?.toLongOrNull()?.let { id ->
+                    if (id != 0L && !foundIds.add(id)) duplicate = true
+                }
+                var changed = false
+                var out: ArrayList<XmlNode>? = null
+                val kids = node.children
+                fun buffer(upTo: Int): ArrayList<XmlNode> {
+                    out?.let { return it }
+                    return ArrayList<XmlNode>(kids.size).also {
+                        it.addAll(kids.subList(0, upTo))
+                        out = it
+                    }
+                }
+                for (i in kids.indices) {
+                    val child = kids[i]
+                    if (child.name == "valueLink") {
+                        buffer(i)
+                        changed = true
+                        continue
+                    }
+                    val plain = if (blends && child.name in Unblended && child["blending"] != null) child.with("blending", null) else child
+                    val deep = clean(plain, plain.name == "scene" || plain.name == "embedScene")
+                    if (deep !== child) {
+                        buffer(i).add(deep)
+                        changed = true
+                    } else {
+                        out?.add(deep)
+                    }
+                }
+                return if (changed) copy(children = out ?: kids) else this
+            }
+            val cleaned = clean(this, true)
+            return if (duplicate) cleaned.withUniqueLayerIds(ids = foundIds) else cleaned
+        }
 
         fun create(title: String, width: Int, height: Int, fps: Int, bgColor: Int) = Scene(
             XmlNode(
@@ -476,14 +516,3 @@ fun parseColor(text: String?): Int? = text?.removePrefix("#")?.takeIf { it.lengt
 fun formatColor(argb: Int): String = String.format(Locale.US, "#%08x", argb)
 
 private val Unblended = setOf("audio", "camera", "nullobj", "light")
-
-internal fun XmlNode.withoutStrayBlends(): XmlNode {
-    var changed = false
-    val kids = children.map { child ->
-        val plain = if (child.name in Unblended && child["blending"] != null) child.with("blending", null) else child
-        val deep = if (plain.name == "embedScene" || plain.name == "scene") plain.withoutStrayBlends() else plain
-        if (deep !== child) changed = true
-        deep
-    }
-    return if (changed) copy(children = kids) else this
-}

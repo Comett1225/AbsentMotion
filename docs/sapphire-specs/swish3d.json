@@ -1,0 +1,266 @@
+{
+  "name": "Swish3D",
+  "url": "https://borisfx.com/documentation/sapphire/ae/swish3d/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mode",
+      "type": "popup",
+      "default": "Blur Warp",
+      "modes": ["Blur Warp", "Chroma Warp"],
+      "description": "Selects the type of motion blur to apply when moving the From and To clips: Blur Warp is normal motion blur similar to the BlurMotion effect; Chroma Warp moves the color channels by different amounts, creating a color fringing effect similar to WarpChroma."
+    },
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Wipe Off to Bg",
+      "modes": ["Wipe Off to Bg", "Wipe On from Bg"],
+      "description": "Selects the direction of the transition: Wipe Off to Bg transitions from the current layer to the Background; Wipe On from Bg transitions from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": ["Yes", "No"],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If this is off, the transition is performed manually by animating the Wipe Percent parameter."
+    },
+    {
+      "name": "Wipe Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Auto Trans must be disabled for this parameter to be used. It determines the transition ratio between the From and To inputs, and would normally be animated from 0 to 100 to perform a complete transition. The curve controlling this parameter can be adjusted for more detailed control over the timing of the wipe."
+    },
+    {
+      "name": "Center",
+      "type": "point2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "The location of the 3D center in screen coordinates relative to the center of the frame. This parameter can be set by enabling and moving the Center Widget. Note that moving the 3D center can also cause the 3D size to change so that the current value of Wipe Amount remains correct."
+    },
+    {
+      "name": "Motion Blur",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the amount of motion blur to use."
+    },
+    {
+      "name": "Z Dist",
+      "type": "float",
+      "default": 0.5,
+      "range": "0.001 or greater",
+      "description": "The 'distance' to transform the From clip. Values greater than 1.0 move it farther away and make it smaller. Values less than 1.0 move the image closer and enlarge it. By default, the To clip is also transformed by the opposite of this value."
+    },
+    {
+      "name": "Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Rotates by the specified angle in degrees."
+    },
+    {
+      "name": "Swivel",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Rotates left or right in 3D about a vertical axis."
+    },
+    {
+      "name": "Tilt",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Rotates up or down in 3D about a horizontal axis. You can use Swivel and Tilt together to rotate about arbitrary diagonal axes."
+    },
+    {
+      "name": "Perspective Amount",
+      "type": "float",
+      "default": 1,
+      "range": "0.25 to 4",
+      "description": "Controls the amount of lens telescoping while applying Swivel and Tilt. Increase for more 3D perspective."
+    },
+    {
+      "name": "Shift",
+      "type": "point2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Translation of the 3D pattern."
+    },
+    {
+      "name": "Scale",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the size of the clips."
+    },
+    {
+      "name": "Scale Rel",
+      "type": "point2",
+      "default": [1, 1],
+      "range": "0 to 2",
+      "description": "Scales the relative horizontal or vertical size of the clips."
+    },
+    {
+      "name": "Shear",
+      "type": "point2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Shears horizontally or vertically."
+    },
+    {
+      "name": "Rel Amp From",
+      "type": "float",
+      "default": 1,
+      "range": "any",
+      "description": "Scales the amount of transformation applied to the From clip. Set to zero to disable moving the From clip. Make negative to reverse the motion."
+    },
+    {
+      "name": "Rel Amp To",
+      "type": "float",
+      "default": -1,
+      "range": "any",
+      "description": "Scales the amount of transformation applied to the To clip. By default, the To clip is transformed in the opposite direction of the From clip. Set to zero to disable moving the To clip. Make positive to move the To clip in the same direction as the From clip."
+    },
+    {
+      "name": "Fade",
+      "type": "popup",
+      "default": "From and To",
+      "modes": ["From and To", "Only From", "Only To"],
+      "description": "Determines which clips are faded in or out during the transition: From and To cross fades both clips during the transition; Only From fades out the From clip and composites that over the To clip, causing the To clip to remain fully opaque where the From clip does not overlap with it; Only To fades in the To clip and composites that over the From clip, causing the From clip to remain fully opaque where the To clip does not overlap with it."
+    },
+    {
+      "name": "Fade Mid Time",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "description": "The midpoint in time of the image dissolve. Decrease for an earlier dissolve or increase for a later dissolve. If this is 1.0 the From clip will remain fully opaque for the entire transition. You can use this in combination with the Fade parameter to create various reveals without fading either clip. For example set Fade Mid Time to 1.0, Fade to Only From, and then Shift and/or Rotate to cause the From clip to move off the screen."
+    },
+    {
+      "name": "Slow In",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "description": "If positive, causes the transition to start more gradually."
+    },
+    {
+      "name": "Slow Out",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "description": "If positive, causes the transition to end more gradually."
+    },
+    {
+      "name": "Wrap From",
+      "type": "X & Y popup menu",
+      "default": ["Reflect", "Reflect"],
+      "modes": ["No", "Tile", "Reflect"],
+      "description": "Determines the method for accessing outside the borders of the From image: No gives black beyond the borders; Tile repeats a copy of the image; Reflect repeats a mirrored copy, which often makes edges less visible."
+    },
+    {
+      "name": "Wrap To",
+      "type": "X & Y popup menu",
+      "default": ["Reflect", "Reflect"],
+      "modes": ["No", "Tile", "Reflect"],
+      "description": "Determines the method for accessing outside the borders of the To image: No gives black beyond the borders; Tile repeats a copy of the image; Reflect repeats a mirrored copy, which often makes edges less visible."
+    },
+    {
+      "name": "Filter",
+      "type": "boolean",
+      "default": true,
+      "description": "If enabled, the image is adaptively filtered when it is resampled. This gives better quality results when the image is warped smaller."
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the result. This can be animated to brighten the result during the transition, but should typically start and end at 1.0 to avoid any pop at the start or end of the transition."
+    },
+    {
+      "name": "Mid Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the result at the middle of the transition by this amount. Automatically ramps to this brightness and then back again during the transition."
+    },
+    {
+      "name": "Steps",
+      "type": "integer",
+      "default": 8,
+      "range": "3 to 100",
+      "description": "The number of spectrum samples to include along the path between the From (red) and To (blue) transformations. More steps give a smoother result, but require more time to process."
+    },
+    {
+      "name": "Color1",
+      "type": "rgb",
+      "default": [1, 0, 0],
+      "description": "The color at the From transformation."
+    },
+    {
+      "name": "Color2",
+      "type": "rgb",
+      "default": [0, 1, 0],
+      "description": "The color midway between the From and To transformations."
+    },
+    {
+      "name": "Color3",
+      "type": "rgb",
+      "default": [0, 0, 1],
+      "description": "The color at the To transformation."
+    },
+    {
+      "name": "White Balance",
+      "type": "boolean",
+      "default": false,
+      "description": "When enabled, the three colors are adjusted internally so they sum to white. In this case, the colors of unwarped regions are not affected and the average color of the result remains the same."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency: All Opaque renders slightly faster when the input image is fully opaque (alpha=1); Normal processes opacity normally; As Premult processes as if the image is already premultiplied (colors scaled by opacity), which also renders slightly faster but the results are also premultiplied and sometimes less correct. If your image has sharp color changes where the matte channel also has sharp edges, you may get better results with Normal mode."
+    },
+    {
+      "name": "Show To Shift",
+      "type": "boolean",
+      "default": false,
+      "description": "Turns on or off the screen user interface for adjusting the To Shift parameter. This parameter only appears on AE and Premiere, where on-screen widgets are supported."
+    },
+    {
+      "name": "Show To Transform",
+      "type": "boolean",
+      "default": true,
+      "description": "Turns on or off the screen user interface for adjusting the To Z Dist and To Rotate parameters. This parameter only appears on AE and Premiere, where on-screen widgets are supported."
+    },
+    {
+      "name": "Show From Shift",
+      "type": "boolean",
+      "default": false,
+      "description": "Turns on or off the screen user interface for adjusting the From Shift parameter. This parameter only appears on AE and Premiere, where on-screen widgets are supported."
+    },
+    {
+      "name": "Show From Transform",
+      "type": "boolean",
+      "default": true,
+      "description": "Turns on or off the screen user interface for adjusting the From Z Dist and From Rotate parameters. This parameter only appears on AE and Premiere, where on-screen widgets are supported."
+    },
+    {
+      "name": "Show Center",
+      "type": "boolean",
+      "default": true,
+      "description": "Turns on or off the screen user interface for adjusting the Center parameter. This parameter only appears on AE and Premiere, where on-screen widgets are supported."
+    }
+  ],
+  "algorithm": "Dissolves between the From (Foreground) and To (Background) clips while applying a 3D move to each. The From clip is transformed by Z Dist (distance/scale), Rotate, Swivel (rotation about a vertical axis), Tilt (rotation about a horizontal axis), Shift, Scale, Scale Rel, and Shear, with Perspective Amount controlling lens telescoping during Swivel/Tilt and Center setting the 3D pivot relative to the frame center. By default the To clip receives the opposite transform; Rel Amp From and Rel Amp To scale each side independently, so either clip can be frozen, reversed, or moved in the same direction. Wipe Percent drives the transition progress (or Auto Trans runs it across the layer), Slow In/Slow Out ease the ends, and Fade selects cross-dissolve versus fading only one clip over the other. Fade Mid Time moves the dissolve midpoint so the From clip can remain opaque longer for a reveal. Motion blur is rendered by sampling Steps positions along the transformation path; Mode selects normal directional blur (Blur Warp) or per-channel displacement (Chroma Warp), Motion Blur scales the effect, and Color1/Color2/Color3 tint the From, middle, and To samples, with White Balance normalizing the colors to white so average color is preserved. Brightness and Mid Brightness scale the result, the latter automatically ramping up and back down at the transition midpoint. Out-of-bounds sampling for each clip follows Wrap From/Wrap To (No = black, Tile = repeated, Reflect = mirrored), and Filter enables adaptive resampling for cleaner warps. Opacity selects opaque fast-path, normal, or premultiplied alpha handling."
+}

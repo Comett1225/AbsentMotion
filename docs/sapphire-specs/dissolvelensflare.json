@@ -1,0 +1,343 @@
+{
+  "name": "DissolveLensFlare",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolvelensflare/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": [
+        "Dissolve Off to Bg",
+        "Dissolve On from Bg"
+      ],
+      "description": "Selects the direction of the transition. Dissolve Off to Bg transitions from the current layer (Foreground) to the Background; Dissolve On from Bg transitions from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If off, the transition is performed manually by animating the Dissolve Percent parameter."
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Auto Trans must be disabled for this parameter to be used. Determines the transition ratio between the Foreground and Background inputs; normally animated from 0 to 100 to perform a complete transition. The curve controlling this parameter can be adjusted for detailed control of the dissolve timing."
+    },
+    {
+      "name": "Dissolve Speed",
+      "type": "float",
+      "default": 3,
+      "range": "1 or greater",
+      "description": "Speed of the dissolve between the From and To clips. At 1 the dissolve takes the entire duration of the effect; higher values shorten the dissolve while the lens flare still changes size and brightness over the entire duration. 10 makes the transition snappier, more like a flash-frame cut."
+    },
+    {
+      "name": "Hotspot Center",
+      "type": "point",
+      "default": [
+        0,
+        0
+      ],
+      "range": "any",
+      "description": "X & Y location through which the brightest spot of the flare passes at the center of the transition."
+    },
+    {
+      "name": "Hotspot Speed",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Speed at which the flare sweeps across the screen. Set to zero to make the lens flare grow and shrink in place."
+    },
+    {
+      "name": "Hotspot Angle",
+      "type": "float",
+      "default": -25,
+      "range": "any",
+      "description": "The angle at which the flare sweeps across the screen."
+    },
+    {
+      "name": "Pivot",
+      "type": "point",
+      "default": [
+        0,
+        0
+      ],
+      "range": "any",
+      "description": "X & Y pivot location in screen coordinates. The elements of the flare lie on a line between the Hotspot and the Pivot."
+    },
+    {
+      "name": "Flare Brightness",
+      "type": "float",
+      "default": 8,
+      "range": "0 or greater",
+      "description": "The maximum brightness of the flare at the center of the transition."
+    },
+    {
+      "name": "Flare Fade",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "The fraction by which the brightness is reduced at the beginning and end of the transition."
+    },
+    {
+      "name": "Flare Width",
+      "type": "float",
+      "default": 2.5,
+      "range": "0 or greater",
+      "description": "The maximum width of the flare at the center of the transition."
+    },
+    {
+      "name": "Flare Shrink",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "description": "The fraction by which the flare width is reduced at the beginning and end of the transition."
+    },
+    {
+      "name": "Rel Heights",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the vertical dimension of all the flare elements, making them elliptical instead of circular. Can also be adjusted with the Scale Widths widget."
+    },
+    {
+      "name": "Lens",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "The type of lens flare to apply. Custom lens flare types can be made, or existing types modified, by editing the flare in the flare designer."
+    },
+    {
+      "group": "Flare Details Parameters",
+      "name": "Rays Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Rotates the ray elements of the lens flare, if any, in degrees."
+    },
+    {
+      "group": "Flare Details Parameters",
+      "name": "Color",
+      "type": "color",
+      "default": [
+        1,
+        1,
+        1
+      ],
+      "description": "Scales the color of all flare elements."
+    },
+    {
+      "group": "Flare Details Parameters",
+      "name": "Gamma",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Increasing gamma brightens the flare, and especially boosts the darker elements."
+    },
+    {
+      "group": "Flare Details Parameters",
+      "name": "Saturation",
+      "type": "float",
+      "default": 1,
+      "range": "any",
+      "description": "Scales the color saturation of the flare elements. Increase for more intense colors; set to 0 for a monochrome lens flare."
+    },
+    {
+      "group": "Flare Details Parameters",
+      "name": "Hue Shift",
+      "type": "float",
+      "default": 0,
+      "range": "-1 to 1",
+      "description": "Shifts the hue of the flare, in revolutions from red to green to blue to red."
+    },
+    {
+      "group": "Flare Details Parameters",
+      "name": "Hotspot Color",
+      "type": "color",
+      "default": [
+        1,
+        1,
+        1
+      ],
+      "description": "Scales the color of the hotspot elements only."
+    },
+    {
+      "group": "Flare Details Parameters",
+      "name": "Hotspot Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the hotspot elements only."
+    },
+    {
+      "group": "Flare Details Parameters",
+      "name": "Rays Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the ray elements only."
+    },
+    {
+      "group": "Flare Details Parameters",
+      "name": "Rays Num Scale",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Increases or decreases the number of rays."
+    },
+    {
+      "group": "Flare Details Parameters",
+      "name": "Rays Length",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Adjusts the length of the rays without changing their thickness or the size of the other flare elements."
+    },
+    {
+      "group": "Flare Details Parameters",
+      "name": "Rays Thickness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Adjusts the thickness of the individual rays within the flare."
+    },
+    {
+      "group": "Flare Details Parameters",
+      "name": "Other Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of all flare elements that are NOT at the hotspot location."
+    },
+    {
+      "group": "Flare Details Parameters",
+      "name": "Other Width",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the width of all flare elements that are NOT at the hotspot location."
+    },
+    {
+      "group": "Flare Details Parameters",
+      "name": "Other Color",
+      "type": "color",
+      "default": [
+        1,
+        1,
+        1
+      ],
+      "description": "Scales the color of all flare elements that are NOT at the hotspot location."
+    },
+    {
+      "group": "Flare Details Parameters",
+      "name": "Blur Flare",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "If positive, the flare image is blurred by this amount before being combined with the background."
+    },
+    {
+      "group": "Other Parameters",
+      "name": "Bg Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the background before combining with the flare. If 0, the result contains only the flare image over black."
+    },
+    {
+      "group": "Other Parameters",
+      "name": "Combine",
+      "type": "popup",
+      "default": "Screen",
+      "modes": [
+        "Screen",
+        "Add"
+      ],
+      "description": "Determines how the flare image is combined with the Background. Screen performs a blend function that helps prevent overly bright results; Add adds the flare image to the background."
+    },
+    {
+      "group": "Other Parameters",
+      "name": "Tint Bg Whites",
+      "type": "checkbox",
+      "default": false,
+      "description": "If enabled, the chroma of the flare is added only after the result is clamped to the maximum brightness, so the flare color stays visible over bright white backgrounds. For most backgrounds there is no observable difference."
+    },
+    {
+      "group": "Other Parameters",
+      "name": "Affect Alpha",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "If positive, the output Alpha channel includes some opacity from the flare. The maximum of the red, green and blue flare brightness is scaled by this value and combined with the Background Alpha at each pixel."
+    },
+    {
+      "group": "Other Parameters",
+      "name": "Performance",
+      "type": "popup",
+      "default": "full flare",
+      "modes": [
+        "full flare",
+        "priority only"
+      ],
+      "description": "Whether to render all elements or only select elements. Priority elements are chosen in the Flare Designer as important to the look; priority only gives the look and feel of the true lens flare for previewing while rendering quicker."
+    },
+    {
+      "group": "Other Parameters",
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Method used for dealing with opacity/transparency. All Opaque renders slightly faster when the input is fully opaque; Normal processes opacity normally; As Premult processes as if the image is already premultiplied (faster, but results are premultiplied and sometimes less correct)."
+    },
+    {
+      "name": "Show Flare Width",
+      "type": "checkbox",
+      "default": true,
+      "description": "Turns the on-screen widget on or off. Only appears on AE and Premiere, where on-screen widgets are supported."
+    },
+    {
+      "name": "Show Hotspot Center",
+      "type": "checkbox",
+      "default": true,
+      "description": "Turns the on-screen widget for Hotspot Center on or off. Only appears on AE and Premiere."
+    },
+    {
+      "name": "Show Hotspot Angle",
+      "type": "checkbox",
+      "default": true,
+      "description": "Turns the on-screen widget for Hotspot Angle on or off. Only appears on AE and Premiere."
+    },
+    {
+      "name": "Show Rays Rotate",
+      "type": "checkbox",
+      "default": false,
+      "description": "Turns the on-screen widget for Rays Rotate on or off. Only appears on AE and Premiere."
+    },
+    {
+      "name": "Show Pivot",
+      "type": "checkbox",
+      "default": true,
+      "description": "Turns the on-screen widget for Pivot on or off. Only appears on AE and Premiere."
+    }
+  ],
+  "algorithm": "Cross-dissolve between the current layer (From) and the Background (To) with an animated procedural lens flare drawn over the result. The clip mix follows Dissolve Percent (or an automatic ramp over the layer when Auto Trans is on); Dissolve Speed > 1 compresses the actual dissolve toward the middle, while the flare still changes size and brightness across the whole duration. The flare hotspot travels in a straight line along Hotspot Angle, passing through Hotspot Center at the middle of the transition, at a rate set by Hotspot Speed; 0 keeps the hotspot fixed so the flare only grows and shrinks in place. The flare elements selected by the Lens type (or customized in the flare designer) - hotspot, rays and the remaining ghosts/halo - are laid out on the line from the hotspot through Pivot. At mid-transition the flare reaches Flare Brightness and Flare Width; at the start and end its brightness is reduced by the Flare Fade fraction and its width by the Flare Shrink fraction, so it grows in, peaks and shrinks out. Rel Heights scales every element vertically, making the flare elliptical. Flare Details parameters refine the look: Rays Rotate, Color, Gamma, Saturation and Hue Shift apply globally, while Hotspot Color/Brightness, Rays Brightness/Num Scale/Length/Thickness and Other Brightness/Width/Color control the hotspot, ray and non-hotspot element groups separately; Blur Flare softens the flare image before compositing. The flare is composited over the dissolving background after scaling it by Bg Brightness, using Combine Screen (blend that avoids over-bright results) or Add; Tint Bg Whites adds flare chroma after clamping so the color survives over white. Affect Alpha writes flare opacity into the alpha channel. Performance chooses full flare or priority-only elements for faster preview, and Opacity selects All Opaque, Normal or As Premult processing."
+}

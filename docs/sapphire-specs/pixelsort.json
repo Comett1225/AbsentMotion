@@ -1,0 +1,363 @@
+{
+  "name": "PixelSort",
+  "url": "https://borisfx.com/documentation/sapphire/ae/pixelsort/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mode",
+      "type": "enum",
+      "default": "Linear",
+      "modes": [
+        { "name": "Linear", "description": "Sort pixels along parallel lines." },
+        { "name": "Radial", "description": "Sort pixels along lines emanating from a point." },
+        { "name": "Circular", "description": "Sort pixels along concentric circles." }
+      ],
+      "description": "Selects between several sort patterns."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using. This can be used to soften the edges or quantization artifacts of the mask, and smooth out the time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "boolean",
+      "default": false,
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "vec2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "enum",
+      "default": "Fast",
+      "modes": [
+        { "name": "Fast", "description": "Dilate Mocha in Fast mode for quick adjustments." },
+        { "name": "High", "description": "Dilate Mocha in High quality mode for a better looking mask shape." }
+      ],
+      "description": "Selects whether Dilate Mocha adjusts quickly in default Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "boolean",
+      "default": false,
+      "description": "Ignore the Mocha Mask and apply the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "boolean",
+      "default": false,
+      "description": "Bypass the effect and show the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "enum",
+      "default": "Union",
+      "modes": [
+        { "name": "Union", "description": "Uses the area covered by both masks together." },
+        { "name": "Intersect", "description": "Uses the area that overlaps between the two masks." },
+        { "name": "Mocha Only", "description": "Ignore the Input Mask and only use the Mocha Mask." }
+      ],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied to the effect."
+    },
+    {
+      "name": "Apply Mask",
+      "type": "enum",
+      "default": "Post-threshold",
+      "modes": [
+        { "name": "Post-threshold", "description": "Applies the masks to the threshold map before sorting any pixels." },
+        { "name": "Pre-effect", "description": "Applies the mask to the source before running the pixel sort." }
+      ],
+      "description": "Controls where in the effect the mask is applied; affects both the input mask and the Mocha mask."
+    },
+    {
+      "name": "Sort Angle",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The angle to sort parallel lines at in Linear mode."
+    },
+    {
+      "name": "Center",
+      "type": "vec2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "The center in Radial mode."
+    },
+    {
+      "name": "Start Angle",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The angle to start sorting in Radial mode."
+    },
+    {
+      "name": "Degrees Sorted",
+      "type": "float",
+      "default": 360,
+      "range": "0 to 360",
+      "description": "How many degrees around the center should be sorted in Radial mode."
+    },
+    {
+      "name": "Inner Radius",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 or greater",
+      "description": "The radius of unsorted pixels around the center in Radial mode."
+    },
+    {
+      "name": "Ray Length",
+      "type": "float",
+      "default": 0.8,
+      "range": "0 or greater",
+      "description": "The length of the sorted pixel chunks in Radial mode."
+    },
+    {
+      "name": "Vary Radius",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 to 1",
+      "description": "How much to vary the starting pixel of the radiating lines in Radial mode."
+    },
+    {
+      "name": "Start Angle",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The angle to start sorting in Circular mode."
+    },
+    {
+      "name": "Degrees Sorted",
+      "type": "float",
+      "default": 270,
+      "range": "0 to 360",
+      "description": "How many degrees around the center should be sorted in Circular mode."
+    },
+    {
+      "name": "Circle Center",
+      "type": "vec2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "The center of the concentric circles in Circular mode."
+    },
+    {
+      "name": "Vary Start",
+      "type": "float",
+      "default": 0.15,
+      "range": "0 to 1",
+      "description": "How much to vary the start in Circular mode."
+    },
+    {
+      "name": "Inner Radius",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "The minimum circle to sort in Circular mode."
+    },
+    {
+      "name": "Thickness",
+      "type": "float",
+      "default": 1.1,
+      "range": "0 or greater",
+      "description": "The number of concentric circles to sort in Circular mode."
+    },
+    {
+      "name": "Threshold",
+      "type": "float",
+      "default": 0.3,
+      "range": "any",
+      "description": "Threshold for sorting the pixels. Only pixels on one side of the threshold will be sorted."
+    },
+    {
+      "name": "Sort Direction",
+      "type": "enum",
+      "default": "sort above threshold",
+      "modes": [
+        { "name": "sort below threshold", "description": "Sort pixels with a value lower than the threshold." },
+        { "name": "sort above threshold", "description": "Sort pixels with a value higher than the threshold." }
+      ],
+      "description": "Controls whether pixels over the threshold or under the threshold will be sorted."
+    },
+    {
+      "name": "Reverse Sort Direction",
+      "type": "boolean",
+      "default": false,
+      "description": "Determines whether to sort the pixels in an ascending or descending order."
+    },
+    {
+      "name": "Sort Type",
+      "type": "enum",
+      "default": "monochrome",
+      "modes": [
+        { "name": "monochrome", "description": "Sort on the monochrome value of the pixels." },
+        { "name": "average", "description": "Sort on the average value of the color channels in the pixels." },
+        { "name": "minimum", "description": "Sort on the smallest channel in the pixels." },
+        { "name": "maximum", "description": "Sort on the largest channel in the pixels." },
+        { "name": "red", "description": "Sort on the red channel in the pixels." },
+        { "name": "green", "description": "Sort on the green channel in the pixels." },
+        { "name": "blue", "description": "Sort on the blue channel in the pixels." },
+        { "name": "hue", "description": "Sort on the hue of the pixels." },
+        { "name": "saturation", "description": "Sort on the saturation of the pixels." },
+        { "name": "brightness", "description": "Sort on the brightness of the pixels." }
+      ],
+      "description": "Determines how to analyze the colors of the pixels for sorting."
+    },
+    {
+      "name": "Randomly Restart Sort",
+      "type": "float",
+      "default": 100,
+      "range": "0 to 1000",
+      "description": "How often to break up the sorted pixel chunks."
+    },
+    {
+      "name": "Soften Threshold Mask",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 or greater",
+      "description": "Blur the mask generated by thresholding the image."
+    },
+    {
+      "name": "Downsample",
+      "type": "boolean",
+      "default": false,
+      "description": "If checked, reduces output resolution according to Sort Resolution."
+    },
+    {
+      "name": "Sort Resolution",
+      "type": "integer",
+      "default": 720,
+      "range": "1 or greater",
+      "description": "Target output resolution in pixels when Downsample is checked."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.273,
+      "range": "0 or greater",
+      "description": "Initializes the random number generator for the sort restarts."
+    },
+    {
+      "name": "Mix With Source",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Interpolates between the sorted image and the original Source."
+    },
+    {
+      "name": "Show",
+      "type": "enum",
+      "default": "Result",
+      "modes": [
+        { "name": "Result", "description": "Shows the result of the pixel sort." },
+        { "name": "Raw Sort Values", "description": "Shows the values the pixel sort will use for sorting." },
+        { "name": "Threshold Mask", "description": "Shows the mask of pixels to sort based on the threshold parameter." },
+        { "name": "Random Restart Noise", "description": "Shows the pixels that will cause the sort lines to restart." },
+        { "name": "Combined Threshold Mask", "description": "Shows the threshold mask combined with the input mask if apply_mask is set to Mask Threshold." }
+      ],
+      "description": "Selects the output option."
+    },
+    {
+      "name": "Matte Use",
+      "type": "enum",
+      "default": "Luma",
+      "modes": [
+        { "name": "Luma", "description": "The luminance of the RGB channels is used." },
+        { "name": "Alpha", "description": "Only the Alpha channel is used." }
+      ],
+      "description": "Determines how the Matte input channels are used to make a monochrome matte."
+    },
+    {
+      "name": "Blur Matte",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input by this amount before using. Provides a smoother transition between matted and unmatted areas. No effect unless the Matte input is provided."
+    },
+    {
+      "name": "Invert Matte",
+      "type": "boolean",
+      "default": false,
+      "description": "If on, inverts the Matte input so the effect is applied to areas where the Matte is black instead of white. No effect unless the Matte input is provided."
+    },
+    {
+      "name": "Soft Borders",
+      "type": "boolean",
+      "default": false,
+      "description": "If enabled, transparent borders are added to the input image before processing. This allows the result to include soft edges beyond the original image size. When off, the effect only occurs within the frame and the result retains an edge at the borders."
+    },
+    {
+      "name": "Opacity",
+      "type": "enum",
+      "default": "Normal",
+      "modes": [
+        { "name": "All Opaque", "description": "Use this option to render slightly faster when the input image is fully opaque with no transparency (alpha=1)." },
+        { "name": "Normal", "description": "Process opacity normally." },
+        { "name": "As Premult", "description": "Process as if the image is already in premultiplied form (colors have been scaled by opacity). Renders slightly faster than Normal, but results are in premultiplied form which is sometimes less correct." }
+      ],
+      "description": "Determines the method used for dealing with opacity/transparency."
+    }
+  ],
+  "algorithm": "Pixel sorting. A scalar key is computed per pixel from Sort Type (monochrome/luma, channel average, min or max channel, a single RGB channel, or hue/saturation/brightness), and a binary threshold mask marks pixels on the chosen side of Threshold according to Sort Direction (above or below). The mask is blurred by Soften Threshold Mask; Apply Mask decides whether the input/Mocha mask gates the threshold map (Post-threshold) or the source before sorting (Pre-effect). Sort lines are laid out by Mode: Linear uses parallel lines at Sort Angle; Radial uses rays from Center, beginning at Start Angle and spanning Degrees Sorted, with unsorted Inner Radius around the center, sorted Ray Length and per-ray start jitter Vary Radius; Circular sorts along concentric circles centered at Circle Center, from Start Angle over Degrees Sorted, starting at Inner Radius with Thickness controlling how many circles are covered and Vary Start jittering each circle's start. Along each line, contiguous runs of thresholded pixels are sorted by the scalar key ascending (or descending when Reverse Sort Direction is on); Randomly Restart Sort inserts seeded random breaks so long lines are chopped into shorter sorted chunks (Seed controls those restarts). Matte input (Luma/Alpha, blurred by Blur Matte, optionally inverted) restricts the affected area; Soft Borders pads the image so sorted edges can extend past the frame. Downsample renders the sort at Sort Resolution for a coarser result, Mix With Source blends the sorted image back toward the original, and Show exposes the raw sort values, threshold mask, restart noise, or combined mask for tuning. Opacity selects the alpha handling mode."
+}

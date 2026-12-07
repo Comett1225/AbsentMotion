@@ -24,7 +24,10 @@
   "aetone": "রং ও টোন",
   "aetime": "সময় ও গতি",
   "aenoise": "জেনারেশন ও নয়েজ",
-  "aekey": "ম্যাট/মাস্ক/কী"
+  "aekey": "ম্যাট/মাস্ক/কী",
+  "sapphire": "Sapphire",
+  "aftereffects": "After Effects",
+  "cycore": "CyCoreFX HD"
  },
  "effects": {
   "advancedchromakey": {
@@ -12172,6 +12175,5619 @@
     },
     "freeze": {
      "label": "হিমায়িত সময়"
+    }
+   }
+  },
+  "sapphire_advanceddefocus": {
+   "name": "Sapphire AdvancedDefocus",
+   "description": "AdvancedDefocus: ব্যাসার্ধ, দিক এবং থ্রেশহোল্ড নিয়ন্ত্রণ সহ একটি নীলকান্তমণি-শৈলী প্রান্ত-সচেতন ঝাপসা।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    }
+   }
+  },
+  "sapphire_aurora": {
+   "name": "Sapphire Aurora",
+   "description": "Aurora: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_autopaint": {
+   "name": "Sapphire AutoPaint",
+   "description": "AutoPaint: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_bandpass": {
+   "name": "Sapphire BandPass",
+   "description": "BandPass: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_beauty": {
+   "name": "Sapphire Beauty",
+   "description": "Beauty: ব্যাসার্ধ, দিক এবং থ্রেশহোল্ড নিয়ন্ত্রণ সহ একটি নীলকান্তমণি-শৈলী প্রান্ত-সচেতন ঝাপসা।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    }
+   }
+  },
+  "sapphire_blurchannels": {
+   "name": "Sapphire BlurChannels",
+   "description": "BlurChannels: ব্যাসার্ধ, দিক এবং থ্রেশহোল্ড নিয়ন্ত্রণ সহ একটি নীলকান্তমণি-শৈলী প্রান্ত-সচেতন ঝাপসা।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    }
+   }
+  },
+  "sapphire_blurchroma": {
+   "name": "Sapphire BlurChroma",
+   "description": "BlurChroma: ব্যাসার্ধ, দিক এবং থ্রেশহোল্ড নিয়ন্ত্রণ সহ একটি নীলকান্তমণি-শৈলী প্রান্ত-সচেতন ঝাপসা।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    }
+   }
+  },
+  "sapphire_blurmocurves": {
+   "name": "Sapphire BlurMoCurves",
+   "description": "BlurMoCurves: ব্যাসার্ধ, দিক এবং থ্রেশহোল্ড নিয়ন্ত্রণ সহ একটি নীলকান্তমণি-শৈলী প্রান্ত-সচেতন ঝাপসা।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    }
+   }
+  },
+  "sapphire_blurmotion": {
+   "name": "Sapphire BlurMotion",
+   "description": "BlurMotion: ব্যাসার্ধ, দিক এবং থ্রেশহোল্ড নিয়ন্ত্রণ সহ একটি নীলকান্তমণি-শৈলী প্রান্ত-সচেতন ঝাপসা।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    }
+   }
+  },
+  "sapphire_bokehlights": {
+   "name": "Sapphire BokehLights",
+   "description": "BokehLights: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_brushchalk": {
+   "name": "Sapphire BrushChalk",
+   "description": "BrushChalk: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_brushoil": {
+   "name": "Sapphire BrushOil",
+   "description": "BrushOil: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_cardflip": {
+   "name": "Sapphire CardFlip",
+   "description": "CardFlip: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_cartoonpaint": {
+   "name": "Sapphire CartoonPaint",
+   "description": "CartoonPaint: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_caustics": {
+   "name": "Sapphire Caustics",
+   "description": "Caustics: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_channelswitcher": {
+   "name": "Sapphire ChannelSwitcher",
+   "description": "ChannelSwitcher: রঙ, স্যাচুরেশন, উজ্জ্বলতা এবং পাঁচটি টোনাল শৈলী সহ একটি নীলকান্তমণি-শৈলী রঙ সমন্বয়।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "hue": {
+     "label": "হিউ"
+    },
+    "saturation": {
+     "label": "স্যাচুরেশন"
+    },
+    "brightness": {
+     "label": "ব্রাইটনেস"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_clampchroma": {
+   "name": "Sapphire ClampChroma",
+   "description": "ClampChroma: রঙ, স্যাচুরেশন, উজ্জ্বলতা এবং পাঁচটি টোনাল শৈলী সহ একটি নীলকান্তমণি-শৈলী রঙ সমন্বয়।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "hue": {
+     "label": "হিউ"
+    },
+    "saturation": {
+     "label": "স্যাচুরেশন"
+    },
+    "brightness": {
+     "label": "ব্রাইটনেস"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_cloudscolorsmooth": {
+   "name": "Sapphire CloudsColorSmooth",
+   "description": "CloudsColorSmooth: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_cloudsmultcolor": {
+   "name": "Sapphire CloudsMultColor",
+   "description": "CloudsMultColor: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_cloudsperspective": {
+   "name": "Sapphire CloudsPerspective",
+   "description": "CloudsPerspective: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_cloudspsyko": {
+   "name": "Sapphire CloudsPsyko",
+   "description": "CloudsPsyko: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_cloudsvortex": {
+   "name": "Sapphire CloudsVortex",
+   "description": "CloudsVortex: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_colorfuse": {
+   "name": "Sapphire ColorFuse",
+   "description": "ColorFuse: রঙ, স্যাচুরেশন, উজ্জ্বলতা এবং পাঁচটি টোনাল শৈলী সহ একটি নীলকান্তমণি-শৈলী রঙ সমন্বয়।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "hue": {
+     "label": "হিউ"
+    },
+    "saturation": {
+     "label": "স্যাচুরেশন"
+    },
+    "brightness": {
+     "label": "ব্রাইটনেস"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_convolve": {
+   "name": "Sapphire Convolve",
+   "description": "Convolve: ব্যাসার্ধ, দিক এবং থ্রেশহোল্ড নিয়ন্ত্রণ সহ একটি নীলকান্তমণি-শৈলী প্রান্ত-সচেতন ঝাপসা।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    }
+   }
+  },
+  "sapphire_convolvecomp": {
+   "name": "Sapphire ConvolveComp",
+   "description": "ConvolveComp: ব্যাসার্ধ, দিক এবং থ্রেশহোল্ড নিয়ন্ত্রণ সহ একটি নীলকান্তমণি-শৈলী প্রান্ত-সচেতন ঝাপসা।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    }
+   }
+  },
+  "sapphire_crosshatch": {
+   "name": "Sapphire Crosshatch",
+   "description": "Crosshatch: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_cuttodissolve": {
+   "name": "Sapphire CutToDissolve",
+   "description": "CutToDissolve: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_defocusprism": {
+   "name": "Sapphire DefocusPrism",
+   "description": "DefocusPrism: ব্যাসার্ধ, দিক এবং থ্রেশহোল্ড নিয়ন্ত্রণ সহ একটি নীলকান্তমণি-শৈলী প্রান্ত-সচেতন ঝাপসা।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    }
+   }
+  },
+  "sapphire_diffuse": {
+   "name": "Sapphire Diffuse",
+   "description": "Diffuse: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_digitaldamage": {
+   "name": "Sapphire DigitalDamage",
+   "description": "DigitalDamage: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_dissolve": {
+   "name": "Sapphire Dissolve",
+   "description": "Dissolve: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_dissolveautopaint": {
+   "name": "Sapphire DissolveAutoPaint",
+   "description": "DissolveAutoPaint: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_dissolvebubble": {
+   "name": "Sapphire DissolveBubble",
+   "description": "DissolveBubble: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_dissolvedefocus": {
+   "name": "Sapphire DissolveDefocus",
+   "description": "DissolveDefocus: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_dissolvediffuse": {
+   "name": "Sapphire DissolveDiffuse",
+   "description": "DissolveDiffuse: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_dissolvedigitaldamage": {
+   "name": "Sapphire DissolveDigitalDamage",
+   "description": "DissolveDigitalDamage: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_dissolvedistort": {
+   "name": "Sapphire DissolveDistort",
+   "description": "DissolveDistort: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_dissolveedgerays": {
+   "name": "Sapphire DissolveEdgeRays",
+   "description": "DissolveEdgeRays: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_dissolvefilm": {
+   "name": "Sapphire DissolveFilm",
+   "description": "DissolveFilm: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_dissolveflashbulbs": {
+   "name": "Sapphire DissolveFlashbulbs",
+   "description": "DissolveFlashbulbs: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_dissolveglare": {
+   "name": "Sapphire DissolveGlare",
+   "description": "DissolveGlare: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_dissolveglint": {
+   "name": "Sapphire DissolveGlint",
+   "description": "DissolveGlint: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_dissolveglintrainbow": {
+   "name": "Sapphire DissolveGlintRainbow",
+   "description": "DissolveGlintRainbow: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_dissolveglow": {
+   "name": "Sapphire DissolveGlow",
+   "description": "DissolveGlow: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_dissolvelensflare": {
+   "name": "Sapphire DissolveLensFlare",
+   "description": "DissolveLensFlare: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_dissolvelightleak": {
+   "name": "Sapphire DissolveLightLeak",
+   "description": "DissolveLightLeak: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_dissolveluma": {
+   "name": "Sapphire DissolveLuma",
+   "description": "DissolveLuma: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_dissolvepixelmosh": {
+   "name": "Sapphire DissolvePixelMosh",
+   "description": "DissolvePixelMosh: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_dissolvepixelsort": {
+   "name": "Sapphire DissolvePixelSort",
+   "description": "DissolvePixelSort: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_dissolvepuddle": {
+   "name": "Sapphire DissolvePuddle",
+   "description": "DissolvePuddle: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_dissolverays": {
+   "name": "Sapphire DissolveRays",
+   "description": "DissolveRays: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_dissolvespeckle": {
+   "name": "Sapphire DissolveSpeckle",
+   "description": "DissolveSpeckle: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_dissolvestatic": {
+   "name": "Sapphire DissolveStatic",
+   "description": "DissolveStatic: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_dissolvetiles": {
+   "name": "Sapphire DissolveTiles",
+   "description": "DissolveTiles: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_dissolveultraglow": {
+   "name": "Sapphire DissolveUltraGlow",
+   "description": "DissolveUltraGlow: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_dissolvevortex": {
+   "name": "Sapphire DissolveVortex",
+   "description": "DissolveVortex: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_dissolvewaves": {
+   "name": "Sapphire DissolveWaves",
+   "description": "DissolveWaves: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_dissolvezap": {
+   "name": "Sapphire DissolveZap",
+   "description": "DissolveZap: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_distort": {
+   "name": "Sapphire Distort",
+   "description": "Distort: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_distortblur": {
+   "name": "Sapphire DistortBlur",
+   "description": "DistortBlur: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_distortchroma": {
+   "name": "Sapphire DistortChroma",
+   "description": "DistortChroma: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_distortrgb": {
+   "name": "Sapphire DistortRGB",
+   "description": "DistortRGB: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_dogvision": {
+   "name": "Sapphire DogVision",
+   "description": "DogVision: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_edgeawareblur": {
+   "name": "Sapphire EdgeAwareBlur",
+   "description": "EdgeAwareBlur: ব্যাসার্ধ, দিক এবং থ্রেশহোল্ড নিয়ন্ত্রণ সহ একটি নীলকান্তমণি-শৈলী প্রান্ত-সচেতন ঝাপসা।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    }
+   }
+  },
+  "sapphire_edgeblur": {
+   "name": "Sapphire EdgeBlur",
+   "description": "EdgeBlur: ব্যাসার্ধ, দিক এবং থ্রেশহোল্ড নিয়ন্ত্রণ সহ একটি নীলকান্তমণি-শৈলী প্রান্ত-সচেতন ঝাপসা।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    }
+   }
+  },
+  "sapphire_edgedetect": {
+   "name": "Sapphire EdgeDetect",
+   "description": "EdgeDetect: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_edgedetectdouble": {
+   "name": "Sapphire EdgeDetectDouble",
+   "description": "EdgeDetectDouble: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_edgeflash": {
+   "name": "Sapphire EdgeFlash",
+   "description": "EdgeFlash: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_edgesindirection": {
+   "name": "Sapphire EdgesInDirection",
+   "description": "EdgesInDirection: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_effect": {
+   "name": "Sapphire Effect",
+   "description": "Effect: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_embossdistort": {
+   "name": "Sapphire EmbossDistort",
+   "description": "EmbossDistort: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_embossglass": {
+   "name": "Sapphire EmbossGlass",
+   "description": "EmbossGlass: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_embossshiny": {
+   "name": "Sapphire EmbossShiny",
+   "description": "EmbossShiny: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_etching": {
+   "name": "Sapphire Etching",
+   "description": "Etching: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_feedback": {
+   "name": "Sapphire Feedback",
+   "description": "Feedback: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_feedbackbubble": {
+   "name": "Sapphire FeedbackBubble",
+   "description": "FeedbackBubble: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_feedbackdistort": {
+   "name": "Sapphire FeedbackDistort",
+   "description": "FeedbackDistort: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_fieldremove": {
+   "name": "Sapphire FieldRemove",
+   "description": "FieldRemove: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_filmburn": {
+   "name": "Sapphire FilmBurn",
+   "description": "FilmBurn: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_filmburntransition": {
+   "name": "Sapphire FilmBurnTransition",
+   "description": "FilmBurnTransition: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_filmdamage": {
+   "name": "Sapphire FilmDamage",
+   "description": "FilmDamage: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_filmroll": {
+   "name": "Sapphire FilmRoll",
+   "description": "FilmRoll: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_flashbulbs": {
+   "name": "Sapphire Flashbulbs",
+   "description": "Flashbulbs: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_flickermatch": {
+   "name": "Sapphire FlickerMatch",
+   "description": "FlickerMatch: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_flickermatchcolor": {
+   "name": "Sapphire FlickerMatchColor",
+   "description": "FlickerMatchColor: রঙ, স্যাচুরেশন, উজ্জ্বলতা এবং পাঁচটি টোনাল শৈলী সহ একটি নীলকান্তমণি-শৈলী রঙ সমন্বয়।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "hue": {
+     "label": "হিউ"
+    },
+    "saturation": {
+     "label": "স্যাচুরেশন"
+    },
+    "brightness": {
+     "label": "ব্রাইটনেস"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_flickermatchmatte": {
+   "name": "Sapphire FlickerMatchMatte",
+   "description": "FlickerMatchMatte: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_flickermchmattecolor": {
+   "name": "Sapphire FlickerMchMatteColor",
+   "description": "FlickerMchMatteColor: রঙ, স্যাচুরেশন, উজ্জ্বলতা এবং পাঁচটি টোনাল শৈলী সহ একটি নীলকান্তমণি-শৈলী রঙ সমন্বয়।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "hue": {
+     "label": "হিউ"
+    },
+    "saturation": {
+     "label": "স্যাচুরেশন"
+    },
+    "brightness": {
+     "label": "ব্রাইটনেস"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_flickerremove": {
+   "name": "Sapphire FlickerRemove",
+   "description": "FlickerRemove: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_flickerremovecolor": {
+   "name": "Sapphire FlickerRemoveColor",
+   "description": "FlickerRemoveColor: রঙ, স্যাচুরেশন, উজ্জ্বলতা এবং পাঁচটি টোনাল শৈলী সহ একটি নীলকান্তমণি-শৈলী রঙ সমন্বয়।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "hue": {
+     "label": "হিউ"
+    },
+    "saturation": {
+     "label": "স্যাচুরেশন"
+    },
+    "brightness": {
+     "label": "ব্রাইটনেস"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_flickerremovematte": {
+   "name": "Sapphire FlickerRemoveMatte",
+   "description": "FlickerRemoveMatte: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_flickerrmmattecolor": {
+   "name": "Sapphire FlickerRmMatteColor",
+   "description": "FlickerRmMatteColor: রঙ, স্যাচুরেশন, উজ্জ্বলতা এবং পাঁচটি টোনাল শৈলী সহ একটি নীলকান্তমণি-শৈলী রঙ সমন্বয়।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "hue": {
+     "label": "হিউ"
+    },
+    "saturation": {
+     "label": "স্যাচুরেশন"
+    },
+    "brightness": {
+     "label": "ব্রাইটনেস"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_fluttercut": {
+   "name": "Sapphire FlutterCut",
+   "description": "FlutterCut: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_flyseyecircles": {
+   "name": "Sapphire FlysEyeCircles",
+   "description": "FlysEyeCircles: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_flyseyehex": {
+   "name": "Sapphire FlysEyeHex",
+   "description": "FlysEyeHex: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_flyseyerect": {
+   "name": "Sapphire FlysEyeRect",
+   "description": "FlysEyeRect: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_freelens": {
+   "name": "Sapphire FreeLens",
+   "description": "FreeLens: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_freezeframe": {
+   "name": "Sapphire FreezeFrame",
+   "description": "FreezeFrame: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_getframe": {
+   "name": "Sapphire GetFrame",
+   "description": "GetFrame: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_glare": {
+   "name": "Sapphire Glare",
+   "description": "Glare: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_glintrainbow": {
+   "name": "Sapphire GlintRainbow",
+   "description": "GlintRainbow: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_glowaura": {
+   "name": "Sapphire GlowAura",
+   "description": "GlowAura: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_glowdarks": {
+   "name": "Sapphire GlowDarks",
+   "description": "GlowDarks: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_glowdist": {
+   "name": "Sapphire GlowDist",
+   "description": "GlowDist: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_glownoise": {
+   "name": "Sapphire GlowNoise",
+   "description": "GlowNoise: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_gloworthicon": {
+   "name": "Sapphire GlowOrthicon",
+   "description": "GlowOrthicon: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_glowrainbow": {
+   "name": "Sapphire GlowRainbow",
+   "description": "GlowRainbow: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_glowrings": {
+   "name": "Sapphire GlowRings",
+   "description": "GlowRings: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_gradient": {
+   "name": "Sapphire Gradient",
+   "description": "Gradient: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_gradientmulti": {
+   "name": "Sapphire GradientMulti",
+   "description": "GradientMulti: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_gradientradial": {
+   "name": "Sapphire GradientRadial",
+   "description": "GradientRadial: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_grain": {
+   "name": "Sapphire Grain",
+   "description": "Grain: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_grainremove": {
+   "name": "Sapphire GrainRemove",
+   "description": "GrainRemove: ব্যাসার্ধ, দিক এবং থ্রেশহোল্ড নিয়ন্ত্রণ সহ একটি নীলকান্তমণি-শৈলী প্রান্ত-সচেতন ঝাপসা।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    }
+   }
+  },
+  "sapphire_grainstatic": {
+   "name": "Sapphire GrainStatic",
+   "description": "GrainStatic: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_grunge": {
+   "name": "Sapphire Grunge",
+   "description": "Grunge: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_halation": {
+   "name": "Sapphire Halation",
+   "description": "Halation: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_halftone": {
+   "name": "Sapphire HalfTone",
+   "description": "HalfTone: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_halftonecolor": {
+   "name": "Sapphire HalfToneColor",
+   "description": "HalfToneColor: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_halftonerings": {
+   "name": "Sapphire HalfToneRings",
+   "description": "HalfToneRings: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_hotspots": {
+   "name": "Sapphire Hotspots",
+   "description": "Hotspots: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_hyperpull": {
+   "name": "Sapphire HyperPull",
+   "description": "HyperPull: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_hyperpush": {
+   "name": "Sapphire HyperPush",
+   "description": "HyperPush: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_jitterframes": {
+   "name": "Sapphire JitterFrames",
+   "description": "JitterFrames: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_jpegdamage": {
+   "name": "Sapphire JpegDamage",
+   "description": "JpegDamage: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_kaleidodiamonds": {
+   "name": "Sapphire KaleidoDiamonds",
+   "description": "KaleidoDiamonds: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_kaleidooct": {
+   "name": "Sapphire KaleidoOct",
+   "description": "KaleidoOct: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_kaleidopolar": {
+   "name": "Sapphire KaleidoPolar",
+   "description": "KaleidoPolar: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_kaleidoradial": {
+   "name": "Sapphire KaleidoRadial",
+   "description": "KaleidoRadial: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_kaleidosquares": {
+   "name": "Sapphire KaleidoSquares",
+   "description": "KaleidoSquares: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_kaleidotriangles": {
+   "name": "Sapphire KaleidoTriangles",
+   "description": "KaleidoTriangles: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_laserbeam": {
+   "name": "Sapphire LaserBeam",
+   "description": "LaserBeam: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_layer": {
+   "name": "Sapphire Layer",
+   "description": "Layer: রঙ, স্যাচুরেশন, উজ্জ্বলতা এবং পাঁচটি টোনাল শৈলী সহ একটি নীলকান্তমণি-শৈলী রঙ সমন্বয়।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "hue": {
+     "label": "হিউ"
+    },
+    "saturation": {
+     "label": "স্যাচুরেশন"
+    },
+    "brightness": {
+     "label": "ব্রাইটনেস"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_lensflare": {
+   "name": "Sapphire LensFlare",
+   "description": "LensFlare: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_lensflareautotrack": {
+   "name": "Sapphire LensFlareAutoTrack",
+   "description": "LensFlareAutoTrack: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_light3d": {
+   "name": "Sapphire Light3D",
+   "description": "Light3D: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_lightleak": {
+   "name": "Sapphire LightLeak",
+   "description": "LightLeak: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_luna": {
+   "name": "Sapphire Luna",
+   "description": "Luna: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_mathops": {
+   "name": "Sapphire MathOps",
+   "description": "MathOps: রঙ, স্যাচুরেশন, উজ্জ্বলতা এবং পাঁচটি টোনাল শৈলী সহ একটি নীলকান্তমণি-শৈলী রঙ সমন্বয়।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "hue": {
+     "label": "হিউ"
+    },
+    "saturation": {
+     "label": "স্যাচুরেশন"
+    },
+    "brightness": {
+     "label": "ব্রাইটনেস"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_matteops": {
+   "name": "Sapphire MatteOps",
+   "description": "MatteOps: রঙ, স্যাচুরেশন, উজ্জ্বলতা এবং পাঁচটি টোনাল শৈলী সহ একটি নীলকান্তমণি-শৈলী রঙ সমন্বয়।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "hue": {
+     "label": "হিউ"
+    },
+    "saturation": {
+     "label": "স্যাচুরেশন"
+    },
+    "brightness": {
+     "label": "ব্রাইটনেস"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_matteopscomp": {
+   "name": "Sapphire MatteOpsComp",
+   "description": "MatteOpsComp: রঙ, স্যাচুরেশন, উজ্জ্বলতা এবং পাঁচটি টোনাল শৈলী সহ একটি নীলকান্তমণি-শৈলী রঙ সমন্বয়।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "hue": {
+     "label": "হিউ"
+    },
+    "saturation": {
+     "label": "স্যাচুরেশন"
+    },
+    "brightness": {
+     "label": "ব্রাইটনেস"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_median": {
+   "name": "Sapphire Median",
+   "description": "Median: ব্যাসার্ধ, দিক এবং থ্রেশহোল্ড নিয়ন্ত্রণ সহ একটি নীলকান্তমণি-শৈলী প্রান্ত-সচেতন ঝাপসা।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    }
+   }
+  },
+  "sapphire_mochawhip": {
+   "name": "Sapphire MochaWhip",
+   "description": "MochaWhip: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_monochrome": {
+   "name": "Sapphire Monochrome",
+   "description": "Monochrome: রঙ, স্যাচুরেশন, উজ্জ্বলতা এবং পাঁচটি টোনাল শৈলী সহ একটি নীলকান্তমণি-শৈলী রঙ সমন্বয়।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "hue": {
+     "label": "হিউ"
+    },
+    "saturation": {
+     "label": "স্যাচুরেশন"
+    },
+    "brightness": {
+     "label": "ব্রাইটনেস"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_mosaic": {
+   "name": "Sapphire Mosaic",
+   "description": "Mosaic: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_motiondetect": {
+   "name": "Sapphire MotionDetect",
+   "description": "MotionDetect: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_multitone": {
+   "name": "Sapphire MultiTone",
+   "description": "MultiTone: রঙ, স্যাচুরেশন, উজ্জ্বলতা এবং পাঁচটি টোনাল শৈলী সহ একটি নীলকান্তমণি-শৈলী রঙ সমন্বয়।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "hue": {
+     "label": "হিউ"
+    },
+    "saturation": {
+     "label": "স্যাচুরেশন"
+    },
+    "brightness": {
+     "label": "ব্রাইটনেস"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_muzzleflash": {
+   "name": "Sapphire MuzzleFlash",
+   "description": "MuzzleFlash: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_nearestcolor": {
+   "name": "Sapphire NearestColor",
+   "description": "NearestColor: রঙ, স্যাচুরেশন, উজ্জ্বলতা এবং পাঁচটি টোনাল শৈলী সহ একটি নীলকান্তমণি-শৈলী রঙ সমন্বয়।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "hue": {
+     "label": "হিউ"
+    },
+    "saturation": {
+     "label": "স্যাচুরেশন"
+    },
+    "brightness": {
+     "label": "ব্রাইটনেস"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_nightsky": {
+   "name": "Sapphire NightSky",
+   "description": "NightSky: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_ociotransform": {
+   "name": "Sapphire OCIOTransform",
+   "description": "OCIOTransform: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_parallaxstrips": {
+   "name": "Sapphire ParallaxStrips",
+   "description": "ParallaxStrips: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_parallaxstripstransition": {
+   "name": "Sapphire ParallaxStripsTransition",
+   "description": "ParallaxStripsTransition: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_pixelmosh": {
+   "name": "Sapphire PixelMosh",
+   "description": "PixelMosh: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_pixelsort": {
+   "name": "Sapphire PixelSort",
+   "description": "PixelSort: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_posterize": {
+   "name": "Sapphire Posterize",
+   "description": "Posterize: রঙ, স্যাচুরেশন, উজ্জ্বলতা এবং পাঁচটি টোনাল শৈলী সহ একটি নীলকান্তমণি-শৈলী রঙ সমন্বয়।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "hue": {
+     "label": "হিউ"
+    },
+    "saturation": {
+     "label": "স্যাচুরেশন"
+    },
+    "brightness": {
+     "label": "ব্রাইটনেস"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_prismlens": {
+   "name": "Sapphire PrismLens",
+   "description": "PrismLens: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_pseudocolor": {
+   "name": "Sapphire PseudoColor",
+   "description": "PseudoColor: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_psykoblobs": {
+   "name": "Sapphire PsykoBlobs",
+   "description": "PsykoBlobs: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_psykostripes": {
+   "name": "Sapphire PsykoStripes",
+   "description": "PsykoStripes: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_quadtone": {
+   "name": "Sapphire QuadTone",
+   "description": "QuadTone: রঙ, স্যাচুরেশন, উজ্জ্বলতা এবং পাঁচটি টোনাল শৈলী সহ একটি নীলকান্তমণি-শৈলী রঙ সমন্বয়।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "hue": {
+     "label": "হিউ"
+    },
+    "saturation": {
+     "label": "স্যাচুরেশন"
+    },
+    "brightness": {
+     "label": "ব্রাইটনেস"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_rackdfcomp": {
+   "name": "Sapphire RackDfComp",
+   "description": "RackDfComp: ব্যাসার্ধ, দিক এবং থ্রেশহোল্ড নিয়ন্ত্রণ সহ একটি নীলকান্তমণি-শৈলী প্রান্ত-সচেতন ঝাপসা।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    }
+   }
+  },
+  "sapphire_randomedits": {
+   "name": "Sapphire RandomEdits",
+   "description": "RandomEdits: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_repairframes": {
+   "name": "Sapphire RepairFrames",
+   "description": "RepairFrames: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_retime": {
+   "name": "Sapphire Retime",
+   "description": "Retime: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_reverseclip": {
+   "name": "Sapphire ReverseClip",
+   "description": "ReverseClip: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_reverseedits": {
+   "name": "Sapphire ReverseEdits",
+   "description": "ReverseEdits: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_romantile": {
+   "name": "Sapphire RomanTile",
+   "description": "RomanTile: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_scanlinesmono": {
+   "name": "Sapphire ScanLinesMono",
+   "description": "ScanLinesMono: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_shake": {
+   "name": "Sapphire Shake",
+   "description": "Shake: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_shape": {
+   "name": "Sapphire Shape",
+   "description": "Shape: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_showbadcolors": {
+   "name": "Sapphire ShowBadColors",
+   "description": "ShowBadColors: রঙ, স্যাচুরেশন, উজ্জ্বলতা এবং পাঁচটি টোনাল শৈলী সহ একটি নীলকান্তমণি-শৈলী রঙ সমন্বয়।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "hue": {
+     "label": "হিউ"
+    },
+    "saturation": {
+     "label": "স্যাচুরেশন"
+    },
+    "brightness": {
+     "label": "ব্রাইটনেস"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_sketch": {
+   "name": "Sapphire Sketch",
+   "description": "Sketch: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_softfocus": {
+   "name": "Sapphire SoftFocus",
+   "description": "SoftFocus: ব্যাসার্ধ, দিক এবং থ্রেশহোল্ড নিয়ন্ত্রণ সহ একটি নীলকান্তমণি-শৈলী প্রান্ত-সচেতন ঝাপসা।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    }
+   }
+  },
+  "sapphire_solarize": {
+   "name": "Sapphire Solarize",
+   "description": "Solarize: রঙ, স্যাচুরেশন, উজ্জ্বলতা এবং পাঁচটি টোনাল শৈলী সহ একটি নীলকান্তমণি-শৈলী রঙ সমন্বয়।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "hue": {
+     "label": "হিউ"
+    },
+    "saturation": {
+     "label": "স্যাচুরেশন"
+    },
+    "brightness": {
+     "label": "ব্রাইটনেস"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_sparkles": {
+   "name": "Sapphire Sparkles",
+   "description": "Sparkles: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_sparklescolor": {
+   "name": "Sapphire SparklesColor",
+   "description": "SparklesColor: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_streaks": {
+   "name": "Sapphire Streaks",
+   "description": "Streaks: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_stretchframeedges": {
+   "name": "Sapphire StretchFrameEdges",
+   "description": "StretchFrameEdges: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_stripslide": {
+   "name": "Sapphire StripSlide",
+   "description": "StripSlide: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_stripslidetransition": {
+   "name": "Sapphire StripSlideTransition",
+   "description": "StripSlideTransition: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_swish3d": {
+   "name": "Sapphire Swish3D",
+   "description": "Swish3D: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_swishpan": {
+   "name": "Sapphire SwishPan",
+   "description": "SwishPan: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_texturecells": {
+   "name": "Sapphire TextureCells",
+   "description": "TextureCells: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_texturechromaspiral": {
+   "name": "Sapphire TextureChromaSpiral",
+   "description": "TextureChromaSpiral: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_textureflux": {
+   "name": "Sapphire TextureFlux",
+   "description": "TextureFlux: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_texturefolded": {
+   "name": "Sapphire TextureFolded",
+   "description": "TextureFolded: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_textureloops": {
+   "name": "Sapphire TextureLoops",
+   "description": "TextureLoops: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_texturemicro": {
+   "name": "Sapphire TextureMicro",
+   "description": "TextureMicro: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_texturemoire": {
+   "name": "Sapphire TextureMoire",
+   "description": "TextureMoire: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_textureneurons": {
+   "name": "Sapphire TextureNeurons",
+   "description": "TextureNeurons: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_texturenoiseemboss": {
+   "name": "Sapphire TextureNoiseEmboss",
+   "description": "TextureNoiseEmboss: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_texturenoisepaint": {
+   "name": "Sapphire TextureNoisePaint",
+   "description": "TextureNoisePaint: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_textureplasma": {
+   "name": "Sapphire TexturePlasma",
+   "description": "TexturePlasma: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_textureridges": {
+   "name": "Sapphire TextureRidges",
+   "description": "TextureRidges: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_texturespots": {
+   "name": "Sapphire TextureSpots",
+   "description": "TextureSpots: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_texturetiles": {
+   "name": "Sapphire TextureTiles",
+   "description": "TextureTiles: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_textureweave": {
+   "name": "Sapphire TextureWeave",
+   "description": "TextureWeave: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_threshold": {
+   "name": "Sapphire Threshold",
+   "description": "Threshold: রঙ, স্যাচুরেশন, উজ্জ্বলতা এবং পাঁচটি টোনাল শৈলী সহ একটি নীলকান্তমণি-শৈলী রঙ সমন্বয়।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "hue": {
+     "label": "হিউ"
+    },
+    "saturation": {
+     "label": "স্যাচুরেশন"
+    },
+    "brightness": {
+     "label": "ব্রাইটনেস"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_tilescramble": {
+   "name": "Sapphire TileScramble",
+   "description": "TileScramble: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_timeaverage": {
+   "name": "Sapphire TimeAverage",
+   "description": "TimeAverage: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_timedisplace": {
+   "name": "Sapphire TimeDisplace",
+   "description": "TimeDisplace: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_timeslice": {
+   "name": "Sapphire TimeSlice",
+   "description": "TimeSlice: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_timewarprgb": {
+   "name": "Sapphire TimeWarpRGB",
+   "description": "TimeWarpRGB: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_tint": {
+   "name": "Sapphire Tint",
+   "description": "Tint: রঙ, স্যাচুরেশন, উজ্জ্বলতা এবং পাঁচটি টোনাল শৈলী সহ একটি নীলকান্তমণি-শৈলী রঙ সমন্বয়।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "hue": {
+     "label": "হিউ"
+    },
+    "saturation": {
+     "label": "স্যাচুরেশন"
+    },
+    "brightness": {
+     "label": "ব্রাইটনেস"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_trails": {
+   "name": "Sapphire Trails",
+   "description": "Trails: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_trailsdiffuse": {
+   "name": "Sapphire TrailsDiffuse",
+   "description": "TrailsDiffuse: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_transition": {
+   "name": "Sapphire Transition",
+   "description": "Transition: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_tvchannelchange": {
+   "name": "Sapphire TVChannelChange",
+   "description": "TVChannelChange: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_tvdamage": {
+   "name": "Sapphire TVDamage",
+   "description": "TVDamage: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_ultraglow": {
+   "name": "Sapphire UltraGlow",
+   "description": "UltraGlow: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
+    }
+   }
+  },
+  "sapphire_ultragrain": {
+   "name": "Sapphire UltraGrain",
+   "description": "UltraGrain: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_ultrazap": {
+   "name": "Sapphire UltraZap",
+   "description": "UltraZap: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_vhsdamage": {
+   "name": "Sapphire VHSDamage",
+   "description": "VHSDamage: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_vintagecolor2strip": {
+   "name": "Sapphire VintageColor2Strip",
+   "description": "VintageColor2Strip: রঙ, স্যাচুরেশন, উজ্জ্বলতা এবং পাঁচটি টোনাল শৈলী সহ একটি নীলকান্তমণি-শৈলী রঙ সমন্বয়।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "hue": {
+     "label": "হিউ"
+    },
+    "saturation": {
+     "label": "স্যাচুরেশন"
+    },
+    "brightness": {
+     "label": "ব্রাইটনেস"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_vintagecolor3strip": {
+   "name": "Sapphire VintageColor3Strip",
+   "description": "VintageColor3Strip: রঙ, স্যাচুরেশন, উজ্জ্বলতা এবং পাঁচটি টোনাল শৈলী সহ একটি নীলকান্তমণি-শৈলী রঙ সমন্বয়।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "hue": {
+     "label": "হিউ"
+    },
+    "saturation": {
+     "label": "স্যাচুরেশন"
+    },
+    "brightness": {
+     "label": "ব্রাইটনেস"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_warpbubble": {
+   "name": "Sapphire WarpBubble",
+   "description": "WarpBubble: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_warpbubble2": {
+   "name": "Sapphire WarpBubble2",
+   "description": "WarpBubble2: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_warpcornerpin": {
+   "name": "Sapphire WarpCornerPin",
+   "description": "WarpCornerPin: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_warpdrops": {
+   "name": "Sapphire WarpDrops",
+   "description": "WarpDrops: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_warpfisheye": {
+   "name": "Sapphire WarpFishEye",
+   "description": "WarpFishEye: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_warpmagnify": {
+   "name": "Sapphire WarpMagnify",
+   "description": "WarpMagnify: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_warpperspective": {
+   "name": "Sapphire WarpPerspective",
+   "description": "WarpPerspective: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_warppuddle": {
+   "name": "Sapphire WarpPuddle",
+   "description": "WarpPuddle: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_warppuff": {
+   "name": "Sapphire WarpPuff",
+   "description": "WarpPuff: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_warprepeat": {
+   "name": "Sapphire WarpRepeat",
+   "description": "WarpRepeat: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_warptransform": {
+   "name": "Sapphire WarpTransform",
+   "description": "WarpTransform: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_warpwaves": {
+   "name": "Sapphire WarpWaves",
+   "description": "WarpWaves: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_warpwaves2": {
+   "name": "Sapphire WarpWaves2",
+   "description": "WarpWaves2: একটি কেন্দ্রবিন্দুর চারপাশে নীলকান্তমণি-শৈলীর পাটা, লহর, ঘূর্ণি, তরঙ্গ এবং রেডিয়াল শৈলী সহ।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "center": {
+     "label": "সেন্টার"
+    },
+    "frequency": {
+     "label": "ফ্রিকোয়েন্সি"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_whiplash": {
+   "name": "Sapphire WhipLash",
+   "description": "WhipLash: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_wipeblobs": {
+   "name": "Sapphire WipeBlobs",
+   "description": "WipeBlobs: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_wipebubble": {
+   "name": "Sapphire WipeBubble",
+   "description": "WipeBubble: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_wipecells": {
+   "name": "Sapphire WipeCells",
+   "description": "WipeCells: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_wipechecker": {
+   "name": "Sapphire WipeChecker",
+   "description": "WipeChecker: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_wipecircle": {
+   "name": "Sapphire WipeCircle",
+   "description": "WipeCircle: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_wipeclock": {
+   "name": "Sapphire WipeClock",
+   "description": "WipeClock: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_wipeclouds": {
+   "name": "Sapphire WipeClouds",
+   "description": "WipeClouds: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_wipediffuse": {
+   "name": "Sapphire WipeDiffuse",
+   "description": "WipeDiffuse: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_wipedots": {
+   "name": "Sapphire WipeDots",
+   "description": "WipeDots: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_wipedoublewedge": {
+   "name": "Sapphire WipeDoubleWedge",
+   "description": "WipeDoubleWedge: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_wipeflux": {
+   "name": "Sapphire WipeFlux",
+   "description": "WipeFlux: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_wipefourwedges": {
+   "name": "Sapphire WipeFourWedges",
+   "description": "WipeFourWedges: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_wipeline": {
+   "name": "Sapphire WipeLine",
+   "description": "WipeLine: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_wipemoire": {
+   "name": "Sapphire WipeMoire",
+   "description": "WipeMoire: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_wipepixelate": {
+   "name": "Sapphire WipePixelate",
+   "description": "WipePixelate: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_wipeplasma": {
+   "name": "Sapphire WipePlasma",
+   "description": "WipePlasma: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_wipepointalize": {
+   "name": "Sapphire WipePointalize",
+   "description": "WipePointalize: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_wiperectangle": {
+   "name": "Sapphire WipeRectangle",
+   "description": "WipeRectangle: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_wiperings": {
+   "name": "Sapphire WipeRings",
+   "description": "WipeRings: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_wipestar": {
+   "name": "Sapphire WipeStar",
+   "description": "WipeStar: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_wipestripes": {
+   "name": "Sapphire WipeStripes",
+   "description": "WipeStripes: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_wipetiles": {
+   "name": "Sapphire WipeTiles",
+   "description": "WipeTiles: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_wipeweave": {
+   "name": "Sapphire WipeWeave",
+   "description": "WipeWeave: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_wipewedge": {
+   "name": "Sapphire WipeWedge",
+   "description": "WipeWedge: নীচের স্তরের বিপরীতে একটি নীলকান্তমণি-শৈলীর রূপান্তর, পাঁচটি মুছা, রেডিয়াল এবং শব্দ নিদর্শন সহ।",
+   "params": {
+    "progress": {
+     "label": "প্রগ্রেস"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "color": {
+     "label": "কালার"
+    }
+   }
+  },
+  "sapphire_zapfrom": {
+   "name": "Sapphire ZapFrom",
+   "description": "ZapFrom: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_zapto": {
+   "name": "Sapphire ZapTo",
+   "description": "ZapTo: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_zcomp": {
+   "name": "Sapphire ZComp",
+   "description": "ZComp: শস্য, স্ক্র্যাচ, স্ক্যান লাইন, ব্লক এবং ধুলো শৈলী সহ একটি নীলকান্তমণি-শৈলী ক্ষতি পাস।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "scale": {
+     "label": "সাইজ"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "color": {
+     "label": "কালার"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_zconvolve": {
+   "name": "Sapphire ZConvolve",
+   "description": "ZConvolve: ব্যাসার্ধ, দিক এবং থ্রেশহোল্ড নিয়ন্ত্রণ সহ একটি নীলকান্তমণি-শৈলী প্রান্ত-সচেতন ঝাপসা।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    }
+   }
+  },
+  "sapphire_zdefocus": {
+   "name": "Sapphire ZDefocus",
+   "description": "ZDefocus: ব্যাসার্ধ, দিক এবং থ্রেশহোল্ড নিয়ন্ত্রণ সহ একটি নীলকান্তমণি-শৈলী প্রান্ত-সচেতন ঝাপসা।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "angle": {
+     "label": "কোণ"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    }
+   }
+  },
+  "sapphire_zebrafy": {
+   "name": "Sapphire Zebrafy",
+   "description": "Zebrafy: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_zebrafycolor": {
+   "name": "Sapphire ZebrafyColor",
+   "description": "ZebrafyColor: রঙ, স্যাচুরেশন, উজ্জ্বলতা এবং পাঁচটি টোনাল শৈলী সহ একটি নীলকান্তমণি-শৈলী রঙ সমন্বয়।",
+   "params": {
+    "amount": {
+     "label": "পরিমাণ"
+    },
+    "hue": {
+     "label": "হিউ"
+    },
+    "saturation": {
+     "label": "স্যাচুরেশন"
+    },
+    "brightness": {
+     "label": "ব্রাইটনেস"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_zfogexponential": {
+   "name": "Sapphire ZFogExponential",
+   "description": "ZFogExponential: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_zfoglinear": {
+   "name": "Sapphire ZFogLinear",
+   "description": "ZFogLinear: স্কেল, গতি, কভারেজ এবং ছয়টি শব্দ এবং প্যাটার্ন শৈলী সহ একটি স্যাফায়ার-স্টাইল পদ্ধতিগত টেক্সচার।",
+   "params": {
+    "scale": {
+     "label": "স্কেল"
+    },
+    "speed": {
+     "label": "গতি"
+    },
+    "coverage": {
+     "label": "কভারেজ"
+    },
+    "color1": {
+     "label": "কালার 1"
+    },
+    "color2": {
+     "label": "কালার 2"
+    },
+    "style": {
+     "label": "স্টাইল"
+    }
+   }
+  },
+  "sapphire_zglow": {
+   "name": "Sapphire ZGlow",
+   "description": "ZGlow: থ্রেশহোল্ড, ব্যাসার্ধ, রঙ এবং বিভিন্ন রিং, শব্দ এবং রংধনু শৈলী সহ একটি নীলকান্তমণি-শৈলীর আলো পাস।",
+   "params": {
+    "color": {
+     "label": "কালার"
+    },
+    "threshold": {
+     "label": "থ্রেশহোল্ড"
+    },
+    "radius": {
+     "label": "রেডিয়াস"
+    },
+    "intensity": {
+     "label": "তীব্রতা"
+    },
+    "style": {
+     "label": "স্টাইল"
+    },
+    "amount": {
+     "label": "পরিমাণ"
     }
    }
   }

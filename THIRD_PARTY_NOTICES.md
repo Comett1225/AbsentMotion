@@ -489,7 +489,7 @@ can remove the add-on.
 
 ### Background removal model (built in)
 
-- Version: `android/src/foss/assets/absent_bg.abg` (2,943,735 bytes, SHA-256
+- Version: `testdata/absent_bg.abg` (2,943,735 bytes, SHA-256
   `9bfbfcba996eb0b0b4f5da03d7dcbce704f5b8810101eb92f62b9e6d44465439`), a small segmentation network trained for
   AbsentMotion; weights stored as 8-bit integers and expanded to 32-bit floats on load. Its inference code,
   `shared/cpp/absent_bg/`, is part of AbsentMotion.

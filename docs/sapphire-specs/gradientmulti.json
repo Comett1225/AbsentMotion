@@ -1,0 +1,401 @@
+{
+  "name": "GradientMulti",
+  "url": "https://borisfx.com/documentation/sapphire/ae/gradientmulti/",
+  "params": [
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Mocha"
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Mocha"
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "min": 0,
+      "max": 1,
+      "group": "Mocha"
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "group": "Mocha"
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "min": 0,
+      "max": 2,
+      "group": "Mocha"
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "min": 0,
+      "max": 2,
+      "group": "Mocha"
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "min": 0,
+      "max": 2,
+      "group": "Mocha"
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point2",
+      "default": [0, 0],
+      "range": "any",
+      "group": "Mocha"
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "min": -100,
+      "max": 100,
+      "group": "Mocha"
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "group": "Mocha"
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "group": "Mocha"
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off",
+      "group": "Mocha"
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "group": "Mocha"
+    },
+    {
+      "name": "Softness",
+      "type": "float",
+      "default": 1,
+      "range": "0.01 or greater",
+      "min": 0.01,
+      "max": null,
+      "group": "Gradient"
+    },
+    {
+      "name": "Softness Falloff",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Gradient"
+    },
+    {
+      "name": "Point 1 Enable",
+      "type": "checkbox",
+      "default": "on",
+      "group": "Point 1"
+    },
+    {
+      "name": "Color 1",
+      "type": "rgb",
+      "default": [1, 0, 0],
+      "group": "Point 1"
+    },
+    {
+      "name": "Point 1",
+      "type": "point2",
+      "default": [-0.972, -0.719],
+      "range": "any",
+      "group": "Point 1"
+    },
+    {
+      "name": "Softness 1",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 or greater",
+      "min": 0.1,
+      "max": null,
+      "group": "Point 1"
+    },
+    {
+      "name": "Size 1",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 or greater",
+      "min": 0.1,
+      "max": null,
+      "group": "Point 1"
+    },
+    {
+      "name": "Point 2 Enable",
+      "type": "checkbox",
+      "default": "on",
+      "group": "Point 2"
+    },
+    {
+      "name": "Color 2",
+      "type": "rgb",
+      "default": [0, 1, 0],
+      "group": "Point 2"
+    },
+    {
+      "name": "Point 2",
+      "type": "point2",
+      "default": [-0.972, 0.701],
+      "range": "any",
+      "group": "Point 2"
+    },
+    {
+      "name": "Softness 2",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 or greater",
+      "min": 0.1,
+      "max": null,
+      "group": "Point 2"
+    },
+    {
+      "name": "Size 2",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 or greater",
+      "min": 0.1,
+      "max": null,
+      "group": "Point 2"
+    },
+    {
+      "name": "Point 3 Enable",
+      "type": "checkbox",
+      "default": "on",
+      "group": "Point 3"
+    },
+    {
+      "name": "Color 3",
+      "type": "rgb",
+      "default": [0, 0, 1],
+      "group": "Point 3"
+    },
+    {
+      "name": "Point 3",
+      "type": "point2",
+      "default": [0.972, 0.701],
+      "range": "any",
+      "group": "Point 3"
+    },
+    {
+      "name": "Softness 3",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 or greater",
+      "min": 0.1,
+      "max": null,
+      "group": "Point 3"
+    },
+    {
+      "name": "Size 3",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 or greater",
+      "min": 0.1,
+      "max": null,
+      "group": "Point 3"
+    },
+    {
+      "name": "Point 4 Enable",
+      "type": "checkbox",
+      "default": "off",
+      "group": "Point 4"
+    },
+    {
+      "name": "Color 4",
+      "type": "rgb",
+      "default": [1, 1, 1],
+      "group": "Point 4"
+    },
+    {
+      "name": "Point 4",
+      "type": "point2",
+      "default": [0.972, -0.719],
+      "range": "any",
+      "group": "Point 4"
+    },
+    {
+      "name": "Softness 4",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 or greater",
+      "min": 0.1,
+      "max": null,
+      "group": "Point 4"
+    },
+    {
+      "name": "Size 4",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 or greater",
+      "min": 0.1,
+      "max": null,
+      "group": "Point 4"
+    },
+    {
+      "name": "Point 5 Enable",
+      "type": "checkbox",
+      "default": "off",
+      "group": "Point 5"
+    },
+    {
+      "name": "Color 5",
+      "type": "rgb",
+      "default": [1, 1, 0],
+      "group": "Point 5"
+    },
+    {
+      "name": "Point 5",
+      "type": "point2",
+      "default": [-0.167, 0],
+      "range": "any",
+      "group": "Point 5"
+    },
+    {
+      "name": "Softness 5",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 or greater",
+      "min": 0.1,
+      "max": null,
+      "group": "Point 5"
+    },
+    {
+      "name": "Size 5",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 or greater",
+      "min": 0.1,
+      "max": null,
+      "group": "Point 5"
+    },
+    {
+      "name": "Point 6 Enable",
+      "type": "checkbox",
+      "default": "off",
+      "group": "Point 6"
+    },
+    {
+      "name": "Color 6",
+      "type": "rgb",
+      "default": [0, 1, 1],
+      "group": "Point 6"
+    },
+    {
+      "name": "Point 6",
+      "type": "point2",
+      "default": [0.167, 0],
+      "range": "any",
+      "group": "Point 6"
+    },
+    {
+      "name": "Softness 6",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 or greater",
+      "min": 0.1,
+      "max": null,
+      "group": "Point 6"
+    },
+    {
+      "name": "Size 6",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 or greater",
+      "min": 0.1,
+      "max": null,
+      "group": "Point 6"
+    },
+    {
+      "name": "Combine",
+      "type": "popup",
+      "default": "Grad Only",
+      "modes": ["Grad Only", "Mult", "Add", "Screen", "Difference", "Overlay"],
+      "group": "Output"
+    },
+    {
+      "name": "Bg Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Output"
+    },
+    {
+      "name": "Input Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "group": "Output"
+    },
+    {
+      "name": "Output Opacity",
+      "type": "popup",
+      "default": "Copy From Input",
+      "modes": ["All Opaque", "Copy From Input"],
+      "group": "Output"
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "group": "Mask"
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater",
+      "min": 0,
+      "max": null,
+      "group": "Mask"
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": "off",
+      "group": "Mask"
+    }
+  ],
+  "algorithm": "Each pixel is colored by blending the enabled control points. For every enabled point, a weight is derived from the pixel's distance to that point, divided by the point's Size and spread by its Softness; the global Softness scales the transition width of all regions and Softness Falloff reduces softness as distance from the control points increases, so color regions stay well defined toward the image edges (higher values) or blend together more (lower values). The weighted colors are normalized into a smooth multi-color gradient; disabled points contribute nothing. The gradient is combined with Background using the selected mode (Grad Only, Mult, Add, Screen, Difference or Overlay) after scaling the background by Bg Brightness, with Input/Output Opacity controlling alpha handling. The optional Mask input (Luma or Alpha, blurred by Blur Mask and optionally inverted) interpolates between the effect result and the source, and a Mocha mask can be generated and combined with the input mask."
+}

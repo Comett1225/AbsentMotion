@@ -1,0 +1,188 @@
+{
+  "name": "MathOps",
+  "url": "https://borisfx.com/documentation/sapphire/ae/mathops/",
+  "params": [
+    {
+      "name": "Operation",
+      "type": "popup",
+      "default": "Add",
+      "modes": [
+        "Add",
+        "Subtract",
+        "Multiply",
+        "Divide",
+        "Screen",
+        "Average",
+        "Overlay",
+        "Minimum",
+        "Maximum",
+        "Difference",
+        "Xor",
+        "Xor Bits",
+        "And Bits",
+        "Or Bits",
+        "Mod",
+        "Round",
+        "Bounce"
+      ]
+    },
+    {
+      "name": "Mocha Project",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100"
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"]
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"]
+    },
+    {
+      "name": "Swap Inputs",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "A Lights",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "A Darks",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "A Saturation",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "B Lights",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "B Darks",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "B Saturation",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Dest Lights",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Dest Darks",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Dest Saturation",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"]
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"]
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": "off"
+    }
+  ],
+  "algorithm": "Combines two source clips pixel by pixel with a selectable math operation after per-input color correction. SourceA and SourceB colors are first adjusted by their Lights (brightness gain), Darks (offset) and Saturation (0 = monochrome, 1 = no change); Swap Inputs exchanges the two clips, including which one the 'A' and 'B' labels affect, so non-commutative operations such as Subtract run the other way. The selected Operation is then applied per channel: Add A+B, Subtract A-B, Multiply A*B, Divide A/B, Screen A+B-AB, Average (A+B)/2, Overlay (A over B with an overlay function), Minimum/Maximum of the two channel values, Difference |A-B|, Xor (exclusive-or on colors), Xor Bits / And Bits / Or Bits (bitwise logical xor/and/or on the color values), Mod (remainder of A/B), Round (A quantized to steps of B), and Bounce (like Mod but with fewer jagged edges; high A Scale gives striping). The result is then adjusted by Dest Lights, Dest Darks and Dest Saturation. Opacity controls alpha handling: All Opaque assumes alpha=1 for a faster render, Normal processes transparency normally, As Premult assumes premultiplied input and yields premultiplied output. An optional Mask (Luma or Alpha channel, blurred by Blur Mask, optionally inverted) blends between the SourceA result and the original SourceA, white using the effect result. Mocha mask controls can also restrict the composite."
+}

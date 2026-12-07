@@ -27,7 +27,7 @@ android {
     }
 
     androidResources {
-        ignoreAssetsPatterns += listOf("!.svn", "!.git", "!.ds_store", "!*.scc", ".*", "<dir>_*", "!CVS", "!thumbs.db", "!picasa.ini", "!*~", "!absent_bg.abg")
+        ignoreAssetsPatterns += listOf("!.svn", "!.git", "!.ds_store", "!*.scc", ".*", "<dir>_*", "!CVS", "!thumbs.db", "!picasa.ini", "!*~")
     }
     compileSdk = 37
     ndkVersion = "30.0.16248370"
@@ -77,6 +77,7 @@ android {
             signingConfig = signingConfigs.findByName("release")
             vcsInfo.include = false
             isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), file("proguard-rules.pro"))
         }
     }
@@ -134,12 +135,10 @@ android {
         }
         named("compat") {
             kotlin.directories += "src/foss/kotlin"
-            assets.directories += "src/foss/assets"
         }
         named("testCompat") { kotlin.directories += "src/testFoss/kotlin" }
         named("compat32") {
             kotlin.directories += "src/foss/kotlin"
-            assets.directories += "src/foss/assets"
             res.directories += "src/compat/res"
             manifest.srcFile("src/compat/AndroidManifest.xml")
         }
@@ -218,7 +217,7 @@ tasks.withType<Test>().configureEach {
     inputs.dir("../shared/res").withPropertyName("mainRes").withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.dir("../testdata").withPropertyName("testData").withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.dir("src/compat/slow-assets").withPropertyName("slowAssets").withPathSensitivity(PathSensitivity.RELATIVE)
-    inputs.files("build.gradle.kts", "../version.properties", "src/main/res/xml/locales_config.xml", "src/foss/assets").withPropertyName("filesTheTestsRead").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.files("build.gradle.kts", "../version.properties", "src/main/res/xml/locales_config.xml").withPropertyName("filesTheTestsRead").withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.files(fileTree("build/hostfx") { include("libamfx.*") }, fileTree("build/hostjs") { include("libamtool.*") }, fileTree("build/hostpivot") { include("libampivot.*") }, fileTree("../build/tracker-host") { include("libtracker_host.so") })
         .withPropertyName("hostLibraries").withPathSensitivity(PathSensitivity.RELATIVE)
 }

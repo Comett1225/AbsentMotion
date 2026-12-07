@@ -1,0 +1,279 @@
+{
+  "name": "BlurMotion",
+  "url": "https://borisfx.com/documentation/sapphire/ae/blurmotion/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "push-button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "push-button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mode",
+      "type": "popup menu",
+      "default": "Blur Color",
+      "modes": ["Blur Color", "Blur Mono"],
+      "description": "Selects between full color or monochrome result. Blur Color blurs all channels; Blur Mono makes the source monochrome and then blurs the resulting single channel (faster)."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using; softens mask edges or quantization artifacts and smooths time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": false,
+      "range": null,
+      "description": "Inverts the black and white of the Mocha Mask before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "X & Y point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup menu",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": false,
+      "range": null,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": false,
+      "range": null,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup menu",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied."
+    },
+    {
+      "name": "Center",
+      "type": "X & Y point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "The center of rotation and zooming, in screen coordinates relative to the center of the frame. Shift values should be zero for this location to make sense. Adjustable with the Center Widget."
+    },
+    {
+      "name": "From Z Dist",
+      "type": "float",
+      "default": 1,
+      "range": "0.001 or greater",
+      "description": "The 'distance' of the From transformation. Zooms about Center when Shift is 0; increase to zoom out, decrease to zoom in. Adjustable with the From Transfm Widget."
+    },
+    {
+      "name": "From Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Rotation angle of the From transformation, in degrees, about the center. Adjustable with the From Transfm Widget."
+    },
+    {
+      "name": "From Shift",
+      "type": "X & Y point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Horizontal and vertical translations of the From transformation; used for directional motion. When non-zero the center location becomes less meaningful. Adjustable with the From Transfm Widget."
+    },
+    {
+      "name": "To Z Dist",
+      "type": "float",
+      "default": 0.8,
+      "range": "0.001 or greater",
+      "description": "The 'distance' of the To transformation. Increase to zoom out, or decrease to zoom in. Adjustable with the To Transform Widget."
+    },
+    {
+      "name": "To Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Rotation angle of the To transformation, in degrees, about the center. Very different From and To angles make the interpolation less accurate. Adjustable with the To Transform Widget."
+    },
+    {
+      "name": "To Shift",
+      "type": "X & Y point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Horizontal and vertical translations of the To transformation; used for directional motion. When non-zero the center location becomes less meaningful. Adjustable with the To Transform Widget."
+    },
+    {
+      "name": "Exposure Bias",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "description": "Variable exposure along the path between the From and To transformations: 0 causes more exposure at the From end, 0.5 equal exposure, 1.0 more exposure at the To end."
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the result."
+    },
+    {
+      "name": "Wrap",
+      "type": "X & Y popup menu",
+      "default": ["No", "No"],
+      "modes": ["No", "Tile", "Reflect"],
+      "description": "Determines how pixels outside the source borders are accessed: No gives black beyond the borders, Tile repeats a copy of the image, Reflect repeats a mirrored copy (edges are often less visible)."
+    },
+    {
+      "name": "Blur Res",
+      "type": "popup menu",
+      "default": "Full",
+      "modes": ["Full", "Half", "Quarter"],
+      "description": "Resolution factor for the motion blur. Lower resolutions give faster processing; the blur averages down and interpolates back up."
+    },
+    {
+      "name": "Subpixel",
+      "type": "checkbox",
+      "default": true,
+      "range": null,
+      "description": "Uses a better quality but slightly slower method for performing the blur."
+    },
+    {
+      "name": "Blur Matte",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input by this amount before using, providing a smoother transition between matted and unmatted areas. No effect unless a Matte input is provided."
+    },
+    {
+      "name": "Invert Matte",
+      "type": "checkbox",
+      "default": false,
+      "range": null,
+      "description": "Inverts the Matte input so the effect is applied where the Matte is black instead of white. No effect unless a Matte input is provided."
+    },
+    {
+      "name": "Matte Use",
+      "type": "popup menu",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Matte input channels are used to make a monochrome matte: Luma uses RGB luminance, Alpha uses only the alpha channel."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup menu",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Method for dealing with opacity/transparency."
+    },
+    {
+      "name": "Crop Input Parameters",
+      "type": "group",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Selects a rectangular subsection of the input image to be processed. With Wrap set to No the exposed borders are transparent; with Tile or Reflect the source is wrapped on the cropped borders to fill the frame.",
+      "children": [
+        { "name": "Crop Top", "type": "float", "default": 0, "range": "0 or greater" },
+        { "name": "Crop Bottom", "type": "float", "default": 0, "range": "0 or greater" },
+        { "name": "Crop Left", "type": "float", "default": 0, "range": "0 or greater" },
+        { "name": "Crop Right", "type": "float", "default": 0, "range": "0 or greater" }
+      ]
+    },
+    {
+      "name": "Show Center",
+      "type": "checkbox",
+      "default": true,
+      "range": null,
+      "description": "Turns the on-screen widget for the Center parameter on or off (AE and Premiere only)."
+    },
+    {
+      "name": "Show From Transfm",
+      "type": "checkbox",
+      "default": true,
+      "range": null,
+      "description": "Turns the on-screen widget for the From Z Dist and From Rotate parameters on or off (AE and Premiere only)."
+    },
+    {
+      "name": "Show To Transform",
+      "type": "checkbox",
+      "default": true,
+      "range": null,
+      "description": "Turns the on-screen widget for the To Z Dist and To Rotate parameters on or off (AE and Premiere only)."
+    },
+    {
+      "name": "Show From Shift",
+      "type": "checkbox",
+      "default": false,
+      "range": null,
+      "description": "Turns the on-screen widget for the From Shift parameter on or off (AE and Premiere only)."
+    },
+    {
+      "name": "Show To Shift",
+      "type": "checkbox",
+      "default": false,
+      "range": null,
+      "description": "Turns the on-screen widget for the To Shift parameter on or off (AE and Premiere only)."
+    }
+  ],
+  "algorithm": "Performs a motion blur of the source between two spatial transformations, From and To (zoom about Center, rotation and translation). For each frame the image is transformed and samples are averaged along the interpolation path between the two transforms, producing radial zoom blurs, rotate blurs, directional blurs, or combinations. Exposure Bias weights exposure along the path; Blur Res controls the resolution at which the blur is computed; a Matte input scales the blur amount per destination pixel. From and To do not refer to time but describe the two spatial transforms that determine the blur style."
+}

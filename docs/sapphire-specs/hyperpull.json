@@ -1,0 +1,250 @@
+{
+  "name": "HyperPull",
+  "url": "https://borisfx.com/documentation/sapphire/ae/hyperpull/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "push-button"
+    },
+    {
+      "name": "Save Preset",
+      "type": "push-button"
+    },
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": ["Dissolve Off to Bg", "Dissolve On from Bg"]
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": ["Yes", "No"]
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Slow In",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Slow Out",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Dissolve Speed",
+      "type": "float",
+      "default": 5,
+      "range": "1 or greater"
+    },
+    {
+      "name": "Z Dist From",
+      "type": "float",
+      "default": 5,
+      "range": "0.001 or greater"
+    },
+    {
+      "name": "Center XY From",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Rotate From",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Wrap From",
+      "type": "vec2choice",
+      "default": ["Reflect", "Reflect"],
+      "modes": ["No", "Tile", "Reflect"]
+    },
+    {
+      "name": "Z Dist To",
+      "type": "float",
+      "default": 0.001,
+      "range": "0.001 or greater"
+    },
+    {
+      "name": "Center XY To",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any"
+    },
+    {
+      "name": "Rotate To",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Wrap To",
+      "type": "vec2choice",
+      "default": ["Reflect", "Reflect"],
+      "modes": ["No", "Tile", "Reflect"]
+    },
+    {
+      "name": "Motion Blur",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Blur From Z Dist",
+      "type": "float",
+      "default": 0.7,
+      "range": "0.001 or greater"
+    },
+    {
+      "name": "Blur From Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Blur To Z Dist",
+      "type": "float",
+      "default": 0.9,
+      "range": "0.001 or greater"
+    },
+    {
+      "name": "Blur To Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Camera Shake",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Amplitude",
+      "type": "float",
+      "default": 2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Glow Brights",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Glow Brightness",
+      "type": "float",
+      "default": 3,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Glow Threshold",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Glow Width",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Width X",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Width Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Glow Darks",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Darkness",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Dark Threshold",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Dark Width",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Dark Width X",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Dark Width Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Warp Chroma",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Warp Amount",
+      "type": "float",
+      "default": 0.6,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Steps",
+      "type": "integer",
+      "default": 10,
+      "range": "3 to 100"
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Distortion Amount",
+      "type": "float",
+      "default": -1,
+      "range": "any"
+    },
+    {
+      "name": "Distort RGB Amount",
+      "type": "float",
+      "default": 0.2,
+      "range": "any"
+    }
+  ],
+  "algorithm": "A stylized dissolve transition in which the outgoing Foreground is pulled away in depth while the incoming Background arrives. Driven by Dissolve Percent (0 = fully Foreground, 1 = fully Background) or automatically across the layer when Auto Trans is on; Slow In and Slow Out ease the ends and Dissolve Speed sets the pace of the dissolve. The Foreground is transformed by Z Dist From, Center XY From and Rotate From, while the Background is transformed from Z Dist To, Center XY To and Rotate To into its resting state, with rotation angles ramping up as the transition proceeds; sampling beyond the frame uses the per-axis Wrap From / Wrap To modes (No, Tile, Reflect). Motion Blur adds transform blur using Blur From Z Dist/Rotate and Blur To Z Dist/Rotate, Camera Shake adds shaking scaled by Amplitude and Frequency, Glow Brights/Darks add thresholded light and dark glows controlled by their brightness, threshold and X/Y widths, and Warp Chroma applies a spectral lens warp of Warp Amount sampled with Steps colors. Distortion Amount sets fish-eye warping amplitude, Distort RGB Amount scales per-channel lens distortion, and Brightness scales the final result."
+}

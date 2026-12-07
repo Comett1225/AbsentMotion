@@ -1,0 +1,396 @@
+{
+  "name": "Crosshatch",
+  "url": "https://borisfx.com/documentation/sapphire/ae/crosshatch/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mode",
+      "type": "popup",
+      "default": "CrosshatchPencil",
+      "modes": [
+        "CrosshatchPencil",
+        "CrosshatchChalk"
+      ],
+      "description": "CrosshatchPencil simulates dark pencil/pen strokes on white paper; CrosshatchChalk simulates white chalk strokes on dark paper."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "button",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Opens the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha mask by this amount before use, softening edges or quantization artifacts and smoothing time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Strength of the Mocha mask; lower values reduce effect intensity."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Inverts the black and white of the Mocha mask before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha mask; 1.0 is original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Relative horizontal size of the Mocha mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Relative vertical size of the Mocha mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point (X & Y)",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha mask by this pixel amount."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": [
+        "Fast",
+        "High"
+      ],
+      "description": "Fast adjusts quickly; High gives a better-looking mask shape."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Ignores the Mocha mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Bypasses the effect and shows the Mocha mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": [
+        "Union",
+        "Intersect",
+        "Mocha Only"
+      ],
+      "description": "How the Mocha mask and input mask are combined: Union = both areas together; Intersect = overlapping area; Mocha Only = ignore the input mask and use only the Mocha mask."
+    },
+    {
+      "name": "Stroke Frequency",
+      "type": "float",
+      "default": 100,
+      "range": "1 to 500",
+      "description": "Increase for smaller, finer strokes; decrease for broader strokes."
+    },
+    {
+      "name": "Stroke Length",
+      "type": "float",
+      "default": 10,
+      "range": "0.1 or greater",
+      "description": "Average length of the strokes compared to their width."
+    },
+    {
+      "name": "Stroke Strength",
+      "type": "float",
+      "default": 0.55,
+      "range": "0 to 1",
+      "description": "Overall size and strength of strokes, i.e. how many and how bold. 0 makes strokes vanish; 1 makes them overlap everywhere so the pattern is lost."
+    },
+    {
+      "name": "Stroke Softness",
+      "type": "float",
+      "default": 0.1,
+      "range": "0.001 to 1",
+      "description": "Softness of stroke edges; low for hard pen strokes, high for a soft chalk-like look."
+    },
+    {
+      "name": "Stroke Angle",
+      "type": "float",
+      "default": 45,
+      "range": "any",
+      "description": "Angle of the strokes in degrees; zero gives horizontal and vertical strokes."
+    },
+    {
+      "name": "Stroke Shift",
+      "type": "point (X & Y)",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Shifts the overall stroke pattern, useful for matching the pattern to camera movement."
+    },
+    {
+      "name": "Animate Speed",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 5",
+      "description": "Speed of the subtle ongoing stroke animation over time; 0 gives static strokes."
+    },
+    {
+      "name": "Threshold Darks",
+      "type": "float",
+      "default": 0.15,
+      "range": "0 to 1",
+      "description": "Luma below this is the darkest band, which gets double overlapping strokes (or pure black in chalk mode). Raising it darkens the overall result."
+    },
+    {
+      "name": "Threshold Mids",
+      "type": "float",
+      "default": 0.35,
+      "range": "0 to 1",
+      "description": "Splits midtones into darker-mids and brighter-mids; darker mids get darker, denser strokes."
+    },
+    {
+      "name": "Threshold Brights",
+      "type": "float",
+      "default": 0.6,
+      "range": "0 to 1",
+      "description": "Luma above this is the brightest band, which gets the lightest strokes (normally just white unless in chalk mode)."
+    },
+    {
+      "name": "Thresholds Add",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Adds to or subtracts from all thresholds; increasing darkens the result (raises thresholds), decreasing lightens it."
+    },
+    {
+      "name": "Mix Threshold",
+      "type": "float",
+      "default": 0.005,
+      "range": "0 to 0.1",
+      "description": "Softens the borders between the dark/mid/light luma bands."
+    },
+    {
+      "name": "Strokes Use Source",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "How much source color colors the strokes: 0 uses Stroke Color, 1 uses the source color. With Back Style = Source the strokes disappear at 1."
+    },
+    {
+      "name": "Stroke Color",
+      "type": "rgb",
+      "default": [0, 0, 0],
+      "description": "Color of the strokes. Defaults to black in pencil mode and white in chalk mode."
+    },
+    {
+      "name": "Posterize Amount",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Posterizes the source for a more cartoony solid-color look; only has an effect when the source colors the strokes or is used as background."
+    },
+    {
+      "name": "Posterize Smooth",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Smooths the edges of posterized solid-color areas, avoiding aliasing."
+    },
+    {
+      "name": "Posterize Phase",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Adjusts the phase of the posterization to reposition flat color areas and avoid edges in the middle of flat regions."
+    },
+    {
+      "name": "Edge Strength",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Adds cartoon-like edges to the look."
+    },
+    {
+      "name": "Edge Width",
+      "type": "float",
+      "default": 0.002,
+      "range": "0 or greater",
+      "description": "Width of the edge strokes; increasing this also softens the edges."
+    },
+    {
+      "name": "Edge Threshold",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater",
+      "description": "Increase to remove minor, insignificant edge strokes for a bolder look."
+    },
+    {
+      "name": "Edge Color",
+      "type": "rgb",
+      "default": [0, 0, 0],
+      "description": "Color for the edge strokes."
+    },
+    {
+      "name": "Suppress Small Edges",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater",
+      "description": "Increase to suppress small, minor edges."
+    },
+    {
+      "name": "Edge Sharpen",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Sharpens the edge strokes."
+    },
+    {
+      "name": "Back Style",
+      "type": "popup",
+      "default": "Solid Color",
+      "modes": [
+        "Source",
+        "Solid Color"
+      ],
+      "description": "Background beneath the strokes. Source uses the clip itself (colorful, as if drawn over the original); Solid Color uses Solid Color."
+    },
+    {
+      "name": "Solid Color",
+      "type": "rgb",
+      "default": [1, 1, 1],
+      "description": "Background color used when Back Style is Solid Color."
+    },
+    {
+      "name": "Pre Blur Bg",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the source before using it as background or to color strokes, reducing sparkle from noisy or grainy footage."
+    },
+    {
+      "name": "Use Source Alpha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Cuts out strokes using the source alpha. At 1 strokes are suppressed where alpha is zero; at 0 the stroke texture is drawn everywhere. No effect on fully opaque sources."
+    },
+    {
+      "name": "Saturation",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Increases or decreases overall saturation of the output."
+    },
+    {
+      "name": "Scale Lights",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the result."
+    },
+    {
+      "name": "Offset Darks",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Adds this gray value to darker regions; can be negative to increase contrast."
+    },
+    {
+      "name": "Tint Lights",
+      "type": "rgb",
+      "default": [1, 1, 1],
+      "description": "Scales the result to tint the lighter regions."
+    },
+    {
+      "name": "Tint Darks",
+      "type": "rgb",
+      "default": [0, 0, 0],
+      "description": "Adds this color to the darker regions of the result."
+    },
+    {
+      "name": "Mix With Source",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Interpolates between the effect (0) and the original source (1); around 0.7 blends some source into the strokes."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.123,
+      "range": "0 or greater",
+      "description": "Initializes the random number generator for the strokes; different values give different stroke patterns."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Opacity/transparency handling. All Opaque assumes alpha=1 (faster); Normal processes opacity normally; As Premult treats colors as already scaled by opacity (faster, less correct)."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": [
+        "Luma",
+        "Alpha"
+      ],
+      "description": "How Mask input channels form a monochrome mask: Luma uses RGB luminance; Alpha uses only the alpha channel."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Blurs the mask input before use for a smoother transition; no effect unless a Mask input is provided."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Inverts the Mask input so the effect applies where the mask is black instead of white; no effect unless a Mask input is provided."
+    }
+  ],
+  "algorithm": "Procedural pen-sketch stylization. Source luma is classified into four bands by Threshold Darks, Threshold Mids and Threshold Brights (all shifted together by Thresholds Add and softened by Mix Threshold): dark, darker-mid, brighter-mid and bright. A procedural stroke field is generated from a seed (Seed) with Stroke Frequency controlling stroke density/size, Stroke Length the stroke aspect, Stroke Strength overall coverage and boldness, Stroke Softness the edge falloff, and Stroke Angle the orientation; Stroke Shift offsets the pattern. Each luma band is rendered with a different stroke pattern and density - darkest areas get double overlapping strokes (or pure black in chalk mode), brighter mids get lighter/denser strokes, and the brightest band gets the lightest strokes (normally plain white). Pencil mode draws dark strokes on light paper; Chalk mode draws white strokes on dark paper, toggling Stroke Color/background defaults accordingly. Animate Speed gives the strokes a subtle time-varying animation. Optional Posterize Amount/Smooth/Phase quantize the source colors used for the strokes or background, and an edge pass (Edge Strength/Width/Threshold/Color, Suppress Small Edges, Edge Sharpen) overlays cartoon-like outlines. Strokes are colored by Stroke Color and/or the source via Strokes Use Source (optionally pre-blurred with Pre Blur Bg), composited over Back Style = Source or Solid Color, cut by Use Source Alpha, then graded with Saturation, Scale Lights, Offset Darks, Tint Lights, Tint Darks and Mix With Source. A Mocha mask plus the optional Mask input (Mask Use, Blur Mask, Invert Mask) restrict where the effect applies."
+}

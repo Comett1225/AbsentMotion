@@ -24,7 +24,10 @@
   "aetone": "Kolor i ton",
   "aetime": "Czas i ruch",
   "aenoise": "Generowanie i szum",
-  "aekey": "Matte/Maska/Kluczowanie"
+  "aekey": "Matte/Maska/Kluczowanie",
+  "sapphire": "Sapphire",
+  "aftereffects": "After Effects",
+  "cycore": "CyCoreFX HD"
  },
  "effects": {
   "advancedchromakey": {
@@ -12172,6 +12175,5619 @@
     },
     "freeze": {
      "label": "Zamrożenie czasu"
+    }
+   }
+  },
+  "sapphire_advanceddefocus": {
+   "name": "Sapphire AdvancedDefocus",
+   "description": "AdvancedDefocus: Rozmycie w stylu Sapphire, uwzględniające krawędzie, z kontrolą promienia, kierunku i progu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "threshold": {
+     "label": "Próg"
+    }
+   }
+  },
+  "sapphire_aurora": {
+   "name": "Sapphire Aurora",
+   "description": "Aurora: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_autopaint": {
+   "name": "Sapphire AutoPaint",
+   "description": "AutoPaint: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_bandpass": {
+   "name": "Sapphire BandPass",
+   "description": "BandPass: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_beauty": {
+   "name": "Sapphire Beauty",
+   "description": "Beauty: Rozmycie w stylu Sapphire, uwzględniające krawędzie, z kontrolą promienia, kierunku i progu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "threshold": {
+     "label": "Próg"
+    }
+   }
+  },
+  "sapphire_blurchannels": {
+   "name": "Sapphire BlurChannels",
+   "description": "BlurChannels: Rozmycie w stylu Sapphire, uwzględniające krawędzie, z kontrolą promienia, kierunku i progu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "threshold": {
+     "label": "Próg"
+    }
+   }
+  },
+  "sapphire_blurchroma": {
+   "name": "Sapphire BlurChroma",
+   "description": "BlurChroma: Rozmycie w stylu Sapphire, uwzględniające krawędzie, z kontrolą promienia, kierunku i progu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "threshold": {
+     "label": "Próg"
+    }
+   }
+  },
+  "sapphire_blurmocurves": {
+   "name": "Sapphire BlurMoCurves",
+   "description": "BlurMoCurves: Rozmycie w stylu Sapphire, uwzględniające krawędzie, z kontrolą promienia, kierunku i progu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "threshold": {
+     "label": "Próg"
+    }
+   }
+  },
+  "sapphire_blurmotion": {
+   "name": "Sapphire BlurMotion",
+   "description": "BlurMotion: Rozmycie w stylu Sapphire, uwzględniające krawędzie, z kontrolą promienia, kierunku i progu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "threshold": {
+     "label": "Próg"
+    }
+   }
+  },
+  "sapphire_bokehlights": {
+   "name": "Sapphire BokehLights",
+   "description": "BokehLights: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_brushchalk": {
+   "name": "Sapphire BrushChalk",
+   "description": "BrushChalk: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_brushoil": {
+   "name": "Sapphire BrushOil",
+   "description": "BrushOil: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_cardflip": {
+   "name": "Sapphire CardFlip",
+   "description": "CardFlip: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_cartoonpaint": {
+   "name": "Sapphire CartoonPaint",
+   "description": "CartoonPaint: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_caustics": {
+   "name": "Sapphire Caustics",
+   "description": "Caustics: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_channelswitcher": {
+   "name": "Sapphire ChannelSwitcher",
+   "description": "ChannelSwitcher: Regulacja kolorów w stylu szafirowym z odcieniem, nasyceniem, jasnością i pięcioma stylami tonalnymi.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "hue": {
+     "label": "Barwa"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_clampchroma": {
+   "name": "Sapphire ClampChroma",
+   "description": "ClampChroma: Regulacja kolorów w stylu szafirowym z odcieniem, nasyceniem, jasnością i pięcioma stylami tonalnymi.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "hue": {
+     "label": "Barwa"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_cloudscolorsmooth": {
+   "name": "Sapphire CloudsColorSmooth",
+   "description": "CloudsColorSmooth: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_cloudsmultcolor": {
+   "name": "Sapphire CloudsMultColor",
+   "description": "CloudsMultColor: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_cloudsperspective": {
+   "name": "Sapphire CloudsPerspective",
+   "description": "CloudsPerspective: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_cloudspsyko": {
+   "name": "Sapphire CloudsPsyko",
+   "description": "CloudsPsyko: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_cloudsvortex": {
+   "name": "Sapphire CloudsVortex",
+   "description": "CloudsVortex: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_colorfuse": {
+   "name": "Sapphire ColorFuse",
+   "description": "ColorFuse: Regulacja kolorów w stylu szafirowym z odcieniem, nasyceniem, jasnością i pięcioma stylami tonalnymi.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "hue": {
+     "label": "Barwa"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_convolve": {
+   "name": "Sapphire Convolve",
+   "description": "Convolve: Rozmycie w stylu Sapphire, uwzględniające krawędzie, z kontrolą promienia, kierunku i progu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "threshold": {
+     "label": "Próg"
+    }
+   }
+  },
+  "sapphire_convolvecomp": {
+   "name": "Sapphire ConvolveComp",
+   "description": "ConvolveComp: Rozmycie w stylu Sapphire, uwzględniające krawędzie, z kontrolą promienia, kierunku i progu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "threshold": {
+     "label": "Próg"
+    }
+   }
+  },
+  "sapphire_crosshatch": {
+   "name": "Sapphire Crosshatch",
+   "description": "Crosshatch: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_cuttodissolve": {
+   "name": "Sapphire CutToDissolve",
+   "description": "CutToDissolve: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_defocusprism": {
+   "name": "Sapphire DefocusPrism",
+   "description": "DefocusPrism: Rozmycie w stylu Sapphire, uwzględniające krawędzie, z kontrolą promienia, kierunku i progu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "threshold": {
+     "label": "Próg"
+    }
+   }
+  },
+  "sapphire_diffuse": {
+   "name": "Sapphire Diffuse",
+   "description": "Diffuse: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_digitaldamage": {
+   "name": "Sapphire DigitalDamage",
+   "description": "DigitalDamage: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_dissolve": {
+   "name": "Sapphire Dissolve",
+   "description": "Dissolve: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_dissolveautopaint": {
+   "name": "Sapphire DissolveAutoPaint",
+   "description": "DissolveAutoPaint: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_dissolvebubble": {
+   "name": "Sapphire DissolveBubble",
+   "description": "DissolveBubble: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_dissolvedefocus": {
+   "name": "Sapphire DissolveDefocus",
+   "description": "DissolveDefocus: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_dissolvediffuse": {
+   "name": "Sapphire DissolveDiffuse",
+   "description": "DissolveDiffuse: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_dissolvedigitaldamage": {
+   "name": "Sapphire DissolveDigitalDamage",
+   "description": "DissolveDigitalDamage: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_dissolvedistort": {
+   "name": "Sapphire DissolveDistort",
+   "description": "DissolveDistort: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_dissolveedgerays": {
+   "name": "Sapphire DissolveEdgeRays",
+   "description": "DissolveEdgeRays: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_dissolvefilm": {
+   "name": "Sapphire DissolveFilm",
+   "description": "DissolveFilm: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_dissolveflashbulbs": {
+   "name": "Sapphire DissolveFlashbulbs",
+   "description": "DissolveFlashbulbs: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_dissolveglare": {
+   "name": "Sapphire DissolveGlare",
+   "description": "DissolveGlare: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_dissolveglint": {
+   "name": "Sapphire DissolveGlint",
+   "description": "DissolveGlint: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_dissolveglintrainbow": {
+   "name": "Sapphire DissolveGlintRainbow",
+   "description": "DissolveGlintRainbow: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_dissolveglow": {
+   "name": "Sapphire DissolveGlow",
+   "description": "DissolveGlow: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_dissolvelensflare": {
+   "name": "Sapphire DissolveLensFlare",
+   "description": "DissolveLensFlare: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_dissolvelightleak": {
+   "name": "Sapphire DissolveLightLeak",
+   "description": "DissolveLightLeak: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_dissolveluma": {
+   "name": "Sapphire DissolveLuma",
+   "description": "DissolveLuma: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_dissolvepixelmosh": {
+   "name": "Sapphire DissolvePixelMosh",
+   "description": "DissolvePixelMosh: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_dissolvepixelsort": {
+   "name": "Sapphire DissolvePixelSort",
+   "description": "DissolvePixelSort: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_dissolvepuddle": {
+   "name": "Sapphire DissolvePuddle",
+   "description": "DissolvePuddle: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_dissolverays": {
+   "name": "Sapphire DissolveRays",
+   "description": "DissolveRays: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_dissolvespeckle": {
+   "name": "Sapphire DissolveSpeckle",
+   "description": "DissolveSpeckle: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_dissolvestatic": {
+   "name": "Sapphire DissolveStatic",
+   "description": "DissolveStatic: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_dissolvetiles": {
+   "name": "Sapphire DissolveTiles",
+   "description": "DissolveTiles: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_dissolveultraglow": {
+   "name": "Sapphire DissolveUltraGlow",
+   "description": "DissolveUltraGlow: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_dissolvevortex": {
+   "name": "Sapphire DissolveVortex",
+   "description": "DissolveVortex: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_dissolvewaves": {
+   "name": "Sapphire DissolveWaves",
+   "description": "DissolveWaves: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_dissolvezap": {
+   "name": "Sapphire DissolveZap",
+   "description": "DissolveZap: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_distort": {
+   "name": "Sapphire Distort",
+   "description": "Distort: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_distortblur": {
+   "name": "Sapphire DistortBlur",
+   "description": "DistortBlur: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_distortchroma": {
+   "name": "Sapphire DistortChroma",
+   "description": "DistortChroma: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_distortrgb": {
+   "name": "Sapphire DistortRGB",
+   "description": "DistortRGB: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_dogvision": {
+   "name": "Sapphire DogVision",
+   "description": "DogVision: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_edgeawareblur": {
+   "name": "Sapphire EdgeAwareBlur",
+   "description": "EdgeAwareBlur: Rozmycie w stylu Sapphire, uwzględniające krawędzie, z kontrolą promienia, kierunku i progu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "threshold": {
+     "label": "Próg"
+    }
+   }
+  },
+  "sapphire_edgeblur": {
+   "name": "Sapphire EdgeBlur",
+   "description": "EdgeBlur: Rozmycie w stylu Sapphire, uwzględniające krawędzie, z kontrolą promienia, kierunku i progu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "threshold": {
+     "label": "Próg"
+    }
+   }
+  },
+  "sapphire_edgedetect": {
+   "name": "Sapphire EdgeDetect",
+   "description": "EdgeDetect: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_edgedetectdouble": {
+   "name": "Sapphire EdgeDetectDouble",
+   "description": "EdgeDetectDouble: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_edgeflash": {
+   "name": "Sapphire EdgeFlash",
+   "description": "EdgeFlash: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_edgesindirection": {
+   "name": "Sapphire EdgesInDirection",
+   "description": "EdgesInDirection: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_effect": {
+   "name": "Sapphire Effect",
+   "description": "Effect: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_embossdistort": {
+   "name": "Sapphire EmbossDistort",
+   "description": "EmbossDistort: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_embossglass": {
+   "name": "Sapphire EmbossGlass",
+   "description": "EmbossGlass: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_embossshiny": {
+   "name": "Sapphire EmbossShiny",
+   "description": "EmbossShiny: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_etching": {
+   "name": "Sapphire Etching",
+   "description": "Etching: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_feedback": {
+   "name": "Sapphire Feedback",
+   "description": "Feedback: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_feedbackbubble": {
+   "name": "Sapphire FeedbackBubble",
+   "description": "FeedbackBubble: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_feedbackdistort": {
+   "name": "Sapphire FeedbackDistort",
+   "description": "FeedbackDistort: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_fieldremove": {
+   "name": "Sapphire FieldRemove",
+   "description": "FieldRemove: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_filmburn": {
+   "name": "Sapphire FilmBurn",
+   "description": "FilmBurn: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_filmburntransition": {
+   "name": "Sapphire FilmBurnTransition",
+   "description": "FilmBurnTransition: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_filmdamage": {
+   "name": "Sapphire FilmDamage",
+   "description": "FilmDamage: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_filmroll": {
+   "name": "Sapphire FilmRoll",
+   "description": "FilmRoll: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_flashbulbs": {
+   "name": "Sapphire Flashbulbs",
+   "description": "Flashbulbs: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_flickermatch": {
+   "name": "Sapphire FlickerMatch",
+   "description": "FlickerMatch: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_flickermatchcolor": {
+   "name": "Sapphire FlickerMatchColor",
+   "description": "FlickerMatchColor: Regulacja kolorów w stylu szafirowym z odcieniem, nasyceniem, jasnością i pięcioma stylami tonalnymi.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "hue": {
+     "label": "Barwa"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_flickermatchmatte": {
+   "name": "Sapphire FlickerMatchMatte",
+   "description": "FlickerMatchMatte: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_flickermchmattecolor": {
+   "name": "Sapphire FlickerMchMatteColor",
+   "description": "FlickerMchMatteColor: Regulacja kolorów w stylu szafirowym z odcieniem, nasyceniem, jasnością i pięcioma stylami tonalnymi.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "hue": {
+     "label": "Barwa"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_flickerremove": {
+   "name": "Sapphire FlickerRemove",
+   "description": "FlickerRemove: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_flickerremovecolor": {
+   "name": "Sapphire FlickerRemoveColor",
+   "description": "FlickerRemoveColor: Regulacja kolorów w stylu szafirowym z odcieniem, nasyceniem, jasnością i pięcioma stylami tonalnymi.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "hue": {
+     "label": "Barwa"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_flickerremovematte": {
+   "name": "Sapphire FlickerRemoveMatte",
+   "description": "FlickerRemoveMatte: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_flickerrmmattecolor": {
+   "name": "Sapphire FlickerRmMatteColor",
+   "description": "FlickerRmMatteColor: Regulacja kolorów w stylu szafirowym z odcieniem, nasyceniem, jasnością i pięcioma stylami tonalnymi.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "hue": {
+     "label": "Barwa"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_fluttercut": {
+   "name": "Sapphire FlutterCut",
+   "description": "FlutterCut: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_flyseyecircles": {
+   "name": "Sapphire FlysEyeCircles",
+   "description": "FlysEyeCircles: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_flyseyehex": {
+   "name": "Sapphire FlysEyeHex",
+   "description": "FlysEyeHex: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_flyseyerect": {
+   "name": "Sapphire FlysEyeRect",
+   "description": "FlysEyeRect: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_freelens": {
+   "name": "Sapphire FreeLens",
+   "description": "FreeLens: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_freezeframe": {
+   "name": "Sapphire FreezeFrame",
+   "description": "FreezeFrame: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_getframe": {
+   "name": "Sapphire GetFrame",
+   "description": "GetFrame: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_glare": {
+   "name": "Sapphire Glare",
+   "description": "Glare: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_glintrainbow": {
+   "name": "Sapphire GlintRainbow",
+   "description": "GlintRainbow: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_glowaura": {
+   "name": "Sapphire GlowAura",
+   "description": "GlowAura: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_glowdarks": {
+   "name": "Sapphire GlowDarks",
+   "description": "GlowDarks: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_glowdist": {
+   "name": "Sapphire GlowDist",
+   "description": "GlowDist: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_glownoise": {
+   "name": "Sapphire GlowNoise",
+   "description": "GlowNoise: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_gloworthicon": {
+   "name": "Sapphire GlowOrthicon",
+   "description": "GlowOrthicon: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_glowrainbow": {
+   "name": "Sapphire GlowRainbow",
+   "description": "GlowRainbow: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_glowrings": {
+   "name": "Sapphire GlowRings",
+   "description": "GlowRings: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_gradient": {
+   "name": "Sapphire Gradient",
+   "description": "Gradient: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_gradientmulti": {
+   "name": "Sapphire GradientMulti",
+   "description": "GradientMulti: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_gradientradial": {
+   "name": "Sapphire GradientRadial",
+   "description": "GradientRadial: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_grain": {
+   "name": "Sapphire Grain",
+   "description": "Grain: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_grainremove": {
+   "name": "Sapphire GrainRemove",
+   "description": "GrainRemove: Rozmycie w stylu Sapphire, uwzględniające krawędzie, z kontrolą promienia, kierunku i progu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "threshold": {
+     "label": "Próg"
+    }
+   }
+  },
+  "sapphire_grainstatic": {
+   "name": "Sapphire GrainStatic",
+   "description": "GrainStatic: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_grunge": {
+   "name": "Sapphire Grunge",
+   "description": "Grunge: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_halation": {
+   "name": "Sapphire Halation",
+   "description": "Halation: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_halftone": {
+   "name": "Sapphire HalfTone",
+   "description": "HalfTone: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_halftonecolor": {
+   "name": "Sapphire HalfToneColor",
+   "description": "HalfToneColor: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_halftonerings": {
+   "name": "Sapphire HalfToneRings",
+   "description": "HalfToneRings: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_hotspots": {
+   "name": "Sapphire Hotspots",
+   "description": "Hotspots: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_hyperpull": {
+   "name": "Sapphire HyperPull",
+   "description": "HyperPull: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_hyperpush": {
+   "name": "Sapphire HyperPush",
+   "description": "HyperPush: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_jitterframes": {
+   "name": "Sapphire JitterFrames",
+   "description": "JitterFrames: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_jpegdamage": {
+   "name": "Sapphire JpegDamage",
+   "description": "JpegDamage: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_kaleidodiamonds": {
+   "name": "Sapphire KaleidoDiamonds",
+   "description": "KaleidoDiamonds: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_kaleidooct": {
+   "name": "Sapphire KaleidoOct",
+   "description": "KaleidoOct: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_kaleidopolar": {
+   "name": "Sapphire KaleidoPolar",
+   "description": "KaleidoPolar: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_kaleidoradial": {
+   "name": "Sapphire KaleidoRadial",
+   "description": "KaleidoRadial: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_kaleidosquares": {
+   "name": "Sapphire KaleidoSquares",
+   "description": "KaleidoSquares: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_kaleidotriangles": {
+   "name": "Sapphire KaleidoTriangles",
+   "description": "KaleidoTriangles: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_laserbeam": {
+   "name": "Sapphire LaserBeam",
+   "description": "LaserBeam: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_layer": {
+   "name": "Sapphire Layer",
+   "description": "Layer: Regulacja kolorów w stylu szafirowym z odcieniem, nasyceniem, jasnością i pięcioma stylami tonalnymi.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "hue": {
+     "label": "Barwa"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_lensflare": {
+   "name": "Sapphire LensFlare",
+   "description": "LensFlare: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_lensflareautotrack": {
+   "name": "Sapphire LensFlareAutoTrack",
+   "description": "LensFlareAutoTrack: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_light3d": {
+   "name": "Sapphire Light3D",
+   "description": "Light3D: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_lightleak": {
+   "name": "Sapphire LightLeak",
+   "description": "LightLeak: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_luna": {
+   "name": "Sapphire Luna",
+   "description": "Luna: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_mathops": {
+   "name": "Sapphire MathOps",
+   "description": "MathOps: Regulacja kolorów w stylu szafirowym z odcieniem, nasyceniem, jasnością i pięcioma stylami tonalnymi.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "hue": {
+     "label": "Barwa"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_matteops": {
+   "name": "Sapphire MatteOps",
+   "description": "MatteOps: Regulacja kolorów w stylu szafirowym z odcieniem, nasyceniem, jasnością i pięcioma stylami tonalnymi.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "hue": {
+     "label": "Barwa"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_matteopscomp": {
+   "name": "Sapphire MatteOpsComp",
+   "description": "MatteOpsComp: Regulacja kolorów w stylu szafirowym z odcieniem, nasyceniem, jasnością i pięcioma stylami tonalnymi.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "hue": {
+     "label": "Barwa"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_median": {
+   "name": "Sapphire Median",
+   "description": "Median: Rozmycie w stylu Sapphire, uwzględniające krawędzie, z kontrolą promienia, kierunku i progu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "threshold": {
+     "label": "Próg"
+    }
+   }
+  },
+  "sapphire_mochawhip": {
+   "name": "Sapphire MochaWhip",
+   "description": "MochaWhip: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_monochrome": {
+   "name": "Sapphire Monochrome",
+   "description": "Monochrome: Regulacja kolorów w stylu szafirowym z odcieniem, nasyceniem, jasnością i pięcioma stylami tonalnymi.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "hue": {
+     "label": "Barwa"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_mosaic": {
+   "name": "Sapphire Mosaic",
+   "description": "Mosaic: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_motiondetect": {
+   "name": "Sapphire MotionDetect",
+   "description": "MotionDetect: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_multitone": {
+   "name": "Sapphire MultiTone",
+   "description": "MultiTone: Regulacja kolorów w stylu szafirowym z odcieniem, nasyceniem, jasnością i pięcioma stylami tonalnymi.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "hue": {
+     "label": "Barwa"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_muzzleflash": {
+   "name": "Sapphire MuzzleFlash",
+   "description": "MuzzleFlash: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_nearestcolor": {
+   "name": "Sapphire NearestColor",
+   "description": "NearestColor: Regulacja kolorów w stylu szafirowym z odcieniem, nasyceniem, jasnością i pięcioma stylami tonalnymi.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "hue": {
+     "label": "Barwa"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_nightsky": {
+   "name": "Sapphire NightSky",
+   "description": "NightSky: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_ociotransform": {
+   "name": "Sapphire OCIOTransform",
+   "description": "OCIOTransform: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_parallaxstrips": {
+   "name": "Sapphire ParallaxStrips",
+   "description": "ParallaxStrips: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_parallaxstripstransition": {
+   "name": "Sapphire ParallaxStripsTransition",
+   "description": "ParallaxStripsTransition: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_pixelmosh": {
+   "name": "Sapphire PixelMosh",
+   "description": "PixelMosh: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_pixelsort": {
+   "name": "Sapphire PixelSort",
+   "description": "PixelSort: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_posterize": {
+   "name": "Sapphire Posterize",
+   "description": "Posterize: Regulacja kolorów w stylu szafirowym z odcieniem, nasyceniem, jasnością i pięcioma stylami tonalnymi.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "hue": {
+     "label": "Barwa"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_prismlens": {
+   "name": "Sapphire PrismLens",
+   "description": "PrismLens: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_pseudocolor": {
+   "name": "Sapphire PseudoColor",
+   "description": "PseudoColor: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_psykoblobs": {
+   "name": "Sapphire PsykoBlobs",
+   "description": "PsykoBlobs: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_psykostripes": {
+   "name": "Sapphire PsykoStripes",
+   "description": "PsykoStripes: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_quadtone": {
+   "name": "Sapphire QuadTone",
+   "description": "QuadTone: Regulacja kolorów w stylu szafirowym z odcieniem, nasyceniem, jasnością i pięcioma stylami tonalnymi.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "hue": {
+     "label": "Barwa"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_rackdfcomp": {
+   "name": "Sapphire RackDfComp",
+   "description": "RackDfComp: Rozmycie w stylu Sapphire, uwzględniające krawędzie, z kontrolą promienia, kierunku i progu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "threshold": {
+     "label": "Próg"
+    }
+   }
+  },
+  "sapphire_randomedits": {
+   "name": "Sapphire RandomEdits",
+   "description": "RandomEdits: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_repairframes": {
+   "name": "Sapphire RepairFrames",
+   "description": "RepairFrames: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_retime": {
+   "name": "Sapphire Retime",
+   "description": "Retime: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_reverseclip": {
+   "name": "Sapphire ReverseClip",
+   "description": "ReverseClip: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_reverseedits": {
+   "name": "Sapphire ReverseEdits",
+   "description": "ReverseEdits: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_romantile": {
+   "name": "Sapphire RomanTile",
+   "description": "RomanTile: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_scanlinesmono": {
+   "name": "Sapphire ScanLinesMono",
+   "description": "ScanLinesMono: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_shake": {
+   "name": "Sapphire Shake",
+   "description": "Shake: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_shape": {
+   "name": "Sapphire Shape",
+   "description": "Shape: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_showbadcolors": {
+   "name": "Sapphire ShowBadColors",
+   "description": "ShowBadColors: Regulacja kolorów w stylu szafirowym z odcieniem, nasyceniem, jasnością i pięcioma stylami tonalnymi.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "hue": {
+     "label": "Barwa"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_sketch": {
+   "name": "Sapphire Sketch",
+   "description": "Sketch: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_softfocus": {
+   "name": "Sapphire SoftFocus",
+   "description": "SoftFocus: Rozmycie w stylu Sapphire, uwzględniające krawędzie, z kontrolą promienia, kierunku i progu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "threshold": {
+     "label": "Próg"
+    }
+   }
+  },
+  "sapphire_solarize": {
+   "name": "Sapphire Solarize",
+   "description": "Solarize: Regulacja kolorów w stylu szafirowym z odcieniem, nasyceniem, jasnością i pięcioma stylami tonalnymi.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "hue": {
+     "label": "Barwa"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_sparkles": {
+   "name": "Sapphire Sparkles",
+   "description": "Sparkles: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_sparklescolor": {
+   "name": "Sapphire SparklesColor",
+   "description": "SparklesColor: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_streaks": {
+   "name": "Sapphire Streaks",
+   "description": "Streaks: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_stretchframeedges": {
+   "name": "Sapphire StretchFrameEdges",
+   "description": "StretchFrameEdges: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_stripslide": {
+   "name": "Sapphire StripSlide",
+   "description": "StripSlide: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_stripslidetransition": {
+   "name": "Sapphire StripSlideTransition",
+   "description": "StripSlideTransition: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_swish3d": {
+   "name": "Sapphire Swish3D",
+   "description": "Swish3D: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_swishpan": {
+   "name": "Sapphire SwishPan",
+   "description": "SwishPan: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_texturecells": {
+   "name": "Sapphire TextureCells",
+   "description": "TextureCells: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_texturechromaspiral": {
+   "name": "Sapphire TextureChromaSpiral",
+   "description": "TextureChromaSpiral: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_textureflux": {
+   "name": "Sapphire TextureFlux",
+   "description": "TextureFlux: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_texturefolded": {
+   "name": "Sapphire TextureFolded",
+   "description": "TextureFolded: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_textureloops": {
+   "name": "Sapphire TextureLoops",
+   "description": "TextureLoops: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_texturemicro": {
+   "name": "Sapphire TextureMicro",
+   "description": "TextureMicro: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_texturemoire": {
+   "name": "Sapphire TextureMoire",
+   "description": "TextureMoire: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_textureneurons": {
+   "name": "Sapphire TextureNeurons",
+   "description": "TextureNeurons: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_texturenoiseemboss": {
+   "name": "Sapphire TextureNoiseEmboss",
+   "description": "TextureNoiseEmboss: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_texturenoisepaint": {
+   "name": "Sapphire TextureNoisePaint",
+   "description": "TextureNoisePaint: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_textureplasma": {
+   "name": "Sapphire TexturePlasma",
+   "description": "TexturePlasma: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_textureridges": {
+   "name": "Sapphire TextureRidges",
+   "description": "TextureRidges: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_texturespots": {
+   "name": "Sapphire TextureSpots",
+   "description": "TextureSpots: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_texturetiles": {
+   "name": "Sapphire TextureTiles",
+   "description": "TextureTiles: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_textureweave": {
+   "name": "Sapphire TextureWeave",
+   "description": "TextureWeave: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_threshold": {
+   "name": "Sapphire Threshold",
+   "description": "Threshold: Regulacja kolorów w stylu szafirowym z odcieniem, nasyceniem, jasnością i pięcioma stylami tonalnymi.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "hue": {
+     "label": "Barwa"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_tilescramble": {
+   "name": "Sapphire TileScramble",
+   "description": "TileScramble: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_timeaverage": {
+   "name": "Sapphire TimeAverage",
+   "description": "TimeAverage: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_timedisplace": {
+   "name": "Sapphire TimeDisplace",
+   "description": "TimeDisplace: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_timeslice": {
+   "name": "Sapphire TimeSlice",
+   "description": "TimeSlice: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_timewarprgb": {
+   "name": "Sapphire TimeWarpRGB",
+   "description": "TimeWarpRGB: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_tint": {
+   "name": "Sapphire Tint",
+   "description": "Tint: Regulacja kolorów w stylu szafirowym z odcieniem, nasyceniem, jasnością i pięcioma stylami tonalnymi.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "hue": {
+     "label": "Barwa"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_trails": {
+   "name": "Sapphire Trails",
+   "description": "Trails: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_trailsdiffuse": {
+   "name": "Sapphire TrailsDiffuse",
+   "description": "TrailsDiffuse: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_transition": {
+   "name": "Sapphire Transition",
+   "description": "Transition: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_tvchannelchange": {
+   "name": "Sapphire TVChannelChange",
+   "description": "TVChannelChange: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_tvdamage": {
+   "name": "Sapphire TVDamage",
+   "description": "TVDamage: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_ultraglow": {
+   "name": "Sapphire UltraGlow",
+   "description": "UltraGlow: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
+    }
+   }
+  },
+  "sapphire_ultragrain": {
+   "name": "Sapphire UltraGrain",
+   "description": "UltraGrain: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_ultrazap": {
+   "name": "Sapphire UltraZap",
+   "description": "UltraZap: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_vhsdamage": {
+   "name": "Sapphire VHSDamage",
+   "description": "VHSDamage: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_vintagecolor2strip": {
+   "name": "Sapphire VintageColor2Strip",
+   "description": "VintageColor2Strip: Regulacja kolorów w stylu szafirowym z odcieniem, nasyceniem, jasnością i pięcioma stylami tonalnymi.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "hue": {
+     "label": "Barwa"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_vintagecolor3strip": {
+   "name": "Sapphire VintageColor3Strip",
+   "description": "VintageColor3Strip: Regulacja kolorów w stylu szafirowym z odcieniem, nasyceniem, jasnością i pięcioma stylami tonalnymi.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "hue": {
+     "label": "Barwa"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_warpbubble": {
+   "name": "Sapphire WarpBubble",
+   "description": "WarpBubble: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_warpbubble2": {
+   "name": "Sapphire WarpBubble2",
+   "description": "WarpBubble2: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_warpcornerpin": {
+   "name": "Sapphire WarpCornerPin",
+   "description": "WarpCornerPin: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_warpdrops": {
+   "name": "Sapphire WarpDrops",
+   "description": "WarpDrops: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_warpfisheye": {
+   "name": "Sapphire WarpFishEye",
+   "description": "WarpFishEye: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_warpmagnify": {
+   "name": "Sapphire WarpMagnify",
+   "description": "WarpMagnify: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_warpperspective": {
+   "name": "Sapphire WarpPerspective",
+   "description": "WarpPerspective: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_warppuddle": {
+   "name": "Sapphire WarpPuddle",
+   "description": "WarpPuddle: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_warppuff": {
+   "name": "Sapphire WarpPuff",
+   "description": "WarpPuff: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_warprepeat": {
+   "name": "Sapphire WarpRepeat",
+   "description": "WarpRepeat: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_warptransform": {
+   "name": "Sapphire WarpTransform",
+   "description": "WarpTransform: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_warpwaves": {
+   "name": "Sapphire WarpWaves",
+   "description": "WarpWaves: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_warpwaves2": {
+   "name": "Sapphire WarpWaves2",
+   "description": "WarpWaves2: Wypaczenie w stylu szafiru wokół punktu centralnego, ze stylami falowania, wirowania, fali i promieni.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_whiplash": {
+   "name": "Sapphire WhipLash",
+   "description": "WhipLash: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_wipeblobs": {
+   "name": "Sapphire WipeBlobs",
+   "description": "WipeBlobs: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_wipebubble": {
+   "name": "Sapphire WipeBubble",
+   "description": "WipeBubble: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_wipecells": {
+   "name": "Sapphire WipeCells",
+   "description": "WipeCells: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_wipechecker": {
+   "name": "Sapphire WipeChecker",
+   "description": "WipeChecker: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_wipecircle": {
+   "name": "Sapphire WipeCircle",
+   "description": "WipeCircle: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_wipeclock": {
+   "name": "Sapphire WipeClock",
+   "description": "WipeClock: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_wipeclouds": {
+   "name": "Sapphire WipeClouds",
+   "description": "WipeClouds: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_wipediffuse": {
+   "name": "Sapphire WipeDiffuse",
+   "description": "WipeDiffuse: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_wipedots": {
+   "name": "Sapphire WipeDots",
+   "description": "WipeDots: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_wipedoublewedge": {
+   "name": "Sapphire WipeDoubleWedge",
+   "description": "WipeDoubleWedge: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_wipeflux": {
+   "name": "Sapphire WipeFlux",
+   "description": "WipeFlux: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_wipefourwedges": {
+   "name": "Sapphire WipeFourWedges",
+   "description": "WipeFourWedges: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_wipeline": {
+   "name": "Sapphire WipeLine",
+   "description": "WipeLine: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_wipemoire": {
+   "name": "Sapphire WipeMoire",
+   "description": "WipeMoire: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_wipepixelate": {
+   "name": "Sapphire WipePixelate",
+   "description": "WipePixelate: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_wipeplasma": {
+   "name": "Sapphire WipePlasma",
+   "description": "WipePlasma: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_wipepointalize": {
+   "name": "Sapphire WipePointalize",
+   "description": "WipePointalize: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_wiperectangle": {
+   "name": "Sapphire WipeRectangle",
+   "description": "WipeRectangle: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_wiperings": {
+   "name": "Sapphire WipeRings",
+   "description": "WipeRings: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_wipestar": {
+   "name": "Sapphire WipeStar",
+   "description": "WipeStar: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_wipestripes": {
+   "name": "Sapphire WipeStripes",
+   "description": "WipeStripes: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_wipetiles": {
+   "name": "Sapphire WipeTiles",
+   "description": "WipeTiles: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_wipeweave": {
+   "name": "Sapphire WipeWeave",
+   "description": "WipeWeave: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_wipewedge": {
+   "name": "Sapphire WipeWedge",
+   "description": "WipeWedge: Przejście w stylu szafirowym do warstwy poniżej, z pięcioma wzorami wycierania, radialnymi i szumowymi.",
+   "params": {
+    "progress": {
+     "label": "Postęp"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "color": {
+     "label": "Kolor"
+    }
+   }
+  },
+  "sapphire_zapfrom": {
+   "name": "Sapphire ZapFrom",
+   "description": "ZapFrom: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_zapto": {
+   "name": "Sapphire ZapTo",
+   "description": "ZapTo: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_zcomp": {
+   "name": "Sapphire ZComp",
+   "description": "ZComp: Przejście obrażeń w stylu szafirowym ze stylami ziarna, zadrapań, linii skanowania, bloków i kurzu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_zconvolve": {
+   "name": "Sapphire ZConvolve",
+   "description": "ZConvolve: Rozmycie w stylu Sapphire, uwzględniające krawędzie, z kontrolą promienia, kierunku i progu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "threshold": {
+     "label": "Próg"
+    }
+   }
+  },
+  "sapphire_zdefocus": {
+   "name": "Sapphire ZDefocus",
+   "description": "ZDefocus: Rozmycie w stylu Sapphire, uwzględniające krawędzie, z kontrolą promienia, kierunku i progu.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "threshold": {
+     "label": "Próg"
+    }
+   }
+  },
+  "sapphire_zebrafy": {
+   "name": "Sapphire Zebrafy",
+   "description": "Zebrafy: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_zebrafycolor": {
+   "name": "Sapphire ZebrafyColor",
+   "description": "ZebrafyColor: Regulacja kolorów w stylu szafirowym z odcieniem, nasyceniem, jasnością i pięcioma stylami tonalnymi.",
+   "params": {
+    "amount": {
+     "label": "Kwota"
+    },
+    "hue": {
+     "label": "Barwa"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_zfogexponential": {
+   "name": "Sapphire ZFogExponential",
+   "description": "ZFogExponential: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_zfoglinear": {
+   "name": "Sapphire ZFogLinear",
+   "description": "ZFogLinear: Tekstura proceduralna w stylu szafirowym ze skalą, szybkością, pokryciem i sześcioma stylami szumu i wzoru.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "speed": {
+     "label": "Prędkość"
+    },
+    "coverage": {
+     "label": "Zasięg"
+    },
+    "color1": {
+     "label": "Kolor 1"
+    },
+    "color2": {
+     "label": "Kolor 2"
+    },
+    "style": {
+     "label": "Styl"
+    }
+   }
+  },
+  "sapphire_zglow": {
+   "name": "Sapphire ZGlow",
+   "description": "ZGlow: Przejście światła w stylu szafirowym z progiem, promieniem, kolorem i kilkoma stylami pierścienia, szumu i tęczy.",
+   "params": {
+    "color": {
+     "label": "Kolor"
+    },
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "style": {
+     "label": "Styl"
+    },
+    "amount": {
+     "label": "Kwota"
     }
    }
   }

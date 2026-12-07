@@ -11,6 +11,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import app.absentmotion.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -43,7 +44,7 @@ internal fun timingOf(layer: Layer): VideoTiming {
     return VideoTiming(layer).also { timings[layer.id] = java.lang.ref.WeakReference(layer.node) to it }
 }
 
-internal fun DrawScope.drawAudioBar(outline: Path, layer: Layer, left: Float, right: Float, top: Float, bottom: Float, pxPerMs: Float) {
+internal fun DrawScope.drawAudioBar(outline: Path, wave: Path, layer: Layer, left: Float, right: Float, top: Float, bottom: Float, pxPerMs: Float) {
     val radius = 2.dp.toPx()
     val from = max(left, -2 * radius)
     val to = min(right, size.width + 2 * radius)
@@ -63,16 +64,24 @@ internal fun DrawScope.drawAudioBar(outline: Path, layer: Layer, left: Float, ri
         val span = (outMs - inMs).coerceAtLeast(1.0).takeIf { loopFrom != null && outMs != Double.MAX_VALUE }
         val column = 2.dp.toPx()
         val room = (bottom - top) / 2 - 3.dp.toPx()
+        wave.rewind()
+        var columns = 0
         var x = left + column * kotlin.math.floor((from - left) / column)
+        var raw = timing.mediaMs((x - left) / pxPerMs.toDouble())
         while (x < to) {
-            val raw = timing.mediaMs((x - left) / pxPerMs.toDouble())
+            val nextRaw = timing.mediaMs((x + column - left) / pxPerMs.toDouble())
             val a = span?.let { inMs + ((raw - inMs) % it + it) % it } ?: raw
-            val b = a + timing.mediaMs((x + column - left) / pxPerMs.toDouble()) - raw
+            val b = a + nextRaw - raw
             if (a >= inMs && a < outMs) {
                 val half = max(0.5.dp.toPx(), peaks.peak(a, max(a, b)) * room)
-                drawLine(AudioWave, Offset(x + column / 2, centre - half), Offset(x + column / 2, centre + half), column * 0.6f)
+                val centreX = x + column / 2
+                wave.moveTo(centreX, centre - half)
+                wave.lineTo(centreX, centre + half)
+                columns++
             }
+            raw = nextRaw
             x += column
         }
+        if (columns > 0) drawPath(wave, AudioWave, style = Stroke(column * 0.6f))
     }
 }

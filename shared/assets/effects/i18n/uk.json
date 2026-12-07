@@ -24,7 +24,10 @@
   "aetone": "Колір і тон",
   "aetime": "Час і рух",
   "aenoise": "Генерація та шум",
-  "aekey": "Матт/Маска/Ключ"
+  "aekey": "Матт/Маска/Ключ",
+  "sapphire": "Sapphire",
+  "aftereffects": "After Effects",
+  "cycore": "CyCoreFX HD"
  },
  "effects": {
   "advancedchromakey": {
@@ -12172,6 +12175,5619 @@
     },
     "freeze": {
      "label": "Час заморожування"
+    }
+   }
+  },
+  "sapphire_advanceddefocus": {
+   "name": "Sapphire AdvancedDefocus",
+   "description": "AdvancedDefocus: Розмиття з урахуванням країв у стилі Sapphire із керуванням радіусом, напрямком і порогом.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "threshold": {
+     "label": "Поріг"
+    }
+   }
+  },
+  "sapphire_aurora": {
+   "name": "Sapphire Aurora",
+   "description": "Aurora: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_autopaint": {
+   "name": "Sapphire AutoPaint",
+   "description": "AutoPaint: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_bandpass": {
+   "name": "Sapphire BandPass",
+   "description": "BandPass: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_beauty": {
+   "name": "Sapphire Beauty",
+   "description": "Beauty: Розмиття з урахуванням країв у стилі Sapphire із керуванням радіусом, напрямком і порогом.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "threshold": {
+     "label": "Поріг"
+    }
+   }
+  },
+  "sapphire_blurchannels": {
+   "name": "Sapphire BlurChannels",
+   "description": "BlurChannels: Розмиття з урахуванням країв у стилі Sapphire із керуванням радіусом, напрямком і порогом.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "threshold": {
+     "label": "Поріг"
+    }
+   }
+  },
+  "sapphire_blurchroma": {
+   "name": "Sapphire BlurChroma",
+   "description": "BlurChroma: Розмиття з урахуванням країв у стилі Sapphire із керуванням радіусом, напрямком і порогом.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "threshold": {
+     "label": "Поріг"
+    }
+   }
+  },
+  "sapphire_blurmocurves": {
+   "name": "Sapphire BlurMoCurves",
+   "description": "BlurMoCurves: Розмиття з урахуванням країв у стилі Sapphire із керуванням радіусом, напрямком і порогом.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "threshold": {
+     "label": "Поріг"
+    }
+   }
+  },
+  "sapphire_blurmotion": {
+   "name": "Sapphire BlurMotion",
+   "description": "BlurMotion: Розмиття з урахуванням країв у стилі Sapphire із керуванням радіусом, напрямком і порогом.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "threshold": {
+     "label": "Поріг"
+    }
+   }
+  },
+  "sapphire_bokehlights": {
+   "name": "Sapphire BokehLights",
+   "description": "BokehLights: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_brushchalk": {
+   "name": "Sapphire BrushChalk",
+   "description": "BrushChalk: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_brushoil": {
+   "name": "Sapphire BrushOil",
+   "description": "BrushOil: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_cardflip": {
+   "name": "Sapphire CardFlip",
+   "description": "CardFlip: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_cartoonpaint": {
+   "name": "Sapphire CartoonPaint",
+   "description": "CartoonPaint: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_caustics": {
+   "name": "Sapphire Caustics",
+   "description": "Caustics: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_channelswitcher": {
+   "name": "Sapphire ChannelSwitcher",
+   "description": "ChannelSwitcher: Регулювання кольору у стилі Sapphire із відтінком, насиченістю, яскравістю та п’ятьма тональними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "hue": {
+     "label": "Відтінок"
+    },
+    "saturation": {
+     "label": "Насиченість"
+    },
+    "brightness": {
+     "label": "Яскравість"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_clampchroma": {
+   "name": "Sapphire ClampChroma",
+   "description": "ClampChroma: Регулювання кольору у стилі Sapphire із відтінком, насиченістю, яскравістю та п’ятьма тональними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "hue": {
+     "label": "Відтінок"
+    },
+    "saturation": {
+     "label": "Насиченість"
+    },
+    "brightness": {
+     "label": "Яскравість"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_cloudscolorsmooth": {
+   "name": "Sapphire CloudsColorSmooth",
+   "description": "CloudsColorSmooth: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_cloudsmultcolor": {
+   "name": "Sapphire CloudsMultColor",
+   "description": "CloudsMultColor: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_cloudsperspective": {
+   "name": "Sapphire CloudsPerspective",
+   "description": "CloudsPerspective: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_cloudspsyko": {
+   "name": "Sapphire CloudsPsyko",
+   "description": "CloudsPsyko: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_cloudsvortex": {
+   "name": "Sapphire CloudsVortex",
+   "description": "CloudsVortex: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_colorfuse": {
+   "name": "Sapphire ColorFuse",
+   "description": "ColorFuse: Регулювання кольору у стилі Sapphire із відтінком, насиченістю, яскравістю та п’ятьма тональними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "hue": {
+     "label": "Відтінок"
+    },
+    "saturation": {
+     "label": "Насиченість"
+    },
+    "brightness": {
+     "label": "Яскравість"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_convolve": {
+   "name": "Sapphire Convolve",
+   "description": "Convolve: Розмиття з урахуванням країв у стилі Sapphire із керуванням радіусом, напрямком і порогом.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "threshold": {
+     "label": "Поріг"
+    }
+   }
+  },
+  "sapphire_convolvecomp": {
+   "name": "Sapphire ConvolveComp",
+   "description": "ConvolveComp: Розмиття з урахуванням країв у стилі Sapphire із керуванням радіусом, напрямком і порогом.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "threshold": {
+     "label": "Поріг"
+    }
+   }
+  },
+  "sapphire_crosshatch": {
+   "name": "Sapphire Crosshatch",
+   "description": "Crosshatch: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_cuttodissolve": {
+   "name": "Sapphire CutToDissolve",
+   "description": "CutToDissolve: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_defocusprism": {
+   "name": "Sapphire DefocusPrism",
+   "description": "DefocusPrism: Розмиття з урахуванням країв у стилі Sapphire із керуванням радіусом, напрямком і порогом.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "threshold": {
+     "label": "Поріг"
+    }
+   }
+  },
+  "sapphire_diffuse": {
+   "name": "Sapphire Diffuse",
+   "description": "Diffuse: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_digitaldamage": {
+   "name": "Sapphire DigitalDamage",
+   "description": "DigitalDamage: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_dissolve": {
+   "name": "Sapphire Dissolve",
+   "description": "Dissolve: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_dissolveautopaint": {
+   "name": "Sapphire DissolveAutoPaint",
+   "description": "DissolveAutoPaint: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_dissolvebubble": {
+   "name": "Sapphire DissolveBubble",
+   "description": "DissolveBubble: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_dissolvedefocus": {
+   "name": "Sapphire DissolveDefocus",
+   "description": "DissolveDefocus: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_dissolvediffuse": {
+   "name": "Sapphire DissolveDiffuse",
+   "description": "DissolveDiffuse: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_dissolvedigitaldamage": {
+   "name": "Sapphire DissolveDigitalDamage",
+   "description": "DissolveDigitalDamage: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_dissolvedistort": {
+   "name": "Sapphire DissolveDistort",
+   "description": "DissolveDistort: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_dissolveedgerays": {
+   "name": "Sapphire DissolveEdgeRays",
+   "description": "DissolveEdgeRays: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_dissolvefilm": {
+   "name": "Sapphire DissolveFilm",
+   "description": "DissolveFilm: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_dissolveflashbulbs": {
+   "name": "Sapphire DissolveFlashbulbs",
+   "description": "DissolveFlashbulbs: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_dissolveglare": {
+   "name": "Sapphire DissolveGlare",
+   "description": "DissolveGlare: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_dissolveglint": {
+   "name": "Sapphire DissolveGlint",
+   "description": "DissolveGlint: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_dissolveglintrainbow": {
+   "name": "Sapphire DissolveGlintRainbow",
+   "description": "DissolveGlintRainbow: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_dissolveglow": {
+   "name": "Sapphire DissolveGlow",
+   "description": "DissolveGlow: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_dissolvelensflare": {
+   "name": "Sapphire DissolveLensFlare",
+   "description": "DissolveLensFlare: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_dissolvelightleak": {
+   "name": "Sapphire DissolveLightLeak",
+   "description": "DissolveLightLeak: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_dissolveluma": {
+   "name": "Sapphire DissolveLuma",
+   "description": "DissolveLuma: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_dissolvepixelmosh": {
+   "name": "Sapphire DissolvePixelMosh",
+   "description": "DissolvePixelMosh: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_dissolvepixelsort": {
+   "name": "Sapphire DissolvePixelSort",
+   "description": "DissolvePixelSort: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_dissolvepuddle": {
+   "name": "Sapphire DissolvePuddle",
+   "description": "DissolvePuddle: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_dissolverays": {
+   "name": "Sapphire DissolveRays",
+   "description": "DissolveRays: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_dissolvespeckle": {
+   "name": "Sapphire DissolveSpeckle",
+   "description": "DissolveSpeckle: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_dissolvestatic": {
+   "name": "Sapphire DissolveStatic",
+   "description": "DissolveStatic: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_dissolvetiles": {
+   "name": "Sapphire DissolveTiles",
+   "description": "DissolveTiles: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_dissolveultraglow": {
+   "name": "Sapphire DissolveUltraGlow",
+   "description": "DissolveUltraGlow: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_dissolvevortex": {
+   "name": "Sapphire DissolveVortex",
+   "description": "DissolveVortex: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_dissolvewaves": {
+   "name": "Sapphire DissolveWaves",
+   "description": "DissolveWaves: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_dissolvezap": {
+   "name": "Sapphire DissolveZap",
+   "description": "DissolveZap: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_distort": {
+   "name": "Sapphire Distort",
+   "description": "Distort: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_distortblur": {
+   "name": "Sapphire DistortBlur",
+   "description": "DistortBlur: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_distortchroma": {
+   "name": "Sapphire DistortChroma",
+   "description": "DistortChroma: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_distortrgb": {
+   "name": "Sapphire DistortRGB",
+   "description": "DistortRGB: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_dogvision": {
+   "name": "Sapphire DogVision",
+   "description": "DogVision: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_edgeawareblur": {
+   "name": "Sapphire EdgeAwareBlur",
+   "description": "EdgeAwareBlur: Розмиття з урахуванням країв у стилі Sapphire із керуванням радіусом, напрямком і порогом.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "threshold": {
+     "label": "Поріг"
+    }
+   }
+  },
+  "sapphire_edgeblur": {
+   "name": "Sapphire EdgeBlur",
+   "description": "EdgeBlur: Розмиття з урахуванням країв у стилі Sapphire із керуванням радіусом, напрямком і порогом.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "threshold": {
+     "label": "Поріг"
+    }
+   }
+  },
+  "sapphire_edgedetect": {
+   "name": "Sapphire EdgeDetect",
+   "description": "EdgeDetect: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_edgedetectdouble": {
+   "name": "Sapphire EdgeDetectDouble",
+   "description": "EdgeDetectDouble: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_edgeflash": {
+   "name": "Sapphire EdgeFlash",
+   "description": "EdgeFlash: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_edgesindirection": {
+   "name": "Sapphire EdgesInDirection",
+   "description": "EdgesInDirection: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_effect": {
+   "name": "Sapphire Effect",
+   "description": "Effect: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_embossdistort": {
+   "name": "Sapphire EmbossDistort",
+   "description": "EmbossDistort: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_embossglass": {
+   "name": "Sapphire EmbossGlass",
+   "description": "EmbossGlass: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_embossshiny": {
+   "name": "Sapphire EmbossShiny",
+   "description": "EmbossShiny: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_etching": {
+   "name": "Sapphire Etching",
+   "description": "Etching: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_feedback": {
+   "name": "Sapphire Feedback",
+   "description": "Feedback: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_feedbackbubble": {
+   "name": "Sapphire FeedbackBubble",
+   "description": "FeedbackBubble: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_feedbackdistort": {
+   "name": "Sapphire FeedbackDistort",
+   "description": "FeedbackDistort: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_fieldremove": {
+   "name": "Sapphire FieldRemove",
+   "description": "FieldRemove: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_filmburn": {
+   "name": "Sapphire FilmBurn",
+   "description": "FilmBurn: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_filmburntransition": {
+   "name": "Sapphire FilmBurnTransition",
+   "description": "FilmBurnTransition: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_filmdamage": {
+   "name": "Sapphire FilmDamage",
+   "description": "FilmDamage: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_filmroll": {
+   "name": "Sapphire FilmRoll",
+   "description": "FilmRoll: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_flashbulbs": {
+   "name": "Sapphire Flashbulbs",
+   "description": "Flashbulbs: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_flickermatch": {
+   "name": "Sapphire FlickerMatch",
+   "description": "FlickerMatch: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_flickermatchcolor": {
+   "name": "Sapphire FlickerMatchColor",
+   "description": "FlickerMatchColor: Регулювання кольору у стилі Sapphire із відтінком, насиченістю, яскравістю та п’ятьма тональними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "hue": {
+     "label": "Відтінок"
+    },
+    "saturation": {
+     "label": "Насиченість"
+    },
+    "brightness": {
+     "label": "Яскравість"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_flickermatchmatte": {
+   "name": "Sapphire FlickerMatchMatte",
+   "description": "FlickerMatchMatte: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_flickermchmattecolor": {
+   "name": "Sapphire FlickerMchMatteColor",
+   "description": "FlickerMchMatteColor: Регулювання кольору у стилі Sapphire із відтінком, насиченістю, яскравістю та п’ятьма тональними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "hue": {
+     "label": "Відтінок"
+    },
+    "saturation": {
+     "label": "Насиченість"
+    },
+    "brightness": {
+     "label": "Яскравість"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_flickerremove": {
+   "name": "Sapphire FlickerRemove",
+   "description": "FlickerRemove: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_flickerremovecolor": {
+   "name": "Sapphire FlickerRemoveColor",
+   "description": "FlickerRemoveColor: Регулювання кольору у стилі Sapphire із відтінком, насиченістю, яскравістю та п’ятьма тональними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "hue": {
+     "label": "Відтінок"
+    },
+    "saturation": {
+     "label": "Насиченість"
+    },
+    "brightness": {
+     "label": "Яскравість"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_flickerremovematte": {
+   "name": "Sapphire FlickerRemoveMatte",
+   "description": "FlickerRemoveMatte: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_flickerrmmattecolor": {
+   "name": "Sapphire FlickerRmMatteColor",
+   "description": "FlickerRmMatteColor: Регулювання кольору у стилі Sapphire із відтінком, насиченістю, яскравістю та п’ятьма тональними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "hue": {
+     "label": "Відтінок"
+    },
+    "saturation": {
+     "label": "Насиченість"
+    },
+    "brightness": {
+     "label": "Яскравість"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_fluttercut": {
+   "name": "Sapphire FlutterCut",
+   "description": "FlutterCut: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_flyseyecircles": {
+   "name": "Sapphire FlysEyeCircles",
+   "description": "FlysEyeCircles: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_flyseyehex": {
+   "name": "Sapphire FlysEyeHex",
+   "description": "FlysEyeHex: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_flyseyerect": {
+   "name": "Sapphire FlysEyeRect",
+   "description": "FlysEyeRect: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_freelens": {
+   "name": "Sapphire FreeLens",
+   "description": "FreeLens: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_freezeframe": {
+   "name": "Sapphire FreezeFrame",
+   "description": "FreezeFrame: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_getframe": {
+   "name": "Sapphire GetFrame",
+   "description": "GetFrame: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_glare": {
+   "name": "Sapphire Glare",
+   "description": "Glare: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_glintrainbow": {
+   "name": "Sapphire GlintRainbow",
+   "description": "GlintRainbow: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_glowaura": {
+   "name": "Sapphire GlowAura",
+   "description": "GlowAura: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_glowdarks": {
+   "name": "Sapphire GlowDarks",
+   "description": "GlowDarks: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_glowdist": {
+   "name": "Sapphire GlowDist",
+   "description": "GlowDist: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_glownoise": {
+   "name": "Sapphire GlowNoise",
+   "description": "GlowNoise: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_gloworthicon": {
+   "name": "Sapphire GlowOrthicon",
+   "description": "GlowOrthicon: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_glowrainbow": {
+   "name": "Sapphire GlowRainbow",
+   "description": "GlowRainbow: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_glowrings": {
+   "name": "Sapphire GlowRings",
+   "description": "GlowRings: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_gradient": {
+   "name": "Sapphire Gradient",
+   "description": "Gradient: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_gradientmulti": {
+   "name": "Sapphire GradientMulti",
+   "description": "GradientMulti: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_gradientradial": {
+   "name": "Sapphire GradientRadial",
+   "description": "GradientRadial: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_grain": {
+   "name": "Sapphire Grain",
+   "description": "Grain: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_grainremove": {
+   "name": "Sapphire GrainRemove",
+   "description": "GrainRemove: Розмиття з урахуванням країв у стилі Sapphire із керуванням радіусом, напрямком і порогом.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "threshold": {
+     "label": "Поріг"
+    }
+   }
+  },
+  "sapphire_grainstatic": {
+   "name": "Sapphire GrainStatic",
+   "description": "GrainStatic: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_grunge": {
+   "name": "Sapphire Grunge",
+   "description": "Grunge: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_halation": {
+   "name": "Sapphire Halation",
+   "description": "Halation: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_halftone": {
+   "name": "Sapphire HalfTone",
+   "description": "HalfTone: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_halftonecolor": {
+   "name": "Sapphire HalfToneColor",
+   "description": "HalfToneColor: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_halftonerings": {
+   "name": "Sapphire HalfToneRings",
+   "description": "HalfToneRings: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_hotspots": {
+   "name": "Sapphire Hotspots",
+   "description": "Hotspots: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_hyperpull": {
+   "name": "Sapphire HyperPull",
+   "description": "HyperPull: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_hyperpush": {
+   "name": "Sapphire HyperPush",
+   "description": "HyperPush: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_jitterframes": {
+   "name": "Sapphire JitterFrames",
+   "description": "JitterFrames: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_jpegdamage": {
+   "name": "Sapphire JpegDamage",
+   "description": "JpegDamage: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_kaleidodiamonds": {
+   "name": "Sapphire KaleidoDiamonds",
+   "description": "KaleidoDiamonds: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_kaleidooct": {
+   "name": "Sapphire KaleidoOct",
+   "description": "KaleidoOct: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_kaleidopolar": {
+   "name": "Sapphire KaleidoPolar",
+   "description": "KaleidoPolar: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_kaleidoradial": {
+   "name": "Sapphire KaleidoRadial",
+   "description": "KaleidoRadial: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_kaleidosquares": {
+   "name": "Sapphire KaleidoSquares",
+   "description": "KaleidoSquares: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_kaleidotriangles": {
+   "name": "Sapphire KaleidoTriangles",
+   "description": "KaleidoTriangles: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_laserbeam": {
+   "name": "Sapphire LaserBeam",
+   "description": "LaserBeam: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_layer": {
+   "name": "Sapphire Layer",
+   "description": "Layer: Регулювання кольору у стилі Sapphire із відтінком, насиченістю, яскравістю та п’ятьма тональними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "hue": {
+     "label": "Відтінок"
+    },
+    "saturation": {
+     "label": "Насиченість"
+    },
+    "brightness": {
+     "label": "Яскравість"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_lensflare": {
+   "name": "Sapphire LensFlare",
+   "description": "LensFlare: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_lensflareautotrack": {
+   "name": "Sapphire LensFlareAutoTrack",
+   "description": "LensFlareAutoTrack: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_light3d": {
+   "name": "Sapphire Light3D",
+   "description": "Light3D: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_lightleak": {
+   "name": "Sapphire LightLeak",
+   "description": "LightLeak: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_luna": {
+   "name": "Sapphire Luna",
+   "description": "Luna: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_mathops": {
+   "name": "Sapphire MathOps",
+   "description": "MathOps: Регулювання кольору у стилі Sapphire із відтінком, насиченістю, яскравістю та п’ятьма тональними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "hue": {
+     "label": "Відтінок"
+    },
+    "saturation": {
+     "label": "Насиченість"
+    },
+    "brightness": {
+     "label": "Яскравість"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_matteops": {
+   "name": "Sapphire MatteOps",
+   "description": "MatteOps: Регулювання кольору у стилі Sapphire із відтінком, насиченістю, яскравістю та п’ятьма тональними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "hue": {
+     "label": "Відтінок"
+    },
+    "saturation": {
+     "label": "Насиченість"
+    },
+    "brightness": {
+     "label": "Яскравість"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_matteopscomp": {
+   "name": "Sapphire MatteOpsComp",
+   "description": "MatteOpsComp: Регулювання кольору у стилі Sapphire із відтінком, насиченістю, яскравістю та п’ятьма тональними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "hue": {
+     "label": "Відтінок"
+    },
+    "saturation": {
+     "label": "Насиченість"
+    },
+    "brightness": {
+     "label": "Яскравість"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_median": {
+   "name": "Sapphire Median",
+   "description": "Median: Розмиття з урахуванням країв у стилі Sapphire із керуванням радіусом, напрямком і порогом.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "threshold": {
+     "label": "Поріг"
+    }
+   }
+  },
+  "sapphire_mochawhip": {
+   "name": "Sapphire MochaWhip",
+   "description": "MochaWhip: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_monochrome": {
+   "name": "Sapphire Monochrome",
+   "description": "Monochrome: Регулювання кольору у стилі Sapphire із відтінком, насиченістю, яскравістю та п’ятьма тональними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "hue": {
+     "label": "Відтінок"
+    },
+    "saturation": {
+     "label": "Насиченість"
+    },
+    "brightness": {
+     "label": "Яскравість"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_mosaic": {
+   "name": "Sapphire Mosaic",
+   "description": "Mosaic: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_motiondetect": {
+   "name": "Sapphire MotionDetect",
+   "description": "MotionDetect: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_multitone": {
+   "name": "Sapphire MultiTone",
+   "description": "MultiTone: Регулювання кольору у стилі Sapphire із відтінком, насиченістю, яскравістю та п’ятьма тональними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "hue": {
+     "label": "Відтінок"
+    },
+    "saturation": {
+     "label": "Насиченість"
+    },
+    "brightness": {
+     "label": "Яскравість"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_muzzleflash": {
+   "name": "Sapphire MuzzleFlash",
+   "description": "MuzzleFlash: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_nearestcolor": {
+   "name": "Sapphire NearestColor",
+   "description": "NearestColor: Регулювання кольору у стилі Sapphire із відтінком, насиченістю, яскравістю та п’ятьма тональними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "hue": {
+     "label": "Відтінок"
+    },
+    "saturation": {
+     "label": "Насиченість"
+    },
+    "brightness": {
+     "label": "Яскравість"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_nightsky": {
+   "name": "Sapphire NightSky",
+   "description": "NightSky: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_ociotransform": {
+   "name": "Sapphire OCIOTransform",
+   "description": "OCIOTransform: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_parallaxstrips": {
+   "name": "Sapphire ParallaxStrips",
+   "description": "ParallaxStrips: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_parallaxstripstransition": {
+   "name": "Sapphire ParallaxStripsTransition",
+   "description": "ParallaxStripsTransition: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_pixelmosh": {
+   "name": "Sapphire PixelMosh",
+   "description": "PixelMosh: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_pixelsort": {
+   "name": "Sapphire PixelSort",
+   "description": "PixelSort: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_posterize": {
+   "name": "Sapphire Posterize",
+   "description": "Posterize: Регулювання кольору у стилі Sapphire із відтінком, насиченістю, яскравістю та п’ятьма тональними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "hue": {
+     "label": "Відтінок"
+    },
+    "saturation": {
+     "label": "Насиченість"
+    },
+    "brightness": {
+     "label": "Яскравість"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_prismlens": {
+   "name": "Sapphire PrismLens",
+   "description": "PrismLens: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_pseudocolor": {
+   "name": "Sapphire PseudoColor",
+   "description": "PseudoColor: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_psykoblobs": {
+   "name": "Sapphire PsykoBlobs",
+   "description": "PsykoBlobs: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_psykostripes": {
+   "name": "Sapphire PsykoStripes",
+   "description": "PsykoStripes: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_quadtone": {
+   "name": "Sapphire QuadTone",
+   "description": "QuadTone: Регулювання кольору у стилі Sapphire із відтінком, насиченістю, яскравістю та п’ятьма тональними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "hue": {
+     "label": "Відтінок"
+    },
+    "saturation": {
+     "label": "Насиченість"
+    },
+    "brightness": {
+     "label": "Яскравість"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_rackdfcomp": {
+   "name": "Sapphire RackDfComp",
+   "description": "RackDfComp: Розмиття з урахуванням країв у стилі Sapphire із керуванням радіусом, напрямком і порогом.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "threshold": {
+     "label": "Поріг"
+    }
+   }
+  },
+  "sapphire_randomedits": {
+   "name": "Sapphire RandomEdits",
+   "description": "RandomEdits: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_repairframes": {
+   "name": "Sapphire RepairFrames",
+   "description": "RepairFrames: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_retime": {
+   "name": "Sapphire Retime",
+   "description": "Retime: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_reverseclip": {
+   "name": "Sapphire ReverseClip",
+   "description": "ReverseClip: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_reverseedits": {
+   "name": "Sapphire ReverseEdits",
+   "description": "ReverseEdits: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_romantile": {
+   "name": "Sapphire RomanTile",
+   "description": "RomanTile: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_scanlinesmono": {
+   "name": "Sapphire ScanLinesMono",
+   "description": "ScanLinesMono: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_shake": {
+   "name": "Sapphire Shake",
+   "description": "Shake: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_shape": {
+   "name": "Sapphire Shape",
+   "description": "Shape: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_showbadcolors": {
+   "name": "Sapphire ShowBadColors",
+   "description": "ShowBadColors: Регулювання кольору у стилі Sapphire із відтінком, насиченістю, яскравістю та п’ятьма тональними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "hue": {
+     "label": "Відтінок"
+    },
+    "saturation": {
+     "label": "Насиченість"
+    },
+    "brightness": {
+     "label": "Яскравість"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_sketch": {
+   "name": "Sapphire Sketch",
+   "description": "Sketch: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_softfocus": {
+   "name": "Sapphire SoftFocus",
+   "description": "SoftFocus: Розмиття з урахуванням країв у стилі Sapphire із керуванням радіусом, напрямком і порогом.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "threshold": {
+     "label": "Поріг"
+    }
+   }
+  },
+  "sapphire_solarize": {
+   "name": "Sapphire Solarize",
+   "description": "Solarize: Регулювання кольору у стилі Sapphire із відтінком, насиченістю, яскравістю та п’ятьма тональними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "hue": {
+     "label": "Відтінок"
+    },
+    "saturation": {
+     "label": "Насиченість"
+    },
+    "brightness": {
+     "label": "Яскравість"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_sparkles": {
+   "name": "Sapphire Sparkles",
+   "description": "Sparkles: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_sparklescolor": {
+   "name": "Sapphire SparklesColor",
+   "description": "SparklesColor: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_streaks": {
+   "name": "Sapphire Streaks",
+   "description": "Streaks: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_stretchframeedges": {
+   "name": "Sapphire StretchFrameEdges",
+   "description": "StretchFrameEdges: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_stripslide": {
+   "name": "Sapphire StripSlide",
+   "description": "StripSlide: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_stripslidetransition": {
+   "name": "Sapphire StripSlideTransition",
+   "description": "StripSlideTransition: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_swish3d": {
+   "name": "Sapphire Swish3D",
+   "description": "Swish3D: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_swishpan": {
+   "name": "Sapphire SwishPan",
+   "description": "SwishPan: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_texturecells": {
+   "name": "Sapphire TextureCells",
+   "description": "TextureCells: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_texturechromaspiral": {
+   "name": "Sapphire TextureChromaSpiral",
+   "description": "TextureChromaSpiral: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_textureflux": {
+   "name": "Sapphire TextureFlux",
+   "description": "TextureFlux: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_texturefolded": {
+   "name": "Sapphire TextureFolded",
+   "description": "TextureFolded: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_textureloops": {
+   "name": "Sapphire TextureLoops",
+   "description": "TextureLoops: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_texturemicro": {
+   "name": "Sapphire TextureMicro",
+   "description": "TextureMicro: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_texturemoire": {
+   "name": "Sapphire TextureMoire",
+   "description": "TextureMoire: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_textureneurons": {
+   "name": "Sapphire TextureNeurons",
+   "description": "TextureNeurons: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_texturenoiseemboss": {
+   "name": "Sapphire TextureNoiseEmboss",
+   "description": "TextureNoiseEmboss: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_texturenoisepaint": {
+   "name": "Sapphire TextureNoisePaint",
+   "description": "TextureNoisePaint: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_textureplasma": {
+   "name": "Sapphire TexturePlasma",
+   "description": "TexturePlasma: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_textureridges": {
+   "name": "Sapphire TextureRidges",
+   "description": "TextureRidges: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_texturespots": {
+   "name": "Sapphire TextureSpots",
+   "description": "TextureSpots: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_texturetiles": {
+   "name": "Sapphire TextureTiles",
+   "description": "TextureTiles: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_textureweave": {
+   "name": "Sapphire TextureWeave",
+   "description": "TextureWeave: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_threshold": {
+   "name": "Sapphire Threshold",
+   "description": "Threshold: Регулювання кольору у стилі Sapphire із відтінком, насиченістю, яскравістю та п’ятьма тональними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "hue": {
+     "label": "Відтінок"
+    },
+    "saturation": {
+     "label": "Насиченість"
+    },
+    "brightness": {
+     "label": "Яскравість"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_tilescramble": {
+   "name": "Sapphire TileScramble",
+   "description": "TileScramble: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_timeaverage": {
+   "name": "Sapphire TimeAverage",
+   "description": "TimeAverage: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_timedisplace": {
+   "name": "Sapphire TimeDisplace",
+   "description": "TimeDisplace: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_timeslice": {
+   "name": "Sapphire TimeSlice",
+   "description": "TimeSlice: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_timewarprgb": {
+   "name": "Sapphire TimeWarpRGB",
+   "description": "TimeWarpRGB: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_tint": {
+   "name": "Sapphire Tint",
+   "description": "Tint: Регулювання кольору у стилі Sapphire із відтінком, насиченістю, яскравістю та п’ятьма тональними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "hue": {
+     "label": "Відтінок"
+    },
+    "saturation": {
+     "label": "Насиченість"
+    },
+    "brightness": {
+     "label": "Яскравість"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_trails": {
+   "name": "Sapphire Trails",
+   "description": "Trails: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_trailsdiffuse": {
+   "name": "Sapphire TrailsDiffuse",
+   "description": "TrailsDiffuse: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_transition": {
+   "name": "Sapphire Transition",
+   "description": "Transition: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_tvchannelchange": {
+   "name": "Sapphire TVChannelChange",
+   "description": "TVChannelChange: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_tvdamage": {
+   "name": "Sapphire TVDamage",
+   "description": "TVDamage: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_ultraglow": {
+   "name": "Sapphire UltraGlow",
+   "description": "UltraGlow: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
+    }
+   }
+  },
+  "sapphire_ultragrain": {
+   "name": "Sapphire UltraGrain",
+   "description": "UltraGrain: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_ultrazap": {
+   "name": "Sapphire UltraZap",
+   "description": "UltraZap: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_vhsdamage": {
+   "name": "Sapphire VHSDamage",
+   "description": "VHSDamage: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_vintagecolor2strip": {
+   "name": "Sapphire VintageColor2Strip",
+   "description": "VintageColor2Strip: Регулювання кольору у стилі Sapphire із відтінком, насиченістю, яскравістю та п’ятьма тональними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "hue": {
+     "label": "Відтінок"
+    },
+    "saturation": {
+     "label": "Насиченість"
+    },
+    "brightness": {
+     "label": "Яскравість"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_vintagecolor3strip": {
+   "name": "Sapphire VintageColor3Strip",
+   "description": "VintageColor3Strip: Регулювання кольору у стилі Sapphire із відтінком, насиченістю, яскравістю та п’ятьма тональними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "hue": {
+     "label": "Відтінок"
+    },
+    "saturation": {
+     "label": "Насиченість"
+    },
+    "brightness": {
+     "label": "Яскравість"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warpbubble": {
+   "name": "Sapphire WarpBubble",
+   "description": "WarpBubble: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warpbubble2": {
+   "name": "Sapphire WarpBubble2",
+   "description": "WarpBubble2: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warpcornerpin": {
+   "name": "Sapphire WarpCornerPin",
+   "description": "WarpCornerPin: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warpdrops": {
+   "name": "Sapphire WarpDrops",
+   "description": "WarpDrops: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warpfisheye": {
+   "name": "Sapphire WarpFishEye",
+   "description": "WarpFishEye: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warpmagnify": {
+   "name": "Sapphire WarpMagnify",
+   "description": "WarpMagnify: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warpperspective": {
+   "name": "Sapphire WarpPerspective",
+   "description": "WarpPerspective: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warppuddle": {
+   "name": "Sapphire WarpPuddle",
+   "description": "WarpPuddle: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warppuff": {
+   "name": "Sapphire WarpPuff",
+   "description": "WarpPuff: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warprepeat": {
+   "name": "Sapphire WarpRepeat",
+   "description": "WarpRepeat: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warptransform": {
+   "name": "Sapphire WarpTransform",
+   "description": "WarpTransform: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warpwaves": {
+   "name": "Sapphire WarpWaves",
+   "description": "WarpWaves: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_warpwaves2": {
+   "name": "Sapphire WarpWaves2",
+   "description": "WarpWaves2: Викривлення у стилі сапфіра навколо центральної точки з брижами, завихреннями, хвилями та радіальними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "center": {
+     "label": "Центр"
+    },
+    "frequency": {
+     "label": "Частота"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_whiplash": {
+   "name": "Sapphire WhipLash",
+   "description": "WhipLash: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_wipeblobs": {
+   "name": "Sapphire WipeBlobs",
+   "description": "WipeBlobs: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_wipebubble": {
+   "name": "Sapphire WipeBubble",
+   "description": "WipeBubble: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_wipecells": {
+   "name": "Sapphire WipeCells",
+   "description": "WipeCells: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_wipechecker": {
+   "name": "Sapphire WipeChecker",
+   "description": "WipeChecker: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_wipecircle": {
+   "name": "Sapphire WipeCircle",
+   "description": "WipeCircle: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_wipeclock": {
+   "name": "Sapphire WipeClock",
+   "description": "WipeClock: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_wipeclouds": {
+   "name": "Sapphire WipeClouds",
+   "description": "WipeClouds: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_wipediffuse": {
+   "name": "Sapphire WipeDiffuse",
+   "description": "WipeDiffuse: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_wipedots": {
+   "name": "Sapphire WipeDots",
+   "description": "WipeDots: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_wipedoublewedge": {
+   "name": "Sapphire WipeDoubleWedge",
+   "description": "WipeDoubleWedge: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_wipeflux": {
+   "name": "Sapphire WipeFlux",
+   "description": "WipeFlux: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_wipefourwedges": {
+   "name": "Sapphire WipeFourWedges",
+   "description": "WipeFourWedges: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_wipeline": {
+   "name": "Sapphire WipeLine",
+   "description": "WipeLine: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_wipemoire": {
+   "name": "Sapphire WipeMoire",
+   "description": "WipeMoire: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_wipepixelate": {
+   "name": "Sapphire WipePixelate",
+   "description": "WipePixelate: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_wipeplasma": {
+   "name": "Sapphire WipePlasma",
+   "description": "WipePlasma: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_wipepointalize": {
+   "name": "Sapphire WipePointalize",
+   "description": "WipePointalize: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_wiperectangle": {
+   "name": "Sapphire WipeRectangle",
+   "description": "WipeRectangle: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_wiperings": {
+   "name": "Sapphire WipeRings",
+   "description": "WipeRings: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_wipestar": {
+   "name": "Sapphire WipeStar",
+   "description": "WipeStar: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_wipestripes": {
+   "name": "Sapphire WipeStripes",
+   "description": "WipeStripes: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_wipetiles": {
+   "name": "Sapphire WipeTiles",
+   "description": "WipeTiles: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_wipeweave": {
+   "name": "Sapphire WipeWeave",
+   "description": "WipeWeave: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_wipewedge": {
+   "name": "Sapphire WipeWedge",
+   "description": "WipeWedge: Перехід у стилі Sapphire проти нижнього шару з п’ятьма візерунками виведення, радіальним і шумовим.",
+   "params": {
+    "progress": {
+     "label": "Прогрес"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "color": {
+     "label": "Колір"
+    }
+   }
+  },
+  "sapphire_zapfrom": {
+   "name": "Sapphire ZapFrom",
+   "description": "ZapFrom: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_zapto": {
+   "name": "Sapphire ZapTo",
+   "description": "ZapTo: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_zcomp": {
+   "name": "Sapphire ZComp",
+   "description": "ZComp: Паспорт пошкоджень у стилі Sapphire із зернистостями, подряпинами, лініями сканування, блоками та стилями пилу.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "scale": {
+     "label": "Розмір"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "color": {
+     "label": "Колір"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_zconvolve": {
+   "name": "Sapphire ZConvolve",
+   "description": "ZConvolve: Розмиття з урахуванням країв у стилі Sapphire із керуванням радіусом, напрямком і порогом.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "threshold": {
+     "label": "Поріг"
+    }
+   }
+  },
+  "sapphire_zdefocus": {
+   "name": "Sapphire ZDefocus",
+   "description": "ZDefocus: Розмиття з урахуванням країв у стилі Sapphire із керуванням радіусом, напрямком і порогом.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "angle": {
+     "label": "Кут"
+    },
+    "threshold": {
+     "label": "Поріг"
+    }
+   }
+  },
+  "sapphire_zebrafy": {
+   "name": "Sapphire Zebrafy",
+   "description": "Zebrafy: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_zebrafycolor": {
+   "name": "Sapphire ZebrafyColor",
+   "description": "ZebrafyColor: Регулювання кольору у стилі Sapphire із відтінком, насиченістю, яскравістю та п’ятьма тональними стилями.",
+   "params": {
+    "amount": {
+     "label": "Сума"
+    },
+    "hue": {
+     "label": "Відтінок"
+    },
+    "saturation": {
+     "label": "Насиченість"
+    },
+    "brightness": {
+     "label": "Яскравість"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_zfogexponential": {
+   "name": "Sapphire ZFogExponential",
+   "description": "ZFogExponential: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_zfoglinear": {
+   "name": "Sapphire ZFogLinear",
+   "description": "ZFogLinear: A Sapphire-style procedural texture with scale, speed, coverage and six noise and pattern styles.",
+   "params": {
+    "scale": {
+     "label": "Масштаб"
+    },
+    "speed": {
+     "label": "Швидкість"
+    },
+    "coverage": {
+     "label": "Охоплення"
+    },
+    "color1": {
+     "label": "Колір 1"
+    },
+    "color2": {
+     "label": "Колір 2"
+    },
+    "style": {
+     "label": "Стиль"
+    }
+   }
+  },
+  "sapphire_zglow": {
+   "name": "Sapphire ZGlow",
+   "description": "ZGlow: Світлопрохід у стилі Sapphire із порогом, радіусом, кольором і кількома стилями кільця, шуму та веселки.",
+   "params": {
+    "color": {
+     "label": "Колір"
+    },
+    "threshold": {
+     "label": "Поріг"
+    },
+    "radius": {
+     "label": "Радіус"
+    },
+    "intensity": {
+     "label": "Інтенсивність"
+    },
+    "style": {
+     "label": "Стиль"
+    },
+    "amount": {
+     "label": "Сума"
     }
    }
   }

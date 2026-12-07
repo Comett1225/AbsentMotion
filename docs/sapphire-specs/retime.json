@@ -1,0 +1,132 @@
+{
+  "name": "Retime",
+  "url": "https://borisfx.com/documentation/sapphire/ae/retime/",
+  "params": [
+    {
+      "name": "Mode",
+      "type": "popup",
+      "default": "Retime Speed",
+      "modes": [
+        "Retime Speed",
+        "Retime Longer",
+        "Retime Scale",
+        "Retime FPS",
+        "Retime Length",
+        "Retime Variable Speed"
+      ]
+    },
+    {
+      "name": "Speed",
+      "type": "float",
+      "default": 0.5,
+      "range": "0.01 to 10"
+    },
+    {
+      "name": "Percent Longer",
+      "type": "float",
+      "default": 100,
+      "range": "0 to 1e+04"
+    },
+    {
+      "name": "Percent",
+      "type": "float",
+      "default": 200,
+      "range": "1 to 1e+04"
+    },
+    {
+      "name": "Input Fps",
+      "type": "float",
+      "default": 30,
+      "range": "1 to 1000"
+    },
+    {
+      "name": "Output Fps",
+      "type": "float",
+      "default": 60,
+      "range": "1 to 1000"
+    },
+    {
+      "name": "Output Length",
+      "type": "integer",
+      "default": 30,
+      "range": "2 to 1e+04"
+    },
+    {
+      "name": "Input Frame",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1e+04"
+    },
+    {
+      "name": "Result",
+      "type": "popup",
+      "default": "Result",
+      "modes": ["Result", "Flow Vectors"]
+    },
+    {
+      "name": "Start Frame",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Motion Blur",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Field Dominance",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["Normal", "Reverse"]
+    },
+    {
+      "name": "Flow Field Smoothness",
+      "type": "float",
+      "default": 0.8,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Emphasize Edges",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Flow View Scale",
+      "type": "float",
+      "default": 0.9,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Crop Top",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "group": "Crop Input Parameters"
+    },
+    {
+      "name": "Crop Bottom",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "group": "Crop Input Parameters"
+    },
+    {
+      "name": "Crop Left",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "group": "Crop Input Parameters"
+    },
+    {
+      "name": "Crop Right",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "group": "Crop Input Parameters"
+    }
+  ],
+  "algorithm": "Retimes a clip using optical flow motion estimation and frame interpolation. Mode selects how the source time for each output frame is derived: Retime Speed maps it by the Speed multiplier (0.2 runs 5x slower, values above 1 speed up); Retime Longer extends the clip by Percent Longer percent; Retime Scale sets output length as Percent of the input length; Retime FPS resamples from Input Fps to Output Fps so the result lasts the same wall-clock time; Retime Length targets Output Length frames; Retime Variable Speed uses the key-framed Input Frame parameter to choose the source frame for every output frame, allowing vari-speed and backwards motion. The motion vector field between neighboring source frames is estimated with optical flow, trading image-data fidelity against Flow Field Smoothness (higher = smoother field); Emphasize Edges applies structure/texture decomposition before solving (try 0, then 0.4, then 1.0; not advised for fast motion). Intermediate frames are synthesized by warping and blending along that flow. Motion Blur additionally blurs along this fraction of the motion-vector length, Field Dominance selects normal or reversed field order for interlaced sources, and Start Frame numbers the first frame of the clip. Result = Flow Vectors shows the estimated field as hue for direction and saturation for magnitude (scaled by Flow View Scale) instead of the retimed image. The four Crop Top/Bottom/Left/Right parameters restrict processing to a rectangular subsection, which avoids artifacts from pulling in black at the edges when a lower-resolution element is retimed in a higher-resolution project."
+}

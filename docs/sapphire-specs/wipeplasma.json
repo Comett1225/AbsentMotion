@@ -1,0 +1,255 @@
+{
+  "name": "WipePlasma",
+  "url": "https://borisfx.com/documentation/sapphire/ae/wipeplasma/",
+  "params": [
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Wipe Off to Bg",
+      "modes": [
+        "Wipe Off to Bg",
+        "Wipe On from Bg"
+      ],
+      "description": "Selects the direction of the transition: Wipe Off to Bg transitions from the current layer to the Background, Wipe On from Bg transitions from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup YES-NO",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If off, the transition is performed manually by animating Wipe Percent."
+    },
+    {
+      "name": "Wipe Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Transition ratio between the From and To inputs, normally animated from 0 to 100 to perform a complete transition. Auto Trans must be disabled for this parameter to be used. The curve controlling it can be adjusted for more detailed control over the timing of the wipe."
+    },
+    {
+      "name": "Edge Softness",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "The width of the transition edges. Larger values cause softer, less visible edges in the wipe pattern."
+    },
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 4,
+      "range": "0.05 or greater",
+      "description": "The frequency of the plasma pattern. Increase for more and smaller elements, or decrease for fewer and larger."
+    },
+    {
+      "name": "Freq Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0.01 or greater",
+      "description": "The relative horizontal frequency of the texture. Increase to stretch it vertically or decrease to stretch it horizontally."
+    },
+    {
+      "name": "Octaves",
+      "type": "integer",
+      "default": 4,
+      "range": "1 to 10",
+      "description": "The number of summed layers of noise. Each octave is twice the frequency and half the amplitude of the previous. A single octave gives a smooth texture; adding octaves makes the result approach a fractal (1/f) noise texture."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.12,
+      "range": "0 or greater",
+      "description": "Used to initialize the random number generator. The actual seed value is not significant, but different seeds give different results and the same value should give a repeatable result."
+    },
+    {
+      "name": "Plasma Grad",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "The amplitude of a gradient which aligns the plasma tendrils. Increase for a more zebra-like striped effect."
+    },
+    {
+      "name": "Plasma Grad Angle",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Orients the gradient of the plasma lines. Only has an effect if Plasma Grad is positive."
+    },
+    {
+      "name": "Layers",
+      "type": "float",
+      "default": 8,
+      "range": "0 or greater",
+      "description": "The number of layers of plasma lines. Increase for a more striped effect."
+    },
+    {
+      "name": "Shift",
+      "type": "vec2",
+      "default": [
+        0,
+        0
+      ],
+      "range": "any",
+      "description": "Translation of the plasma pattern."
+    },
+    {
+      "name": "Phase Start",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Phase offset of the plasma lines."
+    },
+    {
+      "name": "Phase Speed",
+      "type": "float",
+      "default": 2,
+      "range": "any",
+      "description": "Phase speed of the plasma lines. If non-zero, the lines are automatically animated to undulate at this rate."
+    },
+    {
+      "name": "Grad Add",
+      "type": "float",
+      "default": 0.5,
+      "range": "-10 to 10",
+      "description": "If positive, a gradient is added to the timing of the transition pattern so it moves across the screen during the wipe. Can be adjusted with the Wipe Widget if enabled, but the value must be positive for that widget to be visible."
+    },
+    {
+      "name": "Grad Angle",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The direction of the wipe gradient in degrees. Has no effect unless Grad Add is positive. The Wipe Widget also allows adjusting this parameter."
+    },
+    {
+      "name": "Border Width",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "If positive, a colored border is drawn at the wipe transition edges, using the border color, opacity, softness, and shift parameters below."
+    },
+    {
+      "name": "Border Color",
+      "type": "color",
+      "default": [
+        0.75,
+        0,
+        0
+      ],
+      "description": "The color of the border. Has no effect unless Border Width is positive."
+    },
+    {
+      "name": "Border Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "The opacity of the border. Decrease to make the border transparent and allow the image under it to show through. Has no effect unless Border Width is positive."
+    },
+    {
+      "name": "Border Softness",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "The softness of the border edges. Has no effect unless Border Width is positive."
+    },
+    {
+      "name": "Border Shift",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Shifts the border ahead of or behind the transition edge. Has no effect unless Border Width is positive."
+    },
+    {
+      "name": "Border Glow",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Adds a glow along the border of the wipe. The value determines the brightness of the glow."
+    },
+    {
+      "name": "Glow Width",
+      "type": "float",
+      "default": 0.1,
+      "range": "0 or greater",
+      "description": "The width of the glowing border."
+    },
+    {
+      "name": "Width Red",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the red glow width. If the red, green, and blue widths are all equal, the glow matches Glow Color; otherwise it has a fringe of varying color."
+    },
+    {
+      "name": "Width Green",
+      "type": "float",
+      "default": 1.2,
+      "range": "0 or greater",
+      "description": "Scales the green glow width."
+    },
+    {
+      "name": "Width Blue",
+      "type": "float",
+      "default": 1.4,
+      "range": "0 or greater",
+      "description": "Scales the blue glow width."
+    },
+    {
+      "name": "Glow Color",
+      "type": "color",
+      "default": [
+        1,
+        1,
+        1
+      ],
+      "description": "The color of the glowing border."
+    },
+    {
+      "name": "Noise Amp",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "The amount of noise to add to the glowing border."
+    },
+    {
+      "name": "Noise Freq",
+      "type": "float",
+      "default": 16,
+      "range": "0.1 to 20",
+      "description": "The spatial frequency of the noise."
+    },
+    {
+      "name": "Noise Speed",
+      "type": "float",
+      "default": 2,
+      "range": "any",
+      "description": "The speed with which the noise changes or boils over time."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Determines the method used for dealing with opacity/transparency: All Opaque renders slightly faster when the input is fully opaque; Normal processes opacity normally; As Premult processes as if the image is already premultiplied (faster, but results are also premultiplied and sometimes less correct)."
+    },
+    {
+      "name": "Show Wipe",
+      "type": "checkbox",
+      "default": "on",
+      "description": "Turns the on-screen widget for adjusting Grad Add, Grad Angle, and Wipe Percent on or off. Grad Add must be positive for the widget to be visible. This parameter only appears on AE and Premiere, where on-screen widgets are supported."
+    },
+    {
+      "name": "Show Glow Width",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Turns the on-screen widget for adjusting Glow Width on or off. This parameter only appears on AE and Premiere, where on-screen widgets are supported."
+    }
+  ],
+  "algorithm": "Generates a plasma texture with moving tendrils and uses it as the wipe pattern between the From (Foreground) and To (Background) clips. Fractal noise is summed over Octaves layers, each twice the frequency and half the amplitude of the previous, scaled by Frequency and Freq Rel X, offset by Shift, and seeded by Seed. Plasma Grad and Plasma Grad Angle add a directional gradient that aligns the noise into zebra-like stripes; Layers sets how many layers of plasma lines contribute; Phase Start offsets the line phase and Phase Speed animates the lines undulating over time. Wipe Percent thresholds this pattern so pixels fall on one side (From) or the other (To), so animating it from 0 to 1 wipes one clip into the other, with Transition Dir choosing which way; Edge Softness widens the threshold's transition band. Grad Add, oriented by Grad Angle, biases the threshold with a linear gradient so the plasma timing sweeps across the screen instead of changing everywhere at once. When Border Width is positive a border in Border Color is drawn at the wipe edge with Border Opacity, Border Softness, and Border Shift; Border Glow and Glow Width add a glow whose per-channel widths (Width Red/Green/Blue) can tint its fringe away from Glow Color, and Noise Amp/Freq/Speed add boiling noise to the glow. Opacity selects the alpha handling mode."
+}

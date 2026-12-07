@@ -1,0 +1,283 @@
+{
+  "name": "EdgeFlash",
+  "url": "https://borisfx.com/documentation/sapphire/ae/edgeflash/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mode",
+      "type": "popup",
+      "default": "Original",
+      "values": ["Original", "LightWrap"],
+      "description": "Selects which processing method to use. Original is the original method; LightWrap is an improved method that handles some edge conditions better and adds matte-edge refinement, post blur and edge noise controls."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using. Can soften mask edges or quantization artifacts and smooth out time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask (X & Y)."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "values": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in default Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Ignore the Mocha Mask and apply the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": false,
+      "description": "Bypass the effect and show the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "values": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied. Union uses both areas together; Intersect uses their overlap; Mocha Only ignores the Input Mask."
+    },
+    {
+      "name": "Fg Flash Amp",
+      "type": "float",
+      "default": 0.8,
+      "range": "0 or greater",
+      "description": "The amount of flashing from the Front (foreground) onto the Back (background)."
+    },
+    {
+      "name": "Bg Flash Amp",
+      "type": "float",
+      "default": 0.8,
+      "range": "0 or greater",
+      "description": "The amount of flashing from the Back (background) onto the Front (foreground)."
+    },
+    {
+      "name": "Flash Width",
+      "type": "float",
+      "default": 0.088,
+      "range": "0 or greater",
+      "description": "The width of the flashing. Can be adjusted using the Flash Width Widget."
+    },
+    {
+      "name": "Fg Lights",
+      "type": "float",
+      "default": 1,
+      "range": "any",
+      "description": "Scales the Front input by this value. Increase for a brighter result."
+    },
+    {
+      "name": "Fg Darks",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Adds this gray value to the darker regions of the Front input. Can be negative to increase contrast."
+    },
+    {
+      "name": "Fg Saturation",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the color saturation of the Front input. Increase for more intense colors; set to 0 for monochrome."
+    },
+    {
+      "name": "Bg Lights",
+      "type": "float",
+      "default": 1,
+      "range": "any",
+      "description": "Scales the Back input by this value. Increase for a brighter result."
+    },
+    {
+      "name": "Bg Darks",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Adds this gray value to the darker regions of the Back input. Can be negative to increase contrast."
+    },
+    {
+      "name": "Bg Saturation",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the color saturation of the Back input. Increase for more intense colors; set to 0 for monochrome."
+    },
+    {
+      "name": "Output",
+      "type": "popup",
+      "default": "Comp",
+      "values": ["Foreground", "Background", "Comp"],
+      "description": "Selects between different output options. Foreground outputs only the Front clip with flashing from the Back; Background outputs only the Back clip with flashing from the Front; Comp flashes both, composites the Front over the Back, and outputs the result."
+    },
+    {
+      "name": "Subpixel Widths",
+      "type": "checkbox",
+      "default": false,
+      "description": "Enables flashing by subpixel amounts. Use for smoother animation of the flash width."
+    },
+    {
+      "name": "Comp Premult",
+      "type": "checkbox",
+      "default": true,
+      "description": "Disable this if you have provided a separate Matte input and the Foreground pixel values have not been pre-multiplied by this Matte."
+    },
+    {
+      "name": "Matte Use",
+      "type": "popup",
+      "default": "Alpha",
+      "values": ["Luma", "Alpha"],
+      "description": "Determines how the Matte input channels are used to make a monochrome matte."
+    },
+    {
+      "name": "Invert Matte",
+      "type": "checkbox",
+      "default": false,
+      "description": "If enabled, the black and white of the output matte are inverted."
+    },
+    {
+      "name": "Shrink- Grow+",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Amount to grow the matte edges in approximate pixels, or shrink if negative. LightWrap mode only."
+    },
+    {
+      "name": "Edge Softness",
+      "type": "float",
+      "default": 1,
+      "range": "0.01 or greater",
+      "description": "The resulting softness of the edges. LightWrap mode only."
+    },
+    {
+      "name": "Post Blur",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "If positive, the result is blurred by this amount. An alternative method for softening the edges. LightWrap mode only."
+    },
+    {
+      "name": "Noise Amplitude",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "The amount of noise texture to add to the edges. LightWrap mode only."
+    },
+    {
+      "name": "Noise Width",
+      "type": "float",
+      "default": 0.0224,
+      "range": "0 or greater",
+      "description": "The width of the area at the matte edges where the noise is included. Has no effect unless Noise Amplitude is positive. LightWrap mode only."
+    },
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 100,
+      "range": "0.1 or greater",
+      "description": "The frequency of the noise. Increase for finer grain noise, decrease for coarser noise. Has no effect unless Noise Amplitude is positive. LightWrap mode only."
+    },
+    {
+      "name": "Octaves",
+      "type": "integer",
+      "default": 1,
+      "range": "1 to 10",
+      "description": "The number of summed layers of noise. Each octave is twice the frequency and half the magnitude of the previous. Has no effect unless Noise Amplitude is positive. LightWrap mode only."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.23,
+      "range": "0 or greater",
+      "description": "Used to initialize the random number generator. Different seeds give different results; the same value gives a repeatable result. LightWrap mode only."
+    },
+    {
+      "name": "Noise Shift",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "The horizontal and vertical translation of the noise texture. LightWrap mode only."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "values": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency. LightWrap mode only."
+    },
+    {
+      "name": "Show Flash Width",
+      "type": "checkbox",
+      "default": true,
+      "description": "Turns on or off the screen user interface for adjusting the Flash Width parameter. Only appears on AE and Premiere, where on-screen widgets are supported."
+    }
+  ],
+  "algorithm": "Light-wrap style edge composite. From the foreground's matte edges, a glow of width Flash Width is generated and added to the background (Bg Flash Amp), and likewise a glow from the background edges is added to the foreground (Fg Flash Amp). Each layer is graded by its Lights, Darks and Saturation controls before flashing. The final image is the foreground composited over the background according to the matte. Original mode uses the original edge-flash method; LightWrap mode is an improved method that also grows/shrinks and softens the matte edges, can post-blur the result, and can add octave-based fractal noise along the matte edges. Output can select the foreground only, background only, or the composite."
+}

@@ -1,0 +1,191 @@
+{
+  "name": "WhipLash",
+  "url": "https://borisfx.com/documentation/sapphire/ae/whiplash/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Wipe Off to Bg",
+      "modes": ["Wipe Off to Bg", "Wipe On from Bg"],
+      "description": "Selects the direction of the transition: Wipe Off to Bg transitions from the current layer to the Background, Wipe On from Bg transitions from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": ["Yes", "No"],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If off, the transition is performed manually by animating the Wipe Percent parameter."
+    },
+    {
+      "name": "Wipe Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Transition ratio between the From and To inputs; normally animated from 0 to 1 to perform a complete transition. Auto Trans must be disabled for this parameter to be used. The curve controlling it can be adjusted for detailed control over the timing of the transition."
+    },
+    {
+      "name": "Center",
+      "type": "vec2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "The center position, relative to the center of the frame, about which the clips are scaled or rotated."
+    },
+    {
+      "name": "Motion Blur",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the amount of motion blur applied to the moving clips."
+    },
+    {
+      "name": "Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Rotation applied to the clips during the transition, in degrees."
+    },
+    {
+      "name": "Shift",
+      "type": "vec2",
+      "default": [-4, 0],
+      "range": "any",
+      "description": "Horizontal and vertical translation applied to the clips during the transition."
+    },
+    {
+      "name": "Scale",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the size of the clips during the transition."
+    },
+    {
+      "name": "Whip Out",
+      "type": "popup",
+      "default": "Smooth",
+      "modes": ["Smooth", "Bounce", "Snap"],
+      "description": "Shapes the end-of-transition motion: Smooth decelerates smoothly to a stop, Bounce overshoots and bounces back to a stop, Snap overshoots and then snaps to a stop."
+    },
+    {
+      "name": "Mix RGB",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Blends in the optional RGB split / directional blur treatment."
+    },
+    {
+      "name": "Blur Amount",
+      "type": "float",
+      "default": 1.25,
+      "range": "0 or greater",
+      "description": "Scales the width of the optional directional blur."
+    },
+    {
+      "name": "Angle",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The rotation of the overall lash pattern used for the wipe, in degrees."
+    },
+    {
+      "name": "Shift RGB",
+      "type": "float",
+      "default": 2,
+      "range": "any",
+      "description": "Shifts the image in the direction of the blur; a negative value shifts it in the opposite direction."
+    },
+    {
+      "name": "Bias",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "description": "Varies the weight of pixels along the path of the blur, producing trails or streaks in one direction. 0.5 weights all pixels evenly, 1 increases the weight toward the direction of the blur, and 0 has the opposite effect."
+    },
+    {
+      "name": "Blur Red",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Blur width of the red channel, relative to Blur Amount."
+    },
+    {
+      "name": "Blur Green",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater",
+      "description": "Blur width of the green channel, relative to Blur Amount."
+    },
+    {
+      "name": "Blur Blue",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blur width of the blue channel, relative to Blur Amount."
+    },
+    {
+      "name": "Shift Red",
+      "type": "float",
+      "default": 0.5,
+      "range": "any",
+      "description": "Additional amount to shift the red color channel."
+    },
+    {
+      "name": "Shift Green",
+      "type": "float",
+      "default": 0.25,
+      "range": "any",
+      "description": "Additional amount to shift the green color channel."
+    },
+    {
+      "name": "Shift Blue",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Additional amount to shift the blue color channel."
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the result."
+    },
+    {
+      "name": "Offset Darks",
+      "type": "float",
+      "default": 0,
+      "range": "-8 to 2",
+      "description": "Adds this gray value to the darker regions of the result; negative values increase contrast."
+    },
+    {
+      "name": "Edge Mode",
+      "type": "popup",
+      "default": "Reflect",
+      "modes": ["Transparent", "Repeat", "Reflect"],
+      "description": "Determines the behavior when accessing areas outside the source image: Transparent treats them as transparent (fastest, may show transparent edges), Repeat repeats the last pixel outside the border, Reflect mirrors the image outside the border."
+    },
+    {
+      "name": "Soft Borders",
+      "type": "boolean",
+      "default": false,
+      "description": "If enabled, transparent borders are added to the input before processing, so the result can include soft edges beyond the original image size. When off, the effect stays within the frame and keeps an edge at the borders."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Determines the method used for dealing with opacity/transparency."
+    }
+  ],
+  "algorithm": "A 2D-only version of Swish3D that cuts between the Foreground (From) and Background (To) clips while applying fast 2D moves to both. Wipe Percent (or the layer's first-to-last frame position when Auto Trans is on) drives the transition progress; the clips are transformed by Rotate, Shift and Scale about Center, giving the outgoing clip a rapid whip-like exit and the incoming clip a matching entry. Whip Out shapes the final motion curve: Smooth decelerates cleanly, Bounce overshoots and bounces back, and Snap overshoots then snaps to rest, with Motion Blur smearing the fast movement. Mix RGB optionally blends in a directional RGB split/blur along Angle: Blur Amount sets the blur width and Shift RGB offsets the image along the blur direction, Bias weights the samples along the blur path to create trail-like streaks, Blur Red/Green/Blue scale the per-channel blur widths relative to Blur Amount, and Shift Red/Green/Blue add per-channel offsets, which together produce the colored fringe. Brightness and Offset Darks adjust the result, Edge Mode and Soft Borders control samples outside the frame, and Opacity selects the alpha handling mode. If no Background is supplied a fully transparent background is used, revealing whatever is behind the layer."
+}

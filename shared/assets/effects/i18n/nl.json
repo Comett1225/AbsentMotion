@@ -24,7 +24,10 @@
   "aetone": "Kleur en toon",
   "aetime": "Tijd en beweging",
   "aenoise": "Genereren en ruis",
-  "aekey": "Matte/Masker/Keying"
+  "aekey": "Matte/Masker/Keying",
+  "sapphire": "Sapphire",
+  "aftereffects": "After Effects",
+  "cycore": "CyCoreFX HD"
  },
  "effects": {
   "advancedchromakey": {
@@ -12172,6 +12175,5619 @@
     },
     "freeze": {
      "label": "Tijd bevriezen"
+    }
+   }
+  },
+  "sapphire_advanceddefocus": {
+   "name": "Sapphire AdvancedDefocus",
+   "description": "AdvancedDefocus: Een randbewuste vervaging in saffierstijl met controle over straal, richting en drempel.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "threshold": {
+     "label": "Drempel"
+    }
+   }
+  },
+  "sapphire_aurora": {
+   "name": "Sapphire Aurora",
+   "description": "Aurora: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_autopaint": {
+   "name": "Sapphire AutoPaint",
+   "description": "AutoPaint: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_bandpass": {
+   "name": "Sapphire BandPass",
+   "description": "BandPass: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_beauty": {
+   "name": "Sapphire Beauty",
+   "description": "Beauty: Een randbewuste vervaging in saffierstijl met controle over straal, richting en drempel.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "threshold": {
+     "label": "Drempel"
+    }
+   }
+  },
+  "sapphire_blurchannels": {
+   "name": "Sapphire BlurChannels",
+   "description": "BlurChannels: Een randbewuste vervaging in saffierstijl met controle over straal, richting en drempel.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "threshold": {
+     "label": "Drempel"
+    }
+   }
+  },
+  "sapphire_blurchroma": {
+   "name": "Sapphire BlurChroma",
+   "description": "BlurChroma: Een randbewuste vervaging in saffierstijl met controle over straal, richting en drempel.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "threshold": {
+     "label": "Drempel"
+    }
+   }
+  },
+  "sapphire_blurmocurves": {
+   "name": "Sapphire BlurMoCurves",
+   "description": "BlurMoCurves: Een randbewuste vervaging in saffierstijl met controle over straal, richting en drempel.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "threshold": {
+     "label": "Drempel"
+    }
+   }
+  },
+  "sapphire_blurmotion": {
+   "name": "Sapphire BlurMotion",
+   "description": "BlurMotion: Een randbewuste vervaging in saffierstijl met controle over straal, richting en drempel.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "threshold": {
+     "label": "Drempel"
+    }
+   }
+  },
+  "sapphire_bokehlights": {
+   "name": "Sapphire BokehLights",
+   "description": "BokehLights: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_brushchalk": {
+   "name": "Sapphire BrushChalk",
+   "description": "BrushChalk: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_brushoil": {
+   "name": "Sapphire BrushOil",
+   "description": "BrushOil: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_cardflip": {
+   "name": "Sapphire CardFlip",
+   "description": "CardFlip: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_cartoonpaint": {
+   "name": "Sapphire CartoonPaint",
+   "description": "CartoonPaint: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_caustics": {
+   "name": "Sapphire Caustics",
+   "description": "Caustics: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_channelswitcher": {
+   "name": "Sapphire ChannelSwitcher",
+   "description": "ChannelSwitcher: Een kleuraanpassing in saffierstijl met tint, verzadiging, helderheid en vijf toonstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "hue": {
+     "label": "Kleurtoon"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_clampchroma": {
+   "name": "Sapphire ClampChroma",
+   "description": "ClampChroma: Een kleuraanpassing in saffierstijl met tint, verzadiging, helderheid en vijf toonstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "hue": {
+     "label": "Kleurtoon"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_cloudscolorsmooth": {
+   "name": "Sapphire CloudsColorSmooth",
+   "description": "CloudsColorSmooth: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_cloudsmultcolor": {
+   "name": "Sapphire CloudsMultColor",
+   "description": "CloudsMultColor: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_cloudsperspective": {
+   "name": "Sapphire CloudsPerspective",
+   "description": "CloudsPerspective: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_cloudspsyko": {
+   "name": "Sapphire CloudsPsyko",
+   "description": "CloudsPsyko: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_cloudsvortex": {
+   "name": "Sapphire CloudsVortex",
+   "description": "CloudsVortex: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_colorfuse": {
+   "name": "Sapphire ColorFuse",
+   "description": "ColorFuse: Een kleuraanpassing in saffierstijl met tint, verzadiging, helderheid en vijf toonstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "hue": {
+     "label": "Kleurtoon"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_convolve": {
+   "name": "Sapphire Convolve",
+   "description": "Convolve: Een randbewuste vervaging in saffierstijl met controle over straal, richting en drempel.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "threshold": {
+     "label": "Drempel"
+    }
+   }
+  },
+  "sapphire_convolvecomp": {
+   "name": "Sapphire ConvolveComp",
+   "description": "ConvolveComp: Een randbewuste vervaging in saffierstijl met controle over straal, richting en drempel.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "threshold": {
+     "label": "Drempel"
+    }
+   }
+  },
+  "sapphire_crosshatch": {
+   "name": "Sapphire Crosshatch",
+   "description": "Crosshatch: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_cuttodissolve": {
+   "name": "Sapphire CutToDissolve",
+   "description": "CutToDissolve: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_defocusprism": {
+   "name": "Sapphire DefocusPrism",
+   "description": "DefocusPrism: Een randbewuste vervaging in saffierstijl met controle over straal, richting en drempel.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "threshold": {
+     "label": "Drempel"
+    }
+   }
+  },
+  "sapphire_diffuse": {
+   "name": "Sapphire Diffuse",
+   "description": "Diffuse: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_digitaldamage": {
+   "name": "Sapphire DigitalDamage",
+   "description": "DigitalDamage: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_dissolve": {
+   "name": "Sapphire Dissolve",
+   "description": "Dissolve: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_dissolveautopaint": {
+   "name": "Sapphire DissolveAutoPaint",
+   "description": "DissolveAutoPaint: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_dissolvebubble": {
+   "name": "Sapphire DissolveBubble",
+   "description": "DissolveBubble: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_dissolvedefocus": {
+   "name": "Sapphire DissolveDefocus",
+   "description": "DissolveDefocus: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_dissolvediffuse": {
+   "name": "Sapphire DissolveDiffuse",
+   "description": "DissolveDiffuse: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_dissolvedigitaldamage": {
+   "name": "Sapphire DissolveDigitalDamage",
+   "description": "DissolveDigitalDamage: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_dissolvedistort": {
+   "name": "Sapphire DissolveDistort",
+   "description": "DissolveDistort: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_dissolveedgerays": {
+   "name": "Sapphire DissolveEdgeRays",
+   "description": "DissolveEdgeRays: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_dissolvefilm": {
+   "name": "Sapphire DissolveFilm",
+   "description": "DissolveFilm: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_dissolveflashbulbs": {
+   "name": "Sapphire DissolveFlashbulbs",
+   "description": "DissolveFlashbulbs: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_dissolveglare": {
+   "name": "Sapphire DissolveGlare",
+   "description": "DissolveGlare: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_dissolveglint": {
+   "name": "Sapphire DissolveGlint",
+   "description": "DissolveGlint: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_dissolveglintrainbow": {
+   "name": "Sapphire DissolveGlintRainbow",
+   "description": "DissolveGlintRainbow: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_dissolveglow": {
+   "name": "Sapphire DissolveGlow",
+   "description": "DissolveGlow: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_dissolvelensflare": {
+   "name": "Sapphire DissolveLensFlare",
+   "description": "DissolveLensFlare: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_dissolvelightleak": {
+   "name": "Sapphire DissolveLightLeak",
+   "description": "DissolveLightLeak: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_dissolveluma": {
+   "name": "Sapphire DissolveLuma",
+   "description": "DissolveLuma: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_dissolvepixelmosh": {
+   "name": "Sapphire DissolvePixelMosh",
+   "description": "DissolvePixelMosh: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_dissolvepixelsort": {
+   "name": "Sapphire DissolvePixelSort",
+   "description": "DissolvePixelSort: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_dissolvepuddle": {
+   "name": "Sapphire DissolvePuddle",
+   "description": "DissolvePuddle: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_dissolverays": {
+   "name": "Sapphire DissolveRays",
+   "description": "DissolveRays: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_dissolvespeckle": {
+   "name": "Sapphire DissolveSpeckle",
+   "description": "DissolveSpeckle: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_dissolvestatic": {
+   "name": "Sapphire DissolveStatic",
+   "description": "DissolveStatic: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_dissolvetiles": {
+   "name": "Sapphire DissolveTiles",
+   "description": "DissolveTiles: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_dissolveultraglow": {
+   "name": "Sapphire DissolveUltraGlow",
+   "description": "DissolveUltraGlow: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_dissolvevortex": {
+   "name": "Sapphire DissolveVortex",
+   "description": "DissolveVortex: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_dissolvewaves": {
+   "name": "Sapphire DissolveWaves",
+   "description": "DissolveWaves: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_dissolvezap": {
+   "name": "Sapphire DissolveZap",
+   "description": "DissolveZap: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_distort": {
+   "name": "Sapphire Distort",
+   "description": "Distort: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_distortblur": {
+   "name": "Sapphire DistortBlur",
+   "description": "DistortBlur: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_distortchroma": {
+   "name": "Sapphire DistortChroma",
+   "description": "DistortChroma: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_distortrgb": {
+   "name": "Sapphire DistortRGB",
+   "description": "DistortRGB: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_dogvision": {
+   "name": "Sapphire DogVision",
+   "description": "DogVision: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_edgeawareblur": {
+   "name": "Sapphire EdgeAwareBlur",
+   "description": "EdgeAwareBlur: Een randbewuste vervaging in saffierstijl met controle over straal, richting en drempel.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "threshold": {
+     "label": "Drempel"
+    }
+   }
+  },
+  "sapphire_edgeblur": {
+   "name": "Sapphire EdgeBlur",
+   "description": "EdgeBlur: Een randbewuste vervaging in saffierstijl met controle over straal, richting en drempel.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "threshold": {
+     "label": "Drempel"
+    }
+   }
+  },
+  "sapphire_edgedetect": {
+   "name": "Sapphire EdgeDetect",
+   "description": "EdgeDetect: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_edgedetectdouble": {
+   "name": "Sapphire EdgeDetectDouble",
+   "description": "EdgeDetectDouble: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_edgeflash": {
+   "name": "Sapphire EdgeFlash",
+   "description": "EdgeFlash: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_edgesindirection": {
+   "name": "Sapphire EdgesInDirection",
+   "description": "EdgesInDirection: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_effect": {
+   "name": "Sapphire Effect",
+   "description": "Effect: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_embossdistort": {
+   "name": "Sapphire EmbossDistort",
+   "description": "EmbossDistort: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_embossglass": {
+   "name": "Sapphire EmbossGlass",
+   "description": "EmbossGlass: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_embossshiny": {
+   "name": "Sapphire EmbossShiny",
+   "description": "EmbossShiny: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_etching": {
+   "name": "Sapphire Etching",
+   "description": "Etching: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_feedback": {
+   "name": "Sapphire Feedback",
+   "description": "Feedback: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_feedbackbubble": {
+   "name": "Sapphire FeedbackBubble",
+   "description": "FeedbackBubble: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_feedbackdistort": {
+   "name": "Sapphire FeedbackDistort",
+   "description": "FeedbackDistort: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_fieldremove": {
+   "name": "Sapphire FieldRemove",
+   "description": "FieldRemove: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_filmburn": {
+   "name": "Sapphire FilmBurn",
+   "description": "FilmBurn: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_filmburntransition": {
+   "name": "Sapphire FilmBurnTransition",
+   "description": "FilmBurnTransition: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_filmdamage": {
+   "name": "Sapphire FilmDamage",
+   "description": "FilmDamage: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_filmroll": {
+   "name": "Sapphire FilmRoll",
+   "description": "FilmRoll: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_flashbulbs": {
+   "name": "Sapphire Flashbulbs",
+   "description": "Flashbulbs: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_flickermatch": {
+   "name": "Sapphire FlickerMatch",
+   "description": "FlickerMatch: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_flickermatchcolor": {
+   "name": "Sapphire FlickerMatchColor",
+   "description": "FlickerMatchColor: Een kleuraanpassing in saffierstijl met tint, verzadiging, helderheid en vijf toonstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "hue": {
+     "label": "Kleurtoon"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_flickermatchmatte": {
+   "name": "Sapphire FlickerMatchMatte",
+   "description": "FlickerMatchMatte: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_flickermchmattecolor": {
+   "name": "Sapphire FlickerMchMatteColor",
+   "description": "FlickerMchMatteColor: Een kleuraanpassing in saffierstijl met tint, verzadiging, helderheid en vijf toonstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "hue": {
+     "label": "Kleurtoon"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_flickerremove": {
+   "name": "Sapphire FlickerRemove",
+   "description": "FlickerRemove: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_flickerremovecolor": {
+   "name": "Sapphire FlickerRemoveColor",
+   "description": "FlickerRemoveColor: Een kleuraanpassing in saffierstijl met tint, verzadiging, helderheid en vijf toonstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "hue": {
+     "label": "Kleurtoon"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_flickerremovematte": {
+   "name": "Sapphire FlickerRemoveMatte",
+   "description": "FlickerRemoveMatte: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_flickerrmmattecolor": {
+   "name": "Sapphire FlickerRmMatteColor",
+   "description": "FlickerRmMatteColor: Een kleuraanpassing in saffierstijl met tint, verzadiging, helderheid en vijf toonstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "hue": {
+     "label": "Kleurtoon"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_fluttercut": {
+   "name": "Sapphire FlutterCut",
+   "description": "FlutterCut: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_flyseyecircles": {
+   "name": "Sapphire FlysEyeCircles",
+   "description": "FlysEyeCircles: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_flyseyehex": {
+   "name": "Sapphire FlysEyeHex",
+   "description": "FlysEyeHex: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_flyseyerect": {
+   "name": "Sapphire FlysEyeRect",
+   "description": "FlysEyeRect: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_freelens": {
+   "name": "Sapphire FreeLens",
+   "description": "FreeLens: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_freezeframe": {
+   "name": "Sapphire FreezeFrame",
+   "description": "FreezeFrame: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_getframe": {
+   "name": "Sapphire GetFrame",
+   "description": "GetFrame: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_glare": {
+   "name": "Sapphire Glare",
+   "description": "Glare: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_glintrainbow": {
+   "name": "Sapphire GlintRainbow",
+   "description": "GlintRainbow: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_glowaura": {
+   "name": "Sapphire GlowAura",
+   "description": "GlowAura: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_glowdarks": {
+   "name": "Sapphire GlowDarks",
+   "description": "GlowDarks: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_glowdist": {
+   "name": "Sapphire GlowDist",
+   "description": "GlowDist: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_glownoise": {
+   "name": "Sapphire GlowNoise",
+   "description": "GlowNoise: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_gloworthicon": {
+   "name": "Sapphire GlowOrthicon",
+   "description": "GlowOrthicon: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_glowrainbow": {
+   "name": "Sapphire GlowRainbow",
+   "description": "GlowRainbow: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_glowrings": {
+   "name": "Sapphire GlowRings",
+   "description": "GlowRings: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_gradient": {
+   "name": "Sapphire Gradient",
+   "description": "Gradient: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_gradientmulti": {
+   "name": "Sapphire GradientMulti",
+   "description": "GradientMulti: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_gradientradial": {
+   "name": "Sapphire GradientRadial",
+   "description": "GradientRadial: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_grain": {
+   "name": "Sapphire Grain",
+   "description": "Grain: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_grainremove": {
+   "name": "Sapphire GrainRemove",
+   "description": "GrainRemove: Een randbewuste vervaging in saffierstijl met controle over straal, richting en drempel.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "threshold": {
+     "label": "Drempel"
+    }
+   }
+  },
+  "sapphire_grainstatic": {
+   "name": "Sapphire GrainStatic",
+   "description": "GrainStatic: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_grunge": {
+   "name": "Sapphire Grunge",
+   "description": "Grunge: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_halation": {
+   "name": "Sapphire Halation",
+   "description": "Halation: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_halftone": {
+   "name": "Sapphire HalfTone",
+   "description": "HalfTone: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_halftonecolor": {
+   "name": "Sapphire HalfToneColor",
+   "description": "HalfToneColor: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_halftonerings": {
+   "name": "Sapphire HalfToneRings",
+   "description": "HalfToneRings: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_hotspots": {
+   "name": "Sapphire Hotspots",
+   "description": "Hotspots: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_hyperpull": {
+   "name": "Sapphire HyperPull",
+   "description": "HyperPull: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_hyperpush": {
+   "name": "Sapphire HyperPush",
+   "description": "HyperPush: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_jitterframes": {
+   "name": "Sapphire JitterFrames",
+   "description": "JitterFrames: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_jpegdamage": {
+   "name": "Sapphire JpegDamage",
+   "description": "JpegDamage: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_kaleidodiamonds": {
+   "name": "Sapphire KaleidoDiamonds",
+   "description": "KaleidoDiamonds: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_kaleidooct": {
+   "name": "Sapphire KaleidoOct",
+   "description": "KaleidoOct: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_kaleidopolar": {
+   "name": "Sapphire KaleidoPolar",
+   "description": "KaleidoPolar: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_kaleidoradial": {
+   "name": "Sapphire KaleidoRadial",
+   "description": "KaleidoRadial: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_kaleidosquares": {
+   "name": "Sapphire KaleidoSquares",
+   "description": "KaleidoSquares: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_kaleidotriangles": {
+   "name": "Sapphire KaleidoTriangles",
+   "description": "KaleidoTriangles: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_laserbeam": {
+   "name": "Sapphire LaserBeam",
+   "description": "LaserBeam: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_layer": {
+   "name": "Sapphire Layer",
+   "description": "Layer: Een kleuraanpassing in saffierstijl met tint, verzadiging, helderheid en vijf toonstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "hue": {
+     "label": "Kleurtoon"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_lensflare": {
+   "name": "Sapphire LensFlare",
+   "description": "LensFlare: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_lensflareautotrack": {
+   "name": "Sapphire LensFlareAutoTrack",
+   "description": "LensFlareAutoTrack: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_light3d": {
+   "name": "Sapphire Light3D",
+   "description": "Light3D: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_lightleak": {
+   "name": "Sapphire LightLeak",
+   "description": "LightLeak: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_luna": {
+   "name": "Sapphire Luna",
+   "description": "Luna: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_mathops": {
+   "name": "Sapphire MathOps",
+   "description": "MathOps: Een kleuraanpassing in saffierstijl met tint, verzadiging, helderheid en vijf toonstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "hue": {
+     "label": "Kleurtoon"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_matteops": {
+   "name": "Sapphire MatteOps",
+   "description": "MatteOps: Een kleuraanpassing in saffierstijl met tint, verzadiging, helderheid en vijf toonstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "hue": {
+     "label": "Kleurtoon"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_matteopscomp": {
+   "name": "Sapphire MatteOpsComp",
+   "description": "MatteOpsComp: Een kleuraanpassing in saffierstijl met tint, verzadiging, helderheid en vijf toonstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "hue": {
+     "label": "Kleurtoon"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_median": {
+   "name": "Sapphire Median",
+   "description": "Median: Een randbewuste vervaging in saffierstijl met controle over straal, richting en drempel.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "threshold": {
+     "label": "Drempel"
+    }
+   }
+  },
+  "sapphire_mochawhip": {
+   "name": "Sapphire MochaWhip",
+   "description": "MochaWhip: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_monochrome": {
+   "name": "Sapphire Monochrome",
+   "description": "Monochrome: Een kleuraanpassing in saffierstijl met tint, verzadiging, helderheid en vijf toonstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "hue": {
+     "label": "Kleurtoon"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_mosaic": {
+   "name": "Sapphire Mosaic",
+   "description": "Mosaic: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_motiondetect": {
+   "name": "Sapphire MotionDetect",
+   "description": "MotionDetect: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_multitone": {
+   "name": "Sapphire MultiTone",
+   "description": "MultiTone: Een kleuraanpassing in saffierstijl met tint, verzadiging, helderheid en vijf toonstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "hue": {
+     "label": "Kleurtoon"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_muzzleflash": {
+   "name": "Sapphire MuzzleFlash",
+   "description": "MuzzleFlash: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_nearestcolor": {
+   "name": "Sapphire NearestColor",
+   "description": "NearestColor: Een kleuraanpassing in saffierstijl met tint, verzadiging, helderheid en vijf toonstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "hue": {
+     "label": "Kleurtoon"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_nightsky": {
+   "name": "Sapphire NightSky",
+   "description": "NightSky: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_ociotransform": {
+   "name": "Sapphire OCIOTransform",
+   "description": "OCIOTransform: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_parallaxstrips": {
+   "name": "Sapphire ParallaxStrips",
+   "description": "ParallaxStrips: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_parallaxstripstransition": {
+   "name": "Sapphire ParallaxStripsTransition",
+   "description": "ParallaxStripsTransition: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_pixelmosh": {
+   "name": "Sapphire PixelMosh",
+   "description": "PixelMosh: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_pixelsort": {
+   "name": "Sapphire PixelSort",
+   "description": "PixelSort: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_posterize": {
+   "name": "Sapphire Posterize",
+   "description": "Posterize: Een kleuraanpassing in saffierstijl met tint, verzadiging, helderheid en vijf toonstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "hue": {
+     "label": "Kleurtoon"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_prismlens": {
+   "name": "Sapphire PrismLens",
+   "description": "PrismLens: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_pseudocolor": {
+   "name": "Sapphire PseudoColor",
+   "description": "PseudoColor: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_psykoblobs": {
+   "name": "Sapphire PsykoBlobs",
+   "description": "PsykoBlobs: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_psykostripes": {
+   "name": "Sapphire PsykoStripes",
+   "description": "PsykoStripes: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_quadtone": {
+   "name": "Sapphire QuadTone",
+   "description": "QuadTone: Een kleuraanpassing in saffierstijl met tint, verzadiging, helderheid en vijf toonstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "hue": {
+     "label": "Kleurtoon"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_rackdfcomp": {
+   "name": "Sapphire RackDfComp",
+   "description": "RackDfComp: Een randbewuste vervaging in saffierstijl met controle over straal, richting en drempel.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "threshold": {
+     "label": "Drempel"
+    }
+   }
+  },
+  "sapphire_randomedits": {
+   "name": "Sapphire RandomEdits",
+   "description": "RandomEdits: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_repairframes": {
+   "name": "Sapphire RepairFrames",
+   "description": "RepairFrames: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_retime": {
+   "name": "Sapphire Retime",
+   "description": "Retime: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_reverseclip": {
+   "name": "Sapphire ReverseClip",
+   "description": "ReverseClip: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_reverseedits": {
+   "name": "Sapphire ReverseEdits",
+   "description": "ReverseEdits: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_romantile": {
+   "name": "Sapphire RomanTile",
+   "description": "RomanTile: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_scanlinesmono": {
+   "name": "Sapphire ScanLinesMono",
+   "description": "ScanLinesMono: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_shake": {
+   "name": "Sapphire Shake",
+   "description": "Shake: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_shape": {
+   "name": "Sapphire Shape",
+   "description": "Shape: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_showbadcolors": {
+   "name": "Sapphire ShowBadColors",
+   "description": "ShowBadColors: Een kleuraanpassing in saffierstijl met tint, verzadiging, helderheid en vijf toonstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "hue": {
+     "label": "Kleurtoon"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_sketch": {
+   "name": "Sapphire Sketch",
+   "description": "Sketch: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_softfocus": {
+   "name": "Sapphire SoftFocus",
+   "description": "SoftFocus: Een randbewuste vervaging in saffierstijl met controle over straal, richting en drempel.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "threshold": {
+     "label": "Drempel"
+    }
+   }
+  },
+  "sapphire_solarize": {
+   "name": "Sapphire Solarize",
+   "description": "Solarize: Een kleuraanpassing in saffierstijl met tint, verzadiging, helderheid en vijf toonstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "hue": {
+     "label": "Kleurtoon"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_sparkles": {
+   "name": "Sapphire Sparkles",
+   "description": "Sparkles: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_sparklescolor": {
+   "name": "Sapphire SparklesColor",
+   "description": "SparklesColor: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_streaks": {
+   "name": "Sapphire Streaks",
+   "description": "Streaks: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_stretchframeedges": {
+   "name": "Sapphire StretchFrameEdges",
+   "description": "StretchFrameEdges: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_stripslide": {
+   "name": "Sapphire StripSlide",
+   "description": "StripSlide: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_stripslidetransition": {
+   "name": "Sapphire StripSlideTransition",
+   "description": "StripSlideTransition: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_swish3d": {
+   "name": "Sapphire Swish3D",
+   "description": "Swish3D: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_swishpan": {
+   "name": "Sapphire SwishPan",
+   "description": "SwishPan: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_texturecells": {
+   "name": "Sapphire TextureCells",
+   "description": "TextureCells: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_texturechromaspiral": {
+   "name": "Sapphire TextureChromaSpiral",
+   "description": "TextureChromaSpiral: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_textureflux": {
+   "name": "Sapphire TextureFlux",
+   "description": "TextureFlux: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_texturefolded": {
+   "name": "Sapphire TextureFolded",
+   "description": "TextureFolded: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_textureloops": {
+   "name": "Sapphire TextureLoops",
+   "description": "TextureLoops: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_texturemicro": {
+   "name": "Sapphire TextureMicro",
+   "description": "TextureMicro: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_texturemoire": {
+   "name": "Sapphire TextureMoire",
+   "description": "TextureMoire: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_textureneurons": {
+   "name": "Sapphire TextureNeurons",
+   "description": "TextureNeurons: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_texturenoiseemboss": {
+   "name": "Sapphire TextureNoiseEmboss",
+   "description": "TextureNoiseEmboss: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_texturenoisepaint": {
+   "name": "Sapphire TextureNoisePaint",
+   "description": "TextureNoisePaint: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_textureplasma": {
+   "name": "Sapphire TexturePlasma",
+   "description": "TexturePlasma: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_textureridges": {
+   "name": "Sapphire TextureRidges",
+   "description": "TextureRidges: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_texturespots": {
+   "name": "Sapphire TextureSpots",
+   "description": "TextureSpots: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_texturetiles": {
+   "name": "Sapphire TextureTiles",
+   "description": "TextureTiles: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_textureweave": {
+   "name": "Sapphire TextureWeave",
+   "description": "TextureWeave: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_threshold": {
+   "name": "Sapphire Threshold",
+   "description": "Threshold: Een kleuraanpassing in saffierstijl met tint, verzadiging, helderheid en vijf toonstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "hue": {
+     "label": "Kleurtoon"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_tilescramble": {
+   "name": "Sapphire TileScramble",
+   "description": "TileScramble: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_timeaverage": {
+   "name": "Sapphire TimeAverage",
+   "description": "TimeAverage: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_timedisplace": {
+   "name": "Sapphire TimeDisplace",
+   "description": "TimeDisplace: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_timeslice": {
+   "name": "Sapphire TimeSlice",
+   "description": "TimeSlice: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_timewarprgb": {
+   "name": "Sapphire TimeWarpRGB",
+   "description": "TimeWarpRGB: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_tint": {
+   "name": "Sapphire Tint",
+   "description": "Tint: Een kleuraanpassing in saffierstijl met tint, verzadiging, helderheid en vijf toonstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "hue": {
+     "label": "Kleurtoon"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_trails": {
+   "name": "Sapphire Trails",
+   "description": "Trails: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_trailsdiffuse": {
+   "name": "Sapphire TrailsDiffuse",
+   "description": "TrailsDiffuse: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_transition": {
+   "name": "Sapphire Transition",
+   "description": "Transition: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_tvchannelchange": {
+   "name": "Sapphire TVChannelChange",
+   "description": "TVChannelChange: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_tvdamage": {
+   "name": "Sapphire TVDamage",
+   "description": "TVDamage: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_ultraglow": {
+   "name": "Sapphire UltraGlow",
+   "description": "UltraGlow: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
+    }
+   }
+  },
+  "sapphire_ultragrain": {
+   "name": "Sapphire UltraGrain",
+   "description": "UltraGrain: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_ultrazap": {
+   "name": "Sapphire UltraZap",
+   "description": "UltraZap: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_vhsdamage": {
+   "name": "Sapphire VHSDamage",
+   "description": "VHSDamage: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_vintagecolor2strip": {
+   "name": "Sapphire VintageColor2Strip",
+   "description": "VintageColor2Strip: Een kleuraanpassing in saffierstijl met tint, verzadiging, helderheid en vijf toonstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "hue": {
+     "label": "Kleurtoon"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_vintagecolor3strip": {
+   "name": "Sapphire VintageColor3Strip",
+   "description": "VintageColor3Strip: Een kleuraanpassing in saffierstijl met tint, verzadiging, helderheid en vijf toonstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "hue": {
+     "label": "Kleurtoon"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_warpbubble": {
+   "name": "Sapphire WarpBubble",
+   "description": "WarpBubble: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_warpbubble2": {
+   "name": "Sapphire WarpBubble2",
+   "description": "WarpBubble2: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_warpcornerpin": {
+   "name": "Sapphire WarpCornerPin",
+   "description": "WarpCornerPin: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_warpdrops": {
+   "name": "Sapphire WarpDrops",
+   "description": "WarpDrops: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_warpfisheye": {
+   "name": "Sapphire WarpFishEye",
+   "description": "WarpFishEye: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_warpmagnify": {
+   "name": "Sapphire WarpMagnify",
+   "description": "WarpMagnify: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_warpperspective": {
+   "name": "Sapphire WarpPerspective",
+   "description": "WarpPerspective: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_warppuddle": {
+   "name": "Sapphire WarpPuddle",
+   "description": "WarpPuddle: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_warppuff": {
+   "name": "Sapphire WarpPuff",
+   "description": "WarpPuff: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_warprepeat": {
+   "name": "Sapphire WarpRepeat",
+   "description": "WarpRepeat: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_warptransform": {
+   "name": "Sapphire WarpTransform",
+   "description": "WarpTransform: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_warpwaves": {
+   "name": "Sapphire WarpWaves",
+   "description": "WarpWaves: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_warpwaves2": {
+   "name": "Sapphire WarpWaves2",
+   "description": "WarpWaves2: Een schering in saffierstijl rond een middelpunt, met rimpel-, wervel-, golf- en radiale stijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_whiplash": {
+   "name": "Sapphire WhipLash",
+   "description": "WhipLash: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_wipeblobs": {
+   "name": "Sapphire WipeBlobs",
+   "description": "WipeBlobs: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_wipebubble": {
+   "name": "Sapphire WipeBubble",
+   "description": "WipeBubble: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_wipecells": {
+   "name": "Sapphire WipeCells",
+   "description": "WipeCells: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_wipechecker": {
+   "name": "Sapphire WipeChecker",
+   "description": "WipeChecker: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_wipecircle": {
+   "name": "Sapphire WipeCircle",
+   "description": "WipeCircle: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_wipeclock": {
+   "name": "Sapphire WipeClock",
+   "description": "WipeClock: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_wipeclouds": {
+   "name": "Sapphire WipeClouds",
+   "description": "WipeClouds: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_wipediffuse": {
+   "name": "Sapphire WipeDiffuse",
+   "description": "WipeDiffuse: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_wipedots": {
+   "name": "Sapphire WipeDots",
+   "description": "WipeDots: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_wipedoublewedge": {
+   "name": "Sapphire WipeDoubleWedge",
+   "description": "WipeDoubleWedge: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_wipeflux": {
+   "name": "Sapphire WipeFlux",
+   "description": "WipeFlux: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_wipefourwedges": {
+   "name": "Sapphire WipeFourWedges",
+   "description": "WipeFourWedges: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_wipeline": {
+   "name": "Sapphire WipeLine",
+   "description": "WipeLine: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_wipemoire": {
+   "name": "Sapphire WipeMoire",
+   "description": "WipeMoire: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_wipepixelate": {
+   "name": "Sapphire WipePixelate",
+   "description": "WipePixelate: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_wipeplasma": {
+   "name": "Sapphire WipePlasma",
+   "description": "WipePlasma: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_wipepointalize": {
+   "name": "Sapphire WipePointalize",
+   "description": "WipePointalize: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_wiperectangle": {
+   "name": "Sapphire WipeRectangle",
+   "description": "WipeRectangle: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_wiperings": {
+   "name": "Sapphire WipeRings",
+   "description": "WipeRings: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_wipestar": {
+   "name": "Sapphire WipeStar",
+   "description": "WipeStar: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_wipestripes": {
+   "name": "Sapphire WipeStripes",
+   "description": "WipeStripes: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_wipetiles": {
+   "name": "Sapphire WipeTiles",
+   "description": "WipeTiles: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_wipeweave": {
+   "name": "Sapphire WipeWeave",
+   "description": "WipeWeave: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_wipewedge": {
+   "name": "Sapphire WipeWedge",
+   "description": "WipeWedge: Een overgang in saffierstijl tegen de onderliggende laag, met vijf veeg-, radiale en ruispatronen.",
+   "params": {
+    "progress": {
+     "label": "Voortgang"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "color": {
+     "label": "Kleur"
+    }
+   }
+  },
+  "sapphire_zapfrom": {
+   "name": "Sapphire ZapFrom",
+   "description": "ZapFrom: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_zapto": {
+   "name": "Sapphire ZapTo",
+   "description": "ZapTo: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_zcomp": {
+   "name": "Sapphire ZComp",
+   "description": "ZComp: Een schadepas in saffierstijl met korrels, krassen, scanlijnen, blokken en stofstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_zconvolve": {
+   "name": "Sapphire ZConvolve",
+   "description": "ZConvolve: Een randbewuste vervaging in saffierstijl met controle over straal, richting en drempel.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "threshold": {
+     "label": "Drempel"
+    }
+   }
+  },
+  "sapphire_zdefocus": {
+   "name": "Sapphire ZDefocus",
+   "description": "ZDefocus: Een randbewuste vervaging in saffierstijl met controle over straal, richting en drempel.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "threshold": {
+     "label": "Drempel"
+    }
+   }
+  },
+  "sapphire_zebrafy": {
+   "name": "Sapphire Zebrafy",
+   "description": "Zebrafy: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_zebrafycolor": {
+   "name": "Sapphire ZebrafyColor",
+   "description": "ZebrafyColor: Een kleuraanpassing in saffierstijl met tint, verzadiging, helderheid en vijf toonstijlen.",
+   "params": {
+    "amount": {
+     "label": "Bedrag"
+    },
+    "hue": {
+     "label": "Kleurtoon"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_zfogexponential": {
+   "name": "Sapphire ZFogExponential",
+   "description": "ZFogExponential: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_zfoglinear": {
+   "name": "Sapphire ZFogLinear",
+   "description": "ZFogLinear: Een procedurele textuur in saffierstijl met schaal, snelheid, dekking en zes ruis- en patroonstijlen.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "speed": {
+     "label": "Snelheid"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "color1": {
+     "label": "Kleur 1"
+    },
+    "color2": {
+     "label": "Kleur 2"
+    },
+    "style": {
+     "label": "Stijl"
+    }
+   }
+  },
+  "sapphire_zglow": {
+   "name": "Sapphire ZGlow",
+   "description": "ZGlow: Een lichtdoorgang in saffierstijl met drempel, straal, kleur en verschillende ring-, ruis- en regenboogstijlen.",
+   "params": {
+    "color": {
+     "label": "Kleur"
+    },
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "style": {
+     "label": "Stijl"
+    },
+    "amount": {
+     "label": "Bedrag"
     }
    }
   }

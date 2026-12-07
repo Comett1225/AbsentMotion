@@ -24,7 +24,10 @@
   "aetone": "Renk ve ton",
   "aetime": "Zaman ve hareket",
   "aenoise": "Üretim ve gürültü",
-  "aekey": "Mat/Maske/Anahtar"
+  "aekey": "Mat/Maske/Anahtar",
+  "sapphire": "Sapphire",
+  "aftereffects": "After Effects",
+  "cycore": "CyCoreFX HD"
  },
  "effects": {
   "advancedchromakey": {
@@ -12172,6 +12175,5619 @@
     },
     "freeze": {
      "label": "Zamanı Dondur"
+    }
+   }
+  },
+  "sapphire_advanceddefocus": {
+   "name": "Sapphire AdvancedDefocus",
+   "description": "AdvancedDefocus: Yarıçap, yön ve eşik kontrolü ile Safir tarzı, kenara duyarlı bulanıklık.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "threshold": {
+     "label": "Eşik"
+    }
+   }
+  },
+  "sapphire_aurora": {
+   "name": "Sapphire Aurora",
+   "description": "Aurora: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_autopaint": {
+   "name": "Sapphire AutoPaint",
+   "description": "AutoPaint: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_bandpass": {
+   "name": "Sapphire BandPass",
+   "description": "BandPass: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_beauty": {
+   "name": "Sapphire Beauty",
+   "description": "Beauty: Yarıçap, yön ve eşik kontrolü ile Safir tarzı, kenara duyarlı bulanıklık.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "threshold": {
+     "label": "Eşik"
+    }
+   }
+  },
+  "sapphire_blurchannels": {
+   "name": "Sapphire BlurChannels",
+   "description": "BlurChannels: Yarıçap, yön ve eşik kontrolü ile Safir tarzı, kenara duyarlı bulanıklık.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "threshold": {
+     "label": "Eşik"
+    }
+   }
+  },
+  "sapphire_blurchroma": {
+   "name": "Sapphire BlurChroma",
+   "description": "BlurChroma: Yarıçap, yön ve eşik kontrolü ile Safir tarzı, kenara duyarlı bulanıklık.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "threshold": {
+     "label": "Eşik"
+    }
+   }
+  },
+  "sapphire_blurmocurves": {
+   "name": "Sapphire BlurMoCurves",
+   "description": "BlurMoCurves: Yarıçap, yön ve eşik kontrolü ile Safir tarzı, kenara duyarlı bulanıklık.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "threshold": {
+     "label": "Eşik"
+    }
+   }
+  },
+  "sapphire_blurmotion": {
+   "name": "Sapphire BlurMotion",
+   "description": "BlurMotion: Yarıçap, yön ve eşik kontrolü ile Safir tarzı, kenara duyarlı bulanıklık.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "threshold": {
+     "label": "Eşik"
+    }
+   }
+  },
+  "sapphire_bokehlights": {
+   "name": "Sapphire BokehLights",
+   "description": "BokehLights: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_brushchalk": {
+   "name": "Sapphire BrushChalk",
+   "description": "BrushChalk: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_brushoil": {
+   "name": "Sapphire BrushOil",
+   "description": "BrushOil: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_cardflip": {
+   "name": "Sapphire CardFlip",
+   "description": "CardFlip: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_cartoonpaint": {
+   "name": "Sapphire CartoonPaint",
+   "description": "CartoonPaint: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_caustics": {
+   "name": "Sapphire Caustics",
+   "description": "Caustics: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_channelswitcher": {
+   "name": "Sapphire ChannelSwitcher",
+   "description": "ChannelSwitcher: Ton, doygunluk, parlaklık ve beş ton stiline sahip Safir tarzı renk ayarı.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "hue": {
+     "label": "Renk tonu"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_clampchroma": {
+   "name": "Sapphire ClampChroma",
+   "description": "ClampChroma: Ton, doygunluk, parlaklık ve beş ton stiline sahip Safir tarzı renk ayarı.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "hue": {
+     "label": "Renk tonu"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_cloudscolorsmooth": {
+   "name": "Sapphire CloudsColorSmooth",
+   "description": "CloudsColorSmooth: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_cloudsmultcolor": {
+   "name": "Sapphire CloudsMultColor",
+   "description": "CloudsMultColor: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_cloudsperspective": {
+   "name": "Sapphire CloudsPerspective",
+   "description": "CloudsPerspective: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_cloudspsyko": {
+   "name": "Sapphire CloudsPsyko",
+   "description": "CloudsPsyko: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_cloudsvortex": {
+   "name": "Sapphire CloudsVortex",
+   "description": "CloudsVortex: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_colorfuse": {
+   "name": "Sapphire ColorFuse",
+   "description": "ColorFuse: Ton, doygunluk, parlaklık ve beş ton stiline sahip Safir tarzı renk ayarı.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "hue": {
+     "label": "Renk tonu"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_convolve": {
+   "name": "Sapphire Convolve",
+   "description": "Convolve: Yarıçap, yön ve eşik kontrolü ile Safir tarzı, kenara duyarlı bulanıklık.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "threshold": {
+     "label": "Eşik"
+    }
+   }
+  },
+  "sapphire_convolvecomp": {
+   "name": "Sapphire ConvolveComp",
+   "description": "ConvolveComp: Yarıçap, yön ve eşik kontrolü ile Safir tarzı, kenara duyarlı bulanıklık.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "threshold": {
+     "label": "Eşik"
+    }
+   }
+  },
+  "sapphire_crosshatch": {
+   "name": "Sapphire Crosshatch",
+   "description": "Crosshatch: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_cuttodissolve": {
+   "name": "Sapphire CutToDissolve",
+   "description": "CutToDissolve: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_defocusprism": {
+   "name": "Sapphire DefocusPrism",
+   "description": "DefocusPrism: Yarıçap, yön ve eşik kontrolü ile Safir tarzı, kenara duyarlı bulanıklık.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "threshold": {
+     "label": "Eşik"
+    }
+   }
+  },
+  "sapphire_diffuse": {
+   "name": "Sapphire Diffuse",
+   "description": "Diffuse: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_digitaldamage": {
+   "name": "Sapphire DigitalDamage",
+   "description": "DigitalDamage: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_dissolve": {
+   "name": "Sapphire Dissolve",
+   "description": "Dissolve: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_dissolveautopaint": {
+   "name": "Sapphire DissolveAutoPaint",
+   "description": "DissolveAutoPaint: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_dissolvebubble": {
+   "name": "Sapphire DissolveBubble",
+   "description": "DissolveBubble: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_dissolvedefocus": {
+   "name": "Sapphire DissolveDefocus",
+   "description": "DissolveDefocus: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_dissolvediffuse": {
+   "name": "Sapphire DissolveDiffuse",
+   "description": "DissolveDiffuse: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_dissolvedigitaldamage": {
+   "name": "Sapphire DissolveDigitalDamage",
+   "description": "DissolveDigitalDamage: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_dissolvedistort": {
+   "name": "Sapphire DissolveDistort",
+   "description": "DissolveDistort: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_dissolveedgerays": {
+   "name": "Sapphire DissolveEdgeRays",
+   "description": "DissolveEdgeRays: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_dissolvefilm": {
+   "name": "Sapphire DissolveFilm",
+   "description": "DissolveFilm: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_dissolveflashbulbs": {
+   "name": "Sapphire DissolveFlashbulbs",
+   "description": "DissolveFlashbulbs: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_dissolveglare": {
+   "name": "Sapphire DissolveGlare",
+   "description": "DissolveGlare: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_dissolveglint": {
+   "name": "Sapphire DissolveGlint",
+   "description": "DissolveGlint: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_dissolveglintrainbow": {
+   "name": "Sapphire DissolveGlintRainbow",
+   "description": "DissolveGlintRainbow: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_dissolveglow": {
+   "name": "Sapphire DissolveGlow",
+   "description": "DissolveGlow: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_dissolvelensflare": {
+   "name": "Sapphire DissolveLensFlare",
+   "description": "DissolveLensFlare: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_dissolvelightleak": {
+   "name": "Sapphire DissolveLightLeak",
+   "description": "DissolveLightLeak: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_dissolveluma": {
+   "name": "Sapphire DissolveLuma",
+   "description": "DissolveLuma: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_dissolvepixelmosh": {
+   "name": "Sapphire DissolvePixelMosh",
+   "description": "DissolvePixelMosh: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_dissolvepixelsort": {
+   "name": "Sapphire DissolvePixelSort",
+   "description": "DissolvePixelSort: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_dissolvepuddle": {
+   "name": "Sapphire DissolvePuddle",
+   "description": "DissolvePuddle: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_dissolverays": {
+   "name": "Sapphire DissolveRays",
+   "description": "DissolveRays: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_dissolvespeckle": {
+   "name": "Sapphire DissolveSpeckle",
+   "description": "DissolveSpeckle: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_dissolvestatic": {
+   "name": "Sapphire DissolveStatic",
+   "description": "DissolveStatic: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_dissolvetiles": {
+   "name": "Sapphire DissolveTiles",
+   "description": "DissolveTiles: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_dissolveultraglow": {
+   "name": "Sapphire DissolveUltraGlow",
+   "description": "DissolveUltraGlow: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_dissolvevortex": {
+   "name": "Sapphire DissolveVortex",
+   "description": "DissolveVortex: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_dissolvewaves": {
+   "name": "Sapphire DissolveWaves",
+   "description": "DissolveWaves: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_dissolvezap": {
+   "name": "Sapphire DissolveZap",
+   "description": "DissolveZap: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_distort": {
+   "name": "Sapphire Distort",
+   "description": "Distort: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_distortblur": {
+   "name": "Sapphire DistortBlur",
+   "description": "DistortBlur: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_distortchroma": {
+   "name": "Sapphire DistortChroma",
+   "description": "DistortChroma: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_distortrgb": {
+   "name": "Sapphire DistortRGB",
+   "description": "DistortRGB: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_dogvision": {
+   "name": "Sapphire DogVision",
+   "description": "DogVision: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_edgeawareblur": {
+   "name": "Sapphire EdgeAwareBlur",
+   "description": "EdgeAwareBlur: Yarıçap, yön ve eşik kontrolü ile Safir tarzı, kenara duyarlı bulanıklık.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "threshold": {
+     "label": "Eşik"
+    }
+   }
+  },
+  "sapphire_edgeblur": {
+   "name": "Sapphire EdgeBlur",
+   "description": "EdgeBlur: Yarıçap, yön ve eşik kontrolü ile Safir tarzı, kenara duyarlı bulanıklık.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "threshold": {
+     "label": "Eşik"
+    }
+   }
+  },
+  "sapphire_edgedetect": {
+   "name": "Sapphire EdgeDetect",
+   "description": "EdgeDetect: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_edgedetectdouble": {
+   "name": "Sapphire EdgeDetectDouble",
+   "description": "EdgeDetectDouble: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_edgeflash": {
+   "name": "Sapphire EdgeFlash",
+   "description": "EdgeFlash: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_edgesindirection": {
+   "name": "Sapphire EdgesInDirection",
+   "description": "EdgesInDirection: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_effect": {
+   "name": "Sapphire Effect",
+   "description": "Effect: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_embossdistort": {
+   "name": "Sapphire EmbossDistort",
+   "description": "EmbossDistort: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_embossglass": {
+   "name": "Sapphire EmbossGlass",
+   "description": "EmbossGlass: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_embossshiny": {
+   "name": "Sapphire EmbossShiny",
+   "description": "EmbossShiny: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_etching": {
+   "name": "Sapphire Etching",
+   "description": "Etching: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_feedback": {
+   "name": "Sapphire Feedback",
+   "description": "Feedback: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_feedbackbubble": {
+   "name": "Sapphire FeedbackBubble",
+   "description": "FeedbackBubble: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_feedbackdistort": {
+   "name": "Sapphire FeedbackDistort",
+   "description": "FeedbackDistort: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_fieldremove": {
+   "name": "Sapphire FieldRemove",
+   "description": "FieldRemove: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_filmburn": {
+   "name": "Sapphire FilmBurn",
+   "description": "FilmBurn: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_filmburntransition": {
+   "name": "Sapphire FilmBurnTransition",
+   "description": "FilmBurnTransition: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_filmdamage": {
+   "name": "Sapphire FilmDamage",
+   "description": "FilmDamage: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_filmroll": {
+   "name": "Sapphire FilmRoll",
+   "description": "FilmRoll: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_flashbulbs": {
+   "name": "Sapphire Flashbulbs",
+   "description": "Flashbulbs: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_flickermatch": {
+   "name": "Sapphire FlickerMatch",
+   "description": "FlickerMatch: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_flickermatchcolor": {
+   "name": "Sapphire FlickerMatchColor",
+   "description": "FlickerMatchColor: Ton, doygunluk, parlaklık ve beş ton stiline sahip Safir tarzı renk ayarı.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "hue": {
+     "label": "Renk tonu"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_flickermatchmatte": {
+   "name": "Sapphire FlickerMatchMatte",
+   "description": "FlickerMatchMatte: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_flickermchmattecolor": {
+   "name": "Sapphire FlickerMchMatteColor",
+   "description": "FlickerMchMatteColor: Ton, doygunluk, parlaklık ve beş ton stiline sahip Safir tarzı renk ayarı.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "hue": {
+     "label": "Renk tonu"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_flickerremove": {
+   "name": "Sapphire FlickerRemove",
+   "description": "FlickerRemove: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_flickerremovecolor": {
+   "name": "Sapphire FlickerRemoveColor",
+   "description": "FlickerRemoveColor: Ton, doygunluk, parlaklık ve beş ton stiline sahip Safir tarzı renk ayarı.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "hue": {
+     "label": "Renk tonu"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_flickerremovematte": {
+   "name": "Sapphire FlickerRemoveMatte",
+   "description": "FlickerRemoveMatte: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_flickerrmmattecolor": {
+   "name": "Sapphire FlickerRmMatteColor",
+   "description": "FlickerRmMatteColor: Ton, doygunluk, parlaklık ve beş ton stiline sahip Safir tarzı renk ayarı.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "hue": {
+     "label": "Renk tonu"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_fluttercut": {
+   "name": "Sapphire FlutterCut",
+   "description": "FlutterCut: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_flyseyecircles": {
+   "name": "Sapphire FlysEyeCircles",
+   "description": "FlysEyeCircles: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_flyseyehex": {
+   "name": "Sapphire FlysEyeHex",
+   "description": "FlysEyeHex: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_flyseyerect": {
+   "name": "Sapphire FlysEyeRect",
+   "description": "FlysEyeRect: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_freelens": {
+   "name": "Sapphire FreeLens",
+   "description": "FreeLens: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_freezeframe": {
+   "name": "Sapphire FreezeFrame",
+   "description": "FreezeFrame: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_getframe": {
+   "name": "Sapphire GetFrame",
+   "description": "GetFrame: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_glare": {
+   "name": "Sapphire Glare",
+   "description": "Glare: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_glintrainbow": {
+   "name": "Sapphire GlintRainbow",
+   "description": "GlintRainbow: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_glowaura": {
+   "name": "Sapphire GlowAura",
+   "description": "GlowAura: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_glowdarks": {
+   "name": "Sapphire GlowDarks",
+   "description": "GlowDarks: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_glowdist": {
+   "name": "Sapphire GlowDist",
+   "description": "GlowDist: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_glownoise": {
+   "name": "Sapphire GlowNoise",
+   "description": "GlowNoise: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_gloworthicon": {
+   "name": "Sapphire GlowOrthicon",
+   "description": "GlowOrthicon: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_glowrainbow": {
+   "name": "Sapphire GlowRainbow",
+   "description": "GlowRainbow: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_glowrings": {
+   "name": "Sapphire GlowRings",
+   "description": "GlowRings: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_gradient": {
+   "name": "Sapphire Gradient",
+   "description": "Gradient: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_gradientmulti": {
+   "name": "Sapphire GradientMulti",
+   "description": "GradientMulti: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_gradientradial": {
+   "name": "Sapphire GradientRadial",
+   "description": "GradientRadial: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_grain": {
+   "name": "Sapphire Grain",
+   "description": "Grain: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_grainremove": {
+   "name": "Sapphire GrainRemove",
+   "description": "GrainRemove: Yarıçap, yön ve eşik kontrolü ile Safir tarzı, kenara duyarlı bulanıklık.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "threshold": {
+     "label": "Eşik"
+    }
+   }
+  },
+  "sapphire_grainstatic": {
+   "name": "Sapphire GrainStatic",
+   "description": "GrainStatic: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_grunge": {
+   "name": "Sapphire Grunge",
+   "description": "Grunge: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_halation": {
+   "name": "Sapphire Halation",
+   "description": "Halation: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_halftone": {
+   "name": "Sapphire HalfTone",
+   "description": "HalfTone: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_halftonecolor": {
+   "name": "Sapphire HalfToneColor",
+   "description": "HalfToneColor: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_halftonerings": {
+   "name": "Sapphire HalfToneRings",
+   "description": "HalfToneRings: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_hotspots": {
+   "name": "Sapphire Hotspots",
+   "description": "Hotspots: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_hyperpull": {
+   "name": "Sapphire HyperPull",
+   "description": "HyperPull: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_hyperpush": {
+   "name": "Sapphire HyperPush",
+   "description": "HyperPush: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_jitterframes": {
+   "name": "Sapphire JitterFrames",
+   "description": "JitterFrames: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_jpegdamage": {
+   "name": "Sapphire JpegDamage",
+   "description": "JpegDamage: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_kaleidodiamonds": {
+   "name": "Sapphire KaleidoDiamonds",
+   "description": "KaleidoDiamonds: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_kaleidooct": {
+   "name": "Sapphire KaleidoOct",
+   "description": "KaleidoOct: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_kaleidopolar": {
+   "name": "Sapphire KaleidoPolar",
+   "description": "KaleidoPolar: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_kaleidoradial": {
+   "name": "Sapphire KaleidoRadial",
+   "description": "KaleidoRadial: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_kaleidosquares": {
+   "name": "Sapphire KaleidoSquares",
+   "description": "KaleidoSquares: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_kaleidotriangles": {
+   "name": "Sapphire KaleidoTriangles",
+   "description": "KaleidoTriangles: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_laserbeam": {
+   "name": "Sapphire LaserBeam",
+   "description": "LaserBeam: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_layer": {
+   "name": "Sapphire Layer",
+   "description": "Layer: Ton, doygunluk, parlaklık ve beş ton stiline sahip Safir tarzı renk ayarı.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "hue": {
+     "label": "Renk tonu"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_lensflare": {
+   "name": "Sapphire LensFlare",
+   "description": "LensFlare: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_lensflareautotrack": {
+   "name": "Sapphire LensFlareAutoTrack",
+   "description": "LensFlareAutoTrack: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_light3d": {
+   "name": "Sapphire Light3D",
+   "description": "Light3D: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_lightleak": {
+   "name": "Sapphire LightLeak",
+   "description": "LightLeak: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_luna": {
+   "name": "Sapphire Luna",
+   "description": "Luna: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_mathops": {
+   "name": "Sapphire MathOps",
+   "description": "MathOps: Ton, doygunluk, parlaklık ve beş ton stiline sahip Safir tarzı renk ayarı.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "hue": {
+     "label": "Renk tonu"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_matteops": {
+   "name": "Sapphire MatteOps",
+   "description": "MatteOps: Ton, doygunluk, parlaklık ve beş ton stiline sahip Safir tarzı renk ayarı.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "hue": {
+     "label": "Renk tonu"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_matteopscomp": {
+   "name": "Sapphire MatteOpsComp",
+   "description": "MatteOpsComp: Ton, doygunluk, parlaklık ve beş ton stiline sahip Safir tarzı renk ayarı.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "hue": {
+     "label": "Renk tonu"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_median": {
+   "name": "Sapphire Median",
+   "description": "Median: Yarıçap, yön ve eşik kontrolü ile Safir tarzı, kenara duyarlı bulanıklık.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "threshold": {
+     "label": "Eşik"
+    }
+   }
+  },
+  "sapphire_mochawhip": {
+   "name": "Sapphire MochaWhip",
+   "description": "MochaWhip: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_monochrome": {
+   "name": "Sapphire Monochrome",
+   "description": "Monochrome: Ton, doygunluk, parlaklık ve beş ton stiline sahip Safir tarzı renk ayarı.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "hue": {
+     "label": "Renk tonu"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_mosaic": {
+   "name": "Sapphire Mosaic",
+   "description": "Mosaic: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_motiondetect": {
+   "name": "Sapphire MotionDetect",
+   "description": "MotionDetect: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_multitone": {
+   "name": "Sapphire MultiTone",
+   "description": "MultiTone: Ton, doygunluk, parlaklık ve beş ton stiline sahip Safir tarzı renk ayarı.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "hue": {
+     "label": "Renk tonu"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_muzzleflash": {
+   "name": "Sapphire MuzzleFlash",
+   "description": "MuzzleFlash: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_nearestcolor": {
+   "name": "Sapphire NearestColor",
+   "description": "NearestColor: Ton, doygunluk, parlaklık ve beş ton stiline sahip Safir tarzı renk ayarı.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "hue": {
+     "label": "Renk tonu"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_nightsky": {
+   "name": "Sapphire NightSky",
+   "description": "NightSky: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_ociotransform": {
+   "name": "Sapphire OCIOTransform",
+   "description": "OCIOTransform: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_parallaxstrips": {
+   "name": "Sapphire ParallaxStrips",
+   "description": "ParallaxStrips: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_parallaxstripstransition": {
+   "name": "Sapphire ParallaxStripsTransition",
+   "description": "ParallaxStripsTransition: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_pixelmosh": {
+   "name": "Sapphire PixelMosh",
+   "description": "PixelMosh: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_pixelsort": {
+   "name": "Sapphire PixelSort",
+   "description": "PixelSort: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_posterize": {
+   "name": "Sapphire Posterize",
+   "description": "Posterize: Ton, doygunluk, parlaklık ve beş ton stiline sahip Safir tarzı renk ayarı.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "hue": {
+     "label": "Renk tonu"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_prismlens": {
+   "name": "Sapphire PrismLens",
+   "description": "PrismLens: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_pseudocolor": {
+   "name": "Sapphire PseudoColor",
+   "description": "PseudoColor: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_psykoblobs": {
+   "name": "Sapphire PsykoBlobs",
+   "description": "PsykoBlobs: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_psykostripes": {
+   "name": "Sapphire PsykoStripes",
+   "description": "PsykoStripes: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_quadtone": {
+   "name": "Sapphire QuadTone",
+   "description": "QuadTone: Ton, doygunluk, parlaklık ve beş ton stiline sahip Safir tarzı renk ayarı.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "hue": {
+     "label": "Renk tonu"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_rackdfcomp": {
+   "name": "Sapphire RackDfComp",
+   "description": "RackDfComp: Yarıçap, yön ve eşik kontrolü ile Safir tarzı, kenara duyarlı bulanıklık.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "threshold": {
+     "label": "Eşik"
+    }
+   }
+  },
+  "sapphire_randomedits": {
+   "name": "Sapphire RandomEdits",
+   "description": "RandomEdits: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_repairframes": {
+   "name": "Sapphire RepairFrames",
+   "description": "RepairFrames: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_retime": {
+   "name": "Sapphire Retime",
+   "description": "Retime: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_reverseclip": {
+   "name": "Sapphire ReverseClip",
+   "description": "ReverseClip: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_reverseedits": {
+   "name": "Sapphire ReverseEdits",
+   "description": "ReverseEdits: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_romantile": {
+   "name": "Sapphire RomanTile",
+   "description": "RomanTile: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_scanlinesmono": {
+   "name": "Sapphire ScanLinesMono",
+   "description": "ScanLinesMono: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_shake": {
+   "name": "Sapphire Shake",
+   "description": "Shake: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_shape": {
+   "name": "Sapphire Shape",
+   "description": "Shape: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_showbadcolors": {
+   "name": "Sapphire ShowBadColors",
+   "description": "ShowBadColors: Ton, doygunluk, parlaklık ve beş ton stiline sahip Safir tarzı renk ayarı.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "hue": {
+     "label": "Renk tonu"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_sketch": {
+   "name": "Sapphire Sketch",
+   "description": "Sketch: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_softfocus": {
+   "name": "Sapphire SoftFocus",
+   "description": "SoftFocus: Yarıçap, yön ve eşik kontrolü ile Safir tarzı, kenara duyarlı bulanıklık.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "threshold": {
+     "label": "Eşik"
+    }
+   }
+  },
+  "sapphire_solarize": {
+   "name": "Sapphire Solarize",
+   "description": "Solarize: Ton, doygunluk, parlaklık ve beş ton stiline sahip Safir tarzı renk ayarı.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "hue": {
+     "label": "Renk tonu"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_sparkles": {
+   "name": "Sapphire Sparkles",
+   "description": "Sparkles: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_sparklescolor": {
+   "name": "Sapphire SparklesColor",
+   "description": "SparklesColor: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_streaks": {
+   "name": "Sapphire Streaks",
+   "description": "Streaks: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_stretchframeedges": {
+   "name": "Sapphire StretchFrameEdges",
+   "description": "StretchFrameEdges: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_stripslide": {
+   "name": "Sapphire StripSlide",
+   "description": "StripSlide: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_stripslidetransition": {
+   "name": "Sapphire StripSlideTransition",
+   "description": "StripSlideTransition: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_swish3d": {
+   "name": "Sapphire Swish3D",
+   "description": "Swish3D: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_swishpan": {
+   "name": "Sapphire SwishPan",
+   "description": "SwishPan: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_texturecells": {
+   "name": "Sapphire TextureCells",
+   "description": "TextureCells: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_texturechromaspiral": {
+   "name": "Sapphire TextureChromaSpiral",
+   "description": "TextureChromaSpiral: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_textureflux": {
+   "name": "Sapphire TextureFlux",
+   "description": "TextureFlux: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_texturefolded": {
+   "name": "Sapphire TextureFolded",
+   "description": "TextureFolded: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_textureloops": {
+   "name": "Sapphire TextureLoops",
+   "description": "TextureLoops: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_texturemicro": {
+   "name": "Sapphire TextureMicro",
+   "description": "TextureMicro: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_texturemoire": {
+   "name": "Sapphire TextureMoire",
+   "description": "TextureMoire: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_textureneurons": {
+   "name": "Sapphire TextureNeurons",
+   "description": "TextureNeurons: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_texturenoiseemboss": {
+   "name": "Sapphire TextureNoiseEmboss",
+   "description": "TextureNoiseEmboss: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_texturenoisepaint": {
+   "name": "Sapphire TextureNoisePaint",
+   "description": "TextureNoisePaint: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_textureplasma": {
+   "name": "Sapphire TexturePlasma",
+   "description": "TexturePlasma: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_textureridges": {
+   "name": "Sapphire TextureRidges",
+   "description": "TextureRidges: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_texturespots": {
+   "name": "Sapphire TextureSpots",
+   "description": "TextureSpots: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_texturetiles": {
+   "name": "Sapphire TextureTiles",
+   "description": "TextureTiles: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_textureweave": {
+   "name": "Sapphire TextureWeave",
+   "description": "TextureWeave: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_threshold": {
+   "name": "Sapphire Threshold",
+   "description": "Threshold: Ton, doygunluk, parlaklık ve beş ton stiline sahip Safir tarzı renk ayarı.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "hue": {
+     "label": "Renk tonu"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_tilescramble": {
+   "name": "Sapphire TileScramble",
+   "description": "TileScramble: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_timeaverage": {
+   "name": "Sapphire TimeAverage",
+   "description": "TimeAverage: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_timedisplace": {
+   "name": "Sapphire TimeDisplace",
+   "description": "TimeDisplace: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_timeslice": {
+   "name": "Sapphire TimeSlice",
+   "description": "TimeSlice: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_timewarprgb": {
+   "name": "Sapphire TimeWarpRGB",
+   "description": "TimeWarpRGB: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_tint": {
+   "name": "Sapphire Tint",
+   "description": "Tint: Ton, doygunluk, parlaklık ve beş ton stiline sahip Safir tarzı renk ayarı.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "hue": {
+     "label": "Renk tonu"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_trails": {
+   "name": "Sapphire Trails",
+   "description": "Trails: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_trailsdiffuse": {
+   "name": "Sapphire TrailsDiffuse",
+   "description": "TrailsDiffuse: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_transition": {
+   "name": "Sapphire Transition",
+   "description": "Transition: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_tvchannelchange": {
+   "name": "Sapphire TVChannelChange",
+   "description": "TVChannelChange: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_tvdamage": {
+   "name": "Sapphire TVDamage",
+   "description": "TVDamage: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_ultraglow": {
+   "name": "Sapphire UltraGlow",
+   "description": "UltraGlow: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
+    }
+   }
+  },
+  "sapphire_ultragrain": {
+   "name": "Sapphire UltraGrain",
+   "description": "UltraGrain: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_ultrazap": {
+   "name": "Sapphire UltraZap",
+   "description": "UltraZap: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_vhsdamage": {
+   "name": "Sapphire VHSDamage",
+   "description": "VHSDamage: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_vintagecolor2strip": {
+   "name": "Sapphire VintageColor2Strip",
+   "description": "VintageColor2Strip: Ton, doygunluk, parlaklık ve beş ton stiline sahip Safir tarzı renk ayarı.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "hue": {
+     "label": "Renk tonu"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_vintagecolor3strip": {
+   "name": "Sapphire VintageColor3Strip",
+   "description": "VintageColor3Strip: Ton, doygunluk, parlaklık ve beş ton stiline sahip Safir tarzı renk ayarı.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "hue": {
+     "label": "Renk tonu"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_warpbubble": {
+   "name": "Sapphire WarpBubble",
+   "description": "WarpBubble: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_warpbubble2": {
+   "name": "Sapphire WarpBubble2",
+   "description": "WarpBubble2: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_warpcornerpin": {
+   "name": "Sapphire WarpCornerPin",
+   "description": "WarpCornerPin: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_warpdrops": {
+   "name": "Sapphire WarpDrops",
+   "description": "WarpDrops: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_warpfisheye": {
+   "name": "Sapphire WarpFishEye",
+   "description": "WarpFishEye: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_warpmagnify": {
+   "name": "Sapphire WarpMagnify",
+   "description": "WarpMagnify: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_warpperspective": {
+   "name": "Sapphire WarpPerspective",
+   "description": "WarpPerspective: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_warppuddle": {
+   "name": "Sapphire WarpPuddle",
+   "description": "WarpPuddle: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_warppuff": {
+   "name": "Sapphire WarpPuff",
+   "description": "WarpPuff: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_warprepeat": {
+   "name": "Sapphire WarpRepeat",
+   "description": "WarpRepeat: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_warptransform": {
+   "name": "Sapphire WarpTransform",
+   "description": "WarpTransform: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_warpwaves": {
+   "name": "Sapphire WarpWaves",
+   "description": "WarpWaves: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_warpwaves2": {
+   "name": "Sapphire WarpWaves2",
+   "description": "WarpWaves2: Dalgalanma, girdap, dalga ve radyal stiller ile bir merkez nokta etrafında Safir tarzı bir çarpıtma.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_whiplash": {
+   "name": "Sapphire WhipLash",
+   "description": "WhipLash: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_wipeblobs": {
+   "name": "Sapphire WipeBlobs",
+   "description": "WipeBlobs: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_wipebubble": {
+   "name": "Sapphire WipeBubble",
+   "description": "WipeBubble: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_wipecells": {
+   "name": "Sapphire WipeCells",
+   "description": "WipeCells: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_wipechecker": {
+   "name": "Sapphire WipeChecker",
+   "description": "WipeChecker: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_wipecircle": {
+   "name": "Sapphire WipeCircle",
+   "description": "WipeCircle: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_wipeclock": {
+   "name": "Sapphire WipeClock",
+   "description": "WipeClock: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_wipeclouds": {
+   "name": "Sapphire WipeClouds",
+   "description": "WipeClouds: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_wipediffuse": {
+   "name": "Sapphire WipeDiffuse",
+   "description": "WipeDiffuse: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_wipedots": {
+   "name": "Sapphire WipeDots",
+   "description": "WipeDots: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_wipedoublewedge": {
+   "name": "Sapphire WipeDoubleWedge",
+   "description": "WipeDoubleWedge: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_wipeflux": {
+   "name": "Sapphire WipeFlux",
+   "description": "WipeFlux: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_wipefourwedges": {
+   "name": "Sapphire WipeFourWedges",
+   "description": "WipeFourWedges: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_wipeline": {
+   "name": "Sapphire WipeLine",
+   "description": "WipeLine: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_wipemoire": {
+   "name": "Sapphire WipeMoire",
+   "description": "WipeMoire: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_wipepixelate": {
+   "name": "Sapphire WipePixelate",
+   "description": "WipePixelate: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_wipeplasma": {
+   "name": "Sapphire WipePlasma",
+   "description": "WipePlasma: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_wipepointalize": {
+   "name": "Sapphire WipePointalize",
+   "description": "WipePointalize: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_wiperectangle": {
+   "name": "Sapphire WipeRectangle",
+   "description": "WipeRectangle: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_wiperings": {
+   "name": "Sapphire WipeRings",
+   "description": "WipeRings: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_wipestar": {
+   "name": "Sapphire WipeStar",
+   "description": "WipeStar: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_wipestripes": {
+   "name": "Sapphire WipeStripes",
+   "description": "WipeStripes: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_wipetiles": {
+   "name": "Sapphire WipeTiles",
+   "description": "WipeTiles: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_wipeweave": {
+   "name": "Sapphire WipeWeave",
+   "description": "WipeWeave: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_wipewedge": {
+   "name": "Sapphire WipeWedge",
+   "description": "WipeWedge: Beş silme, radyal ve gürültü deseniyle aşağıdaki katmana karşı Safir tarzı bir geçiş.",
+   "params": {
+    "progress": {
+     "label": "İlerleme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "color": {
+     "label": "Renk"
+    }
+   }
+  },
+  "sapphire_zapfrom": {
+   "name": "Sapphire ZapFrom",
+   "description": "ZapFrom: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_zapto": {
+   "name": "Sapphire ZapTo",
+   "description": "ZapTo: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_zcomp": {
+   "name": "Sapphire ZComp",
+   "description": "ZComp: Tanecikler, çizikler, tarama çizgileri, bloklar ve toz stilleri ile Safir tarzı bir hasar geçişi.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_zconvolve": {
+   "name": "Sapphire ZConvolve",
+   "description": "ZConvolve: Yarıçap, yön ve eşik kontrolü ile Safir tarzı, kenara duyarlı bulanıklık.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "threshold": {
+     "label": "Eşik"
+    }
+   }
+  },
+  "sapphire_zdefocus": {
+   "name": "Sapphire ZDefocus",
+   "description": "ZDefocus: Yarıçap, yön ve eşik kontrolü ile Safir tarzı, kenara duyarlı bulanıklık.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "threshold": {
+     "label": "Eşik"
+    }
+   }
+  },
+  "sapphire_zebrafy": {
+   "name": "Sapphire Zebrafy",
+   "description": "Zebrafy: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_zebrafycolor": {
+   "name": "Sapphire ZebrafyColor",
+   "description": "ZebrafyColor: Ton, doygunluk, parlaklık ve beş ton stiline sahip Safir tarzı renk ayarı.",
+   "params": {
+    "amount": {
+     "label": "Tutar"
+    },
+    "hue": {
+     "label": "Renk tonu"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_zfogexponential": {
+   "name": "Sapphire ZFogExponential",
+   "description": "ZFogExponential: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_zfoglinear": {
+   "name": "Sapphire ZFogLinear",
+   "description": "ZFogLinear: Ölçek, hız, kapsama ve altı gürültü ve desen stiline sahip Safir tarzı prosedürel doku.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "speed": {
+     "label": "Hız"
+    },
+    "coverage": {
+     "label": "Kapsam"
+    },
+    "color1": {
+     "label": "Renk 1"
+    },
+    "color2": {
+     "label": "Renk 2"
+    },
+    "style": {
+     "label": "Stil"
+    }
+   }
+  },
+  "sapphire_zglow": {
+   "name": "Sapphire ZGlow",
+   "description": "ZGlow: Eşik, yarıçap, renk ve çeşitli halka, gürültü ve gökkuşağı stillerine sahip Safir tarzı bir ışık geçişi.",
+   "params": {
+    "color": {
+     "label": "Renk"
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "style": {
+     "label": "Stil"
+    },
+    "amount": {
+     "label": "Tutar"
     }
    }
   }

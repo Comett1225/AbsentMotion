@@ -1,0 +1,323 @@
+{
+  "name": "WipeWeave",
+  "url": "https://borisfx.com/documentation/sapphire/ae/wipeweave/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Wipe Off to Bg",
+      "modes": [
+        "Wipe Off to Bg",
+        "Wipe On from Bg"
+      ],
+      "description": "Selects the direction of the transition: Wipe Off to Bg transitions from the current layer to the Background; Wipe On from Bg transitions from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If off, the transition is performed manually by animating Wipe Percent."
+    },
+    {
+      "name": "Wipe Percent",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "Transition ratio between the From and To inputs; normally animated from 0 to 100 to perform a complete transition. Auto Trans must be disabled for this parameter to be used. The curve controlling this parameter can be adjusted for detailed control over the timing of the wipe."
+    },
+    {
+      "name": "Strands",
+      "type": "popup",
+      "default": "Grow",
+      "modes": [
+        "Shrink",
+        "Grow"
+      ],
+      "description": "The direction of the weave pattern transition: Shrink makes the strands start large and shrink inwards; Grow makes the strands start small and grow outwards."
+    },
+    {
+      "name": "Edge Softness",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The width of the transition edges. Larger values cause softer, less visible edges in the wipe pattern."
+    },
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 20,
+      "range": {
+        "min": 0.01,
+        "max": null
+      },
+      "description": "The frequency of the weave pattern. Increase for more and smaller elements, or decrease for fewer and larger."
+    },
+    {
+      "name": "Rel Length",
+      "type": "float",
+      "default": 10,
+      "range": {
+        "min": 0.1,
+        "max": null
+      },
+      "description": "The relative length of the strands. Increase for longer thinner strands. Decrease for shorter thicker strands."
+    },
+    {
+      "name": "Octaves",
+      "type": "integer",
+      "default": 2,
+      "range": {
+        "min": 1,
+        "max": 10
+      },
+      "description": "The number of summed layers of noise. Each octave is twice the frequency and half the amplitude of the previous. A single octave gives a smooth texture; adding octaves makes the result approach a fractal (1/f) noise texture."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.123,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Used to initialize the random number generator. The actual seed value is not significant, but different seeds give different results and the same value should give a repeatable result."
+    },
+    {
+      "name": "Shift",
+      "type": "vec2",
+      "default": [
+        0,
+        0
+      ],
+      "range": {
+        "min": null,
+        "max": null
+      },
+      "description": "X and Y translation of the weave pattern."
+    },
+    {
+      "name": "H Speed X",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": null,
+        "max": null
+      },
+      "description": "The horizontal speed of the horizontal strands. If non-zero, the horizontal strands automatically crawl along their lengths at this rate."
+    },
+    {
+      "name": "V Speed Y",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": null,
+        "max": null
+      },
+      "description": "The vertical speed of the vertical strands. If non-zero, the vertical strands automatically crawl along their lengths at this rate."
+    },
+    {
+      "name": "Grad Add",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": -10,
+        "max": 10
+      },
+      "description": "If positive, a gradient is added to the timing of the transition pattern so it moves across the screen during the wipe. Can be adjusted with the Wipe Widget if enabled, but the value must be positive for that widget to be visible."
+    },
+    {
+      "name": "Grad Angle",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": null,
+        "max": null
+      },
+      "description": "The direction of the wipe gradient in degrees. Has no effect unless Grad Add is positive. The Wipe Widget also allows adjusting this parameter."
+    },
+    {
+      "name": "Border Width",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "If positive, a colored border is drawn at the wipe transition edges, using the border color, opacity, softness, and shift parameters below."
+    },
+    {
+      "name": "Border Color",
+      "type": "color",
+      "default": [
+        0.75,
+        0,
+        0
+      ],
+      "description": "The color of the border. Has no effect unless Border Width is positive."
+    },
+    {
+      "name": "Border Opacity",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "The opacity of the border. Decrease to make the border transparent and allow the image under it to show through. Has no effect unless Border Width is positive."
+    },
+    {
+      "name": "Border Softness",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The softness of the border edges. Has no effect unless Border Width is positive."
+    },
+    {
+      "name": "Border Shift",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": null,
+        "max": null
+      },
+      "description": "Shifts the border ahead of or behind the transition edge. Has no effect unless Border Width is positive."
+    },
+    {
+      "name": "Border Glow",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Adds a glow along the border of the wipe. The value determines the brightness of the glow."
+    },
+    {
+      "name": "Glow Width",
+      "type": "float",
+      "default": 0.1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The width of the glowing border."
+    },
+    {
+      "name": "Width Red",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Scales the red glow width. If the red, green, and blue widths are all equal, the glow matches Glow Color; otherwise it has a fringe of varying color."
+    },
+    {
+      "name": "Width Green",
+      "type": "float",
+      "default": 1.2,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Scales the green glow width."
+    },
+    {
+      "name": "Width Blue",
+      "type": "float",
+      "default": 1.4,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Scales the blue glow width."
+    },
+    {
+      "name": "Glow Color",
+      "type": "color",
+      "default": [
+        1,
+        1,
+        1
+      ],
+      "description": "The color of the glowing border."
+    },
+    {
+      "name": "Noise Amp",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The amount of noise to add to the glowing border."
+    },
+    {
+      "name": "Noise Freq",
+      "type": "float",
+      "default": 16,
+      "range": {
+        "min": 0.1,
+        "max": 20
+      },
+      "description": "The spatial frequency of the noise."
+    },
+    {
+      "name": "Noise Speed",
+      "type": "float",
+      "default": 2,
+      "range": {
+        "min": null,
+        "max": null
+      },
+      "description": "The speed with which the noise changes or boils over time."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Method for dealing with opacity/transparency: All Opaque renders slightly faster when the input is fully opaque (alpha=1); Normal processes opacity normally; As Premult treats the image as already premultiplied (also slightly faster, but results are premultiplied and sometimes less correct)."
+    },
+    {
+      "name": "Show Wipe",
+      "type": "checkbox",
+      "default": true,
+      "description": "Turns on or off the screen user interface widget for adjusting the Grad Add, Grad Angle, and Wipe Percent parameters. Grad Add must be positive for this widget to be visible. This parameter only appears in AE and Premiere, where on-screen widgets are supported."
+    },
+    {
+      "name": "Show Glow Width",
+      "type": "checkbox",
+      "default": false,
+      "description": "Turns on or off the screen user interface for adjusting the Glow Width parameter. This parameter only appears in AE and Premiere, where on-screen widgets are supported."
+    }
+  ],
+  "algorithm": "Generates a procedural weave texture of two perpendicular sets of strands: a horizontal strand field and a vertical strand field, each shaped by fractal noise (Octaves summed, every octave twice the frequency and half the amplitude of the previous) and stretched along its length by Rel Length so it reads as long thin strands. Frequency sets the pattern scale, Seed initializes the repeatable random generator, and Shift translates the pattern. H Speed X and V Speed Y make the horizontal and vertical strands crawl along their lengths over time, giving the texture a moving weave. Wipe Percent thresholds the resulting weave field: pixels on one side of the threshold show the From clip and the other side the To clip, with Strands selecting whether the strands start small and grow outwards (Grow) or start large and shrink inwards (Shrink) as the percent animates from 0 to 1; Edge Softness widens the threshold band to soften the strand edges. Grad Add, oriented by Grad Angle, biases the threshold with a linear ramp so the weave timing sweeps across the frame. When Border Width is positive a border in Border Color is drawn at the wipe edge with Border Opacity, Border Softness, and Border Shift; Border Glow and Glow Width add a glow whose per-channel widths (Width Red/Green/Blue) can tint its fringe away from Glow Color, and Noise Amp/Freq/Speed add boiling noise to the glow. Opacity selects the alpha handling mode."
+}

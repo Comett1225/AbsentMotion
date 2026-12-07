@@ -1,0 +1,31 @@
+{
+  "name": "FieldRemove",
+  "url": "https://borisfx.com/documentation/sapphire/ae/fieldremove/",
+  "params": [
+    { "name": "Mode", "type": "choice", "default": "Same Speed", "modes": ["Same Speed", "NTSC to Film", "Half Speed"] },
+    { "name": "Mocha Project", "type": "int", "default": 0, "range": "0 or greater" },
+    { "name": "Blur Mocha", "type": "float", "default": 0, "range": "0 or greater" },
+    { "name": "Mocha Opacity", "type": "float", "default": 1, "range": "0 to 1" },
+    { "name": "Invert Mocha", "type": "bool", "default": false },
+    { "name": "Resize Mocha", "type": "float", "default": 1, "range": "0 to 2" },
+    { "name": "Resize Rel X", "type": "float", "default": 1, "range": "0 to 2" },
+    { "name": "Resize Rel Y", "type": "float", "default": 1, "range": "0 to 2" },
+    { "name": "Shift Mocha", "type": "vec2", "default": [0, 0], "range": "any" },
+    { "name": "Dilate Mocha", "type": "float", "default": 0, "range": "-100 to 100" },
+    { "name": "Dilation Quality", "type": "choice", "default": "Fast", "modes": ["Fast", "High"] },
+    { "name": "Bypass Mocha", "type": "bool", "default": false },
+    { "name": "Show Mocha Only", "type": "bool", "default": false },
+    { "name": "Combine Masks", "type": "choice", "default": "Union", "modes": ["Union", "Intersect", "Mocha Only"] },
+    { "name": "Scale Mo Matte", "type": "float", "default": 4, "range": "0 or greater" },
+    { "name": "Threshold Matte", "type": "float", "default": 0.05, "range": "0 or greater" },
+    { "name": "Blur Mo Matte", "type": "float", "default": 0.112, "range": "0 or greater" },
+    { "name": "Show", "type": "choice", "default": "Result", "modes": ["Result", "MotionMatte"] },
+    { "name": "Use Field", "type": "choice", "default": "Lower", "modes": ["Lower", "Upper", "Merge"], "note": "only affects Same Speed mode" },
+    { "name": "Field Dominance", "type": "choice", "default": "Lower First", "modes": ["Lower First", "Upper First"], "note": "only affects modes other than Same Speed" },
+    { "name": "Opacity", "type": "choice", "default": "Normal", "modes": ["All Opaque", "Normal", "As Premult"] },
+    { "name": "Mask Use", "type": "choice", "default": "Luma", "modes": ["Luma", "Alpha"] },
+    { "name": "Blur Mask", "type": "float", "default": 0.05, "range": "0 or greater" },
+    { "name": "Invert Mask", "type": "bool", "default": false }
+  ],
+  "algorithm": "Adaptive deinterlacer in the Time category. An internal motion matte is derived from inter-field differences, scaled by Scale Mo Matte, offset by Threshold Matte (to reject noise) and smoothed by Blur Mo Matte. Regions flagged as moving are deinterlaced, either by keeping the lower field, the upper field, or merging both (Use Field), while stationary regions are passed through without vertical-resolution loss. Mode optionally retimes fields to frames: Same Speed (no rate change), NTSC to Film (60 fields/s to 24 frames/s, 5 fields in to 4 frames out) or Half Speed (each field becomes one frame). Field Dominance sets field order for the non-Same-Speed modes, and Show can output the motion matte instead of the result."
+}

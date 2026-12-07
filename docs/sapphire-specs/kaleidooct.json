@@ -1,0 +1,260 @@
+{
+  "name": "KaleidoOct",
+  "url": "https://borisfx.com/documentation/sapphire/ae/kaleidooct/",
+  "params": [
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Blurs the Mocha Mask by this amount before using, softening edges or quantization artifacts and smoothing out time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": -100,
+        "max": 100
+      },
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Selects whether Dilate Mocha adjusts quickly in Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Ignore the Mocha Mask and apply the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": "off",
+      "description": "Bypass the effect and show the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied: Union uses the area covered by both together, Intersect uses the overlap, Mocha Only ignores the Input Mask."
+    },
+    {
+      "name": "Apply Mask",
+      "type": "popup",
+      "default": "Post-effect",
+      "modes": ["Post-effect", "Pre-effect"],
+      "description": "Where in the effect the mask is applied: Post-effect after all rendering, Pre-effect to the source before processing. Affects both the input mask and the Mocha mask."
+    },
+    {
+      "name": "Center",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Center location of the kaleidoscoped image in screen coordinates relative to the center of the frame. The entire result is shifted by this amount."
+    },
+    {
+      "name": "Z Dist",
+      "type": "float",
+      "default": 2,
+      "range": {
+        "min": 0.001,
+        "max": null
+      },
+      "description": "Scales the distance of the entire result in or out from the Center. Increase to zoom out, decrease to zoom in."
+    },
+    {
+      "name": "Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Rotates the kaleidoscope's reflection pattern about the Center by this many degrees."
+    },
+    {
+      "name": "Inside Shift",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Translates the source image inside the kaleidoscope before it is reflected."
+    },
+    {
+      "name": "Inside Z Dist",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0.001,
+        "max": null
+      },
+      "description": "Zooms the source image in or out inside the kaleidoscope before it is reflected."
+    },
+    {
+      "name": "Inside Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Rotates the source image inside the kaleidoscope before it is reflected."
+    },
+    {
+      "name": "Kaleido Amount",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Adjusts the overall amount of distortion applied to the Source clip. Set to zero to leave the source unchanged, or to one for a normal kaleidoscope pattern."
+    },
+    {
+      "name": "Wrap",
+      "type": "popup",
+      "default": ["Reflect", "Reflect"],
+      "modes": ["No", "Tile", "Reflect"],
+      "description": "X & Y methods for accessing outside the borders of the source image. Used only if the image inside the kaleidoscope is not contained within the shape of mirrors: No gives black beyond the borders, Tile repeats a copy of the image, Reflect repeats a mirrored copy (edges are often less visible)."
+    },
+    {
+      "name": "Filter",
+      "type": "checkbox",
+      "default": "on",
+      "description": "If enabled, the Source image is resampled using pixel averaging. This removes aliasing and gives a higher quality result, although it may not be necessary if the input image is smooth with no sharp edges or high frequencies."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "description": "Method for dealing with opacity/transparency: All Opaque renders slightly faster for fully opaque input; Normal processes opacity normally; As Premult treats the image as premultiplied (faster, sometimes less correct)."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask: Luma uses the luminance of the RGB channels, Alpha uses only the Alpha channel."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Blurs the Matte input by this amount before using, providing a smoother transition between the matted and unmatted areas. Has no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If on, inverts the Matte input so the effect is applied to areas where the Matte is black instead of white. Has no effect unless the Matte input is provided."
+    },
+    {
+      "name": "Crop Top",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      }
+    },
+    {
+      "name": "Crop Bottom",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      }
+    },
+    {
+      "name": "Crop Left",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      }
+    },
+    {
+      "name": "Crop Right",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      }
+    }
+  ],
+  "algorithm": "Reflects the source clip into an octagonal arrangement of right-triangle mirrors. Inside Shift, Inside Z Dist and Inside Rotate place and orient the source image in the pre-reflection space; the octagon pattern is built by folding that space across mirror planes so each of the eight wedge-shaped sectors shows a mirrored copy of the same source region, joined along the octagon's spokes. Center and Z Dist transform the whole assembled result relative to the frame center, while Rotate reorients the mirror pattern about the Center without rotating the reflected image content. Kaleido Amount interpolates between the undistorted Source (0) and the full octagonal kaleidoscope (1). Regions that fold outside the source are filled according to Wrap (No = black, Tile = repeated copy, Reflect = mirrored copy), and Filter enables pixel-averaged resampling to suppress aliasing at the mirror seams. The effect result is blended with the Source through the optional Mask (Mask Use, Blur Mask, Invert Mask), then alpha is handled per Opacity."
+}

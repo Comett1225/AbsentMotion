@@ -1,0 +1,312 @@
+{
+  "name": "TextureMoire",
+  "url": "https://borisfx.com/documentation/sapphire/ae/texturemoire/",
+  "params": [
+    {
+      "name": "A Center",
+      "type": "vec2",
+      "default": [-0.0833, -0.0926],
+      "range": "any",
+      "description": "The center location of the A ring pattern."
+    },
+    {
+      "name": "B Center",
+      "type": "vec2",
+      "default": [0.0833, 0.0926],
+      "range": "any",
+      "description": "The center location of the B ring pattern."
+    },
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 20,
+      "range": {
+        "min": 0.5,
+        "max": null
+      },
+      "description": "The frequency of the rings. Increase for more and smaller rings, or decrease for fewer larger rings."
+    },
+    {
+      "name": "Rel Freq Red",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0.1,
+        "max": null
+      },
+      "description": "Scales the ring frequencies for the red color channel only."
+    },
+    {
+      "name": "Rel Freq Green",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0.1,
+        "max": null
+      },
+      "description": "Scales the ring frequencies for the green color channel only."
+    },
+    {
+      "name": "Rel Freq Blue",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0.1,
+        "max": null
+      },
+      "description": "Scales the ring frequencies for the blue color channel only."
+    },
+    {
+      "name": "Double Space Rings",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If checked, every other ring is negative giving a double spaced look. If unchecked, the absolute value of the wave form is used which gives twice as many visible rings."
+    },
+    {
+      "name": "Phase Start",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The phase of the ring patterns. Increase to shift outwards from the centers, or decrease to shift inwards toward the centers. Phase is relative to the ring period (1/frequency), so changing it by exactly 1 gives the same result again."
+    },
+    {
+      "name": "Phase Speed",
+      "type": "float",
+      "default": 1,
+      "range": "any",
+      "description": "The automatic change in phase, per second."
+    },
+    {
+      "name": "Phase Red",
+      "type": "float",
+      "default": 0.2,
+      "range": "any",
+      "description": "Shifts the ring phases for the red color channel only."
+    },
+    {
+      "name": "Phase Green",
+      "type": "float",
+      "default": 0.1,
+      "range": "any",
+      "description": "Shifts the ring phases for the green color channel only."
+    },
+    {
+      "name": "Phase Blue",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Shifts the ring phases for the blue color channel only."
+    },
+    {
+      "name": "Moire Phase",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "The relative start phase of the two ring patterns. Shifts the A ring pattern out and the B ring pattern in by the same amount, causing changes in the moire pattern itself."
+    },
+    {
+      "name": "Moire Speed",
+      "type": "float",
+      "default": 1,
+      "range": "any",
+      "description": "Automatic change per second in the relative phase of the two ring patterns."
+    },
+    {
+      "name": "A Brightness",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Scales the brightness of the A ring pattern. Set to zero to disable and view only the B rings."
+    },
+    {
+      "name": "A Color",
+      "type": "rgb",
+      "default": [0.5, 0.5, 0.5],
+      "description": "Scales the color of the A ring pattern."
+    },
+    {
+      "name": "A Rel Freq",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0.1,
+        "max": null
+      },
+      "description": "Scales the ring frequencies of the A ring pattern."
+    },
+    {
+      "name": "A Rel Width",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0.2,
+        "max": null
+      },
+      "description": "The relative horizontal size of the A ring pattern. Increase for wider ring shapes, decrease for taller ones."
+    },
+    {
+      "name": "A Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Rotation in degrees of the A ring pattern. Has no effect when A Rel Width is 1."
+    },
+    {
+      "name": "B Brightness",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Scales the brightness of the B ring pattern. Set to zero to disable and view only the A rings."
+    },
+    {
+      "name": "B Color",
+      "type": "rgb",
+      "default": [0.5, 0.5, 0.5],
+      "description": "Scales the color of the B ring pattern."
+    },
+    {
+      "name": "B Rel Freq",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0.1,
+        "max": null
+      },
+      "description": "Scales the ring frequencies of the B ring pattern."
+    },
+    {
+      "name": "B Rel Width",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0.2,
+        "max": null
+      },
+      "description": "The relative horizontal size of the B ring pattern. Increase for wider ring shapes, decrease for taller ones."
+    },
+    {
+      "name": "B Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Rotation in degrees of the B ring pattern. Has no effect when B Rel Width is 1."
+    },
+    {
+      "name": "Brightness1",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Scales the brightness of Color1. Increase for more contrast."
+    },
+    {
+      "name": "Color1",
+      "type": "rgb",
+      "default": [1, 1, 1],
+      "description": "The color of the brighter parts of the texture. The result is an interpolation between Color0 and Color1."
+    },
+    {
+      "name": "Color0",
+      "type": "rgb",
+      "default": [0, 0, 0],
+      "description": "The color of the darker parts of the texture."
+    },
+    {
+      "name": "Offset0",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Adds this value to Color0. Decrease to a negative value for more contrast."
+    },
+    {
+      "name": "Saturation",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": 10
+      },
+      "description": "Scales the color saturation. Increase for more intense colors. Set to 0 for monochrome."
+    },
+    {
+      "name": "Bg Brightness",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The background brightness is scaled by this value before being combined with the texture."
+    },
+    {
+      "name": "Combine",
+      "type": "popup",
+      "default": "Texture Only",
+      "modes": [
+        "Texture Only",
+        "Mult",
+        "Add",
+        "Screen",
+        "Difference",
+        "Overlay"
+      ],
+      "description": "Determines how the texture is combined with the Background. Texture Only gives only the texture image with no Background."
+    },
+    {
+      "name": "Input Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Method for dealing with opacity/transparency of the input."
+    },
+    {
+      "name": "Output Opacity",
+      "type": "popup",
+      "default": "Copy From Input",
+      "modes": [
+        "All Opaque",
+        "Copy From Input"
+      ],
+      "description": "Determines the opacity of the result: fully opaque, or copied from the current layer."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": [
+        "Luma",
+        "Alpha"
+      ],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Blurs the Mask input by this amount before using; smooths the transition between matted and unmatted areas."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If on, inverts the Mask input so the effect is applied to areas where the Mask is black instead of white."
+    }
+  ],
+  "algorithm": "Renders two concentric sinusoidal ring patterns in screen space. For each pattern, the distance from its center (A Center or B Center) is scaled by Frequency times the pattern's Rel Freq and per-channel Rel Freq Red/Green/Blue, then converted to a phase using Phase Start/Phase Speed (and per-channel Phase Red/Green/Blue). A Rel Width/B Rel Width anisotropically scale X before the distance measure, and A Rotate/B Rotate rotate the pattern. The relative phase between A and B is offset by Moire Phase and animated by Moire Speed, and the two waveforms are summed to produce the interference (moire) pattern. Double Space Rings alternates ring sign, otherwise the absolute value of the waveform doubles the visible ring count. Each pattern's contribution is scaled by its Brightness and Color, then the combined value is mapped through the Color0 -> Color1 gradient (with Brightness1 and Offset0), saturation-adjusted, and finally combined with the Background according to Combine (texture-only, multiply, add, screen, difference, or overlay) with Bg Brightness applied first. Because the centers, phase and frequencies differ slightly per channel and per pattern, the rings beat against each other, creating the moving moire structure."
+}

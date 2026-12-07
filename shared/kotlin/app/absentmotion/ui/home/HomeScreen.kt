@@ -84,6 +84,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -227,6 +228,7 @@ fun HomeScreen(
     var search by remember { mutableStateOf<String?>(null) }
     val query = app.absentmotion.ui.editor.debounced(search.orEmpty())
     val drawer = rememberDrawerState(DrawerValue.Closed)
+    val pageStates = rememberSaveableStateHolder()
     var settingsOpen by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -290,26 +292,28 @@ fun HomeScreen(
                     onDelete = { deletingMany = picked },
                 ) else TopBar(onMenu = { scope.launch { drawer.open() } }, onSettings = { settingsOpen = true }, search, page, { search = it }, settings, onCustomizeTools = { customizingTools = true })
                 val fill = Modifier.weight(1f)
-                if (page == 3) CommunityTab(fill, engine) { onImportFile(Uri.fromFile(it)) }
-                else if (page == 2) ToolsTab(fill, store, settings, customizingTools, { customizingTools = it }, onImportLink = { onImportLink?.invoke() }) { id -> version++; onOpen(id) }
-                else if (page == 1) TemplatesTab(version + changes, onTemplate, onTemplateProject, fill, query, engine) else {
-                    val assets = tab == 1
-                    val drop = homeFileDropArea(dropEnabled && !drawer.isOpen && !settingsOpen && !creating && deletingMany == null && toReport.isEmpty()) {
-                        pills.receive(it, assets, onHomeImport)
+                pageStates.SaveableStateProvider(page) {
+                    if (page == 3) CommunityTab(fill, engine) { onImportFile(Uri.fromFile(it)) }
+                    else if (page == 2) ToolsTab(fill, store, settings, customizingTools, { customizingTools = it }, onImportLink = { onImportLink?.invoke() }) { id -> version++; onOpen(id) }
+                    else if (page == 1) TemplatesTab(version + changes, onTemplate, onTemplateProject, fill, query, engine) else {
+                        val assets = tab == 1
+                        val drop = homeFileDropArea(dropEnabled && !drawer.isOpen && !settingsOpen && !creating && deletingMany == null && toReport.isEmpty()) {
+                            pills.receive(it, assets, onHomeImport)
+                        }
+                        ProjectsPane(
+                            fill.then(drop), shown, loaded, tab, { tab = it }, settings, version + changes, onOpen, onExport, query,
+                            onUpload = { pickerAssets = assets; picker.launch(HomeProjectFileTypes) },
+                            onImportLink = onImportLink,
+                            onDuplicate = { id -> duplicate(listOf(id)) },
+                            onDelete = { id -> delete(setOf(id)) },
+                            onHistory = onHistory,
+                            onCollect = onCollect,
+                            wide = wide,
+                            usedBy = store::linkedBy,
+                            chosen = chosen,
+                            onChosen = { chosen = it },
+                        )
                     }
-                    ProjectsPane(
-                        fill.then(drop), shown, loaded, tab, { tab = it }, settings, version + changes, onOpen, onExport, query,
-                        onUpload = { pickerAssets = assets; picker.launch(HomeProjectFileTypes) },
-                        onImportLink = onImportLink,
-                        onDuplicate = { id -> duplicate(listOf(id)) },
-                        onDelete = { id -> delete(setOf(id)) },
-                        onHistory = onHistory,
-                        onCollect = onCollect,
-                        wide = wide,
-                        usedBy = store::linkedBy,
-                        chosen = chosen,
-                        onChosen = { chosen = it },
-                    )
                 }
                 Spacer(Modifier.height(BarHeight + navInset))
             }
@@ -984,6 +988,7 @@ private fun BottomBar(onNew: () -> Unit, page: Int, onPage: (Int) -> Unit, modif
     val gap = with(LocalDensity.current) { 56.dp.toPx() }
     val tools = app.absentmotion.platform.PlatformFeatures.tools
     var held by remember { mutableStateOf(false) }
+    var preview by remember { mutableStateOf<Int?>(null) }
     val current by androidx.compose.runtime.rememberUpdatedState(page)
     val go by androidx.compose.runtime.rememberUpdatedState(onPage)
     val buzz by androidx.compose.runtime.rememberUpdatedState(vibrate)
@@ -1008,7 +1013,7 @@ private fun BottomBar(onNew: () -> Unit, page: Int, onPage: (Int) -> Unit, modif
                             val next = BarSlide.tab(x, size.width.toFloat(), gap, tools, rtl) ?: return false
                             if (next == at) return false
                             at = next
-                            go(next)
+                            preview = next.takeIf { it != current }
                             return true
                         }
                         held = true
@@ -1021,22 +1026,27 @@ private fun BottomBar(onNew: () -> Unit, page: Int, onPage: (Int) -> Unit, modif
                                 if (!change.pressed) break
                                 if (slide(change.position.x) && buzz) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
                             }
-                        } finally { held = false }
+                        } finally {
+                            held = false
+                            preview = null
+                            if (at != current) go(at)
+                        }
                     }
                 }.padding(top = 12.dp),
         ) {
+            val active = preview ?: page
             Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
-                BarItem(stringResource(R.string.home_tab_projects), if (page == 0) HomeIcons.ProjectsTab else HomeIcons.ProjectsTabOff, held && page == 0) { onPage(0) }
+                BarItem(stringResource(R.string.home_tab_projects), if (active == 0) HomeIcons.ProjectsTab else HomeIcons.ProjectsTabOff, held && active == 0) { onPage(0) }
             }
             Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
-                BarItem(stringResource(R.string.home_tab_community), if (page == 3) HomeIcons.CommunityTabOn else HomeIcons.CommunityTab, held && page == 3) { onPage(3) }
+                BarItem(stringResource(R.string.home_tab_community), if (active == 3) HomeIcons.CommunityTabOn else HomeIcons.CommunityTab, held && active == 3) { onPage(3) }
             }
             Spacer(Modifier.width(56.dp))
             Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
-                BarItem(stringResource(R.string.home_tab_templates), if (page == 1) HomeIcons.TemplatesTabOn else HomeIcons.TemplatesTab, held && page == 1) { onPage(1) }
+                BarItem(stringResource(R.string.home_tab_templates), if (active == 1) HomeIcons.TemplatesTabOn else HomeIcons.TemplatesTab, held && active == 1) { onPage(1) }
             }
             Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
-                if (tools) BarItem(stringResource(R.string.home_tab_tools), if (page == 2) HomeIcons.ToolsTabOn else HomeIcons.ToolsTab, held && page == 2) { onPage(2) }
+                if (tools) BarItem(stringResource(R.string.home_tab_tools), if (active == 2) HomeIcons.ToolsTabOn else HomeIcons.ToolsTab, held && active == 2) { onPage(2) }
             }
         }
         val press = remember { MutableInteractionSource() }

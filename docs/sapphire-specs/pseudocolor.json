@@ -1,0 +1,32 @@
+{
+  "name": "PseudoColor",
+  "url": "https://borisfx.com/documentation/sapphire/ae/pseudocolor/",
+  "params": [
+    { "name": "Load Preset", "type": "button", "default": null, "range": null, "description": "Opens the Preset Browser (UI only, no render effect)." },
+    { "name": "Save Preset", "type": "button", "default": null, "range": null, "description": "Opens the Preset Save dialog (UI only, no render effect)." },
+    { "name": "Mocha Project", "type": "integer", "default": 0, "range": "0 or greater", "description": "Opens the Mocha window for tracking footage and generating masks." },
+    { "name": "Blur Mocha", "type": "float", "default": 0, "range": "0 or greater", "description": "Blurs the Mocha Mask by this amount before use; softens edges and quantization artifacts." },
+    { "name": "Mocha Opacity", "type": "float", "default": 1, "range": "0 to 1", "description": "Strength of the Mocha mask; lower values reduce the intensity of the effect." },
+    { "name": "Invert Mocha", "type": "bool", "default": false, "range": null, "description": "Inverts the black and white of the Mocha Mask before applying the effect." },
+    { "name": "Resize Mocha", "type": "float", "default": 1, "range": "0 to 2", "description": "Scales the Mocha Mask; 1.0 is original size." },
+    { "name": "Resize Rel X", "type": "float", "default": 1, "range": "0 to 2", "description": "Relative horizontal size of the Mocha Mask." },
+    { "name": "Resize Rel Y", "type": "float", "default": 1, "range": "0 to 2", "description": "Relative vertical size of the Mocha Mask." },
+    { "name": "Shift Mocha", "type": "vec2", "default": [0, 0], "range": "any", "description": "Offsets the position of the Mocha Mask." },
+    { "name": "Dilate Mocha", "type": "float", "default": 0, "range": "-100 to 100", "description": "Dilates or erodes the Mocha Mask by this pixel amount." },
+    { "name": "Dilation Quality", "type": "enum", "default": "Fast", "modes": ["Fast", "High"], "description": "Quality of Dilate Mocha: Fast for quick adjustments, High for a better mask shape." },
+    { "name": "Bypass Mocha", "type": "bool", "default": false, "range": null, "description": "Ignores the Mocha Mask and applies the effect to the entire source." },
+    { "name": "Show Mocha Only", "type": "bool", "default": false, "range": null, "description": "Bypasses the effect and shows the Mocha Mask itself." },
+    { "name": "Combine Masks", "type": "enum", "default": "Union", "modes": ["Union", "Intersect", "Mocha Only"], "description": "How to combine Mocha Mask and Input Mask when both are supplied." },
+    { "name": "Frequency", "type": "float", "default": 2, "range": "0 or greater", "description": "Frequency of the colorization: more cycles of hue through the spectrum as it increases." },
+    { "name": "Hue Shift", "type": "float", "default": 0, "range": "-1 to 1", "description": "Shifts the color hues by this amount (in revolutions)." },
+    { "name": "Saturation", "type": "float", "default": 1, "range": "-2 to 8", "description": "Scales color saturation; 0 gives monochrome, negative inverts chroma." },
+    { "name": "Brightness", "type": "float", "default": 1, "range": "0 or greater", "description": "Scales the brightness of the result." },
+    { "name": "Scale By Source", "type": "float", "default": 1, "range": "0 to 1", "description": "Scales output brightness down by the original source brightness as this approaches 1." },
+    { "name": "Scale By Src Amp", "type": "float", "default": 1, "range": "0 or greater", "description": "Amplifies Scale By Source so middle grays can retain full brightness above 1; no effect unless Scale By Source is positive." },
+    { "name": "Mix With Source", "type": "float", "default": 0, "range": "0 to 1", "description": "Interpolates between the result (0) and the original source (1)." },
+    { "name": "Mask Use", "type": "enum", "default": "Luma", "modes": ["Luma", "Alpha"], "description": "How Mask input channels form a monochrome mask: luminance of RGB or alpha only." },
+    { "name": "Blur Mask", "type": "float", "default": 0.05, "range": "0 or greater", "description": "Blurs the Mask input before use for a smoother transition; no effect unless a Mask is supplied." },
+    { "name": "Invert Mask", "type": "bool", "default": false, "range": null, "description": "Applies the effect where the Mask is black instead of white; requires a Mask." }
+  ],
+  "algorithm": "Computes a hue from the source brightness: the source luminance is multiplied by Frequency (scaling how many times the hue cycles through the spectrum across the brightness range) and offset by Hue Shift, then converted to RGB using the given Saturation and Brightness. Because the hue is driven by luminance, darker areas take one end of the spectrum and brighter areas the other, producing a false-color or heat-map look. Scale By Source then multiplies the result by the source luminance (raised by Scale By Src Amp) so highlights stay brighter and shadows darker, and Mix With Source blends between this colorized result and the original clip. The Mask input (Luma or Alpha per Mask Use, blurred by Blur Mask, optionally inverted) interpolates per pixel between the effect result and the source, with white using the colorized result. Mocha masks combine with the input mask per Combine Masks."
+}

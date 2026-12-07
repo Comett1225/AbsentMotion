@@ -79,7 +79,7 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
         val size = file.length()
         val info = listed[id]?.takeIf { it.modified == modified && it.sizeBytes == size } ?: run {
             onParsed()
-            val scene = file.projectScene()
+            val scene = file.projectHeader()
             if (scene == null) ProjectInfo(id, damagedTitle(runCatching { file.bufferedReader().use { it.readPrefix() } }.getOrNull()), 0, 0, 0, 0, size, modified, null, isElement = false, damaged = true)
             else ProjectInfo(
                 id = id, title = scene.title, width = scene.width, height = scene.height,
@@ -334,6 +334,9 @@ private fun java.io.Reader.readPrefix(): String {
 
 private fun File.projectScene(): Scene? =
     runCatching { bufferedReader().use { Scene.parse(it) } }.getOrNull()?.takeIf(::validProjectScene)
+
+private fun File.projectHeader(): Scene? =
+    runCatching { bufferedReader().use { Scene.header(it) } }.getOrNull()?.takeIf(::validProjectScene)
 
 internal fun projectScene(text: String): Scene? = runCatching { Scene.parse(text) }.getOrNull()?.takeIf(::validProjectScene)
 

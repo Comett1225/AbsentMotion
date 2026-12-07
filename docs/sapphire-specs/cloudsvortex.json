@@ -1,0 +1,408 @@
+{
+  "name": "CloudsVortex",
+  "url": "https://borisfx.com/documentation/sapphire/ae/cloudsvortex/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Inverts the black and white of the Mocha Mask before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "vec2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "enum",
+      "default": "Fast",
+      "range": null,
+      "modes": [
+        { "value": "Fast", "description": "Dilate Mocha in Fast mode for quick adjustments." },
+        { "value": "High", "description": "Dilate Mocha in High quality mode for a better looking mask shape." }
+      ],
+      "description": "Selects whether Dilate Mocha adjusts quickly in default Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Ignore the Mocha Mask and apply the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Bypass the effect and show the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "enum",
+      "default": "Union",
+      "range": null,
+      "modes": [
+        { "value": "Union", "description": "Uses the area covered by both masks together." },
+        { "value": "Intersect", "description": "Uses the area that overlaps between the two masks." },
+        { "value": "Mocha Only", "description": "Ignore the Input Mask and only use the Mocha Mask." }
+      ],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied to the effect."
+    },
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 2,
+      "range": "0.01 or greater",
+      "description": "The spatial frequency of the texture. Increase to zoom out, decrease to zoom in."
+    },
+    {
+      "name": "Frequency Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0.01 or greater",
+      "description": "The relative horizontal frequency of the texture. Increase to stretch it vertically or decrease to stretch it horizontally."
+    },
+    {
+      "name": "Octaves",
+      "type": "int",
+      "default": 6,
+      "range": "1 to 10",
+      "description": "The number of summed layers of noise. Each octave is twice the frequency and half the amplitude of the previous."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.234,
+      "range": "0 or greater",
+      "description": "Used to initialize the random number generator. The actual seed value is not significant, but different seeds give different results and the same value should give a repeatable result."
+    },
+    {
+      "name": "Center",
+      "type": "vec2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "The center of the vortex, in screen coordinates relative to the center of the frame. Adjustable using the Center Widget."
+    },
+    {
+      "name": "Z Dist",
+      "type": "float",
+      "default": 1,
+      "range": "0.001 or greater",
+      "description": "Scales the 'distance' of the image. Values greater than 1.0 move it farther away and make it smaller; values less than 1.0 move it closer and enlarge it."
+    },
+    {
+      "name": "Latitude",
+      "type": "float",
+      "default": 30,
+      "range": "-80 to 80",
+      "description": "Positive latitude tilts the image down and negative tilts it up. Keep latitude in the range of around -35 to 35 degrees to avoid aliasing towards the horizon."
+    },
+    {
+      "name": "Boiling Mode",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "When enabled, the clouds will boil, or evolve, over time. Takes slightly more computation but usually looks better."
+    },
+    {
+      "name": "Boil Details",
+      "type": "float",
+      "default": 0.55,
+      "range": "0 to 1",
+      "description": "Increases or decreases the amount of fine detail in the clouds. Only used when Boiling Mode is enabled."
+    },
+    {
+      "name": "Boil Speed",
+      "type": "float",
+      "default": 1,
+      "range": "any",
+      "description": "Sets the speed of the cloud boiling. Zero gives no boiling at all. Only used when Boiling Mode is enabled."
+    },
+    {
+      "name": "Vortex Start",
+      "type": "float",
+      "default": 72,
+      "range": "any",
+      "description": "The amount of vortex rotation, in approximate degrees at the edge of the frame."
+    },
+    {
+      "name": "Vortex Speed",
+      "type": "float",
+      "default": 30,
+      "range": "any",
+      "description": "The speed of the vortex rotation, in approximate degrees per second at the edge of the frame. If non-zero, the vortexing is automatically animated at this rate."
+    },
+    {
+      "name": "Angle Offset",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "If non-zero, a rotation is combined with the vortex. Make negative to rotate the inner and outer regions in opposite directions."
+    },
+    {
+      "name": "Inner Radius",
+      "type": "float",
+      "default": 0.04,
+      "range": "0 or greater",
+      "description": "The radius from the center at which the vortexing is phased in. Reduces excessive distortion and aliasing at the very center of the vortex."
+    },
+    {
+      "name": "Pre Scale Lights",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scale the noise pattern by this value before applying the color parameters."
+    },
+    {
+      "name": "Pre Offset Darks",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Offsets the darker regions of the noise pattern before applying the color parameters."
+    },
+    {
+      "name": "Brightness1",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of Color1. Increase for more contrast."
+    },
+    {
+      "name": "Color1",
+      "type": "rgb",
+      "default": [1, 1, 1],
+      "range": null,
+      "description": "The color of the 'brighter' parts of the texture; result colors interpolate between Color0 and Color1."
+    },
+    {
+      "name": "Mid Color1 Enable",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Turn on or off the mid color1 parameter."
+    },
+    {
+      "name": "Mid Color1",
+      "type": "rgb",
+      "default": [0.7, 0.7, 0.7],
+      "range": null,
+      "description": "'Darker' mid color between color1 and color0."
+    },
+    {
+      "name": "Mid Color2 Enable",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Turn on or off the mid color2 parameter."
+    },
+    {
+      "name": "Mid Color2",
+      "type": "rgb",
+      "default": [0.5, 0.5, 0.5],
+      "range": null,
+      "description": "Mid color between color1 and color0."
+    },
+    {
+      "name": "Mid Color3 Enable",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "Turn on or off the mid color3 parameter."
+    },
+    {
+      "name": "Mid Color3",
+      "type": "rgb",
+      "default": [0.2, 0.2, 0.2],
+      "range": null,
+      "description": "'Lighter' mid color between color1 and color0."
+    },
+    {
+      "name": "Color0",
+      "type": "rgb",
+      "default": [0, 0, 0],
+      "range": null,
+      "description": "The color of the 'darker' parts of the texture."
+    },
+    {
+      "name": "Offset0",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Adds this value to color0. Decrease to a negative value for more contrast."
+    },
+    {
+      "name": "Scale Lights",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scale the result after the colors are applied to the image."
+    },
+    {
+      "name": "Offset Darks",
+      "type": "float",
+      "default": 0,
+      "range": "-8 to 2",
+      "description": "Adds this gray value to the darker regions of the result. Can be negative to increase contrast."
+    },
+    {
+      "name": "Hue Shift",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Shifts the hue of the textures, in revolutions from red to green to blue to red."
+    },
+    {
+      "name": "Saturation",
+      "type": "float",
+      "default": 1,
+      "range": "-2 to 8",
+      "description": "Scales the color saturation. Increase for more intense colors. Set to 0 for monochrome."
+    },
+    {
+      "name": "Bg Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "The background brightness is scaled by this value before being combined with the texture."
+    },
+    {
+      "name": "Combine",
+      "type": "enum",
+      "default": "Clouds Only",
+      "range": null,
+      "modes": [
+        { "value": "Clouds Only", "description": "Gives only the clouds texture with no Background." },
+        { "value": "Mult", "description": "The texture is multiplied by the Background." },
+        { "value": "Add", "description": "The texture is added to the Background." },
+        { "value": "Screen", "description": "The texture is blended with the Background using a screen operation." },
+        { "value": "Difference", "description": "The result is the difference between the texture and Background." },
+        { "value": "Overlay", "description": "The texture is combined with the Background using an overlay function." }
+      ],
+      "description": "Determines how the texture is combined with the Background."
+    },
+    {
+      "name": "Input Opacity",
+      "type": "enum",
+      "default": "Normal",
+      "range": null,
+      "modes": [
+        { "value": "All Opaque", "description": "Render slightly faster when the input image is fully opaque with no transparency (alpha=1)." },
+        { "value": "Normal", "description": "Process opacity normally." },
+        { "value": "As Premult", "description": "Process as if the image is already premultiplied; faster, but the result is also premultiplied." }
+      ],
+      "description": "Determines the method used for dealing with opacity/transparency."
+    },
+    {
+      "name": "Output Opacity",
+      "type": "enum",
+      "default": "Copy From Input",
+      "range": null,
+      "modes": [
+        { "value": "All Opaque", "description": "Makes the result fully opaque with no transparency." },
+        { "value": "Copy From Input", "description": "Copies the opacity/transparency from the current layer given to this effect." }
+      ],
+      "description": "Determines the opacity/transparency of the result."
+    },
+    {
+      "name": "Mask Use",
+      "type": "enum",
+      "default": "Luma",
+      "range": null,
+      "modes": [
+        { "value": "Luma", "description": "The luminance of the RGB channels is used." },
+        { "value": "Alpha", "description": "Only the Alpha channel is used." }
+      ],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input by this amount before using."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "bool",
+      "default": false,
+      "range": null,
+      "description": "If on, inverts the Matte input so the effect is applied where the Matte is black instead of white."
+    },
+    {
+      "name": "Show Center",
+      "type": "bool",
+      "default": true,
+      "range": null,
+      "description": "Turns on or off the screen user interface for adjusting the Center parameter (AE/Premiere only)."
+    }
+  ],
+  "algorithm": "Builds a fractal (1/f) noise field by summing Octaves layers of noise, each successive octave at twice the frequency and half the amplitude of the previous, seeded by Seed and scaled by Frequency and Frequency Rel X. The noise is sampled through a vortex warp: the polar angle is offset by Vortex Start plus Vortex Speed times time (in degrees at the frame edge) and optionally Angle Offset, with the warp phased in radially beyond Inner Radius to avoid distortion and aliasing at the center. Center, Z Dist and Latitude position, scale and tilt the sampling plane. In Boiling Mode the noise field additionally evolves over time at Boil Speed, with Boil Details controlling fine detail. The resulting noise value is remapped by Pre Scale Lights and Pre Offset Darks, colored by interpolation from Color0 to Color1 through the optional Mid Color1..3 (with Brightness1 and Offset0 shaping the high/low ends), then adjusted by Hue Shift, Saturation, Scale Lights and Offset Darks. Finally the texture is combined with Background according to Combine (Bg Brightness scales the background first)."
+}

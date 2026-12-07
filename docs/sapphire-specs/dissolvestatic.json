@@ -1,0 +1,37 @@
+{
+  "name": "DissolveStatic",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolvestatic/",
+  "params": [
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": [
+        "Dissolve Off to Bg",
+        "Dissolve On from Bg"
+      ],
+      "description": "Selects the direction of the transition: from the current layer to the Background, or from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, the transition runs automatically between the first and last frames of the layer; if off, Dissolve Percent must be animated manually."
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "Transition ratio between Foreground and Background; normally animated from 0 to 100. Only used when Auto Trans is disabled."
+    }
+  ],
+  "algorithm": "Generates a field of independent pseudo-random values, one per pixel (equivalent to white/television static), and uses it as the transition mask: pixels whose random value falls below Dissolve Percent show the incoming clip, the rest show the outgoing clip. Randomizing at full pixel resolution makes the grain as fine as the image allows, so the look is resolution dependent (test at final resolution). Animating Dissolve Percent grows the fraction of pixels that have flipped, producing a noisy dissolve rather than a smooth blend."
+}

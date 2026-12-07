@@ -1,0 +1,176 @@
+{
+  "name": "DissolveZap",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolvezap/",
+  "params": [
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": [
+        "Dissolve Off to Bg",
+        "Dissolve On from Bg"
+      ],
+      "description": "Selects the direction of the transition: from the current layer to the Background, or from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup YES-NO",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If off, the transition is performed manually by animating Dissolve Percent."
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "number",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Transition ratio between the Foreground and Background inputs; normally animated from 0 to 100 to perform a complete transition. Auto Trans must be disabled for this parameter to be used. The curve controlling it can be adjusted for detailed timing of the dissolve."
+    },
+    {
+      "name": "Dissolve Speed",
+      "type": "number",
+      "default": 5,
+      "range": "1 or greater",
+      "description": "Speed of the dissolve between the From and To clips. At 1 the dissolve spans the entire duration of the effect; higher values shorten it, although the lightning bolts still change size and brightness over the entire duration. A value of 10 can make the transition snappier, like a flash-frame cut."
+    },
+    {
+      "name": "Max Bolts",
+      "type": "integer",
+      "default": 35,
+      "range": "1 to 500",
+      "description": "The maximum number of lightning bolts at the midpoint of the transition."
+    },
+    {
+      "name": "Start",
+      "type": "xy",
+      "default": [0, 0],
+      "range": "any",
+      "description": "The starting point of the bolts."
+    },
+    {
+      "name": "End",
+      "type": "xy",
+      "default": [0, 0],
+      "range": "any",
+      "description": "The end point of the bolts. This parameter can be adjusted using the End Widget."
+    },
+    {
+      "name": "Vary Endpoint",
+      "type": "number",
+      "default": 1.4,
+      "range": "0 or greater",
+      "description": "Offsets the End location by a random amount within a circle of this radius. If Max Bolts is greater than 1, this can spread out the different end points."
+    },
+    {
+      "name": "Bolt Width",
+      "type": "number",
+      "default": 0.112,
+      "range": "0 or greater",
+      "description": "The width of the lightning bolts."
+    },
+    {
+      "name": "Branchiness",
+      "type": "number",
+      "default": 5,
+      "range": "0 to 20",
+      "description": "Scales the number of additional bolts that branch from the main bolt. Set to 0 for basic bolts with no extra branches."
+    },
+    {
+      "name": "Zap Bright",
+      "type": "number",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the lightning bolts."
+    },
+    {
+      "name": "Zap Color",
+      "type": "rgb",
+      "default": [1, 1, 1],
+      "description": "The color of the lightning. To keep the bolt itself bright white, the perceived color can instead be affected by adjusting Zap Glow Color."
+    },
+    {
+      "name": "Zap Glow Bright",
+      "type": "number",
+      "default": 2,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the glow applied to the lightning."
+    },
+    {
+      "name": "Zap Glow Color",
+      "type": "rgb",
+      "default": [0.5, 0.5, 1],
+      "description": "The color of the glow applied to the lightning."
+    },
+    {
+      "name": "Zap Glow Width",
+      "type": "number",
+      "default": 0.224,
+      "range": "0 or greater",
+      "description": "The width of the glow applied to the lightning."
+    },
+    {
+      "name": "Bg Glow Bright",
+      "type": "number",
+      "default": 8,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the background glow at the midpoint of the transition."
+    },
+    {
+      "name": "Bg Glow Color",
+      "type": "rgb",
+      "default": [1, 1, 1],
+      "description": "The color of the background glow at the midpoint of the transition. The colors and brightness of the glow are also affected by the inputs."
+    },
+    {
+      "name": "Bg Glow Width",
+      "type": "number",
+      "default": 0.4,
+      "range": "0 or greater",
+      "description": "Scales the background glow distance at the midpoint of the transition. A zero glow width still enhances bright areas; set the brightness parameter to zero for no background glow."
+    },
+    {
+      "name": "Start Offset",
+      "type": "number",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Offset from the start point at which to begin drawing the bolts; useful for animating a lightning strike."
+    },
+    {
+      "name": "Length",
+      "type": "number",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Length of the bolts beginning at Start Offset. If less than 1, the bolts are not drawn all the way from start to end; useful for animating a lightning strike."
+    },
+    {
+      "name": "Rand Seed",
+      "type": "number",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Initializes the random number generator. Different seeds give different random lightning bolts; the same value gives a repeatable result."
+    },
+    {
+      "name": "Affect Alpha",
+      "type": "number",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "If positive, the output Alpha includes opacity from the lightning and its glow: the maximum of the red, green, and blue brightness is scaled by this value and combined with the background Alpha at each pixel."
+    },
+    {
+      "name": "Show Start",
+      "type": "checkbox",
+      "default": "on",
+      "description": "Turns the on-screen widget for adjusting the Start parameter on or off (AE and Premiere only)."
+    },
+    {
+      "name": "Show Vary Endpoint",
+      "type": "checkbox",
+      "default": "on",
+      "description": "Turns the on-screen widget for adjusting the End parameter on or off (AE and Premiere only)."
+    }
+  ],
+  "algorithm": "Transitions between Foreground and Background using animated lightning bolts: the two clips cross-dissolve while bolts grow from Start toward End, brightening around the midpoint. Dissolve Percent (or Auto Trans timing) sets the clip blend ratio; Dissolve Speed compresses the cross-fade into part of the duration while bolt size and brightness still evolve over the whole transition. Up to Max Bolts randomized jagged bolts are drawn from Start to End (with random endpoint offsets from Vary Endpoint, trimming from Start Offset and Length, and recursive branches controlled by Branchiness). Bolts are colored by Zap Color and composited with a Zap Glow plus a background glow whose strength/width peak at mid-transition; Rand Seed makes the pattern repeatable, and Affect Alpha optionally adds bolt/glow luminance to the output alpha."
+}

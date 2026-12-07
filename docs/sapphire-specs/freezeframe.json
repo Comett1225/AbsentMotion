@@ -1,0 +1,27 @@
+{
+  "name": "FreezeFrame",
+  "url": "https://borisfx.com/documentation/sapphire/ae/freezeframe/",
+  "params": [
+    { "name": "Load Preset", "type": "button", "default": null, "range": null, "description": "Opens the Preset Browser (UI only, no render effect)." },
+    { "name": "Save Preset", "type": "button", "default": null, "range": null, "description": "Opens the Preset Save dialog (UI only, no render effect)." },
+    { "name": "Mocha Project", "type": "integer", "default": 0, "range": "0 or greater", "description": "Opens the Mocha window for tracking footage and generating masks." },
+    { "name": "Blur Mocha", "type": "float", "default": 0, "range": "0 or greater", "description": "Blurs the Mocha Mask by this amount before use; softens edges and quantization artifacts and smooths out time displacements." },
+    { "name": "Mocha Opacity", "type": "float", "default": 1, "range": "0 to 1", "description": "Strength of the Mocha mask; lower values reduce the intensity of the effect." },
+    { "name": "Invert Mocha", "type": "bool", "default": false, "range": null, "description": "Inverts the black and white of the Mocha Mask before applying the effect." },
+    { "name": "Resize Mocha", "type": "float", "default": 1, "range": "0 to 2", "description": "Scales the Mocha Mask; 1.0 is original size." },
+    { "name": "Resize Rel X", "type": "float", "default": 1, "range": "0 to 2", "description": "Relative horizontal size of the Mocha Mask." },
+    { "name": "Resize Rel Y", "type": "float", "default": 1, "range": "0 to 2", "description": "Relative vertical size of the Mocha Mask." },
+    { "name": "Shift Mocha", "type": "vec2", "default": [0, 0], "range": "any", "description": "Offsets the position of the Mocha Mask." },
+    { "name": "Dilate Mocha", "type": "float", "default": 0, "range": "-100 to 100", "description": "Dilates or erodes the Mocha Mask by this pixel amount." },
+    { "name": "Dilation Quality", "type": "enum", "default": "Fast", "modes": ["Fast", "High"], "description": "Quality of Dilate Mocha: Fast for quick adjustments, High for a better mask shape." },
+    { "name": "Bypass Mocha", "type": "bool", "default": false, "range": null, "description": "Ignores the Mocha Mask and applies the effect to the entire source." },
+    { "name": "Show Mocha Only", "type": "bool", "default": false, "range": null, "description": "Bypasses the effect and shows the Mocha Mask itself." },
+    { "name": "Combine Masks", "type": "enum", "default": "Union", "modes": ["Union", "Intersect", "Mocha Only"], "description": "How to combine Mocha Mask and Input Mask when both are supplied." },
+    { "name": "Freeze Frames", "type": "integer", "default": 5, "range": "1 or greater", "description": "Number of frames for each hold; with 5, source frames 1 2 3 4 5 6 7 8 9 10 11 become 1 1 1 1 1 6 6 6 6 6 11." },
+    { "name": "Frame Start", "type": "integer", "default": 0, "range": "0 or greater", "description": "Offset of the start and stop frames for each freeze; with 3, the output frames become 1 1 3 3 3 3 3 8 8 8 8." },
+    { "name": "Mask Use", "type": "enum", "default": "Luma", "modes": ["Luma", "Alpha"], "description": "How the Mask input channels are used to make a monochrome mask: luminance of RGB, or alpha only." },
+    { "name": "Blur Mask", "type": "float", "default": 0.05, "range": "0 or greater", "description": "Blurs the Matte input before use for a smoother transition; no effect unless a Matte is supplied." },
+    { "name": "Invert Mask", "type": "bool", "default": false, "range": null, "description": "Inverts the Matte input so the effect applies where the Matte is black; no effect unless a Matte is supplied." }
+  ],
+  "algorithm": "Divides the timeline into blocks of Freeze Frames frames and holds one source frame per block: every output frame inside a block fetches the same single frame from the source, producing the stepped hold pattern 1 1 1 1 1 6 6 6 6 6 11... for Freeze Frames = 5. Frame Start offsets which source frame is used for each hold (the start/stop frames of the freeze), shifting the hold pattern in time without changing the block length. The held frames are then interpolated with the Source using the Mask input (white uses the frozen result, black uses the original source), with Mask Use selecting luma or alpha, and Blur Mask / Invert Mask shaping the matte; the Mocha mask can further restrict the processed region. No blending between held values occurs - the result is a temporal staircase."
+}

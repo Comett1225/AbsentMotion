@@ -1,0 +1,351 @@
+{
+  "name": "PixelMosh",
+  "url": "https://borisfx.com/documentation/sapphire/ae/pixelmosh/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "default": null,
+      "range": null,
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Vary Hold Frame",
+      "type": "enum",
+      "default": "Automatic",
+      "modes": [
+        { "name": "Automatic", "description": "Interval parameters control the animation of Flow and Pulse." },
+        { "name": "Manual", "description": "Frame parameters may be keyframed to control the animation of Flow and Pulse." }
+      ],
+      "description": "Selects between Automatic and Manual animation of Flow and Pulse."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using. This can be used to soften the edges or quantization artifacts of the mask, and smooth out the time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "boolean",
+      "default": false,
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "vec2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "enum",
+      "default": "Fast",
+      "modes": [
+        { "name": "Fast", "description": "Dilate Mocha in Fast mode for quick adjustments." },
+        { "name": "High", "description": "Dilate Mocha in High quality mode for a better looking mask shape." }
+      ],
+      "description": "Selects whether Dilate Mocha adjusts quickly in default Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "boolean",
+      "default": false,
+      "description": "Ignore the Mocha Mask and apply the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "boolean",
+      "default": false,
+      "description": "Bypass the effect and show the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "enum",
+      "default": "Union",
+      "modes": [
+        { "name": "Union", "description": "Uses the area covered by both masks together." },
+        { "name": "Intersect", "description": "Uses the area that overlaps between the two masks." },
+        { "name": "Mocha Only", "description": "Ignore the Input Mask and only use the Mocha Mask." }
+      ],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied to the effect."
+    },
+    {
+      "name": "AltFlowData Scale",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the intensity of any supplied alternative optical flow map."
+    },
+    {
+      "name": "Use Flow Warp",
+      "type": "boolean",
+      "default": true,
+      "description": "Enables Flow."
+    },
+    {
+      "name": "Frame Interval",
+      "type": "float",
+      "default": 15,
+      "range": "0 or greater",
+      "description": "Time delay (in frames) between automatic Flow warp starts."
+    },
+    {
+      "name": "Vary Frame Interval",
+      "type": "float",
+      "default": 0.7,
+      "range": "0 to 1",
+      "description": "How much to randomly vary repeating Flow intervals."
+    },
+    {
+      "name": "Flow Warp Hold Frame",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Which frame to manually start Flow warping."
+    },
+    {
+      "name": "Block Size X",
+      "type": "integer",
+      "default": 32,
+      "range": "0 or greater",
+      "description": "Horizontal size (in pixels) of simulated macroblocks."
+    },
+    {
+      "name": "Block Size Y",
+      "type": "integer",
+      "default": 32,
+      "range": "0 or greater",
+      "description": "Vertical size (in pixels) of simulated macroblocks."
+    },
+    {
+      "name": "Flow Warp Scale",
+      "type": "float",
+      "default": 1,
+      "range": "any",
+      "description": "Scales the amount of warp distortion."
+    },
+    {
+      "name": "Blur Flow",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Amount to blur the source frame before calculating optical flow."
+    },
+    {
+      "name": "Flow Field Smoothness",
+      "type": "float",
+      "default": 0.8,
+      "range": "0 or greater",
+      "description": "Optical flow parameter: the relative importance of adhering to the image data versus keeping a smooth flow field. Higher values assign more importance to flow field smoothness."
+    },
+    {
+      "name": "Emphasize Edges",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Optical flow parameter: degree of structure/texture decomposition applied to the input clip before solving for the motion vector field. Reduces problems from lighting changes and can improve local flows, but is not recommended with fast motion. Try 0.0 (off), then 0.4, then 1.0."
+    },
+    {
+      "name": "Flow View Scale",
+      "type": "float",
+      "default": 0.9,
+      "range": "0 or greater",
+      "description": "When outputting a representation of the motion vectors, increases the saturation of the color corresponding to a unit length motion, making shorter vectors more visible."
+    },
+    {
+      "name": "Add Pulse Frame",
+      "type": "boolean",
+      "default": false,
+      "description": "Enables Pulse."
+    },
+    {
+      "name": "Pulse Before Flow",
+      "type": "boolean",
+      "default": true,
+      "description": "Perform Pulse (if enabled) before Flow."
+    },
+    {
+      "name": "Pulse Interval",
+      "type": "float",
+      "default": 10,
+      "range": "0 or greater",
+      "description": "Time delay (in frames) between automatic Pulse starts."
+    },
+    {
+      "name": "Vary Pulse Interval",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "How much to randomly vary repeating Pulse intervals."
+    },
+    {
+      "name": "Pulse Hold Frame",
+      "type": "float",
+      "default": 10,
+      "range": "0 or greater",
+      "description": "Which frame to manually start Pulse."
+    },
+    {
+      "name": "Pulse Intensity",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the intensity of Pulse."
+    },
+    {
+      "name": "Pulse Threshold",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Limits the extent of Pulse."
+    },
+    {
+      "name": "Pulse Block Size X",
+      "type": "integer",
+      "default": 10,
+      "range": "0 or greater",
+      "description": "Horizontal size (in pixels) of Pulse elements."
+    },
+    {
+      "name": "Pulse Block Size Y",
+      "type": "integer",
+      "default": 10,
+      "range": "0 or greater",
+      "description": "Vertical size (in pixels) of Pulse elements."
+    },
+    {
+      "name": "Pulse Combine",
+      "type": "enum",
+      "default": "Add",
+      "modes": [
+        { "name": "Add", "description": "Causes the Pulse to be added to the background." },
+        { "name": "Screen", "description": "Causes the Pulse to be combined with the background using a screen operation." },
+        { "name": "Comp", "description": "Causes the Pulse to be composited over the background." },
+        { "name": "Overlay", "description": "Causes the Pulse to be combined with the background using an overlay function." },
+        { "name": "Ave", "description": "Causes the Pulse to be averaged with the background." },
+        { "name": "Min", "description": "Causes the Pulse to be combined with the background using a minimum function." },
+        { "name": "Max", "description": "Causes the Pulse to be combined with the background using a maximum function." },
+        { "name": "PulseOnly", "description": "Gives the Pulse alone with no background." }
+      ],
+      "description": "Determines how to combine the Pulse with the background."
+    },
+    {
+      "name": "Pulse Bg Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the background relative to the Pulse."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.123,
+      "range": "0 or greater",
+      "description": "Used to initialize the random number generator. The actual seed value is not significant, but different seeds give different results and the same value should give a repeatable result."
+    },
+    {
+      "name": "Show",
+      "type": "enum",
+      "default": "Result",
+      "modes": [
+        { "name": "Result", "description": "Shows the result of the Flow and Pulse." },
+        { "name": "Source", "description": "Shows the input image being used as the source." },
+        { "name": "Flow", "description": "Shows the optical flow map." },
+        { "name": "Flow Vectors", "description": "Shows a representation of the motion vectors. Direction is shown as color, length as saturation." },
+        { "name": "Flow Blocky", "description": "Shows the flow map after it has been pixelated according to block size." },
+        { "name": "Flow Coords", "description": "Shows the Flow warping coordinates." },
+        { "name": "Flow Warped", "description": "Shows the result of the Flow." },
+        { "name": "Hole Mask", "description": "Shows an automatically generated mask of any holes in the image created by Flow warping." }
+      ],
+      "description": "Selects the output option."
+    },
+    {
+      "name": "Mask Use",
+      "type": "enum",
+      "default": "Flow",
+      "modes": [
+        { "name": "Luma", "description": "The luminance of the RGB channels is used to mask the entire effect." },
+        { "name": "Alpha", "description": "Only the Alpha channel is used to mask the entire effect." },
+        { "name": "Flow", "description": "Only the Alpha channel is used to mask the optical flow map." }
+      ],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Blurs the Mask input by this amount before using. Can soften edges and provide a smoother transition between masked and unmasked areas."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "boolean",
+      "default": false,
+      "description": "If enabled, inverts the mask input so the effect is applied to areas where the Mask is black instead of white."
+    },
+    {
+      "name": "Opacity",
+      "type": "enum",
+      "default": "Normal",
+      "modes": [
+        { "name": "All Opaque", "description": "Use this option to render slightly faster when the input image is fully opaque with no transparency (alpha=1)." },
+        { "name": "Normal", "description": "Process opacity normally." },
+        { "name": "As Premult", "description": "Process as if the image is already in premultiplied form (colors have been scaled by opacity). Renders slightly faster than Normal, but results are in premultiplied form which is sometimes less correct." }
+      ],
+      "description": "Determines the method used for dealing with opacity/transparency."
+    }
+  ],
+  "algorithm": "Simulates MPEG datamoshing. Flow (I-frame-removal simulation): an optical flow field is estimated on the source (optionally pre-blurred by Blur Flow, regularized by Flow Field Smoothness, with Emphasize Edges applying structure/texture decomposition before solving); an alternative flow map from AltFlowData, scaled by AltFlowData Scale, can replace it. The flow field is quantized to macroblocks of Block Size X/Y and used to warp/displace the image by Flow Warp Scale, so blocks smear along motion and holes appear where content is uncovered (exposed via the Hole Mask diagnostic). Flow restarts periodically: in Automatic mode every Frame Interval frames, randomly varied by Vary Frame Interval; in Manual mode at the keyframed Flow Warp Hold Frame. Pulse (P-frame-replacement simulation): a mosaic of Pulse Block Size X/Y cells is generated, scaled by Pulse Intensity and limited by Pulse Threshold, and combined with the background using Pulse Combine (Add, Screen, Comp, Overlay, Ave, Min, Max, PulseOnly); Pulse Bg Brightness scales the background relative to the pulse, and Pulse restarts on its own automatic interval (Pulse Interval varied by Vary Pulse Interval) or at the manual Pulse Hold Frame. Pulse Before Flow controls operation order. Seed drives the random block/interval patterns, so CPU and GPU renders may differ slightly. The Mask input either restricts only Flow (Mask Use=Flow using alpha, blocks may cross the mask edge) or masks the whole effect via Luma/Alpha; Mocha, Blur/Invert Mask, Combine Masks, and Opacity further modulate coverage. Show outputs intermediate flow maps, vectors, warped result, or hole mask for tuning."
+}

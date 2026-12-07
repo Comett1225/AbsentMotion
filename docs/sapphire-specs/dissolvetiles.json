@@ -1,0 +1,181 @@
+{
+  "name": "DissolveTiles",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolvetiles/",
+  "params": [
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": [
+        "Dissolve Off to Bg",
+        "Dissolve On from Bg"
+      ],
+      "description": "Selects the direction of the transition: from the current layer to the Background, or from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, the transition runs automatically between the first and last frames of the layer; if off, Dissolve Percent must be animated manually."
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "Transition ratio between Foreground and Background; normally animated from 0 to 100. Slow In and Slow Out, if positive, also adjust this ratio internally."
+    },
+    {
+      "name": "Scramble Speed",
+      "type": "float",
+      "default": 2,
+      "range": {
+        "min": null,
+        "max": null
+      },
+      "description": "Amount each input is scrambled at the edges of the transition; zero results in no tiling on either clip."
+    },
+    {
+      "name": "Scramble Rel",
+      "type": "vec2",
+      "default": [
+        1,
+        1
+      ],
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Relative amounts of horizontal (X) and vertical (Y) scrambling."
+    },
+    {
+      "name": "Scramble Rel From",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": null,
+        "max": null
+      },
+      "description": "Relative amount of scrambling in the outgoing clip; set to zero so the outgoing clip is not scrambled."
+    },
+    {
+      "name": "Scramble Rel To",
+      "type": "float",
+      "default": -1,
+      "range": {
+        "min": null,
+        "max": null
+      },
+      "description": "Relative amount of scrambling in the incoming clip; set to zero so the incoming clip is not scrambled."
+    },
+    {
+      "name": "Slow In",
+      "type": "float",
+      "default": 0.2,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "If positive, causes the transition to start more gradually."
+    },
+    {
+      "name": "Slow Out",
+      "type": "float",
+      "default": 0.2,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "If positive, causes the transition to end more gradually."
+    },
+    {
+      "name": "Tiles",
+      "type": "float",
+      "default": 10,
+      "range": {
+        "min": 1,
+        "max": null
+      },
+      "description": "How many tiles across the image; increase for many tiny tiles, decrease for a few large ones."
+    },
+    {
+      "name": "Tile Rel Width",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0.01,
+        "max": null
+      },
+      "description": "Relative width scale of each tile."
+    },
+    {
+      "name": "Tile Rel Height",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0.01,
+        "max": null
+      },
+      "description": "Relative height scale of each tile."
+    },
+    {
+      "name": "Dissolve Delay",
+      "type": "float",
+      "default": 0.6,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "Delay before cross-dissolving between the From and To clips; at 1 the outgoing clip does not fade at all, at 0 both dissolve smoothly throughout."
+    },
+    {
+      "name": "Combine",
+      "type": "popup",
+      "default": "From Over To",
+      "modes": [
+        "From Over To",
+        "To Over From"
+      ],
+      "description": "From Over To composites the outgoing From clip over the incoming To clip so the To clip is revealed as From scrambles away; To Over From scrambles the To clip in on top of From."
+    },
+    {
+      "name": "Rotate Warp Dir",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": null,
+        "max": null
+      },
+      "description": "Rotates the warping direction by this many degrees; animate to rotate the tiles around."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.5,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Initializes the random number generator used for tiling the clips; different values give different results."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Method for dealing with opacity/transparency: All Opaque renders slightly faster for fully opaque input; Normal processes opacity normally; As Premult treats the image as premultiplied (faster, sometimes less correct)."
+    }
+  ],
+  "algorithm": "Divides the frame into a grid of Tiles across, with per-tile aspect scaled by Tile Rel Width/Height, and assigns each tile a seeded random displacement. The scramble amount is driven by Scramble Speed and scaled per clip by Scramble Rel From / Scramble Rel To (and the X/Y weighting of Scramble Rel), so the outgoing clip breaks into tiles and spreads apart while the incoming clip coalesces behind it, or vice versa. Rotate Warp Dir rotates the displacement direction, Dissolve Delay holds the outgoing clip intact before the cross-dissolve begins, Slow In/Slow Out ease the transition ratio, and Combine selects whether From is composited over To or To over From. The Background can only be warped when supplied as an input."
+}

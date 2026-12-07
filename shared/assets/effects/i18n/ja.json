@@ -24,7 +24,10 @@
   "aetone": "カラーとトーン",
   "aetime": "時間とモーション",
   "aenoise": "生成とノイズ",
-  "aekey": "マット/マスク/キー"
+  "aekey": "マット/マスク/キー",
+  "sapphire": "Sapphire",
+  "aftereffects": "After Effects",
+  "cycore": "CyCoreFX HD"
  },
  "effects": {
   "advancedchromakey": {
@@ -12172,6 +12175,5619 @@
     },
     "freeze": {
      "label": "フリーズタイム"
+    }
+   }
+  },
+  "sapphire_advanceddefocus": {
+   "name": "Sapphire AdvancedDefocus",
+   "description": "AdvancedDefocus: 半径、方向、しきい値を制御できる、サファイア スタイルのエッジ認識ブラー。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "しきい値"
+    }
+   }
+  },
+  "sapphire_aurora": {
+   "name": "Sapphire Aurora",
+   "description": "Aurora: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_autopaint": {
+   "name": "Sapphire AutoPaint",
+   "description": "AutoPaint: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_bandpass": {
+   "name": "Sapphire BandPass",
+   "description": "BandPass: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_beauty": {
+   "name": "Sapphire Beauty",
+   "description": "Beauty: 半径、方向、しきい値を制御できる、サファイア スタイルのエッジ認識ブラー。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "しきい値"
+    }
+   }
+  },
+  "sapphire_blurchannels": {
+   "name": "Sapphire BlurChannels",
+   "description": "BlurChannels: 半径、方向、しきい値を制御できる、サファイア スタイルのエッジ認識ブラー。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "しきい値"
+    }
+   }
+  },
+  "sapphire_blurchroma": {
+   "name": "Sapphire BlurChroma",
+   "description": "BlurChroma: 半径、方向、しきい値を制御できる、サファイア スタイルのエッジ認識ブラー。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "しきい値"
+    }
+   }
+  },
+  "sapphire_blurmocurves": {
+   "name": "Sapphire BlurMoCurves",
+   "description": "BlurMoCurves: 半径、方向、しきい値を制御できる、サファイア スタイルのエッジ認識ブラー。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "しきい値"
+    }
+   }
+  },
+  "sapphire_blurmotion": {
+   "name": "Sapphire BlurMotion",
+   "description": "BlurMotion: 半径、方向、しきい値を制御できる、サファイア スタイルのエッジ認識ブラー。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "しきい値"
+    }
+   }
+  },
+  "sapphire_bokehlights": {
+   "name": "Sapphire BokehLights",
+   "description": "BokehLights: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_brushchalk": {
+   "name": "Sapphire BrushChalk",
+   "description": "BrushChalk: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_brushoil": {
+   "name": "Sapphire BrushOil",
+   "description": "BrushOil: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_cardflip": {
+   "name": "Sapphire CardFlip",
+   "description": "CardFlip: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_cartoonpaint": {
+   "name": "Sapphire CartoonPaint",
+   "description": "CartoonPaint: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_caustics": {
+   "name": "Sapphire Caustics",
+   "description": "Caustics: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_channelswitcher": {
+   "name": "Sapphire ChannelSwitcher",
+   "description": "ChannelSwitcher: 色相、彩度、明るさ、および 5 つの色調スタイルを備えたサファイア スタイルの色調整。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_clampchroma": {
+   "name": "Sapphire ClampChroma",
+   "description": "ClampChroma: 色相、彩度、明るさ、および 5 つの色調スタイルを備えたサファイア スタイルの色調整。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_cloudscolorsmooth": {
+   "name": "Sapphire CloudsColorSmooth",
+   "description": "CloudsColorSmooth: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_cloudsmultcolor": {
+   "name": "Sapphire CloudsMultColor",
+   "description": "CloudsMultColor: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_cloudsperspective": {
+   "name": "Sapphire CloudsPerspective",
+   "description": "CloudsPerspective: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_cloudspsyko": {
+   "name": "Sapphire CloudsPsyko",
+   "description": "CloudsPsyko: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_cloudsvortex": {
+   "name": "Sapphire CloudsVortex",
+   "description": "CloudsVortex: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_colorfuse": {
+   "name": "Sapphire ColorFuse",
+   "description": "ColorFuse: 色相、彩度、明るさ、および 5 つの色調スタイルを備えたサファイア スタイルの色調整。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_convolve": {
+   "name": "Sapphire Convolve",
+   "description": "Convolve: 半径、方向、しきい値を制御できる、サファイア スタイルのエッジ認識ブラー。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "しきい値"
+    }
+   }
+  },
+  "sapphire_convolvecomp": {
+   "name": "Sapphire ConvolveComp",
+   "description": "ConvolveComp: 半径、方向、しきい値を制御できる、サファイア スタイルのエッジ認識ブラー。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "しきい値"
+    }
+   }
+  },
+  "sapphire_crosshatch": {
+   "name": "Sapphire Crosshatch",
+   "description": "Crosshatch: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_cuttodissolve": {
+   "name": "Sapphire CutToDissolve",
+   "description": "CutToDissolve: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_defocusprism": {
+   "name": "Sapphire DefocusPrism",
+   "description": "DefocusPrism: 半径、方向、しきい値を制御できる、サファイア スタイルのエッジ認識ブラー。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "しきい値"
+    }
+   }
+  },
+  "sapphire_diffuse": {
+   "name": "Sapphire Diffuse",
+   "description": "Diffuse: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_digitaldamage": {
+   "name": "Sapphire DigitalDamage",
+   "description": "DigitalDamage: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_dissolve": {
+   "name": "Sapphire Dissolve",
+   "description": "Dissolve: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_dissolveautopaint": {
+   "name": "Sapphire DissolveAutoPaint",
+   "description": "DissolveAutoPaint: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_dissolvebubble": {
+   "name": "Sapphire DissolveBubble",
+   "description": "DissolveBubble: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_dissolvedefocus": {
+   "name": "Sapphire DissolveDefocus",
+   "description": "DissolveDefocus: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_dissolvediffuse": {
+   "name": "Sapphire DissolveDiffuse",
+   "description": "DissolveDiffuse: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_dissolvedigitaldamage": {
+   "name": "Sapphire DissolveDigitalDamage",
+   "description": "DissolveDigitalDamage: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_dissolvedistort": {
+   "name": "Sapphire DissolveDistort",
+   "description": "DissolveDistort: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_dissolveedgerays": {
+   "name": "Sapphire DissolveEdgeRays",
+   "description": "DissolveEdgeRays: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_dissolvefilm": {
+   "name": "Sapphire DissolveFilm",
+   "description": "DissolveFilm: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_dissolveflashbulbs": {
+   "name": "Sapphire DissolveFlashbulbs",
+   "description": "DissolveFlashbulbs: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_dissolveglare": {
+   "name": "Sapphire DissolveGlare",
+   "description": "DissolveGlare: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_dissolveglint": {
+   "name": "Sapphire DissolveGlint",
+   "description": "DissolveGlint: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_dissolveglintrainbow": {
+   "name": "Sapphire DissolveGlintRainbow",
+   "description": "DissolveGlintRainbow: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_dissolveglow": {
+   "name": "Sapphire DissolveGlow",
+   "description": "DissolveGlow: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_dissolvelensflare": {
+   "name": "Sapphire DissolveLensFlare",
+   "description": "DissolveLensFlare: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_dissolvelightleak": {
+   "name": "Sapphire DissolveLightLeak",
+   "description": "DissolveLightLeak: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_dissolveluma": {
+   "name": "Sapphire DissolveLuma",
+   "description": "DissolveLuma: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_dissolvepixelmosh": {
+   "name": "Sapphire DissolvePixelMosh",
+   "description": "DissolvePixelMosh: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_dissolvepixelsort": {
+   "name": "Sapphire DissolvePixelSort",
+   "description": "DissolvePixelSort: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_dissolvepuddle": {
+   "name": "Sapphire DissolvePuddle",
+   "description": "DissolvePuddle: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_dissolverays": {
+   "name": "Sapphire DissolveRays",
+   "description": "DissolveRays: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_dissolvespeckle": {
+   "name": "Sapphire DissolveSpeckle",
+   "description": "DissolveSpeckle: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_dissolvestatic": {
+   "name": "Sapphire DissolveStatic",
+   "description": "DissolveStatic: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_dissolvetiles": {
+   "name": "Sapphire DissolveTiles",
+   "description": "DissolveTiles: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_dissolveultraglow": {
+   "name": "Sapphire DissolveUltraGlow",
+   "description": "DissolveUltraGlow: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_dissolvevortex": {
+   "name": "Sapphire DissolveVortex",
+   "description": "DissolveVortex: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_dissolvewaves": {
+   "name": "Sapphire DissolveWaves",
+   "description": "DissolveWaves: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_dissolvezap": {
+   "name": "Sapphire DissolveZap",
+   "description": "DissolveZap: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_distort": {
+   "name": "Sapphire Distort",
+   "description": "Distort: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_distortblur": {
+   "name": "Sapphire DistortBlur",
+   "description": "DistortBlur: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_distortchroma": {
+   "name": "Sapphire DistortChroma",
+   "description": "DistortChroma: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_distortrgb": {
+   "name": "Sapphire DistortRGB",
+   "description": "DistortRGB: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_dogvision": {
+   "name": "Sapphire DogVision",
+   "description": "DogVision: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_edgeawareblur": {
+   "name": "Sapphire EdgeAwareBlur",
+   "description": "EdgeAwareBlur: 半径、方向、しきい値を制御できる、サファイア スタイルのエッジ認識ブラー。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "しきい値"
+    }
+   }
+  },
+  "sapphire_edgeblur": {
+   "name": "Sapphire EdgeBlur",
+   "description": "EdgeBlur: 半径、方向、しきい値を制御できる、サファイア スタイルのエッジ認識ブラー。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "しきい値"
+    }
+   }
+  },
+  "sapphire_edgedetect": {
+   "name": "Sapphire EdgeDetect",
+   "description": "EdgeDetect: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_edgedetectdouble": {
+   "name": "Sapphire EdgeDetectDouble",
+   "description": "EdgeDetectDouble: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_edgeflash": {
+   "name": "Sapphire EdgeFlash",
+   "description": "EdgeFlash: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_edgesindirection": {
+   "name": "Sapphire EdgesInDirection",
+   "description": "EdgesInDirection: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_effect": {
+   "name": "Sapphire Effect",
+   "description": "Effect: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_embossdistort": {
+   "name": "Sapphire EmbossDistort",
+   "description": "EmbossDistort: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_embossglass": {
+   "name": "Sapphire EmbossGlass",
+   "description": "EmbossGlass: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_embossshiny": {
+   "name": "Sapphire EmbossShiny",
+   "description": "EmbossShiny: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_etching": {
+   "name": "Sapphire Etching",
+   "description": "Etching: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_feedback": {
+   "name": "Sapphire Feedback",
+   "description": "Feedback: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_feedbackbubble": {
+   "name": "Sapphire FeedbackBubble",
+   "description": "FeedbackBubble: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_feedbackdistort": {
+   "name": "Sapphire FeedbackDistort",
+   "description": "FeedbackDistort: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_fieldremove": {
+   "name": "Sapphire FieldRemove",
+   "description": "FieldRemove: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_filmburn": {
+   "name": "Sapphire FilmBurn",
+   "description": "FilmBurn: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_filmburntransition": {
+   "name": "Sapphire FilmBurnTransition",
+   "description": "FilmBurnTransition: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_filmdamage": {
+   "name": "Sapphire FilmDamage",
+   "description": "FilmDamage: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_filmroll": {
+   "name": "Sapphire FilmRoll",
+   "description": "FilmRoll: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_flashbulbs": {
+   "name": "Sapphire Flashbulbs",
+   "description": "Flashbulbs: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_flickermatch": {
+   "name": "Sapphire FlickerMatch",
+   "description": "FlickerMatch: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_flickermatchcolor": {
+   "name": "Sapphire FlickerMatchColor",
+   "description": "FlickerMatchColor: 色相、彩度、明るさ、および 5 つの色調スタイルを備えたサファイア スタイルの色調整。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_flickermatchmatte": {
+   "name": "Sapphire FlickerMatchMatte",
+   "description": "FlickerMatchMatte: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_flickermchmattecolor": {
+   "name": "Sapphire FlickerMchMatteColor",
+   "description": "FlickerMchMatteColor: 色相、彩度、明るさ、および 5 つの色調スタイルを備えたサファイア スタイルの色調整。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_flickerremove": {
+   "name": "Sapphire FlickerRemove",
+   "description": "FlickerRemove: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_flickerremovecolor": {
+   "name": "Sapphire FlickerRemoveColor",
+   "description": "FlickerRemoveColor: 色相、彩度、明るさ、および 5 つの色調スタイルを備えたサファイア スタイルの色調整。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_flickerremovematte": {
+   "name": "Sapphire FlickerRemoveMatte",
+   "description": "FlickerRemoveMatte: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_flickerrmmattecolor": {
+   "name": "Sapphire FlickerRmMatteColor",
+   "description": "FlickerRmMatteColor: 色相、彩度、明るさ、および 5 つの色調スタイルを備えたサファイア スタイルの色調整。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_fluttercut": {
+   "name": "Sapphire FlutterCut",
+   "description": "FlutterCut: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_flyseyecircles": {
+   "name": "Sapphire FlysEyeCircles",
+   "description": "FlysEyeCircles: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_flyseyehex": {
+   "name": "Sapphire FlysEyeHex",
+   "description": "FlysEyeHex: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_flyseyerect": {
+   "name": "Sapphire FlysEyeRect",
+   "description": "FlysEyeRect: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_freelens": {
+   "name": "Sapphire FreeLens",
+   "description": "FreeLens: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_freezeframe": {
+   "name": "Sapphire FreezeFrame",
+   "description": "FreezeFrame: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_getframe": {
+   "name": "Sapphire GetFrame",
+   "description": "GetFrame: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_glare": {
+   "name": "Sapphire Glare",
+   "description": "Glare: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_glintrainbow": {
+   "name": "Sapphire GlintRainbow",
+   "description": "GlintRainbow: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_glowaura": {
+   "name": "Sapphire GlowAura",
+   "description": "GlowAura: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_glowdarks": {
+   "name": "Sapphire GlowDarks",
+   "description": "GlowDarks: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_glowdist": {
+   "name": "Sapphire GlowDist",
+   "description": "GlowDist: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_glownoise": {
+   "name": "Sapphire GlowNoise",
+   "description": "GlowNoise: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_gloworthicon": {
+   "name": "Sapphire GlowOrthicon",
+   "description": "GlowOrthicon: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_glowrainbow": {
+   "name": "Sapphire GlowRainbow",
+   "description": "GlowRainbow: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_glowrings": {
+   "name": "Sapphire GlowRings",
+   "description": "GlowRings: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_gradient": {
+   "name": "Sapphire Gradient",
+   "description": "Gradient: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_gradientmulti": {
+   "name": "Sapphire GradientMulti",
+   "description": "GradientMulti: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_gradientradial": {
+   "name": "Sapphire GradientRadial",
+   "description": "GradientRadial: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_grain": {
+   "name": "Sapphire Grain",
+   "description": "Grain: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_grainremove": {
+   "name": "Sapphire GrainRemove",
+   "description": "GrainRemove: 半径、方向、しきい値を制御できる、サファイア スタイルのエッジ認識ブラー。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "しきい値"
+    }
+   }
+  },
+  "sapphire_grainstatic": {
+   "name": "Sapphire GrainStatic",
+   "description": "GrainStatic: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_grunge": {
+   "name": "Sapphire Grunge",
+   "description": "Grunge: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_halation": {
+   "name": "Sapphire Halation",
+   "description": "Halation: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_halftone": {
+   "name": "Sapphire HalfTone",
+   "description": "HalfTone: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_halftonecolor": {
+   "name": "Sapphire HalfToneColor",
+   "description": "HalfToneColor: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_halftonerings": {
+   "name": "Sapphire HalfToneRings",
+   "description": "HalfToneRings: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_hotspots": {
+   "name": "Sapphire Hotspots",
+   "description": "Hotspots: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_hyperpull": {
+   "name": "Sapphire HyperPull",
+   "description": "HyperPull: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_hyperpush": {
+   "name": "Sapphire HyperPush",
+   "description": "HyperPush: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_jitterframes": {
+   "name": "Sapphire JitterFrames",
+   "description": "JitterFrames: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_jpegdamage": {
+   "name": "Sapphire JpegDamage",
+   "description": "JpegDamage: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_kaleidodiamonds": {
+   "name": "Sapphire KaleidoDiamonds",
+   "description": "KaleidoDiamonds: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_kaleidooct": {
+   "name": "Sapphire KaleidoOct",
+   "description": "KaleidoOct: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_kaleidopolar": {
+   "name": "Sapphire KaleidoPolar",
+   "description": "KaleidoPolar: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_kaleidoradial": {
+   "name": "Sapphire KaleidoRadial",
+   "description": "KaleidoRadial: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_kaleidosquares": {
+   "name": "Sapphire KaleidoSquares",
+   "description": "KaleidoSquares: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_kaleidotriangles": {
+   "name": "Sapphire KaleidoTriangles",
+   "description": "KaleidoTriangles: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_laserbeam": {
+   "name": "Sapphire LaserBeam",
+   "description": "LaserBeam: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_layer": {
+   "name": "Sapphire Layer",
+   "description": "Layer: 色相、彩度、明るさ、および 5 つの色調スタイルを備えたサファイア スタイルの色調整。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_lensflare": {
+   "name": "Sapphire LensFlare",
+   "description": "LensFlare: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_lensflareautotrack": {
+   "name": "Sapphire LensFlareAutoTrack",
+   "description": "LensFlareAutoTrack: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_light3d": {
+   "name": "Sapphire Light3D",
+   "description": "Light3D: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_lightleak": {
+   "name": "Sapphire LightLeak",
+   "description": "LightLeak: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_luna": {
+   "name": "Sapphire Luna",
+   "description": "Luna: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_mathops": {
+   "name": "Sapphire MathOps",
+   "description": "MathOps: 色相、彩度、明るさ、および 5 つの色調スタイルを備えたサファイア スタイルの色調整。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_matteops": {
+   "name": "Sapphire MatteOps",
+   "description": "MatteOps: 色相、彩度、明るさ、および 5 つの色調スタイルを備えたサファイア スタイルの色調整。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_matteopscomp": {
+   "name": "Sapphire MatteOpsComp",
+   "description": "MatteOpsComp: 色相、彩度、明るさ、および 5 つの色調スタイルを備えたサファイア スタイルの色調整。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_median": {
+   "name": "Sapphire Median",
+   "description": "Median: 半径、方向、しきい値を制御できる、サファイア スタイルのエッジ認識ブラー。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "しきい値"
+    }
+   }
+  },
+  "sapphire_mochawhip": {
+   "name": "Sapphire MochaWhip",
+   "description": "MochaWhip: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_monochrome": {
+   "name": "Sapphire Monochrome",
+   "description": "Monochrome: 色相、彩度、明るさ、および 5 つの色調スタイルを備えたサファイア スタイルの色調整。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_mosaic": {
+   "name": "Sapphire Mosaic",
+   "description": "Mosaic: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_motiondetect": {
+   "name": "Sapphire MotionDetect",
+   "description": "MotionDetect: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_multitone": {
+   "name": "Sapphire MultiTone",
+   "description": "MultiTone: 色相、彩度、明るさ、および 5 つの色調スタイルを備えたサファイア スタイルの色調整。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_muzzleflash": {
+   "name": "Sapphire MuzzleFlash",
+   "description": "MuzzleFlash: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_nearestcolor": {
+   "name": "Sapphire NearestColor",
+   "description": "NearestColor: 色相、彩度、明るさ、および 5 つの色調スタイルを備えたサファイア スタイルの色調整。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_nightsky": {
+   "name": "Sapphire NightSky",
+   "description": "NightSky: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_ociotransform": {
+   "name": "Sapphire OCIOTransform",
+   "description": "OCIOTransform: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_parallaxstrips": {
+   "name": "Sapphire ParallaxStrips",
+   "description": "ParallaxStrips: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_parallaxstripstransition": {
+   "name": "Sapphire ParallaxStripsTransition",
+   "description": "ParallaxStripsTransition: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_pixelmosh": {
+   "name": "Sapphire PixelMosh",
+   "description": "PixelMosh: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_pixelsort": {
+   "name": "Sapphire PixelSort",
+   "description": "PixelSort: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_posterize": {
+   "name": "Sapphire Posterize",
+   "description": "Posterize: 色相、彩度、明るさ、および 5 つの色調スタイルを備えたサファイア スタイルの色調整。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_prismlens": {
+   "name": "Sapphire PrismLens",
+   "description": "PrismLens: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_pseudocolor": {
+   "name": "Sapphire PseudoColor",
+   "description": "PseudoColor: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_psykoblobs": {
+   "name": "Sapphire PsykoBlobs",
+   "description": "PsykoBlobs: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_psykostripes": {
+   "name": "Sapphire PsykoStripes",
+   "description": "PsykoStripes: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_quadtone": {
+   "name": "Sapphire QuadTone",
+   "description": "QuadTone: 色相、彩度、明るさ、および 5 つの色調スタイルを備えたサファイア スタイルの色調整。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_rackdfcomp": {
+   "name": "Sapphire RackDfComp",
+   "description": "RackDfComp: 半径、方向、しきい値を制御できる、サファイア スタイルのエッジ認識ブラー。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "しきい値"
+    }
+   }
+  },
+  "sapphire_randomedits": {
+   "name": "Sapphire RandomEdits",
+   "description": "RandomEdits: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_repairframes": {
+   "name": "Sapphire RepairFrames",
+   "description": "RepairFrames: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_retime": {
+   "name": "Sapphire Retime",
+   "description": "Retime: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_reverseclip": {
+   "name": "Sapphire ReverseClip",
+   "description": "ReverseClip: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_reverseedits": {
+   "name": "Sapphire ReverseEdits",
+   "description": "ReverseEdits: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_romantile": {
+   "name": "Sapphire RomanTile",
+   "description": "RomanTile: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_scanlinesmono": {
+   "name": "Sapphire ScanLinesMono",
+   "description": "ScanLinesMono: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_shake": {
+   "name": "Sapphire Shake",
+   "description": "Shake: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_shape": {
+   "name": "Sapphire Shape",
+   "description": "Shape: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_showbadcolors": {
+   "name": "Sapphire ShowBadColors",
+   "description": "ShowBadColors: 色相、彩度、明るさ、および 5 つの色調スタイルを備えたサファイア スタイルの色調整。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_sketch": {
+   "name": "Sapphire Sketch",
+   "description": "Sketch: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_softfocus": {
+   "name": "Sapphire SoftFocus",
+   "description": "SoftFocus: 半径、方向、しきい値を制御できる、サファイア スタイルのエッジ認識ブラー。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "しきい値"
+    }
+   }
+  },
+  "sapphire_solarize": {
+   "name": "Sapphire Solarize",
+   "description": "Solarize: 色相、彩度、明るさ、および 5 つの色調スタイルを備えたサファイア スタイルの色調整。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_sparkles": {
+   "name": "Sapphire Sparkles",
+   "description": "Sparkles: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_sparklescolor": {
+   "name": "Sapphire SparklesColor",
+   "description": "SparklesColor: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_streaks": {
+   "name": "Sapphire Streaks",
+   "description": "Streaks: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_stretchframeedges": {
+   "name": "Sapphire StretchFrameEdges",
+   "description": "StretchFrameEdges: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_stripslide": {
+   "name": "Sapphire StripSlide",
+   "description": "StripSlide: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_stripslidetransition": {
+   "name": "Sapphire StripSlideTransition",
+   "description": "StripSlideTransition: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_swish3d": {
+   "name": "Sapphire Swish3D",
+   "description": "Swish3D: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_swishpan": {
+   "name": "Sapphire SwishPan",
+   "description": "SwishPan: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_texturecells": {
+   "name": "Sapphire TextureCells",
+   "description": "TextureCells: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_texturechromaspiral": {
+   "name": "Sapphire TextureChromaSpiral",
+   "description": "TextureChromaSpiral: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_textureflux": {
+   "name": "Sapphire TextureFlux",
+   "description": "TextureFlux: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_texturefolded": {
+   "name": "Sapphire TextureFolded",
+   "description": "TextureFolded: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_textureloops": {
+   "name": "Sapphire TextureLoops",
+   "description": "TextureLoops: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_texturemicro": {
+   "name": "Sapphire TextureMicro",
+   "description": "TextureMicro: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_texturemoire": {
+   "name": "Sapphire TextureMoire",
+   "description": "TextureMoire: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_textureneurons": {
+   "name": "Sapphire TextureNeurons",
+   "description": "TextureNeurons: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_texturenoiseemboss": {
+   "name": "Sapphire TextureNoiseEmboss",
+   "description": "TextureNoiseEmboss: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_texturenoisepaint": {
+   "name": "Sapphire TextureNoisePaint",
+   "description": "TextureNoisePaint: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_textureplasma": {
+   "name": "Sapphire TexturePlasma",
+   "description": "TexturePlasma: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_textureridges": {
+   "name": "Sapphire TextureRidges",
+   "description": "TextureRidges: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_texturespots": {
+   "name": "Sapphire TextureSpots",
+   "description": "TextureSpots: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_texturetiles": {
+   "name": "Sapphire TextureTiles",
+   "description": "TextureTiles: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_textureweave": {
+   "name": "Sapphire TextureWeave",
+   "description": "TextureWeave: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_threshold": {
+   "name": "Sapphire Threshold",
+   "description": "Threshold: 色相、彩度、明るさ、および 5 つの色調スタイルを備えたサファイア スタイルの色調整。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_tilescramble": {
+   "name": "Sapphire TileScramble",
+   "description": "TileScramble: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_timeaverage": {
+   "name": "Sapphire TimeAverage",
+   "description": "TimeAverage: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_timedisplace": {
+   "name": "Sapphire TimeDisplace",
+   "description": "TimeDisplace: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_timeslice": {
+   "name": "Sapphire TimeSlice",
+   "description": "TimeSlice: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_timewarprgb": {
+   "name": "Sapphire TimeWarpRGB",
+   "description": "TimeWarpRGB: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_tint": {
+   "name": "Sapphire Tint",
+   "description": "Tint: 色相、彩度、明るさ、および 5 つの色調スタイルを備えたサファイア スタイルの色調整。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_trails": {
+   "name": "Sapphire Trails",
+   "description": "Trails: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_trailsdiffuse": {
+   "name": "Sapphire TrailsDiffuse",
+   "description": "TrailsDiffuse: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_transition": {
+   "name": "Sapphire Transition",
+   "description": "Transition: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_tvchannelchange": {
+   "name": "Sapphire TVChannelChange",
+   "description": "TVChannelChange: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_tvdamage": {
+   "name": "Sapphire TVDamage",
+   "description": "TVDamage: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_ultraglow": {
+   "name": "Sapphire UltraGlow",
+   "description": "UltraGlow: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sapphire_ultragrain": {
+   "name": "Sapphire UltraGrain",
+   "description": "UltraGrain: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_ultrazap": {
+   "name": "Sapphire UltraZap",
+   "description": "UltraZap: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_vhsdamage": {
+   "name": "Sapphire VHSDamage",
+   "description": "VHSDamage: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_vintagecolor2strip": {
+   "name": "Sapphire VintageColor2Strip",
+   "description": "VintageColor2Strip: 色相、彩度、明るさ、および 5 つの色調スタイルを備えたサファイア スタイルの色調整。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_vintagecolor3strip": {
+   "name": "Sapphire VintageColor3Strip",
+   "description": "VintageColor3Strip: 色相、彩度、明るさ、および 5 つの色調スタイルを備えたサファイア スタイルの色調整。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_warpbubble": {
+   "name": "Sapphire WarpBubble",
+   "description": "WarpBubble: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_warpbubble2": {
+   "name": "Sapphire WarpBubble2",
+   "description": "WarpBubble2: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_warpcornerpin": {
+   "name": "Sapphire WarpCornerPin",
+   "description": "WarpCornerPin: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_warpdrops": {
+   "name": "Sapphire WarpDrops",
+   "description": "WarpDrops: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_warpfisheye": {
+   "name": "Sapphire WarpFishEye",
+   "description": "WarpFishEye: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_warpmagnify": {
+   "name": "Sapphire WarpMagnify",
+   "description": "WarpMagnify: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_warpperspective": {
+   "name": "Sapphire WarpPerspective",
+   "description": "WarpPerspective: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_warppuddle": {
+   "name": "Sapphire WarpPuddle",
+   "description": "WarpPuddle: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_warppuff": {
+   "name": "Sapphire WarpPuff",
+   "description": "WarpPuff: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_warprepeat": {
+   "name": "Sapphire WarpRepeat",
+   "description": "WarpRepeat: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_warptransform": {
+   "name": "Sapphire WarpTransform",
+   "description": "WarpTransform: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_warpwaves": {
+   "name": "Sapphire WarpWaves",
+   "description": "WarpWaves: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_warpwaves2": {
+   "name": "Sapphire WarpWaves2",
+   "description": "WarpWaves2: さざ波、渦巻き、波、放射状のスタイルを備えた、中心点の周りのサファイア スタイルのワープ。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "frequency": {
+     "label": "頻度"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_whiplash": {
+   "name": "Sapphire WhipLash",
+   "description": "WhipLash: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_wipeblobs": {
+   "name": "Sapphire WipeBlobs",
+   "description": "WipeBlobs: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_wipebubble": {
+   "name": "Sapphire WipeBubble",
+   "description": "WipeBubble: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_wipecells": {
+   "name": "Sapphire WipeCells",
+   "description": "WipeCells: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_wipechecker": {
+   "name": "Sapphire WipeChecker",
+   "description": "WipeChecker: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_wipecircle": {
+   "name": "Sapphire WipeCircle",
+   "description": "WipeCircle: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_wipeclock": {
+   "name": "Sapphire WipeClock",
+   "description": "WipeClock: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_wipeclouds": {
+   "name": "Sapphire WipeClouds",
+   "description": "WipeClouds: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_wipediffuse": {
+   "name": "Sapphire WipeDiffuse",
+   "description": "WipeDiffuse: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_wipedots": {
+   "name": "Sapphire WipeDots",
+   "description": "WipeDots: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_wipedoublewedge": {
+   "name": "Sapphire WipeDoubleWedge",
+   "description": "WipeDoubleWedge: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_wipeflux": {
+   "name": "Sapphire WipeFlux",
+   "description": "WipeFlux: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_wipefourwedges": {
+   "name": "Sapphire WipeFourWedges",
+   "description": "WipeFourWedges: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_wipeline": {
+   "name": "Sapphire WipeLine",
+   "description": "WipeLine: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_wipemoire": {
+   "name": "Sapphire WipeMoire",
+   "description": "WipeMoire: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_wipepixelate": {
+   "name": "Sapphire WipePixelate",
+   "description": "WipePixelate: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_wipeplasma": {
+   "name": "Sapphire WipePlasma",
+   "description": "WipePlasma: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_wipepointalize": {
+   "name": "Sapphire WipePointalize",
+   "description": "WipePointalize: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_wiperectangle": {
+   "name": "Sapphire WipeRectangle",
+   "description": "WipeRectangle: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_wiperings": {
+   "name": "Sapphire WipeRings",
+   "description": "WipeRings: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_wipestar": {
+   "name": "Sapphire WipeStar",
+   "description": "WipeStar: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_wipestripes": {
+   "name": "Sapphire WipeStripes",
+   "description": "WipeStripes: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_wipetiles": {
+   "name": "Sapphire WipeTiles",
+   "description": "WipeTiles: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_wipeweave": {
+   "name": "Sapphire WipeWeave",
+   "description": "WipeWeave: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_wipewedge": {
+   "name": "Sapphire WipeWedge",
+   "description": "WipeWedge: 下のレイヤーに対するサファイア スタイルのトランジション。5 つのワイプ、ラジアル、ノイズ パターンがあります。",
+   "params": {
+    "progress": {
+     "label": "進行度"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "color": {
+     "label": "色"
+    }
+   }
+  },
+  "sapphire_zapfrom": {
+   "name": "Sapphire ZapFrom",
+   "description": "ZapFrom: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_zapto": {
+   "name": "Sapphire ZapTo",
+   "description": "ZapTo: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_zcomp": {
+   "name": "Sapphire ZComp",
+   "description": "ZComp: グレイン、スクラッチ、スキャン ライン、ブロック、ダスト スタイルを備えたサファイア スタイルのダメージ パス。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "color": {
+     "label": "色"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_zconvolve": {
+   "name": "Sapphire ZConvolve",
+   "description": "ZConvolve: 半径、方向、しきい値を制御できる、サファイア スタイルのエッジ認識ブラー。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "しきい値"
+    }
+   }
+  },
+  "sapphire_zdefocus": {
+   "name": "Sapphire ZDefocus",
+   "description": "ZDefocus: 半径、方向、しきい値を制御できる、サファイア スタイルのエッジ認識ブラー。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "threshold": {
+     "label": "しきい値"
+    }
+   }
+  },
+  "sapphire_zebrafy": {
+   "name": "Sapphire Zebrafy",
+   "description": "Zebrafy: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_zebrafycolor": {
+   "name": "Sapphire ZebrafyColor",
+   "description": "ZebrafyColor: 色相、彩度、明るさ、および 5 つの色調スタイルを備えたサファイア スタイルの色調整。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "hue": {
+     "label": "色相"
+    },
+    "saturation": {
+     "label": "彩度"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_zfogexponential": {
+   "name": "Sapphire ZFogExponential",
+   "description": "ZFogExponential: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_zfoglinear": {
+   "name": "Sapphire ZFogLinear",
+   "description": "ZFogLinear: スケール、スピード、カバレッジ、6 つのノイズとパターン スタイルを備えた Sapphire スタイルのプロシージャル テクスチャ。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "speed": {
+     "label": "速度"
+    },
+    "coverage": {
+     "label": "範囲"
+    },
+    "color1": {
+     "label": "色1"
+    },
+    "color2": {
+     "label": "色2"
+    },
+    "style": {
+     "label": "スタイル"
+    }
+   }
+  },
+  "sapphire_zglow": {
+   "name": "Sapphire ZGlow",
+   "description": "ZGlow: しきい値、半径、色、およびいくつかのリング、ノイズ、レインボー スタイルを備えたサファイア スタイルのライト パス。",
+   "params": {
+    "color": {
+     "label": "色"
+    },
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "style": {
+     "label": "スタイル"
+    },
+    "amount": {
+     "label": "量"
     }
    }
   }

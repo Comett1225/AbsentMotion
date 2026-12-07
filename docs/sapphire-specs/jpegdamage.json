@@ -1,0 +1,271 @@
+{
+  "name": "JpegDamage",
+  "url": "https://borisfx.com/documentation/sapphire/ae/jpegdamage/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "button",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Blurs the Mocha Mask by this amount before using; softens mask edges or quantization artifacts and smooths time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "description": "Controls the strength of the Mocha mask."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Inverts the black and white of the Mocha Mask before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "Scales the Mocha Mask; 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "description": "Fast adjusts quickly in the default mode; High looks better for mask shape."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "checkbox",
+      "default": false,
+      "description": "Ignores the Mocha Mask and applies the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "checkbox",
+      "default": false,
+      "description": "Bypasses the effect and shows the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied."
+    },
+    {
+      "name": "Quality",
+      "type": "float",
+      "default": 0.1,
+      "range": "0.01 to 1",
+      "description": "Determines the amount of normal Jpeg artifacts. Use lower values for more compression."
+    },
+    {
+      "name": "Res Factor",
+      "type": "integer",
+      "default": 1,
+      "range": "1 or greater",
+      "description": "Downres the result by the inverse of this amount: 1 is full resolution, 2 is 1/2, 3 is 1/3, etc. Larger values make the pixel shapes larger. Only noticeable when its value exceeds the current viewing downres factor."
+    },
+    {
+      "name": "Res Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0.01 or greater",
+      "description": "Downres the result by the inverse of this amount in the horizontal direction. Jpeg block shapes become rectangular if this is not 1."
+    },
+    {
+      "name": "All Freq Scale",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the frequencies for all Jpeg coefficients. Values other than 1 cause abnormal, unusual-looking blocky results."
+    },
+    {
+      "name": "X Freq Scale",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the horizontal Jpeg frequencies. Values other than 1 cause abnormal results."
+    },
+    {
+      "name": "Y Freq Scale",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the vertical Jpeg frequencies."
+    },
+    {
+      "name": "Low Freq Scale",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the softer low frequencies."
+    },
+    {
+      "name": "Mid Freq Scale",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the middle range frequencies."
+    },
+    {
+      "name": "High Freq Scale",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the sharper high frequencies. A high Quality setting may be needed to see the high frequencies at all."
+    },
+    {
+      "name": "Affect Luma",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "How much the Freq Scale parameters affect the luminance channel; 0 causes no luminance change, values above 1 exaggerate it."
+    },
+    {
+      "name": "Affect Chroma",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater",
+      "description": "How much the Freq Scale parameters affect the chroma channels; 0 causes no chroma change, values above 1 exaggerate it."
+    },
+    {
+      "name": "Error Rate",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "If positive, random decompression errors are introduced. The value is the average number of errors in blocks that receive errors; larger values give a more even grainy look."
+    },
+    {
+      "name": "Err Block Density",
+      "type": "float",
+      "default": 0.75,
+      "range": "0 to 1",
+      "description": "The percentage of Jpeg blocks with errors; 0.5 puts errors in half the blocks and 1.0 in all blocks."
+    },
+    {
+      "name": "Error Amp",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "The amplitude of the decompression errors; larger values give more visually obvious errors. No effect unless Error Rate is positive."
+    },
+    {
+      "name": "Error Coherence",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "How much blocks with errors are grouped together: zero distributes errors evenly, higher values cluster them into larger groups. No effect unless Error Rate is positive and Err Block Density is less than 1."
+    },
+    {
+      "name": "Jitter Frames",
+      "type": "integer",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "0 keeps the random errors the same every frame; 1 uses different errors each frame; 2 uses new errors every other frame, and so on. No effect unless Error Rate is positive."
+    },
+    {
+      "name": "Rand Seed",
+      "type": "float",
+      "default": 0.123,
+      "range": "0 or greater",
+      "description": "Initializes the random number generator; different seeds give different error patterns and the same value gives a repeatable result. No effect unless Error Rate is positive."
+    },
+    {
+      "name": "Scale Lights",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "description": "Scales the brightness of the result by this amount."
+    },
+    {
+      "name": "Offset Darks",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Adds this gray value to the darker regions of the source; may be negative to increase contrast."
+    },
+    {
+      "name": "Saturation",
+      "type": "float",
+      "default": 1,
+      "range": "any",
+      "description": "Scales the color saturation; increase for more intense colors, set to 0 for monochrome."
+    },
+    {
+      "name": "Flip Noise Vertically",
+      "type": "checkbox",
+      "default": false,
+      "description": "Flips noise vertically if needed to achieve a consistent look."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater",
+      "description": "Blurs the Matte input by this amount before using; provides a smoother transition between matted and unmatted areas. No effect unless the Matte input is provided."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": false,
+      "description": "Inverts the Matte input so the effect is applied to black instead of white areas. No effect unless the Matte input is provided."
+    }
+  ],
+  "algorithm": "Simulates JPEG compression and transmission damage by DCT-compressing the Source into 8x8 Jpeg blocks at the given Quality (lower means heavier quantization), optionally downresolving by Res Factor and Res Rel X so the blocks become larger and rectangular, then scaling the DCT coefficient bands (All/X/Y and Low/Mid/High Freq Scale) with Affect Luma and Affect Chroma controlling how strongly luma and chroma are modified. Random decompression errors are added on top when Error Rate is positive: Err Block Density chooses how many blocks are corrupted, Error Amp sets their magnitude, Error Coherence clusters the corrupted blocks, and Jitter Frames/Rand Seed control how the error pattern changes over time and repeats. Final Scale Lights, Offset Darks and Saturation grade the result, Flip Noise Vertically orients the noise, and the output is mixed with the Source through the Mask/Mocha mask."
+}

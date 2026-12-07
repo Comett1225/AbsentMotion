@@ -1,0 +1,1168 @@
+{
+  "name": "FilmBurnTransition",
+  "url": "https://borisfx.com/documentation/sapphire/ae/filmburntransition/",
+  "params": [
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": [
+        "Dissolve Off to Bg",
+        "Dissolve On from Bg"
+      ]
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": [
+        "No",
+        "Yes"
+      ]
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Slow In",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Slow Out",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Dissolve Speed",
+      "type": "float",
+      "default": 50,
+      "range": "1 or greater"
+    },
+    {
+      "name": "Flash1",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Flash2",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Flash3",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Leader",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Writing",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Edges",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Scratches",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Hairs And Stains",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Dust",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Grain",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Size1",
+      "type": "float",
+      "default": 1.4,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Stretch1",
+      "type": "float",
+      "default": 2.23,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Rotation1",
+      "type": "float",
+      "default": -59,
+      "range": "-180 or greater"
+    },
+    {
+      "name": "Brightness1",
+      "type": "float",
+      "default": 0.4,
+      "range": "any"
+    },
+    {
+      "name": "Center1",
+      "type": "point",
+      "default": [
+        -0.371,
+        -2.97
+      ],
+      "range": "any"
+    },
+    {
+      "name": "Outer Color1",
+      "type": "color",
+      "default": [
+        1,
+        0.259,
+        0
+      ]
+    },
+    {
+      "name": "Inner Color1",
+      "type": "color",
+      "default": [
+        0.741,
+        0.298,
+        0.349
+      ]
+    },
+    {
+      "name": "Midpoint1",
+      "type": "float",
+      "default": 0.4,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Softness1",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Shape1",
+      "type": "popup",
+      "default": "Circle",
+      "modes": [
+        "Circle",
+        "Polygon"
+      ]
+    },
+    {
+      "name": "Num Sides1",
+      "type": "integer",
+      "default": 6,
+      "range": "3 to 16"
+    },
+    {
+      "name": "Noise Amp1",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Noise Freq1",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Noise Freq Rel Y1",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Flicker Amp1",
+      "type": "float",
+      "default": 2.9,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Flicker Freq1",
+      "type": "float",
+      "default": 5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Motion Style1",
+      "type": "popup",
+      "default": "Linear",
+      "modes": [
+        "Linear",
+        "Wave"
+      ]
+    },
+    {
+      "name": "Motion Amount1",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Motion Angle1",
+      "type": "float",
+      "default": 90,
+      "range": "0 to 360"
+    },
+    {
+      "name": "Motion Freq1",
+      "type": "float",
+      "default": 2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Motion Delay1",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Size2",
+      "type": "float",
+      "default": 2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Stretch2",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Rotation2",
+      "type": "float",
+      "default": 0,
+      "range": "-180 or greater"
+    },
+    {
+      "name": "Brightness2",
+      "type": "float",
+      "default": 1,
+      "range": "any"
+    },
+    {
+      "name": "Center2",
+      "type": "point",
+      "default": [
+        3.03,
+        -1.1
+      ],
+      "range": "any"
+    },
+    {
+      "name": "Outer Color2",
+      "type": "color",
+      "default": [
+        0.271,
+        0.271,
+        0.431
+      ]
+    },
+    {
+      "name": "Inner Color2",
+      "type": "color",
+      "default": [
+        0.922,
+        0.0275,
+        0.902
+      ]
+    },
+    {
+      "name": "Midpoint2",
+      "type": "float",
+      "default": 0.8,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Softness2",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Shape2",
+      "type": "popup",
+      "default": "Circle",
+      "modes": [
+        "Circle",
+        "Polygon"
+      ]
+    },
+    {
+      "name": "Num Sides2",
+      "type": "integer",
+      "default": 5,
+      "range": "3 to 16"
+    },
+    {
+      "name": "Noise Amp2",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Noise Freq2",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Noise Freq Rel Y2",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Flicker Amp2",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Flicker Freq2",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Motion Style2",
+      "type": "popup",
+      "default": "Linear",
+      "modes": [
+        "Linear",
+        "Wave"
+      ]
+    },
+    {
+      "name": "Motion Amount2",
+      "type": "float",
+      "default": 1.7,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Motion Angle2",
+      "type": "float",
+      "default": 145,
+      "range": "0 to 360"
+    },
+    {
+      "name": "Motion Freq2",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Motion Delay2",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Size3",
+      "type": "float",
+      "default": 1.4,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Stretch3",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Rotation3",
+      "type": "float",
+      "default": 0,
+      "range": "-180 or greater"
+    },
+    {
+      "name": "Brightness3",
+      "type": "float",
+      "default": 0.9,
+      "range": "any"
+    },
+    {
+      "name": "Center3",
+      "type": "point",
+      "default": [
+        0,
+        -3.53
+      ],
+      "range": "any"
+    },
+    {
+      "name": "Outer Color3",
+      "type": "color",
+      "default": [
+        0.969,
+        0.969,
+        0.969
+      ]
+    },
+    {
+      "name": "Inner Color3",
+      "type": "color",
+      "default": [
+        0.992,
+        0.208,
+        1
+      ]
+    },
+    {
+      "name": "Midpoint3",
+      "type": "float",
+      "default": 0.9,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Softness3",
+      "type": "float",
+      "default": 0.7,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Shape3",
+      "type": "popup",
+      "default": "Polygon",
+      "modes": [
+        "Circle",
+        "Polygon"
+      ]
+    },
+    {
+      "name": "Num Sides3",
+      "type": "integer",
+      "default": 4,
+      "range": "3 to 16"
+    },
+    {
+      "name": "Noise Amp3",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Noise Freq3",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Noise Freq Rel Y3",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Flicker Amp3",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Flicker Freq3",
+      "type": "float",
+      "default": 5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Motion Style3",
+      "type": "popup",
+      "default": "Linear",
+      "modes": [
+        "Linear",
+        "Wave"
+      ]
+    },
+    {
+      "name": "Motion Amount3",
+      "type": "float",
+      "default": 2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Motion Angle3",
+      "type": "float",
+      "default": 90,
+      "range": "0 to 360"
+    },
+    {
+      "name": "Motion Freq3",
+      "type": "float",
+      "default": 2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Motion Delay3",
+      "type": "float",
+      "default": 0.4,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Flashes Combine",
+      "type": "popup",
+      "default": "Add",
+      "modes": [
+        "Normal",
+        "Add",
+        "Screen",
+        "Mult",
+        "Overlay"
+      ]
+    },
+    {
+      "name": "Leader Style",
+      "type": "popup",
+      "default": "Sync Mark",
+      "modes": [
+        "Countdown",
+        "Text",
+        "Sync Mark"
+      ]
+    },
+    {
+      "name": "Leader Amount",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Leader Persistence",
+      "type": "integer",
+      "default": 4,
+      "range": "1 or greater"
+    },
+    {
+      "name": "Leader Opacity",
+      "type": "float",
+      "default": 0.4,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Leader Center",
+      "type": "point",
+      "default": [
+        0,
+        0
+      ],
+      "range": "any"
+    },
+    {
+      "name": "Leader Size",
+      "type": "float",
+      "default": 1.4,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vary Leader Size",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Vary Leader Pos",
+      "type": "point",
+      "default": [
+        0,
+        0
+      ],
+      "range": "any"
+    },
+    {
+      "name": "Leader Color",
+      "type": "color",
+      "default": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Leader Glow Brightness",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Leader Combine",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "Normal",
+        "Add",
+        "Screen",
+        "Mult",
+        "Overlay",
+        "Stencil Luma"
+      ]
+    },
+    {
+      "name": "Leader Seed",
+      "type": "float",
+      "default": 0.125,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Writing Style",
+      "type": "popup",
+      "default": "Wax Pencil",
+      "modes": [
+        "Horizontal Text",
+        "Vertical Text",
+        "Wax Pencil"
+      ]
+    },
+    {
+      "name": "Writing Amount",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Writing Persistence",
+      "type": "integer",
+      "default": 7,
+      "range": "1 or greater"
+    },
+    {
+      "name": "Writing Opacity",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Writing Center",
+      "type": "point",
+      "default": [
+        0.741,
+        -0.409
+      ],
+      "range": "any"
+    },
+    {
+      "name": "Writing Size",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vary Writing Size",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Vary Writing Pos",
+      "type": "point",
+      "default": [
+        0,
+        0.7
+      ],
+      "range": "any"
+    },
+    {
+      "name": "Writing Color",
+      "type": "color",
+      "default": [
+        0.204,
+        0.204,
+        0.204
+      ]
+    },
+    {
+      "name": "Writing Glow Brightness",
+      "type": "float",
+      "default": 1.2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Writing Combine",
+      "type": "popup",
+      "default": "Overlay",
+      "modes": [
+        "Normal",
+        "Add",
+        "Screen",
+        "Mult",
+        "Overlay",
+        "Stencil Luma"
+      ]
+    },
+    {
+      "name": "Writing Seed",
+      "type": "float",
+      "default": 0.125,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Edges Style",
+      "type": "popup",
+      "default": "Sprockets Vertical B",
+      "modes": [
+        "Sprockets Vertical A",
+        "Sprockets Vertical B",
+        "Single Vertical Sprocket"
+      ]
+    },
+    {
+      "name": "Edges Center",
+      "type": "point",
+      "default": [
+        0,
+        0
+      ],
+      "range": "any"
+    },
+    {
+      "name": "Edges Size",
+      "type": "float",
+      "default": 1.13,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vary Edges Pos",
+      "type": "point",
+      "default": [
+        0,
+        0.02
+      ],
+      "range": "any"
+    },
+    {
+      "name": "Edges Outline Color",
+      "type": "color",
+      "default": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Edges Center Color",
+      "type": "color",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Edges Glow Brightness",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Edges Outline Combine",
+      "type": "popup",
+      "default": "Add",
+      "modes": [
+        "Normal",
+        "Add",
+        "Screen",
+        "Mult",
+        "Overlay",
+        "Stencil Luma"
+      ]
+    },
+    {
+      "name": "Edges Center Combine",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "Normal",
+        "Add",
+        "Screen",
+        "Mult",
+        "Overlay",
+        "Stencil Luma"
+      ]
+    },
+    {
+      "name": "Scratches1 Amount",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Scratches2 Amount",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Scratches1 Length",
+      "type": "float",
+      "default": 3,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Scratches2 Length",
+      "type": "float",
+      "default": 9,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Scratches Width",
+      "type": "float",
+      "default": 0.03,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vary Scratches Width",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Scratches Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Scratches Roughness",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Scratches Rough Freq",
+      "type": "float",
+      "default": 150,
+      "range": "0.01 or greater"
+    },
+    {
+      "name": "Gaps",
+      "type": "float",
+      "default": 0.11,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Gaps Frequency",
+      "type": "float",
+      "default": 150,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Scratches Area Center",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Scratches Area Width",
+      "type": "float",
+      "default": 1.15,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Weave Amount",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Weave Frequency",
+      "type": "float",
+      "default": 0.01,
+      "range": "0.01 or greater"
+    },
+    {
+      "name": "Scratches1 Color",
+      "type": "color",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Scratches2 Color",
+      "type": "color",
+      "default": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    {
+      "name": "Scratches Combine",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "Normal",
+        "Add",
+        "Screen",
+        "Mult",
+        "Overlay",
+        "Stencil Luma"
+      ]
+    },
+    {
+      "name": "Hairs Amount",
+      "type": "float",
+      "default": 1.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Hairs Persistence",
+      "type": "float",
+      "default": 4.5,
+      "range": "0.1 or greater"
+    },
+    {
+      "name": "Hairs Wiggle Amp",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Hairs Wiggle Freq",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Hairs Size",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vary Hairs Size",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Hairs Opacity",
+      "type": "float",
+      "default": 0.3,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Hairs Color",
+      "type": "color",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Hairs Combine",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "Normal",
+        "Add",
+        "Screen",
+        "Mult",
+        "Overlay",
+        "Stencil Luma"
+      ]
+    },
+    {
+      "name": "Stains Density",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Stains Size",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vary Stains Size",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Stains Opacity",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Stains Color1",
+      "type": "color",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Stains Color2",
+      "type": "color",
+      "default": [
+        0.376,
+        0.376,
+        0.376
+      ]
+    },
+    {
+      "name": "Stains Combine",
+      "type": "popup",
+      "default": "Overlay",
+      "modes": [
+        "Normal",
+        "Add",
+        "Screen",
+        "Mult",
+        "Overlay",
+        "Stencil Luma"
+      ]
+    },
+    {
+      "name": "Dust Density",
+      "type": "float",
+      "default": 140,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Dust Size",
+      "type": "float",
+      "default": 0.3,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Vary Dust Size",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Dust Opacity",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1"
+    },
+    {
+      "name": "Dust Color1",
+      "type": "color",
+      "default": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Dust Color2",
+      "type": "color",
+      "default": [
+        0.553,
+        0.553,
+        0.553
+      ]
+    },
+    {
+      "name": "Dust Combine",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "Normal",
+        "Add",
+        "Screen",
+        "Mult",
+        "Overlay",
+        "Stencil Luma"
+      ]
+    },
+    {
+      "name": "Grain Amp",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Grain Size",
+      "type": "float",
+      "default": 1,
+      "range": "0.001 or greater"
+    },
+    {
+      "name": "Grain Blur",
+      "type": "float",
+      "default": 0.00445,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Grain Amp Darks",
+      "type": "float",
+      "default": 2,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Grain Amp Mids",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Grain Amp Brights",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 2"
+    },
+    {
+      "name": "Grain Mono",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Glow Width",
+      "type": "float",
+      "default": 0.478,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Glow Width Blue",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Glow Width Green",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Glow Width Red",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.123,
+      "range": "0 or greater"
+    }
+  ],
+  "algorithm": "Cross-dissolves from Foreground to Background (or the reverse) while the film-burn artifact set ramps up and back down across the full duration. Transition Dir, Auto Trans, Dissolve Percent, Slow In/Out and Dissolve Speed control the underlying dissolve timing; the FilmBurn generators (three flashes, leader, writing, sprocket edges, scratches, hairs/stains, dust and grain) are composited over the mix, so the burn is strongest at the midpoint while the dissolve itself can be made shorter or snappier than the artifact envelope."
+}

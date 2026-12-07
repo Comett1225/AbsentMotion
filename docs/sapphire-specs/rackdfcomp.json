@@ -1,0 +1,151 @@
+{
+  "name": "RackDfComp",
+  "url": "https://borisfx.com/documentation/sapphire/ae/rackdfcomp/",
+  "params": [
+    {
+      "name": "Defocus Foreground",
+      "type": "float",
+      "default": 0.088,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Defocus Background",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Defocus Middle",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Rel Height",
+      "type": "float",
+      "default": 1,
+      "range": "0.01 or greater"
+    },
+    {
+      "name": "Shape",
+      "type": "popup",
+      "default": "Circle",
+      "modes": ["Circle", "3 sides", "4 sides", "5 sides", "6 sides", "7 sides"]
+    },
+    {
+      "name": "Show Shape",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Roundness",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Rotate",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Bokeh",
+      "type": "float",
+      "default": 0,
+      "range": "any"
+    },
+    {
+      "name": "Lens Noise",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Noise Freq",
+      "type": "float",
+      "default": 40,
+      "range": "0.01 or greater"
+    },
+    {
+      "name": "Noise Freq Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0.01 or greater"
+    },
+    {
+      "name": "Noise Seed",
+      "type": "float",
+      "default": 0.123,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Use Gamma",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 or greater"
+    },
+    {
+      "name": "Matte Gamma",
+      "type": "float",
+      "default": 1,
+      "range": "0.1 or greater"
+    },
+    {
+      "name": "Boost Highlights",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Hilight Threshold",
+      "type": "float",
+      "default": 0.9,
+      "range": "0 or greater"
+    },
+    {
+      "name": "Comp Premult",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Matte Use",
+      "type": "popup",
+      "default": "Alpha",
+      "modes": ["Luma", "Alpha"]
+    },
+    {
+      "name": "Invert Matte",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Edge Mode",
+      "type": "popup",
+      "default": "Reflect",
+      "modes": ["Transparent", "Repeat", "Reflect"]
+    },
+    {
+      "name": "Soft Borders",
+      "type": "checkbox",
+      "default": "off"
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"]
+    },
+    {
+      "name": "Show Fg Defocus",
+      "type": "checkbox",
+      "default": "on"
+    },
+    {
+      "name": "Show Bg Defocus",
+      "type": "checkbox",
+      "default": "on"
+    }
+  ],
+  "algorithm": "Composites the Foreground over the Background (and optionally the Middle layer between them) while defocusing each layer by its own amount, using a simulated camera iris rather than a plain Gaussian blur. Foreground/Middle opacities come from their alpha channels or supplied Matte/Mid_Matte inputs (Matte Use, Invert Matte), and Comp Premult controls whether colors are treated as already premultiplied. The iris is shaped by Shape, Rel Height, Roundness and Rotate; Bokeh softens or rings its edge, Lens Noise/Noise Freq/Noise Seed dirty the defocus, and Use Gamma/Matte Gamma preserve highlights and matte edges. Boost Highlights with Hilight Threshold blows out pixels above the luma threshold before defocusing. Edge Mode and Soft Borders control image access outside the frame; Opacity selects All Opaque, Normal or As Premult processing. Show Shape displays the iris itself, and Show Fg/Bg Defocus toggle the on-screen widgets."
+}

@@ -26,10 +26,10 @@ class BackgroundRemovalTest {
     }
 
     @Test fun theDownloadedModelIsPinnedToTheOneInTheProject() {
-        assertTrue(modelIntact(File("src/foss/assets/$MODEL_ASSET")))
+        assertTrue(modelIntact(File("../testdata/$MODEL_ASSET")))
         val dir = Files.createTempDirectory("bgmodel").toFile()
         try {
-            val cut = File(dir, MODEL_ASSET).apply { writeBytes(File("src/foss/assets/$MODEL_ASSET").readBytes().copyOf(1000)) }
+            val cut = File(dir, MODEL_ASSET).apply { writeBytes(File("../testdata/$MODEL_ASSET").readBytes().copyOf(1000)) }
             assertFalse(modelIntact(cut))
             assertTrue(addon(MODEL_ASSET, MODEL_BYTES, MODEL_SHA256).url.endsWith("/releases/download/ai-models-4/$MODEL_ASSET"))
         } finally {

@@ -1,0 +1,343 @@
+{
+  "name": "Gradient",
+  "url": "https://borisfx.com/documentation/sapphire/ae/gradient/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "button",
+      "default": null,
+      "group": "Preset",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "button",
+      "default": null,
+      "group": "Preset",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Mocha Project",
+      "type": "integer",
+      "default": 0,
+      "range": "0 or greater",
+      "group": "Mocha",
+      "description": "Brings up the Mocha window for tracking footage and generating masks."
+    },
+    {
+      "name": "Blur Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "group": "Mocha",
+      "description": "Blurs the Mocha Mask by this amount before using. This can be used to soften the edges or quantization artifacts of the mask, and smooth out the time displacements."
+    },
+    {
+      "name": "Mocha Opacity",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 1",
+      "group": "Mocha",
+      "description": "Controls the strength of the Mocha mask. Lower values reduce the intensity of the effect."
+    },
+    {
+      "name": "Invert Mocha",
+      "type": "boolean",
+      "default": false,
+      "group": "Mocha",
+      "description": "If enabled, the black and white of the Mocha Mask are inverted before applying the effect."
+    },
+    {
+      "name": "Resize Mocha",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "group": "Mocha",
+      "description": "Scales the Mocha Mask. 1.0 is the original size."
+    },
+    {
+      "name": "Resize Rel X",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "group": "Mocha",
+      "description": "The relative horizontal size of the Mocha Mask."
+    },
+    {
+      "name": "Resize Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0 to 2",
+      "group": "Mocha",
+      "description": "The relative vertical size of the Mocha Mask."
+    },
+    {
+      "name": "Shift Mocha",
+      "type": "point2",
+      "default": [0, 0],
+      "range": "any",
+      "group": "Mocha",
+      "description": "Offsets the position of the Mocha Mask."
+    },
+    {
+      "name": "Dilate Mocha",
+      "type": "float",
+      "default": 0,
+      "range": "-100 to 100",
+      "group": "Mocha",
+      "description": "Dilates or erodes the Mocha Mask by this pixel amount before using."
+    },
+    {
+      "name": "Dilation Quality",
+      "type": "popup",
+      "default": "Fast",
+      "modes": ["Fast", "High"],
+      "group": "Mocha",
+      "description": "Selects whether Dilate Mocha adjusts quickly in default Fast mode or looks better in High quality mode."
+    },
+    {
+      "name": "Bypass Mocha",
+      "type": "boolean",
+      "default": false,
+      "group": "Mocha",
+      "description": "Ignore the Mocha Mask and apply the effect to the entire source clip."
+    },
+    {
+      "name": "Show Mocha Only",
+      "type": "boolean",
+      "default": false,
+      "group": "Mocha",
+      "description": "Bypass the effect and show the Mocha Mask itself."
+    },
+    {
+      "name": "Combine Masks",
+      "type": "popup",
+      "default": "Union",
+      "modes": ["Union", "Intersect", "Mocha Only"],
+      "group": "Mocha",
+      "description": "Determines how to combine the Mocha Mask and Input Mask when both are supplied to the effect."
+    },
+    {
+      "name": "Start",
+      "type": "point2",
+      "default": [0, 0.596],
+      "range": "any",
+      "group": "Gradient",
+      "description": "The starting location of the gradient, in normalized image coordinates. Adjustable with the Start Widget."
+    },
+    {
+      "name": "End",
+      "type": "point2",
+      "default": [0, -0.596],
+      "range": "any",
+      "group": "Gradient",
+      "description": "The ending location of the gradient, in normalized image coordinates. Adjustable with the End Widget."
+    },
+    {
+      "name": "Pre Scale Lights",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "group": "Color Mapping",
+      "description": "Scales the gradient pattern by this value before applying the color parameters."
+    },
+    {
+      "name": "Pre Offset Darks",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "group": "Color Mapping",
+      "description": "Offsets the darker regions of the gradient pattern before applying the color parameters."
+    },
+    {
+      "name": "Start Color",
+      "type": "rgb",
+      "default": [1, 1, 1],
+      "group": "Color Mapping",
+      "description": "The color of the gradient at the Start location."
+    },
+    {
+      "name": "Mid Color1 Enable",
+      "type": "boolean",
+      "default": false,
+      "group": "Color Mapping",
+      "description": "Turns the Mid Color1 parameter on or off."
+    },
+    {
+      "name": "Mid Color1",
+      "type": "rgb",
+      "default": [0.7, 0.7, 0.7],
+      "group": "Color Mapping",
+      "description": "Darker mid color between Color1 and Color0."
+    },
+    {
+      "name": "Mid Color2 Enable",
+      "type": "boolean",
+      "default": false,
+      "group": "Color Mapping",
+      "description": "Turns the Mid Color2 parameter on or off."
+    },
+    {
+      "name": "Mid Color2",
+      "type": "rgb",
+      "default": [0.5, 0.5, 0.5],
+      "group": "Color Mapping",
+      "description": "Mid color between Color1 and Color0."
+    },
+    {
+      "name": "Mid Color3 Enable",
+      "type": "boolean",
+      "default": false,
+      "group": "Color Mapping",
+      "description": "Turns the Mid Color3 parameter on or off."
+    },
+    {
+      "name": "Mid Color3",
+      "type": "rgb",
+      "default": [0.2, 0.2, 0.2],
+      "group": "Color Mapping",
+      "description": "Lighter mid color between Color1 and Color0."
+    },
+    {
+      "name": "End Color",
+      "type": "rgb",
+      "default": [0, 0, 0],
+      "group": "Color Mapping",
+      "description": "The color of the gradient at the End location."
+    },
+    {
+      "name": "Scale Lights",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "group": "Color Correction",
+      "description": "Scales the result after the colors are applied to the image."
+    },
+    {
+      "name": "Offset Darks",
+      "type": "float",
+      "default": 0,
+      "range": "-8 to 2",
+      "group": "Color Correction",
+      "description": "Adds this gray value to the darker regions of the result. Can be negative to increase contrast."
+    },
+    {
+      "name": "Hue Shift",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "unit": "revolutions",
+      "group": "Color Correction",
+      "description": "Shifts the hue of the colors, in revolutions from red to green to blue to red."
+    },
+    {
+      "name": "Saturation",
+      "type": "float",
+      "default": 1,
+      "range": "-2 to 8",
+      "group": "Color Correction",
+      "description": "Scales the color saturation. Increase for more intense colors. Set to 0 for monochrome."
+    },
+    {
+      "name": "Swap Colors",
+      "type": "boolean",
+      "default": false,
+      "group": "Color Correction",
+      "description": "If checked, reverses the direction of the gradient by swapping the Start and End colors."
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "group": "Color Correction",
+      "description": "Scales the brightness of the gradient image (both the Start Color and End Color)."
+    },
+    {
+      "name": "Add Noise",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "group": "Noise",
+      "description": "If positive, this amount of noise is added to the gradient. This can create a grainy effect and eliminate banding in the gradient due to quantization. Set to 1.0 to enable effective debanding for 8 bit results."
+    },
+    {
+      "name": "Smooth Curve",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "group": "Color Mapping",
+      "description": "If zero, a linear interpolation is used across the screen between the Start and End Color. Increase to use a smoother S-shaped curve, which can reduce the visual perception of the gradient's Start and End locations."
+    },
+    {
+      "name": "Bg Brightness",
+      "type": "float",
+      "default": 1,
+      "range": "0 or greater",
+      "group": "Output",
+      "description": "Scales the brightness of the background before combining it with the gradient."
+    },
+    {
+      "name": "Combine",
+      "type": "popup",
+      "default": "Grad Only",
+      "modes": ["Grad Only", "Mult", "Add", "Screen", "Difference", "Overlay"],
+      "group": "Output",
+      "description": "Determines how the gradient is combined with the background."
+    },
+    {
+      "name": "Input Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": ["All Opaque", "Normal", "As Premult"],
+      "group": "Output",
+      "description": "Determines the method used for dealing with opacity/transparency of the input image."
+    },
+    {
+      "name": "Output Opacity",
+      "type": "popup",
+      "default": "Copy From Input",
+      "modes": ["All Opaque", "Copy From Input"],
+      "group": "Output",
+      "description": "Determines the opacity/transparency of the result. This effect does not process the alpha channel but can copy it from the input or output a fully opaque result."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": ["Luma", "Alpha"],
+      "group": "Mask",
+      "description": "Determines how the Mask input channels are used to make a monochrome mask."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": "0 or greater",
+      "group": "Mask",
+      "description": "Blurs the Mask input by this amount before using, providing a smoother transition between the matted and unmatted areas. No effect unless the Mask input is provided."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "boolean",
+      "default": false,
+      "group": "Mask",
+      "description": "If on, inverts the Mask input so the effect is applied where the Mask is black instead of white. No effect unless the Mask input is provided."
+    },
+    {
+      "name": "Show Start",
+      "type": "boolean",
+      "default": true,
+      "group": "On-Screen Widgets",
+      "description": "Turns the screen user interface for adjusting the Start parameter on or off. Only appears in AE and Premiere, where on-screen widgets are supported."
+    },
+    {
+      "name": "Show End",
+      "type": "boolean",
+      "default": true,
+      "group": "On-Screen Widgets",
+      "description": "Turns the screen user interface for adjusting the End parameter on or off. Only appears in AE and Premiere, where on-screen widgets are supported."
+    }
+  ],
+  "algorithm": "Build a normalized coordinate by projecting each pixel onto the line from Start to End, clamped at both ends, then interpolate through the color stops: Start Color, optionally Mid Color1, Mid Color2 and Mid Color3 when enabled, and End Color. Smooth Curve warps the interpolation fraction with an S-shaped curve (zero is linear) to hide the endpoints, and Swap Colors reverses the ramp by exchanging the Start and End colors. Pre Scale Lights and Pre Offset Darks adjust the gradient pattern before color mapping; after coloring, Scale Lights, Offset Darks, Hue Shift and Saturation correct the result, and Brightness scales the gradient. Add Noise adds uniform noise to the gradient to break up quantization banding (1.0 is effective debanding for 8 bit). The gradient is then combined with the Background using Grad Only, Mult, Add, Screen, Difference or Overlay, with Bg Brightness scaling the background first. The optional Mask input, interpreted by luminance or alpha, blurred by Blur Mask and optionally inverted, interpolates between the effect result (white) and the unaffected input (black). Input Opacity selects All Opaque, Normal or As Premult processing for input alpha, while Output Opacity either copies the input alpha or forces a fully opaque result. Show Start and Show End control the corresponding on-screen widgets."
+}

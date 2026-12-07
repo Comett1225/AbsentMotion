@@ -1,0 +1,55 @@
+{
+  "name": "Dissolve",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolve/",
+  "params": [
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": [
+        "Dissolve Off to Bg",
+        "Dissolve On from Bg"
+      ],
+      "description": "Selects the direction of the transition: from the current layer to the Background, or from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If off, the transition is performed manually by animating Dissolve Percent."
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Transition ratio between the Foreground and Background inputs; normally animated from 0 to 100 percent. Auto Trans must be disabled for this parameter to be used. The curve controlling it can be adjusted for detailed timing; positive Slow In / Slow Out also adjust the ratio internally."
+    },
+    {
+      "name": "Dissolve Speed",
+      "type": "float",
+      "default": 1,
+      "range": "1 or greater",
+      "description": "Speed of the dissolve between the From and To clips. At 1 the dissolve spans the entire duration of the effect; higher values shorten it (the ramp-up and ramp-down still span the full duration). A value of 10 can make the transition snappier, like a flash-frame cut."
+    },
+    {
+      "name": "Slow In",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 to 1",
+      "description": "If positive, causes the transition to start more gradually."
+    },
+    {
+      "name": "Slow Out",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 to 1",
+      "description": "If positive, causes the transition to end more gradually."
+    }
+  ],
+  "algorithm": "Basic cross-fade between two clips. A transition ratio is derived from Dissolve Percent (or from the layer's first-to-last frame position when Auto Trans is on), then remapped by Slow In and Slow Out to ease the start and end. Dissolve Speed compresses the actual fade into a shorter central portion of the effect while the overall transition still spans the full clip. The resulting ratio blends the Foreground and Background pixels (and their alpha); if no Background input is supplied, a fully transparent background is used, revealing whatever lies behind the layer. The transition direction can be inverted so the Background fades into the Foreground."
+}

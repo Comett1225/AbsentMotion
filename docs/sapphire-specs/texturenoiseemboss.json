@@ -1,0 +1,207 @@
+{
+  "name": "TextureNoiseEmboss",
+  "url": "https://borisfx.com/documentation/sapphire/ae/texturenoiseemboss/",
+  "params": [
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 2,
+      "range": {
+        "min": 0.1,
+        "max": null
+      },
+      "description": "The spatial frequency of the texture. Increase to zoom out, decrease to zoom in."
+    },
+    {
+      "name": "Frequency Rel X",
+      "type": "float",
+      "default": 1.5,
+      "range": {
+        "min": 0.01,
+        "max": null
+      },
+      "description": "The relative horizontal frequency of the texture. Increase to stretch it vertically or decrease to stretch it horizontally."
+    },
+    {
+      "name": "Octaves",
+      "type": "integer",
+      "default": 5,
+      "range": {
+        "min": 1,
+        "max": 10
+      },
+      "description": "The number of summed layers of noise. Each octave is twice the frequency and half the amplitude of the previous. A single octave gives a smooth texture; more octaves approach a fractal (1/f) noise texture."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.23,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Initializes the random number generator. Different seeds give different results; the same value gives a repeatable result."
+    },
+    {
+      "name": "Bumps Scale",
+      "type": "float",
+      "default": 2.5,
+      "range": "any",
+      "description": "Scales the amplitude of the bump map."
+    },
+    {
+      "name": "Bumps Threshold",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Subtracted from the bump map before it is used. Can create flat areas resembling lakes."
+    },
+    {
+      "name": "Bumps Smooth",
+      "type": "float",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Smooths the noise texture before applying the emboss. Helps remove unwanted artifacts from the noise generation."
+    },
+    {
+      "name": "Shift",
+      "type": "vec2",
+      "default": [0, 0],
+      "range": "any",
+      "description": "Translation offset of the texture. Since the texture is procedurally generated it can be shifted with no repeating units or seams."
+    },
+    {
+      "name": "Light Dir",
+      "type": "vec2",
+      "default": [0.389, 0.33],
+      "range": "any",
+      "description": "The direction vector for the light source. Shading is computed from light from this direction shining onto the generated bump map."
+    },
+    {
+      "name": "Hilight Brightness",
+      "type": "float",
+      "default": 0.5,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "description": "Scales the brightness of the specular highlights."
+    },
+    {
+      "name": "Hilight Size",
+      "type": "float",
+      "default": 0.5,
+      "range": {
+        "min": 0.1,
+        "max": null
+      },
+      "description": "Adjusts the size of the specular highlights."
+    },
+    {
+      "name": "Brightness",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Scales the brightness of the result."
+    },
+    {
+      "name": "Surface Color",
+      "type": "rgb",
+      "default": [0.75, 0.75, 0.75],
+      "description": "The color of the surface. The final color is affected by both this and Light Color."
+    },
+    {
+      "name": "Light Color",
+      "type": "rgb",
+      "default": [1, 1, 1],
+      "description": "The color of the light source that creates the embossed result."
+    },
+    {
+      "name": "Bg Brightness",
+      "type": "float",
+      "default": 1,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "The background brightness is scaled by this value before being combined with the texture."
+    },
+    {
+      "name": "Combine",
+      "type": "popup",
+      "default": "Texture Only",
+      "modes": [
+        "Texture Only",
+        "Mult",
+        "Add",
+        "Screen",
+        "Difference",
+        "Overlay"
+      ],
+      "description": "Determines how the texture is combined with the Background. Texture Only gives only the texture image with no Background."
+    },
+    {
+      "name": "Input Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Method for dealing with opacity/transparency of the input."
+    },
+    {
+      "name": "Output Opacity",
+      "type": "popup",
+      "default": "Copy From Input",
+      "modes": [
+        "All Opaque",
+        "Copy From Input"
+      ],
+      "description": "Determines the opacity of the result: fully opaque or copied from the current layer."
+    },
+    {
+      "name": "Mask Use",
+      "type": "popup",
+      "default": "Luma",
+      "modes": [
+        "Luma",
+        "Alpha"
+      ],
+      "description": "Determines how the Mask input channels are used to make a monochrome mask."
+    },
+    {
+      "name": "Blur Mask",
+      "type": "float",
+      "default": 0.05,
+      "range": {
+        "min": 0,
+        "max": null
+      },
+      "description": "Blurs the Mask input by this amount before using; smooths the transition between matted and unmatted areas."
+    },
+    {
+      "name": "Invert Mask",
+      "type": "checkbox",
+      "default": "off",
+      "description": "If on, inverts the Mask input so the effect is applied to areas where the Mask is black instead of white."
+    },
+    {
+      "name": "Show Light Dir",
+      "type": "checkbox",
+      "default": "on",
+      "description": "Turns the on-screen user interface for adjusting Light Dir on or off (AE and Premiere only)."
+    }
+  ],
+  "algorithm": "Generates a procedural fractal noise field (sum of Octaves layers of value noise, each at twice the frequency and half the amplitude, seeded by Seed and scaled by Frequency with Frequency Rel X anisotropy, shifted by Shift). Bumps Scale sets the height amplitude and Bumps Threshold is subtracted from the field to create flat low areas; Bumps Smooth optionally blurs the noise first. The resulting height field is treated as a bump map and embossed: its gradient is combined with the Light Dir to compute diffuse shading of a surface tinted by Surface Color, plus a specular highlight scaled by Hilight Brightness and spread by Hilight Size, lit by Light Color. Brightness scales the final texture, which is combined with the Background per Combine (texture-only, multiply, add, screen, difference or overlay) after Bg Brightness is applied, and written with the selected Input/Output opacity handling. If a Mask input is supplied, the emboss result is applied only where the mask selects, after Mask Use, Blur Mask and optional inversion."
+}

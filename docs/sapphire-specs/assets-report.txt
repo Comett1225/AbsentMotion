@@ -1,0 +1,14 @@
+Sapphire asset coverage report
+==============================
+
+Effect definitions: 262 (shared/assets/effects/sapphire_*.json)
+Thumbnails:         262 (shared/assets/effects/thumb/sapphire_*.webp)
+Help languages:     25 (+ default shared/assets/help/effects)
+
+Missing thumbnails (0):
+(none)
+
+Missing help pages (0 per language, 0 total):
+(none)
+
+All 262 effects have a thumbnail and a help page in every language.

@@ -1,0 +1,149 @@
+{
+  "name": "DissolveBubble",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolvebubble/",
+  "params": [
+    {
+      "name": "Transition Dir",
+      "type": "popup",
+      "default": "Dissolve Off to Bg",
+      "modes": [
+        "Dissolve Off to Bg",
+        "Dissolve On from Bg"
+      ],
+      "description": "Selects the direction of the transition: from the current layer to the Background, or from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If off, the transition is performed manually by animating Dissolve Percent."
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Transition ratio between the Foreground and Background inputs; normally animated from 0 to 100 percent. Auto Trans must be disabled for this parameter to be used. The curve controlling it can be adjusted for detailed timing; positive Slow In / Slow Out also adjust the ratio internally."
+    },
+    {
+      "name": "Frequency",
+      "type": "float",
+      "default": 8,
+      "range": "0.01 or greater",
+      "description": "The frequency of the bubble warping pattern. Increase for smaller bubbles, decrease for larger."
+    },
+    {
+      "name": "Frequency Rel Y",
+      "type": "float",
+      "default": 1,
+      "range": "0.01 or greater",
+      "description": "The relative vertical frequency of the bubbles. Decrease for taller bubbles, increase for wider ones."
+    },
+    {
+      "name": "Octaves",
+      "type": "integer",
+      "default": 1,
+      "range": "1 to 10",
+      "description": "The number of summed layers of noise. Each octave is twice the frequency and half the amplitude of the previous. A single octave gives a smooth texture; adding octaves approaches a fractal (1/f) noise texture."
+    },
+    {
+      "name": "Seed",
+      "type": "float",
+      "default": 0.23,
+      "range": "0 or greater",
+      "description": "Used to initialize the random number generator. The value is not significant, but different seeds give different results and the same value gives a repeatable result."
+    },
+    {
+      "name": "Amplitude",
+      "type": "float",
+      "default": 1,
+      "range": "any",
+      "description": "Scales the amount of warping distortion."
+    },
+    {
+      "name": "Rel Amp2",
+      "type": "float",
+      "default": -1,
+      "range": "any",
+      "description": "The relative amplitude of the second input clip warping distortion. If positive instead of negative, the clip is unwarped from the opposite direction."
+    },
+    {
+      "name": "Slow In",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "description": "If positive, causes the transition to start more gradually."
+    },
+    {
+      "name": "Slow Out",
+      "type": "float",
+      "default": 0.5,
+      "range": "0 to 1",
+      "description": "If positive, causes the transition to end more gradually."
+    },
+    {
+      "name": "Wrap",
+      "type": "X & Y popup menu",
+      "default": [
+        "Reflect",
+        "Reflect"
+      ],
+      "modes": [
+        "No",
+        "Tile",
+        "Reflect"
+      ],
+      "description": "Determines the method for accessing outside the borders of the source images: No gives black beyond the borders; Tile repeats a copy of the image; Reflect repeats a mirrored copy, which often makes edges less visible."
+    },
+    {
+      "name": "Filter",
+      "type": "checkbox",
+      "default": true,
+      "description": "The type of convolution filter to blur with."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Determines the method used for dealing with opacity/transparency: All Opaque renders slightly faster for fully opaque input; Normal processes opacity normally; As Premult processes as if the image is already premultiplied (colors scaled by opacity), faster than Normal but results are also premultiplied and sometimes less correct."
+    },
+    {
+      "name": "Crop Top",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Part of the Crop Input Parameters group: selects a rectangular subsection of the input image to be processed. With Wrap set to No, exposed borders are transparent; with Tile or Reflect, the source is wrapped on the new cropped borders to fill the frame, helping avoid artifacts from distorting images with bad edges."
+    },
+    {
+      "name": "Crop Bottom",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Part of the Crop Input Parameters group; see Crop Top."
+    },
+    {
+      "name": "Crop Left",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Part of the Crop Input Parameters group; see Crop Top."
+    },
+    {
+      "name": "Crop Right",
+      "type": "float",
+      "default": 0,
+      "range": "0 or greater",
+      "description": "Part of the Crop Input Parameters group; see Crop Top."
+    }
+  ],
+  "algorithm": "Transition between two clips using a procedural bubble warping field. A fractal noise pattern (Frequency, Frequency Rel Y, Octaves, Seed) generates a warped displacement; Amplitude scales the distortion. As Dissolve Percent advances, the outgoing (Foreground) clip is progressively warped away and faded out while the incoming (Background) clip is unwarped into place and faded in, with Rel Amp2 setting the second clip's relative warp amplitude (negative values warp it in the opposite direction, positive unwarp from the opposite direction). Slow In / Slow Out ease the transition ratio at the ends. Distorted sampling outside the image uses the Wrap mode (black, tile, or mirror), Filter selects the convolution filter, Opacity selects the alpha handling mode, and the Crop parameters restrict processing to a sub-rectangle, wrapping or leaving transparent borders as configured."
+}

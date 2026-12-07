@@ -1,0 +1,27 @@
+{
+  "name": "OCIOTransform",
+  "url": "https://borisfx.com/documentation/sapphire/ae/ociotransform/",
+  "params": [
+    { "name": "Mocha Project", "type": "int", "default": 0, "range": "0 or greater" },
+    { "name": "Blur Mocha", "type": "float", "default": 0, "range": "0 or greater" },
+    { "name": "Mocha Opacity", "type": "float", "default": 1, "range": "0 to 1" },
+    { "name": "Invert Mocha", "type": "bool", "default": false },
+    { "name": "Resize Mocha", "type": "float", "default": 1, "range": "0 to 2" },
+    { "name": "Resize Rel X", "type": "float", "default": 1, "range": "0 to 2" },
+    { "name": "Resize Rel Y", "type": "float", "default": 1, "range": "0 to 2" },
+    { "name": "Shift Mocha", "type": "vec2", "default": [0, 0], "range": "any" },
+    { "name": "Dilate Mocha", "type": "float", "default": 0, "range": "-100 to 100" },
+    { "name": "Dilation Quality", "type": "choice", "default": "Fast", "modes": ["Fast", "High"] },
+    { "name": "Bypass Mocha", "type": "bool", "default": false },
+    { "name": "Show Mocha Only", "type": "bool", "default": false },
+    { "name": "Combine Masks", "type": "choice", "default": "Union", "modes": ["Union", "Intersect", "Mocha Only"] },
+    { "name": "From", "type": "choice", "default": null, "modes": ["OCIO configuration colorspaces"], "description": "Original colorspace of the input; lists all colorspaces in the active OpenColorIO configuration." },
+    { "name": "To", "type": "choice", "default": null, "modes": ["OCIO configuration colorspaces"], "description": "Desired output colorspace; lists all colorspaces in the active OpenColorIO configuration." },
+    { "name": "Switch To And From", "type": "bool", "default": false, "description": "Reverses the transform direction by swapping To and From." },
+    { "name": "Config", "type": "choice", "default": "ConfigPath", "modes": ["ConfigPath"], "description": "Displays the path to the current OpenColorIO config file." },
+    { "name": "Mask Use", "type": "choice", "default": "Luma", "modes": ["Luma", "Alpha"] },
+    { "name": "Blur Mask", "type": "float", "default": 0.05, "range": "0 or greater" },
+    { "name": "Invert Mask", "type": "bool", "default": false }
+  ],
+  "algorithm": "Uses OpenColorIO to apply the color transform from the From colorspace to the To colorspace. The OCIO configuration is located via the OCIO environment variable, falling back to a built-in default configuration; the Config menu shows that path, and changing the environment variable after the effect is added is discouraged because it can change rendered results (a warning dialog is shown). Switch To And From swaps the source and destination colorspaces, reversing the transform. The resulting transform (typically implemented as a 3D LUT plus shaper) is applied to the Source only within the Mask/Mocha matte: Mask Use selects luminance or alpha for the matte, Blur Mask softens it, Invert Mask flips it, and pixels outside the mask remain unchanged."
+}

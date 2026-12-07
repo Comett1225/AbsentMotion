@@ -1,0 +1,15 @@
+{
+  "name": "ZFogLinear",
+  "url": "https://borisfx.com/documentation/sapphire/ae/zfoglinear/",
+  "params": [
+    { "name": "Load Preset", "type": "button", "default": null, "range": null, "description": "Brings up the Preset Browser to browse all available presets for this effect (UI only, no render effect)." },
+    { "name": "Save Preset", "type": "button", "default": null, "range": null, "description": "Brings up the Preset Save dialog to save a preset for this effect (UI only, no render effect)." },
+    { "name": "Fog Near", "type": "float", "default": 0, "range": "0 to 1", "description": "Amount of fog to add to nearby (close) objects." },
+    { "name": "Fog Far", "type": "float", "default": 0.8, "range": "0 to 1", "description": "Amount of fog to add to far away objects." },
+    { "name": "Fog Color", "type": "color", "default": [0.5, 0.5, 0.5], "range": null, "description": "Fog color; should normally match the sky or background of the source. Use gray for mist, brown for smog, blue for underwater." },
+    { "name": "Z Buffer Type", "type": "enum", "default": "White is Near", "modes": ["Black is Near", "White is Near"], "description": "How to interpret the values in the ZBuffer input: Black is Near means black pixels are near and white far, White is Near means white pixels are near and black far." },
+    { "name": "Z Buffer Use", "type": "enum", "default": "Luma", "modes": ["Luma", "Alpha"], "description": "How the ZBuffer input channels make a monochrome Z image: Luma uses the luminance of RGB, Alpha uses only the alpha channel." },
+    { "name": "Opacity", "type": "enum", "default": "Normal", "modes": ["All Opaque", "Normal", "As Premult"], "description": "Method for dealing with opacity/transparency: All Opaque renders slightly faster for fully opaque input, Normal processes opacity normally, As Premult processes as already premultiplied (faster, less correct)." }
+  ],
+  "algorithm": "Builds a per-pixel fog amount from the monochrome ZBuffer input (Z Buffer Use selects luma or alpha; Z Buffer Type sets which end is near, with missing ZBuffer treated as solid black). Normalized depth is mapped linearly between Z Near and Z Far onto the fog range from Fog Near to Fog Far, so near objects get Fog Near coverage and far objects get Fog Far coverage with a straight-line ramp in between. The source color is mixed toward Fog Color by the resulting amount, and the output alpha is processed according to the Opacity mode."
+}

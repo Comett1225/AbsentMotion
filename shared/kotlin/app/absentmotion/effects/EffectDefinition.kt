@@ -129,6 +129,7 @@ data class EffectDefinition(
     val repeat: String? = null,
     val condition: Pair<String, Float>? = null,
     val group: String? = null,
+    val vendor: String = DefaultVendor,
 ) {
     val available: Boolean get() = status == "ok"
     val isAdded: Boolean get() = id.startsWith(AddedEffectPrefix)
@@ -198,6 +199,9 @@ data class EffectDefinition(
             images.map { (name, png) -> XmlNode("image", mapOf("name" to name, "png" to png)) }).toXml()
 
     companion object {
+        const val DefaultVendor = "aftereffects"
+        const val CycoreVendor = "cycore"
+
         fun parse(json: JSONObject): EffectDefinition = parse(json, openImage = null)
 
         fun parse(json: JSONObject, openImage: ((String) -> InputStream)?): EffectDefinition {
@@ -210,8 +214,12 @@ data class EffectDefinition(
 
         private fun parse(json: JSONObject, category: String?, openImage: ((String) -> InputStream)?): EffectDefinition {
             val key = json.getString("id")
+            val name = json.optString("name", key)
             val group = json.optString("group").takeIf { it.isNotBlank() }
             require(category != "ae" || (group != null && group in EffectCatalog.AeGroups)) { "$key: unknown group $group" }
+            val vendor = json.optString("vendor").takeIf { it.isNotBlank() }
+                ?: if (name.startsWith("CC")) CycoreVendor else DefaultVendor
+            require(category != "ae" || vendor in EffectCatalog.AeVendors) { "$key: unknown vendor $vendor" }
             val params = json.optJSONArray("params") ?: JSONArray()
             val native = json.optBoolean("native")
             val sksl = json.optString("sksl").takeIf { it.isNotBlank() }
@@ -222,12 +230,12 @@ data class EffectDefinition(
             val presets = json.optJSONArray("presets") ?: JSONArray()
             val shortcuts = json.optJSONArray("shortcuts") ?: JSONArray()
             val aliases = json.optJSONArray("aliases") ?: JSONArray()
-            return EffectDefinition("absent.$key", key, json.optString("name", key), category, json.optString("description"),
+            return EffectDefinition("absent.$key", key, name, category, json.optString("description"),
                 parsed, if (native) null else sksl, native, since = json.optString("since").takeIf { it.isNotBlank() },
                 presets = List(presets.length()) { preset(key, parsed, presets.getJSONObject(it)) },
-                page = json.optString("name", key).lowercase(Locale.US).replace(Regex("[^a-z0-9]"), ""),
+                page = name.lowercase(Locale.US).replace(Regex("[^a-z0-9]"), ""),
                 aliases = List(aliases.length()) { aliases.optString(it) }.filter { it.isNotBlank() },
-                passes = stages.passes, images = stages.images, repeat = stages.repeat, condition = stages.condition, group = group,
+                passes = stages.passes, images = stages.images, repeat = stages.repeat, condition = stages.condition, group = group, vendor = vendor,
                 alsoIn = (json.optJSONArray("also") ?: JSONArray()).let { a -> List(a.length()) { a.getString(it) } }.onEach { require(it in EffectCatalog.Categories && it != category) { "$key: unknown also category $it" } },
                 shortcuts = List(shortcuts.length()) { i ->
                     shortcuts.getJSONObject(i).let { s ->

@@ -1,0 +1,125 @@
+{
+  "name": "DissolveDistort",
+  "url": "https://borisfx.com/documentation/sapphire/ae/dissolvedistort/",
+  "params": [
+    {
+      "name": "Load Preset",
+      "type": "push-button",
+      "description": "Brings up the Preset Browser to browse all available presets for this effect."
+    },
+    {
+      "name": "Save Preset",
+      "type": "push-button",
+      "description": "Brings up the Preset Save dialog to save a preset for this effect."
+    },
+    {
+      "name": "Transition Dir",
+      "type": "popup menu",
+      "default": "Dissolve Off to Bg",
+      "modes": [
+        "Dissolve Off to Bg",
+        "Dissolve On from Bg"
+      ],
+      "description": "Selects the direction of the transition. Dissolve Off to Bg: transitions from the current layer to the Background. Dissolve On from Bg: transitions from the Background to the current layer."
+    },
+    {
+      "name": "Auto Trans",
+      "type": "popup YES-NO",
+      "default": "No",
+      "modes": [
+        "Yes",
+        "No"
+      ],
+      "description": "If enabled, a transition is performed automatically between the first and last frames of the layer. If this is off, the transition is performed manually by animating the Dissolve Percent parameter."
+    },
+    {
+      "name": "Dissolve Percent",
+      "type": "float",
+      "default": 0,
+      "range": "0 to 1",
+      "description": "Auto Trans must be disabled for this parameter to be used. It determines the transition ratio between the Foreground and Background inputs, and would normally be animated from 0 to 100 to perform a complete transition. The curve controlling this parameter can be adjusted for more detailed control over the timing of the dissolve; Slow In and Slow Out, if positive, also adjust the transition ratio internally for a smoother start and/or end.",
+      "note": "The page prose says it would normally be animated from 0 to 100, while the Range line states 0 to 1."
+    },
+    {
+      "name": "Amplitude",
+      "type": "float",
+      "default": 1,
+      "range": "any",
+      "description": "Scales the amount of distortion applied to both input clips. This can also be negative to turn expansions into contractions and vice versa."
+    },
+    {
+      "name": "Rel Amp From",
+      "type": "float",
+      "default": 1,
+      "range": "any",
+      "description": "Scales the relative distortion amplitude of the From clip."
+    },
+    {
+      "name": "Rel Amp To",
+      "type": "float",
+      "default": -1,
+      "range": "any",
+      "description": "Scales the relative distortion amplitude of the To clip."
+    },
+    {
+      "name": "Smoothness",
+      "type": "float",
+      "default": 0.25,
+      "range": "0 or greater",
+      "description": "Smooths the distortions by this amount. Increase for large scale distortion, decrease for finer detailed distortion."
+    },
+    {
+      "name": "Rotate Warp Dir",
+      "type": "float",
+      "default": 0,
+      "range": "any",
+      "description": "Rotates the direction of the distortion. This can cause areas of similar brightness to be twisted instead of just expanded or shrunk."
+    },
+    {
+      "name": "Slow In",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 to 1",
+      "description": "If positive, causes the transition to start more gradually."
+    },
+    {
+      "name": "Slow Out",
+      "type": "float",
+      "default": 0.2,
+      "range": "0 to 1",
+      "description": "If positive, causes the transition to end more gradually."
+    },
+    {
+      "name": "Wrap",
+      "type": "X & Y popup menu",
+      "default": [
+        "Reflect",
+        "Reflect"
+      ],
+      "modes": [
+        "No",
+        "Tile",
+        "Reflect"
+      ],
+      "description": "Determines the method for accessing outside the borders of the source images. No: gives black beyond the borders. Tile: repeats a copy of the image. Reflect: repeats a mirrored copy; edges are often less visible with this method."
+    },
+    {
+      "name": "Filter",
+      "type": "checkbox",
+      "default": "on",
+      "description": "If enabled, the image is adaptively filtered when it is resampled. This gives a better quality result when parts of the image are warped smaller."
+    },
+    {
+      "name": "Opacity",
+      "type": "popup menu",
+      "default": "Normal",
+      "modes": [
+        "All Opaque",
+        "Normal",
+        "As Premult"
+      ],
+      "description": "Determines the method used for dealing with opacity/transparency. All Opaque: use this option to render slightly faster when the input image is fully opaque with no transparency (alpha=1). Normal: process opacity normally. As Premult: process as if the image is already in premultiplied form (colors have been scaled by opacity); this renders slightly faster than Normal but the results are also in premultiplied form, which is sometimes less correct."
+    }
+  ],
+  "algorithm": "Directional transition driven by Dissolve Percent. Each clip's luminance distribution is used as a displacement field for the other clip: the From clip is warped by the gradient of the To clip and faded out while the To clip is unwarped into place and faded in, so the warp amplitudes grow from zero at the start and return to zero at the end of the transition. Amplitude scales the distortion of both clips, Rel Amp From / Rel Amp To weight the per-clip relative amplitude (the default of -1 for To inverts its warp so the clips push in opposite directions), Smoothness blurs the displacement field to control the spatial scale of the distortion, and Rotate Warp Dir rotates the displacement vector so similar-brightness regions twist instead of merely expanding or shrinking. The transition ratio is shaped by Slow In / Slow Out, warped samples are fetched with Wrap (No/Tile/Reflect) and adaptively Filtered, and the two clips are then mixed and composited per the Opacity mode. Providing no Background input reduces the effect to a plain dissolve with no distortion, since the background cannot be warped."
+}
