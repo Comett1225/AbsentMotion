@@ -11704,6 +11704,204 @@
      "label": "周围的"
     }
    }
+  },
+  "cornerpin": {
+   "name": "Corner Pin",
+   "description": "使用投影单应性将图层的四个角固定到四个点。",
+   "params": {
+    "ul": {
+     "label": "左上"
+    },
+    "ur": {
+     "label": "右上"
+    },
+    "ll": {
+     "label": "左下"
+    },
+    "lr": {
+     "label": "右下"
+    }
+   }
+  },
+  "ccsphere": {
+   "name": "CC Sphere",
+   "description": "将图层投影到具有旋转和可调半径的光照球体上。",
+   "params": {
+    "radius": {
+     "label": "半径"
+    },
+    "rotateY": {
+     "label": "旋转 Y"
+    },
+    "rotateX": {
+     "label": "旋转 X"
+    },
+    "light": {
+     "label": "光强度"
+    },
+    "ambient": {
+     "label": "环境"
+    }
+   }
+  },
+  "cccylinder": {
+   "name": "CC Cylinder",
+   "description": "将图层包裹在具有半径、高度和旋转的点亮圆柱体周围。",
+   "params": {
+    "radius": {
+     "label": "半径"
+    },
+    "height": {
+     "label": "高度"
+    },
+    "rotateY": {
+     "label": "旋转 Y"
+    },
+    "light": {
+     "label": "光强度"
+    },
+    "ambient": {
+     "label": "环境"
+    }
+   }
+  },
+  "chromakeyae": {
+   "name": "Chroma Key AE",
+   "description": "在 YCbCr 空间中抠像颜色，对不均匀的绿色或蓝色屏幕具有容差和柔和度。",
+   "params": {
+    "key": {
+     "label": "关键颜色"
+    },
+    "tolerance": {
+     "label": "匹配公差"
+    },
+    "softness": {
+     "label": "匹配的柔软度"
+    }
+   }
+  },
+  "spillsuppressor": {
+   "name": "Spill Suppressor AE",
+   "description": "消除色度键后边缘的绿色或蓝色溢出，同时恢复其亮度。",
+   "params": {
+    "key": {
+     "label": "关键颜色"
+    },
+    "suppression": {
+     "label": "压制"
+    },
+    "restore": {
+     "label": "亮度恢复"
+    }
+   }
+  },
+  "lumakeyae": {
+   "name": "Luma Key AE",
+   "description": "按亮度抠出暗像素或亮像素，并具有软公差带。",
+   "params": {
+    "threshold": {
+     "label": "阈值"
+    },
+    "tolerance": {
+     "label": "公差"
+    },
+    "brighter": {
+     "label": "按键输出更亮"
+    }
+   }
+  },
+  "mattechokerae": {
+   "name": "Matte Choker AE",
+   "description": "通过柔和的抑制和边缘柔和度来腐蚀或扩大 Alpha 边缘。",
+   "params": {
+    "choke": {
+     "label": "窒息哑光"
+    },
+    "softness": {
+     "label": "柔软度"
+    }
+   }
+  },
+  "setmatteae": {
+   "name": "Set Matte AE",
+   "description": "使用下面图层的亮度作为该图层的遮罩，并具有反转和拉伸。",
+   "params": {
+    "invert": {
+     "label": "反转哑光"
+    },
+    "contrast": {
+     "label": "哑光对比"
+    }
+   }
+  },
+  "roughenedgesae": {
+   "name": "Roughen Edges AE",
+   "description": "将 Alpha 边缘分解为分形参差不齐的边界，具有比例和边缘锐度。",
+   "params": {
+    "border": {
+     "label": "边框"
+    },
+    "scale": {
+     "label": "规模"
+    },
+    "sharpness": {
+     "label": "边缘清晰度"
+    },
+    "evolution": {
+     "label": "分形影响"
+    }
+   }
+  },
+  "cartoonae": {
+   "name": "Cartoon AE",
+   "description": "将图层着色为平坦的颜色步骤并添加深色墨水轮廓。",
+   "params": {
+    "steps": {
+     "label": "颜色步骤"
+    },
+    "edge": {
+     "label": "边缘强度"
+    },
+    "threshold": {
+     "label": "边缘阈值"
+    },
+    "smoothness": {
+     "label": "光滑度"
+    }
+   }
+  },
+  "glassae": {
+   "name": "Glass AE",
+   "description": "通过下面图层的亮度折射图层，并具有位移、柔和度和浅色光泽。",
+   "params": {
+    "displacement": {
+     "label": "位移"
+    },
+    "softness": {
+     "label": "柔软度"
+    },
+    "light": {
+     "label": "光强度"
+    }
+   }
+  },
+  "ccballaction": {
+   "name": "CC Ball Action",
+   "description": "对网格上的图层进行采样，并将每个单元格渲染为带有分散和大小控件的着色 3D 球。",
+   "params": {
+    "spacing": {
+     "label": "网格间距"
+    },
+    "ball": {
+     "label": "球尺寸"
+    },
+    "scatter": {
+     "label": "分散"
+    },
+    "rotate": {
+     "label": "旋转"
+    }
+   }
   }
  }
 }

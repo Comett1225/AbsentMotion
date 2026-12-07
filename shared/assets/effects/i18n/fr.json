@@ -11704,6 +11704,204 @@
      "label": "Ambiant"
     }
    }
+  },
+  "cornerpin": {
+   "name": "Corner Pin",
+   "description": "Épingle les quatre coins du calque à quatre points avec une homographie projective.",
+   "params": {
+    "ul": {
+     "label": "En haut à gauche"
+    },
+    "ur": {
+     "label": "En haut à droite"
+    },
+    "ll": {
+     "label": "En bas à gauche"
+    },
+    "lr": {
+     "label": "En bas à droite"
+    }
+   }
+  },
+  "ccsphere": {
+   "name": "CC Sphere",
+   "description": "Projette le calque sur une sphère éclairée avec rotation et rayon réglable.",
+   "params": {
+    "radius": {
+     "label": "Rayon"
+    },
+    "rotateY": {
+     "label": "Rotation Y"
+    },
+    "rotateX": {
+     "label": "Rotation X"
+    },
+    "light": {
+     "label": "Intensité lumineuse"
+    },
+    "ambient": {
+     "label": "Ambiante"
+    }
+   }
+  },
+  "cccylinder": {
+   "name": "CC Cylinder",
+   "description": "Enroule le calque autour d'un cylindre éclairé avec un rayon, une hauteur et une rotation.",
+   "params": {
+    "radius": {
+     "label": "Rayon"
+    },
+    "height": {
+     "label": "Hauteur"
+    },
+    "rotateY": {
+     "label": "Rotation Y"
+    },
+    "light": {
+     "label": "Intensité lumineuse"
+    },
+    "ambient": {
+     "label": "Ambiante"
+    }
+   }
+  },
+  "chromakeyae": {
+   "name": "Chroma Key AE",
+   "description": "Insère une couleur dans l'espace YCbCr, avec tolérance et douceur pour les écrans verts ou bleus inégaux.",
+   "params": {
+    "key": {
+     "label": "Couleur clé"
+    },
+    "tolerance": {
+     "label": "Tolérance correspondante"
+    },
+    "softness": {
+     "label": "Douceur assortie"
+    }
+   }
+  },
+  "spillsuppressor": {
+   "name": "Spill Suppressor AE",
+   "description": "Supprime les déversements verts ou bleus sur les bords après une incrustation chromatique tout en restaurant leur luminance.",
+   "params": {
+    "key": {
+     "label": "Couleur clé"
+    },
+    "suppression": {
+     "label": "Répression"
+    },
+    "restore": {
+     "label": "Restauration de Luma"
+    }
+   }
+  },
+  "lumakeyae": {
+   "name": "Luma Key AE",
+   "description": "Supprime les pixels sombres ou clairs par luminance, avec une bande de tolérance douce.",
+   "params": {
+    "threshold": {
+     "label": "Seuil"
+    },
+    "tolerance": {
+     "label": "Tolérance"
+    },
+    "brighter": {
+     "label": "Clé plus lumineuse"
+    }
+   }
+  },
+  "mattechokerae": {
+   "name": "Matte Choker AE",
+   "description": "Érode ou dilate le bord alpha avec un étranglement doux et une douceur des bords.",
+   "params": {
+    "choke": {
+     "label": "Étrangler Mat"
+    },
+    "softness": {
+     "label": "Douceur"
+    }
+   }
+  },
+  "setmatteae": {
+   "name": "Set Matte AE",
+   "description": "Utilise la luminance du calque ci-dessous comme cache pour ce calque, avec inversion et étirement.",
+   "params": {
+    "invert": {
+     "label": "Inverser le mat"
+    },
+    "contrast": {
+     "label": "Contraste mat"
+    }
+   }
+  },
+  "roughenedgesae": {
+   "name": "Roughen Edges AE",
+   "description": "Divise le bord alpha en une bordure fractale irrégulière, avec une échelle et une netteté des bords.",
+   "params": {
+    "border": {
+     "label": "Frontière"
+    },
+    "scale": {
+     "label": "Échelle"
+    },
+    "sharpness": {
+     "label": "Netteté des bords"
+    },
+    "evolution": {
+     "label": "Influence fractale"
+    }
+   }
+  },
+  "cartoonae": {
+   "name": "Cartoon AE",
+   "description": "Cel-ombre le calque en étapes de couleur plates et ajoute des contours d'encre sombre.",
+   "params": {
+    "steps": {
+     "label": "Étapes de couleur"
+    },
+    "edge": {
+     "label": "Force des bords"
+    },
+    "threshold": {
+     "label": "Seuil de bord"
+    },
+    "smoothness": {
+     "label": "Douceur"
+    }
+   }
+  },
+  "glassae": {
+   "name": "Glass AE",
+   "description": "Réfracte le calque à travers la luminance du calque situé en dessous, avec déplacement, douceur et léger éclat.",
+   "params": {
+    "displacement": {
+     "label": "Déplacement"
+    },
+    "softness": {
+     "label": "Douceur"
+    },
+    "light": {
+     "label": "Intensité lumineuse"
+    }
+   }
+  },
+  "ccballaction": {
+   "name": "CC Ball Action",
+   "description": "Échantillonne le calque sur une grille et restitue chaque cellule sous la forme d'une boule 3D ombrée avec des contrôles de dispersion et de taille.",
+   "params": {
+    "spacing": {
+     "label": "Espacement de la grille"
+    },
+    "ball": {
+     "label": "Taille de la balle"
+    },
+    "scatter": {
+     "label": "Dispersion"
+    },
+    "rotate": {
+     "label": "Rotation"
+    }
+   }
   }
  }
 }

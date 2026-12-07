@@ -11704,6 +11704,204 @@
      "label": "ایمبیئنٹ"
     }
    }
+  },
+  "cornerpin": {
+   "name": "Corner Pin",
+   "description": "پروجیکشن ہوموگرافی کے ساتھ پرت کے چاروں کونوں کو چار پوائنٹس پر پن کریں۔",
+   "params": {
+    "ul": {
+     "label": "Upper Left"
+    },
+    "ur": {
+     "label": "Upper Right"
+    },
+    "ll": {
+     "label": "Lower Left"
+    },
+    "lr": {
+     "label": "Lower Right"
+    }
+   }
+  },
+  "ccsphere": {
+   "name": "CC Sphere",
+   "description": "گردش اور ایڈجسٹ رداس کے ساتھ پرت کو روشن کرہ پر پروجیکٹ کرتا ہے۔",
+   "params": {
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "rotateY": {
+     "label": "روٹیشن Y"
+    },
+    "rotateX": {
+     "label": "روٹیشن X"
+    },
+    "light": {
+     "label": "لائٹ کی شدت"
+    },
+    "ambient": {
+     "label": "ایمبیئنٹ"
+    }
+   }
+  },
+  "cccylinder": {
+   "name": "CC Cylinder",
+   "description": "رداس، اونچائی اور گردش کے ساتھ ایک روشن سلنڈر کے گرد تہہ لپیٹتا ہے۔",
+   "params": {
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "height": {
+     "label": "اونچائی"
+    },
+    "rotateY": {
+     "label": "روٹیشن Y"
+    },
+    "light": {
+     "label": "لائٹ کی شدت"
+    },
+    "ambient": {
+     "label": "ایمبیئنٹ"
+    }
+   }
+  },
+  "chromakeyae": {
+   "name": "Chroma Key AE",
+   "description": "ناہموار سبز یا نیلی اسکرینوں کے لیے رواداری اور نرمی کے ساتھ YCbCr جگہ میں ایک رنگ کو کلید کرتا ہے۔",
+   "params": {
+    "key": {
+     "label": "کی رنگ"
+    },
+    "tolerance": {
+     "label": "Matching Tolerance"
+    },
+    "softness": {
+     "label": "Matching Softness"
+    }
+   }
+  },
+  "spillsuppressor": {
+   "name": "Spill Suppressor AE",
+   "description": "کروما کلید کے بعد کناروں سے سبز یا نیلے رنگ کے پھیلنے کو ہٹاتا ہے جبکہ ان کی روشنی کو بحال کرتا ہے۔",
+   "params": {
+    "key": {
+     "label": "کی رنگ"
+    },
+    "suppression": {
+     "label": "Suppression"
+    },
+    "restore": {
+     "label": "Luma Restore"
+    }
+   }
+  },
+  "lumakeyae": {
+   "name": "Luma Key AE",
+   "description": "ایک نرم رواداری بینڈ کے ساتھ، چمک کے ذریعہ سیاہ یا روشن پکسلز کو باہر نکالیں۔",
+   "params": {
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "tolerance": {
+     "label": "ٹالرینس"
+    },
+    "brighter": {
+     "label": "Key Out Brighter"
+    }
+   }
+  },
+  "mattechokerae": {
+   "name": "Matte Choker AE",
+   "description": "ایک نرم دم گھٹنے اور کنارے کی نرمی کے ساتھ الفا کے کنارے کو ختم یا پھیلا دیتا ہے۔",
+   "params": {
+    "choke": {
+     "label": "Choke Matte"
+    },
+    "softness": {
+     "label": "نرمی"
+    }
+   }
+  },
+  "setmatteae": {
+   "name": "Set Matte AE",
+   "description": "الٹا اور اسٹریچ کے ساتھ اس پرت کے لیے نیچے کی پرت کی روشنی کو دھندلا کے طور پر استعمال کرتا ہے۔",
+   "params": {
+    "invert": {
+     "label": "Invert Matte"
+    },
+    "contrast": {
+     "label": "Matte Contrast"
+    }
+   }
+  },
+  "roughenedgesae": {
+   "name": "Roughen Edges AE",
+   "description": "پیمانے اور کنارے کی نفاست کے ساتھ، الفا کنارے کو ایک فریکٹل رگڈ بارڈر میں توڑ دیتا ہے۔",
+   "params": {
+    "border": {
+     "label": "بارڈر"
+    },
+    "scale": {
+     "label": "اسکیل"
+    },
+    "sharpness": {
+     "label": "Edge Sharpness"
+    },
+    "evolution": {
+     "label": "Fractal Influence"
+    }
+   }
+  },
+  "cartoonae": {
+   "name": "Cartoon AE",
+   "description": "سیل پرت کو فلیٹ رنگ کے مراحل میں رنگ دیتا ہے اور سیاہی مائل شکلوں کو شامل کرتا ہے۔",
+   "params": {
+    "steps": {
+     "label": "Color Steps"
+    },
+    "edge": {
+     "label": "کنارے کی شدت"
+    },
+    "threshold": {
+     "label": "Edge Threshold"
+    },
+    "smoothness": {
+     "label": "نرمی"
+    }
+   }
+  },
+  "glassae": {
+   "name": "Glass AE",
+   "description": "نقل مکانی، نرمی اور ہلکی چمک کے ساتھ نیچے کی پرت کی روشنی کے ذریعے پرت کو ریفریکٹ کرتا ہے۔",
+   "params": {
+    "displacement": {
+     "label": "Displacement"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "light": {
+     "label": "لائٹ کی شدت"
+    }
+   }
+  },
+  "ccballaction": {
+   "name": "CC Ball Action",
+   "description": "ایک گرڈ پر پرت کا نمونہ بناتا ہے اور ہر سیل کو سکیٹر اور سائز کنٹرول کے ساتھ شیڈڈ 3D گیند کے طور پر پیش کرتا ہے۔",
+   "params": {
+    "spacing": {
+     "label": "گرڈ کا فاصلہ"
+    },
+    "ball": {
+     "label": "Ball Size"
+    },
+    "scatter": {
+     "label": "اسکیٹر"
+    },
+    "rotate": {
+     "label": "روٹیشن"
+    }
+   }
   }
  }
 }

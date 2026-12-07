@@ -1,0 +1,47 @@
+{
+ "id": "cornerpin",
+ "name": "Corner Pin",
+ "category": "ae",
+ "group": "aedistort",
+ "since": "5.5.5",
+ "description": "Pins the four corners of the layer to four points with a projective homography.",
+ "params": [
+  {
+   "id": "ul",
+   "label": "Upper Left",
+   "type": "point",
+   "default": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "ur",
+   "label": "Upper Right",
+   "type": "point",
+   "default": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "ll",
+   "label": "Lower Left",
+   "type": "point",
+   "default": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "lr",
+   "label": "Lower Right",
+   "type": "point",
+   "default": [
+    1.0,
+    1.0
+   ]
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float2 ul;\nuniform float2 ur;\nuniform float2 ll;\nuniform float2 lr;\nfloat3 cross3(float3 a, float3 b) { return float3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x); }\nhalf4 main(float2 coord) {\n    float2 p0 = ul;\n    float2 p1 = ur;\n    float2 p2 = lr;\n    float2 p3 = ll;\n    float dx1 = p1.x - p2.x;\n    float dx2 = p3.x - p2.x;\n    float dx3 = p0.x - p1.x + p2.x - p3.x;\n    float dy1 = p1.y - p2.y;\n    float dy2 = p3.y - p2.y;\n    float dy3 = p0.y - p1.y + p2.y - p3.y;\n    float g = dx1 * dy2 - dx2 * dy1;\n    if (abs(g) < 1.0e-6) return half4(0.0);\n    float h13 = (dx3 * dy2 - dx2 * dy3) / g;\n    float h23 = (dx1 * dy3 - dx3 * dy1) / g;\n    float h11 = p1.x - p0.x + h13 * p1.x;\n    float h12 = p3.x - p0.x + h23 * p3.x;\n    float h21 = p1.y - p0.y + h13 * p1.y;\n    float h22 = p3.y - p0.y + h23 * p3.y;\n    float h31 = p0.x;\n    float h32 = p0.y;\n    float3 c0 = float3(h11, h12, h31);\n    float3 c1 = float3(h21, h22, h32);\n    float3 c2 = float3(h13, h23, 1.0);\n    float det = dot(c0, cross3(c1, c2));\n    if (abs(det) < 1.0e-8) return half4(0.0);\n    float3 i0 = cross3(c1, c2) / det;\n    float3 i1 = cross3(c2, c0) / det;\n    float3 i2 = cross3(c0, c1) / det;\n    float2 q = (coord - screen.xy) / max(screen.zw, float2(1.0));\n    float3 h = float3(dot(i0.xy, q) + i0.z, dot(i1.xy, q) + i1.z, dot(i2.xy, q) + i2.z);\n    if (abs(h.z) < 1.0e-7) return half4(0.0);\n    float2 uv = h.xy / h.z;\n    if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) return half4(0.0);\n    return image.eval(screen.xy + uv * screen.zw);\n}\n"
+}

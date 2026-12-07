@@ -1,0 +1,35 @@
+{
+ "id": "chromakeyae",
+ "name": "Chroma Key AE",
+ "category": "ae",
+ "group": "aekey",
+ "since": "5.5.5",
+ "description": "Keys a colour in YCbCr space, with tolerance and softness for uneven green or blue screens.",
+ "params": [
+  {
+   "id": "key",
+   "label": "Key Color",
+   "type": "color",
+   "default": "#ff22cc44"
+  },
+  {
+   "id": "tolerance",
+   "label": "Matching Tolerance",
+   "type": "float",
+   "default": 0.2,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "softness",
+   "label": "Matching Softness",
+   "type": "float",
+   "default": 0.08,
+   "min": 0.001,
+   "max": 0.5,
+   "step": 0.001
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nlayout(color) uniform half4 key;\nuniform float tolerance;\nuniform float softness;\nfloat2 chroma(float3 c) {\n    float y = dot(c, float3(0.299, 0.587, 0.114));\n    return float2(c.b - y, c.r - y);\n}\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    if (src.a <= 0.0) return src;\n    float a = max(float(src.a), 0.0001);\n    float3 c = float3(src.rgb) / a;\n    float2 d = chroma(c) - chroma(float3(key.rgb));\n    float dist = length(d);\n    float t = clamp(tolerance, 0.0, 1.0);\n    float f = max(softness, 0.0001);\n    float alpha = smoothstep(t, t + f, dist);\n    return src * half(alpha);\n}\n"
+}

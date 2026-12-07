@@ -11704,6 +11704,204 @@
      "label": "Môi trường xung quanh"
     }
    }
+  },
+  "cornerpin": {
+   "name": "Corner Pin",
+   "description": "Ghim bốn góc của lớp vào bốn điểm bằng hình chiếu tương đồng.",
+   "params": {
+    "ul": {
+     "label": "Phía trên bên trái"
+    },
+    "ur": {
+     "label": "Phía trên bên phải"
+    },
+    "ll": {
+     "label": "Phía dưới bên trái"
+    },
+    "lr": {
+     "label": "Phía dưới bên phải"
+    }
+   }
+  },
+  "ccsphere": {
+   "name": "CC Sphere",
+   "description": "Chiếu lớp lên một quả cầu sáng có khả năng xoay và bán kính có thể điều chỉnh.",
+   "params": {
+    "radius": {
+     "label": "Bán kính"
+    },
+    "rotateY": {
+     "label": "Xoay Y"
+    },
+    "rotateX": {
+     "label": "Xoay X"
+    },
+    "light": {
+     "label": "Cường độ ánh sáng"
+    },
+    "ambient": {
+     "label": "Môi trường xung quanh"
+    }
+   }
+  },
+  "cccylinder": {
+   "name": "CC Cylinder",
+   "description": "Bao bọc lớp xung quanh một hình trụ sáng với bán kính, chiều cao và góc quay.",
+   "params": {
+    "radius": {
+     "label": "Bán kính"
+    },
+    "height": {
+     "label": "Chiều cao"
+    },
+    "rotateY": {
+     "label": "Xoay Y"
+    },
+    "light": {
+     "label": "Cường độ ánh sáng"
+    },
+    "ambient": {
+     "label": "Môi trường xung quanh"
+    }
+   }
+  },
+  "chromakeyae": {
+   "name": "Chroma Key AE",
+   "description": "Tạo màu trong không gian YCbCr, có dung sai và độ mềm cho màn hình xanh lục hoặc xanh lam không đồng đều.",
+   "params": {
+    "key": {
+     "label": "Màu chủ đạo"
+    },
+    "tolerance": {
+     "label": "Dung sai phù hợp"
+    },
+    "softness": {
+     "label": "Độ mềm phù hợp"
+    }
+   }
+  },
+  "spillsuppressor": {
+   "name": "Spill Suppressor AE",
+   "description": "Loại bỏ hiện tượng tràn màu xanh lá cây hoặc xanh lam khỏi các cạnh sau phím sắc độ trong khi khôi phục độ chói của chúng.",
+   "params": {
+    "key": {
+     "label": "Màu chủ đạo"
+    },
+    "suppression": {
+     "label": "Đàn áp"
+    },
+    "restore": {
+     "label": "Khôi phục Luma"
+    }
+   }
+  },
+  "lumakeyae": {
+   "name": "Luma Key AE",
+   "description": "Loại bỏ các pixel tối hoặc sáng theo độ chói, với dải dung sai mềm.",
+   "params": {
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "tolerance": {
+     "label": "Dung sai"
+    },
+    "brighter": {
+     "label": "Key Out Sáng hơn"
+    }
+   }
+  },
+  "mattechokerae": {
+   "name": "Matte Choker AE",
+   "description": "Làm xói mòn hoặc làm giãn cạnh alpha bằng cuộn cảm mềm và độ mềm của cạnh.",
+   "params": {
+    "choke": {
+     "label": "Choke Matte"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    }
+   }
+  },
+  "setmatteae": {
+   "name": "Set Matte AE",
+   "description": "Sử dụng độ sáng của lớp bên dưới làm lớp nền mờ cho lớp này, có tính năng đảo ngược và kéo dài.",
+   "params": {
+    "invert": {
+     "label": "Đảo ngược Matte"
+    },
+    "contrast": {
+     "label": "Độ tương phản mờ"
+    }
+   }
+  },
+  "roughenedgesae": {
+   "name": "Roughen Edges AE",
+   "description": "Phá vỡ cạnh alpha thành một đường viền rời rạc fractal, có độ sắc nét theo tỷ lệ và cạnh.",
+   "params": {
+    "border": {
+     "label": "Biên giới"
+    },
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "sharpness": {
+     "label": "Độ sắc nét của cạnh"
+    },
+    "evolution": {
+     "label": "Ảnh hưởng Fractal"
+    }
+   }
+  },
+  "cartoonae": {
+   "name": "Cartoon AE",
+   "description": "Cel-tô bóng lớp này thành các bước màu phẳng và thêm các đường viền mực tối.",
+   "params": {
+    "steps": {
+     "label": "Các bước màu"
+    },
+    "edge": {
+     "label": "Sức mạnh cạnh"
+    },
+    "threshold": {
+     "label": "Ngưỡng cạnh"
+    },
+    "smoothness": {
+     "label": "Độ mượt"
+    }
+   }
+  },
+  "glassae": {
+   "name": "Glass AE",
+   "description": "Khúc xạ lớp thông qua độ chói của lớp bên dưới, với độ dịch chuyển, độ mềm và ánh sáng nhẹ.",
+   "params": {
+    "displacement": {
+     "label": "Độ dịch chuyển"
+    },
+    "softness": {
+     "label": "Sự mềm mại"
+    },
+    "light": {
+     "label": "Cường độ ánh sáng"
+    }
+   }
+  },
+  "ccballaction": {
+   "name": "CC Ball Action",
+   "description": "Lấy mẫu lớp trên lưới và hiển thị từng ô dưới dạng quả bóng 3D được tô bóng với các điều khiển phân tán và kích thước.",
+   "params": {
+    "spacing": {
+     "label": "Khoảng cách lưới"
+    },
+    "ball": {
+     "label": "Kích thước bóng"
+    },
+    "scatter": {
+     "label": "Phân tán"
+    },
+    "rotate": {
+     "label": "Xoay"
+    }
+   }
   }
  }
 }

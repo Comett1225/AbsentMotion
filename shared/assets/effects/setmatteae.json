@@ -1,0 +1,26 @@
+{
+ "id": "setmatteae",
+ "name": "Set Matte AE",
+ "category": "ae",
+ "group": "aekey",
+ "since": "5.5.5",
+ "description": "Uses the luminance of the layer below as a matte for this layer, with inversion and stretch.",
+ "params": [
+  {
+   "id": "invert",
+   "label": "Invert Matte",
+   "type": "switch",
+   "default": 0
+  },
+  {
+   "id": "contrast",
+   "label": "Matte Contrast",
+   "type": "float",
+   "default": 1,
+   "min": 0.1,
+   "max": 4,
+   "step": 0.01
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform shader below;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float invert;\nuniform float contrast;\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    half4 m = below.eval(coord);\n    float a = max(float(m.a), 0.0001);\n    float l = dot(float3(m.rgb) / a, float3(0.2126, 0.7152, 0.0722));\n    if (invert > 0.5) l = 1.0 - l;\n    l = clamp((l - 0.5) * contrast + 0.5, 0.0, 1.0);\n    return src * half(l * float(m.a));\n}\n"
+}

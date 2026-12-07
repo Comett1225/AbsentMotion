@@ -11704,6 +11704,204 @@
      "label": "Ембіент"
     }
    }
+  },
+  "cornerpin": {
+   "name": "Corner Pin",
+   "description": "Прикріплює чотири кути шару до чотирьох точок за допомогою проективної гомографії.",
+   "params": {
+    "ul": {
+     "label": "Верхній лівий"
+    },
+    "ur": {
+     "label": "Верхній правий"
+    },
+    "ll": {
+     "label": "Нижній лівий"
+    },
+    "lr": {
+     "label": "Нижній правий"
+    }
+   }
+  },
+  "ccsphere": {
+   "name": "CC Sphere",
+   "description": "Проектує шар на освітлену сферу з обертанням і регульованим радіусом.",
+   "params": {
+    "radius": {
+     "label": "Радіус"
+    },
+    "rotateY": {
+     "label": "Поворот Y"
+    },
+    "rotateX": {
+     "label": "Обертання X"
+    },
+    "light": {
+     "label": "Інтенсивність світла"
+    },
+    "ambient": {
+     "label": "Навколишній"
+    }
+   }
+  },
+  "cccylinder": {
+   "name": "CC Cylinder",
+   "description": "Обертає шар навколо освітленого циліндра з радіусом, висотою та обертанням.",
+   "params": {
+    "radius": {
+     "label": "Радіус"
+    },
+    "height": {
+     "label": "Висота"
+    },
+    "rotateY": {
+     "label": "Поворот Y"
+    },
+    "light": {
+     "label": "Інтенсивність світла"
+    },
+    "ambient": {
+     "label": "Навколишній"
+    }
+   }
+  },
+  "chromakeyae": {
+   "name": "Chroma Key AE",
+   "description": "Встановлює колір у просторі YCbCr із допуском і м’якістю для нерівномірних зелених або синіх екранів.",
+   "params": {
+    "key": {
+     "label": "Колір ключа"
+    },
+    "tolerance": {
+     "label": "Допуск на відповідність"
+    },
+    "softness": {
+     "label": "Відповідна м’якість"
+    }
+   }
+  },
+  "spillsuppressor": {
+   "name": "Spill Suppressor AE",
+   "description": "Усуває зелене або синє плями з країв після хроматичного ключа, одночасно відновлюючи їх яскравість.",
+   "params": {
+    "key": {
+     "label": "Колір ключа"
+    },
+    "suppression": {
+     "label": "Придушення"
+    },
+    "restore": {
+     "label": "Відновлення яскравості"
+    }
+   }
+  },
+  "lumakeyae": {
+   "name": "Luma Key AE",
+   "description": "Виділяє темні або яскраві пікселі за яскравістю з м’якою смугою допуску.",
+   "params": {
+    "threshold": {
+     "label": "Поріг"
+    },
+    "tolerance": {
+     "label": "Толерантність"
+    },
+    "brighter": {
+     "label": "Key Out Brighter"
+    }
+   }
+  },
+  "mattechokerae": {
+   "name": "Matte Choker AE",
+   "description": "Знищує або розширює альфа-краї за допомогою м’якого дроселя та м’якості країв.",
+   "params": {
+    "choke": {
+     "label": "Choke Matte"
+    },
+    "softness": {
+     "label": "М'якість"
+    }
+   }
+  },
+  "setmatteae": {
+   "name": "Set Matte AE",
+   "description": "Використовує яскравість шару нижче як матовий для цього шару з інверсією та розтягуванням.",
+   "params": {
+    "invert": {
+     "label": "Інвертувати матовий"
+    },
+    "contrast": {
+     "label": "Матовий контраст"
+    }
+   }
+  },
+  "roughenedgesae": {
+   "name": "Roughen Edges AE",
+   "description": "Розбиває альфа-край на фрактальну нерівну межу з масштабом і чіткістю країв.",
+   "params": {
+    "border": {
+     "label": "Кордон"
+    },
+    "scale": {
+     "label": "Масштаб"
+    },
+    "sharpness": {
+     "label": "Чіткість країв"
+    },
+    "evolution": {
+     "label": "Фрактальний вплив"
+    }
+   }
+  },
+  "cartoonae": {
+   "name": "Cartoon AE",
+   "description": "Cel-відтінює шар у плоскі кольорові сходинки та додає контури темного чорнила.",
+   "params": {
+    "steps": {
+     "label": "Кольорові кроки"
+    },
+    "edge": {
+     "label": "Міцність краю"
+    },
+    "threshold": {
+     "label": "Граничний поріг"
+    },
+    "smoothness": {
+     "label": "Гладкість"
+    }
+   }
+  },
+  "glassae": {
+   "name": "Glass AE",
+   "description": "Заломлює шар через яскравість нижнього шару зі зміщенням, м’якістю та легким блиском.",
+   "params": {
+    "displacement": {
+     "label": "Переміщення"
+    },
+    "softness": {
+     "label": "М'якість"
+    },
+    "light": {
+     "label": "Інтенсивність світла"
+    }
+   }
+  },
+  "ccballaction": {
+   "name": "CC Ball Action",
+   "description": "Вибірка шару на сітці та візуалізація кожної комірки як затіненої 3D-кулі з параметрами розсіювання та розміру.",
+   "params": {
+    "spacing": {
+     "label": "Інтервал сітки"
+    },
+    "ball": {
+     "label": "Розмір м'яча"
+    },
+    "scatter": {
+     "label": "Розкид"
+    },
+    "rotate": {
+     "label": "Обертання"
+    }
+   }
   }
  }
 }

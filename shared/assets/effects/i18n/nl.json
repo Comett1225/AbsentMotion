@@ -11704,6 +11704,204 @@
      "label": "Omgeving"
     }
    }
+  },
+  "cornerpin": {
+   "name": "Corner Pin",
+   "description": "Pint de vier hoeken van de laag vast op vier punten met een projectieve homografie.",
+   "params": {
+    "ul": {
+     "label": "Linksboven"
+    },
+    "ur": {
+     "label": "Rechtsboven"
+    },
+    "ll": {
+     "label": "Linksonder"
+    },
+    "lr": {
+     "label": "Rechtsonder"
+    }
+   }
+  },
+  "ccsphere": {
+   "name": "CC Sphere",
+   "description": "Projecteert de laag op een verlichte bol met rotatie en instelbare straal.",
+   "params": {
+    "radius": {
+     "label": "Straal"
+    },
+    "rotateY": {
+     "label": "Rotatie Y"
+    },
+    "rotateX": {
+     "label": "Rotatie X"
+    },
+    "light": {
+     "label": "Lichtintensiteit"
+    },
+    "ambient": {
+     "label": "Omgeving"
+    }
+   }
+  },
+  "cccylinder": {
+   "name": "CC Cylinder",
+   "description": "Wikkelt de laag rond een verlichte cilinder met straal, hoogte en rotatie.",
+   "params": {
+    "radius": {
+     "label": "Straal"
+    },
+    "height": {
+     "label": "Hoogte"
+    },
+    "rotateY": {
+     "label": "Rotatie Y"
+    },
+    "light": {
+     "label": "Lichtintensiteit"
+    },
+    "ambient": {
+     "label": "Omgeving"
+    }
+   }
+  },
+  "chromakeyae": {
+   "name": "Chroma Key AE",
+   "description": "Toetst een kleur in de YCbCr-ruimte in, met tolerantie en zachtheid voor ongelijkmatige groene of blauwe schermen.",
+   "params": {
+    "key": {
+     "label": "Toetskleur"
+    },
+    "tolerance": {
+     "label": "Overeenkomende tolerantie"
+    },
+    "softness": {
+     "label": "Bijpassende zachtheid"
+    }
+   }
+  },
+  "spillsuppressor": {
+   "name": "Spill Suppressor AE",
+   "description": "Verwijdert groene of blauwe vlekken van randen na een Chroma Key, terwijl de helderheid ervan wordt hersteld.",
+   "params": {
+    "key": {
+     "label": "Toetskleur"
+    },
+    "suppression": {
+     "label": "Onderdrukking"
+    },
+    "restore": {
+     "label": "Luma herstellen"
+    }
+   }
+  },
+  "lumakeyae": {
+   "name": "Luma Key AE",
+   "description": "Verwijdert donkere of heldere pixels op basis van luminantie, met een zachte tolerantieband.",
+   "params": {
+    "threshold": {
+     "label": "Drempel"
+    },
+    "tolerance": {
+     "label": "Tolerantie"
+    },
+    "brighter": {
+     "label": "Sleutel helderder uit"
+    }
+   }
+  },
+  "mattechokerae": {
+   "name": "Matte Choker AE",
+   "description": "Erodeert of verwijdt de alfa-rand met een zachte choke en randzachtheid.",
+   "params": {
+    "choke": {
+     "label": "Choke mat"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    }
+   }
+  },
+  "setmatteae": {
+   "name": "Set Matte AE",
+   "description": "Gebruikt de luminantie van de onderliggende laag als mat voor deze laag, met inversie en rek.",
+   "params": {
+    "invert": {
+     "label": "Matte omkeren"
+    },
+    "contrast": {
+     "label": "Matcontrast"
+    }
+   }
+  },
+  "roughenedgesae": {
+   "name": "Roughen Edges AE",
+   "description": "Breekt de alfarand op in een fractale rafelige rand, met schaal en randscherpte.",
+   "params": {
+    "border": {
+     "label": "Rand"
+    },
+    "scale": {
+     "label": "Schaal"
+    },
+    "sharpness": {
+     "label": "Randscherpte"
+    },
+    "evolution": {
+     "label": "Fractale invloed"
+    }
+   }
+  },
+  "cartoonae": {
+   "name": "Cartoon AE",
+   "description": "Cel-schaduwt de laag in vlakke kleurstappen en voegt donkere inktcontouren toe.",
+   "params": {
+    "steps": {
+     "label": "Kleurstappen"
+    },
+    "edge": {
+     "label": "Randsterkte"
+    },
+    "threshold": {
+     "label": "Randdrempel"
+    },
+    "smoothness": {
+     "label": "Gladheid"
+    }
+   }
+  },
+  "glassae": {
+   "name": "Glass AE",
+   "description": "Brekt de laag door de luminantie van de onderliggende laag, met verplaatsing, zachtheid en een lichte glans.",
+   "params": {
+    "displacement": {
+     "label": "Verplaatsing"
+    },
+    "softness": {
+     "label": "Zachtheid"
+    },
+    "light": {
+     "label": "Lichtintensiteit"
+    }
+   }
+  },
+  "ccballaction": {
+   "name": "CC Ball Action",
+   "description": "Neemt monsters van de laag op een raster en geeft elke cel weer als een gearceerde 3D-bal met spreidings- en grootteregelaars.",
+   "params": {
+    "spacing": {
+     "label": "Rasterafstand"
+    },
+    "ball": {
+     "label": "Balgrootte"
+    },
+    "scatter": {
+     "label": "Verstrooi"
+    },
+    "rotate": {
+     "label": "Rotatie"
+    }
+   }
   }
  }
 }

@@ -11704,6 +11704,204 @@
      "label": "주변"
     }
    }
+  },
+  "cornerpin": {
+   "name": "Corner Pin",
+   "description": "투영 호모그래피를 사용하여 레이어의 네 모서리를 네 점에 고정합니다.",
+   "params": {
+    "ul": {
+     "label": "왼쪽 위"
+    },
+    "ur": {
+     "label": "오른쪽 상단"
+    },
+    "ll": {
+     "label": "왼쪽 아래"
+    },
+    "lr": {
+     "label": "오른쪽 아래"
+    }
+   }
+  },
+  "ccsphere": {
+   "name": "CC Sphere",
+   "description": "회전 및 조정 가능한 반경을 사용하여 조명이 켜진 구에 레이어를 투영합니다.",
+   "params": {
+    "radius": {
+     "label": "반경"
+    },
+    "rotateY": {
+     "label": "Y 회전"
+    },
+    "rotateX": {
+     "label": "회전 X"
+    },
+    "light": {
+     "label": "빛의 강도"
+    },
+    "ambient": {
+     "label": "주변"
+    }
+   }
+  },
+  "cccylinder": {
+   "name": "CC Cylinder",
+   "description": "반경, 높이 및 회전을 사용하여 조명이 켜진 원통 주위에 레이어를 래핑합니다.",
+   "params": {
+    "radius": {
+     "label": "반경"
+    },
+    "height": {
+     "label": "키"
+    },
+    "rotateY": {
+     "label": "Y 회전"
+    },
+    "light": {
+     "label": "빛의 강도"
+    },
+    "ambient": {
+     "label": "주변"
+    }
+   }
+  },
+  "chromakeyae": {
+   "name": "Chroma Key AE",
+   "description": "고르지 못한 녹색 또는 파란색 화면에 대한 허용 오차와 부드러움을 사용하여 YCbCr 공간에 색상을 입력합니다.",
+   "params": {
+    "key": {
+     "label": "키 색상"
+    },
+    "tolerance": {
+     "label": "일치 허용오차"
+    },
+    "softness": {
+     "label": "어울리는 부드러움"
+    }
+   }
+  },
+  "spillsuppressor": {
+   "name": "Spill Suppressor AE",
+   "description": "휘도를 복원하는 동시에 크로마 키 이후 가장자리에서 녹색 또는 파란색 번짐을 제거합니다.",
+   "params": {
+    "key": {
+     "label": "키 색상"
+    },
+    "suppression": {
+     "label": "진압"
+    },
+    "restore": {
+     "label": "루마 복원"
+    }
+   }
+  },
+  "lumakeyae": {
+   "name": "Luma Key AE",
+   "description": "부드러운 공차 대역을 사용하여 휘도에 따라 어둡거나 밝은 픽셀을 키아웃합니다.",
+   "params": {
+    "threshold": {
+     "label": "임계값"
+    },
+    "tolerance": {
+     "label": "관용"
+    },
+    "brighter": {
+     "label": "키 아웃 더 밝게"
+    }
+   }
+  },
+  "mattechokerae": {
+   "name": "Matte Choker AE",
+   "description": "부드러운 초크와 가장자리 부드러움으로 알파 가장자리를 침식하거나 확장합니다.",
+   "params": {
+    "choke": {
+     "label": "초크 매트"
+    },
+    "softness": {
+     "label": "부드러움"
+    }
+   }
+  },
+  "setmatteae": {
+   "name": "Set Matte AE",
+   "description": "반전 및 늘이기 기능을 사용하여 아래 레이어의 광도를 이 레이어의 매트로 사용합니다.",
+   "params": {
+    "invert": {
+     "label": "매트 반전"
+    },
+    "contrast": {
+     "label": "무광택 대비"
+    }
+   }
+  },
+  "roughenedgesae": {
+   "name": "Roughen Edges AE",
+   "description": "알파 가장자리를 크기와 가장자리 선명도를 사용하여 프랙탈 불규칙한 테두리로 나눕니다.",
+   "params": {
+    "border": {
+     "label": "테두리"
+    },
+    "scale": {
+     "label": "규모"
+    },
+    "sharpness": {
+     "label": "가장자리 선명도"
+    },
+    "evolution": {
+     "label": "프랙탈 영향"
+    }
+   }
+  },
+  "cartoonae": {
+   "name": "Cartoon AE",
+   "description": "레이어를 평면 색상 단계로 Cel 음영처리하고 어두운 잉크 윤곽을 추가합니다.",
+   "params": {
+    "steps": {
+     "label": "색상 단계"
+    },
+    "edge": {
+     "label": "가장자리 강도"
+    },
+    "threshold": {
+     "label": "에지 임계값"
+    },
+    "smoothness": {
+     "label": "부드러움"
+    }
+   }
+  },
+  "glassae": {
+   "name": "Glass AE",
+   "description": "변위, 부드러움 및 밝은 광택을 사용하여 아래 레이어의 휘도를 통해 레이어를 굴절시킵니다.",
+   "params": {
+    "displacement": {
+     "label": "변위"
+    },
+    "softness": {
+     "label": "부드러움"
+    },
+    "light": {
+     "label": "빛의 강도"
+    }
+   }
+  },
+  "ccballaction": {
+   "name": "CC Ball Action",
+   "description": "그리드의 레이어를 샘플링하고 분산 및 크기 제어를 통해 각 셀을 음영 처리된 3D 공으로 렌더링합니다.",
+   "params": {
+    "spacing": {
+     "label": "그리드 간격"
+    },
+    "ball": {
+     "label": "공 크기"
+    },
+    "scatter": {
+     "label": "흩어지다"
+    },
+    "rotate": {
+     "label": "회전"
+    }
+   }
   }
  }
 }

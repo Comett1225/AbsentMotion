@@ -11704,6 +11704,204 @@
      "label": "পরিবেষ্টিত"
     }
    }
+  },
+  "cornerpin": {
+   "name": "Corner Pin",
+   "description": "একটি প্রজেক্টিভ হোমোগ্রাফি দিয়ে স্তরের চারটি কোণে চারটি বিন্দুতে পিন করুন।",
+   "params": {
+    "ul": {
+     "label": "উপরের বাম"
+    },
+    "ur": {
+     "label": "উপরের ডানদিকে"
+    },
+    "ll": {
+     "label": "নিচের বাম"
+    },
+    "lr": {
+     "label": "নিচের ডানে"
+    }
+   }
+  },
+  "ccsphere": {
+   "name": "CC Sphere",
+   "description": "ঘূর্ণন এবং সামঞ্জস্যযোগ্য ব্যাসার্ধ সহ একটি আলোক গোলকের উপর স্তরটিকে প্রজেক্ট করে।",
+   "params": {
+    "radius": {
+     "label": "ব্যাসার্ধ"
+    },
+    "rotateY": {
+     "label": "ঘূর্ণন Y"
+    },
+    "rotateX": {
+     "label": "ঘূর্ণন X"
+    },
+    "light": {
+     "label": "আলোর তীব্রতা"
+    },
+    "ambient": {
+     "label": "পরিবেষ্টিত"
+    }
+   }
+  },
+  "cccylinder": {
+   "name": "CC Cylinder",
+   "description": "ব্যাসার্ধ, উচ্চতা এবং ঘূর্ণন সহ একটি আলোকিত সিলিন্ডারের চারপাশে স্তরটি আবৃত করে।",
+   "params": {
+    "radius": {
+     "label": "ব্যাসার্ধ"
+    },
+    "height": {
+     "label": "উচ্চতা"
+    },
+    "rotateY": {
+     "label": "ঘূর্ণন Y"
+    },
+    "light": {
+     "label": "আলোর তীব্রতা"
+    },
+    "ambient": {
+     "label": "পরিবেষ্টিত"
+    }
+   }
+  },
+  "chromakeyae": {
+   "name": "Chroma Key AE",
+   "description": "অসম সবুজ বা নীল পর্দার জন্য সহনশীলতা এবং কোমলতা সহ YCbCr স্পেসে একটি রঙ কী।",
+   "params": {
+    "key": {
+     "label": "কী রঙ"
+    },
+    "tolerance": {
+     "label": "ম্যাচিং টলারেন্স"
+    },
+    "softness": {
+     "label": "ম্যাচিং কোমলতা"
+    }
+   }
+  },
+  "spillsuppressor": {
+   "name": "Spill Suppressor AE",
+   "description": "তাদের উজ্জ্বলতা পুনরুদ্ধার করার সময় একটি ক্রোমা কী পরে প্রান্ত থেকে সবুজ বা নীল ছিটকে সরিয়ে দেয়।",
+   "params": {
+    "key": {
+     "label": "কী রঙ"
+    },
+    "suppression": {
+     "label": "দমন"
+    },
+    "restore": {
+     "label": "লুমা পুনরুদ্ধার"
+    }
+   }
+  },
+  "lumakeyae": {
+   "name": "Luma Key AE",
+   "description": "একটি নরম সহনশীলতা ব্যান্ডের সাহায্যে উজ্জ্বল বা উজ্জ্বল পিক্সেলগুলিকে কী আউট করে।",
+   "params": {
+    "threshold": {
+     "label": "প্রান্তিক"
+    },
+    "tolerance": {
+     "label": "সহনশীলতা"
+    },
+    "brighter": {
+     "label": "কী আউট উজ্জ্বল"
+    }
+   }
+  },
+  "mattechokerae": {
+   "name": "Matte Choker AE",
+   "description": "একটি নরম দমবন্ধ এবং প্রান্ত কোমলতা সঙ্গে আলফা প্রান্ত ক্ষয় বা dilates.",
+   "params": {
+    "choke": {
+     "label": "চোক ম্যাট"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    }
+   }
+  },
+  "setmatteae": {
+   "name": "Set Matte AE",
+   "description": "এই স্তরের জন্য একটি ম্যাট হিসাবে নীচের স্তরের আলোকসজ্জা ব্যবহার করে, বিপরীত এবং প্রসারিত।",
+   "params": {
+    "invert": {
+     "label": "উল্টানো ম্যাট"
+    },
+    "contrast": {
+     "label": "ম্যাট কনট্রাস্ট"
+    }
+   }
+  },
+  "roughenedgesae": {
+   "name": "Roughen Edges AE",
+   "description": "স্কেল এবং প্রান্তের তীক্ষ্ণতা সহ আলফা প্রান্তকে একটি ফ্র্যাক্টাল র‍্যাগড বর্ডারে ভেঙে দেয়।",
+   "params": {
+    "border": {
+     "label": "সীমান্ত"
+    },
+    "scale": {
+     "label": "স্কেল"
+    },
+    "sharpness": {
+     "label": "প্রান্ত তীক্ষ্ণতা"
+    },
+    "evolution": {
+     "label": "ফ্র্যাক্টাল প্রভাব"
+    }
+   }
+  },
+  "cartoonae": {
+   "name": "Cartoon AE",
+   "description": "সেল স্তরটিকে ফ্ল্যাট রঙের ধাপে শেড করে এবং গাঢ় কালি কনট্যুর যোগ করে।",
+   "params": {
+    "steps": {
+     "label": "রঙের ধাপ"
+    },
+    "edge": {
+     "label": "প্রান্ত শক্তি"
+    },
+    "threshold": {
+     "label": "এজ থ্রেশহোল্ড"
+    },
+    "smoothness": {
+     "label": "মসৃণতা"
+    }
+   }
+  },
+  "glassae": {
+   "name": "Glass AE",
+   "description": "স্থানচ্যুতি, স্নিগ্ধতা এবং হালকা আভা সহ নীচের স্তরটির আলোকসজ্জার মাধ্যমে স্তরটিকে প্রতিসৃত করে।",
+   "params": {
+    "displacement": {
+     "label": "স্থানচ্যুতি"
+    },
+    "softness": {
+     "label": "কোমলতা"
+    },
+    "light": {
+     "label": "আলোর তীব্রতা"
+    }
+   }
+  },
+  "ccballaction": {
+   "name": "CC Ball Action",
+   "description": "একটি গ্রিডে স্তরটিকে নমুনা করে এবং প্রতিটি কক্ষকে ছত্রভঙ্গ এবং আকার নিয়ন্ত্রণ সহ একটি ছায়াযুক্ত 3D বল হিসাবে রেন্ডার করে৷",
+   "params": {
+    "spacing": {
+     "label": "গ্রিড স্পেসিং"
+    },
+    "ball": {
+     "label": "বলের সাইজ"
+    },
+    "scatter": {
+     "label": "বিচ্ছুরণ"
+    },
+    "rotate": {
+     "label": "ঘূর্ণন"
+    }
+   }
   }
  }
 }

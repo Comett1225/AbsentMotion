@@ -11704,6 +11704,204 @@
      "label": "Ortam"
     }
    }
+  },
+  "cornerpin": {
+   "name": "Corner Pin",
+   "description": "Projektif homografi ile katmanın dört köşesini dört noktaya sabitler.",
+   "params": {
+    "ul": {
+     "label": "Sol Üst"
+    },
+    "ur": {
+     "label": "Sağ Üst"
+    },
+    "ll": {
+     "label": "Sol Alt"
+    },
+    "lr": {
+     "label": "Sağ Alt"
+    }
+   }
+  },
+  "ccsphere": {
+   "name": "CC Sphere",
+   "description": "Katmanı, dönüş ve ayarlanabilir yarıçap ile yanan bir kürenin üzerine yansıtır.",
+   "params": {
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "rotateY": {
+     "label": "Döndürme Y"
+    },
+    "rotateX": {
+     "label": "Döndürme X"
+    },
+    "light": {
+     "label": "Işık Yoğunluğu"
+    },
+    "ambient": {
+     "label": "Ortam"
+    }
+   }
+  },
+  "cccylinder": {
+   "name": "CC Cylinder",
+   "description": "Katmanı yarıçapı, yüksekliği ve dönüşü olan yanan bir silindirin etrafına sarar.",
+   "params": {
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "height": {
+     "label": "Yükseklik"
+    },
+    "rotateY": {
+     "label": "Döndürme Y"
+    },
+    "light": {
+     "label": "Işık Yoğunluğu"
+    },
+    "ambient": {
+     "label": "Ortam"
+    }
+   }
+  },
+  "chromakeyae": {
+   "name": "Chroma Key AE",
+   "description": "Düzensiz yeşil veya mavi ekranlar için tolerans ve yumuşaklıkla YCbCr alanında bir renk tuşlar.",
+   "params": {
+    "key": {
+     "label": "Anahtar Rengi"
+    },
+    "tolerance": {
+     "label": "Uyumlu Tolerans"
+    },
+    "softness": {
+     "label": "Eşleşen Yumuşaklık"
+    }
+   }
+  },
+  "spillsuppressor": {
+   "name": "Spill Suppressor AE",
+   "description": "Parlaklıklarını geri kazandırırken, bir renk anahtarından sonra kenarlardaki yeşil veya mavi dökülmeyi giderir.",
+   "params": {
+    "key": {
+     "label": "Anahtar Rengi"
+    },
+    "suppression": {
+     "label": "Bastırma"
+    },
+    "restore": {
+     "label": "Luma Geri Yükleme"
+    }
+   }
+  },
+  "lumakeyae": {
+   "name": "Luma Key AE",
+   "description": "Yumuşak bir tolerans bandıyla koyu veya parlak pikselleri parlaklığa göre ayırır.",
+   "params": {
+    "threshold": {
+     "label": "Eşik"
+    },
+    "tolerance": {
+     "label": "Hoşgörü"
+    },
+    "brighter": {
+     "label": "Anahtar Çıkışı Daha Parlak"
+    }
+   }
+  },
+  "mattechokerae": {
+   "name": "Matte Choker AE",
+   "description": "Yumuşak bir boğma ve kenar yumuşaklığıyla alfa kenarını aşındırır veya genişletir.",
+   "params": {
+    "choke": {
+     "label": "Şok Mat"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    }
+   }
+  },
+  "setmatteae": {
+   "name": "Set Matte AE",
+   "description": "Ters çevirme ve uzatma ile bu katman için örtü olarak aşağıdaki katmanın parlaklığını kullanır.",
+   "params": {
+    "invert": {
+     "label": "Matı Ters Çevir"
+    },
+    "contrast": {
+     "label": "Mat Kontrast"
+    }
+   }
+  },
+  "roughenedgesae": {
+   "name": "Roughen Edges AE",
+   "description": "Alfa kenarını ölçek ve kenar keskinliğiyle fraktal düzensiz bir kenarlığa böler.",
+   "params": {
+    "border": {
+     "label": "Sınır"
+    },
+    "scale": {
+     "label": "Ölçek"
+    },
+    "sharpness": {
+     "label": "Kenar Keskinliği"
+    },
+    "evolution": {
+     "label": "Fraktal Etkisi"
+    }
+   }
+  },
+  "cartoonae": {
+   "name": "Cartoon AE",
+   "description": "Cel, katmanı düz renk adımları halinde gölgelendirir ve koyu mürekkep konturları ekler.",
+   "params": {
+    "steps": {
+     "label": "Renk Adımları"
+    },
+    "edge": {
+     "label": "Kenar Gücü"
+    },
+    "threshold": {
+     "label": "Kenar Eşiği"
+    },
+    "smoothness": {
+     "label": "Pürüzsüzlük"
+    }
+   }
+  },
+  "glassae": {
+   "name": "Glass AE",
+   "description": "Katmanı, alttaki katmanın parlaklığı yoluyla yer değiştirme, yumuşaklık ve hafif bir parlaklıkla kırar.",
+   "params": {
+    "displacement": {
+     "label": "Yer Değiştirme"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
+    },
+    "light": {
+     "label": "Işık Yoğunluğu"
+    }
+   }
+  },
+  "ccballaction": {
+   "name": "CC Ball Action",
+   "description": "Katmanı bir ızgara üzerinde örnekler ve her hücreyi dağılım ve boyut kontrolleriyle gölgeli bir 3B top olarak işler.",
+   "params": {
+    "spacing": {
+     "label": "Izgara Aralığı"
+    },
+    "ball": {
+     "label": "Top Boyutu"
+    },
+    "scatter": {
+     "label": "Dağılım"
+    },
+    "rotate": {
+     "label": "Döndürme"
+    }
+   }
   }
  }
 }

@@ -1,0 +1,36 @@
+{
+ "id": "spillsuppressor",
+ "name": "Spill Suppressor AE",
+ "category": "ae",
+ "group": "aekey",
+ "since": "5.5.5",
+ "description": "Removes green or blue spill from edges after a chroma key while restoring their luminance.",
+ "params": [
+  {
+   "id": "key",
+   "label": "Key Color",
+   "type": "color",
+   "default": "#ff22cc44"
+  },
+  {
+   "id": "suppression",
+   "label": "Suppression",
+   "type": "float",
+   "default": 0.8,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "restore",
+   "label": "Luma Restore",
+   "type": "float",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nlayout(color) uniform half4 key;\nuniform float suppression;\nuniform float restore;\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float3 c = float3(src.rgb);\n    float3 k = float3(key.rgb);\n    float s = clamp(suppression, 0.0, 1.0);\n    if (k.g > k.r && k.g > k.b) {\n        float cap = max(c.r, c.b);\n        float g = mix(c.g, min(c.g, cap), s);\n        c.g = g;\n    } else if (k.b > k.r && k.b > k.g) {\n        float cap = max(c.r, c.g);\n        c.b = mix(c.b, min(c.b, cap), s);\n    } else {\n        c.r = mix(c.r, min(c.r, max(c.g, c.b)), s);\n    }\n    float before = dot(float3(src.rgb), float3(0.2126, 0.7152, 0.0722));\n    float after = dot(c, float3(0.2126, 0.7152, 0.0722));\n    c += (before - after) * restore;\n    return half4(half3(clamp(c, 0.0, 1.0)), src.a);\n}\n"
+}

@@ -11704,6 +11704,204 @@
      "label": "Ambiente"
     }
    }
+  },
+  "cornerpin": {
+   "name": "Corner Pin",
+   "description": "Fija las cuatro esquinas de la capa a cuatro puntos con una homografía proyectiva.",
+   "params": {
+    "ul": {
+     "label": "Superior izquierda"
+    },
+    "ur": {
+     "label": "Superior derecha"
+    },
+    "ll": {
+     "label": "Inferior izquierda"
+    },
+    "lr": {
+     "label": "Inferior derecha"
+    }
+   }
+  },
+  "ccsphere": {
+   "name": "CC Sphere",
+   "description": "Proyecta la capa sobre una esfera iluminada con rotación y radio ajustable.",
+   "params": {
+    "radius": {
+     "label": "Radio"
+    },
+    "rotateY": {
+     "label": "Rotación Y"
+    },
+    "rotateX": {
+     "label": "Rotación X"
+    },
+    "light": {
+     "label": "Intensidad de la luz"
+    },
+    "ambient": {
+     "label": "Ambiente"
+    }
+   }
+  },
+  "cccylinder": {
+   "name": "CC Cylinder",
+   "description": "Envuelve la capa alrededor de un cilindro iluminado con radio, altura y rotación.",
+   "params": {
+    "radius": {
+     "label": "Radio"
+    },
+    "height": {
+     "label": "Altura"
+    },
+    "rotateY": {
+     "label": "Rotación Y"
+    },
+    "light": {
+     "label": "Intensidad de la luz"
+    },
+    "ambient": {
+     "label": "Ambiente"
+    }
+   }
+  },
+  "chromakeyae": {
+   "name": "Chroma Key AE",
+   "description": "Introduce un color en el espacio YCbCr, con tolerancia y suavidad para pantallas verdes o azules desiguales.",
+   "params": {
+    "key": {
+     "label": "Color clave"
+    },
+    "tolerance": {
+     "label": "Tolerancia coincidente"
+    },
+    "softness": {
+     "label": "Suavidad a juego"
+    }
+   }
+  },
+  "spillsuppressor": {
+   "name": "Spill Suppressor AE",
+   "description": "Elimina el derrame verde o azul de los bordes después de una clave cromática mientras restaura su luminancia.",
+   "params": {
+    "key": {
+     "label": "Color clave"
+    },
+    "suppression": {
+     "label": "Supresión"
+    },
+    "restore": {
+     "label": "Restauración de Luma"
+    }
+   }
+  },
+  "lumakeyae": {
+   "name": "Luma Key AE",
+   "description": "Elimina píxeles oscuros o brillantes según la luminancia, con una banda de tolerancia suave.",
+   "params": {
+    "threshold": {
+     "label": "Umbral"
+    },
+    "tolerance": {
+     "label": "Tolerancia"
+    },
+    "brighter": {
+     "label": "Clave más brillante"
+    }
+   }
+  },
+  "mattechokerae": {
+   "name": "Matte Choker AE",
+   "description": "Erosiona o dilata el borde alfa con un estrangulamiento suave y suavidad del borde.",
+   "params": {
+    "choke": {
+     "label": "Estrangulador Mate"
+    },
+    "softness": {
+     "label": "Suavidad"
+    }
+   }
+  },
+  "setmatteae": {
+   "name": "Set Matte AE",
+   "description": "Utiliza la luminancia de la capa inferior como mate para esta capa, con inversión y estiramiento.",
+   "params": {
+    "invert": {
+     "label": "Invertir mate"
+    },
+    "contrast": {
+     "label": "Contraste mate"
+    }
+   }
+  },
+  "roughenedgesae": {
+   "name": "Roughen Edges AE",
+   "description": "Rompe el borde alfa en un borde irregular fractal, con escala y nitidez de borde.",
+   "params": {
+    "border": {
+     "label": "Frontera"
+    },
+    "scale": {
+     "label": "Escala"
+    },
+    "sharpness": {
+     "label": "Nitidez de los bordes"
+    },
+    "evolution": {
+     "label": "Influencia fractal"
+    }
+   }
+  },
+  "cartoonae": {
+   "name": "Cartoon AE",
+   "description": "Sombrea la capa en pasos de color planos y agrega contornos de tinta oscura.",
+   "params": {
+    "steps": {
+     "label": "Pasos de color"
+    },
+    "edge": {
+     "label": "Resistencia del borde"
+    },
+    "threshold": {
+     "label": "Umbral de borde"
+    },
+    "smoothness": {
+     "label": "Suavidad"
+    }
+   }
+  },
+  "glassae": {
+   "name": "Glass AE",
+   "description": "Refracta la capa a través de la luminancia de la capa inferior, con desplazamiento, suavidad y un ligero brillo.",
+   "params": {
+    "displacement": {
+     "label": "Desplazamiento"
+    },
+    "softness": {
+     "label": "Suavidad"
+    },
+    "light": {
+     "label": "Intensidad de la luz"
+    }
+   }
+  },
+  "ccballaction": {
+   "name": "CC Ball Action",
+   "description": "Muestra la capa en una cuadrícula y representa cada celda como una bola 3D sombreada con controles de dispersión y tamaño.",
+   "params": {
+    "spacing": {
+     "label": "Espaciado de cuadrícula"
+    },
+    "ball": {
+     "label": "Tamaño de la bola"
+    },
+    "scatter": {
+     "label": "Dispersión"
+    },
+    "rotate": {
+     "label": "Rotación"
+    }
+   }
   }
  }
 }

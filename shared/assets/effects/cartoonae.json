@@ -1,0 +1,47 @@
+{
+ "id": "cartoonae",
+ "name": "Cartoon AE",
+ "category": "ae",
+ "group": "aestylize",
+ "since": "5.5.5",
+ "description": "Cel-shades the layer into flat colour steps and adds dark ink contours.",
+ "params": [
+  {
+   "id": "steps",
+   "label": "Color Steps",
+   "type": "float",
+   "default": 5,
+   "min": 2,
+   "max": 16,
+   "step": 1
+  },
+  {
+   "id": "edge",
+   "label": "Edge Strength",
+   "type": "float",
+   "default": 0.8,
+   "min": 0,
+   "max": 2,
+   "step": 0.01
+  },
+  {
+   "id": "threshold",
+   "label": "Edge Threshold",
+   "type": "float",
+   "default": 0.08,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "smoothness",
+   "label": "Smoothness",
+   "type": "float",
+   "default": 1,
+   "min": 0.1,
+   "max": 8,
+   "step": 0.1
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float steps;\nuniform float edge;\nuniform float threshold;\nuniform float smoothness;\nfloat luma(float3 c) { return dot(c, float3(0.2126, 0.7152, 0.0722)); }\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    if (src.a <= 0.0) return src;\n    float a = max(float(src.a), 0.0001);\n    float3 c = float3(src.rgb) / a;\n    float n = max(steps, 2.0);\n    float3 poster = floor(c * n + 0.5) / n;\n    float2 lo = screen.xy + 0.5;\n    float2 hi = screen.xy + screen.zw - 0.5;\n    float e = max(smoothness, 0.5);\n    float lx = luma(float3(image.eval(clamp(coord + float2(-e, 0.0), lo, hi)).rgb));\n    float rx = luma(float3(image.eval(clamp(coord + float2(e, 0.0), lo, hi)).rgb));\n    float ty = luma(float3(image.eval(clamp(coord + float2(0.0, -e), lo, hi)).rgb));\n    float by = luma(float3(image.eval(clamp(coord + float2(0.0, e), lo, hi)).rgb));\n    float ink = smoothstep(threshold, threshold + 0.08, length(float2(rx - lx, by - ty)) / (2.0 * e));\n    float3 rgb = mix(poster, float3(0.02), clamp(ink * edge, 0.0, 1.0));\n    return half4(half3(clamp(rgb, 0.0, 1.0) * a), src.a);\n}\n"
+}

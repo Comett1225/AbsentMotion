@@ -11704,6 +11704,204 @@
      "label": "Ambiente"
     }
    }
+  },
+  "cornerpin": {
+   "name": "Corner Pin",
+   "description": "Fixa os quatro cantos da camada em quatro pontos com uma homografia projetiva.",
+   "params": {
+    "ul": {
+     "label": "Superior Esquerdo"
+    },
+    "ur": {
+     "label": "Canto superior direito"
+    },
+    "ll": {
+     "label": "Inferior Esquerdo"
+    },
+    "lr": {
+     "label": "Inferior Direita"
+    }
+   }
+  },
+  "ccsphere": {
+   "name": "CC Sphere",
+   "description": "Projeta a camada em uma esfera iluminada com rotação e raio ajustável.",
+   "params": {
+    "radius": {
+     "label": "Raio"
+    },
+    "rotateY": {
+     "label": "Rotação Y"
+    },
+    "rotateX": {
+     "label": "Rotação X"
+    },
+    "light": {
+     "label": "Intensidade da Luz"
+    },
+    "ambient": {
+     "label": "Ambiente"
+    }
+   }
+  },
+  "cccylinder": {
+   "name": "CC Cylinder",
+   "description": "Envolve a camada em torno de um cilindro iluminado com raio, altura e rotação.",
+   "params": {
+    "radius": {
+     "label": "Raio"
+    },
+    "height": {
+     "label": "Altura"
+    },
+    "rotateY": {
+     "label": "Rotação Y"
+    },
+    "light": {
+     "label": "Intensidade da Luz"
+    },
+    "ambient": {
+     "label": "Ambiente"
+    }
+   }
+  },
+  "chromakeyae": {
+   "name": "Chroma Key AE",
+   "description": "Chaveia uma cor no espaço YCbCr, com tolerância e suavidade para telas verdes ou azuis irregulares.",
+   "params": {
+    "key": {
+     "label": "Cor chave"
+    },
+    "tolerance": {
+     "label": "Tolerância correspondente"
+    },
+    "softness": {
+     "label": "Suavidade correspondente"
+    }
+   }
+  },
+  "spillsuppressor": {
+   "name": "Spill Suppressor AE",
+   "description": "Remove manchas verdes ou azuis das bordas após um chroma key enquanto restaura sua luminância.",
+   "params": {
+    "key": {
+     "label": "Cor chave"
+    },
+    "suppression": {
+     "label": "Supressão"
+    },
+    "restore": {
+     "label": "Restauração Luma"
+    }
+   }
+  },
+  "lumakeyae": {
+   "name": "Luma Key AE",
+   "description": "Classifica pixels escuros ou brilhantes por luminância, com uma faixa de tolerância suave.",
+   "params": {
+    "threshold": {
+     "label": "Limiar"
+    },
+    "tolerance": {
+     "label": "Tolerância"
+    },
+    "brighter": {
+     "label": "Key Out mais brilhante"
+    }
+   }
+  },
+  "mattechokerae": {
+   "name": "Matte Choker AE",
+   "description": "Corrói ou dilata a borda alfa com um estrangulamento suave e suavidade da borda.",
+   "params": {
+    "choke": {
+     "label": "Choke Mate"
+    },
+    "softness": {
+     "label": "Suavidade"
+    }
+   }
+  },
+  "setmatteae": {
+   "name": "Set Matte AE",
+   "description": "Utiliza a luminância da camada abaixo como fosco para esta camada, com inversão e alongamento.",
+   "params": {
+    "invert": {
+     "label": "Inverter fosco"
+    },
+    "contrast": {
+     "label": "Contraste fosco"
+    }
+   }
+  },
+  "roughenedgesae": {
+   "name": "Roughen Edges AE",
+   "description": "Quebra a borda alfa em uma borda fractal irregular, com escala e nitidez da borda.",
+   "params": {
+    "border": {
+     "label": "Fronteira"
+    },
+    "scale": {
+     "label": "Escala"
+    },
+    "sharpness": {
+     "label": "Nitidez das bordas"
+    },
+    "evolution": {
+     "label": "Influência Fractal"
+    }
+   }
+  },
+  "cartoonae": {
+   "name": "Cartoon AE",
+   "description": "Cel-sombreia a camada em etapas de cores planas e adiciona contornos de tinta escura.",
+   "params": {
+    "steps": {
+     "label": "Etapas de cores"
+    },
+    "edge": {
+     "label": "Resistência da borda"
+    },
+    "threshold": {
+     "label": "Limite de borda"
+    },
+    "smoothness": {
+     "label": "Suavidade"
+    }
+   }
+  },
+  "glassae": {
+   "name": "Glass AE",
+   "description": "Refrata a camada através da luminância da camada abaixo, com deslocamento, suavidade e leve brilho.",
+   "params": {
+    "displacement": {
+     "label": "Deslocamento"
+    },
+    "softness": {
+     "label": "Suavidade"
+    },
+    "light": {
+     "label": "Intensidade da Luz"
+    }
+   }
+  },
+  "ccballaction": {
+   "name": "CC Ball Action",
+   "description": "Amostra a camada em uma grade e renderiza cada célula como uma bola 3D sombreada com controles de dispersão e tamanho.",
+   "params": {
+    "spacing": {
+     "label": "Espaçamento da grade"
+    },
+    "ball": {
+     "label": "Tamanho da bola"
+    },
+    "scatter": {
+     "label": "Dispersão"
+    },
+    "rotate": {
+     "label": "Rotação"
+    }
+   }
   }
  }
 }

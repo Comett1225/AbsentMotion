@@ -1,0 +1,35 @@
+{
+ "id": "lumakeyae",
+ "name": "Luma Key AE",
+ "category": "ae",
+ "group": "aekey",
+ "since": "5.5.5",
+ "description": "Keys out dark or bright pixels by luminance, with a soft tolerance band.",
+ "params": [
+  {
+   "id": "threshold",
+   "label": "Threshold",
+   "type": "float",
+   "default": 0.35,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "tolerance",
+   "label": "Tolerance",
+   "type": "float",
+   "default": 0.1,
+   "min": 0.001,
+   "max": 0.5,
+   "step": 0.001
+  },
+  {
+   "id": "brighter",
+   "label": "Key Out Brighter",
+   "type": "switch",
+   "default": 0
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float threshold;\nuniform float tolerance;\nuniform float brighter;\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float a = max(float(src.a), 0.0001);\n    float l = dot(float3(src.rgb) / a, float3(0.2126, 0.7152, 0.0722));\n    float t = clamp(threshold, 0.0, 1.0);\n    float f = max(tolerance, 0.0001);\n    float keep = brighter > 0.5 ? smoothstep(t - f, t + f, l) : 1.0 - smoothstep(t - f, t + f, l);\n    return src * half(clamp(keep, 0.0, 1.0));\n}\n"
+}

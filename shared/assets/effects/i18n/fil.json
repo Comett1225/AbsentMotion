@@ -11704,6 +11704,204 @@
      "label": "Ambient"
     }
    }
+  },
+  "cornerpin": {
+   "name": "Corner Pin",
+   "description": "Pins ang apat na sulok ng layer sa apat na puntos na may projective homography.",
+   "params": {
+    "ul": {
+     "label": "Kaliwa sa itaas"
+    },
+    "ur": {
+     "label": "Kanan sa Itaas"
+    },
+    "ll": {
+     "label": "Kaliwa sa ibaba"
+    },
+    "lr": {
+     "label": "Kanan sa ibaba"
+    }
+   }
+  },
+  "ccsphere": {
+   "name": "CC Sphere",
+   "description": "Ipino-project ang layer sa isang maliwanag na globo na may pag-ikot at adjustable na radius.",
+   "params": {
+    "radius": {
+     "label": "Radius"
+    },
+    "rotateY": {
+     "label": "Pag-ikot Y"
+    },
+    "rotateX": {
+     "label": "Pag-ikot X"
+    },
+    "light": {
+     "label": "Light Intensity"
+    },
+    "ambient": {
+     "label": "Ambient"
+    }
+   }
+  },
+  "cccylinder": {
+   "name": "CC Cylinder",
+   "description": "Binabalot ang layer sa paligid ng isang may ilaw na silindro na may radius, taas at pag-ikot.",
+   "params": {
+    "radius": {
+     "label": "Radius"
+    },
+    "height": {
+     "label": "Taas"
+    },
+    "rotateY": {
+     "label": "Pag-ikot Y"
+    },
+    "light": {
+     "label": "Light Intensity"
+    },
+    "ambient": {
+     "label": "Ambient"
+    }
+   }
+  },
+  "chromakeyae": {
+   "name": "Chroma Key AE",
+   "description": "Mga key ng isang kulay sa YCbCr space, na may tolerance at lambot para sa hindi pantay na berde o asul na mga screen.",
+   "params": {
+    "key": {
+     "label": "Kulay ng Susi"
+    },
+    "tolerance": {
+     "label": "Pagtutugma ng Pagpapahintulot"
+    },
+    "softness": {
+     "label": "Katugmang Lambing"
+    }
+   }
+  },
+  "spillsuppressor": {
+   "name": "Spill Suppressor AE",
+   "description": "Inaalis ang berde o asul na spill mula sa mga gilid pagkatapos ng chroma key habang nire-restore ang ningning ng mga ito.",
+   "params": {
+    "key": {
+     "label": "Kulay ng Susi"
+    },
+    "suppression": {
+     "label": "Pagpigil"
+    },
+    "restore": {
+     "label": "Luma Restore"
+    }
+   }
+  },
+  "lumakeyae": {
+   "name": "Luma Key AE",
+   "description": "Pinalalabas ang madilim o maliwanag na mga pixel sa pamamagitan ng luminance, na may malambot na tolerance band.",
+   "params": {
+    "threshold": {
+     "label": "Threshold"
+    },
+    "tolerance": {
+     "label": "Pagpaparaya"
+    },
+    "brighter": {
+     "label": "Key Out Brighter"
+    }
+   }
+  },
+  "mattechokerae": {
+   "name": "Matte Choker AE",
+   "description": "Nabubura o pinapalawak ang alpha edge na may malambot na choke at lambot ng gilid.",
+   "params": {
+    "choke": {
+     "label": "Choke Matte"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    }
+   }
+  },
+  "setmatteae": {
+   "name": "Set Matte AE",
+   "description": "Ginagamit ang luminance ng layer sa ibaba bilang matte para sa layer na ito, na may inversion at stretch.",
+   "params": {
+    "invert": {
+     "label": "Baliktarin ang Matte"
+    },
+    "contrast": {
+     "label": "Matte Contrast"
+    }
+   }
+  },
+  "roughenedgesae": {
+   "name": "Roughen Edges AE",
+   "description": "Hinahati ang alpha edge sa isang fractal ragged border, na may scale at edge sharpness.",
+   "params": {
+    "border": {
+     "label": "Border"
+    },
+    "scale": {
+     "label": "Sukat"
+    },
+    "sharpness": {
+     "label": "Kataliman ng Gilid"
+    },
+    "evolution": {
+     "label": "Impluwensiya ng Fractal"
+    }
+   }
+  },
+  "cartoonae": {
+   "name": "Cartoon AE",
+   "description": "Ang Cel-shades ang layer sa flat color steps at nagdaragdag ng dark ink contours.",
+   "params": {
+    "steps": {
+     "label": "Mga Hakbang sa Kulay"
+    },
+    "edge": {
+     "label": "Lakas ng Gilid"
+    },
+    "threshold": {
+     "label": "Edge Threshold"
+    },
+    "smoothness": {
+     "label": "Kakinisan"
+    }
+   }
+  },
+  "glassae": {
+   "name": "Glass AE",
+   "description": "Nire-refract ang layer sa pamamagitan ng luminance ng layer sa ibaba, na may displacement, softness at light sheen.",
+   "params": {
+    "displacement": {
+     "label": "Pag-alis"
+    },
+    "softness": {
+     "label": "Kalambutan"
+    },
+    "light": {
+     "label": "Light Intensity"
+    }
+   }
+  },
+  "ccballaction": {
+   "name": "CC Ball Action",
+   "description": "Nagsa-sample ng layer sa isang grid at nire-render ang bawat cell bilang isang may kulay na 3D na bola na may mga kontrol sa scatter at laki.",
+   "params": {
+    "spacing": {
+     "label": "Grid Spacing"
+    },
+    "ball": {
+     "label": "Laki ng Bola"
+    },
+    "scatter": {
+     "label": "Scatter"
+    },
+    "rotate": {
+     "label": "Pag-ikot"
+    }
+   }
   }
  }
 }

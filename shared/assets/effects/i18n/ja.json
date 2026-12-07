@@ -11704,6 +11704,204 @@
      "label": "アンビエント"
     }
    }
+  },
+  "cornerpin": {
+   "name": "Corner Pin",
+   "description": "射影射影を使用して、レイヤーの 4 つの角を 4 つの点に固定します。",
+   "params": {
+    "ul": {
+     "label": "左上"
+    },
+    "ur": {
+     "label": "右上"
+    },
+    "ll": {
+     "label": "左下"
+    },
+    "lr": {
+     "label": "右下"
+    }
+   }
+  },
+  "ccsphere": {
+   "name": "CC Sphere",
+   "description": "回転と調整可能な半径を使用して、照明された球体にレイヤーを投影します。",
+   "params": {
+    "radius": {
+     "label": "半径"
+    },
+    "rotateY": {
+     "label": "回転 Y"
+    },
+    "rotateX": {
+     "label": "回転 X"
+    },
+    "light": {
+     "label": "光の強度"
+    },
+    "ambient": {
+     "label": "アンビエント"
+    }
+   }
+  },
+  "cccylinder": {
+   "name": "CC Cylinder",
+   "description": "半径、高さ、回転を指定して、点灯した円柱の周りにレイヤーを巻き付けます。",
+   "params": {
+    "radius": {
+     "label": "半径"
+    },
+    "height": {
+     "label": "身長"
+    },
+    "rotateY": {
+     "label": "回転 Y"
+    },
+    "light": {
+     "label": "光の強度"
+    },
+    "ambient": {
+     "label": "アンビエント"
+    }
+   }
+  },
+  "chromakeyae": {
+   "name": "Chroma Key AE",
+   "description": "不均一な緑または青のスクリーンに対する耐性と柔らかさを備えた、YCbCr 空間でカラーをキー設定します。",
+   "params": {
+    "key": {
+     "label": "キーの色"
+    },
+    "tolerance": {
+     "label": "マッチング許容差"
+    },
+    "softness": {
+     "label": "一致する柔らかさ"
+    }
+   }
+  },
+  "spillsuppressor": {
+   "name": "Spill Suppressor AE",
+   "description": "クロマキー後のエッジから緑または青のはみ出しを除去し、輝度を復元します。",
+   "params": {
+    "key": {
+     "label": "キーの色"
+    },
+    "suppression": {
+     "label": "抑制"
+    },
+    "restore": {
+     "label": "Luma の復元"
+    }
+   }
+  },
+  "lumakeyae": {
+   "name": "Luma Key AE",
+   "description": "柔らかい許容範囲を使用して、輝度によって暗いピクセルまたは明るいピクセルをキーアウトします。",
+   "params": {
+    "threshold": {
+     "label": "しきい値"
+    },
+    "tolerance": {
+     "label": "許容差"
+    },
+    "brighter": {
+     "label": "キーアウトを明るく"
+    }
+   }
+  },
+  "mattechokerae": {
+   "name": "Matte Choker AE",
+   "description": "ソフトチョークとエッジの柔らかさでアルファエッジを侵食または拡張します。",
+   "params": {
+    "choke": {
+     "label": "チョークマット"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    }
+   }
+  },
+  "setmatteae": {
+   "name": "Set Matte AE",
+   "description": "下のレイヤーの輝度をこのレイヤーのマットとして使用し、反転とストレッチを行います。",
+   "params": {
+    "invert": {
+     "label": "マットを反転"
+    },
+    "contrast": {
+     "label": "マットコントラスト"
+    }
+   }
+  },
+  "roughenedgesae": {
+   "name": "Roughen Edges AE",
+   "description": "スケールとエッジの鮮明さを備えた、アルファ エッジをフラクタルの不規則な境界線に分割します。",
+   "params": {
+    "border": {
+     "label": "境界線"
+    },
+    "scale": {
+     "label": "スケール"
+    },
+    "sharpness": {
+     "label": "エッジのシャープネス"
+    },
+    "evolution": {
+     "label": "フラクタルの影響"
+    }
+   }
+  },
+  "cartoonae": {
+   "name": "Cartoon AE",
+   "description": "レイヤーをセルシェーディングしてフラットなカラーステップにし、濃いインクの輪郭を追加します。",
+   "params": {
+    "steps": {
+     "label": "カラーステップ"
+    },
+    "edge": {
+     "label": "エッジ強度"
+    },
+    "threshold": {
+     "label": "エッジしきい値"
+    },
+    "smoothness": {
+     "label": "滑らかさ"
+    }
+   }
+  },
+  "glassae": {
+   "name": "Glass AE",
+   "description": "下のレイヤーの輝度によってレイヤーを屈折させ、変位、柔らかさ、明るい光沢を与えます。",
+   "params": {
+    "displacement": {
+     "label": "変位"
+    },
+    "softness": {
+     "label": "柔らかさ"
+    },
+    "light": {
+     "label": "光の強度"
+    }
+   }
+  },
+  "ccballaction": {
+   "name": "CC Ball Action",
+   "description": "グリッド上のレイヤーをサンプリングし、散布とサイズのコントロールを備えたシェーディングされた 3D ボールとして各セルをレンダリングします。",
+   "params": {
+    "spacing": {
+     "label": "グリッド間隔"
+    },
+    "ball": {
+     "label": "ボールのサイズ"
+    },
+    "scatter": {
+     "label": "散乱"
+    },
+    "rotate": {
+     "label": "回転"
+    }
+   }
   }
  }
 }

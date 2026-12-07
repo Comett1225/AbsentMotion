@@ -1,0 +1,29 @@
+{
+ "id": "mattechokerae",
+ "name": "Matte Choker AE",
+ "category": "ae",
+ "group": "aekey",
+ "since": "5.5.5",
+ "description": "Erodes or dilates the alpha edge with a soft choke and edge softness.",
+ "params": [
+  {
+   "id": "choke",
+   "label": "Choke Matte",
+   "type": "float",
+   "default": 0,
+   "min": -0.5,
+   "max": 0.5,
+   "step": 0.01
+  },
+  {
+   "id": "softness",
+   "label": "Softness",
+   "type": "float",
+   "default": 0.01,
+   "min": 0.001,
+   "max": 0.3,
+   "step": 0.001
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float choke;\nuniform float softness;\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float2 lo = screen.xy + 0.5;\n    float2 hi = screen.xy + screen.zw - 0.5;\n    float e = max(softness, 0.5) * 8.0;\n    float a = 0.0;\n    for (int i = 0; i < 9; i++) {\n        float ang = float(i) * 0.6981317;\n        float2 p = coord + float2(cos(ang), sin(ang)) * e;\n        a += float(image.eval(clamp(p, lo, hi)).a);\n    }\n    a /= 9.0;\n    float alpha = clamp((a - 0.5 - choke * 2.0) * 4.0 + 0.5, 0.0, 1.0);\n    return half4(half3(src.rgb), half(min(float(src.a), alpha)));\n}\n"
+}

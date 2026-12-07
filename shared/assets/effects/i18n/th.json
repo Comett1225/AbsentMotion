@@ -11704,6 +11704,204 @@
      "label": "สิ่งแวดล้อม"
     }
    }
+  },
+  "cornerpin": {
+   "name": "Corner Pin",
+   "description": "ปักหมุดมุมทั้งสี่ของเลเยอร์ไว้ที่สี่จุดด้วย projective homography",
+   "params": {
+    "ul": {
+     "label": "ซ้ายบน"
+    },
+    "ur": {
+     "label": "มุมขวาบน"
+    },
+    "ll": {
+     "label": "ซ้ายล่าง"
+    },
+    "lr": {
+     "label": "ขวาล่าง"
+    }
+   }
+  },
+  "ccsphere": {
+   "name": "CC Sphere",
+   "description": "ฉายเลเยอร์บนทรงกลมที่มีแสงสว่างพร้อมการหมุนและรัศมีที่ปรับได้",
+   "params": {
+    "radius": {
+     "label": "รัศมี"
+    },
+    "rotateY": {
+     "label": "การหมุน Y"
+    },
+    "rotateX": {
+     "label": "การหมุน X"
+    },
+    "light": {
+     "label": "ความเข้มของแสง"
+    },
+    "ambient": {
+     "label": "สภาพแวดล้อม"
+    }
+   }
+  },
+  "cccylinder": {
+   "name": "CC Cylinder",
+   "description": "พันเลเยอร์รอบทรงกระบอกที่มีแสงสว่างโดยมีรัศมี ความสูง และการหมุน",
+   "params": {
+    "radius": {
+     "label": "รัศมี"
+    },
+    "height": {
+     "label": "ส่วนสูง"
+    },
+    "rotateY": {
+     "label": "การหมุน Y"
+    },
+    "light": {
+     "label": "ความเข้มของแสง"
+    },
+    "ambient": {
+     "label": "สภาพแวดล้อม"
+    }
+   }
+  },
+  "chromakeyae": {
+   "name": "Chroma Key AE",
+   "description": "คีย์สีในพื้นที่ YCbCr ด้วยความทนทานและความนุ่มนวลสำหรับหน้าจอสีเขียวหรือสีน้ำเงินที่ไม่สม่ำเสมอ",
+   "params": {
+    "key": {
+     "label": "สีหลัก"
+    },
+    "tolerance": {
+     "label": "ความอดทนในการจับคู่"
+    },
+    "softness": {
+     "label": "ความนุ่มนวลที่ลงตัว"
+    }
+   }
+  },
+  "spillsuppressor": {
+   "name": "Spill Suppressor AE",
+   "description": "ลบการหกสีเขียวหรือสีน้ำเงินออกจากขอบหลังคีย์โครมาพร้อมทั้งคืนความสว่าง",
+   "params": {
+    "key": {
+     "label": "สีหลัก"
+    },
+    "suppression": {
+     "label": "การปราบปราม"
+    },
+    "restore": {
+     "label": "ลูม่าคืนค่า"
+    }
+   }
+  },
+  "lumakeyae": {
+   "name": "Luma Key AE",
+   "description": "เน้นพิกเซลที่มืดหรือสว่างตามความสว่าง ด้วยแถบค่าความคลาดเคลื่อนที่นุ่มนวล",
+   "params": {
+    "threshold": {
+     "label": "เกณฑ์"
+    },
+    "tolerance": {
+     "label": "ความอดทน"
+    },
+    "brighter": {
+     "label": "คีย์เอาท์สว่างขึ้น"
+    }
+   }
+  },
+  "mattechokerae": {
+   "name": "Matte Choker AE",
+   "description": "กัดเซาะหรือขยายขอบอัลฟ่าด้วยการทำให้หายใจไม่ออกและความนุ่มนวลของขอบ",
+   "params": {
+    "choke": {
+     "label": "โชคแมท"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    }
+   }
+  },
+  "setmatteae": {
+   "name": "Set Matte AE",
+   "description": "ใช้ความสว่างของเลเยอร์ด้านล่างเป็นสีด้านสำหรับเลเยอร์นี้ โดยมีการผกผันและยืดออก",
+   "params": {
+    "invert": {
+     "label": "กลับด้าน"
+    },
+    "contrast": {
+     "label": "คอนทราสต์แบบด้าน"
+    }
+   }
+  },
+  "roughenedgesae": {
+   "name": "Roughen Edges AE",
+   "description": "แบ่งขอบอัลฟ่าออกเป็นเส้นขอบแบบแฟร็กทัลที่มีความคมชัดของมาตราส่วนและขอบ",
+   "params": {
+    "border": {
+     "label": "ชายแดน"
+    },
+    "scale": {
+     "label": "สเกล"
+    },
+    "sharpness": {
+     "label": "ความคมชัดของขอบ"
+    },
+    "evolution": {
+     "label": "อิทธิพลของเศษส่วน"
+    }
+   }
+  },
+  "cartoonae": {
+   "name": "Cartoon AE",
+   "description": "เซลแรเงาเลเยอร์เป็นขั้นตอนสีเรียบๆ และเพิ่มเส้นขอบหมึกสีเข้ม",
+   "params": {
+    "steps": {
+     "label": "ขั้นตอนสี"
+    },
+    "edge": {
+     "label": "ความแข็งแกร่งของขอบ"
+    },
+    "threshold": {
+     "label": "เกณฑ์ขอบ"
+    },
+    "smoothness": {
+     "label": "ความเรียบเนียน"
+    }
+   }
+  },
+  "glassae": {
+   "name": "Glass AE",
+   "description": "หักเหชั้นผ่านความสว่างของชั้นด้านล่าง โดยมีการกระจัด ความนุ่มนวล และมีความแวววาวเล็กน้อย",
+   "params": {
+    "displacement": {
+     "label": "การแทนที่"
+    },
+    "softness": {
+     "label": "ความนุ่มนวล"
+    },
+    "light": {
+     "label": "ความเข้มของแสง"
+    }
+   }
+  },
+  "ccballaction": {
+   "name": "CC Ball Action",
+   "description": "สุ่มตัวอย่างเลเยอร์บนตารางและเรนเดอร์แต่ละเซลล์เป็นลูกบอล 3 มิติที่แรเงาพร้อมตัวควบคุมการกระจายและขนาด",
+   "params": {
+    "spacing": {
+     "label": "ระยะห่างของตาราง"
+    },
+    "ball": {
+     "label": "ขนาดลูกบอล"
+    },
+    "scatter": {
+     "label": "กระจาย"
+    },
+    "rotate": {
+     "label": "การหมุน"
+    }
+   }
   }
  }
 }

@@ -1,0 +1,48 @@
+{
+ "id": "roughenedgesae",
+ "name": "Roughen Edges AE",
+ "category": "ae",
+ "group": "aestylize",
+ "since": "5.5.5",
+ "description": "Breaks the alpha edge into a fractal ragged border, with scale and edge sharpness.",
+ "params": [
+  {
+   "id": "border",
+   "label": "Border",
+   "type": "float",
+   "default": 12,
+   "min": 0,
+   "max": 100,
+   "step": 0.1,
+   "unit": "px"
+  },
+  {
+   "id": "scale",
+   "label": "Scale",
+   "type": "float",
+   "default": 8,
+   "min": 0.5,
+   "max": 60,
+   "step": 0.1
+  },
+  {
+   "id": "sharpness",
+   "label": "Edge Sharpness",
+   "type": "float",
+   "default": 0.6,
+   "min": 0.01,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "evolution",
+   "label": "Fractal Influence",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 4,
+   "step": 0.01
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float border;\nuniform float scale;\nuniform float sharpness;\nuniform float evolution;\nfloat hash(float2 p) { return fract(sin(dot(p, float2(12.9898, 78.233))) * 43758.5453); }\nfloat noise(float2 p) {\n    float2 i = floor(p);\n    float2 f = fract(p);\n    f = f * f * (3.0 - 2.0 * f);\n    return mix(mix(hash(i), hash(i + float2(1.0, 0.0)), f.x), mix(hash(i + float2(0.0, 1.0)), hash(i + float2(1.0, 1.0)), f.x), f.y);\n}\nfloat fbm(float2 p) {\n    float v = 0.0;\n    v += noise(p) * 0.5;\n    p *= 2.03;\n    v += noise(p + time) * 0.3;\n    p *= 2.01;\n    v += noise(p - time * 0.7) * 0.2;\n    return v;\n}\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float2 lo = screen.xy + 0.5;\n    float2 hi = screen.xy + screen.zw - 0.5;\n    float edge = 0.0;\n    for (int i = 0; i < 8; i++) {\n        float ang = float(i) * 0.7853982;\n        float2 p = coord + float2(cos(ang), sin(ang)) * max(border, 0.0);\n        edge += float(image.eval(clamp(p, lo, hi)).a);\n    }\n    edge /= 8.0;\n    float n = fbm(coord / max(scale, 0.5)) * 2.0 - 1.0;\n    float alpha = clamp(edge + n * evolution * 0.6, 0.0, 1.0);\n    alpha = smoothstep(0.5 - sharpness * 0.5, 0.5 + sharpness * 0.5, alpha);\n    return half4(half3(src.rgb), half(min(float(src.a), alpha)));\n}\n"
+}

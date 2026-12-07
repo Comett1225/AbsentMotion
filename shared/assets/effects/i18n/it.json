@@ -11704,6 +11704,204 @@
      "label": "Ambiente"
     }
    }
+  },
+  "cornerpin": {
+   "name": "Corner Pin",
+   "description": "Fissa i quattro angoli dello strato a quattro punti con un'omografia proiettiva.",
+   "params": {
+    "ul": {
+     "label": "In alto a sinistra"
+    },
+    "ur": {
+     "label": "In alto a destra"
+    },
+    "ll": {
+     "label": "In basso a sinistra"
+    },
+    "lr": {
+     "label": "In basso a destra"
+    }
+   }
+  },
+  "ccsphere": {
+   "name": "CC Sphere",
+   "description": "Proietta il livello su una sfera illuminata con rotazione e raggio regolabile.",
+   "params": {
+    "radius": {
+     "label": "Raggio"
+    },
+    "rotateY": {
+     "label": "Rotazione Y"
+    },
+    "rotateX": {
+     "label": "Rotazione X"
+    },
+    "light": {
+     "label": "Intensità luminosa"
+    },
+    "ambient": {
+     "label": "Ambiente"
+    }
+   }
+  },
+  "cccylinder": {
+   "name": "CC Cylinder",
+   "description": "Avvolge il livello attorno a un cilindro illuminato con raggio, altezza e rotazione.",
+   "params": {
+    "radius": {
+     "label": "Raggio"
+    },
+    "height": {
+     "label": "Altezza"
+    },
+    "rotateY": {
+     "label": "Rotazione Y"
+    },
+    "light": {
+     "label": "Intensità luminosa"
+    },
+    "ambient": {
+     "label": "Ambiente"
+    }
+   }
+  },
+  "chromakeyae": {
+   "name": "Chroma Key AE",
+   "description": "Immette un colore nello spazio YCbCr, con tolleranza e morbidezza per schermi verdi o blu irregolari.",
+   "params": {
+    "key": {
+     "label": "Colore tasto"
+    },
+    "tolerance": {
+     "label": "Tolleranza di corrispondenza"
+    },
+    "softness": {
+     "label": "Morbidezza abbinata"
+    }
+   }
+  },
+  "spillsuppressor": {
+   "name": "Spill Suppressor AE",
+   "description": "Rimuove le fuoriuscite di verde o blu dai bordi dopo una chiave di crominanza ripristinandone la luminanza.",
+   "params": {
+    "key": {
+     "label": "Colore tasto"
+    },
+    "suppression": {
+     "label": "Soppressione"
+    },
+    "restore": {
+     "label": "Ripristino luminanza"
+    }
+   }
+  },
+  "lumakeyae": {
+   "name": "Luma Key AE",
+   "description": "Esclude i pixel scuri o luminosi in base alla luminanza, con una banda di tolleranza morbida.",
+   "params": {
+    "threshold": {
+     "label": "Soglia"
+    },
+    "tolerance": {
+     "label": "Tolleranza"
+    },
+    "brighter": {
+     "label": "Tasto fuori più luminoso"
+    }
+   }
+  },
+  "mattechokerae": {
+   "name": "Matte Choker AE",
+   "description": "Erode o dilata il bordo alfa con un leggero soffocamento e morbidezza del bordo.",
+   "params": {
+    "choke": {
+     "label": "Soffocare opaco"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    }
+   }
+  },
+  "setmatteae": {
+   "name": "Set Matte AE",
+   "description": "Utilizza la luminanza del livello sottostante come mascherino per questo livello, con inversione ed allungamento.",
+   "params": {
+    "invert": {
+     "label": "Inverti mascherino"
+    },
+    "contrast": {
+     "label": "Contrasto opaco"
+    }
+   }
+  },
+  "roughenedgesae": {
+   "name": "Roughen Edges AE",
+   "description": "Spezza il bordo alfa in un bordo frattale irregolare, con scala e nitidezza del bordo.",
+   "params": {
+    "border": {
+     "label": "Confine"
+    },
+    "scale": {
+     "label": "Scala"
+    },
+    "sharpness": {
+     "label": "Nitidezza bordi"
+    },
+    "evolution": {
+     "label": "Influenza frattale"
+    }
+   }
+  },
+  "cartoonae": {
+   "name": "Cartoon AE",
+   "description": "Cel-shading del livello in passaggi di colore piatto e aggiunge contorni di inchiostro scuro.",
+   "params": {
+    "steps": {
+     "label": "Passaggi di colore"
+    },
+    "edge": {
+     "label": "Resistenza del tagliente"
+    },
+    "threshold": {
+     "label": "Soglia bordo"
+    },
+    "smoothness": {
+     "label": "Levigatezza"
+    }
+   }
+  },
+  "glassae": {
+   "name": "Glass AE",
+   "description": "Rifrange lo strato attraverso la luminanza dello strato sottostante, con spostamento, morbidezza e una leggera lucentezza.",
+   "params": {
+    "displacement": {
+     "label": "Spostamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "light": {
+     "label": "Intensità luminosa"
+    }
+   }
+  },
+  "ccballaction": {
+   "name": "CC Ball Action",
+   "description": "Campiona il livello su una griglia ed esegue il rendering di ciascuna cella come una sfera 3D ombreggiata con controlli di dispersione e dimensione.",
+   "params": {
+    "spacing": {
+     "label": "Spaziatura griglia"
+    },
+    "ball": {
+     "label": "Dimensione della palla"
+    },
+    "scatter": {
+     "label": "Dispersione"
+    },
+    "rotate": {
+     "label": "Rotazione"
+    }
+   }
   }
  }
 }

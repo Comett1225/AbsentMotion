@@ -11704,6 +11704,204 @@
      "label": "Otoczenia"
     }
    }
+  },
+  "cornerpin": {
+   "name": "Corner Pin",
+   "description": "Przypina cztery rogi warstwy do czterech punktów za pomocą homografii rzutowej.",
+   "params": {
+    "ul": {
+     "label": "Lewy górny"
+    },
+    "ur": {
+     "label": "Prawy górny"
+    },
+    "ll": {
+     "label": "Lewy dolny"
+    },
+    "lr": {
+     "label": "Prawy dolny"
+    }
+   }
+  },
+  "ccsphere": {
+   "name": "CC Sphere",
+   "description": "Rzutuje warstwę na oświetloną kulę z możliwością obrotu i regulowanym promieniem.",
+   "params": {
+    "radius": {
+     "label": "Promień"
+    },
+    "rotateY": {
+     "label": "Obrót Y"
+    },
+    "rotateX": {
+     "label": "Obrót X"
+    },
+    "light": {
+     "label": "Natężenie światła"
+    },
+    "ambient": {
+     "label": "Otoczenie"
+    }
+   }
+  },
+  "cccylinder": {
+   "name": "CC Cylinder",
+   "description": "Owija warstwę wokół oświetlonego cylindra o promieniu, wysokości i obrocie.",
+   "params": {
+    "radius": {
+     "label": "Promień"
+    },
+    "height": {
+     "label": "Wysokość"
+    },
+    "rotateY": {
+     "label": "Obrót Y"
+    },
+    "light": {
+     "label": "Natężenie światła"
+    },
+    "ambient": {
+     "label": "Otoczenie"
+    }
+   }
+  },
+  "chromakeyae": {
+   "name": "Chroma Key AE",
+   "description": "Wybiera kolor w przestrzeni YCbCr, z tolerancją i miękkością dla nierównych zielonych lub niebieskich ekranów.",
+   "params": {
+    "key": {
+     "label": "Kolor klucza"
+    },
+    "tolerance": {
+     "label": "Dopasowana tolerancja"
+    },
+    "softness": {
+     "label": "Dopasowana miękkość"
+    }
+   }
+  },
+  "spillsuppressor": {
+   "name": "Spill Suppressor AE",
+   "description": "Usuwa zielone lub niebieskie plamy z krawędzi po kluczowaniu kolorem, przywracając ich luminancję.",
+   "params": {
+    "key": {
+     "label": "Kolor klucza"
+    },
+    "suppression": {
+     "label": "Tłumienie"
+    },
+    "restore": {
+     "label": "Przywracanie Lumy"
+    }
+   }
+  },
+  "lumakeyae": {
+   "name": "Luma Key AE",
+   "description": "Wyodrębnia ciemne lub jasne piksele na podstawie luminancji, z miękkim zakresem tolerancji.",
+   "params": {
+    "threshold": {
+     "label": "Próg"
+    },
+    "tolerance": {
+     "label": "Tolerancja"
+    },
+    "brighter": {
+     "label": "Wyjdź jaśniej"
+    }
+   }
+  },
+  "mattechokerae": {
+   "name": "Matte Choker AE",
+   "description": "Eroduje lub rozszerza krawędź alfa z miękkim dławieniem i miękkością krawędzi.",
+   "params": {
+    "choke": {
+     "label": "Choke Matte"
+    },
+    "softness": {
+     "label": "Miękkość"
+    }
+   }
+  },
+  "setmatteae": {
+   "name": "Set Matte AE",
+   "description": "Wykorzystuje luminancję warstwy poniżej jako matę dla tej warstwy, z inwersją i rozciąganiem.",
+   "params": {
+    "invert": {
+     "label": "Odwróć matę"
+    },
+    "contrast": {
+     "label": "Matowy kontrast"
+    }
+   }
+  },
+  "roughenedgesae": {
+   "name": "Roughen Edges AE",
+   "description": "Dzieli krawędź alfa na fraktalną poszarpaną granicę, zachowując skalę i ostrość krawędzi.",
+   "params": {
+    "border": {
+     "label": "Granica"
+    },
+    "scale": {
+     "label": "Skala"
+    },
+    "sharpness": {
+     "label": "Ostrość krawędzi"
+    },
+    "evolution": {
+     "label": "Wpływ fraktalny"
+    }
+   }
+  },
+  "cartoonae": {
+   "name": "Cartoon AE",
+   "description": "Cel-cieniowanie warstwy w płaskich krokach kolorystycznych i dodanie ciemnych konturów atramentu.",
+   "params": {
+    "steps": {
+     "label": "Kroki kolorów"
+    },
+    "edge": {
+     "label": "Siła krawędzi"
+    },
+    "threshold": {
+     "label": "Próg krawędziowy"
+    },
+    "smoothness": {
+     "label": "Gładkość"
+    }
+   }
+  },
+  "glassae": {
+   "name": "Glass AE",
+   "description": "Załamuje warstwę poprzez luminancję warstwy poniżej, z przemieszczeniem, miękkością i lekkim połyskiem.",
+   "params": {
+    "displacement": {
+     "label": "Przemieszczenie"
+    },
+    "softness": {
+     "label": "Miękkość"
+    },
+    "light": {
+     "label": "Natężenie światła"
+    }
+   }
+  },
+  "ccballaction": {
+   "name": "CC Ball Action",
+   "description": "Próbkuje warstwę na siatce i renderuje każdą komórkę jako zacienioną kulę 3D z kontrolą rozproszenia i rozmiaru.",
+   "params": {
+    "spacing": {
+     "label": "Odstępy siatki"
+    },
+    "ball": {
+     "label": "Rozmiar piłki"
+    },
+    "scatter": {
+     "label": "Rozproszyć"
+    },
+    "rotate": {
+     "label": "Obrót"
+    }
+   }
   }
  }
 }

@@ -11704,6 +11704,204 @@
      "label": "Ambien"
     }
    }
+  },
+  "cornerpin": {
+   "name": "Corner Pin",
+   "description": "Sematkan empat penjuru lapisan kepada empat titik dengan homografi unjuran.",
+   "params": {
+    "ul": {
+     "label": "Kiri Atas"
+    },
+    "ur": {
+     "label": "Atas Kanan"
+    },
+    "ll": {
+     "label": "Kiri Bawah"
+    },
+    "lr": {
+     "label": "Bawah Kanan"
+    }
+   }
+  },
+  "ccsphere": {
+   "name": "CC Sphere",
+   "description": "Unjurkan lapisan pada sfera yang menyala dengan putaran dan jejari boleh laras.",
+   "params": {
+    "radius": {
+     "label": "Jejari"
+    },
+    "rotateY": {
+     "label": "Putaran Y"
+    },
+    "rotateX": {
+     "label": "Putaran X"
+    },
+    "light": {
+     "label": "Keamatan Cahaya"
+    },
+    "ambient": {
+     "label": "Ambien"
+    }
+   }
+  },
+  "cccylinder": {
+   "name": "CC Cylinder",
+   "description": "Membungkus lapisan di sekeliling silinder yang menyala dengan jejari, ketinggian dan putaran.",
+   "params": {
+    "radius": {
+     "label": "Jejari"
+    },
+    "height": {
+     "label": "Tinggi"
+    },
+    "rotateY": {
+     "label": "Putaran Y"
+    },
+    "light": {
+     "label": "Keamatan Cahaya"
+    },
+    "ambient": {
+     "label": "Ambien"
+    }
+   }
+  },
+  "chromakeyae": {
+   "name": "Chroma Key AE",
+   "description": "Kekunci warna dalam ruang YCbCr, dengan toleransi dan kelembutan untuk skrin hijau atau biru yang tidak rata.",
+   "params": {
+    "key": {
+     "label": "Warna Utama"
+    },
+    "tolerance": {
+     "label": "Toleransi Padanan"
+    },
+    "softness": {
+     "label": "Padanan Kelembutan"
+    }
+   }
+  },
+  "spillsuppressor": {
+   "name": "Spill Suppressor AE",
+   "description": "Mengeluarkan tumpahan hijau atau biru dari tepi selepas kunci kroma sambil memulihkan kecerahannya.",
+   "params": {
+    "key": {
+     "label": "Warna Utama"
+    },
+    "suppression": {
+     "label": "Penindasan"
+    },
+    "restore": {
+     "label": "Pemulihan Luma"
+    }
+   }
+  },
+  "lumakeyae": {
+   "name": "Luma Key AE",
+   "description": "Keluarkan piksel gelap atau terang mengikut kecerahan, dengan jalur toleransi lembut.",
+   "params": {
+    "threshold": {
+     "label": "Ambang"
+    },
+    "tolerance": {
+     "label": "Toleransi"
+    },
+    "brighter": {
+     "label": "Kunci Keluar Lebih Cerah"
+    }
+   }
+  },
+  "mattechokerae": {
+   "name": "Matte Choker AE",
+   "description": "Menghakis atau melebarkan tepi alfa dengan tercekik lembut dan kelembutan tepi.",
+   "params": {
+    "choke": {
+     "label": "Tercekik Matte"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    }
+   }
+  },
+  "setmatteae": {
+   "name": "Set Matte AE",
+   "description": "Menggunakan kecerahan lapisan di bawah sebagai matte untuk lapisan ini, dengan penyongsangan dan regangan.",
+   "params": {
+    "invert": {
+     "label": "Terbalikkan Matte"
+    },
+    "contrast": {
+     "label": "Kontras Matte"
+    }
+   }
+  },
+  "roughenedgesae": {
+   "name": "Roughen Edges AE",
+   "description": "Memecahkan tepi alfa menjadi sempadan compang-camping fraktal, dengan skala dan ketajaman tepi.",
+   "params": {
+    "border": {
+     "label": "Sempadan"
+    },
+    "scale": {
+     "label": "Skala"
+    },
+    "sharpness": {
+     "label": "Ketajaman Tepi"
+    },
+    "evolution": {
+     "label": "Pengaruh Fraktal"
+    }
+   }
+  },
+  "cartoonae": {
+   "name": "Cartoon AE",
+   "description": "Cel-lorek lapisan ke dalam langkah warna rata dan menambah kontur dakwat gelap.",
+   "params": {
+    "steps": {
+     "label": "Langkah Warna"
+    },
+    "edge": {
+     "label": "Kekuatan Tepi"
+    },
+    "threshold": {
+     "label": "Ambang Tepi"
+    },
+    "smoothness": {
+     "label": "Kelancaran"
+    }
+   }
+  },
+  "glassae": {
+   "name": "Glass AE",
+   "description": "Membiaskan lapisan melalui pencahayaan lapisan di bawah, dengan anjakan, kelembutan dan kilauan cahaya.",
+   "params": {
+    "displacement": {
+     "label": "Anjakan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "light": {
+     "label": "Keamatan Cahaya"
+    }
+   }
+  },
+  "ccballaction": {
+   "name": "CC Ball Action",
+   "description": "Sampel lapisan pada grid dan menjadikan setiap sel sebagai bola 3D berlorek dengan serakan dan kawalan saiz.",
+   "params": {
+    "spacing": {
+     "label": "Jarak Grid"
+    },
+    "ball": {
+     "label": "Saiz Bola"
+    },
+    "scatter": {
+     "label": "Tabur"
+    },
+    "rotate": {
+     "label": "Putaran"
+    }
+   }
   }
  }
 }

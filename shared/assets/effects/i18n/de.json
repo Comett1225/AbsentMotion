@@ -11704,6 +11704,204 @@
      "label": "Ambiente"
     }
    }
+  },
+  "cornerpin": {
+   "name": "Corner Pin",
+   "description": "Befestigt die vier Ecken der Ebene mit einer projektiven Homographie an vier Punkten.",
+   "params": {
+    "ul": {
+     "label": "Oben links"
+    },
+    "ur": {
+     "label": "Oben rechts"
+    },
+    "ll": {
+     "label": "Unten links"
+    },
+    "lr": {
+     "label": "Unten rechts"
+    }
+   }
+  },
+  "ccsphere": {
+   "name": "CC Sphere",
+   "description": "Projiziert die Ebene auf eine beleuchtete Kugel mit Drehung und einstellbarem Radius.",
+   "params": {
+    "radius": {
+     "label": "Radius"
+    },
+    "rotateY": {
+     "label": "Drehung Y"
+    },
+    "rotateX": {
+     "label": "Drehung X"
+    },
+    "light": {
+     "label": "Lichtintensität"
+    },
+    "ambient": {
+     "label": "Umgebung"
+    }
+   }
+  },
+  "cccylinder": {
+   "name": "CC Cylinder",
+   "description": "Wickelt die Ebene um einen beleuchteten Zylinder mit Radius, Höhe und Drehung.",
+   "params": {
+    "radius": {
+     "label": "Radius"
+    },
+    "height": {
+     "label": "Höhe"
+    },
+    "rotateY": {
+     "label": "Drehung Y"
+    },
+    "light": {
+     "label": "Lichtintensität"
+    },
+    "ambient": {
+     "label": "Umgebung"
+    }
+   }
+  },
+  "chromakeyae": {
+   "name": "Chroma Key AE",
+   "description": "Keyt eine Farbe im YCbCr-Raum mit Toleranz und Weichheit für ungleichmäßige grüne oder blaue Bildschirme.",
+   "params": {
+    "key": {
+     "label": "Schlüsselfarbe"
+    },
+    "tolerance": {
+     "label": "Übereinstimmungstoleranz"
+    },
+    "softness": {
+     "label": "Passende Weichheit"
+    }
+   }
+  },
+  "spillsuppressor": {
+   "name": "Spill Suppressor AE",
+   "description": "Entfernt grüne oder blaue Flecken an den Rändern nach einem Chroma-Key und stellt gleichzeitig deren Luminanz wieder her.",
+   "params": {
+    "key": {
+     "label": "Schlüsselfarbe"
+    },
+    "suppression": {
+     "label": "Unterdrückung"
+    },
+    "restore": {
+     "label": "Luma-Wiederherstellung"
+    }
+   }
+  },
+  "lumakeyae": {
+   "name": "Luma Key AE",
+   "description": "Keyt dunkle oder helle Pixel nach Luminanz aus, mit einem weichen Toleranzband.",
+   "params": {
+    "threshold": {
+     "label": "Schwelle"
+    },
+    "tolerance": {
+     "label": "Toleranz"
+    },
+    "brighter": {
+     "label": "Key Out Brighter"
+    }
+   }
+  },
+  "mattechokerae": {
+   "name": "Matte Choker AE",
+   "description": "Erodiert oder erweitert die Alpha-Kante mit einer sanften Drosselung und Kantenweichheit.",
+   "params": {
+    "choke": {
+     "label": "Choke Matt"
+    },
+    "softness": {
+     "label": "Weichheit"
+    }
+   }
+  },
+  "setmatteae": {
+   "name": "Set Matte AE",
+   "description": "Verwendet die Luminanz der darunter liegenden Ebene als Matte für diese Ebene mit Inversion und Streckung.",
+   "params": {
+    "invert": {
+     "label": "Matte umkehren"
+    },
+    "contrast": {
+     "label": "Matter Kontrast"
+    }
+   }
+  },
+  "roughenedgesae": {
+   "name": "Roughen Edges AE",
+   "description": "Bricht die Alpha-Kante in einen fraktalen, unregelmäßigen Rand mit Skalierung und Kantenschärfe auf.",
+   "params": {
+    "border": {
+     "label": "Rand"
+    },
+    "scale": {
+     "label": "Maßstab"
+    },
+    "sharpness": {
+     "label": "Kantenschärfe"
+    },
+    "evolution": {
+     "label": "Fraktaler Einfluss"
+    }
+   }
+  },
+  "cartoonae": {
+   "name": "Cartoon AE",
+   "description": "Cel schattiert die Ebene in flache Farbschritte und fügt dunkle Tintenkonturen hinzu.",
+   "params": {
+    "steps": {
+     "label": "Farbschritte"
+    },
+    "edge": {
+     "label": "Kantenfestigkeit"
+    },
+    "threshold": {
+     "label": "Kantenschwelle"
+    },
+    "smoothness": {
+     "label": "Glätte"
+    }
+   }
+  },
+  "glassae": {
+   "name": "Glass AE",
+   "description": "Brechet die Schicht durch die Leuchtdichte der darunter liegenden Schicht, mit Verschiebung, Weichheit und einem leichten Glanz.",
+   "params": {
+    "displacement": {
+     "label": "Verschiebung"
+    },
+    "softness": {
+     "label": "Weichheit"
+    },
+    "light": {
+     "label": "Lichtintensität"
+    }
+   }
+  },
+  "ccballaction": {
+   "name": "CC Ball Action",
+   "description": "Nimmt die Ebene in einem Raster auf und rendert jede Zelle als schattierte 3D-Kugel mit Streuungs- und Größensteuerung.",
+   "params": {
+    "spacing": {
+     "label": "Rasterabstand"
+    },
+    "ball": {
+     "label": "Ballgröße"
+    },
+    "scatter": {
+     "label": "Streuung"
+    },
+    "rotate": {
+     "label": "Drehung"
+    }
+   }
   }
  }
 }

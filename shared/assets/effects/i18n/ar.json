@@ -11704,6 +11704,204 @@
      "label": "المحيطة"
     }
    }
+  },
+  "cornerpin": {
+   "name": "Corner Pin",
+   "description": "قم بتثبيت الزوايا الأربع للطبقة في أربع نقاط باستخدام تجانس إسقاطي.",
+   "params": {
+    "ul": {
+     "label": "أعلى اليسار"
+    },
+    "ur": {
+     "label": "أعلى اليمين"
+    },
+    "ll": {
+     "label": "أسفل اليسار"
+    },
+    "lr": {
+     "label": "أسفل اليمين"
+    }
+   }
+  },
+  "ccsphere": {
+   "name": "CC Sphere",
+   "description": "قم بإسقاط الطبقة على كرة مضاءة مع دوران ونصف قطر قابل للتعديل.",
+   "params": {
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "rotateY": {
+     "label": "دوران ص"
+    },
+    "rotateX": {
+     "label": "دوران X"
+    },
+    "light": {
+     "label": "شدة الضوء"
+    },
+    "ambient": {
+     "label": "المحيطة"
+    }
+   }
+  },
+  "cccylinder": {
+   "name": "CC Cylinder",
+   "description": "يلف الطبقة حول أسطوانة مضاءة بنصف القطر والارتفاع والدوران.",
+   "params": {
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "height": {
+     "label": "الارتفاع"
+    },
+    "rotateY": {
+     "label": "دوران ص"
+    },
+    "light": {
+     "label": "شدة الضوء"
+    },
+    "ambient": {
+     "label": "المحيطة"
+    }
+   }
+  },
+  "chromakeyae": {
+   "name": "Chroma Key AE",
+   "description": "مفاتيح اللون في مساحة YCbCr، مع التسامح والنعومة للشاشات الخضراء أو الزرقاء غير المستوية.",
+   "params": {
+    "key": {
+     "label": "اللون الرئيسي"
+    },
+    "tolerance": {
+     "label": "مطابقة التسامح"
+    },
+    "softness": {
+     "label": "نعومة مطابقة"
+    }
+   }
+  },
+  "spillsuppressor": {
+   "name": "Spill Suppressor AE",
+   "description": "يزيل الانسكاب الأخضر أو ​​الأزرق من الحواف بعد مفتاح الكروما مع استعادة نصوعها.",
+   "params": {
+    "key": {
+     "label": "اللون الرئيسي"
+    },
+    "suppression": {
+     "label": "القمع"
+    },
+    "restore": {
+     "label": "استعادة لوما"
+    }
+   }
+  },
+  "lumakeyae": {
+   "name": "Luma Key AE",
+   "description": "يقوم بإخراج وحدات البكسل الداكنة أو الساطعة عن طريق النصوع، مع نطاق تسامح ناعم.",
+   "params": {
+    "threshold": {
+     "label": "العتبة"
+    },
+    "tolerance": {
+     "label": "التسامح"
+    },
+    "brighter": {
+     "label": "مفتاح الخروج أكثر سطوعًا"
+    }
+   }
+  },
+  "mattechokerae": {
+   "name": "Matte Choker AE",
+   "description": "يؤدي إلى تآكل أو توسيع حافة ألفا مع خنق ناعم ونعومة الحافة.",
+   "params": {
+    "choke": {
+     "label": "خنق ماتي"
+    },
+    "softness": {
+     "label": "نعومة"
+    }
+   }
+  },
+  "setmatteae": {
+   "name": "Set Matte AE",
+   "description": "يستخدم نصوع الطبقة أدناه كمادة غير لامعة لهذه الطبقة، مع الانعكاس والتمدد.",
+   "params": {
+    "invert": {
+     "label": "عكس ماتي"
+    },
+    "contrast": {
+     "label": "تباين غير لامع"
+    }
+   }
+  },
+  "roughenedgesae": {
+   "name": "Roughen Edges AE",
+   "description": "يكسر حافة ألفا إلى حدود فركتالية متعرجة، مع دقة الحجم والحافة.",
+   "params": {
+    "border": {
+     "label": "الحدود"
+    },
+    "scale": {
+     "label": "مقياس"
+    },
+    "sharpness": {
+     "label": "حدة الحافة"
+    },
+    "evolution": {
+     "label": "التأثير الكسري"
+    }
+   }
+  },
+  "cartoonae": {
+   "name": "Cartoon AE",
+   "description": "يقوم بتظليل الطبقة إلى درجات لونية مسطحة ويضيف خطوط حبر داكنة.",
+   "params": {
+    "steps": {
+     "label": "خطوات اللون"
+    },
+    "edge": {
+     "label": "قوة الحافة"
+    },
+    "threshold": {
+     "label": "عتبة الحافة"
+    },
+    "smoothness": {
+     "label": "نعومة"
+    }
+   }
+  },
+  "glassae": {
+   "name": "Glass AE",
+   "description": "ينكسر الطبقة من خلال نصوع الطبقة أدناه، مع الإزاحة والنعومة واللمعان الخفيف.",
+   "params": {
+    "displacement": {
+     "label": "النزوح"
+    },
+    "softness": {
+     "label": "نعومة"
+    },
+    "light": {
+     "label": "شدة الضوء"
+    }
+   }
+  },
+  "ccballaction": {
+   "name": "CC Ball Action",
+   "description": "يقوم بأخذ عينات من الطبقة على الشبكة ويعرض كل خلية ككرة مظللة ثلاثية الأبعاد مع عناصر تحكم في التشتت والحجم.",
+   "params": {
+    "spacing": {
+     "label": "تباعد الشبكة"
+    },
+    "ball": {
+     "label": "حجم الكرة"
+    },
+    "scatter": {
+     "label": "مبعثر"
+    },
+    "rotate": {
+     "label": "تناوب"
+    }
+   }
   }
  }
 }

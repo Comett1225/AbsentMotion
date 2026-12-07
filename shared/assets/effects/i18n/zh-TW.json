@@ -11704,6 +11704,204 @@
      "label": "環境光"
     }
    }
+  },
+  "cornerpin": {
+   "name": "Corner Pin",
+   "description": "使用投影單應性將圖層的四個角落固定到四個點。",
+   "params": {
+    "ul": {
+     "label": "Upper Left"
+    },
+    "ur": {
+     "label": "Upper Right"
+    },
+    "ll": {
+     "label": "Lower Left"
+    },
+    "lr": {
+     "label": "Lower Right"
+    }
+   }
+  },
+  "ccsphere": {
+   "name": "CC Sphere",
+   "description": "將圖層投影到具有旋轉和可調半徑的光照球體上。",
+   "params": {
+    "radius": {
+     "label": "半徑"
+    },
+    "rotateY": {
+     "label": "Y軸旋轉"
+    },
+    "rotateX": {
+     "label": "X軸旋轉"
+    },
+    "light": {
+     "label": "光照強度"
+    },
+    "ambient": {
+     "label": "環境光"
+    }
+   }
+  },
+  "cccylinder": {
+   "name": "CC Cylinder",
+   "description": "將圖層包裹在具有半徑、高度和旋轉的點亮圓柱體周圍。",
+   "params": {
+    "radius": {
+     "label": "半徑"
+    },
+    "height": {
+     "label": "高度"
+    },
+    "rotateY": {
+     "label": "Y軸旋轉"
+    },
+    "light": {
+     "label": "光照強度"
+    },
+    "ambient": {
+     "label": "環境光"
+    }
+   }
+  },
+  "chromakeyae": {
+   "name": "Chroma Key AE",
+   "description": "在 YCbCr 空間中摳像顏色，對不均勻的綠色或藍色螢幕具有容差和柔和度。",
+   "params": {
+    "key": {
+     "label": "鍵控顏色"
+    },
+    "tolerance": {
+     "label": "Matching Tolerance"
+    },
+    "softness": {
+     "label": "Matching Softness"
+    }
+   }
+  },
+  "spillsuppressor": {
+   "name": "Spill Suppressor AE",
+   "description": "消除色度鍵後邊緣的綠色或藍色溢出，同時恢復其亮度。",
+   "params": {
+    "key": {
+     "label": "鍵控顏色"
+    },
+    "suppression": {
+     "label": "Suppression"
+    },
+    "restore": {
+     "label": "Luma Restore"
+    }
+   }
+  },
+  "lumakeyae": {
+   "name": "Luma Key AE",
+   "description": "依亮度摳出暗像素或亮像素，並具有軟公差帶。",
+   "params": {
+    "threshold": {
+     "label": "閾值"
+    },
+    "tolerance": {
+     "label": "容差"
+    },
+    "brighter": {
+     "label": "Key Out Brighter"
+    }
+   }
+  },
+  "mattechokerae": {
+   "name": "Matte Choker AE",
+   "description": "透過柔和的抑制和邊緣柔和度來腐蝕或擴大 Alpha 邊緣。",
+   "params": {
+    "choke": {
+     "label": "Choke Matte"
+    },
+    "softness": {
+     "label": "柔和度"
+    }
+   }
+  },
+  "setmatteae": {
+   "name": "Set Matte AE",
+   "description": "使用下面圖層的亮度作為此圖層的遮罩，並具有反轉和拉伸。",
+   "params": {
+    "invert": {
+     "label": "Invert Matte"
+    },
+    "contrast": {
+     "label": "Matte Contrast"
+    }
+   }
+  },
+  "roughenedgesae": {
+   "name": "Roughen Edges AE",
+   "description": "將 Alpha 邊緣分解為分形參差不齊的邊界，具有比例和邊緣銳利度。",
+   "params": {
+    "border": {
+     "label": "邊框"
+    },
+    "scale": {
+     "label": "縮放"
+    },
+    "sharpness": {
+     "label": "Edge Sharpness"
+    },
+    "evolution": {
+     "label": "Fractal Influence"
+    }
+   }
+  },
+  "cartoonae": {
+   "name": "Cartoon AE",
+   "description": "將圖層著色為平坦的顏色步驟並添加深色墨水輪廓。",
+   "params": {
+    "steps": {
+     "label": "Color Steps"
+    },
+    "edge": {
+     "label": "邊緣強度"
+    },
+    "threshold": {
+     "label": "Edge Threshold"
+    },
+    "smoothness": {
+     "label": "平滑度"
+    }
+   }
+  },
+  "glassae": {
+   "name": "Glass AE",
+   "description": "透過下方圖層的亮度折射圖層，並具有位移、柔和度和淺色光澤。",
+   "params": {
+    "displacement": {
+     "label": "Displacement"
+    },
+    "softness": {
+     "label": "柔和度"
+    },
+    "light": {
+     "label": "光照強度"
+    }
+   }
+  },
+  "ccballaction": {
+   "name": "CC Ball Action",
+   "description": "對網格上的圖層進行採樣，並將每個單元格渲染為帶有分散和大小控制的著色 3D 球。",
+   "params": {
+    "spacing": {
+     "label": "網格間距"
+    },
+    "ball": {
+     "label": "Ball Size"
+    },
+    "scatter": {
+     "label": "散布"
+    },
+    "rotate": {
+     "label": "旋轉"
+    }
+   }
   }
  }
 }

@@ -11704,6 +11704,204 @@
      "label": "محیط"
     }
    }
+  },
+  "cornerpin": {
+   "name": "Corner Pin",
+   "description": "چهار گوشه لایه را با هموگرافی تصویری به چهار نقطه سنجاق کنید.",
+   "params": {
+    "ul": {
+     "label": "بالا سمت چپ"
+    },
+    "ur": {
+     "label": "بالا سمت راست"
+    },
+    "ll": {
+     "label": "پایین سمت چپ"
+    },
+    "lr": {
+     "label": "پایین سمت راست"
+    }
+   }
+  },
+  "ccsphere": {
+   "name": "CC Sphere",
+   "description": "لایه را روی یک کره روشن با چرخش و شعاع قابل تنظیم پخش می کند.",
+   "params": {
+    "radius": {
+     "label": "شعاع"
+    },
+    "rotateY": {
+     "label": "چرخش Y"
+    },
+    "rotateX": {
+     "label": "چرخش X"
+    },
+    "light": {
+     "label": "شدت نور"
+    },
+    "ambient": {
+     "label": "محیط"
+    }
+   }
+  },
+  "cccylinder": {
+   "name": "CC Cylinder",
+   "description": "لایه را دور یک استوانه روشن با شعاع، ارتفاع و چرخش می پیچد.",
+   "params": {
+    "radius": {
+     "label": "شعاع"
+    },
+    "height": {
+     "label": "قد"
+    },
+    "rotateY": {
+     "label": "چرخش Y"
+    },
+    "light": {
+     "label": "شدت نور"
+    },
+    "ambient": {
+     "label": "محیط"
+    }
+   }
+  },
+  "chromakeyae": {
+   "name": "Chroma Key AE",
+   "description": "یک رنگ در فضای YCbCr، با تحمل و نرمی برای نمایشگرهای سبز یا آبی ناهموار.",
+   "params": {
+    "key": {
+     "label": "رنگ کلید"
+    },
+    "tolerance": {
+     "label": "تطبیق تحمل"
+    },
+    "softness": {
+     "label": "نرمی همسان"
+    }
+   }
+  },
+  "spillsuppressor": {
+   "name": "Spill Suppressor AE",
+   "description": "ریزش سبز یا آبی را از لبه‌ها پس از کلید رنگی پاک می‌کند و در عین حال روشنایی آن‌ها را بازیابی می‌کند.",
+   "params": {
+    "key": {
+     "label": "رنگ کلید"
+    },
+    "suppression": {
+     "label": "سرکوب"
+    },
+    "restore": {
+     "label": "Luma Restore"
+    }
+   }
+  },
+  "lumakeyae": {
+   "name": "Luma Key AE",
+   "description": "پیکسل‌های تیره یا روشن را با درخشندگی، با نوار تحمل نرم، کلید می‌دهد.",
+   "params": {
+    "threshold": {
+     "label": "آستانه"
+    },
+    "tolerance": {
+     "label": "تحمل"
+    },
+    "brighter": {
+     "label": "کلید بیرون روشنتر"
+    }
+   }
+  },
+  "mattechokerae": {
+   "name": "Matte Choker AE",
+   "description": "لبه آلفا را با یک چوک نرم و نرمی لبه فرسایش یا گشاد می کند.",
+   "params": {
+    "choke": {
+     "label": "چوک مات"
+    },
+    "softness": {
+     "label": "نرمی"
+    }
+   }
+  },
+  "setmatteae": {
+   "name": "Set Matte AE",
+   "description": "از درخشندگی لایه زیر به عنوان مات برای این لایه، با وارونگی و کشش استفاده می کند.",
+   "params": {
+    "invert": {
+     "label": "مات معکوس"
+    },
+    "contrast": {
+     "label": "کنتراست مات"
+    }
+   }
+  },
+  "roughenedgesae": {
+   "name": "Roughen Edges AE",
+   "description": "لبه آلفا را به یک حاشیه ناهموار فراکتال، با مقیاس و وضوح لبه می شکند.",
+   "params": {
+    "border": {
+     "label": "مرز"
+    },
+    "scale": {
+     "label": "مقیاس"
+    },
+    "sharpness": {
+     "label": "تیزی لبه"
+    },
+    "evolution": {
+     "label": "تاثیر فراکتال"
+    }
+   }
+  },
+  "cartoonae": {
+   "name": "Cartoon AE",
+   "description": "سل لایه را به مراحل رنگی صاف سایه می‌اندازد و خطوط جوهر تیره را اضافه می‌کند.",
+   "params": {
+    "steps": {
+     "label": "مراحل رنگ"
+    },
+    "edge": {
+     "label": "استحکام لبه"
+    },
+    "threshold": {
+     "label": "آستانه لبه"
+    },
+    "smoothness": {
+     "label": "صافی"
+    }
+   }
+  },
+  "glassae": {
+   "name": "Glass AE",
+   "description": "لایه را از طریق درخشندگی لایه زیر، با جابجایی، نرمی و درخشندگی ملایم می‌شکند.",
+   "params": {
+    "displacement": {
+     "label": "جابجایی"
+    },
+    "softness": {
+     "label": "نرمی"
+    },
+    "light": {
+     "label": "شدت نور"
+    }
+   }
+  },
+  "ccballaction": {
+   "name": "CC Ball Action",
+   "description": "لایه را روی یک شبکه نمونه برداری می کند و هر سلول را به صورت یک توپ سه بعدی سایه دار با کنترل های پراکندگی و اندازه نمایش می دهد.",
+   "params": {
+    "spacing": {
+     "label": "فاصله شبکه"
+    },
+    "ball": {
+     "label": "سایز توپ"
+    },
+    "scatter": {
+     "label": "پراکنده"
+    },
+    "rotate": {
+     "label": "چرخش"
+    }
+   }
   }
  }
 }

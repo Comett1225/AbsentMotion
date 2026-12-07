@@ -11704,6 +11704,204 @@
      "label": "व्यापक"
     }
    }
+  },
+  "cornerpin": {
+   "name": "Corner Pin",
+   "description": "प्रोजेक्टिव होमोग्राफी के साथ परत के चारों कोनों को चार बिंदुओं पर पिन करता है।",
+   "params": {
+    "ul": {
+     "label": "ऊपरी बाएँ"
+    },
+    "ur": {
+     "label": "ऊपरी दाएँ"
+    },
+    "ll": {
+     "label": "निचला बायां"
+    },
+    "lr": {
+     "label": "निचला दायाँ"
+    }
+   }
+  },
+  "ccsphere": {
+   "name": "CC Sphere",
+   "description": "परत को घूर्णन और समायोज्य त्रिज्या के साथ एक प्रकाशित गोले पर प्रक्षेपित करता है।",
+   "params": {
+    "radius": {
+     "label": "त्रिज्या"
+    },
+    "rotateY": {
+     "label": "घूर्णन Y"
+    },
+    "rotateX": {
+     "label": "रोटेशन एक्स"
+    },
+    "light": {
+     "label": "प्रकाश की तीव्रता"
+    },
+    "ambient": {
+     "label": "परिवेश"
+    }
+   }
+  },
+  "cccylinder": {
+   "name": "CC Cylinder",
+   "description": "एक जले हुए सिलेंडर के चारों ओर त्रिज्या, ऊंचाई और घूर्णन के साथ परत लपेटता है।",
+   "params": {
+    "radius": {
+     "label": "त्रिज्या"
+    },
+    "height": {
+     "label": "ऊंचाई"
+    },
+    "rotateY": {
+     "label": "घूर्णन Y"
+    },
+    "light": {
+     "label": "प्रकाश की तीव्रता"
+    },
+    "ambient": {
+     "label": "परिवेश"
+    }
+   }
+  },
+  "chromakeyae": {
+   "name": "Chroma Key AE",
+   "description": "YCbCr स्पेस में एक रंग कुंजी, असमान हरे या नीले स्क्रीन के लिए सहनशीलता और कोमलता के साथ।",
+   "params": {
+    "key": {
+     "label": "मुख्य रंग"
+    },
+    "tolerance": {
+     "label": "मिलान सहिष्णुता"
+    },
+    "softness": {
+     "label": "मैचिंग सॉफ्टनेस"
+    }
+   }
+  },
+  "spillsuppressor": {
+   "name": "Spill Suppressor AE",
+   "description": "किनारों की चमक को बहाल करते हुए क्रोमा कुंजी के बाद किनारों से हरे या नीले रंग के फैलाव को हटा देता है।",
+   "params": {
+    "key": {
+     "label": "मुख्य रंग"
+    },
+    "suppression": {
+     "label": "दमन"
+    },
+    "restore": {
+     "label": "लूमा रिस्टोर"
+    }
+   }
+  },
+  "lumakeyae": {
+   "name": "Luma Key AE",
+   "description": "सॉफ्ट टॉलरेंस बैंड के साथ, ल्यूमिनेंस द्वारा गहरे या चमकीले पिक्सल को बाहर निकालता है।",
+   "params": {
+    "threshold": {
+     "label": "दहलीज"
+    },
+    "tolerance": {
+     "label": "सहनशीलता"
+    },
+    "brighter": {
+     "label": "की आउट ब्राइटर"
+    }
+   }
+  },
+  "mattechokerae": {
+   "name": "Matte Choker AE",
+   "description": "एक नरम चोक और किनारे की कोमलता के साथ अल्फा किनारे को मिटाता या फैलाता है।",
+   "params": {
+    "choke": {
+     "label": "चोक मैट"
+    },
+    "softness": {
+     "label": "कोमलता"
+    }
+   }
+  },
+  "setmatteae": {
+   "name": "Set Matte AE",
+   "description": "उलटा और खिंचाव के साथ, इस परत के लिए नीचे की परत की चमक को मैट के रूप में उपयोग करता है।",
+   "params": {
+    "invert": {
+     "label": "इनवर्ट मैट"
+    },
+    "contrast": {
+     "label": "मैट कंट्रास्ट"
+    }
+   }
+  },
+  "roughenedgesae": {
+   "name": "Roughen Edges AE",
+   "description": "स्केल और किनारे की तीक्ष्णता के साथ, अल्फ़ा किनारे को एक फ्रैक्टल रैग्ड बॉर्डर में तोड़ता है।",
+   "params": {
+    "border": {
+     "label": "सीमा"
+    },
+    "scale": {
+     "label": "स्केल"
+    },
+    "sharpness": {
+     "label": "धार की तीक्ष्णता"
+    },
+    "evolution": {
+     "label": "भग्न प्रभाव"
+    }
+   }
+  },
+  "cartoonae": {
+   "name": "Cartoon AE",
+   "description": "परत को समतल रंग के चरणों में सेल-शेड करता है और गहरे स्याही की रूपरेखा जोड़ता है।",
+   "params": {
+    "steps": {
+     "label": "रंग चरण"
+    },
+    "edge": {
+     "label": "धार की ताकत"
+    },
+    "threshold": {
+     "label": "एज थ्रेशोल्ड"
+    },
+    "smoothness": {
+     "label": "चिकनाई"
+    }
+   }
+  },
+  "glassae": {
+   "name": "Glass AE",
+   "description": "विस्थापन, कोमलता और हल्की चमक के साथ, नीचे की परत की चमक के माध्यम से परत को अपवर्तित करता है।",
+   "params": {
+    "displacement": {
+     "label": "विस्थापन"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "light": {
+     "label": "प्रकाश की तीव्रता"
+    }
+   }
+  },
+  "ccballaction": {
+   "name": "CC Ball Action",
+   "description": "एक ग्रिड पर परत का नमूना लेता है और प्रत्येक कोशिका को बिखराव और आकार नियंत्रण के साथ एक छायांकित 3डी गेंद के रूप में प्रस्तुत करता है।",
+   "params": {
+    "spacing": {
+     "label": "ग्रिड रिक्ति"
+    },
+    "ball": {
+     "label": "गेंद का आकार"
+    },
+    "scatter": {
+     "label": "बिखराव"
+    },
+    "rotate": {
+     "label": "ROTATION"
+    }
+   }
   }
  }
 }
