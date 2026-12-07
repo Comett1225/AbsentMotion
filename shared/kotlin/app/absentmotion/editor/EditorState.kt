@@ -199,17 +199,23 @@ class EditorState(
     var frame: Int
         get() = frameState
         set(value) {
-            val old = frameState
+            if (liveRecording != null) endGesture()
             frameState = value
             atEnd = false
-            if (value > old) recordFrames(old + 1, value)
-            else if (value < old) liveRecording?.let { lap ->
-                finishRecording()
-                val next = lap.nextLap(scene, value)
-                liveRecording = next
-                if (next.active) recordFrames(value, value)
-            }
         }
+
+    internal fun playbackFrame(value: Int) {
+        val old = frameState
+        frameState = value
+        atEnd = false
+        if (value > old) recordFrames(old + 1, value)
+        else if (value < old) liveRecording?.let { lap ->
+            finishRecording()
+            val next = lap.nextLap(scene, value)
+            liveRecording = next
+            if (next.active) recordFrames(value, value)
+        }
+    }
 
     val playheadFrame: Int get() = if (atEnd) frameState + 1 else frameState
 

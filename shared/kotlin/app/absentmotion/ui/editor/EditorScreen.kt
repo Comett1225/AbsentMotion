@@ -339,7 +339,7 @@ private fun Playback(state: EditorState) {
     }
     LaunchedEffect(state.playing) {
         if (!state.playing) return@LaunchedEffect
-        if (state.frame >= state.scene.lastFrame) state.frame = 0
+        if (state.frame >= state.scene.lastFrame) state.playbackFrame(0)
         state.engine.timing()
         val audio = state.engine.audio
         audio?.quality = state.settings.audioResampling
@@ -376,13 +376,13 @@ private fun Playback(state: EditorState) {
                         startMs = state.scene.frameStart(0)
                         startNanos = now
                         audible = audio?.play(startMs.toDouble(), speed / 4.0) == true
-                        state.frame = 0
+                        state.playbackFrame(0)
                     } else {
                         state.parkAtEnd()
                         state.playing = false
                     }
                 } else {
-                    state.frame = maxOf(frame, startFrame)
+                    state.playbackFrame(maxOf(frame, startFrame))
                 }
                 shown = state.frame
                 audio?.frameShown(shown, state.scene.frameStart(shown))
