@@ -509,7 +509,7 @@ internal class CommunityClient(
     suspend fun renderedEffectPictures(item: CommunityItem, engine: EngineThread, context: Context): Map<String, ByteArray> {
         if (item.kind != CommunityKind.Effect || !isSha256(item.sha256)) return emptyMap()
         val dir = File(cacheDir, "community/thumbs/${item.sha256}")
-        val cached = if (dir.isDirectory) {
+        val cached: Map<String, ByteArray> = if (dir.isDirectory) {
             dir.listFiles().orEmpty().filter { it.extension == "webp" && it.length() in 1L..THUMB_MAX_BYTES }
                 .mapNotNull { file -> runCatching { file.nameWithoutExtension to file.readBytes() }.getOrNull() }.toMap()
         } else emptyMap()
