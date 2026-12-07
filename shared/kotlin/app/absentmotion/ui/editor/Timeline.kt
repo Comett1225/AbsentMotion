@@ -745,17 +745,26 @@ internal object TimelineMath {
 
     fun edgeMs(layer: Layer, start: Boolean): Float = (if (start) layer.startTime else layer.endTime + 1).toFloat()
 
-    fun trimmedEdge(from: Scene, base: Layer, start: Boolean, wantedMs: Float): EdgeTrim {
+    fun trimmedEdge(from: Scene, base: Layer, start: Boolean, wantedMs: Float, snap: Boolean = true): EdgeTrim {
         val frame = nearestFrame(wantedMs, from.fps)
+        if (!snap) {
+            val first = from.firstShownFrame(base.startTime)
+            val last = from.lastShownFrame(base.endTime).coerceAtLeast(first)
+            val time = if (start) wantedMs.roundToInt().coerceIn(0, from.frameStart(last))
+                else wantedMs.roundToInt().coerceAtLeast(from.frameEnd(first))
+            val edge = if (start) from.firstShownFrame(time) else from.lastShownFrame(time) + 1
+            val trimmed = from.withEdgeMotions(base, if (start) from.trimmedClip(base, time, base.endTime) else from.trimmedClip(base, base.startTime, time))
+            return EdgeTrim(trimmed, edge, time, if (start) trimmed.startTime > time else trimmed.endTime < time)
+        }
         val edge = if (start) frame.coerceIn(0, from.lastShownFrame(base.endTime).coerceAtLeast(0)) else (frame - 1).coerceAtLeast(from.firstShownFrame(base.startTime)) + 1
         val time = if (start) from.frameStart(edge) else from.frameEnd(edge - 1)
         val trimmed = from.withEdgeMotions(base, if (start) from.trimmedClip(base, time, base.endTime) else from.trimmedClip(base, base.startTime, time))
         return EdgeTrim(trimmed, edge, time, if (start) trimmed.startTime > time else trimmed.endTime < time)
     }
 
-    fun trimmedEdges(from: Scene, grabbed: Layer, others: List<Layer>, start: Boolean, wantedMs: Float): List<EdgeTrim> {
+    fun trimmedEdges(from: Scene, grabbed: Layer, others: List<Layer>, start: Boolean, wantedMs: Float, snap: Boolean = true): List<EdgeTrim> {
         val anchor = edgeMs(grabbed, start)
-        return (listOf(grabbed) + others).map { trimmedEdge(from, it, start, wantedMs + (edgeMs(it, start) - anchor)) }
+        return (listOf(grabbed) + others).map { trimmedEdge(from, it, start, wantedMs + (edgeMs(it, start) - anchor), snap) }
     }
 }
 
@@ -1038,7 +1047,9 @@ private class TimelineView(val state: EditorState, density: Density, private val
 
     fun seek(x: Float) {
         state.playing = false
-        state.stepTo(TimelineMath.nearestFrame(timeScale().time(x.coerceIn(headerWidth, size.width.toFloat().coerceAtLeast(headerWidth))), fps).coerceIn(0, state.scene.lastFrame + 1))
+        val time = timeScale().time(x.coerceIn(headerWidth, size.width.toFloat().coerceAtLeast(headerWidth)))
+        val frame = if (state.settings.snapFrames) TimelineMath.nearestFrame(time, fps) else state.scene.frameAt(time.toInt())
+        state.stepTo(frame.coerceIn(0, state.scene.lastFrame + 1))
         scrubMs = null
         scrubRawMs = null
     }
@@ -1601,7 +1612,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
             scrubMs = target.snap?.let { TimelineMath.frameTimeMs(it, fps) } ?: to
             showSnap(target.snap, scrubFrame)
         } else {
-            scrubFrame = TimelineMath.nearestFrame(to, fps)
+            scrubFrame = state.scene.frameAt(to.toInt()).coerceIn(0, state.scene.lastFrame + 1)
             scrubMs = to
         }
         state.stepTo(scrubFrame)
@@ -1641,7 +1652,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
         val from = trimScene ?: return
         val snap = snapNear(edgeMs)
         val bases = listOf(base) + trimGroup
-        val trims = TimelineMath.trimmedEdges(from, base, trimGroup, start, snap?.let { TimelineMath.frameTimeMs(it, fps) } ?: edgeMs)
+        val trims = TimelineMath.trimmedEdges(from, base, trimGroup, start, snap?.let { TimelineMath.frameTimeMs(it, fps) } ?: edgeMs, state.settings.snapFrames)
         val changed = bases.indices.filter { i -> shown.layer(bases[i].id)?.let { trims[i].time != if (start) it.startTime else it.endTime } == true }
         if (changed.isNotEmpty()) state.edit(if (start) "trim-start" else "trim-end") { s -> changed.fold(s) { acc, i -> acc.withClip(bases[i].id, trims[i].layer, from) } }
         val hits = bases.indices.filter { trims[it].limited }.associate { bases[it].id to start }

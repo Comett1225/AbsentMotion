@@ -18,8 +18,19 @@ class TimelineTrimGroupTest {
     private val c = shapeNode(id = 3, start = 1000, end = 1999)
     private val scene = sceneOf(a, b, c)
 
-    private fun trims(grabbed: Long, others: List<Long>, start: Boolean, wantedMs: Float, from: Scene = scene) =
-        TimelineMath.trimmedEdges(from, from.layer(grabbed)!!, others.map { from.layer(it)!! }, start, wantedMs)
+    private fun trims(grabbed: Long, others: List<Long>, start: Boolean, wantedMs: Float, from: Scene = scene, snap: Boolean = true) =
+        TimelineMath.trimmedEdges(from, from.layer(grabbed)!!, others.map { from.layer(it)!! }, start, wantedMs, snap)
+
+    @Test fun exactTrimsKeepTheExactMillisecondWhenSnappingIsOff() {
+        val end = trims(1, emptyList(), start = false, wantedMs = 2400.4f, snap = false).single()
+        assertEquals(2400, end.layer.endTime)
+        assertEquals(2400, end.time)
+        val start = trims(2, emptyList(), start = true, wantedMs = 800.4f, snap = false).single()
+        assertEquals(800, start.layer.startTime)
+        assertEquals(800, start.time)
+        val group = trims(1, listOf(2, 3), start = false, wantedMs = 2400.4f, snap = false)
+        assertEquals(listOf(2400, 1900, 1400), group.map { it.layer.endTime })
+    }
 
     @Test fun theGrabbedEndAndEveryOtherEndMoveByTheSameTime() {
         val result = trims(1, listOf(2, 3), start = false, wantedMs = 2400f)
