@@ -1250,6 +1250,8 @@
     <string name="loop_elastic">弾性</string>
     <string name="loop_repeat">繰り返す</string>
     <string name="loop_ping_pong">ピンポン</string>
+    <string name="loop_live">ライブ</string>
+    <string name="loop_live_off">オフ</string>
     <string name="menu_remove_all_bookmarks">すべてのブックマークを削除</string>
     <string name="menu_no_new_beats">新しいビートは見つかりませんでした</string>
     <string name="menu_beats_not_found">ビートを見つけられませんでした</string>

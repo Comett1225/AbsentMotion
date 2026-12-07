@@ -1250,6 +1250,8 @@
     <string name="loop_elastic">Elastis</string>
     <string name="loop_repeat">Ulangi</string>
     <string name="loop_ping_pong">Ping-Pong</string>
+    <string name="loop_live">Langsung</string>
+    <string name="loop_live_off">Nonaktif</string>
     <string name="menu_remove_all_bookmarks">Hapus semua markah</string>
     <string name="menu_no_new_beats">Tidak ada ketukan baru</string>
     <string name="menu_beats_not_found">Ketukan tidak ditemukan</string>

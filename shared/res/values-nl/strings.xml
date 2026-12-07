@@ -1264,6 +1264,8 @@
     <string name="loop_elastic">Elastisch</string>
     <string name="loop_repeat">Herhalen</string>
     <string name="loop_ping_pong">Ping-pong</string>
+    <string name="loop_live">Live</string>
+    <string name="loop_live_off">Uit</string>
     <string name="menu_remove_all_bookmarks">Alle bladwijzers verwijderen</string>
     <string name="menu_no_new_beats">Geen nieuwe beats gevonden</string>
     <string name="menu_beats_not_found">Kan geen beats vinden</string>

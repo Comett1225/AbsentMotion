@@ -153,6 +153,27 @@ float Anim::get(int i, float t, float fallback) const {
     auto at = [&](const std::vector<float>& v) { return i < (int)v.size() ? v[i] : fallback; };
     if (keys.empty()) return value.empty() ? fallback : at(value);
     if (!std::isfinite(t)) return at(keys.front().v);
+    if (loopMode && keys.size() > 1) {
+        const float start = keys.front().t;
+        const float end = keys.back().t;
+        const float span = end - start;
+        if (span > 1e-6f && t >= start) {
+            if (loopMode == 2) {
+                const float cycle = 2 * span + loopPause;
+                float phase = std::fmod(t - start, cycle);
+                if (phase < 0) phase += cycle;
+                if (phase < span) t = start + phase;
+                else if (phase < span + loopPause) t = end;
+                else if (phase < 2 * span + loopPause) t = start + (2 * span + loopPause - phase);
+                else t = start;
+            } else {
+                const float cycle = span + loopPause;
+                float phase = std::fmod(t - start, cycle);
+                if (phase < 0) phase += cycle;
+                t = phase < span ? start + phase : end;
+            }
+        }
+    }
     if (hasLead && t < keys.front().t) {
         if (t <= lead.t) return at(lead.v);
         const float u = (t - lead.t) / (keys.front().t - lead.t);
@@ -190,6 +211,7 @@ bool PropertyNumbers(const Layer& layer, int effect, const std::string& name, do
 
 bool Anim::steady(float from, float to) const {
     if (!links.empty()) return false;
+    if (loopMode && keys.size() > 1 && keys.back().t - keys.front().t > 1e-6f && to >= keys.front().t) return false;
     if (keys.empty()) return true;
     if (!std::isfinite(from) || !std::isfinite(to) || from > to) return false;
     const auto same = [](const std::vector<float>& a, const std::vector<float>& b) {
@@ -295,6 +317,14 @@ Anim ParseAnim(const XmlNode* node) {
         link.delay = std::clamp(number("delay", 0), -3600.0f, 3600.0f);
         link.fallback = number("fallback", 0);
         a.links.push_back(std::move(link));
+    }
+    const char* loop = node->attr("loop");
+    if (loop && std::strcmp(loop, "pingpong") == 0) a.loopMode = 2;
+    else if (loop && std::strcmp(loop, "repeat") == 0) a.loopMode = 1;
+    const char* loopPause = node->attr("loopPause");
+    if (loopPause) {
+        const float value = strtof(loopPause, nullptr);
+        if (std::isfinite(value)) a.loopPause = std::clamp(value, 0.0f, 0.95f);
     }
     for (const auto& c : node->children) {
         if (c->name != "kf") continue;

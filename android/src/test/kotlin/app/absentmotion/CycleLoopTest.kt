@@ -4,11 +4,15 @@ import app.absentmotion.editor.CycleMode
 import app.absentmotion.editor.CycleSettings
 import app.absentmotion.editor.keyframedRefs
 import app.absentmotion.editor.withCycleLoop
+import app.absentmotion.editor.withRuntimeLoop
+import app.absentmotion.editor.withoutRuntimeLoop
 import app.absentmotion.model.Layer
 import app.absentmotion.model.PropRef
 import app.absentmotion.model.XmlNode
 import app.absentmotion.model.keyframes
+import app.absentmotion.model.valueAt
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -81,6 +85,22 @@ class CycleLoopTest {
         assertEquals(2, keys.count { it.gen != null })
         assertTrue(keys.last().t <= 1f)
         assertEquals(2f, keys.last().v.substringBefore(',').toFloat(), 1e-3f)
+    }
+
+    @Test fun runtimeLoopIsStoredOnTheProperty() {
+        val live = layer().withRuntimeLoop(PropRef.Scale, CycleMode.PingPong, 250)!!
+        assertEquals("pingpong", live.element(PropRef.Scale)!!["loop"])
+        assertTrue((live.element(PropRef.Scale)!!["loopPause"]?.toFloatOrNull() ?: 0f) > 0f)
+        assertNull(live.withoutRuntimeLoop(PropRef.Scale)!!.element(PropRef.Scale)!!["loop"])
+    }
+
+    @Test fun shownValueFollowsTheRuntimeLoop() {
+        val repeat = XmlNode.parse("""<property name="radius" type="float" loop="repeat"><kf t="0" v="0"/><kf t="0.25" v="10"/></property>""")
+        assertEquals(2f, repeat.valueAt(0.3f)!!.toFloat(), 1e-3f)
+        val pingPong = XmlNode.parse("""<property name="radius" type="float" loop="pingpong"><kf t="0" v="0"/><kf t="0.25" v="10"/></property>""")
+        assertEquals(8f, pingPong.valueAt(0.3f)!!.toFloat(), 1e-3f)
+        val plain = XmlNode.parse("""<property name="radius" type="float"><kf t="0" v="0"/><kf t="0.25" v="10"/></property>""")
+        assertEquals(10f, plain.valueAt(0.3f)!!.toFloat(), 1e-3f)
     }
 
     @Test fun effectParametersAreLoopable() {

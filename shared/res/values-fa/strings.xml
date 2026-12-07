@@ -1264,6 +1264,8 @@
     <string name="loop_elastic">کشسان</string>
     <string name="loop_repeat">تکرار</string>
     <string name="loop_ping_pong">پینگ‌پنگ</string>
+    <string name="loop_live">زنده</string>
+    <string name="loop_live_off">خاموش</string>
     <string name="menu_remove_all_bookmarks">حذف همه نشانک‌ها</string>
     <string name="menu_no_new_beats">بیت جدیدی پیدا نشد</string>
     <string name="menu_beats_not_found">بیت‌ها پیدا نشدند</string>

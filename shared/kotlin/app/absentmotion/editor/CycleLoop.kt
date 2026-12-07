@@ -42,6 +42,19 @@ private fun flipped(e: String?): String? = when {
     else -> "reverse $e"
 }
 
+internal fun Layer.withRuntimeLoop(ref: PropRef, mode: CycleMode, pauseMs: Int): Layer? {
+    val element = element(ref) ?: return null
+    val length = endTime - startTime
+    if (length <= 0) return null
+    val pause = (pauseMs.toFloat() / length).coerceIn(0f, 0.95f)
+    return withElement(ref, element.with("loop", if (mode == CycleMode.Repeat) "repeat" else "pingpong").with("loopPause", pause.toString()))
+}
+
+internal fun Layer.withoutRuntimeLoop(ref: PropRef): Layer? {
+    val element = element(ref) ?: return null
+    return withElement(ref, element.with("loop", null).with("loopPause", null))
+}
+
 internal fun Layer.withCycleLoop(ref: PropRef, settings: CycleSettings): Layer? {
     val element = element(ref) ?: return null
     val keys = element.keyframes

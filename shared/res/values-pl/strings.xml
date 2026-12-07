@@ -1292,6 +1292,8 @@
     <string name="loop_elastic">Sprężyste</string>
     <string name="loop_repeat">Powtórz</string>
     <string name="loop_ping_pong">Ping-pong</string>
+    <string name="loop_live">Na żywo</string>
+    <string name="loop_live_off">Wył.</string>
     <string name="menu_remove_all_bookmarks">Usuń wszystkie zakładki</string>
     <string name="menu_no_new_beats">Nie znaleziono nowych uderzeń</string>
     <string name="menu_beats_not_found">Nie udało się znaleźć uderzeń</string>
