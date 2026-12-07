@@ -11049,6 +11049,75 @@
      "label": "양"
     }
    }
+  },
+  "ssharpen": {
+   "name": "S_Sharpen",
+   "description": "언샤프 마스크: «반경»은 레이어 복사본을 부드럽게 하고, «임계값»은 저대비 세부를 무시하며, «양»은 선명한 결과를 되섞습니다.",
+   "params": {
+    "amount": {
+     "label": "양"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "threshold": {
+     "label": "임계값"
+    }
+   }
+  },
+  "schromablur": {
+   "name": "S_ChromaBlur",
+   "description": "색만 흐리게 하고 가장자리는 선명하게 유지합니다. «흐림»은 색 반경을 정하고 «양»은 원본과 섞습니다.",
+   "params": {
+    "blur": {
+     "label": "블러"
+    },
+    "amount": {
+     "label": "양"
+    }
+   }
+  },
+  "sglowedges": {
+   "name": "S_GlowEdges",
+   "description": "레이어의 윤곽을 찾아 빛으로 감쌉니다. «임계값»은 가장자리를 고르고, «반경»은 빛을 퍼뜨리며, «강도»와 «색»은 빛을 정합니다.",
+   "params": {
+    "threshold": {
+     "label": "임계값"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "amount": {
+     "label": "양"
+    }
+   }
+  },
+  "ssparkles": {
+   "name": "S_Sparkles",
+   "description": "레이어 위에 반짝이는 네 갈래 별을 흩뿌립니다. «수»와 «크기»가 모양을 만들고, «강도»와 «색»이 빛을 정하며, «양»이 결과를 흐리게 합니다.",
+   "params": {
+    "count": {
+     "label": "개수"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "amount": {
+     "label": "양"
+    }
+   }
   }
  }
 }

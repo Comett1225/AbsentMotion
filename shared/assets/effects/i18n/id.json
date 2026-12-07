@@ -11049,6 +11049,75 @@
      "label": "Jumlah"
     }
    }
+  },
+  "ssharpen": {
+   "name": "S_Sharpen",
+   "description": "Masker tak tajam: «Radius» melembutkan salinan lapisan, «Ambang» mengabaikan detail kontras rendah, dan «Jumlah» mengembalikan hasil tajam.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "schromablur": {
+   "name": "S_ChromaBlur",
+   "description": "Memburamkan hanya warna dan menjaga tepi tetap tajam: «Buram» mengatur radius kroma dan «Jumlah» mencapurnya dengan aslinya.",
+   "params": {
+    "blur": {
+     "label": "Blur"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sglowedges": {
+   "name": "S_GlowEdges",
+   "description": "Menemukan kontur lapisan dan membungkusnya dengan cahaya: «Ambang» memilih tepi, «Radius» menyebarkan pendar, «Intensitas» dan «Warna» mengatur sinarnya.",
+   "params": {
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "ssparkles": {
+   "name": "S_Sparkles",
+   "description": "Menebar bintang empat sudut berkelip di atas lapisan: «Jumlah» dan «Ukuran» membentuknya, «Intensitas» dan «Warna» memberi cahaya, «Jumlah» memudarkan hasilnya.",
+   "params": {
+    "count": {
+     "label": "Jumlah"
+    },
+    "scale": {
+     "label": "Ukuran"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
   }
  }
 }

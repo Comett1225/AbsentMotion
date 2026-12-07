@@ -11049,6 +11049,75 @@
      "label": "Lượng"
     }
    }
+  },
+  "ssharpen": {
+   "name": "S_Sharpen",
+   "description": "Mặt nạ làm nét: «Bán kính» làm mềm bản sao của lớp, «Ngưỡng» bỏ qua chi tiết tương phản thấp và «Lượng» trộn kết quả sắc nét trở lại.",
+   "params": {
+    "amount": {
+     "label": "Lượng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "threshold": {
+     "label": "Ngưỡng"
+    }
+   }
+  },
+  "schromablur": {
+   "name": "S_ChromaBlur",
+   "description": "Chỉ làm mờ màu và giữ cạnh sắc: «Độ mờ» đặt bán kính màu và «Lượng» trộn với bản gốc.",
+   "params": {
+    "blur": {
+     "label": "Làm mờ"
+    },
+    "amount": {
+     "label": "Lượng"
+    }
+   }
+  },
+  "sglowedges": {
+   "name": "S_GlowEdges",
+   "description": "Tìm đường viền của lớp và bọc chúng trong ánh sáng: «Ngưỡng» chọn cạnh, «Bán kính» lan tỏa ánh sáng, «Cường độ» và «Màu» tạo quầng.",
+   "params": {
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "amount": {
+     "label": "Lượng"
+    }
+   }
+  },
+  "ssparkles": {
+   "name": "S_Sparkles",
+   "description": "Rải những ngôi sao bốn cánh lấp lánh lên lớp: «Số lượng» và «Kích thước» tạo hình, «Cường độ» và «Màu» tạo ánh sáng, «Lượng» làm mờ kết quả.",
+   "params": {
+    "count": {
+     "label": "Số lượng"
+    },
+    "scale": {
+     "label": "Kích thước"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "amount": {
+     "label": "Lượng"
+    }
+   }
   }
  }
 }

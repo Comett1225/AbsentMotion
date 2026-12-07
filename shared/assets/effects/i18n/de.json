@@ -11049,6 +11049,75 @@
      "label": "Stärke"
     }
    }
+  },
+  "ssharpen": {
+   "name": "S_Sharpen",
+   "description": "Unscharfmaskierung: „Radius“ weicht eine Kopie der Ebene auf, „Schwelle“ ignoriert kontrastarme Details, „Stärke“ mischt das scharfe Ergebnis zurück.",
+   "params": {
+    "amount": {
+     "label": "Menge"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "threshold": {
+     "label": "Schwellenwert"
+    }
+   }
+  },
+  "schromablur": {
+   "name": "S_ChromaBlur",
+   "description": "Verwischt nur die Farbe und lässt Kanten scharf: „Weichzeichnen“ setzt den Farbradius, „Stärke“ mischt mit dem Original.",
+   "params": {
+    "blur": {
+     "label": "Unschärfe"
+    },
+    "amount": {
+     "label": "Menge"
+    }
+   }
+  },
+  "sglowedges": {
+   "name": "S_GlowEdges",
+   "description": "Findet die Konturen der Ebene und legt Licht darum: „Schwelle“ wählt die Kanten, „Radius“ verteilt das Leuchten, „Intensität“ und „Farbe“ bestimmen den Schein.",
+   "params": {
+    "threshold": {
+     "label": "Schwellenwert"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Intensität"
+    },
+    "color": {
+     "label": "Farbe"
+    },
+    "amount": {
+     "label": "Menge"
+    }
+   }
+  },
+  "ssparkles": {
+   "name": "S_Sparkles",
+   "description": "Verteilt funkelnde vierstrahlige Sterne auf der Ebene: „Anzahl“ und „Größe“ formen sie, „Intensität“ und „Farbe“ setzen das Licht, „Stärke“ blendet das Ergebnis ab.",
+   "params": {
+    "count": {
+     "label": "Anzahl"
+    },
+    "scale": {
+     "label": "Größe"
+    },
+    "intensity": {
+     "label": "Intensität"
+    },
+    "color": {
+     "label": "Farbe"
+    },
+    "amount": {
+     "label": "Menge"
+    }
+   }
   }
  }
 }

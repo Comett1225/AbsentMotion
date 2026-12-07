@@ -11049,6 +11049,75 @@
      "label": "Jumlah"
     }
    }
+  },
+  "ssharpen": {
+   "name": "S_Sharpen",
+   "description": "Topeng tidak tajam: «Jejari» melembutkan salinan lapisan, «Ambang» mengabaikan perincian kontras rendah dan «Jumlah» mengembalikan hasil tajam.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "threshold": {
+     "label": "Ambang"
+    }
+   }
+  },
+  "schromablur": {
+   "name": "S_ChromaBlur",
+   "description": "Mengaburkan warna sahaja dan mengekalkan tepi tajam: «Kabur» menetapkan jejari kroma dan «Jumlah» mencampurnya dengan asal.",
+   "params": {
+    "blur": {
+     "label": "Kabur"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "sglowedges": {
+   "name": "S_GlowEdges",
+   "description": "Mencari kontur lapisan dan membalutnya dengan cahaya: «Ambang» memilih tepi, «Jejari» menyebarkan kilau, «Keamatan» dan «Warna» menetapkan sinarnya.",
+   "params": {
+    "threshold": {
+     "label": "Ambang"
+    },
+    "radius": {
+     "label": "Jejari"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "ssparkles": {
+   "name": "S_Sparkles",
+   "description": "Menabur bintang empat hujung berkelip pada lapisan: «Jumlah» dan «Saiz» membentuknya, «Keamatan» dan «Warna» memberi cahaya, «Jumlah» memudarkan hasilnya.",
+   "params": {
+    "count": {
+     "label": "Bilangan"
+    },
+    "scale": {
+     "label": "Saiz"
+    },
+    "intensity": {
+     "label": "Keamatan"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
   }
  }
 }

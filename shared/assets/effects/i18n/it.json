@@ -11049,6 +11049,75 @@
      "label": "Quantità"
     }
    }
+  },
+  "ssharpen": {
+   "name": "S_Sharpen",
+   "description": "Maschera di contrasto: «Raggio» ammorbidisce una copia del livello, «Soglia» ignora i dettagli a basso contrasto e «Quantità» riporta il risultato nitido.",
+   "params": {
+    "amount": {
+     "label": "Quantità"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "schromablur": {
+   "name": "S_ChromaBlur",
+   "description": "Sfoca solo il colore lasciando i bordi nitidi: «Sfocatura» imposta il raggio della cromia e «Quantità» la mescola all'originale.",
+   "params": {
+    "blur": {
+     "label": "Sfocatura"
+    },
+    "amount": {
+     "label": "Quantità"
+    }
+   }
+  },
+  "sglowedges": {
+   "name": "S_GlowEdges",
+   "description": "Trova i contorni del livello e li avvolge di luce: «Soglia» sceglie i bordi, «Raggio» diffonde il bagliore, «Intensità» e «Colore» ne regolano la luce.",
+   "params": {
+    "threshold": {
+     "label": "Soglia"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "amount": {
+     "label": "Quantità"
+    }
+   }
+  },
+  "ssparkles": {
+   "name": "S_Sparkles",
+   "description": "Sparge stelle a quattro punte scintillanti sul livello: «Quantità» e «Dimensione» le modellano, «Intensità» e «Colore» danno la luce, «Quantità» attenua il risultato.",
+   "params": {
+    "count": {
+     "label": "Numero"
+    },
+    "scale": {
+     "label": "Dimensione"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "amount": {
+     "label": "Quantità"
+    }
+   }
   }
  }
 }

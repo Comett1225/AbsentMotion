@@ -11049,6 +11049,75 @@
      "label": "Quantidade"
     }
    }
+  },
+  "ssharpen": {
+   "name": "S_Sharpen",
+   "description": "Máscara de nitidez: «Raio» suaviza uma cópia da camada, «Limiar» ignora detalhes de baixo contraste e «Quantidade» traz o resultado nítido de volta.",
+   "params": {
+    "amount": {
+     "label": "Quantidade"
+    },
+    "radius": {
+     "label": "Raio"
+    },
+    "threshold": {
+     "label": "Limite"
+    }
+   }
+  },
+  "schromablur": {
+   "name": "S_ChromaBlur",
+   "description": "Desfoca apenas a cor e mantém as bordas nítidas: «Desfoque» define o raio de croma e «Quantidade» mistura com o original.",
+   "params": {
+    "blur": {
+     "label": "Desfoque"
+    },
+    "amount": {
+     "label": "Quantidade"
+    }
+   }
+  },
+  "sglowedges": {
+   "name": "S_GlowEdges",
+   "description": "Encontra os contornos da camada e os envolve em luz: «Limiar» escolhe as bordas, «Raio» espalha o brilho, «Intensidade» e «Cor» definem o halo.",
+   "params": {
+    "threshold": {
+     "label": "Limite"
+    },
+    "radius": {
+     "label": "Raio"
+    },
+    "intensity": {
+     "label": "Intensidade"
+    },
+    "color": {
+     "label": "Cor"
+    },
+    "amount": {
+     "label": "Quantidade"
+    }
+   }
+  },
+  "ssparkles": {
+   "name": "S_Sparkles",
+   "description": "Espalha estrelas cintilantes de quatro pontas sobre a camada: «Quantidade» e «Tamanho» as moldam, «Intensidade» e «Cor» dão a luz e «Quantidade» suaviza o resultado.",
+   "params": {
+    "count": {
+     "label": "Quantidade"
+    },
+    "scale": {
+     "label": "Tamanho"
+    },
+    "intensity": {
+     "label": "Intensidade"
+    },
+    "color": {
+     "label": "Cor"
+    },
+    "amount": {
+     "label": "Quantidade"
+    }
+   }
   }
  }
 }

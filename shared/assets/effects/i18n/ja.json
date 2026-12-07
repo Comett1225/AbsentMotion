@@ -11049,6 +11049,75 @@
      "label": "量"
     }
    }
+  },
+  "ssharpen": {
+   "name": "S_Sharpen",
+   "description": "アンシャープマスク：「半径」でレイヤーのコピーをぼかし、「しきい値」で低コントラストの細部を無視し、「量」で鮮明な結果を戻します。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "threshold": {
+     "label": "しきい値"
+    }
+   }
+  },
+  "schromablur": {
+   "name": "S_ChromaBlur",
+   "description": "色だけをぼかして輪郭を鋭く保ちます。「ぼかし」で色の半径を決め、「量」で元の画像と混ぜます。",
+   "params": {
+    "blur": {
+     "label": "ぼかし"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "sglowedges": {
+   "name": "S_GlowEdges",
+   "description": "レイヤーの輪郭を見つけて光で包みます。「しきい値」で縁を選び、「半径」で輝きを広げ、「強度」と「色」で光を決めます。",
+   "params": {
+    "threshold": {
+     "label": "しきい値"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "color": {
+     "label": "色"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "ssparkles": {
+   "name": "S_Sparkles",
+   "description": "レイヤーにまたたく四芒星を散らします。「数」と「サイズ」で形を作り、「強度」と「色」で光を決め、「量」で結果を薄めます。",
+   "params": {
+    "count": {
+     "label": "数"
+    },
+    "scale": {
+     "label": "サイズ"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "color": {
+     "label": "色"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
   }
  }
 }

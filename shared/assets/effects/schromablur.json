@@ -1,0 +1,31 @@
+{
+ "id": "schromablur",
+ "name": "S_ChromaBlur",
+ "category": "ae",
+ "group": "aeblur",
+ "since": "5.5.5",
+ "description": "Blurs only the colour while keeping edges sharp: Blur sets the chroma radius and Amount mixes it with the original.",
+ "params": [
+  {
+   "id": "blur",
+   "label": "Blur",
+   "type": "float",
+   "default": 12,
+   "min": 0,
+   "max": 100,
+   "step": 0.1,
+   "unit": "px"
+  },
+  {
+   "id": "amount",
+   "label": "Amount",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float blur;\nuniform float amount;\nfloat luma(float3 c) { return dot(c, float3(0.2126, 0.7152, 0.0722)); }\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float2 lo = screen.xy + 0.5;\n    float2 hi = screen.xy + screen.zw - 0.5;\n    float s = max(blur, 0.5);\n    float4 sum = float4(src) * 4.0;\n    sum += float4(image.eval(clamp(coord + float2(s, 0.0), lo, hi)));\n    sum += float4(image.eval(clamp(coord - float2(s, 0.0), lo, hi)));\n    sum += float4(image.eval(clamp(coord + float2(0.0, s), lo, hi)));\n    sum += float4(image.eval(clamp(coord - float2(0.0, s), lo, hi)));\n    float2 d = float2(s, s) * 0.70710677;\n    sum += float4(image.eval(clamp(coord + d, lo, hi)));\n    sum += float4(image.eval(clamp(coord + float2(-d.x, d.y), lo, hi)));\n    sum += float4(image.eval(clamp(coord + float2(d.x, -d.y), lo, hi)));\n    sum += float4(image.eval(clamp(coord - d, lo, hi)));\n    float4 soft = sum / 16.0;\n    float3 sharp = float3(src.rgb);\n    float3 wide = float3(soft.rgb);\n    float3 chroma = float3(luma(sharp)) + (wide - float3(luma(wide)));\n    float3 rgb = mix(sharp, chroma, clamp(amount, 0.0, 1.0));\n    return half4(half3(clamp(rgb, 0.0, 1.0)), src.a);\n}\n"
+}

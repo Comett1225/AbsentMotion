@@ -11049,6 +11049,75 @@
      "label": "Miktar"
     }
    }
+  },
+  "ssharpen": {
+   "name": "S_Sharpen",
+   "description": "Netlik maskesi: «Yarıçap» katmanın kopyasını yumuşatır, «Eşik» düşük kontrastlı ayrıntıları atlar, «Miktar» keskin sonucu geri karıştırır.",
+   "params": {
+    "amount": {
+     "label": "Miktar"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "threshold": {
+     "label": "Eşik"
+    }
+   }
+  },
+  "schromablur": {
+   "name": "S_ChromaBlur",
+   "description": "Yalnızca rengi bulanıklaştırır, kenarları keskin bırakır: «Bulanıklık» renk yarıçapını belirler, «Miktar» orijinalle karıştırır.",
+   "params": {
+    "blur": {
+     "label": "Bulanıklık"
+    },
+    "amount": {
+     "label": "Miktar"
+    }
+   }
+  },
+  "sglowedges": {
+   "name": "S_GlowEdges",
+   "description": "Katmanın konturlarını bulup ışıkla sarar: «Eşik» kenarları seçer, «Yarıçap» parıltıyı yayar, «Yoğunluk» ve «Renk» ışığı belirler.",
+   "params": {
+    "threshold": {
+     "label": "Eşik"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "amount": {
+     "label": "Miktar"
+    }
+   }
+  },
+  "ssparkles": {
+   "name": "S_Sparkles",
+   "description": "Katmanın üzerine parıldayan dört uçlu yıldızlar serper: «Miktar» ve «Boyut» biçimlerini, «Yoğunluk» ve «Renk» ışıklarını belirler, «Miktar» sonucu soldurur.",
+   "params": {
+    "count": {
+     "label": "Adet"
+    },
+    "scale": {
+     "label": "Boyut"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "amount": {
+     "label": "Miktar"
+    }
+   }
   }
  }
 }

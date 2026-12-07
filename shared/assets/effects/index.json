@@ -271,5 +271,9 @@
  "cclightsweep",
  "sinfinitezoom",
  "ccpageturn",
- "sedgerays"
+ "sedgerays",
+ "ssharpen",
+ "schromablur",
+ "sglowedges",
+ "ssparkles"
 ]

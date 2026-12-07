@@ -1,0 +1,39 @@
+{
+ "id": "ssharpen",
+ "name": "S_Sharpen",
+ "category": "ae",
+ "group": "aeblur",
+ "since": "5.5.5",
+ "description": "Unsharp mask: Radius softens a copy of the layer, Threshold ignores low-contrast detail, and Amount mixes the crisp result back.",
+ "params": [
+  {
+   "id": "amount",
+   "label": "Amount",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 4,
+   "step": 0.01
+  },
+  {
+   "id": "radius",
+   "label": "Radius",
+   "type": "float",
+   "default": 2,
+   "min": 0.5,
+   "max": 50,
+   "step": 0.1,
+   "unit": "px"
+  },
+  {
+   "id": "threshold",
+   "label": "Threshold",
+   "type": "float",
+   "default": 0.02,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float amount;\nuniform float radius;\nuniform float threshold;\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float2 lo = screen.xy + 0.5;\n    float2 hi = screen.xy + screen.zw - 0.5;\n    float s = max(radius, 0.5);\n    float4 sum = float4(src) * 4.0;\n    sum += float4(image.eval(clamp(coord + float2(s, 0.0), lo, hi)));\n    sum += float4(image.eval(clamp(coord - float2(s, 0.0), lo, hi)));\n    sum += float4(image.eval(clamp(coord + float2(0.0, s), lo, hi)));\n    sum += float4(image.eval(clamp(coord - float2(0.0, s), lo, hi)));\n    float2 d = float2(s, s) * 0.70710677;\n    sum += float4(image.eval(clamp(coord + d, lo, hi)));\n    sum += float4(image.eval(clamp(coord + float2(-d.x, d.y), lo, hi)));\n    sum += float4(image.eval(clamp(coord + float2(d.x, -d.y), lo, hi)));\n    sum += float4(image.eval(clamp(coord - d, lo, hi)));\n    float4 blur = sum / 16.0;\n    float diff = length(float3(src.rgb) - float3(blur.rgb));\n    float gate = smoothstep(threshold, threshold + 0.02, diff);\n    float3 rgb = float3(src.rgb) + (float3(src.rgb) - float3(blur.rgb)) * amount * gate;\n    return half4(half3(clamp(rgb, 0.0, 1.0)), src.a);\n}\n"
+}

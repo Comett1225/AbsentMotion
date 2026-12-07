@@ -1,0 +1,54 @@
+{
+ "id": "ssparkles",
+ "name": "S_Sparkles",
+ "category": "ae",
+ "group": "aeglow",
+ "since": "5.5.5",
+ "description": "Scatters twinkling four-point stars over the layer: Count and Size shape them, Intensity and Color set the light, and Amount fades the result.",
+ "params": [
+  {
+   "id": "count",
+   "label": "Count",
+   "type": "float",
+   "default": 48,
+   "min": 1,
+   "max": 200,
+   "step": 1
+  },
+  {
+   "id": "scale",
+   "label": "Size",
+   "type": "float",
+   "default": 0.06,
+   "min": 0.01,
+   "max": 0.3,
+   "step": 0.005
+  },
+  {
+   "id": "intensity",
+   "label": "Intensity",
+   "type": "float",
+   "default": 1.5,
+   "min": 0,
+   "max": 4,
+   "step": 0.01
+  },
+  {
+   "id": "color",
+   "label": "Color",
+   "type": "color",
+   "default": "#fffff2c8"
+  },
+  {
+   "id": "amount",
+   "label": "Amount",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float count;\nuniform float scale;\nuniform float intensity;\nlayout(color) uniform half4 color;\nuniform float amount;\nfloat hash(float2 p) { return fract(sin(dot(p, float2(12.9898, 78.233))) * 43758.5453); }\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float n = max(ceil(sqrt(max(count, 1.0))), 1.0);\n    float cell = max(min(size.x, size.y), 1.0) / n;\n    float starSize = max(scale, 0.005) * max(min(size.x, size.y), 1.0);\n    float light = 0.0;\n    float2 base = floor(coord / cell);\n    for (int gy = -1; gy <= 1; gy++) {\n        for (int gx = -1; gx <= 1; gx++) {\n            float2 id = base + float2(float(gx), float(gy));\n            float r1 = hash(id);\n            float r2 = hash(id + float2(41.7, 17.3));\n            float2 star = (id + float2(r1, r2)) * cell;\n            float2 p = (coord - star) / max(starSize, 0.5);\n            float sx = max(0.0, 1.0 - abs(p.x) - abs(p.y) * 0.14);\n            float sy = max(0.0, 1.0 - abs(p.y) - abs(p.x) * 0.14);\n            float twinkle = 0.55 + 0.45 * sin(time * 2.4 + r1 * 6.2831853);\n            light += (pow(sx, 9.0) + pow(sy, 9.0)) * twinkle * step(r2, 0.85);\n        }\n    }\n    float glow = light * intensity * clamp(amount, 0.0, 1.0);\n    float3 add = float3(color.rgb) * float(color.a) * glow;\n    float a = min(1.0, float(src.a) + float(color.a) * glow);\n    return half4(half3(clamp(float3(src.rgb) + add, 0.0, 1.0)), half(a));\n}\n"
+}

@@ -11049,6 +11049,75 @@
      "label": "Dami"
     }
    }
+  },
+  "ssharpen": {
+   "name": "S_Sharpen",
+   "description": "Unsharp mask: pinapalambot ng «Radius» ang kopya ng layer, binabalewala ng «Hangganan» ang mababang kontrast at ibinabalik ng «Dami» ang matalim na resulta.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "threshold": {
+     "label": "Threshold"
+    }
+   }
+  },
+  "schromablur": {
+   "name": "S_ChromaBlur",
+   "description": "Kinukulabo lang ang kulay at pinapanatiling matalim ang gilid: itinatakda ng «Blur» ang radius ng kulay at hinahalo ito ng «Dami» sa orihinal.",
+   "params": {
+    "blur": {
+     "label": "Blur"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "sglowedges": {
+   "name": "S_GlowEdges",
+   "description": "Hinahanap ang tabas ng layer at binabalot ito ng liwanag: pinipili ng «Hangganan» ang gilid, ikinakalat ng «Radius» ang kinang at itinatakda ng «Tindi» at «Kulay» ang silahis.",
+   "params": {
+    "threshold": {
+     "label": "Threshold"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "ssparkles": {
+   "name": "S_Sparkles",
+   "description": "Nagsasabog ng kumikislap na apat-na-sungay na bituin sa layer: hinuhubog sila ng «Dami» at «Laki», nagbibigay ng liwanag ang «Tindi» at «Kulay», at pinapalabo ng «Dami» ang resulta.",
+   "params": {
+    "count": {
+     "label": "Bilang"
+    },
+    "scale": {
+     "label": "Laki"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
   }
  }
 }

@@ -11049,6 +11049,75 @@
      "label": "Ilość"
     }
    }
+  },
+  "ssharpen": {
+   "name": "S_Sharpen",
+   "description": "Maska wyostrzająca: «Promień» zmiękcza kopię warstwy, «Próg» pomija detale o niskim kontraście, a «Ilość» przywraca ostry wynik.",
+   "params": {
+    "amount": {
+     "label": "Ilość"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "threshold": {
+     "label": "Próg"
+    }
+   }
+  },
+  "schromablur": {
+   "name": "S_ChromaBlur",
+   "description": "Rozmywa tylko kolor, zostawiając ostre krawędzie: «Rozmycie» ustawia promień barwy, a «Ilość» miesza z oryginałem.",
+   "params": {
+    "blur": {
+     "label": "Rozmycie"
+    },
+    "amount": {
+     "label": "Ilość"
+    }
+   }
+  },
+  "sglowedges": {
+   "name": "S_GlowEdges",
+   "description": "Znajduje kontury warstwy i otacza je światłem: «Próg» wybiera krawędzie, «Promień» rozprasza poświatę, «Intensywność» i «Kolor» ją kształtują.",
+   "params": {
+    "threshold": {
+     "label": "Próg"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "amount": {
+     "label": "Ilość"
+    }
+   }
+  },
+  "ssparkles": {
+   "name": "S_Sparkles",
+   "description": "Rozsypuje po warstwie migoczące czteroramienne gwiazdy: «Ilość» i «Rozmiar» nadają im kształt, «Intensywność» i «Kolor» dają światło, «Ilość» wycisza wynik.",
+   "params": {
+    "count": {
+     "label": "Liczba"
+    },
+    "scale": {
+     "label": "Rozmiar"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "amount": {
+     "label": "Ilość"
+    }
+   }
   }
  }
 }

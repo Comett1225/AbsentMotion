@@ -11049,6 +11049,75 @@
      "label": "Quantité"
     }
    }
+  },
+  "ssharpen": {
+   "name": "S_Sharpen",
+   "description": "Masque flou : « Rayon » adoucit une copie du calque, « Seuil » ignore les détails à faible contraste et « Quantité » ramène le résultat net.",
+   "params": {
+    "amount": {
+     "label": "Quantité"
+    },
+    "radius": {
+     "label": "Rayon"
+    },
+    "threshold": {
+     "label": "Seuil"
+    }
+   }
+  },
+  "schromablur": {
+   "name": "S_ChromaBlur",
+   "description": "Floute uniquement la couleur en gardant les bords nets : « Flou » règle le rayon de chroma et « Quantité » le mélange à l'original.",
+   "params": {
+    "blur": {
+     "label": "Flou"
+    },
+    "amount": {
+     "label": "Quantité"
+    }
+   }
+  },
+  "sglowedges": {
+   "name": "S_GlowEdges",
+   "description": "Repère les contours du calque et les entoure de lumière : « Seuil » choisit les bords, « Rayon » étale l'éclat, « Intensité » et « Couleur » règlent la lueur.",
+   "params": {
+    "threshold": {
+     "label": "Seuil"
+    },
+    "radius": {
+     "label": "Rayon"
+    },
+    "intensity": {
+     "label": "Intensité"
+    },
+    "color": {
+     "label": "Couleur"
+    },
+    "amount": {
+     "label": "Quantité"
+    }
+   }
+  },
+  "ssparkles": {
+   "name": "S_Sparkles",
+   "description": "Sème des étoiles scintillantes à quatre branches sur le calque : « Nombre » et « Taille » les dessinent, « Intensité » et « Couleur » font la lumière, « Quantité » atténue le résultat.",
+   "params": {
+    "count": {
+     "label": "Nombre"
+    },
+    "scale": {
+     "label": "Taille"
+    },
+    "intensity": {
+     "label": "Intensité"
+    },
+    "color": {
+     "label": "Couleur"
+    },
+    "amount": {
+     "label": "Quantité"
+    }
+   }
   }
  }
 }

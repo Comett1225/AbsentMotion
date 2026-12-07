@@ -1,0 +1,55 @@
+{
+ "id": "sglowedges",
+ "name": "S_GlowEdges",
+ "category": "ae",
+ "group": "aeglow",
+ "since": "5.5.5",
+ "description": "Finds the layer's contours and wraps them in light: Threshold picks the edges, Radius spreads the glow, and Intensity and Color set the bloom.",
+ "params": [
+  {
+   "id": "threshold",
+   "label": "Threshold",
+   "type": "float",
+   "default": 0.06,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "radius",
+   "label": "Radius",
+   "type": "float",
+   "default": 8,
+   "min": 0,
+   "max": 100,
+   "step": 0.1,
+   "unit": "px"
+  },
+  {
+   "id": "intensity",
+   "label": "Intensity",
+   "type": "float",
+   "default": 1.5,
+   "min": 0,
+   "max": 4,
+   "step": 0.01
+  },
+  {
+   "id": "color",
+   "label": "Color",
+   "type": "color",
+   "default": "#ffb0e8ff"
+  },
+  {
+   "id": "amount",
+   "label": "Amount",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float threshold;\nuniform float radius;\nuniform float intensity;\nlayout(color) uniform half4 color;\nuniform float amount;\nfloat luma(float3 c) { return dot(c, float3(0.2126, 0.7152, 0.0722)); }\nfloat edgeAt(float2 p, float2 lo, float2 hi) {\n    half4 s = image.eval(clamp(p, lo, hi));\n    half4 sx = image.eval(clamp(p + float2(1.5, 0.0), lo, hi));\n    half4 sy = image.eval(clamp(p + float2(0.0, 1.5), lo, hi));\n    float base = luma(float3(s.rgb));\n    return abs(luma(float3(sx.rgb)) - base) + abs(luma(float3(sy.rgb)) - base);\n}\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float2 lo = screen.xy + 0.5;\n    float2 hi = screen.xy + screen.zw - 0.5;\n    float s = max(radius, 0.5);\n    float sum = edgeAt(coord, lo, hi) * 4.0;\n    sum += edgeAt(coord + float2(s, 0.0), lo, hi);\n    sum += edgeAt(coord - float2(s, 0.0), lo, hi);\n    sum += edgeAt(coord + float2(0.0, s), lo, hi);\n    sum += edgeAt(coord - float2(0.0, s), lo, hi);\n    float2 d = float2(s, s) * 0.70710677;\n    sum += edgeAt(coord + d, lo, hi);\n    sum += edgeAt(coord + float2(-d.x, d.y), lo, hi);\n    sum += edgeAt(coord + float2(d.x, -d.y), lo, hi);\n    sum += edgeAt(coord - d, lo, hi);\n    float glow = max(sum / 16.0 - threshold, 0.0) * intensity * clamp(amount, 0.0, 1.0);\n    float3 add = float3(color.rgb) * float(color.a) * glow;\n    float a = min(1.0, float(src.a) + float(color.a) * glow);\n    return half4(half3(clamp(float3(src.rgb) + add, 0.0, 1.0)), half(a));\n}\n"
+}

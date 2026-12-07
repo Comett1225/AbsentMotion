@@ -11049,6 +11049,75 @@
      "label": "量"
     }
    }
+  },
+  "ssharpen": {
+   "name": "S_Sharpen",
+   "description": "遮罩銳化：「半徑」柔化圖層副本，「閾值」忽略低對比細節，「量」將清晰結果混回。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "threshold": {
+     "label": "閾值"
+    }
+   }
+  },
+  "schromablur": {
+   "name": "S_ChromaBlur",
+   "description": "只模糊色彩並保持邊緣銳利：「模糊」設定色度半徑，「量」與原圖混合。",
+   "params": {
+    "blur": {
+     "label": "模糊"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "sglowedges": {
+   "name": "S_GlowEdges",
+   "description": "找出圖層輪廓並以光包覆：「閾值」挑選邊緣，「半徑」散開光暈，「強度」與「顏色」決定光芒。",
+   "params": {
+    "threshold": {
+     "label": "閾值"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
+  },
+  "ssparkles": {
+   "name": "S_Sparkles",
+   "description": "在圖層上撒下閃爍的四芒星：「數量」與「大小」塑形，「強度」與「顏色」給光，「量」淡出結果。",
+   "params": {
+    "count": {
+     "label": "數量"
+    },
+    "scale": {
+     "label": "大小"
+    },
+    "intensity": {
+     "label": "強度"
+    },
+    "color": {
+     "label": "顏色"
+    },
+    "amount": {
+     "label": "數量"
+    }
+   }
   }
  }
 }

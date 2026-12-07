@@ -11049,6 +11049,75 @@
      "label": "Cantidad"
     }
    }
+  },
+  "ssharpen": {
+   "name": "S_Sharpen",
+   "description": "Máscara de enfoque: «Radio» suaviza una copia de la capa, «Umbral» ignora el detalle de bajo contraste y «Cantidad» devuelve el resultado nítido.",
+   "params": {
+    "amount": {
+     "label": "Cantidad"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "threshold": {
+     "label": "Umbral"
+    }
+   }
+  },
+  "schromablur": {
+   "name": "S_ChromaBlur",
+   "description": "Desenfoca solo el color y mantiene los bordes nítidos: «Desenfoque» fija el radio de croma y «Cantidad» lo mezcla con el original.",
+   "params": {
+    "blur": {
+     "label": "Desenfoque"
+    },
+    "amount": {
+     "label": "Cantidad"
+    }
+   }
+  },
+  "sglowedges": {
+   "name": "S_GlowEdges",
+   "description": "Encuentra los contornos de la capa y los envuelve en luz: «Umbral» elige los bordes, «Radio» extiende el brillo y «Intensidad» y «Color» fijan el resplandor.",
+   "params": {
+    "threshold": {
+     "label": "Umbral"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "amount": {
+     "label": "Cantidad"
+    }
+   }
+  },
+  "ssparkles": {
+   "name": "S_Sparkles",
+   "description": "Esparce estrellas de cuatro puntas centelleantes sobre la capa: «Cantidad» y «Tamaño» las modelan, «Intensidad» y «Color» ponen la luz y «Cantidad» atenúa el resultado.",
+   "params": {
+    "count": {
+     "label": "Cantidad"
+    },
+    "scale": {
+     "label": "Tamaño"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "amount": {
+     "label": "Cantidad"
+    }
+   }
   }
  }
 }

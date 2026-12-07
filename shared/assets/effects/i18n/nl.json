@@ -11049,6 +11049,75 @@
      "label": "Hoeveelheid"
     }
    }
+  },
+  "ssharpen": {
+   "name": "S_Sharpen",
+   "description": "Onscherpemasker: ‘Straal’ verzacht een kopie van de laag, ‘Drempel’ negeert laag contrast en ‘Hoeveelheid’ mengt het scherpe resultaat terug.",
+   "params": {
+    "amount": {
+     "label": "Hoeveelheid"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "threshold": {
+     "label": "Drempel"
+    }
+   }
+  },
+  "schromablur": {
+   "name": "S_ChromaBlur",
+   "description": "Vervaagt alleen de kleur en houdt randen scherp: ‘Vervaging’ zet de chromastraal en ‘Hoeveelheid’ mengt met het origineel.",
+   "params": {
+    "blur": {
+     "label": "Vervaging"
+    },
+    "amount": {
+     "label": "Hoeveelheid"
+    }
+   }
+  },
+  "sglowedges": {
+   "name": "S_GlowEdges",
+   "description": "Vindt de contouren van de laag en hult ze in licht: ‘Drempel’ kiest de randen, ‘Straal’ spreidt de gloed, ‘Intensiteit’ en ‘Kleur’ bepalen de glans.",
+   "params": {
+    "threshold": {
+     "label": "Drempel"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "amount": {
+     "label": "Hoeveelheid"
+    }
+   }
+  },
+  "ssparkles": {
+   "name": "S_Sparkles",
+   "description": "Strooit twinkelende vierpuntige sterren over de laag: ‘Aantal’ en ‘Grootte’ vormen ze, ‘Intensiteit’ en ‘Kleur’ geven het licht, ‘Hoeveelheid’ vervaagt het resultaat.",
+   "params": {
+    "count": {
+     "label": "Aantal"
+    },
+    "scale": {
+     "label": "Grootte"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "amount": {
+     "label": "Hoeveelheid"
+    }
+   }
   }
  }
 }
