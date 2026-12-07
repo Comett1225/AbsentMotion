@@ -1,0 +1,47 @@
+{
+ "id": "lightsweep",
+ "name": "Light Sweep",
+ "category": "drawing",
+ "since": "5.5.4",
+ "description": "Sweeps a soft band of light across the layer.",
+ "params": [
+  {
+   "id": "angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 25,
+   "min": -3600,
+   "max": 3600,
+   "step": 0.5
+  },
+  {
+   "id": "width",
+   "label": "Width",
+   "type": "float",
+   "default": 120,
+   "min": 1,
+   "max": 1000,
+   "step": 0.1
+  },
+  {
+   "id": "softness",
+   "label": "Softness",
+   "type": "float",
+   "default": 90,
+   "min": 0.1,
+   "max": 600,
+   "step": 0.1
+  },
+  {
+   "id": "intensity",
+   "label": "Intensity",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 4,
+   "step": 0.01,
+   "percent": true
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float angle;\nuniform float width;\nuniform float softness;\nuniform float intensity;\nhalf4 main(float2 p) {\n    float a = radians(angle);\n    float2 dir = float2(cos(a), sin(a));\n    float span = abs(size.x * dir.x) + abs(size.y * dir.y);\n    float travel = mod(time * 0.22 * span, span * 1.6) - span * 0.3;\n    float x = dot(p - size * 0.5, dir);\n    float d = abs(x - travel);\n    float w = max(width, 1.0);\n    float band = 1.0 - smoothstep(w, w + max(softness, 0.1), d);\n    half4 src = image.eval(p);\n    if (src.a <= 0.0) return src;\n    float add = band * intensity * (0.7 + 0.3 * cos(x * 0.08 + time * 2.0));\n    float3 lit = min(max(float3(src.rgb) + add * float(src.a), 0.0), float3(src.a));\n    return half4(half3(lit), src.a);\n}\n"
+}

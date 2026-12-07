@@ -119,9 +119,10 @@ fun XmlNode.withKeyframes(keys: List<Keyframe>): XmlNode = copy(
     },
 )
 
-fun XmlNode.valueAt(t: Float): String? {
+fun XmlNode.valueAt(time: Float): String? {
     val keys = keyframes
     if (keys.isEmpty()) return this["value"]
+    val t = loopTime(time, keys.first().t, keys.last().t)
     if (t <= keys.first().t) return keys.first().v
     if (t >= keys.last().t) return keys.last().v
     val next = keys.indexOfFirst { it.t > t }
@@ -134,6 +135,21 @@ fun XmlNode.valueAt(t: Float): String? {
         if (parsed.type == "cubicBezier") parsed.at(u) else NativeEngine.ease(easing, u)
     }
     return blend(a.v, b.v, factor)
+}
+
+private fun XmlNode.loopTime(t: Float, start: Float, end: Float): Float {
+    val mode = when (this["loop"]) { "repeat" -> 1; "pingpong" -> 2; else -> return t }
+    val span = end - start
+    if (span <= 1e-6f || t < start) return t
+    val pause = (this["loopPause"]?.toFloatOrNull()?.takeIf { it.isFinite() } ?: 0f).coerceIn(0f, 0.95f)
+    val cycle = if (mode == 2) 2 * span + pause else span + pause
+    val phase = (t - start) % cycle
+    return when {
+        phase < span -> start + phase
+        mode == 1 || phase < span + pause -> end
+        phase < 2 * span + pause -> start + (2 * span + pause - phase)
+        else -> start
+    }
 }
 
 private fun bezierAt(a: Double, b: Double, s: Double): Double {

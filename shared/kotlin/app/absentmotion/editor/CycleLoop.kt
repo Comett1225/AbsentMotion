@@ -4,6 +4,7 @@ import app.absentmotion.model.Easing
 import app.absentmotion.model.Keyframe
 import app.absentmotion.model.Layer
 import app.absentmotion.model.PropRef
+import app.absentmotion.model.effects
 import app.absentmotion.model.isKeyframed
 import app.absentmotion.model.keyframes
 import app.absentmotion.model.withKeyframes
@@ -27,6 +28,11 @@ internal fun Layer.keyframedRefs(): List<PropRef> {
     node.children.filter { it.name == "property" }.forEach { child ->
         if (child.isKeyframed) child["name"]?.let { refs.add(PropRef(PropRef.Kind.Property, it)) }
     }
+    effects.forEachIndexed { index, effect ->
+        effect.children.filter { it.name == "property" }.forEach { child ->
+            if (child.isKeyframed) child["name"]?.let { refs.add(PropRef(PropRef.Kind.Effect, it, index)) }
+        }
+    }
     return refs
 }
 
@@ -34,6 +40,19 @@ private fun flipped(e: String?): String? = when {
     e.isNullOrBlank() -> null
     e.startsWith("reverse ") -> e.removePrefix("reverse ").ifBlank { null }
     else -> "reverse $e"
+}
+
+internal fun Layer.withRuntimeLoop(ref: PropRef, mode: CycleMode, pauseMs: Int): Layer? {
+    val element = element(ref) ?: return null
+    val length = endTime - startTime
+    if (length <= 0) return null
+    val pause = (pauseMs.toFloat() / length).coerceIn(0f, 0.95f)
+    return withElement(ref, element.with("loop", if (mode == CycleMode.Repeat) "repeat" else "pingpong").with("loopPause", pause.toString()))
+}
+
+internal fun Layer.withoutRuntimeLoop(ref: PropRef): Layer? {
+    val element = element(ref) ?: return null
+    return withElement(ref, element.with("loop", null).with("loopPause", null))
 }
 
 internal fun Layer.withCycleLoop(ref: PropRef, settings: CycleSettings): Layer? {

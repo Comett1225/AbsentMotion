@@ -743,6 +743,12 @@
     <string name="backup_restoring_title">بازیابی پشتیبان</string>
     <string name="backup_restore_stopped">بازیابی متوقف شد. چیزی تغییر نکرد؛ برای شروع دوباره، همان نسخه پشتیبان را دوباره بازیابی کنید.</string>
     <string name="backup_all_projects">پشتیبان‌گیری از همه پروژه‌ها</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">نشانی پوشه سرور</string>
+    <string name="backup_webdav_user">نام کاربری</string>
+    <string name="backup_webdav_password">گذرواژه</string>
+    <string name="backup_webdav_upload">بارگذاری</string>
+    <string name="backup_webdav_done">بارگذاری شد در %1$s</string>
     <string name="backup_backing_up_title">در حال پشتیبان‌گیری از همه پروژه‌ها</string>
     <string name="backup_result_title">پشتیبان‌گیری</string>
     <string name="backup_restore_result_title">بازیابی</string>
@@ -1258,6 +1264,8 @@
     <string name="loop_elastic">کشسان</string>
     <string name="loop_repeat">تکرار</string>
     <string name="loop_ping_pong">پینگ‌پنگ</string>
+    <string name="loop_live">زنده</string>
+    <string name="loop_live_off">خاموش</string>
     <string name="menu_remove_all_bookmarks">حذف همه نشانک‌ها</string>
     <string name="menu_no_new_beats">بیت جدیدی پیدا نشد</string>
     <string name="menu_beats_not_found">بیت‌ها پیدا نشدند</string>
@@ -2347,6 +2355,12 @@
     <string name="model_no_materials">این مدل هیچ ماده‌ای ندارد.</string>
     <string name="model_bones">استخوان‌ها</string>
     <string name="model_bone_number">استخوان %1$s</string>
+    <string name="bone_dynamics">دینامیک استخوان</string>
+    <string name="bone_bake">پخت</string>
+    <string name="bone_live">زنده</string>
+    <string name="bone_stiffness">سختی</string>
+    <string name="bone_damping">میرایی</string>
+    <string name="bone_delay">تأخیر</string>
     <string name="model_turn_x">چرخش X</string>
     <string name="model_turn_y">چرخش Y</string>
     <string name="model_turn_z">چرخش Z</string>

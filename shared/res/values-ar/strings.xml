@@ -759,6 +759,12 @@
     <string name="backup_restoring_title">استعادة نسخة احتياطية</string>
     <string name="backup_restore_stopped">توقفت الاستعادة. لم يتغير شيء؛ استعد النسخة الاحتياطية نفسها مرة أخرى للبدء من جديد.</string>
     <string name="backup_all_projects">نسخ احتياطي لكل المشاريع</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">رابط مجلد الخادم</string>
+    <string name="backup_webdav_user">اسم المستخدم</string>
+    <string name="backup_webdav_password">كلمة المرور</string>
+    <string name="backup_webdav_upload">رفع</string>
+    <string name="backup_webdav_done">تم الرفع إلى %1$s</string>
     <string name="backup_backing_up_title">جارٍ النسخ الاحتياطي لكل المشاريع</string>
     <string name="backup_result_title">نسخ احتياطي</string>
     <string name="backup_restore_result_title">استعادة</string>
@@ -1314,6 +1320,8 @@
     <string name="loop_elastic">مرن</string>
     <string name="loop_repeat">تكرار</string>
     <string name="loop_ping_pong">بينغ بونغ</string>
+    <string name="loop_live">مباشر</string>
+    <string name="loop_live_off">إيقاف</string>
     <string name="menu_remove_all_bookmarks">إزالة كل الإشارات المرجعية</string>
     <string name="menu_no_new_beats">لم يتم العثور على إيقاعات جديدة</string>
     <string name="menu_beats_not_found">تعذّر العثور على الإيقاعات</string>
@@ -2455,6 +2463,12 @@
     <string name="model_no_materials">لا يحتوي هذا النموذج على مواد.</string>
     <string name="model_bones">العظام</string>
     <string name="model_bone_number">العظمة %1$s</string>
+    <string name="bone_dynamics">ديناميكية العظام</string>
+    <string name="bone_bake">خبز</string>
+    <string name="bone_live">مباشر</string>
+    <string name="bone_stiffness">الصلابة</string>
+    <string name="bone_damping">التخميد</string>
+    <string name="bone_delay">التأخير</string>
     <string name="model_turn_x">تدوير X</string>
     <string name="model_turn_y">تدوير Y</string>
     <string name="model_turn_z">تدوير Z</string>

@@ -739,6 +739,12 @@
     <string name="backup_restoring_title">Đang khôi phục bản sao lưu</string>
     <string name="backup_restore_stopped">Quá trình khôi phục đã dừng. Không có gì bị thay đổi; hãy khôi phục lại cùng bản sao lưu để bắt đầu lại.</string>
     <string name="backup_all_projects">Sao lưu tất cả dự án</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">URL thư mục máy chủ</string>
+    <string name="backup_webdav_user">Tên người dùng</string>
+    <string name="backup_webdav_password">Mật khẩu</string>
+    <string name="backup_webdav_upload">Tải lên</string>
+    <string name="backup_webdav_done">Đã tải lên %1$s</string>
     <string name="backup_backing_up_title">Đang sao lưu tất cả dự án</string>
     <string name="backup_result_title">Sao lưu</string>
     <string name="backup_restore_result_title">Khôi phục</string>
@@ -1244,6 +1250,8 @@
     <string name="loop_elastic">Đàn hồi</string>
     <string name="loop_repeat">Lặp lại</string>
     <string name="loop_ping_pong">Ping-pong</string>
+    <string name="loop_live">Trực tiếp</string>
+    <string name="loop_live_off">Tắt</string>
     <string name="menu_remove_all_bookmarks">Xóa tất cả dấu trang</string>
     <string name="menu_no_new_beats">Không tìm thấy nhịp mới</string>
     <string name="menu_beats_not_found">Không thể tìm thấy nhịp</string>
@@ -2320,6 +2328,12 @@
     <string name="model_no_materials">Mô hình này không có chất liệu.</string>
     <string name="model_bones">Xương</string>
     <string name="model_bone_number">Xương %1$s</string>
+    <string name="bone_dynamics">Động lực xương</string>
+    <string name="bone_bake">Nướng</string>
+    <string name="bone_live">Trực tiếp</string>
+    <string name="bone_stiffness">Độ cứng</string>
+    <string name="bone_damping">Giảm chấn</string>
+    <string name="bone_delay">Độ trễ</string>
     <string name="model_turn_x">Xoay X</string>
     <string name="model_turn_y">Xoay Y</string>
     <string name="model_turn_z">Xoay Z</string>

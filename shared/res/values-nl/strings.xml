@@ -743,6 +743,12 @@
     <string name="backup_restoring_title">Back-up herstellen</string>
     <string name="backup_restore_stopped">Herstellen gestopt. Er is niets gewijzigd; herstel dezelfde back-up nog een keer om opnieuw te beginnen.</string>
     <string name="backup_all_projects">Back-up van alle projecten maken</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">Servermap-URL</string>
+    <string name="backup_webdav_user">Gebruikersnaam</string>
+    <string name="backup_webdav_password">Wachtwoord</string>
+    <string name="backup_webdav_upload">Uploaden</string>
+    <string name="backup_webdav_done">Geüpload naar %1$s</string>
     <string name="backup_backing_up_title">Back-up van alle projecten wordt gemaakt</string>
     <string name="backup_result_title">Back-up</string>
     <string name="backup_restore_result_title">Herstellen</string>
@@ -1258,6 +1264,8 @@
     <string name="loop_elastic">Elastisch</string>
     <string name="loop_repeat">Herhalen</string>
     <string name="loop_ping_pong">Ping-pong</string>
+    <string name="loop_live">Live</string>
+    <string name="loop_live_off">Uit</string>
     <string name="menu_remove_all_bookmarks">Alle bladwijzers verwijderen</string>
     <string name="menu_no_new_beats">Geen nieuwe beats gevonden</string>
     <string name="menu_beats_not_found">Kan geen beats vinden</string>
@@ -2347,6 +2355,12 @@
     <string name="model_no_materials">Dit model heeft geen materialen.</string>
     <string name="model_bones">Botten</string>
     <string name="model_bone_number">Bot %1$s</string>
+    <string name="bone_dynamics">Botdynamiek</string>
+    <string name="bone_bake">Bakken</string>
+    <string name="bone_live">Live</string>
+    <string name="bone_stiffness">Stijfheid</string>
+    <string name="bone_damping">Demping</string>
+    <string name="bone_delay">Vertraging</string>
     <string name="model_turn_x">Draai X</string>
     <string name="model_turn_y">Draai Y</string>
     <string name="model_turn_z">Draai Z</string>

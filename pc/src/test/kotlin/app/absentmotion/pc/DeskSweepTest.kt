@@ -76,8 +76,9 @@ class DeskSweepTest {
     }
 
     @Test fun systemEncodersComeBeforeTheBundledOne() {
-        assertFalse(DeskEncoders.hardware("h264_mf"))
-        assertFalse(DeskEncoders.hardware("hevc_mf"))
+        assertTrue(DeskEncoders.hardware("h264_mf"))
+        assertTrue(DeskEncoders.hardware("hevc_mf"))
+        assertFalse(DeskEncoders.hardware("aac_mf"))
         assertFalse(DeskEncoders.hardware("h264_ffamp"))
         assertTrue(DeskEncoders.hardware("h264_nvenc"))
         assertTrue(DeskEncoders.hardware("h264_videotoolbox"))

@@ -751,6 +751,12 @@
     <string name="backup_restoring_title">Відновлення резервної копії</string>
     <string name="backup_restore_stopped">Відновлення зупинено. Нічого не змінено; щоб почати знову, відновіть ту саму резервну копію ще раз.</string>
     <string name="backup_all_projects">Створити копію всіх проєктів</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">URL теки на сервері</string>
+    <string name="backup_webdav_user">Ім\'я користувача</string>
+    <string name="backup_webdav_password">Пароль</string>
+    <string name="backup_webdav_upload">Завантажити</string>
+    <string name="backup_webdav_done">Завантажено до %1$s</string>
     <string name="backup_backing_up_title">Резервне копіювання всіх проєктів</string>
     <string name="backup_result_title">Резервна копія</string>
     <string name="backup_restore_result_title">Відновлення</string>
@@ -1286,6 +1292,8 @@
     <string name="loop_elastic">Пружність</string>
     <string name="loop_repeat">Повтор</string>
     <string name="loop_ping_pong">Пінг-понг</string>
+    <string name="loop_live">Жива</string>
+    <string name="loop_live_off">Вимк.</string>
     <string name="menu_remove_all_bookmarks">Видалити всі закладки</string>
     <string name="menu_no_new_beats">Нових ударів не знайдено</string>
     <string name="menu_beats_not_found">Не вдалося знайти удари</string>
@@ -2401,6 +2409,12 @@
     <string name="model_no_materials">У цієї моделі немає матеріалів.</string>
     <string name="model_bones">Кістки</string>
     <string name="model_bone_number">Кістка %1$s</string>
+    <string name="bone_dynamics">Динаміка кісток</string>
+    <string name="bone_bake">Запекти</string>
+    <string name="bone_live">Жива</string>
+    <string name="bone_stiffness">Жорсткість</string>
+    <string name="bone_damping">Демпфер</string>
+    <string name="bone_delay">Затримка</string>
     <string name="model_turn_x">Поворот X</string>
     <string name="model_turn_y">Поворот Y</string>
     <string name="model_turn_z">Поворот Z</string>

@@ -743,6 +743,12 @@
     <string name="backup_restoring_title">Sicherung wird wiederhergestellt</string>
     <string name="backup_restore_stopped">Die Wiederherstellung wurde angehalten. Es wurde nichts geändert; stelle dasselbe Backup noch einmal wieder her, um neu zu beginnen.</string>
     <string name="backup_all_projects">Alle Projekte sichern</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">Serverordner-URL</string>
+    <string name="backup_webdav_user">Benutzername</string>
+    <string name="backup_webdav_password">Passwort</string>
+    <string name="backup_webdav_upload">Hochladen</string>
+    <string name="backup_webdav_done">Hochgeladen nach %1$s</string>
     <string name="backup_backing_up_title">Alle Projekte werden gesichert</string>
     <string name="backup_result_title">Sicherung</string>
     <string name="backup_restore_result_title">Wiederherstellung</string>
@@ -1258,6 +1264,8 @@
     <string name="loop_elastic">Elastisch</string>
     <string name="loop_repeat">Wiederholen</string>
     <string name="loop_ping_pong">Ping-Pong</string>
+    <string name="loop_live">Live</string>
+    <string name="loop_live_off">Aus</string>
     <string name="menu_remove_all_bookmarks">Alle Lesezeichen entfernen</string>
     <string name="menu_no_new_beats">Keine neuen Beats gefunden</string>
     <string name="menu_beats_not_found">Beats konnten nicht gefunden werden</string>
@@ -2347,6 +2355,12 @@
     <string name="model_no_materials">Dieses Modell hat keine Materialien.</string>
     <string name="model_bones">Knochen</string>
     <string name="model_bone_number">Knochen %1$s</string>
+    <string name="bone_dynamics">Knochendynamik</string>
+    <string name="bone_bake">Backen</string>
+    <string name="bone_live">Live</string>
+    <string name="bone_stiffness">Steifigkeit</string>
+    <string name="bone_damping">Dämpfung</string>
+    <string name="bone_delay">Verzögerung</string>
     <string name="model_turn_x">Drehen X</string>
     <string name="model_turn_y">Drehen Y</string>
     <string name="model_turn_z">Drehen Z</string>

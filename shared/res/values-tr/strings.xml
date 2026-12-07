@@ -743,6 +743,12 @@
     <string name="backup_restoring_title">Yedek geri yükleniyor</string>
     <string name="backup_restore_stopped">Geri yükleme durdu. Hiçbir şey değişmedi; baştan başlamak için aynı yedeği yeniden geri yükleyin.</string>
     <string name="backup_all_projects">Tüm projeleri yedekle</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">Sunucu klasörü URL\'si</string>
+    <string name="backup_webdav_user">Kullanıcı adı</string>
+    <string name="backup_webdav_password">Parola</string>
+    <string name="backup_webdav_upload">Yükle</string>
+    <string name="backup_webdav_done">%1$s konumuna yüklendi</string>
     <string name="backup_backing_up_title">Tüm projeler yedekleniyor</string>
     <string name="backup_result_title">Yedekleme</string>
     <string name="backup_restore_result_title">Geri yükleme</string>
@@ -1258,6 +1264,8 @@
     <string name="loop_elastic">Esnek</string>
     <string name="loop_repeat">Tekrarla</string>
     <string name="loop_ping_pong">Ping-pong</string>
+    <string name="loop_live">Canlı</string>
+    <string name="loop_live_off">Kapalı</string>
     <string name="menu_remove_all_bookmarks">Tüm yer imlerini kaldır</string>
     <string name="menu_no_new_beats">Yeni vuruş bulunamadı</string>
     <string name="menu_beats_not_found">Vuruşlar bulunamadı</string>
@@ -2347,6 +2355,12 @@
     <string name="model_no_materials">Bu modelin malzemesi yok.</string>
     <string name="model_bones">Kemikler</string>
     <string name="model_bone_number">Kemik %1$s</string>
+    <string name="bone_dynamics">Kemik dinamiği</string>
+    <string name="bone_bake">Pişir</string>
+    <string name="bone_live">Canlı</string>
+    <string name="bone_stiffness">Sertlik</string>
+    <string name="bone_damping">Sönümleme</string>
+    <string name="bone_delay">Gecikme</string>
     <string name="model_turn_x">Döndür X</string>
     <string name="model_turn_y">Döndür Y</string>
     <string name="model_turn_z">Döndür Z</string>

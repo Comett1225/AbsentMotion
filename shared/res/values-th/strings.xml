@@ -739,6 +739,12 @@
     <string name="backup_restoring_title">กำลังกู้คืนข้อมูลสำรอง</string>
     <string name="backup_restore_stopped">การกู้คืนหยุดลง ไม่มีอะไรเปลี่ยนแปลง โปรดกู้คืนข้อมูลสำรองเดิมอีกครั้งเพื่อเริ่มใหม่</string>
     <string name="backup_all_projects">สำรองข้อมูลโปรเจกต์ทั้งหมด</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">URL โฟลเดอร์เซิร์ฟเวอร์</string>
+    <string name="backup_webdav_user">ชื่อผู้ใช้</string>
+    <string name="backup_webdav_password">รหัสผ่าน</string>
+    <string name="backup_webdav_upload">อัปโหลด</string>
+    <string name="backup_webdav_done">อัปโหลดไปยัง %1$s</string>
     <string name="backup_backing_up_title">กำลังสำรองข้อมูลโปรเจกต์ทั้งหมด</string>
     <string name="backup_result_title">สำรองข้อมูล</string>
     <string name="backup_restore_result_title">กู้คืน</string>
@@ -1244,6 +1250,8 @@
     <string name="loop_elastic">ยืดหยุ่น</string>
     <string name="loop_repeat">ทำซ้ำ</string>
     <string name="loop_ping_pong">ปิงปอง</string>
+    <string name="loop_live">สด</string>
+    <string name="loop_live_off">ปิด</string>
     <string name="menu_remove_all_bookmarks">ลบบุ๊กมาร์กทั้งหมด</string>
     <string name="menu_no_new_beats">ไม่พบบีตใหม่</string>
     <string name="menu_beats_not_found">ไม่พบบีต</string>
@@ -2320,6 +2328,12 @@
     <string name="model_no_materials">โมเดลนี้ไม่มีวัสดุ</string>
     <string name="model_bones">กระดูก</string>
     <string name="model_bone_number">กระดูก %1$s</string>
+    <string name="bone_dynamics">พลวัตกระดูก</string>
+    <string name="bone_bake">อบ</string>
+    <string name="bone_live">สด</string>
+    <string name="bone_stiffness">ความแข็ง</string>
+    <string name="bone_damping">การหน่วง</string>
+    <string name="bone_delay">ความหน่วงเวลา</string>
     <string name="model_turn_x">หมุน X</string>
     <string name="model_turn_y">หมุน Y</string>
     <string name="model_turn_z">หมุน Z</string>

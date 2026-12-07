@@ -743,6 +743,12 @@
     <string name="backup_restoring_title">بیک اپ بحال ہو رہا ہے</string>
     <string name="backup_restore_stopped">ریسٹور رک گیا۔ کچھ نہیں بدلا؛ دوبارہ شروع کرنے کے لیے وہی بیک اپ دوبارہ ریسٹور کریں۔</string>
     <string name="backup_all_projects">تمام پروجیکٹس کا بیک اپ بنائیں</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">سرور فولڈر URL</string>
+    <string name="backup_webdav_user">صارف نام</string>
+    <string name="backup_webdav_password">پاس ورڈ</string>
+    <string name="backup_webdav_upload">اپ لوڈ</string>
+    <string name="backup_webdav_done">‏%1$s پر اپ لوڈ ہو گیا</string>
     <string name="backup_backing_up_title">تمام پروجیکٹس کا بیک اپ بنایا جا رہا ہے</string>
     <string name="backup_result_title">بیک اپ</string>
     <string name="backup_restore_result_title">بحالی</string>
@@ -1258,6 +1264,8 @@
     <string name="loop_elastic">لچکدار</string>
     <string name="loop_repeat">دہرائیں</string>
     <string name="loop_ping_pong">پنگ پونگ</string>
+    <string name="loop_live">لائیو</string>
+    <string name="loop_live_off">بند</string>
     <string name="menu_remove_all_bookmarks">تمام بک مارک ہٹائیں</string>
     <string name="menu_no_new_beats">کوئی نئے بیٹس نہیں ملے</string>
     <string name="menu_beats_not_found">بیٹس نہیں مل سکے</string>
@@ -2347,6 +2355,12 @@
     <string name="model_no_materials">اس ماڈل میں کوئی میٹیریل نہیں ہے۔</string>
     <string name="model_bones">ہڈیاں</string>
     <string name="model_bone_number">ہڈی %1$s</string>
+    <string name="bone_dynamics">ہڈیوں کی حرکیات</string>
+    <string name="bone_bake">بیک</string>
+    <string name="bone_live">لائیو</string>
+    <string name="bone_stiffness">سختی</string>
+    <string name="bone_damping">ڈیمپنگ</string>
+    <string name="bone_delay">تاخیر</string>
     <string name="model_turn_x">گھمائیں X</string>
     <string name="model_turn_y">گھمائیں Y</string>
     <string name="model_turn_z">گھمائیں Z</string>

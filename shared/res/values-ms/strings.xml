@@ -739,6 +739,12 @@
     <string name="backup_restoring_title">Memulihkan sandaran</string>
     <string name="backup_restore_stopped">Pemulihan dihentikan. Tiada apa yang diubah; pulihkan sandaran yang sama sekali lagi untuk bermula semula.</string>
     <string name="backup_all_projects">Sandarkan semua projek</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">URL folder pelayan</string>
+    <string name="backup_webdav_user">Nama pengguna</string>
+    <string name="backup_webdav_password">Kata laluan</string>
+    <string name="backup_webdav_upload">Muat naik</string>
+    <string name="backup_webdav_done">Dimuat naik ke %1$s</string>
     <string name="backup_backing_up_title">Menyandarkan semua projek</string>
     <string name="backup_result_title">Sandaran</string>
     <string name="backup_restore_result_title">Pemulihan</string>
@@ -1244,6 +1250,8 @@
     <string name="loop_elastic">Anjal</string>
     <string name="loop_repeat">Ulang</string>
     <string name="loop_ping_pong">Ping-Pong</string>
+    <string name="loop_live">Langsung</string>
+    <string name="loop_live_off">Mati</string>
     <string name="menu_remove_all_bookmarks">Alih Keluar Semua Penanda Buku</string>
     <string name="menu_no_new_beats">Tiada rentak baharu ditemui</string>
     <string name="menu_beats_not_found">Rentak tidak ditemui</string>
@@ -2320,6 +2328,12 @@
     <string name="model_no_materials">Model ini tiada bahan.</string>
     <string name="model_bones">Tulang</string>
     <string name="model_bone_number">Tulang %1$s</string>
+    <string name="bone_dynamics">Dinamik Tulang</string>
+    <string name="bone_bake">Bakar</string>
+    <string name="bone_live">Langsung</string>
+    <string name="bone_stiffness">Kekerasan</string>
+    <string name="bone_damping">Peredaman</string>
+    <string name="bone_delay">Lengah</string>
     <string name="model_turn_x">Putar X</string>
     <string name="model_turn_y">Putar Y</string>
     <string name="model_turn_z">Putar Z</string>

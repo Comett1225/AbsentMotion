@@ -743,6 +743,12 @@
     <string name="backup_restoring_title">ব্যাকআপ পুনরুদ্ধার হচ্ছে</string>
     <string name="backup_restore_stopped">রিস্টোর থেমে গেছে। কিছুই বদলায়নি; আবার শুরু করতে একই ব্যাকআপ আবার রিস্টোর করুন।</string>
     <string name="backup_all_projects">সব প্রজেক্ট ব্যাকআপ করুন</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">সার্ভার ফোল্ডার URL</string>
+    <string name="backup_webdav_user">ব্যবহারকারীর নাম</string>
+    <string name="backup_webdav_password">পাসওয়ার্ড</string>
+    <string name="backup_webdav_upload">আপলোড</string>
+    <string name="backup_webdav_done">%1$s-এ আপলোড হয়েছে</string>
     <string name="backup_backing_up_title">সব প্রজেক্ট ব্যাকআপ হচ্ছে</string>
     <string name="backup_result_title">ব্যাকআপ</string>
     <string name="backup_restore_result_title">পুনরুদ্ধার</string>
@@ -1258,6 +1264,8 @@
     <string name="loop_elastic">স্থিতিস্থাপক</string>
     <string name="loop_repeat">পুনরাবৃত্তি করুন</string>
     <string name="loop_ping_pong">পিং-পং</string>
+    <string name="loop_live">লাইভ</string>
+    <string name="loop_live_off">বন্ধ</string>
     <string name="menu_remove_all_bookmarks">সব বুকমার্ক সরান</string>
     <string name="menu_no_new_beats">নতুন কোনো বিট পাওয়া যায়নি</string>
     <string name="menu_beats_not_found">বিট খুঁজে পাওয়া যায়নি</string>
@@ -2347,6 +2355,12 @@
     <string name="model_no_materials">এই মডেলে কোনো ম্যাটেরিয়াল নেই।</string>
     <string name="model_bones">বোন</string>
     <string name="model_bone_number">বোন %1$s</string>
+    <string name="bone_dynamics">বোন ডাইনামিক্স</string>
+    <string name="bone_bake">বেক</string>
+    <string name="bone_live">লাইভ</string>
+    <string name="bone_stiffness">কঠোরতা</string>
+    <string name="bone_damping">ড্যাম্পিং</string>
+    <string name="bone_delay">বিলম্ব</string>
     <string name="model_turn_x">ঘোরান X</string>
     <string name="model_turn_y">ঘোরান Y</string>
     <string name="model_turn_z">ঘোরান Z</string>

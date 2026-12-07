@@ -743,6 +743,12 @@
     <string name="backup_restoring_title">Restoring a backup</string>
     <string name="backup_restore_stopped">Restore stopped. Nothing was changed; restore the same backup again to start over.</string>
     <string name="backup_all_projects">Back up all projects</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">Server folder URL</string>
+    <string name="backup_webdav_user">Username</string>
+    <string name="backup_webdav_password">Password</string>
+    <string name="backup_webdav_upload">Upload</string>
+    <string name="backup_webdav_done">Uploaded to %1$s</string>
     <string name="backup_backing_up_title">Backing up all projects</string>
     <string name="backup_result_title">Backup</string>
     <string name="backup_restore_result_title">Restore</string>
@@ -1280,6 +1286,8 @@
     <string name="loop_elastic">Elastic</string>
     <string name="loop_repeat">Repeat</string>
     <string name="loop_ping_pong">Ping-Pong</string>
+    <string name="loop_live">Live</string>
+    <string name="loop_live_off">Off</string>
     <string name="menu_remove_all_bookmarks">Remove All Bookmarks</string>
     <string name="menu_no_new_beats">No new beats found</string>
     <string name="menu_beats_not_found">Beats could not be found</string>
@@ -2373,6 +2381,12 @@
     <string name="model_no_materials">This model has no materials.</string>
     <string name="model_bones">Bones</string>
     <string name="model_bone_number">Bone %1$s</string>
+    <string name="bone_dynamics">Bone Dynamics</string>
+    <string name="bone_bake">Bake</string>
+    <string name="bone_live">Live</string>
+    <string name="bone_stiffness">Stiffness</string>
+    <string name="bone_damping">Damping</string>
+    <string name="bone_delay">Delay</string>
     <string name="model_turn_x">Turn X</string>
     <string name="model_turn_y">Turn Y</string>
     <string name="model_turn_z">Turn Z</string>

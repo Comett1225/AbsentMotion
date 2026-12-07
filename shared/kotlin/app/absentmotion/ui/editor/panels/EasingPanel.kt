@@ -233,6 +233,13 @@ private fun Graph(state: EditorState, easing: Easing, overshoot: Boolean, modifi
             }
             StretchButton(state, 1)
         }
+        if (easing.type == "cyclic") {
+            val crest = easing.p.getOrNull(2) ?: 0.5f
+            Row(Modifier.align(Alignment.TopEnd).padding(8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                RampChip(stringResource(R.string.loop_repeat), true, crest >= 0.9f) { state.setEasing(easing.with(2, 1f)) }
+                RampChip(stringResource(R.string.loop_ping_pong), true, crest < 0.9f) { state.setEasing(easing.with(2, 0.5f)) }
+            }
+        }
     }
 }
 

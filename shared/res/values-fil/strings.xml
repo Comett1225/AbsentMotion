@@ -743,6 +743,12 @@
     <string name="backup_restoring_title">Ibinabalik ang backup</string>
     <string name="backup_restore_stopped">Huminto ang pag-restore. Walang binago; i-restore ulit ang parehong backup para magsimulang muli.</string>
     <string name="backup_all_projects">I-backup ang lahat ng proyekto</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">URL ng server folder</string>
+    <string name="backup_webdav_user">Username</string>
+    <string name="backup_webdav_password">Password</string>
+    <string name="backup_webdav_upload">I-upload</string>
+    <string name="backup_webdav_done">Na-upload sa %1$s</string>
     <string name="backup_backing_up_title">Nagba-backup ng lahat ng proyekto</string>
     <string name="backup_result_title">Backup</string>
     <string name="backup_restore_result_title">I-restore</string>
@@ -1258,6 +1264,8 @@
     <string name="loop_elastic">Elastic</string>
     <string name="loop_repeat">Ulitin</string>
     <string name="loop_ping_pong">Ping-Pong</string>
+    <string name="loop_live">Live</string>
+    <string name="loop_live_off">Naka-off</string>
     <string name="menu_remove_all_bookmarks">Alisin ang lahat ng bookmark</string>
     <string name="menu_no_new_beats">Walang bagong beat na nakita</string>
     <string name="menu_beats_not_found">Hindi mahanap ang mga beat</string>
@@ -2347,6 +2355,12 @@
     <string name="model_no_materials">Walang material ang model na ito.</string>
     <string name="model_bones">Mga buto</string>
     <string name="model_bone_number">Buto %1$s</string>
+    <string name="bone_dynamics">Bone Dynamics</string>
+    <string name="bone_bake">Bake</string>
+    <string name="bone_live">Live</string>
+    <string name="bone_stiffness">Stiffness</string>
+    <string name="bone_damping">Damping</string>
+    <string name="bone_delay">Delay</string>
     <string name="model_turn_x">Ikot X</string>
     <string name="model_turn_y">Ikot Y</string>
     <string name="model_turn_z">Ikot Z</string>

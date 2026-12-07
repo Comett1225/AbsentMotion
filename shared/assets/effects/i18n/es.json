@@ -10141,6 +10141,24 @@
      ]
     }
    }
+  },
+  "lightsweep": {
+   "name": "Light Sweep",
+   "description": "Sweeps a soft band of light across the layer.",
+   "params": {
+    "angle": {
+     "label": "Angle"
+    },
+    "width": {
+     "label": "Width"
+    },
+    "softness": {
+     "label": "Softness"
+    },
+    "intensity": {
+     "label": "Intensity"
+    }
+   }
   }
  }
 }

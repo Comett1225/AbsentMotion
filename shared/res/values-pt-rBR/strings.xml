@@ -747,6 +747,12 @@
     <string name="backup_restoring_title">Restaurando um backup</string>
     <string name="backup_restore_stopped">A restauração foi interrompida. Nada foi alterado; restaure o mesmo backup novamente para recomeçar.</string>
     <string name="backup_all_projects">Fazer backup de todos os projetos</string>
+    <string name="backup_webdav">WebDAV</string>
+    <string name="backup_webdav_url">URL da pasta do servidor</string>
+    <string name="backup_webdav_user">Usuário</string>
+    <string name="backup_webdav_password">Senha</string>
+    <string name="backup_webdav_upload">Enviar</string>
+    <string name="backup_webdav_done">Enviado para %1$s</string>
     <string name="backup_backing_up_title">Fazendo backup de todos os projetos</string>
     <string name="backup_result_title">Backup</string>
     <string name="backup_restore_result_title">Restauração</string>
@@ -1272,6 +1278,8 @@
     <string name="loop_elastic">Elástico</string>
     <string name="loop_repeat">Repetir</string>
     <string name="loop_ping_pong">Ping-pong</string>
+    <string name="loop_live">Ao vivo</string>
+    <string name="loop_live_off">Desativada</string>
     <string name="menu_remove_all_bookmarks">Remover todos os marcadores</string>
     <string name="menu_no_new_beats">Nenhuma nova batida encontrada</string>
     <string name="menu_beats_not_found">Não foi possível encontrar as batidas</string>
@@ -2374,6 +2382,12 @@
     <string name="model_no_materials">Este modelo não tem materiais.</string>
     <string name="model_bones">Ossos</string>
     <string name="model_bone_number">Osso %1$s</string>
+    <string name="bone_dynamics">Dinâmica dos ossos</string>
+    <string name="bone_bake">Assar</string>
+    <string name="bone_live">Ao vivo</string>
+    <string name="bone_stiffness">Rigidez</string>
+    <string name="bone_damping">Amortecimento</string>
+    <string name="bone_delay">Atraso</string>
     <string name="model_turn_x">Girar X</string>
     <string name="model_turn_y">Girar Y</string>
     <string name="model_turn_z">Girar Z</string>
