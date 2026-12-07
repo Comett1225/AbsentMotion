@@ -3237,4 +3237,8 @@
     <string name="easing_keys_elsewhere">Keyframe của bạn nằm ở tab %1$s. Hãy mở tab đó, rồi nhấn Làm mượt.</string>
     <string name="export_hardware_interpolation">Nội suy bằng phần cứng</string>
     <string name="export_hardware_interpolation_hint">NvOFFRUC nhân đôi tốc độ khung hình bằng NVIDIA Optical Flow. Độ dài tệp không đổi; các card NVIDIA cũ sẽ quay lại mã hóa thường.</string>
+    <string name="audio_tab_eq">EQ</string>
+    <string name="audio_tab_dynamics">Động lực</string>
+    <string name="audio_tab_space">Không gian</string>
+    <string name="audio_tab_pitch">Cao độ</string>
 </resources>

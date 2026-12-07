@@ -3237,4 +3237,8 @@
     <string name="easing_keys_elsewhere">키프레임은 %1$s 탭에 있습니다. 그 탭을 연 다음 이징을 탭하세요.</string>
     <string name="export_hardware_interpolation">하드웨어 보간</string>
     <string name="export_hardware_interpolation_hint">NvOFFRUC는 NVIDIA Optical Flow로 프레임 속도를 두 배로 높입니다. 파일 길이는 그대로이며, 구형 NVIDIA 카드에서는 일반 인코딩으로 대체됩니다.</string>
+    <string name="audio_tab_eq">EQ</string>
+    <string name="audio_tab_dynamics">다이내믹</string>
+    <string name="audio_tab_space">공간</string>
+    <string name="audio_tab_pitch">피치</string>
 </resources>

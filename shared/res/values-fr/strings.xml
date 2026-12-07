@@ -3323,4 +3323,8 @@
     <string name="easing_keys_elsewhere">Vos images clés se trouvent dans l’onglet %1$s. Ouvrez cet onglet, puis appuyez sur Lissage.</string>
     <string name="export_hardware_interpolation">Interpolation matérielle</string>
     <string name="export_hardware_interpolation_hint">NvOFFRUC double la cadence avec NVIDIA Optical Flow. La durée du fichier reste la même ; les anciennes cartes NVIDIA encodent normalement.</string>
+    <string name="audio_tab_eq">EQ</string>
+    <string name="audio_tab_dynamics">Dynamique</string>
+    <string name="audio_tab_space">Espace</string>
+    <string name="audio_tab_pitch">Hauteur</string>
 </resources>

@@ -3237,4 +3237,8 @@
     <string name="easing_keys_elsewhere">你的關鍵影格位於%1$s分頁。請打開該分頁，然後點按緩動。</string>
     <string name="export_hardware_interpolation">硬體補幀</string>
     <string name="export_hardware_interpolation_hint">NvOFFRUC 透過 NVIDIA Optical Flow 將影格率加倍。檔案長度不變；較舊的 NVIDIA 顯示卡會退回一般編碼。</string>
+    <string name="audio_tab_eq">EQ</string>
+    <string name="audio_tab_dynamics">動態</string>
+    <string name="audio_tab_space">空間</string>
+    <string name="audio_tab_pitch">音高</string>
 </resources>

@@ -3366,4 +3366,8 @@
     <string name="easing_keys_elsewhere">Twoje klatki kluczowe są na karcie %1$s. Otwórz tę kartę, a potem dotknij Wygładzanie.</string>
     <string name="export_hardware_interpolation">Interpolacja sprzętowa</string>
     <string name="export_hardware_interpolation_hint">NvOFFRUC podwaja liczbę klatek dzięki NVIDIA Optical Flow. Długość pliku się nie zmienia; starsze karty NVIDIA kodują normalnie.</string>
+    <string name="audio_tab_eq">EQ</string>
+    <string name="audio_tab_dynamics">Dynamika</string>
+    <string name="audio_tab_space">Przestrzeń</string>
+    <string name="audio_tab_pitch">Wysokość</string>
 </resources>

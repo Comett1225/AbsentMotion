@@ -3280,4 +3280,8 @@
     <string name="easing_keys_elsewhere">Deine Keyframes befinden sich im Tab %1$s. Öffne diesen Tab und tippe dann auf Easing.</string>
     <string name="export_hardware_interpolation">Hardware-Interpolation</string>
     <string name="export_hardware_interpolation_hint">NvOFFRUC verdoppelt die Bildrate mit NVIDIA Optical Flow. Die Dateilänge bleibt gleich; ältere NVIDIA-Karten kodieren normal weiter.</string>
+    <string name="audio_tab_eq">EQ</string>
+    <string name="audio_tab_dynamics">Dynamik</string>
+    <string name="audio_tab_space">Raum</string>
+    <string name="audio_tab_pitch">Tonhöhe</string>
 </resources>

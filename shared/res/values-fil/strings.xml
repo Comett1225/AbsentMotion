@@ -3280,4 +3280,8 @@
     <string name="easing_keys_elsewhere">Nasa tab na %1$s ang mga keyframe mo. Buksan ang tab na iyon, saka i-tap ang Easing.</string>
     <string name="export_hardware_interpolation">Hardware interpolation</string>
     <string name="export_hardware_interpolation_hint">NvOFFRUC doubles the frame rate with NVIDIA Optical Flow. The file keeps its length; older NVIDIA cards fall back to normal encoding.</string>
+    <string name="audio_tab_eq">EQ</string>
+    <string name="audio_tab_dynamics">Dynamics</string>
+    <string name="audio_tab_space">Space</string>
+    <string name="audio_tab_pitch">Pitch</string>
 </resources>

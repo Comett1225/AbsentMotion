@@ -3323,4 +3323,8 @@
     <string name="easing_keys_elsewhere">I keyframe si trovano nella scheda %1$s. Apri quella scheda, quindi tocca Easing.</string>
     <string name="export_hardware_interpolation">Interpolazione hardware</string>
     <string name="export_hardware_interpolation_hint">NvOFFRUC raddoppia la frequenza dei fotogrammi con NVIDIA Optical Flow. La durata del file resta la stessa; le schede NVIDIA più vecchie codificano normalmente.</string>
+    <string name="audio_tab_eq">EQ</string>
+    <string name="audio_tab_dynamics">Dinamica</string>
+    <string name="audio_tab_space">Spazio</string>
+    <string name="audio_tab_pitch">Intonazione</string>
 </resources>

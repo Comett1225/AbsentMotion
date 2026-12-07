@@ -3323,4 +3323,8 @@
     <string name="easing_keys_elsewhere">Tus fotogramas clave están en la pestaña %1$s. Abre esa pestaña y luego pulsa Suavizado.</string>
     <string name="export_hardware_interpolation">Interpolación por hardware</string>
     <string name="export_hardware_interpolation_hint">NvOFFRUC duplica la tasa de fotogramas con NVIDIA Optical Flow. La duración del archivo no cambia; las tarjetas NVIDIA antiguas siguen codificando normal.</string>
+    <string name="audio_tab_eq">EQ</string>
+    <string name="audio_tab_dynamics">Dinámica</string>
+    <string name="audio_tab_space">Espacio</string>
+    <string name="audio_tab_pitch">Tono</string>
 </resources>

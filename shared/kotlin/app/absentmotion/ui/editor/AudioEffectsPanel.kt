@@ -40,8 +40,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -52,6 +54,7 @@ import app.absentmotion.audio.FxKind
 import app.absentmotion.audio.FxParam
 import app.absentmotion.audio.MAX_AUDIO_FX
 import app.absentmotion.audio.audioEffects
+import app.absentmotion.audio.eqCurve
 import app.absentmotion.audio.fits
 import app.absentmotion.audio.moveAudioEffect
 import app.absentmotion.audio.updateAudioEffect
@@ -207,6 +210,7 @@ private fun EffectDetail(state: EditorState, index: Int, fx: AudioFx, cards: Car
                 state.editSelected("audiofx-$index-mix") { it.updateAudioEffect(index) { e -> e.withMix(v) } }
             }
             val now = state.selected
+            if (kind == FxKind.Eq) EqCurve(fx, now?.t ?: 0f)
             for (param in kind.params) {
                 val ref = app.absentmotion.audio.audioFxRef(index, param)
                 val shown = fx.at(param, now?.t ?: 0f)
@@ -228,6 +232,29 @@ private fun EffectDetail(state: EditorState, index: Int, fx: AudioFx, cards: Car
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun EqCurve(fx: AudioFx, t: Float) {
+    val curve = remember(fx, t) { fx.eqCurve(96, t) }
+    Canvas(Modifier.fillMaxWidth().height(88.dp).padding(horizontal = 12.dp, vertical = 4.dp)) {
+        val mid = size.height / 2f
+        val scale = mid / 24f
+        for (db in floatArrayOf(-12f, 0f, 12f)) {
+            drawLine(if (db == 0f) Am.OnDarkDim.copy(alpha = .6f) else Am.Well, Offset(0f, mid - db * scale), Offset(size.width, mid - db * scale), 1.dp.toPx())
+        }
+        for (f in floatArrayOf(100f, 1000f, 10000f)) {
+            val x = size.width * (ln(f / 20f) / ln(1000f))
+            drawLine(Am.Well, Offset(x, 0f), Offset(x, size.height), 1.dp.toPx())
+        }
+        val path = Path()
+        curve.forEachIndexed { i, db ->
+            val x = size.width * i / (curve.size - 1f)
+            val y = (mid - db * scale).coerceIn(0f, size.height)
+            if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+        }
+        drawPath(path, Am.AccentLit, style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round))
     }
 }
 

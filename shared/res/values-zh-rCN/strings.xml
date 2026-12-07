@@ -3237,4 +3237,8 @@
     <string name="easing_keys_elsewhere">你的关键帧位于%1$s标签页上。打开该标签页，然后点按缓动。</string>
     <string name="export_hardware_interpolation">硬件插帧</string>
     <string name="export_hardware_interpolation_hint">NvOFFRUC 通过 NVIDIA Optical Flow 将帧率翻倍。文件时长不变；较旧的 NVIDIA 显卡会回退到普通编码。</string>
+    <string name="audio_tab_eq">EQ</string>
+    <string name="audio_tab_dynamics">动态</string>
+    <string name="audio_tab_space">空间</string>
+    <string name="audio_tab_pitch">音高</string>
 </resources>

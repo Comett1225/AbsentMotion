@@ -3237,4 +3237,8 @@
     <string name="easing_keys_elsewhere">Bingkai kunci anda berada pada tab %1$s. Buka tab itu, kemudian ketik Pelembutan.</string>
     <string name="export_hardware_interpolation">Interpolasi perkakasan</string>
     <string name="export_hardware_interpolation_hint">NvOFFRUC menggandakan kadar bingkai dengan NVIDIA Optical Flow. Tempoh fail kekal sama; kad NVIDIA lama kembali kepada pengekodan biasa.</string>
+    <string name="audio_tab_eq">EQ</string>
+    <string name="audio_tab_dynamics">Dinamik</string>
+    <string name="audio_tab_space">Ruang</string>
+    <string name="audio_tab_pitch">Nada</string>
 </resources>

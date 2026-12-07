@@ -3237,4 +3237,8 @@
     <string name="easing_keys_elsewhere">คีย์เฟรมของคุณอยู่ที่แท็บ %1$s เปิดแท็บนั้น แล้วแตะอีสซิ่ง</string>
     <string name="export_hardware_interpolation">การแทรกเฟรมด้วยฮาร์ดแวร์</string>
     <string name="export_hardware_interpolation_hint">NvOFFRUC เพิ่มอัตราเฟรมเป็นสองเท่าด้วย NVIDIA Optical Flow ความยาวไฟล์ยังเท่าเดิม การ์ด NVIDIA รุ่นเก่าจะกลับไปใช้การเข้ารหัสปกติ</string>
+    <string name="audio_tab_eq">EQ</string>
+    <string name="audio_tab_dynamics">ไดนามิก</string>
+    <string name="audio_tab_space">พื้นที่</string>
+    <string name="audio_tab_pitch">ระดับเสียง</string>
 </resources>

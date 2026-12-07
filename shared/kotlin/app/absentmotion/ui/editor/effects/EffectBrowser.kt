@@ -449,19 +449,29 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
             Box(Modifier.fillMaxSize().then(slide).padding(24.dp), contentAlignment = Alignment.Center) {
                 Text(catalog.message!!, color = Am.OnDark, fontSize = 14.sp, textAlign = TextAlign.Center)
             }
-        } else if (!searching && (category == "audio" || category == "voice")) {
+        } else if (!searching && category == "audio") {
             val effects = layer?.audioEffects.orEmpty()
-            val audioGrid = grids.getOrPut(category.orEmpty()) { androidx.compose.foundation.lazy.grid.LazyGridState() }
-            LazyVerticalGrid(if (deskLayout || twoPane) GridCells.Adaptive(120.dp) else GridCells.Fixed(3), Modifier.fillMaxSize().then(slide).deskScrollbar(audioGrid), audioGrid, contentPadding = PaddingValues(if (deskLayout) 16.dp else 10.dp)) {
-                if (category == "audio") {
-                    item(key = "voice-category", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) { AudioFolderTile(voiceName, VoiceOrder.count { it != FxKind.Voice } + VoicePresets.size) { fromAudio = true; category = "voice" } }
-                    itemsIndexed(AudioOrder) { i, kind ->
+            var audioTab by remember { mutableStateOf(AudioTabs.first().first) }
+            val audioGrid = grids.getOrPut("audio:$audioTab") { androidx.compose.foundation.lazy.grid.LazyGridState() }
+            Column(Modifier.fillMaxSize().then(slide)) {
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = if (deskLayout) 16.dp else 10.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    for ((key, label) in AudioTabs) DeskTab(stringResource(label), audioTab == key) { audioTab = key }
+                }
+                LazyVerticalGrid(if (deskLayout || twoPane) GridCells.Adaptive(120.dp) else GridCells.Fixed(3), Modifier.fillMaxWidth().weight(1f).deskScrollbar(audioGrid), audioGrid, contentPadding = PaddingValues(if (deskLayout) 16.dp else 10.dp)) {
+                    if (audioTab == AudioTabs.last().first) {
+                        item(key = "voice-category", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) { AudioFolderTile(voiceName, VoiceOrder.count { it != FxKind.Voice } + VoicePresets.size) { fromAudio = true; category = "voice" } }
+                    }
+                    itemsIndexed(AudioOrder.filter { audioTabOf(it) == audioTab }) { i, kind ->
                         AudioTile(stringResource(kind.label), i, effects.fits(kind)) { addAudio(kind) }
                     }
-                } else {
-                    itemsIndexed(VoiceOrder.filterNot { it == FxKind.Voice }) { i, kind -> AudioTile(stringResource(kind.label), i, effects.fits(kind)) { addAudio(kind) } }
-                    itemsIndexed(VoicePresets) { i, preset -> AudioTile(stringResource(preset.name), i + 2, effects.any { it.kind == FxKind.Voice } || effects.fits(FxKind.Voice)) { applyVoice(preset) } }
                 }
+            }
+        } else if (!searching && category == "voice") {
+            val effects = layer?.audioEffects.orEmpty()
+            val audioGrid = grids.getOrPut("voice") { androidx.compose.foundation.lazy.grid.LazyGridState() }
+            LazyVerticalGrid(if (deskLayout || twoPane) GridCells.Adaptive(120.dp) else GridCells.Fixed(3), Modifier.fillMaxSize().then(slide).deskScrollbar(audioGrid), audioGrid, contentPadding = PaddingValues(if (deskLayout) 16.dp else 10.dp)) {
+                itemsIndexed(VoiceOrder.filterNot { it == FxKind.Voice }) { i, kind -> AudioTile(stringResource(kind.label), i, effects.fits(kind)) { addAudio(kind) } }
+                itemsIndexed(VoicePresets) { i, preset -> AudioTile(stringResource(preset.name), i + 2, effects.any { it.kind == FxKind.Voice } || effects.fits(FxKind.Voice)) { applyVoice(preset) } }
             }
         } else if (searching || category != null) {
             val (byName, byPreset) = remember(catalog, query, audio, searching) {
@@ -605,6 +615,15 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
 internal val VoiceOrder = listOf(FxKind.HighPitch, FxKind.LowPitch, FxKind.Voice)
 
 internal val AudioOrder = listOf(FxKind.Reverb, FxKind.Echo, FxKind.Eq, FxKind.LowPass, FxKind.HighPass, FxKind.Compressor, FxKind.Gate, FxKind.Vibrato, FxKind.RingModulator)
+
+internal val AudioTabs = listOf("eq" to R.string.audio_tab_eq, "dynamics" to R.string.audio_tab_dynamics, "space" to R.string.audio_tab_space, "pitch" to R.string.audio_tab_pitch)
+
+internal fun audioTabOf(kind: FxKind): String = when (kind) {
+    FxKind.Eq, FxKind.LowPass, FxKind.HighPass -> "eq"
+    FxKind.Compressor, FxKind.Gate -> "dynamics"
+    FxKind.Reverb, FxKind.Echo -> "space"
+    else -> "pitch"
+}
 
 private val BrowserBg get() = Am.Field
 private val RecommendedBg get() = Am.PanelInset

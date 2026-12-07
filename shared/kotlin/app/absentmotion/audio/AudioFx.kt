@@ -189,6 +189,30 @@ fun AudioFx.keyed(param: FxParam): XmlNode? = node.child(param.key)?.takeIf { it
 fun AudioFx.at(param: FxParam, t: Float): Float =
     keyed(param)?.valueAt(t)?.toFloatOrNull()?.takeIf { it.isFinite() }?.coerceIn(param.min, param.max) ?: this[param]
 
+fun AudioFx.eqDb(freq: Float, t: Float = 0f): Float {
+    val kind = kind ?: return 0f
+    if (kind != FxKind.Eq) return 0f
+    fun v(key: String) = at(kind.params.first { it.key == key }, t)
+    fun peak(freqKey: String, gainKey: String, qKey: String): Float {
+        val f0 = v(freqKey)
+        val q = v(qKey)
+        val x = freq / f0
+        return v(gainKey) / (1f + (q * (x - 1f / x)).pow(2))
+    }
+    val lowRatio = freq / v("lowFreq")
+    val highRatio = freq / v("highFreq")
+    val db = v("lowGain") / (1f + lowRatio.pow(2)) +
+        peak("mid1Freq", "mid1Gain", "mid1Q") +
+        peak("mid2Freq", "mid2Gain", "mid2Q") +
+        peak("mid3Freq", "mid3Gain", "mid3Q") +
+        v("highGain") * highRatio.pow(2) / (1f + highRatio.pow(2))
+    return db.coerceIn(-40f, 40f)
+}
+
+fun AudioFx.eqCurve(size: Int = 96, t: Float = 0f): FloatArray = FloatArray(size) { i ->
+    eqDb(20f * 1000f.pow(i / (size - 1f)), t)
+}
+
 val AudioFx.animated: Boolean get() = kind?.params?.any { keyed(it) != null } == true
 
 fun AudioFx.frozenAt(t: Float): AudioFx = kind?.params?.fold(this) { fx, p -> if (fx.keyed(p) == null) fx else fx.with(p, fx.at(p, t)) } ?: this

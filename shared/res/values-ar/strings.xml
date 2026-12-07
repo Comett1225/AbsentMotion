@@ -3452,4 +3452,8 @@
     <string name="easing_keys_elsewhere">إطاراتك المفتاحية موجودة في تبويب %1$s. افتح هذا التبويب، ثم اضغط «التخفيف».</string>
     <string name="export_hardware_interpolation">استيفاء بالعتاد</string>
     <string name="export_hardware_interpolation_hint">يضاعف NvOFFRUC معدل الإطارات عبر NVIDIA Optical Flow. تبقى مدة الملف كما هي؛ وتعاود بطاقات NVIDIA الأقدم الترميز العادي.</string>
+    <string name="audio_tab_eq">EQ</string>
+    <string name="audio_tab_dynamics">الديناميكيات</string>
+    <string name="audio_tab_space">الفضاء</string>
+    <string name="audio_tab_pitch">النغمة</string>
 </resources>

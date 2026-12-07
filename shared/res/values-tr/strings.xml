@@ -3280,4 +3280,8 @@
     <string name="easing_keys_elsewhere">Anahtar kareleriniz %1$s sekmesinde. Bu sekmeyi açın, ardından Yumuşatma düğmesine dokunun.</string>
     <string name="export_hardware_interpolation">Donanım ara değerleme</string>
     <string name="export_hardware_interpolation_hint">NvOFFRUC, NVIDIA Optical Flow ile kare hızını ikiye katlar. Dosya süresi değişmez; eski NVIDIA kartları normal kodlamaya döner.</string>
+    <string name="audio_tab_eq">EQ</string>
+    <string name="audio_tab_dynamics">Dinamik</string>
+    <string name="audio_tab_space">Alan</string>
+    <string name="audio_tab_pitch">Perde</string>
 </resources>

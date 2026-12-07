@@ -3280,4 +3280,8 @@
     <string name="easing_keys_elsewhere">آپ کے کی فریمز %1$s ٹیب پر ہیں۔ وہ ٹیب کھولیں، پھر ایزنگ پر ٹیپ کریں۔</string>
     <string name="export_hardware_interpolation">ہارڈویئر انٹرپولیشن</string>
     <string name="export_hardware_interpolation_hint">‏NvOFFRUC NVIDIA Optical Flow کے ساتھ فریم ریٹ کو دوگنا کرتا ہے۔ فائل کی لمبائی وہی رہتی ہے؛ پرانے NVIDIA کارڈ معمول کی انکوڈنگ پر واپس آ جاتے ہیں۔</string>
+    <string name="audio_tab_eq">EQ</string>
+    <string name="audio_tab_dynamics">ڈائنامکس</string>
+    <string name="audio_tab_space">اسپیس</string>
+    <string name="audio_tab_pitch">پچ</string>
 </resources>

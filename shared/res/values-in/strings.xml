@@ -3237,4 +3237,8 @@
     <string name="easing_keys_elsewhere">Keyframe Anda ada di tab %1$s. Buka tab itu, lalu ketuk Easing.</string>
     <string name="export_hardware_interpolation">Interpolasi perangkat keras</string>
     <string name="export_hardware_interpolation_hint">NvOFFRUC menggandakan laju bingkai dengan NVIDIA Optical Flow. Durasi berkas tetap sama; kartu NVIDIA lama kembali ke pengodean biasa.</string>
+    <string name="audio_tab_eq">EQ</string>
+    <string name="audio_tab_dynamics">Dinamika</string>
+    <string name="audio_tab_space">Ruang</string>
+    <string name="audio_tab_pitch">Nada</string>
 </resources>

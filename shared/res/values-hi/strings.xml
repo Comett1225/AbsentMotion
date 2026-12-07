@@ -3280,4 +3280,8 @@
     <string name="easing_keys_elsewhere">आपके कीफ़्रेम %1$s टैब पर हैं। वह टैब खोलें, फिर ईज़िंग पर टैप करें।</string>
     <string name="export_hardware_interpolation">हार्डवेयर इंटरपोलेशन</string>
     <string name="export_hardware_interpolation_hint">NvOFFRUC NVIDIA Optical Flow के साथ फ़्रेम दर दोगुनी करता है। फ़ाइल की अवधि वही रहती है; पुराने NVIDIA कार्ड सामान्य एन्कोडिंग पर लौटते हैं।</string>
+    <string name="audio_tab_eq">EQ</string>
+    <string name="audio_tab_dynamics">डायनामिक्स</string>
+    <string name="audio_tab_space">स्पेस</string>
+    <string name="audio_tab_pitch">पिच</string>
 </resources>

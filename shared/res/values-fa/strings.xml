@@ -3280,4 +3280,8 @@
     <string name="easing_keys_elsewhere">کی‌فریم‌های شما در زبانه %1$s هستند. آن زبانه را باز کنید، سپس روی ایزینگ ضربه بزنید.</string>
     <string name="export_hardware_interpolation">درون‌یابی سخت‌افزاری</string>
     <string name="export_hardware_interpolation_hint">‏NvOFFRUC نرخ فریم را با NVIDIA Optical Flow دو برابر می‌کند. طول فایل تغییر نمی‌کند؛ کارت‌های قدیمی‌تر NVIDIA به رمزگذاری معمولی برمی‌گردند.</string>
+    <string name="audio_tab_eq">EQ</string>
+    <string name="audio_tab_dynamics">دینامیک</string>
+    <string name="audio_tab_space">فضا</string>
+    <string name="audio_tab_pitch">زیروبمی</string>
 </resources>

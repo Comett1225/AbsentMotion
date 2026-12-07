@@ -3366,4 +3366,8 @@
     <string name="easing_keys_elsewhere">Ваші ключові кадри на вкладці %1$s. Відкрийте її, а потім натисніть Згладжування.</string>
     <string name="export_hardware_interpolation">Апаратна інтерполяція</string>
     <string name="export_hardware_interpolation_hint">NvOFFRUC подвоює частоту кадрів через NVIDIA Optical Flow. Тривалість файлу не змінюється; на старих картах NVIDIA залишиться звичайне кодування.</string>
+    <string name="audio_tab_eq">Еквалайзер</string>
+    <string name="audio_tab_dynamics">Динаміка</string>
+    <string name="audio_tab_space">Простір</string>
+    <string name="audio_tab_pitch">Висота</string>
 </resources>

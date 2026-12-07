@@ -3323,4 +3323,8 @@
     <string name="easing_keys_elsewhere">Seus quadros-chave estão na aba %1$s. Abra essa aba e toque em Suavização.</string>
     <string name="export_hardware_interpolation">Interpolação por hardware</string>
     <string name="export_hardware_interpolation_hint">O NvOFFRUC dobra a taxa de quadros com o NVIDIA Optical Flow. A duração do arquivo não muda; placas NVIDIA mais antigas codificam normalmente.</string>
+    <string name="audio_tab_eq">EQ</string>
+    <string name="audio_tab_dynamics">Dinâmica</string>
+    <string name="audio_tab_space">Espaço</string>
+    <string name="audio_tab_pitch">Tom</string>
 </resources>
