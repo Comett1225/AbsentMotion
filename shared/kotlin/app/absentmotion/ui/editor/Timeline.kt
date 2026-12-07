@@ -627,6 +627,11 @@ internal object TimelineMath {
 
     fun frameTimeMs(frame: Int, fps: Int): Float = frame * 1000f / fps
 
+    fun panFraction(x: Float, trackStart: Float, track: Float, thumb: Float, grab: Float): Float {
+        val free = (track - thumb).coerceAtLeast(1f)
+        return ((x - grab - trackStart) / free).coerceIn(0f, 1f)
+    }
+
     fun nearestFrame(timeMs: Float, fps: Int): Int = (timeMs * fps / 1000f).roundToInt()
 
     fun timecode(frame: Int, fps: Int): String {
@@ -759,7 +764,7 @@ private sealed interface Hit {
     data class Row(val id: Long) : Hit
 }
 
-private enum class Drag(val edit: Boolean = false) { Scrub, Scroll, Pinch, Spent, Select, TrimStart(true), TrimEnd(true), Reorder(true), Lift(true), Key(true) }
+private enum class Drag(val edit: Boolean = false) { Scrub, Scroll, Pan, Pinch, Spent, Select, TrimStart(true), TrimEnd(true), Reorder(true), Lift(true), Key(true) }
 
 private const val KEY_MOVE = "keyframe-move"
 private const val MOVE_EDIT = "clip-move"
@@ -965,6 +970,40 @@ private class TimelineView(val state: EditorState, density: Density, private val
         setViewStart(viewStartMs + dx / timeScale().pxPerMs)
     }
 
+    private var panGrab = 0f
+
+    private fun panBar(): FloatArray? {
+        if (panSpan >= 0.995f || size.width <= headerWidth) return null
+        val thick = 4.dp.px
+        val gap = 2.dp.px
+        val track = size.width - headerWidth - 2 * gap - thick
+        val thumb = max(24.dp.px, track * panSpan)
+        val left = headerWidth + gap + (track - thumb) * panFraction
+        return floatArrayOf(left, thumb, track, headerWidth + gap)
+    }
+
+    fun overPan(at: Offset): Boolean {
+        val bar = panBar() ?: return false
+        return at.y >= size.height - 4.dp.px - 2.dp.px - 10.dp.px && at.y <= size.height && at.x >= bar[3] && at.x <= bar[3] + bar[2] + 4.dp.px
+    }
+
+    fun beginPan(at: Offset): Boolean {
+        if (!overPan(at)) return false
+        val bar = panBar() ?: return false
+        panGrab = if (at.x in bar[0]..bar[0] + bar[1]) at.x - bar[0] else bar[1] / 2f
+        panTo(at.x)
+        return true
+    }
+
+    fun panTo(x: Float) {
+        val bar = panBar() ?: return
+        setViewStart(TimelineMath.panFraction(x, bar[3], bar[2], bar[1], panGrab) * panMax)
+    }
+
+    fun endPan() {
+        panGrab = 0f
+    }
+
     fun seek(x: Float) {
         state.playing = false
         state.stepTo(TimelineMath.nearestFrame(timeScale().time(x.coerceIn(headerWidth, size.width.toFloat().coerceAtLeast(headerWidth))), fps).coerceIn(0, state.scene.lastFrame + 1))
@@ -996,7 +1035,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
         val hit = at?.let { hitAt(it) }
         hoveredId = hit?.let { clipId(it) }
         resizeHover = hit is Hit.Grip || at != null && nearHeaderEdge(at.x)
-        handHover = hit is Hit.Eye || hit is Hit.Lock || hit is Hit.Locked || hit is Hit.Header || hit is Hit.Bar || hit is Hit.Key || hit == Hit.Readout || hit == Hit.Ruler
+        handHover = hit is Hit.Eye || hit is Hit.Lock || hit is Hit.Locked || hit is Hit.Header || hit is Hit.Bar || hit is Hit.Key || hit == Hit.Readout || hit == Hit.Ruler || at != null && overPan(at)
         hoveredKey = (hit as? Hit.Key)?.let { it.id to it.frame }
     }
 
@@ -1450,6 +1489,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
         when (drag) {
             Drag.Scrub -> { state.transitionButtonDismissed = false; scrubBy(delta.x) }
             Drag.Scroll -> scrollBy(delta.y)
+            Drag.Pan -> panTo(at.x)
             Drag.TrimStart, Drag.TrimEnd -> {
                 trimBy(delta.x, start = drag == Drag.TrimStart)
                 autoEdge(at, drag)
@@ -1475,6 +1515,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
         if (drag == Drag.Lift) dropMove(lifted)
         if (drag == Drag.Select) endSelect()
         if (drag == Drag.Key) dropKey(lifted)
+        if (drag == Drag.Pan) endPan()
         if (drag == Drag.TrimStart || drag == Drag.TrimEnd) {
             val key = if (drag == Drag.TrimStart) "trim-start" else "trim-end"
             if (deskLayout && !lifted) state.cancelGesture(key) else dropTrim(key)
@@ -1936,7 +1977,8 @@ private suspend fun PointerInputScope.desktopTimelineGestures(view: TimelineView
                 view.desktopDragging = true
                 val pressedId = (hit as? Hit.Bar)?.id ?: (hit as? Hit.Header)?.id
                 wasSelected = plain && !MultiSelect.active && pressedId != null && pressedId == view.state.selectedId
-                if (!resizing) when (val h = hit) {
+                if (!view.state.lookOnly && view.beginPan(at)) drag = Drag.Pan
+                else if (!resizing) when (val h = hit) {
                     is Hit.Eye -> view.state.toggleHidden(h.id)
                     is Hit.Locked -> view.state.hint(R.string.layer_locked_hint)
                     is Hit.Grip -> { view.selectDesktop(h.id, false, false); drag = view.beginDrag(h, Offset.Zero) }
