@@ -17790,6 +17790,7131 @@
      "label": "राशि"
     }
    }
+  },
+  "ae_3dcameratracker": {
+   "name": "3D Camera Tracker AE",
+   "description": "3D Camera Tracker AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_3dchannelextract": {
+   "name": "3D Channel Extract AE",
+   "description": "3D Channel Extract AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_3dglasses": {
+   "name": "3D Glasses AE",
+   "description": "3D Glasses AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_3dpointcontrol": {
+   "name": "3D Point Control AE",
+   "description": "3D Point Control AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_4colorgradient": {
+   "name": "4-Color Gradient AE",
+   "description": "4-Color Gradient AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_addgrain": {
+   "name": "Add Grain AE",
+   "description": "Add Grain AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_advancedlightning": {
+   "name": "Advanced Lightning AE",
+   "description": "Advanced Lightning AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_advancedspillsuppressor": {
+   "name": "Advanced Spill Suppressor AE",
+   "description": "Advanced Spill Suppressor AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_anglecontrol": {
+   "name": "Angle Control AE",
+   "description": "Angle Control AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_applycolorlut": {
+   "name": "Apply Color LUT AE",
+   "description": "Apply Color LUT AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_arithmetic": {
+   "name": "Arithmetic AE",
+   "description": "Arithmetic AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_audiospectrum": {
+   "name": "Audio Spectrum AE",
+   "description": "Audio Spectrum AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_audiowaveform": {
+   "name": "Audio Waveform AE",
+   "description": "Audio Waveform AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_autocolor": {
+   "name": "Auto Color AE",
+   "description": "Auto Color AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_autolevels": {
+   "name": "Auto Levels AE",
+   "description": "Auto Levels AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_backwards": {
+   "name": "Backwards AE",
+   "description": "Backwards AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_basic3dobsolete": {
+   "name": "Basic 3D (obsolete) AE",
+   "description": "Basic 3D (obsolete) AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_basictextobsolete": {
+   "name": "Basic Text (obsolete) AE",
+   "description": "Basic Text (obsolete) AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_basstreble": {
+   "name": "Bass & Treble AE",
+   "description": "Bass & Treble AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_beam": {
+   "name": "Beam AE",
+   "description": "Beam AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_bevelalpha": {
+   "name": "Bevel Alpha AE",
+   "description": "Bevel Alpha AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_beveledges": {
+   "name": "Bevel Edges AE",
+   "description": "Bevel Edges AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_bezierwarp": {
+   "name": "Bezier Warp AE",
+   "description": "Bezier Warp AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_bilateralblur": {
+   "name": "Bilateral Blur AE",
+   "description": "Bilateral Blur AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "ae_blackwhite": {
+   "name": "Black & White AE",
+   "description": "Black & White AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_blend": {
+   "name": "Blend AE",
+   "description": "Blend AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_blockdissolve": {
+   "name": "Block Dissolve AE",
+   "description": "Block Dissolve AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "ae_brightnesscontrast": {
+   "name": "Brightness & Contrast AE",
+   "description": "Brightness & Contrast AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_broadcastcolors": {
+   "name": "Broadcast Colors AE",
+   "description": "Broadcast Colors AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_brushstrokes": {
+   "name": "Brush Strokes AE",
+   "description": "Brush Strokes AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_bulge": {
+   "name": "Bulge AE",
+   "description": "Bulge AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_calculations": {
+   "name": "Calculations AE",
+   "description": "Calculations AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_cameralensblur": {
+   "name": "Camera Lens Blur AE",
+   "description": "Camera Lens Blur AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "ae_camerashakedeblur": {
+   "name": "Camera-Shake Deblur AE",
+   "description": "Camera-Shake Deblur AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "ae_carddance": {
+   "name": "Card Dance AE",
+   "description": "Card Dance AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_cardwipe": {
+   "name": "Card Wipe AE",
+   "description": "Card Wipe AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "ae_caustics": {
+   "name": "Caustics AE",
+   "description": "Caustics AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccballaction": {
+   "name": "CC Ball Action AE",
+   "description": "CC Ball Action AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccbender": {
+   "name": "CC Bender AE",
+   "description": "CC Bender AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccbendit": {
+   "name": "CC Bend It AE",
+   "description": "CC Bend It AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccblobbylize": {
+   "name": "CC Blobbylize AE",
+   "description": "CC Blobbylize AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccblockload": {
+   "name": "CC Block Load AE",
+   "description": "CC Block Load AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccbubbles": {
+   "name": "CC Bubbles AE",
+   "description": "CC Bubbles AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccburnfilm": {
+   "name": "CC Burn Film AE",
+   "description": "CC Burn Film AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_cccolorneutralizer": {
+   "name": "CC Color Neutralizer AE",
+   "description": "CC Color Neutralizer AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_cccoloroffset": {
+   "name": "CC Color Offset AE",
+   "description": "CC Color Offset AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_cccomposite": {
+   "name": "CC Composite AE",
+   "description": "CC Composite AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_cccrossblur": {
+   "name": "CC Cross Blur AE",
+   "description": "CC Cross Blur AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "ae_cccylinder": {
+   "name": "CC Cylinder AE",
+   "description": "CC Cylinder AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccdrizzle": {
+   "name": "CC Drizzle AE",
+   "description": "CC Drizzle AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccenvironment": {
+   "name": "CC Environment AE",
+   "description": "CC Environment AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccflomotion": {
+   "name": "CC Flo Motion AE",
+   "description": "CC Flo Motion AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccforcemotionblur": {
+   "name": "CC Force Motion Blur AE",
+   "description": "CC Force Motion Blur AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccglass": {
+   "name": "CC Glass AE",
+   "description": "CC Glass AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccglasswipe": {
+   "name": "CC Glass Wipe AE",
+   "description": "CC Glass Wipe AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "ae_ccgluegun": {
+   "name": "CC Glue Gun AE",
+   "description": "CC Glue Gun AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccgriddler": {
+   "name": "CC Griddler AE",
+   "description": "CC Griddler AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccgridwipe": {
+   "name": "CC Grid Wipe AE",
+   "description": "CC Grid Wipe AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "ae_cchair": {
+   "name": "CC Hair AE",
+   "description": "CC Hair AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_cchextile": {
+   "name": "CC HexTile AE",
+   "description": "CC HexTile AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccimagewipe": {
+   "name": "CC Image Wipe AE",
+   "description": "CC Image Wipe AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "ae_ccjaws": {
+   "name": "CC Jaws AE",
+   "description": "CC Jaws AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "ae_cckaleida": {
+   "name": "CC Kaleida AE",
+   "description": "CC Kaleida AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_cckernel": {
+   "name": "CC Kernel AE",
+   "description": "CC Kernel AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_cclens": {
+   "name": "CC Lens AE",
+   "description": "CC Lens AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_cclightburst25": {
+   "name": "CC Light Burst 2.5 AE",
+   "description": "CC Light Burst 2.5 AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_cclightrays": {
+   "name": "CC Light Rays AE",
+   "description": "CC Light Rays AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_cclightsweep": {
+   "name": "CC Light Sweep AE",
+   "description": "CC Light Sweep AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_cclightwipe": {
+   "name": "CC Light Wipe AE",
+   "description": "CC Light Wipe AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "ae_cclinesweep": {
+   "name": "CC Line Sweep AE",
+   "description": "CC Line Sweep AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "ae_ccmrmercury": {
+   "name": "CC Mr. Mercury AE",
+   "description": "CC Mr. Mercury AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccmrsmoothie": {
+   "name": "CC Mr. Smoothie AE",
+   "description": "CC Mr. Smoothie AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccoverbrights": {
+   "name": "CC Overbrights AE",
+   "description": "CC Overbrights AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccpageturn": {
+   "name": "CC Page Turn AE",
+   "description": "CC Page Turn AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccparticlesystemsii": {
+   "name": "CC Particle Systems II AE",
+   "description": "CC Particle Systems II AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccparticleworld": {
+   "name": "CC Particle World AE",
+   "description": "CC Particle World AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccpixelpolly": {
+   "name": "CC Pixel Polly AE",
+   "description": "CC Pixel Polly AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccplastic": {
+   "name": "CC Plastic AE",
+   "description": "CC Plastic AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccpowerpin": {
+   "name": "CC Power Pin AE",
+   "description": "CC Power Pin AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccpsclassiclegacy": {
+   "name": "CC PS Classic (legacy) AE",
+   "description": "CC PS Classic (legacy) AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccpsleclassiclegacy": {
+   "name": "CC PS LE Classic (legacy) AE",
+   "description": "CC PS LE Classic (legacy) AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccradialblur": {
+   "name": "CC Radial Blur AE",
+   "description": "CC Radial Blur AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "ae_ccradialfastblur": {
+   "name": "CC Radial Fast Blur AE",
+   "description": "CC Radial Fast Blur AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "ae_ccradialscalewipe": {
+   "name": "CC Radial Scale Wipe AE",
+   "description": "CC Radial Scale Wipe AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "ae_ccrain": {
+   "name": "CC Rain AE",
+   "description": "CC Rain AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccrainfall": {
+   "name": "CC Rainfall AE",
+   "description": "CC Rainfall AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccrepetile": {
+   "name": "CC RepeTile AE",
+   "description": "CC RepeTile AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccripplepulse": {
+   "name": "CC Ripple Pulse AE",
+   "description": "CC Ripple Pulse AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccscalewipe": {
+   "name": "CC Scale Wipe AE",
+   "description": "CC Scale Wipe AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "ae_ccscatterize": {
+   "name": "CC Scatterize AE",
+   "description": "CC Scatterize AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccsimplewireremoval": {
+   "name": "CC Simple Wire Removal AE",
+   "description": "CC Simple Wire Removal AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccslant": {
+   "name": "CC Slant AE",
+   "description": "CC Slant AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccsmear": {
+   "name": "CC Smear AE",
+   "description": "CC Smear AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccsnow": {
+   "name": "CC Snow AE",
+   "description": "CC Snow AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccsnowfall": {
+   "name": "CC Snowfall AE",
+   "description": "CC Snowfall AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccsphere": {
+   "name": "CC Sphere AE",
+   "description": "CC Sphere AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccsplit": {
+   "name": "CC Split AE",
+   "description": "CC Split AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccsplit2": {
+   "name": "CC Split 2 AE",
+   "description": "CC Split 2 AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccspotlight": {
+   "name": "CC Spotlight AE",
+   "description": "CC Spotlight AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccstarburst": {
+   "name": "CC Star Burst AE",
+   "description": "CC Star Burst AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccthreads": {
+   "name": "CC Threads AE",
+   "description": "CC Threads AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccthreshold": {
+   "name": "CC Threshold AE",
+   "description": "CC Threshold AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccthresholdrgb": {
+   "name": "CC Threshold RGB AE",
+   "description": "CC Threshold RGB AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_cctiler": {
+   "name": "CC Tiler AE",
+   "description": "CC Tiler AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_cctimeblendfxlegacy": {
+   "name": "CC Time Blend FX (legacy) AE",
+   "description": "CC Time Blend FX (legacy) AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_cctimeblendlegacy": {
+   "name": "CC Time Blend (legacy) AE",
+   "description": "CC Time Blend (legacy) AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_cctoner": {
+   "name": "CC Toner AE",
+   "description": "CC Toner AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_cctwister": {
+   "name": "CC Twister AE",
+   "description": "CC Twister AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "ae_ccvectorblur": {
+   "name": "CC Vector Blur AE",
+   "description": "CC Vector Blur AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "ae_ccvignette": {
+   "name": "CC Vignette AE",
+   "description": "CC Vignette AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ccwarpomatic": {
+   "name": "CC WarpoMatic AE",
+   "description": "CC WarpoMatic AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "ae_ccwidetime": {
+   "name": "CC Wide Time AE",
+   "description": "CC Wide Time AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_cellpattern": {
+   "name": "Cell Pattern AE",
+   "description": "Cell Pattern AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_changecolor": {
+   "name": "Change Color AE",
+   "description": "Change Color AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_changetocolor": {
+   "name": "Change to Color AE",
+   "description": "Change to Color AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_channelblur": {
+   "name": "Channel Blur AE",
+   "description": "Channel Blur AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "ae_channelcombiner": {
+   "name": "Channel Combiner AE",
+   "description": "Channel Combiner AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_channelmixer": {
+   "name": "Channel Mixer AE",
+   "description": "Channel Mixer AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_checkboxcontrol": {
+   "name": "Checkbox Control AE",
+   "description": "Checkbox Control AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_checkerboard": {
+   "name": "Checkerboard AE",
+   "description": "Checkerboard AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_cineonconverter": {
+   "name": "Cineon Converter AE",
+   "description": "Cineon Converter AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_cineware": {
+   "name": "CINEWARE AE",
+   "description": "CINEWARE AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_circle": {
+   "name": "Circle AE",
+   "description": "Circle AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_colorama": {
+   "name": "Colorama AE",
+   "description": "Colorama AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_colorbalance": {
+   "name": "Color Balance AE",
+   "description": "Color Balance AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_colorbalancehls": {
+   "name": "Color Balance (HLS) AE",
+   "description": "Color Balance (HLS) AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_colorcontrol": {
+   "name": "Color Control AE",
+   "description": "Color Control AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_colordifferencekey": {
+   "name": "Color Difference Key AE",
+   "description": "Color Difference Key AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_coloremboss": {
+   "name": "Color Emboss AE",
+   "description": "Color Emboss AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_colorkeyobsolete": {
+   "name": "Color Key (obsolete) AE",
+   "description": "Color Key (obsolete) AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_colorlink": {
+   "name": "Color Link AE",
+   "description": "Color Link AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_colorprofileconverter": {
+   "name": "Color Profile Converter AE",
+   "description": "Color Profile Converter AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_colorrange": {
+   "name": "Color Range AE",
+   "description": "Color Range AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_colorstabilizer": {
+   "name": "Color Stabilizer AE",
+   "description": "Color Stabilizer AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_compoundarithmetic": {
+   "name": "Compound Arithmetic AE",
+   "description": "Compound Arithmetic AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_compoundblur": {
+   "name": "Compound Blur AE",
+   "description": "Compound Blur AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "ae_cornerpin": {
+   "name": "Corner Pin AE",
+   "description": "Corner Pin AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_curves": {
+   "name": "Curves AE",
+   "description": "Curves AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_delay": {
+   "name": "Delay AE",
+   "description": "Delay AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_depthmatte": {
+   "name": "Depth Matte AE",
+   "description": "Depth Matte AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_depthoffield": {
+   "name": "Depth of Field AE",
+   "description": "Depth of Field AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_detailpreservingupscale": {
+   "name": "Detail-preserving Upscale AE",
+   "description": "Detail-preserving Upscale AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_differencematte": {
+   "name": "Difference Matte AE",
+   "description": "Difference Matte AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_displacementmap": {
+   "name": "Displacement Map AE",
+   "description": "Displacement Map AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_dropdowncontrol": {
+   "name": "Dropdown Control AE",
+   "description": "Dropdown Control AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_dustscratches": {
+   "name": "Dust & Scratches AE",
+   "description": "Dust & Scratches AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_echo": {
+   "name": "Echo AE",
+   "description": "Echo AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ellipse": {
+   "name": "Ellipse AE",
+   "description": "Ellipse AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_equalize": {
+   "name": "Equalize AE",
+   "description": "Equalize AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_exposure": {
+   "name": "Exposure AE",
+   "description": "Exposure AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_extract": {
+   "name": "Extract AE",
+   "description": "Extract AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_extractor": {
+   "name": "EXtractoR AE",
+   "description": "EXtractoR AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_eyedropperfill": {
+   "name": "Eyedropper Fill AE",
+   "description": "Eyedropper Fill AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_fastblurlegacyobsolete": {
+   "name": "Fast Blur (Legacy) (obsolete) AE",
+   "description": "Fast Blur (Legacy) (obsolete) AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_fastboxblur": {
+   "name": "Fast Box Blur AE",
+   "description": "Fast Box Blur AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "ae_fill": {
+   "name": "Fill AE",
+   "description": "Fill AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_findedges": {
+   "name": "Find Edges AE",
+   "description": "Find Edges AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_flangechorus": {
+   "name": "Flange & Chorus AE",
+   "description": "Flange & Chorus AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_foam": {
+   "name": "Foam AE",
+   "description": "Foam AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_fog3d": {
+   "name": "Fog 3D AE",
+   "description": "Fog 3D AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_fractal": {
+   "name": "Fractal AE",
+   "description": "Fractal AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_fractalnoise": {
+   "name": "Fractal Noise AE",
+   "description": "Fractal Noise AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_gammapedestalgain": {
+   "name": "Gamma/Pedestal/Gain AE",
+   "description": "Gamma/Pedestal/Gain AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_gaussianblur": {
+   "name": "Gaussian Blur AE",
+   "description": "Gaussian Blur AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "ae_gaussianblurlegacyobsolete": {
+   "name": "Gaussian Blur (Legacy) (obsolete) AE",
+   "description": "Gaussian Blur (Legacy) (obsolete) AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_gradientramp": {
+   "name": "Gradient Ramp AE",
+   "description": "Gradient Ramp AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_gradientwipe": {
+   "name": "Gradient Wipe AE",
+   "description": "Gradient Wipe AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "ae_growbounds": {
+   "name": "Grow Bounds AE",
+   "description": "Grow Bounds AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_hdrcompander": {
+   "name": "HDR Compander AE",
+   "description": "HDR Compander AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_hdrhighlightcompression": {
+   "name": "HDR Highlight Compression AE",
+   "description": "HDR Highlight Compression AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_highlowpass": {
+   "name": "High-Low Pass AE",
+   "description": "High-Low Pass AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_huesaturation": {
+   "name": "Hue/Saturation AE",
+   "description": "Hue/Saturation AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_identifier": {
+   "name": "IDentifier AE",
+   "description": "IDentifier AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_idmatte": {
+   "name": "ID Matte AE",
+   "description": "ID Matte AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_innerouterkey": {
+   "name": "Inner/Outer Key AE",
+   "description": "Inner/Outer Key AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_iriswipe": {
+   "name": "Iris Wipe AE",
+   "description": "Iris Wipe AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "ae_keycleaner": {
+   "name": "Key Cleaner AE",
+   "description": "Key Cleaner AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_keylight12": {
+   "name": "Keylight (1.2) AE",
+   "description": "Keylight (1.2) AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_layercontrol": {
+   "name": "Layer Control AE",
+   "description": "Layer Control AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_leavecolor": {
+   "name": "Leave Color AE",
+   "description": "Leave Color AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_lensflare": {
+   "name": "Lens Flare AE",
+   "description": "Lens Flare AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_levelsindividualcontrols": {
+   "name": "Levels (Individual Controls) AE",
+   "description": "Levels (Individual Controls) AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_lightningobsolete": {
+   "name": "Lightning (obsolete) AE",
+   "description": "Lightning (obsolete) AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_linearcolorkey": {
+   "name": "Linear Color Key AE",
+   "description": "Linear Color Key AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_liquify": {
+   "name": "Liquify AE",
+   "description": "Liquify AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_lumakeyobsolete": {
+   "name": "Luma Key (obsolete) AE",
+   "description": "Luma Key (obsolete) AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_lumetricolor": {
+   "name": "Lumetri Color AE",
+   "description": "Lumetri Color AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_magnify": {
+   "name": "Magnify AE",
+   "description": "Magnify AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_matchgrain": {
+   "name": "Match Grain AE",
+   "description": "Match Grain AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_median": {
+   "name": "Median AE",
+   "description": "Median AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_meshwarp": {
+   "name": "Mesh Warp AE",
+   "description": "Mesh Warp AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_minimax": {
+   "name": "Minimax AE",
+   "description": "Minimax AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_mirror": {
+   "name": "Mirror AE",
+   "description": "Mirror AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_mochashape": {
+   "name": "mocha shape AE",
+   "description": "mocha shape AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_modulator": {
+   "name": "Modulator AE",
+   "description": "Modulator AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_mosaic": {
+   "name": "Mosaic AE",
+   "description": "Mosaic AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_motiontile": {
+   "name": "Motion Tile AE",
+   "description": "Motion Tile AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_noise": {
+   "name": "Noise AE",
+   "description": "Noise AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_noisealpha": {
+   "name": "Noise Alpha AE",
+   "description": "Noise Alpha AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_noisehls": {
+   "name": "Noise HLS AE",
+   "description": "Noise HLS AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_noisehlsauto": {
+   "name": "Noise HLS Auto AE",
+   "description": "Noise HLS Auto AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_numbers": {
+   "name": "Numbers AE",
+   "description": "Numbers AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_offset": {
+   "name": "Offset AE",
+   "description": "Offset AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_opticscompensation": {
+   "name": "Optics Compensation AE",
+   "description": "Optics Compensation AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_paintbucket": {
+   "name": "Paint Bucket AE",
+   "description": "Paint Bucket AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_parametriceq": {
+   "name": "Parametric EQ AE",
+   "description": "Parametric EQ AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_particleplayground": {
+   "name": "Particle Playground AE",
+   "description": "Particle Playground AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_pathtextobsolete": {
+   "name": "Path Text (obsolete) AE",
+   "description": "Path Text (obsolete) AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_photofilter": {
+   "name": "Photo Filter AE",
+   "description": "Photo Filter AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_pixelmotionblur": {
+   "name": "Pixel Motion Blur AE",
+   "description": "Pixel Motion Blur AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_pointcontrol": {
+   "name": "Point Control AE",
+   "description": "Point Control AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_polarcoordinates": {
+   "name": "Polar Coordinates AE",
+   "description": "Polar Coordinates AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_posterize": {
+   "name": "Posterize AE",
+   "description": "Posterize AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_posterizetime": {
+   "name": "Posterize Time AE",
+   "description": "Posterize Time AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_psarbitrarymap": {
+   "name": "PS Arbitrary Map AE",
+   "description": "PS Arbitrary Map AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_radialshadow": {
+   "name": "Radial Shadow AE",
+   "description": "Radial Shadow AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_radiowaves": {
+   "name": "Radio Waves AE",
+   "description": "Radio Waves AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_reduceinterlaceflickerobsolete": {
+   "name": "Reduce Interlace Flicker (obsolete) AE",
+   "description": "Reduce Interlace Flicker (obsolete) AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_refinehardmatte": {
+   "name": "Refine Hard Matte AE",
+   "description": "Refine Hard Matte AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_refinesoftmatte": {
+   "name": "Refine Soft Matte AE",
+   "description": "Refine Soft Matte AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_removecolormatting": {
+   "name": "Remove Color Matting AE",
+   "description": "Remove Color Matting AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_removegrain": {
+   "name": "Remove Grain AE",
+   "description": "Remove Grain AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_reshape": {
+   "name": "Reshape AE",
+   "description": "Reshape AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_reverb": {
+   "name": "Reverb AE",
+   "description": "Reverb AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_ripple": {
+   "name": "Ripple AE",
+   "description": "Ripple AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_rollingshutterrepair": {
+   "name": "Rolling Shutter Repair AE",
+   "description": "Rolling Shutter Repair AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_sacolorfinesse3": {
+   "name": "SA Color Finesse 3 AE",
+   "description": "SA Color Finesse 3 AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_scatter": {
+   "name": "Scatter AE",
+   "description": "Scatter AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_scribble": {
+   "name": "Scribble AE",
+   "description": "Scribble AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_selectivecolor": {
+   "name": "Selective Color AE",
+   "description": "Selective Color AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_setchannels": {
+   "name": "Set Channels AE",
+   "description": "Set Channels AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_shadowhighlight": {
+   "name": "Shadow/Highlight AE",
+   "description": "Shadow/Highlight AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_shatter": {
+   "name": "Shatter AE",
+   "description": "Shatter AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_simplechoker": {
+   "name": "Simple Choker AE",
+   "description": "Simple Choker AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_slidercontrol": {
+   "name": "Slider Control AE",
+   "description": "Slider Control AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_smartblur": {
+   "name": "Smart Blur AE",
+   "description": "Smart Blur AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "ae_smear": {
+   "name": "Smear AE",
+   "description": "Smear AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_solidcomposite": {
+   "name": "Solid Composite AE",
+   "description": "Solid Composite AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_spherize": {
+   "name": "Spherize AE",
+   "description": "Spherize AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_spillsuppressorobsolete": {
+   "name": "Spill Suppressor (obsolete) AE",
+   "description": "Spill Suppressor (obsolete) AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_stereomixer": {
+   "name": "Stereo Mixer AE",
+   "description": "Stereo Mixer AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_strobelight": {
+   "name": "Strobe Light AE",
+   "description": "Strobe Light AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_stroke": {
+   "name": "Stroke AE",
+   "description": "Stroke AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_texturize": {
+   "name": "Texturize AE",
+   "description": "Texturize AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_threshold": {
+   "name": "Threshold AE",
+   "description": "Threshold AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_timecode": {
+   "name": "Timecode AE",
+   "description": "Timecode AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_timedifference": {
+   "name": "Time Difference AE",
+   "description": "Time Difference AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_timedisplacement": {
+   "name": "Time Displacement AE",
+   "description": "Time Displacement AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_timewarp": {
+   "name": "Timewarp AE",
+   "description": "Timewarp AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_tint": {
+   "name": "Tint AE",
+   "description": "Tint AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_tone": {
+   "name": "Tone AE",
+   "description": "Tone AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_tritone": {
+   "name": "Tritone AE",
+   "description": "Tritone AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_turbulentnoise": {
+   "name": "Turbulent Noise AE",
+   "description": "Turbulent Noise AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_twirl": {
+   "name": "Twirl AE",
+   "description": "Twirl AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_vegas": {
+   "name": "Vegas AE",
+   "description": "Vegas AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_venetianblinds": {
+   "name": "Venetian Blinds AE",
+   "description": "Venetian Blinds AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "ae_vibrance": {
+   "name": "Vibrance AE",
+   "description": "Vibrance AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_warp": {
+   "name": "Warp AE",
+   "description": "Warp AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_warpstabilizervfx": {
+   "name": "Warp Stabilizer VFX AE",
+   "description": "Warp Stabilizer VFX AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_wavewarp": {
+   "name": "Wave Warp AE",
+   "description": "Wave Warp AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_waveworld": {
+   "name": "Wave World AE",
+   "description": "Wave World AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "ae_writeon": {
+   "name": "Write-on AE",
+   "description": "Write-on AE: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_bender": {
+   "name": "CC Bender",
+   "description": "CC Bender: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_bendit": {
+   "name": "CC Bend It",
+   "description": "CC Bend It: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_blobbylize": {
+   "name": "CC Blobbylize",
+   "description": "CC Blobbylize: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_blockload": {
+   "name": "CC Block Load",
+   "description": "CC Block Load: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_bubbles": {
+   "name": "CC Bubbles",
+   "description": "CC Bubbles: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_burnfilm": {
+   "name": "CC Burn Film",
+   "description": "CC Burn Film: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_colorneutralizer": {
+   "name": "CC Color Neutralizer",
+   "description": "CC Color Neutralizer: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_coloroffset": {
+   "name": "CC Color Offset",
+   "description": "CC Color Offset: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_composite": {
+   "name": "CC Composite",
+   "description": "CC Composite: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_drizzle": {
+   "name": "CC Drizzle",
+   "description": "CC Drizzle: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_environment": {
+   "name": "CC Environment",
+   "description": "CC Environment: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_flomotion": {
+   "name": "CC Flo Motion",
+   "description": "CC Flo Motion: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_forcemotionblur": {
+   "name": "CC Force Motion Blur",
+   "description": "CC Force Motion Blur: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_glass": {
+   "name": "CC Glass",
+   "description": "CC Glass: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_glasswipe": {
+   "name": "CC Glass Wipe",
+   "description": "CC Glass Wipe: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "cycore_gluegun": {
+   "name": "CC Glue Gun",
+   "description": "CC Glue Gun: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_griddler": {
+   "name": "CC Griddler",
+   "description": "CC Griddler: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_gridwipe": {
+   "name": "CC Grid Wipe",
+   "description": "CC Grid Wipe: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "cycore_hair": {
+   "name": "CC Hair",
+   "description": "CC Hair: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_hextile": {
+   "name": "CC HexTile",
+   "description": "CC HexTile: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_imagewipe": {
+   "name": "CC Image Wipe",
+   "description": "CC Image Wipe: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "cycore_jaws": {
+   "name": "CC Jaws",
+   "description": "CC Jaws: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "cycore_kernel": {
+   "name": "CC Kernel",
+   "description": "CC Kernel: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_lightrays": {
+   "name": "CC Light Rays",
+   "description": "CC Light Rays: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_lightwipe": {
+   "name": "CC Light Wipe",
+   "description": "CC Light Wipe: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "cycore_linesweep": {
+   "name": "CC Line Sweep",
+   "description": "CC Line Sweep: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "cycore_mrmercury": {
+   "name": "CC Mr. Mercury",
+   "description": "CC Mr. Mercury: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_mrsmoothie": {
+   "name": "CC Mr. Smoothie",
+   "description": "CC Mr. Smoothie: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_overbrights": {
+   "name": "CC Overbrights",
+   "description": "CC Overbrights: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_particlesystemsii": {
+   "name": "CC Particle Systems II",
+   "description": "CC Particle Systems II: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_particleworld": {
+   "name": "CC Particle World",
+   "description": "CC Particle World: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_pixelpolly": {
+   "name": "CC Pixel Polly",
+   "description": "CC Pixel Polly: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_plastic": {
+   "name": "CC Plastic",
+   "description": "CC Plastic: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_powerpin": {
+   "name": "CC Power Pin",
+   "description": "CC Power Pin: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_psclassic": {
+   "name": "CC PS Classic",
+   "description": "CC PS Classic: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_psleclassic": {
+   "name": "CC PS LE Classic",
+   "description": "CC PS LE Classic: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_radialblur": {
+   "name": "CC Radial Blur",
+   "description": "CC Radial Blur: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "radius": {
+     "label": "रेडियस"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "threshold": {
+     "label": "थ्रेशोल्ड"
+    }
+   }
+  },
+  "cycore_radialscalewipe": {
+   "name": "CC Radial Scale Wipe",
+   "description": "CC Radial Scale Wipe: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "cycore_rain": {
+   "name": "CC Rain",
+   "description": "CC Rain: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_rainfall": {
+   "name": "CC Rainfall",
+   "description": "CC Rainfall: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_ripplepulse": {
+   "name": "CC Ripple Pulse",
+   "description": "CC Ripple Pulse: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_scalewipe": {
+   "name": "CC Scale Wipe",
+   "description": "CC Scale Wipe: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "cycore_scatterize": {
+   "name": "CC Scatterize",
+   "description": "CC Scatterize: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_simplewireremoval": {
+   "name": "CC Simple Wire Removal",
+   "description": "CC Simple Wire Removal: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "hue": {
+     "label": "ह्यू"
+    },
+    "saturation": {
+     "label": "सैचुरेशन"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_slant": {
+   "name": "CC Slant",
+   "description": "CC Slant: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_smear": {
+   "name": "CC Smear",
+   "description": "CC Smear: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_snow": {
+   "name": "CC Snow",
+   "description": "CC Snow: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_snowfall": {
+   "name": "CC Snowfall",
+   "description": "CC Snowfall: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_split": {
+   "name": "CC Split",
+   "description": "CC Split: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_split2": {
+   "name": "CC Split 2",
+   "description": "CC Split 2: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_starburst": {
+   "name": "CC Star Burst",
+   "description": "CC Star Burst: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_threads": {
+   "name": "CC Threads",
+   "description": "CC Threads: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_threshold": {
+   "name": "CC Threshold",
+   "description": "CC Threshold: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_tiler": {
+   "name": "CC Tiler",
+   "description": "CC Tiler: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "amount": {
+     "label": "राशि"
+    },
+    "angle": {
+     "label": "कोण"
+    },
+    "center": {
+     "label": "केंद्र"
+    },
+    "frequency": {
+     "label": "फ़्रीक्वेंसी"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_timeblend": {
+   "name": "CC Time Blend",
+   "description": "CC Time Blend: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_timeblendfx": {
+   "name": "CC Time Blend FX",
+   "description": "CC Time Blend FX: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_twister": {
+   "name": "CC Twister",
+   "description": "CC Twister: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "cycore_vignette": {
+   "name": "CC Vignette",
+   "description": "CC Vignette: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
+  },
+  "cycore_warpomatic": {
+   "name": "CC WarpoMatic",
+   "description": "CC WarpoMatic: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "progress": {
+     "label": "प्रोग्रेस"
+    },
+    "softness": {
+     "label": "कोमलता"
+    },
+    "style": {
+     "label": "स्टाइल"
+    },
+    "color": {
+     "label": "कलर"
+    }
+   }
+  },
+  "cycore_widetime": {
+   "name": "CC Wide Time",
+   "description": "CC Wide Time: अपने मूल छवि नियंत्रणों के साथ एक देशी आफ्टर इफेक्ट्स शैली प्रभाव।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "speed": {
+     "label": "गति"
+    },
+    "coverage": {
+     "label": "कवरेज"
+    },
+    "color1": {
+     "label": "कलर 1"
+    },
+    "color2": {
+     "label": "कलर 2"
+    },
+    "style": {
+     "label": "स्टाइल"
+    }
+   }
   }
  }
 }

@@ -198,7 +198,7 @@ SkVector Toward(float degrees, double distance) {
 }
 
 double Seconds(const Layer& l, double timeMs) {
-    const double s = (l.steppedMs(timeMs) - l.startTime) / 1000.0;
+    const double s = (l.remappedMs(timeMs) - l.startTime) / 1000.0;
     return gShutterAnyTime ? s : std::max(0.0, s);
 }
 

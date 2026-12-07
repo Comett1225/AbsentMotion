@@ -120,7 +120,7 @@ private val timings = object : LinkedHashMap<NodeKey, VideoTiming>(64, 0.75f, tr
 val Layer.videoTiming: VideoTiming
     get() = NodeKey(node).let { key -> synchronized(timings) { timings[key] } ?: VideoTiming(this).also { made -> synchronized(timings) { timings[key] = made } } }
 
-fun Layer.mediaTimeMs(timeMs: Double): Double = videoTiming.mediaMs(timeMs - startTime)
+fun Layer.mediaTimeMs(timeMs: Double): Double = videoTiming.mediaMs(steppedMs(timeMs) - startTime)
 
 fun Layer.steppedMs(timeMs: Double): Double {
     val effect = effects.firstOrNull { it["id"] == "absent.timequant" && it["hidden"] != "true" }
@@ -142,7 +142,8 @@ fun Layer.steppedMs(timeMs: Double): Double {
         0 -> startTime + span * freeze
         1 -> endTime - (stepped - startTime)
         else -> {
-            val cycle = (((stepped - startTime) / span) % 2.0 + 2.0) % 2.0
+            // One forward and one backward leg fit in the clip, so Ping-Pong actually bounces before the layer ends.
+            val cycle = ((((stepped - startTime) / span * 2.0) % 2.0) + 2.0) % 2.0
             startTime + span * if (cycle <= 1.0) cycle else 2.0 - cycle
         }
     }
@@ -171,7 +172,7 @@ fun exportFrameMs(timeMs: Int, fps: Int): Double = ((((timeMs + 1L) * fps + 999)
 
 internal fun Layer.localMs(timeMs: Double, scene: Scene): Double {
     val first = scene.frameAt(startTime)
-    return timeMs - if (scene.frameStart(first) == startTime) first * 1000.0 / scene.fps else startTime.toDouble()
+    return steppedMs(timeMs) - if (scene.frameStart(first) == startTime) first * 1000.0 / scene.fps else startTime.toDouble()
 }
 
 fun Layer.needsFrameInterpolation(timeMs: Double, scene: Scene, stamps: LongArray, fps: Int): Boolean =
@@ -204,7 +205,7 @@ internal fun Layer.pairAround(timeMs: Double, scene: Scene, stamps: LongArray): 
     val loop = node["loop"] == "true"
     val first = (loopStart ?: fill.inTime) * 1000.0 - 500
     val last = fill.outTime * 1000.0 - 500
-    val mapped = videoTiming.mediaMs(localMs(steppedMs(timeMs), scene))
+    val mapped = videoTiming.mediaMs(localMs(timeMs, scene))
     val us = if (!loop && mapped >= fill.outTime) last else bounded(fill, mapped) * 1000
     val i = stamps.atOrBefore(us)
     val gap = if (i + 1 < stamps.size) stamps[i + 1] - stamps[i] else if (i > 0) stamps[i] - stamps[i - 1] else 0

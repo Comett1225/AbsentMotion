@@ -237,7 +237,8 @@ struct Layer {
             return startTime + span * freeze;
         }
         if (mode == 1) return endTime - (stepped - startTime);
-        double cycle = std::fmod((stepped - startTime) / span, 2.0);
+        // One forward and one backward leg fit in the layer, so Ping-Pong bounces before the layer ends.
+        double cycle = std::fmod((stepped - startTime) / span * 2.0, 2.0);
         if (cycle < 0) cycle += 2.0;
         return startTime + span * (cycle <= 1.0 ? cycle : 2.0 - cycle);
     }

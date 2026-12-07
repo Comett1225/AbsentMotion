@@ -212,7 +212,7 @@ class EffectPackTest {
             assertTrue(vendor, ae.filter { it.vendor == vendor }.all { it.group in groups })
         }
         assertEquals("aftereffects", EffectDefinition("absent.x", "x", "X", "ae", "", emptyList(), native = true).vendor)
-        val cc = EffectDefinition.parse(JSONObject("""{"id":"ccdemo","name":"CC Demo","category":"ae","group":"aeglow","native":true}"""))
+        val cc = EffectDefinition.parse(JSONObject("""{"id":"ae_ccdemo","name":"CC Demo AE","category":"ae","group":"aeglow","vendor":"aftereffects","native":true}"""))
         assertEquals("cycore", cc.vendor)
         val sapphire = EffectDefinition.parse(JSONObject("""{"id":"sapphiredemo","name":"Sapphire Demo","category":"ae","group":"aeglow","vendor":"sapphire","native":true}"""))
         assertEquals("sapphire", sapphire.vendor)

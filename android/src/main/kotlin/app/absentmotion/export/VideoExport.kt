@@ -497,7 +497,7 @@ internal fun feedAudio(codec: MediaCodec, mix: AudioMix, totalUs: Long, stop: At
             val want = minOf(rate / 2L, aacInputFrames(totalUs, delay.get(), rate) - fed).toInt()
             val real = minOf(want.toLong(), (totalFrames - fed).coerceAtLeast(0)).toInt()
             val samples = want * channels
-            if (real == 0) block.fill(0, 0, samples)
+            if (real == 0) block.fill(0.toShort(), 0, samples)
             else fillAudioBlock(mix(fed * 1_000_000 / rate, (fed + real) * 1_000_000 / rate), channels, want, block)
             var offset = 0
             while (offset < samples && !stop.get()) offset += queue(0, block, offset, samples - offset)
@@ -513,11 +513,11 @@ internal fun fillAudioBlock(mixed: ShortArray, channels: Int, frames: Int, dest:
     if (channels == 1) {
         val used = minOf(frames, mixed.size / 2)
         for (i in 0 until used) dest[i] = ((mixed[2 * i] + mixed[2 * i + 1]) / 2).toShort()
-        dest.fill(0, used, samples)
+        dest.fill(0.toShort(), used, samples)
     } else {
         val used = minOf(samples, mixed.size)
         mixed.copyInto(dest, 0, 0, used)
-        dest.fill(0, used, samples)
+        dest.fill(0.toShort(), used, samples)
     }
 }
 

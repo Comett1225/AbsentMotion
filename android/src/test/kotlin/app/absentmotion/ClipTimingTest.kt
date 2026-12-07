@@ -53,11 +53,23 @@ class ClipTimingTest {
 
     @Test fun aTimeReverseEffectRemapsTheLayerClock() {
         fun layer(properties: String) = scene("""<shape id="5" startTime="0" endTime="3999" fillType="media" fillVideo="clip"><effect id="absent.timereverse">$properties</effect></shape>""").layer(5)!!
-        assertEquals(listOf("absent.timereverse"), layer("""<property name="mode" value="1"/>""").effects.map { it["id"] })
-        assertEquals("1", layer("""<property name="mode" value="1"/>""").effects.single().effectProperty("mode")?.valueAt(0f))
-        assertEquals(2999.0, layer("""<property name="mode" value="1"/>""").steppedMs(1000.0), 0.0)
-        assertEquals(999.75, layer("""<property name="mode" value="0"/><property name="freeze" value="0.25"/>""").steppedMs(1000.0), 0.0)
-        assertEquals(3000.0, layer("""<property name="mode" value="2"/>""").steppedMs(3000.0), 1e-6)
+        val reverse = layer("""<property name="mode" value="1"/>""")
+        assertEquals(listOf("absent.timereverse"), reverse.effects.map { it["id"] })
+        assertEquals("1", reverse.effects.single().effectProperty("mode")?.valueAt(0f))
+        assertEquals(2999.0, reverse.steppedMs(1000.0), 0.0)
+        val freeze = layer("""<property name="mode" value="0"/><property name="freeze" value="0.25"/>""")
+        assertEquals(999.75, freeze.steppedMs(1000.0), 0.0)
+        val ping = layer("""<property name="mode" value="2"/>""")
+        assertEquals(3999.0, ping.steppedMs(1999.5), 1e-6)
+        assertEquals(1998.0, ping.steppedMs(3000.0), 1e-6)
+        assertEquals(0.0, ping.steppedMs(3999.0), 1e-6)
+        assertEquals(2000.0, ping.steppedMs(4999.0), 1e-6)
+        val empty = scene()
+        assertEquals(2_982_500L, reverse.videoTimeUs(1000, empty))
+        assertEquals(1_982_500L, reverse.videoTimeUs(2000, empty))
+        assertEquals(freeze.videoTimeUs(1000, empty), freeze.videoTimeUs(2000, empty))
+        assertEquals(2_031_500L, ping.videoTimeUs(1000, empty))
+        assertEquals(1_965_500L, ping.videoTimeUs(3000, empty))
     }
 
     @Test fun aKeyframedGroupSpeedUsesItsFirstKeyLikeTheEngine() {

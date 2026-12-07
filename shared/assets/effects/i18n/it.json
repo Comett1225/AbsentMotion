@@ -17790,6 +17790,7131 @@
      "label": "Importo"
     }
    }
+  },
+  "ae_3dcameratracker": {
+   "name": "3D Camera Tracker AE",
+   "description": "3D Camera Tracker AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_3dchannelextract": {
+   "name": "3D Channel Extract AE",
+   "description": "3D Channel Extract AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_3dglasses": {
+   "name": "3D Glasses AE",
+   "description": "3D Glasses AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_3dpointcontrol": {
+   "name": "3D Point Control AE",
+   "description": "3D Point Control AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_4colorgradient": {
+   "name": "4-Color Gradient AE",
+   "description": "4-Color Gradient AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_addgrain": {
+   "name": "Add Grain AE",
+   "description": "Add Grain AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_advancedlightning": {
+   "name": "Advanced Lightning AE",
+   "description": "Advanced Lightning AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_advancedspillsuppressor": {
+   "name": "Advanced Spill Suppressor AE",
+   "description": "Advanced Spill Suppressor AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_anglecontrol": {
+   "name": "Angle Control AE",
+   "description": "Angle Control AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_applycolorlut": {
+   "name": "Apply Color LUT AE",
+   "description": "Apply Color LUT AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_arithmetic": {
+   "name": "Arithmetic AE",
+   "description": "Arithmetic AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_audiospectrum": {
+   "name": "Audio Spectrum AE",
+   "description": "Audio Spectrum AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_audiowaveform": {
+   "name": "Audio Waveform AE",
+   "description": "Audio Waveform AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_autocolor": {
+   "name": "Auto Color AE",
+   "description": "Auto Color AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_autolevels": {
+   "name": "Auto Levels AE",
+   "description": "Auto Levels AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_backwards": {
+   "name": "Backwards AE",
+   "description": "Backwards AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_basic3dobsolete": {
+   "name": "Basic 3D (obsolete) AE",
+   "description": "Basic 3D (obsolete) AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_basictextobsolete": {
+   "name": "Basic Text (obsolete) AE",
+   "description": "Basic Text (obsolete) AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_basstreble": {
+   "name": "Bass & Treble AE",
+   "description": "Bass & Treble AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_beam": {
+   "name": "Beam AE",
+   "description": "Beam AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_bevelalpha": {
+   "name": "Bevel Alpha AE",
+   "description": "Bevel Alpha AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_beveledges": {
+   "name": "Bevel Edges AE",
+   "description": "Bevel Edges AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_bezierwarp": {
+   "name": "Bezier Warp AE",
+   "description": "Bezier Warp AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_bilateralblur": {
+   "name": "Bilateral Blur AE",
+   "description": "Bilateral Blur AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "ae_blackwhite": {
+   "name": "Black & White AE",
+   "description": "Black & White AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_blend": {
+   "name": "Blend AE",
+   "description": "Blend AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_blockdissolve": {
+   "name": "Block Dissolve AE",
+   "description": "Block Dissolve AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "ae_brightnesscontrast": {
+   "name": "Brightness & Contrast AE",
+   "description": "Brightness & Contrast AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_broadcastcolors": {
+   "name": "Broadcast Colors AE",
+   "description": "Broadcast Colors AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_brushstrokes": {
+   "name": "Brush Strokes AE",
+   "description": "Brush Strokes AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_bulge": {
+   "name": "Bulge AE",
+   "description": "Bulge AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_calculations": {
+   "name": "Calculations AE",
+   "description": "Calculations AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_cameralensblur": {
+   "name": "Camera Lens Blur AE",
+   "description": "Camera Lens Blur AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "ae_camerashakedeblur": {
+   "name": "Camera-Shake Deblur AE",
+   "description": "Camera-Shake Deblur AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "ae_carddance": {
+   "name": "Card Dance AE",
+   "description": "Card Dance AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_cardwipe": {
+   "name": "Card Wipe AE",
+   "description": "Card Wipe AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "ae_caustics": {
+   "name": "Caustics AE",
+   "description": "Caustics AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccballaction": {
+   "name": "CC Ball Action AE",
+   "description": "CC Ball Action AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccbender": {
+   "name": "CC Bender AE",
+   "description": "CC Bender AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccbendit": {
+   "name": "CC Bend It AE",
+   "description": "CC Bend It AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccblobbylize": {
+   "name": "CC Blobbylize AE",
+   "description": "CC Blobbylize AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccblockload": {
+   "name": "CC Block Load AE",
+   "description": "CC Block Load AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccbubbles": {
+   "name": "CC Bubbles AE",
+   "description": "CC Bubbles AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccburnfilm": {
+   "name": "CC Burn Film AE",
+   "description": "CC Burn Film AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_cccolorneutralizer": {
+   "name": "CC Color Neutralizer AE",
+   "description": "CC Color Neutralizer AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_cccoloroffset": {
+   "name": "CC Color Offset AE",
+   "description": "CC Color Offset AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_cccomposite": {
+   "name": "CC Composite AE",
+   "description": "CC Composite AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_cccrossblur": {
+   "name": "CC Cross Blur AE",
+   "description": "CC Cross Blur AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "ae_cccylinder": {
+   "name": "CC Cylinder AE",
+   "description": "CC Cylinder AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccdrizzle": {
+   "name": "CC Drizzle AE",
+   "description": "CC Drizzle AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccenvironment": {
+   "name": "CC Environment AE",
+   "description": "CC Environment AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccflomotion": {
+   "name": "CC Flo Motion AE",
+   "description": "CC Flo Motion AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccforcemotionblur": {
+   "name": "CC Force Motion Blur AE",
+   "description": "CC Force Motion Blur AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccglass": {
+   "name": "CC Glass AE",
+   "description": "CC Glass AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccglasswipe": {
+   "name": "CC Glass Wipe AE",
+   "description": "CC Glass Wipe AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "ae_ccgluegun": {
+   "name": "CC Glue Gun AE",
+   "description": "CC Glue Gun AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccgriddler": {
+   "name": "CC Griddler AE",
+   "description": "CC Griddler AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccgridwipe": {
+   "name": "CC Grid Wipe AE",
+   "description": "CC Grid Wipe AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "ae_cchair": {
+   "name": "CC Hair AE",
+   "description": "CC Hair AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_cchextile": {
+   "name": "CC HexTile AE",
+   "description": "CC HexTile AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccimagewipe": {
+   "name": "CC Image Wipe AE",
+   "description": "CC Image Wipe AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "ae_ccjaws": {
+   "name": "CC Jaws AE",
+   "description": "CC Jaws AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "ae_cckaleida": {
+   "name": "CC Kaleida AE",
+   "description": "CC Kaleida AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_cckernel": {
+   "name": "CC Kernel AE",
+   "description": "CC Kernel AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_cclens": {
+   "name": "CC Lens AE",
+   "description": "CC Lens AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_cclightburst25": {
+   "name": "CC Light Burst 2.5 AE",
+   "description": "CC Light Burst 2.5 AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_cclightrays": {
+   "name": "CC Light Rays AE",
+   "description": "CC Light Rays AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_cclightsweep": {
+   "name": "CC Light Sweep AE",
+   "description": "CC Light Sweep AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_cclightwipe": {
+   "name": "CC Light Wipe AE",
+   "description": "CC Light Wipe AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "ae_cclinesweep": {
+   "name": "CC Line Sweep AE",
+   "description": "CC Line Sweep AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "ae_ccmrmercury": {
+   "name": "CC Mr. Mercury AE",
+   "description": "CC Mr. Mercury AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccmrsmoothie": {
+   "name": "CC Mr. Smoothie AE",
+   "description": "CC Mr. Smoothie AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccoverbrights": {
+   "name": "CC Overbrights AE",
+   "description": "CC Overbrights AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccpageturn": {
+   "name": "CC Page Turn AE",
+   "description": "CC Page Turn AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccparticlesystemsii": {
+   "name": "CC Particle Systems II AE",
+   "description": "CC Particle Systems II AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccparticleworld": {
+   "name": "CC Particle World AE",
+   "description": "CC Particle World AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccpixelpolly": {
+   "name": "CC Pixel Polly AE",
+   "description": "CC Pixel Polly AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccplastic": {
+   "name": "CC Plastic AE",
+   "description": "CC Plastic AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccpowerpin": {
+   "name": "CC Power Pin AE",
+   "description": "CC Power Pin AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccpsclassiclegacy": {
+   "name": "CC PS Classic (legacy) AE",
+   "description": "CC PS Classic (legacy) AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccpsleclassiclegacy": {
+   "name": "CC PS LE Classic (legacy) AE",
+   "description": "CC PS LE Classic (legacy) AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccradialblur": {
+   "name": "CC Radial Blur AE",
+   "description": "CC Radial Blur AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "ae_ccradialfastblur": {
+   "name": "CC Radial Fast Blur AE",
+   "description": "CC Radial Fast Blur AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "ae_ccradialscalewipe": {
+   "name": "CC Radial Scale Wipe AE",
+   "description": "CC Radial Scale Wipe AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "ae_ccrain": {
+   "name": "CC Rain AE",
+   "description": "CC Rain AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccrainfall": {
+   "name": "CC Rainfall AE",
+   "description": "CC Rainfall AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccrepetile": {
+   "name": "CC RepeTile AE",
+   "description": "CC RepeTile AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccripplepulse": {
+   "name": "CC Ripple Pulse AE",
+   "description": "CC Ripple Pulse AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccscalewipe": {
+   "name": "CC Scale Wipe AE",
+   "description": "CC Scale Wipe AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "ae_ccscatterize": {
+   "name": "CC Scatterize AE",
+   "description": "CC Scatterize AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccsimplewireremoval": {
+   "name": "CC Simple Wire Removal AE",
+   "description": "CC Simple Wire Removal AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccslant": {
+   "name": "CC Slant AE",
+   "description": "CC Slant AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccsmear": {
+   "name": "CC Smear AE",
+   "description": "CC Smear AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccsnow": {
+   "name": "CC Snow AE",
+   "description": "CC Snow AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccsnowfall": {
+   "name": "CC Snowfall AE",
+   "description": "CC Snowfall AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccsphere": {
+   "name": "CC Sphere AE",
+   "description": "CC Sphere AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccsplit": {
+   "name": "CC Split AE",
+   "description": "CC Split AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccsplit2": {
+   "name": "CC Split 2 AE",
+   "description": "CC Split 2 AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccspotlight": {
+   "name": "CC Spotlight AE",
+   "description": "CC Spotlight AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccstarburst": {
+   "name": "CC Star Burst AE",
+   "description": "CC Star Burst AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccthreads": {
+   "name": "CC Threads AE",
+   "description": "CC Threads AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccthreshold": {
+   "name": "CC Threshold AE",
+   "description": "CC Threshold AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccthresholdrgb": {
+   "name": "CC Threshold RGB AE",
+   "description": "CC Threshold RGB AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_cctiler": {
+   "name": "CC Tiler AE",
+   "description": "CC Tiler AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_cctimeblendfxlegacy": {
+   "name": "CC Time Blend FX (legacy) AE",
+   "description": "CC Time Blend FX (legacy) AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_cctimeblendlegacy": {
+   "name": "CC Time Blend (legacy) AE",
+   "description": "CC Time Blend (legacy) AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_cctoner": {
+   "name": "CC Toner AE",
+   "description": "CC Toner AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_cctwister": {
+   "name": "CC Twister AE",
+   "description": "CC Twister AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "ae_ccvectorblur": {
+   "name": "CC Vector Blur AE",
+   "description": "CC Vector Blur AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "ae_ccvignette": {
+   "name": "CC Vignette AE",
+   "description": "CC Vignette AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ccwarpomatic": {
+   "name": "CC WarpoMatic AE",
+   "description": "CC WarpoMatic AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "ae_ccwidetime": {
+   "name": "CC Wide Time AE",
+   "description": "CC Wide Time AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_cellpattern": {
+   "name": "Cell Pattern AE",
+   "description": "Cell Pattern AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_changecolor": {
+   "name": "Change Color AE",
+   "description": "Change Color AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_changetocolor": {
+   "name": "Change to Color AE",
+   "description": "Change to Color AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_channelblur": {
+   "name": "Channel Blur AE",
+   "description": "Channel Blur AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "ae_channelcombiner": {
+   "name": "Channel Combiner AE",
+   "description": "Channel Combiner AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_channelmixer": {
+   "name": "Channel Mixer AE",
+   "description": "Channel Mixer AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_checkboxcontrol": {
+   "name": "Checkbox Control AE",
+   "description": "Checkbox Control AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_checkerboard": {
+   "name": "Checkerboard AE",
+   "description": "Checkerboard AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_cineonconverter": {
+   "name": "Cineon Converter AE",
+   "description": "Cineon Converter AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_cineware": {
+   "name": "CINEWARE AE",
+   "description": "CINEWARE AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_circle": {
+   "name": "Circle AE",
+   "description": "Circle AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_colorama": {
+   "name": "Colorama AE",
+   "description": "Colorama AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_colorbalance": {
+   "name": "Color Balance AE",
+   "description": "Color Balance AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_colorbalancehls": {
+   "name": "Color Balance (HLS) AE",
+   "description": "Color Balance (HLS) AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_colorcontrol": {
+   "name": "Color Control AE",
+   "description": "Color Control AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_colordifferencekey": {
+   "name": "Color Difference Key AE",
+   "description": "Color Difference Key AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_coloremboss": {
+   "name": "Color Emboss AE",
+   "description": "Color Emboss AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_colorkeyobsolete": {
+   "name": "Color Key (obsolete) AE",
+   "description": "Color Key (obsolete) AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_colorlink": {
+   "name": "Color Link AE",
+   "description": "Color Link AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_colorprofileconverter": {
+   "name": "Color Profile Converter AE",
+   "description": "Color Profile Converter AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_colorrange": {
+   "name": "Color Range AE",
+   "description": "Color Range AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_colorstabilizer": {
+   "name": "Color Stabilizer AE",
+   "description": "Color Stabilizer AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_compoundarithmetic": {
+   "name": "Compound Arithmetic AE",
+   "description": "Compound Arithmetic AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_compoundblur": {
+   "name": "Compound Blur AE",
+   "description": "Compound Blur AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "ae_cornerpin": {
+   "name": "Corner Pin AE",
+   "description": "Corner Pin AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_curves": {
+   "name": "Curves AE",
+   "description": "Curves AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_delay": {
+   "name": "Delay AE",
+   "description": "Delay AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_depthmatte": {
+   "name": "Depth Matte AE",
+   "description": "Depth Matte AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_depthoffield": {
+   "name": "Depth of Field AE",
+   "description": "Depth of Field AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_detailpreservingupscale": {
+   "name": "Detail-preserving Upscale AE",
+   "description": "Detail-preserving Upscale AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_differencematte": {
+   "name": "Difference Matte AE",
+   "description": "Difference Matte AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_displacementmap": {
+   "name": "Displacement Map AE",
+   "description": "Displacement Map AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_dropdowncontrol": {
+   "name": "Dropdown Control AE",
+   "description": "Dropdown Control AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_dustscratches": {
+   "name": "Dust & Scratches AE",
+   "description": "Dust & Scratches AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_echo": {
+   "name": "Echo AE",
+   "description": "Echo AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ellipse": {
+   "name": "Ellipse AE",
+   "description": "Ellipse AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_equalize": {
+   "name": "Equalize AE",
+   "description": "Equalize AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_exposure": {
+   "name": "Exposure AE",
+   "description": "Exposure AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_extract": {
+   "name": "Extract AE",
+   "description": "Extract AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_extractor": {
+   "name": "EXtractoR AE",
+   "description": "EXtractoR AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_eyedropperfill": {
+   "name": "Eyedropper Fill AE",
+   "description": "Eyedropper Fill AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_fastblurlegacyobsolete": {
+   "name": "Fast Blur (Legacy) (obsolete) AE",
+   "description": "Fast Blur (Legacy) (obsolete) AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_fastboxblur": {
+   "name": "Fast Box Blur AE",
+   "description": "Fast Box Blur AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "ae_fill": {
+   "name": "Fill AE",
+   "description": "Fill AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_findedges": {
+   "name": "Find Edges AE",
+   "description": "Find Edges AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_flangechorus": {
+   "name": "Flange & Chorus AE",
+   "description": "Flange & Chorus AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_foam": {
+   "name": "Foam AE",
+   "description": "Foam AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_fog3d": {
+   "name": "Fog 3D AE",
+   "description": "Fog 3D AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_fractal": {
+   "name": "Fractal AE",
+   "description": "Fractal AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_fractalnoise": {
+   "name": "Fractal Noise AE",
+   "description": "Fractal Noise AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_gammapedestalgain": {
+   "name": "Gamma/Pedestal/Gain AE",
+   "description": "Gamma/Pedestal/Gain AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_gaussianblur": {
+   "name": "Gaussian Blur AE",
+   "description": "Gaussian Blur AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "ae_gaussianblurlegacyobsolete": {
+   "name": "Gaussian Blur (Legacy) (obsolete) AE",
+   "description": "Gaussian Blur (Legacy) (obsolete) AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_gradientramp": {
+   "name": "Gradient Ramp AE",
+   "description": "Gradient Ramp AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_gradientwipe": {
+   "name": "Gradient Wipe AE",
+   "description": "Gradient Wipe AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "ae_growbounds": {
+   "name": "Grow Bounds AE",
+   "description": "Grow Bounds AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_hdrcompander": {
+   "name": "HDR Compander AE",
+   "description": "HDR Compander AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_hdrhighlightcompression": {
+   "name": "HDR Highlight Compression AE",
+   "description": "HDR Highlight Compression AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_highlowpass": {
+   "name": "High-Low Pass AE",
+   "description": "High-Low Pass AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_huesaturation": {
+   "name": "Hue/Saturation AE",
+   "description": "Hue/Saturation AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_identifier": {
+   "name": "IDentifier AE",
+   "description": "IDentifier AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_idmatte": {
+   "name": "ID Matte AE",
+   "description": "ID Matte AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_innerouterkey": {
+   "name": "Inner/Outer Key AE",
+   "description": "Inner/Outer Key AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_iriswipe": {
+   "name": "Iris Wipe AE",
+   "description": "Iris Wipe AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "ae_keycleaner": {
+   "name": "Key Cleaner AE",
+   "description": "Key Cleaner AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_keylight12": {
+   "name": "Keylight (1.2) AE",
+   "description": "Keylight (1.2) AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_layercontrol": {
+   "name": "Layer Control AE",
+   "description": "Layer Control AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_leavecolor": {
+   "name": "Leave Color AE",
+   "description": "Leave Color AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_lensflare": {
+   "name": "Lens Flare AE",
+   "description": "Lens Flare AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_levelsindividualcontrols": {
+   "name": "Levels (Individual Controls) AE",
+   "description": "Levels (Individual Controls) AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_lightningobsolete": {
+   "name": "Lightning (obsolete) AE",
+   "description": "Lightning (obsolete) AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_linearcolorkey": {
+   "name": "Linear Color Key AE",
+   "description": "Linear Color Key AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_liquify": {
+   "name": "Liquify AE",
+   "description": "Liquify AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_lumakeyobsolete": {
+   "name": "Luma Key (obsolete) AE",
+   "description": "Luma Key (obsolete) AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_lumetricolor": {
+   "name": "Lumetri Color AE",
+   "description": "Lumetri Color AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_magnify": {
+   "name": "Magnify AE",
+   "description": "Magnify AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_matchgrain": {
+   "name": "Match Grain AE",
+   "description": "Match Grain AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_median": {
+   "name": "Median AE",
+   "description": "Median AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_meshwarp": {
+   "name": "Mesh Warp AE",
+   "description": "Mesh Warp AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_minimax": {
+   "name": "Minimax AE",
+   "description": "Minimax AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_mirror": {
+   "name": "Mirror AE",
+   "description": "Mirror AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_mochashape": {
+   "name": "mocha shape AE",
+   "description": "mocha shape AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_modulator": {
+   "name": "Modulator AE",
+   "description": "Modulator AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_mosaic": {
+   "name": "Mosaic AE",
+   "description": "Mosaic AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_motiontile": {
+   "name": "Motion Tile AE",
+   "description": "Motion Tile AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_noise": {
+   "name": "Noise AE",
+   "description": "Noise AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_noisealpha": {
+   "name": "Noise Alpha AE",
+   "description": "Noise Alpha AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_noisehls": {
+   "name": "Noise HLS AE",
+   "description": "Noise HLS AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_noisehlsauto": {
+   "name": "Noise HLS Auto AE",
+   "description": "Noise HLS Auto AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_numbers": {
+   "name": "Numbers AE",
+   "description": "Numbers AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_offset": {
+   "name": "Offset AE",
+   "description": "Offset AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_opticscompensation": {
+   "name": "Optics Compensation AE",
+   "description": "Optics Compensation AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_paintbucket": {
+   "name": "Paint Bucket AE",
+   "description": "Paint Bucket AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_parametriceq": {
+   "name": "Parametric EQ AE",
+   "description": "Parametric EQ AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_particleplayground": {
+   "name": "Particle Playground AE",
+   "description": "Particle Playground AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_pathtextobsolete": {
+   "name": "Path Text (obsolete) AE",
+   "description": "Path Text (obsolete) AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_photofilter": {
+   "name": "Photo Filter AE",
+   "description": "Photo Filter AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_pixelmotionblur": {
+   "name": "Pixel Motion Blur AE",
+   "description": "Pixel Motion Blur AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_pointcontrol": {
+   "name": "Point Control AE",
+   "description": "Point Control AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_polarcoordinates": {
+   "name": "Polar Coordinates AE",
+   "description": "Polar Coordinates AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_posterize": {
+   "name": "Posterize AE",
+   "description": "Posterize AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_posterizetime": {
+   "name": "Posterize Time AE",
+   "description": "Posterize Time AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_psarbitrarymap": {
+   "name": "PS Arbitrary Map AE",
+   "description": "PS Arbitrary Map AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_radialshadow": {
+   "name": "Radial Shadow AE",
+   "description": "Radial Shadow AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_radiowaves": {
+   "name": "Radio Waves AE",
+   "description": "Radio Waves AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_reduceinterlaceflickerobsolete": {
+   "name": "Reduce Interlace Flicker (obsolete) AE",
+   "description": "Reduce Interlace Flicker (obsolete) AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_refinehardmatte": {
+   "name": "Refine Hard Matte AE",
+   "description": "Refine Hard Matte AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_refinesoftmatte": {
+   "name": "Refine Soft Matte AE",
+   "description": "Refine Soft Matte AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_removecolormatting": {
+   "name": "Remove Color Matting AE",
+   "description": "Remove Color Matting AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_removegrain": {
+   "name": "Remove Grain AE",
+   "description": "Remove Grain AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_reshape": {
+   "name": "Reshape AE",
+   "description": "Reshape AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_reverb": {
+   "name": "Reverb AE",
+   "description": "Reverb AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_ripple": {
+   "name": "Ripple AE",
+   "description": "Ripple AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_rollingshutterrepair": {
+   "name": "Rolling Shutter Repair AE",
+   "description": "Rolling Shutter Repair AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_sacolorfinesse3": {
+   "name": "SA Color Finesse 3 AE",
+   "description": "SA Color Finesse 3 AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_scatter": {
+   "name": "Scatter AE",
+   "description": "Scatter AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_scribble": {
+   "name": "Scribble AE",
+   "description": "Scribble AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_selectivecolor": {
+   "name": "Selective Color AE",
+   "description": "Selective Color AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_setchannels": {
+   "name": "Set Channels AE",
+   "description": "Set Channels AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_shadowhighlight": {
+   "name": "Shadow/Highlight AE",
+   "description": "Shadow/Highlight AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_shatter": {
+   "name": "Shatter AE",
+   "description": "Shatter AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_simplechoker": {
+   "name": "Simple Choker AE",
+   "description": "Simple Choker AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_slidercontrol": {
+   "name": "Slider Control AE",
+   "description": "Slider Control AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_smartblur": {
+   "name": "Smart Blur AE",
+   "description": "Smart Blur AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "ae_smear": {
+   "name": "Smear AE",
+   "description": "Smear AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_solidcomposite": {
+   "name": "Solid Composite AE",
+   "description": "Solid Composite AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_spherize": {
+   "name": "Spherize AE",
+   "description": "Spherize AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_spillsuppressorobsolete": {
+   "name": "Spill Suppressor (obsolete) AE",
+   "description": "Spill Suppressor (obsolete) AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_stereomixer": {
+   "name": "Stereo Mixer AE",
+   "description": "Stereo Mixer AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_strobelight": {
+   "name": "Strobe Light AE",
+   "description": "Strobe Light AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_stroke": {
+   "name": "Stroke AE",
+   "description": "Stroke AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_texturize": {
+   "name": "Texturize AE",
+   "description": "Texturize AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_threshold": {
+   "name": "Threshold AE",
+   "description": "Threshold AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_timecode": {
+   "name": "Timecode AE",
+   "description": "Timecode AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_timedifference": {
+   "name": "Time Difference AE",
+   "description": "Time Difference AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_timedisplacement": {
+   "name": "Time Displacement AE",
+   "description": "Time Displacement AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_timewarp": {
+   "name": "Timewarp AE",
+   "description": "Timewarp AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_tint": {
+   "name": "Tint AE",
+   "description": "Tint AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_tone": {
+   "name": "Tone AE",
+   "description": "Tone AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_tritone": {
+   "name": "Tritone AE",
+   "description": "Tritone AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_turbulentnoise": {
+   "name": "Turbulent Noise AE",
+   "description": "Turbulent Noise AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_twirl": {
+   "name": "Twirl AE",
+   "description": "Twirl AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_vegas": {
+   "name": "Vegas AE",
+   "description": "Vegas AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_venetianblinds": {
+   "name": "Venetian Blinds AE",
+   "description": "Venetian Blinds AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "ae_vibrance": {
+   "name": "Vibrance AE",
+   "description": "Vibrance AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_warp": {
+   "name": "Warp AE",
+   "description": "Warp AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_warpstabilizervfx": {
+   "name": "Warp Stabilizer VFX AE",
+   "description": "Warp Stabilizer VFX AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_wavewarp": {
+   "name": "Wave Warp AE",
+   "description": "Wave Warp AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_waveworld": {
+   "name": "Wave World AE",
+   "description": "Wave World AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "ae_writeon": {
+   "name": "Write-on AE",
+   "description": "Write-on AE: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_bender": {
+   "name": "CC Bender",
+   "description": "CC Bender: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_bendit": {
+   "name": "CC Bend It",
+   "description": "CC Bend It: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_blobbylize": {
+   "name": "CC Blobbylize",
+   "description": "CC Blobbylize: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_blockload": {
+   "name": "CC Block Load",
+   "description": "CC Block Load: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_bubbles": {
+   "name": "CC Bubbles",
+   "description": "CC Bubbles: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_burnfilm": {
+   "name": "CC Burn Film",
+   "description": "CC Burn Film: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_colorneutralizer": {
+   "name": "CC Color Neutralizer",
+   "description": "CC Color Neutralizer: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_coloroffset": {
+   "name": "CC Color Offset",
+   "description": "CC Color Offset: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_composite": {
+   "name": "CC Composite",
+   "description": "CC Composite: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_drizzle": {
+   "name": "CC Drizzle",
+   "description": "CC Drizzle: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_environment": {
+   "name": "CC Environment",
+   "description": "CC Environment: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_flomotion": {
+   "name": "CC Flo Motion",
+   "description": "CC Flo Motion: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_forcemotionblur": {
+   "name": "CC Force Motion Blur",
+   "description": "CC Force Motion Blur: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_glass": {
+   "name": "CC Glass",
+   "description": "CC Glass: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_glasswipe": {
+   "name": "CC Glass Wipe",
+   "description": "CC Glass Wipe: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "cycore_gluegun": {
+   "name": "CC Glue Gun",
+   "description": "CC Glue Gun: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_griddler": {
+   "name": "CC Griddler",
+   "description": "CC Griddler: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_gridwipe": {
+   "name": "CC Grid Wipe",
+   "description": "CC Grid Wipe: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "cycore_hair": {
+   "name": "CC Hair",
+   "description": "CC Hair: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_hextile": {
+   "name": "CC HexTile",
+   "description": "CC HexTile: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_imagewipe": {
+   "name": "CC Image Wipe",
+   "description": "CC Image Wipe: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "cycore_jaws": {
+   "name": "CC Jaws",
+   "description": "CC Jaws: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "cycore_kernel": {
+   "name": "CC Kernel",
+   "description": "CC Kernel: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_lightrays": {
+   "name": "CC Light Rays",
+   "description": "CC Light Rays: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_lightwipe": {
+   "name": "CC Light Wipe",
+   "description": "CC Light Wipe: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "cycore_linesweep": {
+   "name": "CC Line Sweep",
+   "description": "CC Line Sweep: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "cycore_mrmercury": {
+   "name": "CC Mr. Mercury",
+   "description": "CC Mr. Mercury: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_mrsmoothie": {
+   "name": "CC Mr. Smoothie",
+   "description": "CC Mr. Smoothie: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_overbrights": {
+   "name": "CC Overbrights",
+   "description": "CC Overbrights: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_particlesystemsii": {
+   "name": "CC Particle Systems II",
+   "description": "CC Particle Systems II: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_particleworld": {
+   "name": "CC Particle World",
+   "description": "CC Particle World: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_pixelpolly": {
+   "name": "CC Pixel Polly",
+   "description": "CC Pixel Polly: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_plastic": {
+   "name": "CC Plastic",
+   "description": "CC Plastic: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_powerpin": {
+   "name": "CC Power Pin",
+   "description": "CC Power Pin: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_psclassic": {
+   "name": "CC PS Classic",
+   "description": "CC PS Classic: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_psleclassic": {
+   "name": "CC PS LE Classic",
+   "description": "CC PS LE Classic: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_radialblur": {
+   "name": "CC Radial Blur",
+   "description": "CC Radial Blur: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "threshold": {
+     "label": "Soglia"
+    }
+   }
+  },
+  "cycore_radialscalewipe": {
+   "name": "CC Radial Scale Wipe",
+   "description": "CC Radial Scale Wipe: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "cycore_rain": {
+   "name": "CC Rain",
+   "description": "CC Rain: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_rainfall": {
+   "name": "CC Rainfall",
+   "description": "CC Rainfall: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_ripplepulse": {
+   "name": "CC Ripple Pulse",
+   "description": "CC Ripple Pulse: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_scalewipe": {
+   "name": "CC Scale Wipe",
+   "description": "CC Scale Wipe: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "cycore_scatterize": {
+   "name": "CC Scatterize",
+   "description": "CC Scatterize: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_simplewireremoval": {
+   "name": "CC Simple Wire Removal",
+   "description": "CC Simple Wire Removal: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "hue": {
+     "label": "Tonalità"
+    },
+    "saturation": {
+     "label": "Saturazione"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_slant": {
+   "name": "CC Slant",
+   "description": "CC Slant: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_smear": {
+   "name": "CC Smear",
+   "description": "CC Smear: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_snow": {
+   "name": "CC Snow",
+   "description": "CC Snow: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_snowfall": {
+   "name": "CC Snowfall",
+   "description": "CC Snowfall: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_split": {
+   "name": "CC Split",
+   "description": "CC Split: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_split2": {
+   "name": "CC Split 2",
+   "description": "CC Split 2: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_starburst": {
+   "name": "CC Star Burst",
+   "description": "CC Star Burst: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_threads": {
+   "name": "CC Threads",
+   "description": "CC Threads: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_threshold": {
+   "name": "CC Threshold",
+   "description": "CC Threshold: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_tiler": {
+   "name": "CC Tiler",
+   "description": "CC Tiler: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "amount": {
+     "label": "Importo"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_timeblend": {
+   "name": "CC Time Blend",
+   "description": "CC Time Blend: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_timeblendfx": {
+   "name": "CC Time Blend FX",
+   "description": "CC Time Blend FX: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_twister": {
+   "name": "CC Twister",
+   "description": "CC Twister: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "cycore_vignette": {
+   "name": "CC Vignette",
+   "description": "CC Vignette: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
+  },
+  "cycore_warpomatic": {
+   "name": "CC WarpoMatic",
+   "description": "CC WarpoMatic: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "softness": {
+     "label": "Morbidezza"
+    },
+    "style": {
+     "label": "Stile"
+    },
+    "color": {
+     "label": "Colore"
+    }
+   }
+  },
+  "cycore_widetime": {
+   "name": "CC Wide Time",
+   "description": "CC Wide Time: Un effetto in stile After Effects nativo con i suoi controlli immagine principali.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "speed": {
+     "label": "Velocità"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "color1": {
+     "label": "Colore 1"
+    },
+    "color2": {
+     "label": "Colore 2"
+    },
+    "style": {
+     "label": "Stile"
+    }
+   }
   }
  }
 }

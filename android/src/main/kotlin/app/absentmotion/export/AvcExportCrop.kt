@@ -5,11 +5,13 @@ import java.nio.ByteBuffer
 
 /** Whether an AVC packet carries its own SPS or PPS, without copying the packet out of the codec buffer. */
 internal fun hasAvcParameterSets(data: ByteBuffer, offset: Int, size: Int): Boolean {
-    val end = minOf(offset + size, data.limit())
+    val end = minOf(offset + size, data.capacity())
+    if (end <= offset) return false
+    val view = data.duplicate().apply { clear(); limit(end) }
     var at = offset
     while (at + 3 < end) {
-        if (data.get(at).toInt() == 0 && data.get(at + 1).toInt() == 0 && data.get(at + 2).toInt() == 1) {
-            val type = data.get(at + 3).toInt() and 31
+        if (view.get(at).toInt() == 0 && view.get(at + 1).toInt() == 0 && view.get(at + 2).toInt() == 1) {
+            val type = view.get(at + 3).toInt() and 31
             if (type == 7 || type == 8) return true
             at += 3
         } else at++

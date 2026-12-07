@@ -482,8 +482,19 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
             val chosenVendor = aeVendor?.takeIf { key -> aeVendors.any { it.first == key } } ?: aeVendors.firstOrNull()?.first
             val aeGroups = if (chosenVendor != null) catalog.aeGroups(chosenVendor) else emptyList()
             var aeGroup by remember { mutableStateOf<String?>(null) }
-            val chosen = aeGroup?.takeIf { key -> aeGroups.any { it.first == key } } ?: aeGroups.firstOrNull()?.first
-            val resultGrid = grids.getOrPut(if (searching) "search:$query" else creatorPage?.let { CreatorCategoryPrefix + it } ?: category.orEmpty()) { androidx.compose.foundation.lazy.grid.LazyGridState() }
+            val chosenGroup = aeGroup?.takeIf { key -> aeGroups.any { it.first == key } } ?: aeGroups.firstOrNull()?.first
+            val visible = when {
+                aeVendors.isEmpty() -> results
+                chosenVendor == null -> emptyList()
+                chosenGroup == null -> results.filter { it.vendor == chosenVendor }
+                else -> results.filter { it.vendor == chosenVendor && it.group == chosenGroup }
+            }
+            val resultGrid = grids.getOrPut(when {
+                searching -> "search:$query"
+                category == "ae" -> "ae:${chosenVendor.orEmpty()}:${chosenGroup.orEmpty()}"
+                creatorPage != null -> CreatorCategoryPrefix + creatorPage
+                else -> category.orEmpty()
+            }) { androidx.compose.foundation.lazy.grid.LazyGridState() }
             LazyVerticalGrid(if (deskLayout || twoPane) GridCells.Adaptive(120.dp) else GridCells.Fixed(3), Modifier.fillMaxSize().then(slide).deskScrollbar(resultGrid), resultGrid, contentPadding = PaddingValues(if (deskLayout) 16.dp else 10.dp)) {
                 if (app.absentmotion.platform.PlatformFeatures.ai && hasSound && (category == "ai" || searching && matchesSearch(query, context.getString(R.string.auto_captions)))) {
                     item(key = "ai-captions") { AudioTile(stringResource(R.string.auto_captions), 5, true) { state.playing = false; captionClip = layer.id } }
@@ -508,18 +519,23 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
                 if (aeVendors.isNotEmpty()) {
                     item(key = "ae-vendors", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) {
                         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            for ((key, label) in aeVendors) DeskTab(label, chosenVendor == key) { aeVendor = key }
+                            for ((key, label) in aeVendors) DeskTab(label, chosenVendor == key) {
+                                if (chosenVendor != key) {
+                                    aeVendor = key
+                                    aeGroup = null
+                                }
+                            }
                         }
                     }
                 }
                 if (aeGroups.isNotEmpty()) {
                     item(key = "ae-tabs", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) {
                         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            for ((key, label) in aeGroups) DeskTab(label, chosen == key) { aeGroup = key }
+                            for ((key, label) in aeGroups) DeskTab(label, chosenGroup == key) { aeGroup = key }
                         }
                     }
                 }
-                items(if (aeVendors.isEmpty()) results else results.filter { it.vendor == chosenVendor && it.group == chosen }, key = { it.shortcut ?: it.id }) { effect ->
+                items(visible, key = { it.shortcut ?: it.id }) { effect ->
                     EffectTile(catalog, effect, 100f, { if (effect in byPreset) detail = effect else pick(effect) }, { detail = effect }, effect.id in favourites,
                         target = "effect_choice".takeIf { deskLayout && searching && effect.key == "vignette" && effect !in byPreset })
                 }
@@ -992,5 +1008,4 @@ internal fun Modifier.effectSwipe(enabled: Boolean, accept: (Int) -> Boolean, dr
             }
             finish(tracker.calculateVelocity().x, width)
         }
-    }
-}
+    }

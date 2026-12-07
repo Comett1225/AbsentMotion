@@ -201,6 +201,8 @@ data class EffectDefinition(
     companion object {
         const val DefaultVendor = "aftereffects"
         const val CycoreVendor = "cycore"
+        const val SapphireVendor = "sapphire"
+        private const val SapphirePrefix = "${SapphireVendor}_"
 
         fun parse(json: JSONObject): EffectDefinition = parse(json, openImage = null)
 
@@ -217,8 +219,13 @@ data class EffectDefinition(
             val name = json.optString("name", key)
             val group = json.optString("group").takeIf { it.isNotBlank() }
             require(category != "ae" || (group != null && group in EffectCatalog.AeGroups)) { "$key: unknown group $group" }
-            val vendor = json.optString("vendor").takeIf { it.isNotBlank() }
-                ?: if (name.startsWith("CC")) CycoreVendor else DefaultVendor
+            val declaredVendor = json.optString("vendor").takeIf { it.isNotBlank() }
+            val vendor = when {
+                category == "ae" && key.startsWith(SapphirePrefix) -> SapphireVendor
+                category == "ae" && name.startsWith("CC") -> CycoreVendor
+                declaredVendor != null -> declaredVendor
+                else -> DefaultVendor
+            }
             require(category != "ae" || vendor in EffectCatalog.AeVendors) { "$key: unknown vendor $vendor" }
             val params = json.optJSONArray("params") ?: JSONArray()
             val native = json.optBoolean("native")
