@@ -126,7 +126,7 @@ class UiContracts(unittest.TestCase):
         self.assertIn('withContext(Dispatchers.IO)', load)
         self.assertIn('Log.i("AMStart", "onCreate took', text)
         self.assertNotIn('store.save(', source('editor/EditorState.kt'))
-        self.assertIn('saver.commit(next)', source('editor/EditorState.kt'))
+        self.assertIn('saver.commit(next, versionSnapshots)', source('editor/EditorState.kt'))
         self.assertIn('saver.draft(', source('editor/EditorState.kt'))
         self.assertIn('Choreographer.getInstance().postFrameCallback(sendDraft)', source('editor/EditorState.kt'))
 
