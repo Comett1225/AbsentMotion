@@ -68,6 +68,20 @@ class ProjectStoreTest {
         assertEquals(setOf("Lost", "After it changed"), ProjectStore(root).list().map { it.title }.toSet())
     }
 
+    @Test fun mediaSizesAreSavedAndRefreshedWhenTheFolderChanges() {
+        val root = tmp.newFolder()
+        val first = ProjectStore(root)
+        val id = first.create(scene())
+        val media = first.mediaDir(id).apply { mkdirs() }
+        media.resolve("a.bin").writeText("12345")
+        val initial = first.list().single().sizeBytes
+        val saved = org.json.JSONObject(root.resolve("media.index").readText()).getJSONArray(id)
+        assertEquals(initial - root.resolve("projects/$id.xml").length(), saved.getLong(1))
+        media.resolve("b.bin").writeText("67")
+        val grown = ProjectStore(root).list().single().sizeBytes
+        assertTrue(grown > initial)
+    }
+
     @Test fun deleteKeepsFilesAnotherProjectStillUses() {
         val store = ProjectStore(tmp.newFolder())
         val a = store.create(scene())
