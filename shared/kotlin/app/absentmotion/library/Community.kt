@@ -36,7 +36,8 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZoneOffset
-import app.absentmotion.ui.editor.matchesSearch
+import app.absentmotion.ui.editor.foldedSearchText
+import app.absentmotion.ui.editor.matchesFoldedSearch
 
 private val COMMUNITY_OWNER = HOME_PAGE.removePrefix("https://github.com/").substringBefore('/')
 val COMMUNITY_RAW = "https://raw.githubusercontent.com/$COMMUNITY_OWNER/AbsentMotion-Community/main/"
@@ -46,13 +47,18 @@ private const val THUMB_MAX_BYTES = 4L shl 20
 internal const val EFFECT_PICTURE_MAX_BYTES = 150L shl 10
 private const val PICTURE_DOWNLOADS = 24
 
+private val CommunityPool = java.util.concurrent.Executors.newFixedThreadPool(6) { work ->
+    Thread(work, "community-download").apply { isDaemon = true }
+}
+
 internal fun <T> inParallel(count: Int, threads: Int, work: (Int) -> T): List<T> {
-    if (count <= 1) return List(count, work)
-    val pool = java.util.concurrent.Executors.newFixedThreadPool(minOf(threads, count))
+    if (count <= 1 || threads <= 1) return List(count, work)
+    val futures = List(count) { index -> CommunityPool.submit(java.util.concurrent.Callable { work(index) }) }
     try {
-        return List(count) { i -> pool.submit(java.util.concurrent.Callable { work(i) }) }.map { it.get() }
-    } finally {
-        pool.shutdownNow()
+        return futures.map { it.get() }
+    } catch (failure: Throwable) {
+        futures.forEach { it.cancel(true) }
+        throw failure
     }
 }
 private const val PRESET_PROBES = 5
@@ -186,6 +192,10 @@ internal object CommunityFeed {
     @Volatile var source: UpdateSource = CommunitySource
 }
 
+private data class ParsedCommunityIndex(val length: Int, val signature: Int, val index: CommunityIndex)
+
+@Volatile private var parsedCommunityIndex: ParsedCommunityIndex? = null
+
 enum class CommunityKind(
     val id: String,
     val folder: String,
@@ -240,7 +250,20 @@ data class CommunityItem(
     val official: Boolean = false,
     val tooNew: Set<String> = emptySet(),
     val cover: String? = null,
-)
+    val addedAtMs: Long? = communityAdded(added)?.toEpochMilli(),
+) {
+    val searchText: String by lazy(LazyThreadSafetyMode.NONE) {
+        foldedSearchText(buildString {
+            append(title)
+            append(' ')
+            append(creator)
+            for (tag in tags) {
+                append(' ')
+                append(tag)
+            }
+        })
+    }
+}
 
 internal fun CommunityItem.coverContent(): CommunityEffectContent? = contents.firstOrNull { it.id == cover } ?: contents.firstOrNull()
 
@@ -394,7 +417,11 @@ internal class CommunityClient(
         val source = CommunityFeed.source
         val text = app.absentmotion.ui.home.HttpCache(File(cacheDir, "http")).get(http(source), source.asset("", "index.json"), INDEX_MAX_BYTES.toInt())
             ?.toString(Charsets.UTF_8) ?: throw IOException("Community index unavailable")
-        return parseCommunityIndex(text, BuildConfig.VERSION_CODE)
+        val cached = parsedCommunityIndex
+        if (cached != null && cached.length == text.length && cached.signature == text.hashCode()) return cached.index
+        val index = parseCommunityIndex(text, BuildConfig.VERSION_CODE)
+        parsedCommunityIndex = ParsedCommunityIndex(text.length, text.hashCode(), index)
+        return index
     }
 
     fun downloadCounts(): Map<String, Long> {
@@ -436,16 +463,26 @@ internal class CommunityClient(
         if (!safeCommunityPath(rel, "${item.kind.folder}/${item.name}/")) return null
         val cached = File(cacheDir, "community/thumbs/" + sha256String(rel + item.sha256))
         if (cached.isFile && cached.length() in 1L..limit) return cached to null
-        val source = CommunityFeed.source
-        val bytes = http(source).get(source.asset("", rel)) { conn ->
-            if (conn.responseCode !in 200..299) return@get null
-            val length = conn.contentLengthLong
-            if (length > limit) return@get null
-            conn.inputStream.use { readBounded(it, limit) }
-        } ?: return null
-        if (!valid(bytes)) return null
-        keepCached(cached, bytes)
-        return cached.takeIf { it.isFile } to bytes
+        val lock = downloads.getOrPut("picture:${cached.absolutePath}") { Any() }
+        return synchronized(lock) {
+            if (cached.isFile && cached.length() in 1L..limit) {
+                cached to null
+            } else {
+                val source = CommunityFeed.source
+                val bytes = http(source).get(source.asset("", rel)) { conn ->
+                    if (conn.responseCode !in 200..299) return@get null
+                    val length = conn.contentLengthLong
+                    if (length > limit) return@get null
+                    conn.inputStream.use { readBounded(it, limit) }
+                }
+                if (bytes != null && valid(bytes)) {
+                    keepCached(cached, bytes)
+                    cached.takeIf { it.isFile } to bytes
+                } else {
+                    null
+                }
+            }
+        }
     }
 
     suspend fun presetPicture(item: CommunityItem, engine: EngineThread): ByteArray? {
@@ -472,14 +509,19 @@ internal class CommunityClient(
     suspend fun renderedEffectPictures(item: CommunityItem, engine: EngineThread, context: Context): Map<String, ByteArray> {
         if (item.kind != CommunityKind.Effect || !isSha256(item.sha256)) return emptyMap()
         val dir = File(cacheDir, "community/thumbs/${item.sha256}")
-        if (dir.isDirectory) {
-            return dir.listFiles().orEmpty().filter { it.extension == "webp" && it.length() in 1L..THUMB_MAX_BYTES }
+        val cached = if (dir.isDirectory) {
+            dir.listFiles().orEmpty().filter { it.extension == "webp" && it.length() in 1L..THUMB_MAX_BYTES }
                 .mapNotNull { file -> runCatching { file.nameWithoutExtension to file.readBytes() }.getOrNull() }.toMap()
-        }
+        } else emptyMap()
+        val missing = item.contents.filter { it.thumbnail == null && it.id !in cached }.mapTo(HashSet()) { it.id }
+        if (missing.isEmpty()) return cached
         val file = download(item, preview = true)
-        val effects = file.inputStream().use { readAddedEffectEntries(file.name, it, cacheDir, item.official) }.mapNotNull { it.second.getOrNull() }
-        return engine.previewAddedEffects(context, effects).mapNotNull { preview -> preview.picture?.let { preview.effect.definition.key to it } }.toMap()
+        val effects = file.inputStream().use { readAddedEffectEntries(file.name, it, cacheDir, item.official) }
+            .mapNotNull { it.second.getOrNull() }
+            .filter { it.definition.key in missing }
+        val rendered = engine.previewAddedEffects(context, effects).mapNotNull { preview -> preview.picture?.let { preview.effect.definition.key to it } }.toMap()
             .onEach { (key, bytes) -> keepCached(File(dir, "$key.webp"), bytes) }
+        return cached + rendered
     }
 
     fun download(item: CommunityItem): File = download(item, preview = false)
@@ -507,11 +549,16 @@ internal class CommunityClient(
     }
 
     private fun fetch(item: CommunityItem, target: File, source: UpdateSource): File {
+        val stamp = File(target.parentFile, "${target.name}.sha256")
         if (target.isFile) {
-            if (target.length() == item.bytes && sha256Of(target) == item.sha256) {
+            val verified = runCatching { stamp.readText() }.getOrNull()
+            val expected = "${item.sha256}:${target.length()}:${target.lastModified()}"
+            if (target.length() == item.bytes && (verified == expected || sha256Of(target) == item.sha256)) {
+                if (verified != expected) runCatching { stamp.writeText(expected) }
                 return target
             }
             target.delete()
+            stamp.delete()
         }
         val part = File(target.parentFile, "${target.name}.part")
         part.delete()
@@ -556,10 +603,12 @@ internal class CommunityClient(
                 cacheWrite { part.copyTo(target, overwrite = true) }
                 part.delete()
             }
+            runCatching { stamp.writeText("${item.sha256}:${target.length()}:${target.lastModified()}") }
             return target
         } catch (t: Throwable) {
             part.delete()
             target.delete()
+            stamp.delete()
             throw t
         }
     }
@@ -579,8 +628,9 @@ internal class CommunityClient(
 }
 
 internal fun keepCached(cached: File, bytes: ByteArray) {
-    cached.parentFile?.mkdirs()
-    val part = File(cached.parentFile, "${cached.name}.part")
+    val parent = cached.parentFile ?: return
+    parent.mkdirs()
+    val part = runCatching { File.createTempFile(cached.name, ".part", parent) }.getOrElse { return }
     try {
         part.writeBytes(bytes)
         if (!part.renameTo(cached)) {
@@ -651,26 +701,42 @@ private fun readBounded(input: InputStream, maxBytes: Long): ByteArray {
     return out.toByteArray()
 }
 
+private val HexDigits = "0123456789abcdef".toCharArray()
+
+internal fun hexString(bytes: ByteArray): String {
+    val chars = CharArray(bytes.size * 2)
+    for (index in bytes.indices) {
+        val value = bytes[index].toInt() and 0xff
+        chars[index * 2] = HexDigits[value ushr 4]
+        chars[index * 2 + 1] = HexDigits[value and 0x0f]
+    }
+    return String(chars)
+}
+
 internal fun sha256String(text: String): String {
     val digest = MessageDigest.getInstance("SHA-256").digest(text.toByteArray(Charsets.UTF_8))
-    return digest.joinToString("") { String.format(Locale.ROOT, "%02x", it) }
+    return hexString(digest)
 }
 
 enum class CommunitySort { Newest, Title }
+
+private val Collators = java.util.concurrent.ConcurrentHashMap<Locale, Collator>()
 
 fun communityMatches(
     items: List<CommunityItem>, query: String = "", sort: CommunitySort = CommunitySort.Newest,
     include: Set<String> = emptySet(), exclude: Set<String> = emptySet(), locale: Locale = Locale.getDefault()
 ): List<CommunityItem> {
     val matches = items.filter { item ->
-        matchesSearch(query, item.title, item.creator, *item.tags.toTypedArray()) &&
+        (query.isBlank() || matchesFoldedSearch(query, item.searchText)) &&
             item.tags.containsAll(include) && item.tags.none { it in exclude }
     }
     return when (sort) {
-        CommunitySort.Newest -> matches.sortedByDescending { communityAdded(it.added) }
+        CommunitySort.Newest -> matches.sortedByDescending { it.addedAtMs }
         CommunitySort.Title -> {
-            val collator = Collator.getInstance(locale)
-            matches.sortedWith { a, b -> collator.compare(a.title.ifEmpty { a.name }, b.title.ifEmpty { b.name }) }
+            val collator = (Collators.computeIfAbsent(locale) { Collator.getInstance(it) }.clone() as Collator)
+            matches.map { it to it.title.ifEmpty { it.name } }
+                .sortedWith { a, b -> collator.compare(a.second, b.second) }
+                .map { it.first }
         }
     }
 }
@@ -680,7 +746,11 @@ private fun communityAdded(added: String): Instant? = runCatching { Instant.pars
 
 fun communityDays(items: List<CommunityItem>, zone: ZoneId): List<Pair<LocalDate, List<CommunityItem>>> =
     items.mapNotNull { item ->
-        val day = runCatching { Instant.parse(item.added).atZone(zone).toLocalDate() }.getOrNull() ?: runCatching { LocalDate.parse(item.added) }.getOrNull()
-        day?.let { Triple(it, communityAdded(item.added), item) }
-    }.sortedWith(compareByDescending<Triple<LocalDate, Instant?, CommunityItem>> { it.first }.thenByDescending { it.second })
+        val day = if (item.added.length == 10) {
+            runCatching { LocalDate.parse(item.added) }.getOrNull()
+        } else {
+            item.addedAtMs?.let { Instant.ofEpochMilli(it).atZone(zone).toLocalDate() }
+        }
+        day?.let { Triple(it, item.addedAtMs, item) }
+    }.sortedWith(compareByDescending<Triple<LocalDate, Long?, CommunityItem>> { it.first }.thenByDescending { it.second })
         .groupBy({ it.first }, { it.third }).toList()

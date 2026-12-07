@@ -28,6 +28,8 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.text.TextStyle
@@ -51,10 +53,32 @@ private val foldedTexts = object : LinkedHashMap<String, String>(256, 0.75f, tru
     override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, String>) = size > 4096
 }
 
+private fun needsNormalization(text: String): Boolean {
+    for (char in text) {
+        if (char < '\u0080') continue
+        val code = char.code
+        if (code in 0x00C0..0x024F || code in 0x1E00..0x1EFF || code in 0x1F00..0x1FFF || code in 0x0370..0x052F || code in 0x2100..0x214F) return true
+        val type = Character.getType(char)
+        if (type == Character.NON_SPACING_MARK.toInt() || type == Character.COMBINING_SPACING_MARK.toInt() || type == Character.ENCLOSING_MARK.toInt()) return true
+    }
+    return false
+}
+
 private fun folded(text: String): String = synchronized(foldedTexts) {
     foldedTexts.getOrPut(text) {
-        if (text.all { it < '\u0080' }) text.lowercase(Locale.ROOT) else Normalizer.normalize(text, Normalizer.Form.NFD).replace(Marks, "").lowercase(Locale.ROOT)
+        when {
+            text.all { it < '\u0080' } -> text.lowercase(Locale.ROOT)
+            !needsNormalization(text) -> text.lowercase(Locale.ROOT)
+            else -> Normalizer.normalize(text, Normalizer.Form.NFD).replace(Marks, "").lowercase(Locale.ROOT)
+        }
     }
+}
+
+internal fun foldedSearchText(text: String): String = folded(text)
+
+internal fun matchesFoldedSearch(query: String, foldedText: String): Boolean {
+    val words = wordsOf(query)
+    return words.isEmpty() || words.all { foldedText.contains(it) }
 }
 
 @Volatile private var lastWords: Pair<String, List<String>> = "" to emptyList()
@@ -65,21 +89,43 @@ private fun wordsOf(query: String): List<String> {
     return folded(query).split(Spaces).filter { it.isNotEmpty() }.also { lastWords = query to it }
 }
 
+fun matchesSearch(query: String, text: String): Boolean {
+    val words = wordsOf(query)
+    if (words.isEmpty()) return true
+    val field = folded(text)
+    return words.all { field.contains(it) }
+}
+
 fun matchesSearch(query: String, vararg texts: String): Boolean {
     val words = wordsOf(query)
     if (words.isEmpty()) return true
-    val fields = texts.map(::folded)
-    return words.all { word -> fields.any { it.contains(word) } }
+    val fields = arrayOfNulls<String>(texts.size)
+    for (word in words) {
+        var found = false
+        for (index in texts.indices) {
+            val field = fields[index] ?: folded(texts[index]).also { fields[index] = it }
+            if (field.contains(word)) {
+                found = true
+                break
+            }
+        }
+        if (!found) return false
+    }
+    return true
 }
 
 @Composable
 internal fun debounced(text: String, delayMs: Long = 250): String {
     var settled by remember { mutableStateOf(text) }
+    var lastText by remember { mutableStateOf(text) }
+    val incremental = text.startsWith(lastText) || lastText.startsWith(text)
+    val changed = kotlin.math.abs(text.length - lastText.length)
     LaunchedEffect(text) {
-        if (text.isNotBlank()) delay(delayMs)
+        lastText = text
+        if (text != settled && text.isNotBlank() && incremental && changed <= 1) delay(delayMs)
         settled = text
     }
-    return settled
+    return if (text != settled && (!incremental || changed > 1 || text.isBlank())) text else settled
 }
 
 @Composable
@@ -102,7 +148,7 @@ internal fun SearchField(
     Row(modifier.clip(RoundedCornerShape(6.dp)).background(background).padding(start = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(TextIcons.Search, null, Modifier.size(16.dp), tint = faint)
         BasicTextField(
-            text, onChange, Modifier.weight(1f).padding(start = 6.dp).focusRequester(requester),
+            text, onChange, Modifier.weight(1f).padding(start = 6.dp).focusRequester(requester).semantics { contentDescription = hint },
             textStyle = TextStyle(color = content, fontSize = 14.sp, textDirection = androidx.compose.ui.text.style.TextDirection.Content).withUiFont(), singleLine = true, cursorBrush = SolidColor(content),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
             decorationBox = { inner ->
@@ -112,7 +158,7 @@ internal fun SearchField(
                 }
             },
         )
-        Box(Modifier.size(if (!clearable && deskLayout) 8.dp else 32.dp).then(if (!clearable) Modifier else Modifier.clickable {
+        Box(Modifier.size(if (!clearable && deskLayout) 8.dp else 48.dp).then(if (!clearable) Modifier else Modifier.clickable(role = androidx.compose.ui.semantics.Role.Button) {
             onChange("")
             if (onClose != null) onClose() else { requester.requestFocus(); keyboard?.show() }
         }), Alignment.Center) {

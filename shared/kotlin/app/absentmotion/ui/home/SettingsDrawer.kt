@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.expand
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import app.absentmotion.ui.editor.ChromeIcons
 import app.absentmotion.ui.theme.Motion
@@ -153,7 +154,7 @@ internal fun quickGap(last: String?, id: String): Boolean = last != null && id !
 
 @Composable
 internal fun DrawerTitle() = Text(
-    stringResource(R.string.settings), Modifier.fillMaxWidth().heightIn(min = 50.dp).wrapContentHeight(Alignment.CenterVertically).padding(start = 11.dp),
+    stringResource(R.string.settings), Modifier.fillMaxWidth().heightIn(min = 50.dp).wrapContentHeight(Alignment.CenterVertically).padding(start = 11.dp).semantics { heading() },
     color = Am.HomeInk, fontSize = 18.sp, fontWeight = FontWeight.Bold,
 )
 

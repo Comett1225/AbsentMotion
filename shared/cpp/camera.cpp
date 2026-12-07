@@ -35,13 +35,20 @@ struct View {
     float eyeZ = 0, rotation = 0, focal = 1;
     bool orthographic = false;
     SkM44 tilt;
+    bool tilted = false;
+    float cosR = 1, sinR = 0;
+    SkM44 lensEye;
 };
+
+SkM44 Lens(const View& v);
+void Prepare(View& v);
 
 View DefaultView(int width, int height) {
     View v;
     v.middle = v.eye = {width / 2.0f, height / 2.0f};
     v.focal = FocalLength(width, height, kDefaultFov);
     v.eyeZ = -v.focal;
+    Prepare(v);
     return v;
 }
 
@@ -55,6 +62,7 @@ View LayerView(const std::vector<Layer>& layers, const Layer& camera, int width,
     if (depthOrder) v.tilt = p.tilt.transpose();
     v.focal = FocalLength(width, height, camera.camera.fov.get(0, camera.localTime(timeMs), kDefaultFov));
     v.orthographic = camera.camera.orthographic;
+    Prepare(v);
     return v;
 }
 
@@ -69,14 +77,19 @@ struct Seen {
 Seen Look(const View& v, const Placement& p) {
     Seen s;
     SkV4 point{p.location.x() - v.eye.x(), p.location.y() - v.eye.y(), p.z - v.eyeZ, 0};
-    if (v.tilt != SkM44()) {
-        const SkVector rotated = SkMatrix::RotateDeg(-v.rotation).mapVector({point.x, point.y});
+    if (v.tilted) {
+        const SkVector rotated{point.x * v.cosR - point.y * v.sinR, point.x * v.sinR + point.y * v.cosR};
         point = v.tilt.map(rotated.x(), rotated.y(), point.z, 0);
     }
     s.depth = point.z;
     s.visible = s.depth >= kNearest;
     const float k = v.focal / (v.orthographic ? std::max(-v.eyeZ, kNearest) : std::max(s.depth, kNearest));
-    s.location = v.middle + (v.tilt == SkM44() ? SkMatrix::RotateDeg(-v.rotation).mapVector(SkVector{point.x, point.y} * k) : SkVector{point.x * k, point.y * k});
+    if (v.tilted) {
+        s.location = v.middle + SkVector{point.x * k, point.y * k};
+    } else {
+        const float x = point.x * k, y = point.y * k;
+        s.location = v.middle + SkVector{x * v.cosR - y * v.sinR, x * v.sinR + y * v.cosR};
+    }
     s.scale = {p.scale.fX * k, p.scale.fY * k};
     s.rotation = p.rotation - v.rotation;
     return s;
@@ -88,11 +101,18 @@ SkM44 Lens(const View& v) {
                           : SkM44(f, 0, mx, 0, 0, f, my, 0, 0, 0, 1, 0, 0, 0, 1, 0);
 }
 
+void Prepare(View& v) {
+    v.tilted = v.tilt != SkM44();
+    const float angle = -v.rotation * 3.14159265f / 180;
+    v.cosR = std::cos(angle);
+    v.sinR = std::sin(angle);
+    v.lensEye = Lens(v) * v.tilt * SkM44::Rotate({0, 0, 1}, angle) * SkM44::Translate(-v.eye.fX, -v.eye.fY, -v.eyeZ);
+}
+
 SkM44 Space(const View& v, const Placement& p) {
     const float r = 3.14159265f / 180;
     const SkM44 world = SkM44::Translate(p.location.fX, p.location.fY, p.z) * SkM44::Rotate({0, 0, 1}, p.rotation * r) * p.tilt;
-    const SkM44 eye = v.tilt * SkM44::Rotate({0, 0, 1}, -v.rotation * r) * SkM44::Translate(-v.eye.fX, -v.eye.fY, -v.eyeZ);
-    return Lens(v) * eye * world;
+    return v.lensEye * world;
 }
 
 bool Solid(const Layer& l, const Placement& p) { return p.tilt != SkM44() || l.kind == "model"; }
@@ -173,7 +193,7 @@ SkMatrix PlaneMatrix(const std::vector<Layer>& layers, const Layer& layer, int w
     const Layer* camera = gCameraView ? ActiveCamera(layers, timeMs) : nullptr;
     const View v = camera ? LayerView(layers, *camera, width, height, timeMs, depthOrder) : DefaultView(width, height);
     const Placement p = EffectivePlacement(layers, layer, timeMs);
-    if (v.tilt != SkM44()) {
+    if (v.tilted) {
         Placement plane{};
         plane.z = p.z;
         const SkM44 m = Space(v, plane);
@@ -197,6 +217,10 @@ void SetCameraView(bool on) { gCameraView = on; }
 bool CameraViewOn() { return gCameraView; }
 
 LightSet SceneLights(const std::vector<Layer>& layers, double timeMs) {
+    static thread_local const std::vector<Layer>* cachedLayers = nullptr;
+    static thread_local double cachedTime = 0;
+    static thread_local LightSet cached;
+    if (cachedLayers == &layers && cachedTime == timeMs) return cached;
     LightSet result;
     for (const Layer& layer : layers) {
         if (layer.kind != "light" || !layer.activeAt(timeMs)) continue;
@@ -213,6 +237,9 @@ LightSet SceneLights(const std::vector<Layer>& layers, double timeMs) {
         light.intensity = std::clamp(layer.value("intensity", 0, t, 1), 0.0f, 4.0f);
         light.falloff = std::clamp(layer.value("falloff", 0, t, 0), 0.0f, 100.0f);
     }
+    cachedLayers = &layers;
+    cachedTime = timeMs;
+    cached = result;
     return result;
 }
 
@@ -279,7 +306,7 @@ bool SeenPlacement(const Layer& l, double timeMs, Placement* out, bool flat) {
             p.turn = v.tilt * SkM44::Rotate({0, 0, 1}, (p.rotation - v.rotation) * 3.14159265f / 180) * p.tilt;
         } else {
             const Seen seen = Look(v, p);
-            if (v.tilt != SkM44() && Spatial(l, p, timeMs)) p.turn = v.tilt;
+            if (v.tilted && Spatial(l, p, timeMs)) p.turn = v.tilt;
             p.location = seen.location;
             p.scale = seen.scale;
             p.rotation = seen.rotation;
@@ -300,7 +327,7 @@ void SeenPieces(const Layer& l, double timeMs, SkPoint center, const SkM44& orie
     const float k = v.focal / (v.orthographic ? std::max(-v.eyeZ, kNearest) : std::max(anchor.z, kNearest));
     view->unit = 1 / k;
     view->turn = turn.transpose();
-    view->tilted = v.tilt != SkM44();
+    view->tilted = v.tilted;
     if (!view->tilted) return;
     const SkPoint seen = Look(v, p).location;
     const SkV4 shift = orientation.map((center.fX - seen.fX) / k, (center.fY - seen.fY) / k, 0, 0);
@@ -472,7 +499,7 @@ bool SeeLayers(const std::vector<Layer>& layers, int width, int height, bool top
             const Seen s = Look(now, p);
             d = s.depth;
             drop = !s.visible;
-            copy.projected = Solid(l, p) || (camera && now.tilt != SkM44() && Spatial(l, p, timeMs));
+            copy.projected = Solid(l, p) || (camera && now.tilted && Spatial(l, p, timeMs));
             if (camera) {
                 SkPoint was = s.location;
                 if (smears) {
@@ -563,7 +590,7 @@ Layer Sighted(const std::vector<Layer>& layers, const Layer& l, int width, int h
     copy.parent = 0;
     copy.placed = true;
     copy.sight = {&layers, &l, camera, width, height, depthOrder};
-    copy.projected = Solid(l, p) || (camera && now.tilt != SkM44() && Spatial(l, p, timeMs));
+    copy.projected = Solid(l, p) || (camera && now.tilted && Spatial(l, p, timeMs));
     return copy;
 }
 

@@ -336,9 +336,18 @@ class Importer(
             val swaps = fontsOf(scene.node).filterNot(hasFont).mapNotNull { font -> googleFont(font)?.let { font to it } }.toMap()
             if (swaps.isNotEmpty()) scene = Scene(scene.node.mapFonts(swaps))
             if (scene.title.isBlank()) scene = scene.withTitle(AppText.get(R.string.library_imported_project))
-            val missing = scene.node.mediaUris().filterNot { access.allows(it) && exists(it) }
-            for (uri in missing) scene = scene.withMedia(MediaDeclaration(XmlNode("media", mapOf("uri" to uri))))
-            scene = Scene(scene.node.copy(children = scene.node.children.map { if (it.name == "media" && it["uri"] in missing) it.with("missing", "true") else it }))
+            val missing = scene.node.mediaUris().filterNot { access.allows(it) && exists(it) }.distinct()
+            if (missing.isNotEmpty()) {
+                val declared = scene.node.children.asSequence().filter { it.name == "media" }.mapNotNull { it["uri"] }.toSet()
+                val missingSet = missing.toHashSet()
+                val fresh = missing.filterNot { it in declared }.map { MediaDeclaration(XmlNode("media", mapOf("uri" to it))).node }
+                val children = if (fresh.isEmpty()) scene.node.children else {
+                    val index = scene.node.children.indexOfFirst { it.name == "bookmark" || it.name in Scene.LAYER_TAGS }
+                        .let { if (it < 0) scene.node.children.size else it }
+                    scene.node.children.toMutableList().also { it.addAll(index, fresh) }
+                }
+                scene = Scene(scene.node.copy(children = children.map { if (it.name == "media" && it["uri"] in missingSet) it.with("missing", "true") else it }))
+            }
             val result = ImportReport(id, scene.title, scene.node["type"] == "element", sections + report(scene, missing, migrated))
             store.save(id, scene)
             return result

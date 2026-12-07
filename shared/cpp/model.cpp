@@ -414,18 +414,26 @@ void DrawModel(SkCanvas* canvas, const Layer& l, double timeMs, float alpha, con
     const Shape shape = Posed(m, l, t, timeMs);
     const float* vertexAt = shape.positions(m);
     const float* normalAt = shape.normals(m);
-    std::vector<uint32_t> tints;
+    static thread_local std::vector<uint32_t> tints;
+    static thread_local std::vector<SkV4> clip;
+    static thread_local std::vector<SkPoint> screenPos;
+    static thread_local std::vector<Face> faces;
+    tints.clear();
     if (!l.tints.empty() && !m.parts.empty()) {
         const int most = *std::max_element(m.parts.begin(), m.parts.end());
         if (most >= 0) tints.assign((size_t)most + 1, 0xffffffff);
         for (const auto& [index, tint] : l.tints) if (index >= 0 && (size_t)index < tints.size()) tints[(size_t)index] = tint;
     }
     const int count = (int)(m.positions.size() / 3);
-    std::vector<SkV4> clip(count);
+    clip.clear();
+    clip.resize(count);
     for (int v = 0; v < count; v++) clip[v] = full.map(vertexAt[v * 3], vertexAt[v * 3 + 1], vertexAt[v * 3 + 2], 1);
-    auto screen = [&](int v) { return SkPoint{clip[v].x / clip[v].w, clip[v].y / clip[v].w}; };
+    screenPos.clear();
+    screenPos.resize(count);
+    for (int v = 0; v < count; v++) screenPos[v] = {clip[v].x / clip[v].w, clip[v].y / clip[v].w};
+    auto screen = [&](int v) { return screenPos[v]; };
 
-    std::vector<Face> faces;
+    faces.clear();
     faces.reserve(m.triangles.size() / 3);
     for (int k = 0; k + 2 < (int)m.triangles.size(); k += 3) {
         const int a = m.triangles[k], b = m.triangles[k + 1], c = m.triangles[k + 2];

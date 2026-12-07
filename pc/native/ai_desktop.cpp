@@ -13,6 +13,7 @@
 #include <mutex>
 #include <new>
 #include <string>
+#include <thread>
 #ifndef AM_DESKTOP
 #include <pthread.h>
 #endif
@@ -315,7 +316,7 @@ Java_app_absentmotion_ai_AiNative_nativeOpen(JNIEnv *env, jobject, jstring param
     int index = useGpu ? gpu() : -1;
 #endif
     ncnn::Option &opt = m->net.opt;
-    opt.num_threads = std::clamp(ncnn::get_big_cpu_count(), 1, 8);
+    opt.num_threads = std::max(1, ncnn::get_cpu_count() - 1);
     opt.use_fp16_arithmetic = false;
     opt.use_local_pool_allocator = false;
 #if NCNN_VULKAN
@@ -432,22 +433,26 @@ Java_app_absentmotion_ai_AiNative_nativeUpscale(JNIEnv *env, jobject, jlong hand
             Pixels pixels(env, output);
             if (!pixels.data) return -2;
             const float area = 1.f / static_cast<float>(factor * factor);
+            const ncnn::Mat plane0 = result.channel(0);
+            const ncnn::Mat plane1 = result.channel(1);
+            const ncnn::Mat plane2 = result.channel(2);
             for (int y = 0; y < th * outScale; y++) {
                 uint32_t *row = pixels.data + static_cast<size_t>(ty * outScale + y) * outWidth + tx * outScale;
                 int sy = (overlap + 0) * netScale + y * factor;
                 for (int x = 0; x < tw * outScale; x++) {
                     int sx = overlap * netScale + x * factor;
-                    float rgb[3];
-                    for (int c = 0; c < 3; c++) {
-                        const ncnn::Mat plane = result.channel(c);
-                        float sum = 0;
-                        for (int dy = 0; dy < factor; dy++) {
-                            const float *line = plane.row(sy + dy) + sx;
-                            for (int dx = 0; dx < factor; dx++) sum += line[dx];
+                    float sum0 = 0, sum1 = 0, sum2 = 0;
+                    for (int dy = 0; dy < factor; dy++) {
+                        const float *line0 = plane0.row(sy + dy) + sx;
+                        const float *line1 = plane1.row(sy + dy) + sx;
+                        const float *line2 = plane2.row(sy + dy) + sx;
+                        for (int dx = 0; dx < factor; dx++) {
+                            sum0 += line0[dx];
+                            sum1 += line1[dx];
+                            sum2 += line2[dx];
                         }
-                        rgb[c] = sum * area;
                     }
-                    row[x] = 0xFF000000u | (byte(rgb[0]) << 16) | (byte(rgb[1]) << 8) | byte(rgb[2]);
+                    row[x] = 0xFF000000u | (byte(sum0 * area) << 16) | (byte(sum1 * area) << 8) | byte(sum2 * area);
                 }
             }
         }
@@ -468,6 +473,9 @@ Java_app_absentmotion_ai_AiNative_nativeInterpolate(JNIEnv *env, jobject, jlong 
     int pw = (nw + padding - 1) / padding * padding;
     int ph = (nh + padding - 1) / padding * padding;
     ncnn::Mat flow, mask;
+    std::vector<uint32_t> a(static_cast<size_t>(count)), b(static_cast<size_t>(count)), out(static_cast<size_t>(count));
+    env->GetIntArrayRegion(first, 0, count, reinterpret_cast<jint *>(a.data()));
+    env->GetIntArrayRegion(second, 0, count, reinterpret_cast<jint *>(b.data()));
     {
         ncnn::Mat in0(pw, ph, 3), in1(pw, ph, 3), step(pw, ph, 1);
         if (in0.empty() || in1.empty() || step.empty()) return -2;
@@ -475,9 +483,7 @@ Java_app_absentmotion_ai_AiNative_nativeInterpolate(JNIEnv *env, jobject, jlong 
         in1.fill(0.f);
         step.fill(t);
         for (int i = 0; i < 2; i++) {
-            Pixels pixels(env, i == 0 ? first : second);
-            if (!pixels.data) return -2;
-            boxDown(i == 0 ? in0 : in1, pixels.data, width, height, nw, nh);
+            boxDown(i == 0 ? in0 : in1, i == 0 ? a.data() : b.data(), width, height, nw, nh);
         }
         if (m->cancel) return 1;
         ncnn::Extractor ex = m->extractor();
@@ -492,9 +498,6 @@ Java_app_absentmotion_ai_AiNative_nativeInterpolate(JNIEnv *env, jobject, jlong 
 #endif
     if (flow.w != pw || flow.h != ph || flow.c < 4 || mask.w != pw || mask.h != ph || mask.c < 1) return -3;
     if (m->cancel) return 1;
-    std::vector<uint32_t> a(static_cast<size_t>(count)), b(static_cast<size_t>(count)), out(static_cast<size_t>(count));
-    env->GetIntArrayRegion(first, 0, count, reinterpret_cast<jint *>(a.data()));
-    env->GetIntArrayRegion(second, 0, count, reinterpret_cast<jint *>(b.data()));
     const float fx = static_cast<float>(nw) / width, fy = static_cast<float>(nh) / height;
     const float sx = static_cast<float>(width) / nw, sy = static_cast<float>(height) / nh;
     const ncnn::Mat f0 = flow.channel(0), f1 = flow.channel(1), f2 = flow.channel(2), f3 = flow.channel(3), weight = mask.channel(0);
@@ -523,7 +526,10 @@ Java_app_absentmotion_ai_AiNative_nativeInterpolate(JNIEnv *env, jobject, jlong 
     std::vector<Band> bands;
     for (int k = 0; k < split; k++) bands.push_back({&rows, height * k / split, height * (k + 1) / split});
 #ifdef AM_DESKTOP
-    rows(0, height);
+    std::vector<std::thread> workers;
+    for (int k = 1; k < split; k++) workers.emplace_back([&rows, &bands, k] { rows(bands[k].from, bands[k].to); });
+    rows(bands[0].from, bands[0].to);
+    for (std::thread &worker : workers) worker.join();
 #else
     std::vector<pthread_t> workers;
     for (int k = 1; k < split; k++) {

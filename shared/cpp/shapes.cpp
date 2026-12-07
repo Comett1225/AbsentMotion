@@ -4,6 +4,7 @@
 #include <deque>
 #include <initializer_list>
 #include <mutex>
+#include <string_view>
 #include <unordered_map>
 #include <vector>
 
@@ -33,7 +34,11 @@ struct Params {
         return std::isfinite(v) ? v : fallback;
     }
     SkPoint point(const char* name, float x, float y) const {
-        return {this->num(name, x, 0), this->num(name, y, 1)};
+        if (const Property* property = layer.prop(name)) {
+            const float px = property->anim.get(0, t, x), py = property->anim.get(1, t, y);
+            return {std::isfinite(px) ? px : x, std::isfinite(py) ? py : y};
+        }
+        return {x, y};
     }
     int count(const char* name, float fallback) const {
         return (int)std::clamp(roundf(this->num(name, fallback)), 3.0f, 360.0f);
@@ -58,12 +63,17 @@ void ArcTo(SkPathBuilder& b, SkPoint centre, float rx, float ry, float from, flo
     const int n = std::max(1, (int)ceilf(fabsf(sweep) / 90));
     const float step = sweep / n;
     const float k = 4.0f / 3 * tanf(step * kPi / 720);
+    const float stepSin = sinf(step * kPi / 180), stepCos = cosf(step * kPi / 180);
+    float sin0 = sinf(from * kPi / 180), cos0 = cosf(from * kPi / 180);
     for (int i = 0; i < n; i++) {
-        const float d0 = from + step * i, d1 = d0 + step;
-        const float a0 = d0 * kPi / 180, a1 = d1 * kPi / 180;
-        const SkPoint p0 = OnEllipse(centre, rx, ry, d0), p3 = OnEllipse(centre, rx, ry, d1);
-        b.cubicTo(p0.fX - k * rx * sinf(a0), p0.fY - k * ry * cosf(a0),
-                  p3.fX + k * rx * sinf(a1), p3.fY + k * ry * cosf(a1), p3.fX, p3.fY);
+        const float sin1 = sin0 * stepCos + cos0 * stepSin;
+        const float cos1 = cos0 * stepCos - sin0 * stepSin;
+        const SkPoint p0 = {centre.fX + rx * cos0, centre.fY - ry * sin0};
+        const SkPoint p3 = {centre.fX + rx * cos1, centre.fY - ry * sin1};
+        b.cubicTo(p0.fX - k * rx * sin0, p0.fY - k * ry * cos0,
+                  p3.fX + k * rx * sin1, p3.fY + k * ry * cos1, p3.fX, p3.fY);
+        sin0 = sin1;
+        cos0 = cos1;
     }
 }
 
@@ -238,8 +248,8 @@ struct Bend {
         }
         return sum;
     }
-    float at(float distance, bool fromEnd) const {
-        const float total = this->length();
+    float at(float distance, bool fromEnd) const { return at(distance, fromEnd, length()); }
+    float at(float distance, bool fromEnd, float total) const {
         if (!(total > 0)) return fromEnd ? 1 : 0;
         const float want = std::clamp(fromEnd ? total - distance : distance, 0.0f, total);
         if (line) return want / total;
@@ -267,11 +277,20 @@ struct Bend {
 };
 
 void RoundContour(std::vector<Bend> bends, bool closed, float radius, SkPathBuilder* out) {
-    bends.erase(std::remove_if(bends.begin(), bends.end(), [](const Bend& b) { return b.length() < 1e-4f; }), bends.end());
+    std::vector<Bend> keptBends;
+    std::vector<float> lengths;
+    keptBends.reserve(bends.size());
+    lengths.reserve(bends.size());
+    for (Bend& bend : bends) {
+        const float length = bend.length();
+        if (length < 1e-4f) continue;
+        lengths.push_back(length);
+        keptBends.push_back(std::move(bend));
+    }
+    bends = std::move(keptBends);
     const int n = (int)bends.size();
     if (n == 0) return;
-    std::vector<float> lengths(n), cut(n, 0), from(n, 0), to(n, 1);
-    for (int i = 0; i < n; i++) lengths[i] = bends[i].length();
+    std::vector<float> cut(n, 0), from(n, 0), to(n, 1);
     for (int i = closed ? 0 : 1; i < n; i++) {
         const int before = (i + n - 1) % n;
         if (before == i || bends[before].direction(1).dot(bends[i].direction(0)) > kSmooth) continue;
@@ -280,8 +299,8 @@ void RoundContour(std::vector<Bend> bends, bool closed, float radius, SkPathBuil
     std::vector<Bend> kept(n);
     for (int i = 0; i < n; i++) {
         const float end = closed || i + 1 < n ? cut[(i + 1) % n] : 0;
-        if (cut[i] > 0) from[i] = bends[i].at(cut[i], false);
-        if (end > 0) to[i] = bends[i].at(end, true);
+        if (cut[i] > 0) from[i] = bends[i].at(cut[i], false, lengths[i]);
+        if (end > 0) to[i] = bends[i].at(end, true, lengths[i]);
         kept[i] = bends[i].part(from[i], std::max(to[i], from[i]));
     }
     auto corner = [&](int i) {
@@ -813,10 +832,13 @@ const Outline kOutlines[] = {
 };
 
 const Outline* FindOutline(const std::string& id) {
-    for (const Outline& o : kOutlines) {
-        if (id == o.id) return &o;
-    }
-    return nullptr;
+    static const std::unordered_map<std::string_view, const Outline*> index = [] {
+        std::unordered_map<std::string_view, const Outline*> made;
+        for (const Outline& outline : kOutlines) made.emplace(outline.id, &outline);
+        return made;
+    }();
+    const auto found = index.find(std::string_view(id));
+    return found == index.end() ? nullptr : found->second;
 }
 
 SkPath MakeOutline(const Outline& o, const Params& p) {
@@ -876,16 +898,30 @@ SkRect CroppedBox(const Layer& l, float t, size_t before) {
 }
 
 SkPath Cropped(const Layer& l, float t, const SkPath& path, size_t before) {
-    SkPath out = path;
+    struct Cut {
+        float left, top, right, bottom, radius;
+    };
+    std::vector<Cut> cuts;
     for (size_t k = 0; k < std::min(before, l.effects.size()); k++) {
         const LayerEffect& e = l.effects[k];
         if (e.hidden || e.id != "absent.crop") continue;
-        const float radius = std::clamp(e.value("radius", t, 0), 0.0f, 1.0f);
-        if (e.value("left", t, 0) <= 0 && e.value("top", t, 0) <= 0 && e.value("right", t, 0) <= 0 && e.value("bottom", t, 0) <= 0 && radius <= 0) continue;
-        const SkRect box = CroppedBox(l, t, k + 1);
-        const float r = radius * std::min(box.width(), box.height()) / 2;
-        SkPath cut;
-        if (Op(out, SkPath::RRect(SkRRect::MakeRectXY(box, r, r)), kIntersect_SkPathOp, &cut)) out = cut;
+        const Cut cut{e.value("left", t, 0), e.value("top", t, 0), e.value("right", t, 0), e.value("bottom", t, 0),
+                      std::clamp(e.value("radius", t, 0), 0.0f, 1.0f)};
+        if (cut.left <= 0 && cut.top <= 0 && cut.right <= 0 && cut.bottom <= 0 && cut.radius <= 0) continue;
+        cuts.push_back(cut);
+    }
+    if (cuts.empty()) return path;
+    SkPath out = path;
+    SkRect box = ShapePath(l, t).getBounds();
+    for (const Cut& cut : cuts) {
+        const float left = std::clamp(cut.left, 0.0f, 0.999f), top = std::clamp(cut.top, 0.0f, 0.999f);
+        const float right = std::max(1 - std::clamp(cut.right, 0.0f, 1.0f), left + 0.001f);
+        const float bottom = std::max(1 - std::clamp(cut.bottom, 0.0f, 1.0f), top + 0.001f);
+        box = SkRect::MakeLTRB(box.left() + left * box.width(), box.top() + top * box.height(),
+                               box.left() + right * box.width(), box.top() + bottom * box.height());
+        const float r = cut.radius * std::min(box.width(), box.height()) / 2;
+        SkPath clipped;
+        if (Op(out, SkPath::RRect(SkRRect::MakeRectXY(box, r, r)), kIntersect_SkPathOp, &clipped)) out = clipped;
     }
     return out;
 }

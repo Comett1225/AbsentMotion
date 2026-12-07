@@ -105,24 +105,67 @@ private fun sceneDigest(write: (OutputStream) -> Unit): ByteArray {
 private val StampPrefix = " modifiedTime=\"".toByteArray()
 
 private fun File.sceneDigest(): ByteArray = sceneDigest { out ->
-    inputStream().buffered().use { source ->
-        var matched = 0
-        while (true) {
-            val byte = source.read()
-            if (byte == -1) {
-                out.write(StampPrefix, 0, matched)
-                break
+    inputStream().buffered(1 shl 16).use { source ->
+        val input = ByteArray(1 shl 16)
+        val output = ByteArray(1 shl 16)
+        var used = 0
+        fun flush() {
+            if (used > 0) {
+                out.write(output, 0, used)
+                used = 0
             }
-            if (byte == StampPrefix[matched].toInt()) {
-                if (++matched != StampPrefix.size) continue
-                var next = source.read()
-                while (next != -1 && next != '"'.code) next = source.read()
-                source.copyTo(out)
-                break
-            }
-            out.write(StampPrefix, 0, matched)
-            matched = if (byte == StampPrefix[0].toInt()) 1 else 0
-            if (matched == 0) out.write(byte)
         }
+        fun emit(byte: Byte) {
+            if (used == output.size) flush()
+            output[used++] = byte
+        }
+        val pending = ByteArray(StampPrefix.size)
+        var pendingLength = 0
+        var skipping = false
+        var removed = false
+        while (true) {
+            val read = source.read(input)
+            if (read < 0) break
+            var i = 0
+            while (i < read) {
+                val byte = input[i]
+                if (skipping) {
+                    if (byte.toInt() == '"'.code) {
+                        skipping = false
+                        removed = true
+                    }
+                    i++
+                    continue
+                }
+                if (removed) {
+                    emit(byte)
+                    i++
+                    continue
+                }
+                if (pendingLength > 0) {
+                    if (byte == StampPrefix[pendingLength]) {
+                        pending[pendingLength++] = byte
+                        i++
+                        if (pendingLength == pending.size) {
+                            pendingLength = 0
+                            skipping = true
+                        }
+                        continue
+                    }
+                    for (j in 0 until pendingLength) emit(pending[j])
+                    pendingLength = 0
+                }
+                if (byte == StampPrefix[0]) {
+                    pending[0] = byte
+                    pendingLength = 1
+                    i++
+                } else {
+                    emit(byte)
+                    i++
+                }
+            }
+        }
+        for (j in 0 until pendingLength) emit(pending[j])
+        flush()
     }
 }

@@ -38,6 +38,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -784,7 +785,7 @@ private fun ProjectCard(
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
             Spacer(Modifier.height(8.dp))
-            if (info.damaged) Text(stringResource(R.string.damaged_restore_a_version), color = Am.Accent, fontSize = 13.sp, lineHeight = 18.sp, maxLines = 2)
+            if (info.damaged) Text(stringResource(R.string.damaged_restore_a_version), color = Am.HomeInk, fontSize = 13.sp, lineHeight = 18.sp, maxLines = 2)
             else facts(info).forEachIndexed { i, row ->
                 if (i > 0) Spacer(Modifier.height(4.dp))
                 Row { row.forEach { (icon, text) -> Fact(icon, text) } }
@@ -1043,17 +1044,17 @@ private fun BottomBar(onNew: () -> Unit, page: Int, onPage: (Int) -> Unit, modif
         ) {
             val active = preview ?: page
             Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
-                BarItem(stringResource(R.string.home_tab_projects), if (active == 0) HomeIcons.ProjectsTab else HomeIcons.ProjectsTabOff, held && active == 0) { onPage(0) }
+                BarItem(stringResource(R.string.home_tab_projects), if (active == 0) HomeIcons.ProjectsTab else HomeIcons.ProjectsTabOff, page == 0, held && active == 0) { onPage(0) }
             }
             Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
-                BarItem(stringResource(R.string.home_tab_community), if (active == 3) HomeIcons.CommunityTabOn else HomeIcons.CommunityTab, held && active == 3) { onPage(3) }
+                BarItem(stringResource(R.string.home_tab_community), if (active == 3) HomeIcons.CommunityTabOn else HomeIcons.CommunityTab, page == 3, held && active == 3) { onPage(3) }
             }
             Spacer(Modifier.width(56.dp))
             Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
-                BarItem(stringResource(R.string.home_tab_templates), if (active == 1) HomeIcons.TemplatesTabOn else HomeIcons.TemplatesTab, held && active == 1) { onPage(1) }
+                BarItem(stringResource(R.string.home_tab_templates), if (active == 1) HomeIcons.TemplatesTabOn else HomeIcons.TemplatesTab, page == 1, held && active == 1) { onPage(1) }
             }
             Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
-                if (tools) BarItem(stringResource(R.string.home_tab_tools), if (active == 2) HomeIcons.ToolsTabOn else HomeIcons.ToolsTab, held && active == 2) { onPage(2) }
+                if (tools) BarItem(stringResource(R.string.home_tab_tools), if (active == 2) HomeIcons.ToolsTabOn else HomeIcons.ToolsTab, page == 2, held && active == 2) { onPage(2) }
             }
         }
         val press = remember { MutableInteractionSource() }
@@ -1070,7 +1071,7 @@ private fun BottomBar(onNew: () -> Unit, page: Int, onPage: (Int) -> Unit, modif
 }
 
 @Composable
-private fun BarItem(label: String, icon: ImageVector, lit: Boolean, onClick: () -> Unit) {
+private fun BarItem(label: String, icon: ImageVector, selected: Boolean, lit: Boolean, onClick: () -> Unit) {
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     val glow by androidx.compose.animation.core.animateFloatAsState(if (pressed || lit) 1f else 0f, androidx.compose.animation.core.tween(140), label = "bar")
@@ -1082,7 +1083,7 @@ private fun BarItem(label: String, icon: ImageVector, lit: Boolean, onClick: () 
                 val h = 32.dp.toPx()
                 drawRoundRect(ink, Offset((size.width - w) / 2f, 12.dp.toPx() - h / 2f), Size(w, h), CornerRadius(h / 2f), alpha = 0.1f * glow)
             }
-        }.clickable(interactionSource = source, indication = null, onClick = onClick),
+        }.selectable(selected = selected, interactionSource = source, indication = null, role = androidx.compose.ui.semantics.Role.Tab, onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Icon(icon, null, Modifier.size(24.dp).graphicsLayer { val s = 1f - 0.1f * glow; scaleX = s; scaleY = s }, tint = Am.Navy)

@@ -88,7 +88,7 @@ private suspend fun presetPicture(context: Context, index: Int): MediaDeclaratio
 
 suspend fun presetCardPicture(context: Context, preset: SavedPreset, engine: EngineThread): ByteArray? = withContext(Dispatchers.IO) {
     val choice = preset.placeholder
-    val key = sha256String(preset.scene.node.toXml() + choice)
+    val key = sha256String("${preset.id}:$choice")
     val cached = File(context.cacheDir, "presets/$key.png")
     if (cached.isFile && cached.length() > 0) runCatching { cached.readBytes() }.getOrNull()?.let { return@withContext it }
     val picture = listOf(choice, PresetPlaceholder.Picture(preset.pictureIndex)).distinct().firstNotNullOfOrNull { c ->

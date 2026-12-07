@@ -5,10 +5,13 @@ import android.graphics.drawable.Drawable
 import app.absentmotion.R
 import app.absentmotion.i18n.currentLanguage
 import app.absentmotion.platform.Context
+import app.absentmotion.ui.editor.foldedSearchText
 import app.absentmotion.ui.editor.matchesSearch
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.InputStream
+import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 
 val EffectCategories: List<Pair<String, String>> = EffectCatalog.Categories.toList() + (if (app.absentmotion.platform.PlatformFeatures.ai) listOf("ai" to "AI") else emptyList()) + listOf("ae" to "After Effects")
 
@@ -32,7 +35,10 @@ data class EffectCatalog(
 
     private val tiles: List<EffectDefinition> by lazy { definitions + definitions.flatMap { it.shortcutTiles() } }
 
-    fun listed(category: String? = null): List<EffectDefinition> = tiles.filter {
+    private val listedAll: List<EffectDefinition> by lazy { listedIn(null) }
+    private val listedByCategory = ConcurrentHashMap<String, List<EffectDefinition>>()
+
+    private fun listedIn(category: String?): List<EffectDefinition> = tiles.filter {
         when {
             category == null -> true
             category == AddedEffectCategory -> it.isAdded
@@ -40,6 +46,9 @@ data class EffectCatalog(
             else -> it.category == category || category in it.alsoIn || (category == "new" && isNew(it))
         }
     }
+
+    fun listed(category: String? = null): List<EffectDefinition> =
+        if (category == null) listedAll else listedByCategory.computeIfAbsent(category) { listedIn(it) }
 
     internal fun isShownInCategory(effect: EffectDefinition) = effect.category != null && effect.id in shownAddedEffects
 
@@ -67,10 +76,21 @@ data class EffectCatalog(
     }
 
     fun search(query: String): List<EffectDefinition> {
+        val foldedQuery = foldedSearchText(query.trim())
         val (named, rest) = tiles.partition { e -> matchesSearch(query, e.name) || e.aliases.any { matchesSearch(query, it) } }
-        val ranks = named.associateWith { e -> (e.aliases + e.name).minOf { searchRank(query, it) } }
-        val byName = named.sortedWith(compareBy({ it.category == "ae" }, { ranks[it] ?: 3 }, { it.name.lowercase() }))
-        return byName + rest.filter { matchesSearch(query, it.name, it.description, *it.aliases.toTypedArray()) }.sortedBy { it.name.lowercase() }
+        val ranks = HashMap<EffectDefinition, Int>(named.size)
+        for (effect in named) {
+            var rank = searchRankFolded(foldedQuery, effect.name)
+            for (alias in effect.aliases) if (rank > 0) rank = minOf(rank, searchRankFolded(foldedQuery, alias))
+            ranks[effect] = rank
+        }
+        val byName = named.map { e -> Triple(e, ranks[e] ?: 3, e.name.lowercase(Locale.ROOT)) }
+            .sortedWith(compareBy({ it.first.category == "ae" }, { it.second }, { it.third }))
+            .map { it.first }
+        return byName + rest.filter { matchesSearch(query, it.name, it.description, *it.aliases.toTypedArray()) }
+            .map { it to it.name.lowercase(Locale.ROOT) }
+            .sortedWith(compareBy { it.second })
+            .map { it.first }
     }
 
     val categories: List<Pair<String, String>> by lazy {
@@ -185,16 +205,25 @@ private fun EffectDefinition.translated(json: JSONObject): EffectDefinition {
     )
 }
 
-internal fun searchRank(query: String, name: String): Int {
-    val q = query.trim().lowercase()
-    val n = name.trim().lowercase()
+internal fun searchRank(query: String, name: String): Int = searchRankFolded(foldedSearchText(query.trim()), name)
+
+private fun searchRankFolded(foldedQuery: String, name: String): Int {
+    if (foldedQuery.isEmpty()) return 3
+    val foldedName = foldedSearchText(name.trim())
     return when {
-        q.isEmpty() -> 3
-        n == q -> 0
-        n.startsWith(q) -> 1
-        n.split(' ', '-', '/', '(').any { it.startsWith(q) } -> 2
+        foldedName == foldedQuery -> 0
+        foldedName.startsWith(foldedQuery) -> 1
+        startsWord(foldedName, foldedQuery) -> 2
         else -> 3
     }
+}
+
+private fun startsWord(text: String, prefix: String): Boolean {
+    if (text.startsWith(prefix)) return true
+    for (index in 1 until text.length) {
+        if (text[index - 1] in " -/(" && text.startsWith(prefix, index)) return true
+    }
+    return false
 }
 
 internal fun newestLine(versions: List<String>, within: List<String> = versions): Set<String> {

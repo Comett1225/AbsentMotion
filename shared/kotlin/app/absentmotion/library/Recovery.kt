@@ -76,6 +76,8 @@ private fun appTemp(name: String): Boolean {
 }
 
 internal fun sweepStaleTemps(files: File, cache: File, now: Long = System.currentTimeMillis()): Int {
+    val stamp = File(cache, "storage-temp-sweep")
+    if (stamp.isFile && now - stamp.lastModified() in 0L..StaleTempMs) return 0
     var removed = 0
     fun old(f: File) = now - f.lastModified() > StaleTempMs
     File(files, "media").listFiles { f -> f.isDirectory }.orEmpty().forEach { dir ->
@@ -91,6 +93,7 @@ internal fun sweepStaleTemps(files: File, cache: File, now: Long = System.curren
     }
     File(files, "restore-staging").takeIf { it.exists() && old(it) }?.let { if (it.deleteRecursively()) removed++ }
     cache.listFiles { f -> f.isFile && (f.name.startsWith("ai-") || f.name.startsWith("probe-")) && old(f) }.orEmpty().forEach { if (it.delete()) removed++ }
+    runCatching { cache.mkdirs(); stamp.writeText(now.toString()) }
     return removed
 }
 

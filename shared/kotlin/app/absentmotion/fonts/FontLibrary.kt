@@ -37,6 +37,20 @@ class FontLibrary(context: Context) {
         private val WindowsDeviceName = Regex("(?i)^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?: *[.]|$)")
         private const val EMOJI = "NotoColorEmoji.ttf"
         private const val EMOJI_FLAGS = "NotoColorEmojiFlags.ttf"
+        private val BundledLock = Any()
+        private val HashLock = Any()
+        @Volatile private var BundledNames: Set<String>? = null
+        private val Hashes = ConcurrentHashMap<String, String>()
+        private const val Hex = "0123456789abcdef"
+        private fun hex(bytes: ByteArray): String {
+            val out = CharArray(bytes.size * 2)
+            for (i in bytes.indices) {
+                val v = bytes[i].toInt() and 255
+                out[i * 2] = Hex[v ushr 4]
+                out[i * 2 + 1] = Hex[v and 15]
+            }
+            return String(out)
+        }
     }
     private val context = context.applicationContext
     private val prefs = this.context.getSharedPreferences("fonts", Context.MODE_PRIVATE)
@@ -45,9 +59,11 @@ class FontLibrary(context: Context) {
     private val builtin = File(this.context.filesDir, "fonts/builtin").apply { mkdirs() }
     init { synchronized(ImportLock) { unicodeMapsOnce(imported, File(this.context.filesDir, "fonts/.unicode-maps")) } }
     private val bundledNames: Set<String> by lazy {
-        this.context.assets.list("fonts").orEmpty().flatMap { folder ->
-            this.context.assets.list("fonts/$folder").orEmpty().filter { it.endsWith(".ttf") }.map { "$folder/$it" }
-        }.toSet()
+        BundledNames ?: synchronized(BundledLock) {
+            BundledNames ?: this.context.assets.list("fonts").orEmpty().flatMap { folder ->
+                this.context.assets.list("fonts/$folder").orEmpty().filter { it.endsWith(".ttf") }.map { "$folder/$it" }
+            }.toSet().also { BundledNames = it }
+        }
     }
     private val downloadLocks = ConcurrentHashMap<String, Mutex>()
     private val fontRevision = MutableStateFlow(0L)
@@ -87,11 +103,26 @@ class FontLibrary(context: Context) {
         File(imported, File(font.family).name).delete()
         prefs.edit().putString("favourites", JSONArray(favourites - name).toString())
             .putString("recent", JSONArray(read("recent") - name).toString()).apply()
+        invalidate(name)
         fontRevision.update { it + 1 }
+    }
+    private fun invalidate(name: String) {
+        synchronized(faces) { faces.remove(name) }
+        faceRevisions.remove(name)
+        unloaded.remove(name)
+        faceInfo.clear()
+        unicodeCopies.clear()
+        localFiles.remove(name)
+        renderedFiles.remove(name)
     }
     fun importedFonts(): List<FontName> = imported.listFiles()?.filter { it.isFile && !Files.isSymbolicLink(it.toPath()) && it.extension.lowercase() in ImportableSfntExtensions }
         ?.sortedByDescending { it.lastModified() }?.map { FontName("imported", it.name) } ?: emptyList()
-    private fun hash(text: String) = MessageDigest.getInstance("SHA-256").digest(text.toByteArray()).joinToString("") { "%02x".format(it) }
+    private fun hash(text: String): String {
+        Hashes[text]?.let { return it }
+        val made = hex(MessageDigest.getInstance("SHA-256").digest(text.toByteArray()))
+        synchronized(HashLock) { if (Hashes.size > 512) Hashes.clear() }
+        return Hashes.putIfAbsent(text, made) ?: made
+    }
     private fun cachedFile(name: String): File = File(cache, hash(name) + ".ttf")
     private val systemFiles: Map<String, List<File>> by lazy {
         (listOf(File("/system/fonts"), File("/product/fonts")).flatMap { it.listFiles()?.toList().orEmpty() } +
@@ -154,7 +185,16 @@ class FontLibrary(context: Context) {
         }
         target.takeIf { it.isFile && it.length() > 0 }
     }
+    private val localFiles = ConcurrentHashMap<String, Pair<Long, File?>>()
     fun localFile(name: String): File? {
+        val revision = fontRevision.value
+        localFiles[name]?.takeIf { it.first == revision && (it.second == null || it.second!!.isFile) }?.let { return it.second }
+        val resolved = resolveLocalFile(name)
+        if (localFiles.size > 256) localFiles.clear()
+        localFiles[name] = revision to resolved
+        return resolved
+    }
+    private fun resolveLocalFile(name: String): File? {
         val font = FontName.parse(name)
         if (font.source == "imported") return File(imported, File(font.family).name).takeIf { it.isFile }
         bundledAsset(font)?.let { asset -> bundledFile(asset)?.let { return it } }
@@ -167,27 +207,45 @@ class FontLibrary(context: Context) {
             .firstOrNull { it.isFile }
     }
     private val unicodeCopies = ConcurrentHashMap<String, File>()
-    @Volatile internal var fileLookups = 0
+    private val renderedFiles = ConcurrentHashMap<String, Pair<Long, File?>>()
+    internal var fileLookups = 0
         private set
-    fun renderFile(name: String): File? = (localFile(name).also { fileLookups++ } ?: bundledAsset(FontName.parse(name), exact = false)?.let { bundledFile(it) })?.let { file ->
-        val key = "${file.path}:${file.length()}:${file.lastModified()}"
-        unicodeCopies[key]?.takeIf { it.isFile } ?: (unicodeCopy(file, File(context.cacheDir, "fonts/unicode/${hash(key)}.${file.extension}")) ?: file).also {
-            if (unicodeCopies.size > 64) unicodeCopies.clear()
-            unicodeCopies[key] = it
+    fun renderFile(name: String): File? {
+        val revision = fontRevision.value
+        renderedFiles[name]?.takeIf { it.first == revision && (it.second == null || it.second!!.isFile) }?.let { return it.second }
+        fileLookups++
+        val file = localFile(name) ?: bundledAsset(FontName.parse(name), exact = false)?.let { bundledFile(it) }
+        val result = file?.let { source ->
+            val key = "${source.path}:${source.length()}:${source.lastModified()}"
+            unicodeCopies[key]?.takeIf { it.isFile } ?: (unicodeCopy(source, File(context.cacheDir, "fonts/unicode/${hash(key)}.${source.extension}")) ?: source).also {
+                if (unicodeCopies.size > 64) unicodeCopies.clear()
+                unicodeCopies[key] = it
+            }
         }
+        if (renderedFiles.size > 256) renderedFiles.clear()
+        renderedFiles[name] = revision to result
+        return result
     }
     fun androidEmoji(): Boolean = context.getSharedPreferences("settings", Context.MODE_PRIVATE).getBoolean(ANDROID_EMOJI, false)
     fun emojiFile(flags: Boolean = false): File? =
         if (androidEmoji()) bundledFile(if (flags) EMOJI_FLAGS else EMOJI, "emoji") else null
-    private val faces = ConcurrentHashMap<String, Pair<String, Typeface>>()
+    private val faces = object : LinkedHashMap<String, Pair<String, Typeface>>(32, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Pair<String, Typeface>>) = size > 128
+    }
+    private val faceRevisions = ConcurrentHashMap<String, Long>()
     private val unloaded = ConcurrentHashMap.newKeySet<String>()
-    fun cachedTypeface(name: String): Typeface? = faces[name]?.second
+    fun cachedTypeface(name: String): Typeface? = synchronized(faces) { faces[name]?.second }
     fun typefaceFellBack(name: String): Boolean = name in unloaded
     fun typeface(name: String): Typeface {
+        val revision = fontRevision.value
+        synchronized(faces) { faces[name]?.takeIf { faceRevisions[name] == revision } }?.let { return it.second }
         val font = FontName.parse(name)
         val file = renderFile(name)
         val stamp = file?.let { it.path + ":" + it.lastModified() }.orEmpty()
-        faces[name]?.takeIf { it.first == stamp }?.let { return it.second }
+        synchronized(faces) { faces[name]?.takeIf { it.first == stamp } }?.let {
+            faceRevisions[name] = revision
+            return it.second
+        }
         val imported = font.source == "imported"
         val variable = weightAxis(font, file)
         val loaded = file?.takeUnless { it.path.startsWith("/system/") && systemFamily(name) != null }?.let { runCatching {
@@ -197,8 +255,11 @@ class FontLibrary(context: Context) {
         val face = loaded ?: Typeface.create(systemFamily(name) ?: font.family, Typeface.NORMAL)
         return (if (imported || variable) face else if (android.os.Build.VERSION.SDK_INT >= 28) Typeface.create(face, font.weight, font.italic)
             else Typeface.create(face, when { font.weight >= 600 && font.italic -> Typeface.BOLD_ITALIC; font.weight >= 600 -> Typeface.BOLD; font.italic -> Typeface.ITALIC; else -> Typeface.NORMAL })).also {
-            if (faces.size > 128) faces.clear()
-            faces[name] = stamp to it
+            synchronized(faces) {
+                faces[name] = stamp to it
+                faceRevisions[name] = revision
+                if (faceRevisions.size > 512) faceRevisions.clear()
+            }
         }
     }
     private val faceInfo = ConcurrentHashMap<String, Pair<List<FontAxis>, FontFace?>>()

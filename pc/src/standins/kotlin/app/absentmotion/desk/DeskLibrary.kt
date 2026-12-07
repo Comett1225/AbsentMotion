@@ -35,8 +35,7 @@ object DeskLibrary {
         project = id
         val waiting = read("recent:")
         if (waiting.isNotEmpty() && id.isNotEmpty()) {
-            write("recent:", emptyList())
-            write("recent:$id", (waiting + read("recent:$id").filter { it !in waiting }).take(RECENT_LIMIT))
+            prefs.edit().remove("recent:").putString("recent:$id", (waiting + read("recent:$id").filter { it !in waiting }).take(RECENT_LIMIT).joinToString("\n")).commit()
         }
         used = mediaUris.mapNotNull { runCatching { android.net.Uri.parse(it).toFile()?.absoluteFile }.getOrNull() }.filter { it.isFile }.toSet()
         revision.intValue++
@@ -49,7 +48,7 @@ object DeskLibrary {
     }
 
     @Synchronized fun forgetProjects(kept: Set<String>) {
-        val gone = prefs.all.keys.filter { key -> listOf("recent:", "folders:").any { key.startsWith(it) && key.length > it.length } && key.substringAfter(':') !in kept }
+        val gone = prefs.keys.filter { key -> listOf("recent:", "folders:").any { key.startsWith(it) && key.length > it.length } && key.substringAfter(':') !in kept }
         if (gone.isEmpty()) return
         val edit = prefs.edit()
         gone.forEach { edit.remove(it) }

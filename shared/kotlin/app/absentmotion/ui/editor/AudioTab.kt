@@ -108,7 +108,9 @@ internal fun AudioTab(state: EditorState, modifier: Modifier, library: AddLibrar
     val sorted by produceState(emptyList<DeviceAudio>(), library.audio, view.sort, view.descending) {
         value = withContext(Dispatchers.Default) { library.audio.sortedSounds(view) }
     }
-    val shown = remember(sorted, query) { sorted.filter { matchesSearch(query, it.title, it.artist, it.name, it.album) } }
+    val shown by produceState(sorted, sorted, query) {
+        value = withContext(Dispatchers.Default) { sorted.filter { matchesSearch(query, it.title, it.artist, it.name, it.album) } }
+    }
     val prefs = remember { context.getSharedPreferences("media", Context.MODE_PRIVATE) }
     fun granted() = context.checkSelfPermission(AudioPermission) == PackageManager.PERMISSION_GRANTED
     var allowed by remember { mutableStateOf(granted()) }

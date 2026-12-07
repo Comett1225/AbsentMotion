@@ -572,6 +572,8 @@ internal object CaptionModel {
         val target = file(context, highPrecision)
         check(target.parentFile!!.let { it.isDirectory || it.mkdirs() }) { AppText.get(R.string.ai_cannot_create_model_storage) }
         fetch(modelFile(highPrecision), target, { ensureActive() }, progress)
+        context.getSharedPreferences("ai_models", Context.MODE_PRIVATE).edit()
+            .putString(target.path, "${target.length()}:${target.lastModified()}").apply()
     }
 
     internal fun receive(input: InputStream, part: File, target: File, bytes: Long, sha256: String, active: () -> Unit, progress: (Float) -> Unit,
@@ -606,5 +608,5 @@ internal object CaptionModel {
         return hex(digest.digest())
     }
 
-    private fun hex(bytes: ByteArray) = bytes.joinToString("") { "%02x".format(it) }
+    private fun hex(bytes: ByteArray) = app.absentmotion.library.hexString(bytes)
 }

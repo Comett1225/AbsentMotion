@@ -258,6 +258,8 @@ internal fun MediaTab(state: EditorState, modifier: Modifier, library: AddLibrar
     BackHandler(searching) { focus.clearFocus(); searching = false }
     val query = debounced(search)
     val media = library.media
+    val albumNames = remember(media) { media.associateBy { it.albumId } }
+    val albumList = remember(media) { media.distinctBy { it.albumId }.map { it.albumId to it.album } }
     LaunchedEffect(media) { if (album != null && media.none { it.albumId == album }) album = null }
     val activity = androidx.activity.compose.LocalActivity.current
     val prefs = remember { context.getSharedPreferences("media", android.content.Context.MODE_PRIVATE) }
@@ -296,7 +298,11 @@ internal fun MediaTab(state: EditorState, modifier: Modifier, library: AddLibrar
     }
     val viewAll = stringResource(R.string.view_all)
     val allLabel = stringResource(R.string.mediatab_all)
-    val shown = remember(media, album, query) { media.filter { (album == null || it.albumId == album) && matchesSearch(query, it.name, it.album) } }
+    val shown by produceState(media, media, album, query) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            media.filter { (album == null || it.albumId == album) && matchesSearch(query, it.name, it.album) }
+        }
+    }
     Box(modifier.clipToBounds()) {
         val tall = LocalSideLibrary.current
         val cell = if (tall) Modifier.fillMaxWidth().height(96.dp) else Modifier.width(97.dp)
@@ -308,13 +314,13 @@ internal fun MediaTab(state: EditorState, modifier: Modifier, library: AddLibrar
                         MediaPicks.openVisual()
                     }, Alignment.Center) { MediaGridIcon(Modifier.size(24.dp)); HoldName(viewAll) }
                     Box(Modifier.fillMaxWidth().weight(1f).background(Am.Well).clickable { albumsOpen = true }, Alignment.Center) {
-                        Text(media.firstOrNull { it.albumId == album }?.album ?: allLabel, color = Am.OnDark, fontSize = 16.sp, maxLines = 1)
+                        Text(album?.let { albumNames[it]?.album } ?: allLabel, color = Am.OnDark, fontSize = 16.sp, maxLines = 1)
                         MediaAlbumArrow(Modifier.align(Alignment.TopEnd).padding(3.dp).size(6.dp))
                         val cell = remember { CellDrop() }
                         Presence(albumsOpen) {
                             Popup(cell, onDismissRequest = { albumsOpen = false }, properties = PopupProperties(focusable = true)) {
                                 Column(Modifier.presence(scaleFrom = 0.85f, origin = cell.origin).width(220.dp).heightIn(max = 300.dp).background(Am.Field).verticalScroll(rememberScrollState())) {
-                                    val albums = listOf(null to allLabel) + media.distinctBy { it.albumId }.map { it.albumId to it.album }
+                                    val albums = listOf(null to allLabel) + albumList
                                     albums.forEach { (id, name) ->
                                         Box(Modifier.fillMaxWidth().height(44.dp).clickable { album = id; albumsOpen = false }.padding(horizontal = 16.dp), Alignment.CenterStart) {
                                             Text(name, color = Am.OnDark, fontSize = 15.sp, maxLines = 1)

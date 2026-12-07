@@ -1990,6 +1990,17 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
         for (int k = 0; k < (int)layer.effects.size(); k++) {
             if (!layer.effects[k].hidden && pieces3d::IsEffect(layer.effects[k].id)) last = k;
         }
+        const auto& sourceLayers = layer.sight.layers ? *layer.sight.layers : EffectSiblings() ? *EffectSiblings() : scene.layers;
+        const Layer& original = layer.sight.layer ? *layer.sight.layer : layer;
+        const Placement world = EffectivePlacement(sourceLayers, original, timeMs);
+        const LightSet lights = SceneLights(sourceLayers, timeMs);
+        const SkM44 orientation = Orientation(layer, timeMs);
+        PieceView baseView;
+        baseView.origin = {world.location.x(), world.location.y(), world.z};
+        SeenPieces(layer, timeMs, at.center(), orientation, &baseView);
+        const SkPoint anchor = placed.mapPoint(world.pivot);
+        const SkV4 shift = orientation.map(at.centerX() - anchor.fX, at.centerY() - anchor.fY, 0, 0);
+        baseView.shift = {shift.x, shift.y, shift.z};
         for (int k = 0; k < (int)layer.effects.size(); k++) {
             const LayerEffect& e = layer.effects[k];
             if (e.hidden || !pieces3d::IsEffect(e.id)) continue;
@@ -2004,7 +2015,9 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
             }
             const int width = std::max(1, (int)std::ceil(at.width() / step)), height = std::max(1, (int)std::ceil(at.height() / step));
             sk_sp<SkImageFilter> before = chained(scene, layer, timeMs, at, bounds, local, placed, nullptr, nullptr, k, from);
-            std::vector<uint8_t> pixels;
+            static thread_local std::vector<uint8_t> pixels;
+            static thread_local sk_sp<SkSurface> surface;
+            pixels.clear();
             const auto capture = [&](SkCanvas* c) {
                 c->scale((float)width / at.width(), (float)height / at.height());
                 c->translate(-at.left(), -at.top());
@@ -2019,10 +2032,12 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
             bool ok = grab && grab(width, height, capture, &pixels);
             if (!grab) {
                 const SkImageInfo info = SkImageInfo::Make(width, height, kRGBA_8888_SkColorType, kPremul_SkAlphaType, SkColorSpace::MakeSRGB());
-                sk_sp<SkSurface> surface = SkSurfaces::Raster(info);
+                if (!surface || surface->width() != width || surface->height() != height) surface = SkSurfaces::Raster(info);
                 if (surface) {
-                    surface->getCanvas()->clear(SK_ColorTRANSPARENT);
-                    capture(surface->getCanvas());
+                    SkCanvas* raster = surface->getCanvas();
+                    raster->resetMatrix();
+                    raster->clear(SK_ColorTRANSPARENT);
+                    capture(raster);
                     pixels.resize((size_t)width * height * 4);
                     ok = surface->readPixels(info.makeAlphaType(kUnpremul_SkAlphaType), pixels.data(), (size_t)width * 4, 0, 0);
                 }
@@ -2037,17 +2052,7 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
             const bool handing = pass && k == last;
             SkPictureRecorder recorder;
             SkCanvas* out = handing ? canvas : recorder.beginRecording(bounds);
-            const auto& sourceLayers = layer.sight.layers ? *layer.sight.layers : EffectSiblings() ? *EffectSiblings() : scene.layers;
-            const Layer& original = layer.sight.layer ? *layer.sight.layer : layer;
-            const Placement world = EffectivePlacement(sourceLayers, original, timeMs);
-            const LightSet lights = SceneLights(sourceLayers, timeMs);
-            const SkM44 orientation = Orientation(layer, timeMs);
-            PieceView view;
-            view.origin = {world.location.x(), world.location.y(), world.z};
-            SeenPieces(layer, timeMs, at.center(), orientation, &view);
-            const SkPoint anchor = placed.mapPoint(world.pivot);
-            const SkV4 shift = orientation.map(at.centerX() - anchor.fX, at.centerY() - anchor.fY, 0, 0);
-            view.shift = {shift.x, shift.y, shift.z};
+            PieceView view = baseView;
             pieces3d::Draw(out, e.id, at, orientation, value, pixels, width, height, image.get(), lights, view, handing ? pass : nullptr);
             if (handing) return true;
             sk_sp<SkPicture> result = recorder.finishRecordingAsPicture();

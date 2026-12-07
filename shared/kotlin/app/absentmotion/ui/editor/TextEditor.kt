@@ -29,6 +29,8 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import app.absentmotion.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.TextStyle
@@ -244,6 +246,7 @@ private fun TextContent(state: EditorState, layer: Layer, ui: TextEditUi, modifi
         ui.restoreIme = true
         if (restore) ui.refocus(keyboard)
     }
+    val hint = stringResource(R.string.enter_your_text_here)
     Box(modifier.background(Am.TimelineBg).padding(4.dp).border(1.dp, Am.Accent.copy(alpha = .5f), RoundedCornerShape(2.dp)), contentAlignment = Alignment.CenterStart) {
         BasicTextField(value, { typed ->
             val next = typed.copy(text = typed.text.withPlainLineBreaks())
@@ -253,9 +256,10 @@ private fun TextContent(state: EditorState, layer: Layer, ui: TextEditUi, modifi
                 state.editSelected("text-content") { it.withContent(next.text) }
             }
         },
-            Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 2.dp).onFocusChanged { ui.fieldFocused = it.isFocused }.focusRequester(ui.focus),
+            Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 2.dp).onFocusChanged { ui.fieldFocused = it.isFocused }.focusRequester(ui.focus)
+                .semantics { if (value.text.isEmpty()) contentDescription = hint },
             textStyle = TextStyle(color = Am.OnDark, fontSize = 18.sp, textDirection = androidx.compose.ui.text.style.TextDirection.Content).withUiFont(), cursorBrush = SolidColor(Am.Accent),
-            decorationBox = { inner -> if (value.text.isEmpty()) Text(stringResource(R.string.enter_your_text_here), color = Am.OnDark.copy(alpha = .19f), fontSize = 18.sp); inner() })
+            decorationBox = { inner -> if (value.text.isEmpty()) Text(hint, color = Am.OnDarkDim, fontSize = 18.sp); inner() })
     }
 }
 

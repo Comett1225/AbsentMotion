@@ -16,10 +16,29 @@ fun Layer.withFont(value: String) = copy(node = node.with("font", value))
 fun Layer.withTextSize(value: Float) = copy(node = node.with("size", formatFloats(floatArrayOf(value))))
 fun Layer.withWrapWidth(value: Int) = copy(node = node.with("wrapWidth", "${value.coerceAtLeast(1)}"))
 fun Layer.withTextAlign(value: String) = copy(node = node.with("align", value))
-fun Layer.textSpacing(name: String, fallback: Float): Float = node.children
-    .firstOrNull { it.name == "effect" && it["id"] in app.absentmotion.engine.TextSpacingEffects && it["hidden"] != "true" }
-    ?.children?.firstOrNull { it.name == "property" && it["name"] == name }
-    ?.valueAt(t)?.finiteFloat() ?: fallback
+fun Layer.textSpacings(): Pair<Float, Float> {
+    var letters = 0f
+    var lines = 1f
+    val effect = node.children.firstOrNull { it.name == "effect" && it["id"] in app.absentmotion.engine.TextSpacingEffects && it["hidden"] != "true" } ?: return letters to lines
+    for (property in effect.children) {
+        if (property.name != "property") continue
+        when (property["name"]) {
+            "letterspacing" -> property.valueAt(t)?.finiteFloat()?.let { letters = it }
+            "linespacing" -> property.valueAt(t)?.finiteFloat()?.let { lines = it }
+        }
+    }
+    return letters to lines
+}
+
+fun Layer.textSpacing(name: String, fallback: Float): Float {
+    val (letters, lines) = textSpacings()
+    return when (name) {
+        "letterspacing" -> letters
+        "linespacing" -> lines
+        else -> node.children.firstOrNull { it.name == "effect" && it["id"] in app.absentmotion.engine.TextSpacingEffects && it["hidden"] != "true" }
+            ?.children?.firstOrNull { it.name == "property" && it["name"] == name }?.valueAt(t)?.finiteFloat() ?: fallback
+    }
+}
 
 val Layer.fontWeight: Float? get() = effects.lastOrNull { it["id"] == app.absentmotion.engine.FONT_WEIGHT_EFFECT && it["hidden"] != "true" }
     ?.let { e -> (e.children.firstOrNull { it.name == "property" && it["name"] == "weight" }?.valueAt(t)?.finiteFloat() ?: 400f).coerceIn(1f, 1000f) }

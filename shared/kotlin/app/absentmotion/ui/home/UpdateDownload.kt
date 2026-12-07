@@ -131,7 +131,7 @@ private fun drain(input: InputStream) {
     do { val count = input.read(buffer) } while (count >= 0)
 }
 
-internal fun hex(bytes: ByteArray) = bytes.joinToString("") { "%02x".format(it) }
+internal fun hex(bytes: ByteArray) = app.absentmotion.library.hexString(bytes)
 
 internal fun contentRangeStart(header: String?): Long? =
     header?.let { Regex("^bytes ([0-9]+)-([0-9]+)/([0-9]+|\\*)$").find(it.trim()) }?.groupValues?.get(1)?.toLongOrNull()

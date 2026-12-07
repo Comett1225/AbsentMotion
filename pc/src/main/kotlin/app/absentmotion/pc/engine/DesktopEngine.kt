@@ -7,7 +7,7 @@ import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
 import app.absentmotion.model.VideoTiming
 import app.absentmotion.model.videoTimeUs
-import app.absentmotion.model.textSpacing
+import app.absentmotion.model.textSpacings
 import org.json.JSONArray
 import org.json.JSONObject
 import java.awt.image.BufferedImage
@@ -80,10 +80,11 @@ class DesktopEngine(val assets: File, private val repo: File?, private val bundl
             (if (italic == ("italic" in name)) 0 else 4) + (if ((weight >= 600) == ("bold" in name)) 0 else 2)
         } ?: assets.resolve("fonts/Roboto/Roboto-Variable.ttf")
         val layer = Layer(node)
+        val (letters, lines) = layer.textSpacings()
         return node.copy(children = children).with("_fontPath", selected.absolutePath).with("_fontFamily", family)
             .with("_fontWeight", "$weight").with("_fontItalic", "$italic")
-            .with("_letterSpacing", "${layer.textSpacing("letterspacing", 0f)}")
-            .with("_lineSpacing", "${layer.textSpacing("linespacing", 1f)}")
+            .with("_letterSpacing", "$letters")
+            .with("_lineSpacing", "$lines")
             .with("_emoji", emojis.first).with("_emojiFlags", emojis.second)
     }
 

@@ -48,7 +48,10 @@ fun presetScene(scene: Scene, layer: Layer, title: String): Scene {
 suspend fun EditorState.savePreset(store: PresetStore): SavedPreset? {
     val layer = selected?.takeIf { canSavePreset(it) } ?: return null
     val scene = scene
-    return withContext(Dispatchers.IO) { store.load(store.save(presetScene(scene, layer, presetTitle(layer, store.list().map { it.title })))) }
+    return withContext(Dispatchers.IO) {
+        val preset = presetScene(scene, layer, presetTitle(layer, store.list().map { it.title }))
+        SavedPreset(store.save(preset), preset)
+    }
 }
 
 fun EditorState.applyPreset(preset: SavedPreset) {

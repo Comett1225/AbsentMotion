@@ -78,6 +78,7 @@ internal fun FontBrowser(library: FontLibrary, onSelect: (String) -> Unit, onClo
     var google by remember { mutableStateOf(emptyList<GoogleFamily>()) }
     var downloading by remember { mutableStateOf<String?>(null) }
     val searching = !search.isNullOrBlank()
+    val settledSearch = debounced(search.orEmpty(), 150)
     LaunchedEffect(searching) { if (searching && google.isEmpty()) google = (googleList ?: library::googleFonts)() }
     val device by produceState(emptyList<FontName>(), deviceList) { value = deviceList ?: withContext(Dispatchers.IO) { library.deviceFonts() } }
     LaunchedEffect(search != null) { if (search != null) { searchFocus.requestFocus(); keyboard?.show() } else keyboard?.hide() }
@@ -115,7 +116,7 @@ internal fun FontBrowser(library: FontLibrary, onSelect: (String) -> Unit, onClo
     BackHandler { when { drawer -> drawer = false; search != null -> closeSearch(); else -> onClose() } }
     val favourites = remember(revision) { library.favourites.toSet() }
     val imported = remember(revision) { library.importedFonts() }
-    val results = remember(revision, categories, sorting, language, search, source, google, device) {
+    val results = remember(revision, categories, sorting, language, settledSearch, source, google, device) {
         fun kept(all: List<FontEntry>) = all.filter { entry ->
             val matchesCategory = categories.isEmpty() || (entry.category in categories && (entry.category != 100 || entry.name.source == "imported")) || (110 in categories && entry.name.xml in favourites)
             matchesCategory && (language == 0 || language in entry.languages || entry.category == 100)
@@ -123,7 +124,7 @@ internal fun FontBrowser(library: FontLibrary, onSelect: (String) -> Unit, onClo
         val realCategories = categories.filter { it in 1..5 }
         GoogleFonts.arrange(kept(imported.map { FontEntry(it, 100, emptySet()) }), kept(FontCatalog.entries),
             kept(device.map { FontEntry(it, 100, emptySet()) }),
-            google.filter { realCategories.isEmpty() || it.category in realCategories }, search.orEmpty(), source)
+            google.filter { realCategories.isEmpty() || it.category in realCategories }, settledSearch, source)
     }
     val entries = results.local
     val familyChosen = { family: GoogleFamily ->

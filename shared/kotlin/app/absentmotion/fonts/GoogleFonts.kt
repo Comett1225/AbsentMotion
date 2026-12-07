@@ -6,6 +6,7 @@ import org.json.JSONObject
 import java.io.File
 
 data class GoogleFamily(val family: String, val category: Int, val weights: Set<Int>, val italics: Set<Int>) {
+    val searchKey: String = GoogleFonts.key(family)
     val regular: FontName get() = FontName("googlefonts", family, closest(weights, 400) ?: 400)
     fun nearest(weight: Int, italic: Boolean): FontName? {
         val slanted = if (italic) italics.isNotEmpty() else weights.isEmpty()
@@ -45,7 +46,7 @@ fun googleFontFor(fileName: String, families: List<GoogleFamily>): FontName? {
     }
     val key = GoogleFonts.key(words.joinToString(""))
     if (key.isEmpty()) return null
-    return families.firstOrNull { GoogleFonts.key(it.family) == key }?.let { it.nearest(weight, italic) ?: it.regular }
+    return families.firstOrNull { it.searchKey == key }?.let { it.nearest(weight, italic) ?: it.regular }
 }
 
 object GoogleFonts {
@@ -84,11 +85,11 @@ object GoogleFonts {
 
     fun arrange(imported: List<FontEntry>, app: List<FontEntry>, device: List<FontEntry>, google: List<GoogleFamily>, query: String, source: FontSource): FontResults {
         fun pick(entries: List<FontEntry>, wanted: FontSource) = if (source == FontSource.All || source == wanted) entries.filter { matchesSearch(query, it.name.label, it.name.family) } else emptyList()
-        val appKeys = app.map { key(it.name.family) }.toSet()
-        val deviceShown = device.filter { key(it.name.family) !in appKeys }
-        val deviceKeys = deviceShown.map { key(it.name.family) }.toSet()
+        val appKeys = app.map { it.name.searchKey }.toSet()
+        val deviceShown = device.filter { it.name.searchKey !in appKeys }
+        val deviceKeys = deviceShown.map { it.name.searchKey }.toSet()
         val remote = if (query.isBlank() || source != FontSource.All && source != FontSource.Google) emptyList()
-            else google.filter { key(it.family) !in appKeys && key(it.family) !in deviceKeys && matchesSearch(query, it.family) }
+            else google.filter { it.searchKey !in appKeys && it.searchKey !in deviceKeys && matchesSearch(query, it.family) }
         return FontResults(pick(imported, FontSource.Imported) + pick(deviceShown, FontSource.Device) + pick(app, FontSource.App), remote)
     }
 }

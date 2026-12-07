@@ -463,7 +463,7 @@ data class Palette(
             Card = Color(0xFFFFFFFF),
             SheetBg = Color(0xFFEAEAEC),
             Navy = Color(0xFF1E2239),
-            HomeAccent = Color(0xFF009965),
+            HomeAccent = Color(0xFF007A50),
             OnNavy = Color(0xFFFFFFFF),
             OnNavyAccent = Color(0xFF00FFA8),
             NavyHi = Color(0xFF333750),

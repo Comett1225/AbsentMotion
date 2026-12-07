@@ -20,9 +20,10 @@ private fun FontLibrary.prepareText(scene: XmlNode, fps: Int, timeMs: Int): XmlN
         val layer = raw.at(localTime.toInt(), localFps)
         val name = FontName.parse(layer.font)
         val (path, index) = files.getOrPut(layer.font) { (renderFile(layer.font) ?: android.content.AssetManager.root().resolve("fonts/Roboto/Roboto-Variable.ttf")).absolutePath to fontIndex(layer.font) }
+        val (letters, lines) = layer.textSpacings()
         node.with("_fontPath", path)
             .with("_fontFamily", name.family).with("_fontIndex", "$index")
-            .with("_letterSpacing", "${layer.textSpacing("letterspacing", 0f)}").with("_lineSpacing", "${layer.textSpacing("linespacing", 1f)}")
+            .with("_letterSpacing", "$letters").with("_lineSpacing", "$lines")
             .with("_fontWeight", "${layer.textWeight?.let { Math.round(it) } ?: name.weight}").with("_fontAxes", if (layer.textWeight != null) "true" else null).with("_fontVariation", layer.fontVariation).with("_fontItalic", "${name.italic}").with("_emoji", emoji).with("_emojiFlags", flags).with("_locale", locale)
     }
 }

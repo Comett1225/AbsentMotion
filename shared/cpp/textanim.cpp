@@ -407,7 +407,10 @@ Wiggle Shake(int style, int index, uint64_t seed, float seconds, float speed, fl
         const double clock = (double)seconds * std::max(speed, 0.0f);
         const int64_t step = (int64_t)std::floor(clock);
         const float f = style == 0 ? (float)(clock - (double)step) : 0, s = f * f * (3 - 2 * f);
-        const auto at = [&](uint64_t axis) { return random(step, axis) + (random(step + 1, axis) - random(step, axis)) * s; };
+        const auto at = [&](uint64_t axis) {
+            const float from = random(step, axis), to = random(step + 1, axis);
+            return from + (to - from) * s;
+        };
         w.x = amount * at(1);
         w.y = amount * at(2);
         w.angle = turn * at(3);

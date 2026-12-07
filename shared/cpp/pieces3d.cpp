@@ -125,6 +125,12 @@ float lighting(V normal, V light, float intensity, float shading) {
     return std::clamp(1 - shading + shading * (0.25f + intensity * std::max(0.0f, dot(unit(normal), light))), 0.0f, 1.5f);
 }
 
+SkColor litSurface(SkColor c, const LightSet& lights, const PieceView& view, V normal, V position, float alpha, float light, float intensity,
+                   float shading) {
+    if (lights.count) return shadeWithLights(c, 0, lights, view, normal, position, alpha);
+    return shade(c, lighting(normal, light, intensity, shading), alpha);
+}
+
 void scatter(Mesh& mesh, const SkRect& area, const SkM44& orientation, const Setting& v, const std::vector<unsigned char>& pixels, int w, int h, const LightSet& lights, const PieceView& view) {
     const int shape = std::clamp((int)std::round(v("shape", 0, 0)), 0, 3);
     const int depth = std::clamp((int)std::round(v("depth", 0, 1)), 1, 16);
@@ -151,46 +157,56 @@ void scatter(Mesh& mesh, const SkRect& area, const SkM44& orientation, const Set
     const float intensity = std::clamp(v("intensity", 0, 1), 0.0f, 2.0f), shading = std::clamp(v("shading", 0, 0.6f), 0.0f, 1.0f);
     const int faces[6][4] = {{0,3,2,1},{4,5,6,7},{0,4,7,3},{1,2,6,5},{0,1,5,4},{3,7,6,2}};
     const V corners[8] = {{-1,-1,-1},{1,-1,-1},{1,1,-1},{-1,1,-1},{-1,-1,1},{1,-1,1},{1,1,1},{-1,1,1}};
-    for (int z = 0; z < depth; z++) for (int y = 0; y < ny; y++) for (int x = 0; x < nx; x++) {
+    for (int y = 0; y < ny; y++) for (int x = 0; x < nx; x++) {
         const float sx = area.left() + (x + 0.5f) * area.width() / nx, sy = area.top() + (y + 0.5f) * area.height() / ny;
         const SkColor color = sample(pixels, w, h, sx, sy, area);
         if (!SkColorGetA(color)) continue;
-        const uint32_t index = (uint32_t)((z * ny + y) * nx + x);
-        V pos{sx - area.centerX(), sy - area.centerY(), (z - (depth - 1) * 0.5f) * dz};
-        const float across = axis == 0 ? pos.x / std::max(area.width(), 1.0f) : axis == 1 ? pos.y / std::max(area.height(), 1.0f) : (depth > 1 ? (float)z / (depth - 1) - 0.5f : 0);
-        const SkM44 tw = turn(axis == 0 ? twist * across : 0, axis == 1 ? twist * across : 0, axis == 2 ? twist * across : 0);
-        pos = map(tw, pos);
-        pos = pos + V{random(seed,index*6)-0.5f, random(seed,index*6+1)-0.5f, random(seed,index*6+2)-0.5f} * (scatter * 2);
-        const V center = map(grid, pos);
-        mesh.depthKey = mesh.key(center);
-        const SkM44 rot = grid * tw * turn((random(seed,index*6+3)-0.5f)*2*spin, (random(seed,index*6+4)-0.5f)*2*spin, (random(seed,index*6+5)-0.5f)*2*spin);
-        const auto vert = [&](V p, SkColor c) { return Vertex{center + map(rot, p * size), {}, c}; };
-        if (shape == 0) {
-            for (const auto& face : faces) {
-                const V a = map(rot, corners[face[0]]), b = map(rot, corners[face[1]]), c = map(rot, corners[face[2]]);
-                const V n = cross(b - a, c - a);
-                if (n.z >= 0) continue;
-                const SkColor lit = shadeWithLights(color, lighting(n, light, intensity, shading), lights, view, n, center);
-                mesh.quad(vert(corners[face[0]],lit), vert(corners[face[1]],lit), vert(corners[face[2]],lit), vert(corners[face[3]],lit));
-            }
-        } else if (shape == 2) {
-            const V normal = map(rot,{0,0,-1});
-            const SkColor lit = shadeWithLights(color, lighting(normal, light, intensity, shading), lights, view, normal, center);
-            mesh.quad(vert({-1,-1,0},lit), vert({1,-1,0},lit), vert({1,1,0},lit), vert({-1,1,0},lit));
-        } else {
-            constexpr int segments = 12;
-            const bool sphere = shape == 1;
-            const V normal = sphere ? V{0,0,-1} : map(rot,{0,0,-1});
-            const SkColor mid = shadeWithLights(color, sphere ? std::min(1.3f, lighting({0,0,-1}, light, intensity, shading) + intensity * shading * 0.3f) : lighting(normal, light, intensity, shading), lights, view, normal, center);
-            for (int i = 0; i < segments; i++) {
-                const float a = 2*pi*i/segments, b = 2*pi*(i+1)/segments;
-                const V p{std::cos(a), std::sin(a), 0}, q{std::cos(b), std::sin(b), 0};
-                const SkColor cp = sphere ? shadeWithLights(color, lighting(unit({p.x,p.y,-0.25f}), light, intensity, shading), lights, view, unit({p.x,p.y,-0.25f}), center + p*size) : mid;
-                const SkColor cq = sphere ? shadeWithLights(color, lighting(unit({q.x,q.y,-0.25f}), light, intensity, shading), lights, view, unit({q.x,q.y,-0.25f}), center + q*size) : mid;
-                if (sphere) {
-                    const V highlight = center + V{light.x, light.y, 0} * (size * 0.32f);
-                    mesh.add({highlight,{},mid}, {center + p*size,{},cp}, {center + q*size,{},cq});
-                } else mesh.add(vert({0,0,0},mid), vert(p,cp), vert(q,cq));
+        const float baseX = sx - area.centerX(), baseY = sy - area.centerY();
+        for (int z = 0; z < depth; z++) {
+            const uint32_t index = (uint32_t)((z * ny + y) * nx + x);
+            V pos{baseX, baseY, (z - (depth - 1) * 0.5f) * dz};
+            const float across = axis == 0 ? pos.x / std::max(area.width(), 1.0f) : axis == 1 ? pos.y / std::max(area.height(), 1.0f) : (depth > 1 ? (float)z / (depth - 1) - 0.5f : 0);
+            const SkM44 tw = turn(axis == 0 ? twist * across : 0, axis == 1 ? twist * across : 0, axis == 2 ? twist * across : 0);
+            pos = map(tw, pos);
+            pos = pos + V{random(seed,index*6)-0.5f, random(seed,index*6+1)-0.5f, random(seed,index*6+2)-0.5f} * (scatter * 2);
+            const V center = map(grid, pos);
+            mesh.depthKey = mesh.key(center);
+            const SkM44 rot = grid * tw * turn((random(seed,index*6+3)-0.5f)*2*spin, (random(seed,index*6+4)-0.5f)*2*spin, (random(seed,index*6+5)-0.5f)*2*spin);
+            const auto vert = [&](V p, SkColor c) { return Vertex{center + map(rot, p * size), {}, c}; };
+            if (shape == 0) {
+                for (const auto& face : faces) {
+                    const V a = map(rot, corners[face[0]]), b = map(rot, corners[face[1]]), c = map(rot, corners[face[2]]);
+                    const V n = cross(b - a, c - a);
+                    if (n.z >= 0) continue;
+                    const SkColor lit = litSurface(color, lights, view, n, center, 1, light, intensity, shading);
+                    mesh.quad(vert(corners[face[0]],lit), vert(corners[face[1]],lit), vert(corners[face[2]],lit), vert(corners[face[3]],lit));
+                }
+            } else if (shape == 2) {
+                const V normal = map(rot,{0,0,-1});
+                const SkColor lit = litSurface(color, lights, view, normal, center, 1, light, intensity, shading);
+                mesh.quad(vert({-1,-1,0},lit), vert({1,-1,0},lit), vert({1,1,0},lit), vert({-1,1,0},lit));
+            } else {
+                constexpr int segments = 12;
+                const bool sphere = shape == 1;
+                const V normal = sphere ? V{0,0,-1} : map(rot,{0,0,-1});
+                const SkColor mid = lights.count ? shadeWithLights(color, 0, lights, view, normal, center)
+                                                 : shade(color, sphere ? std::min(1.3f, lighting({0,0,-1}, light, intensity, shading) + intensity * shading * 0.3f)
+                                                                       : lighting(normal, light, intensity, shading));
+                std::array<SkColor, segments + 1> ring{};
+                if (sphere) for (int i = 0; i <= segments; i++) {
+                    const float a = 2*pi*i/segments;
+                    const V p{std::cos(a), std::sin(a), 0}, n = unit({p.x,p.y,-0.25f});
+                    ring[i] = litSurface(color, lights, view, n, center + p*size, 1, light, intensity, shading);
+                }
+                const V highlight = center + V{light.x, light.y, 0} * (size * 0.32f);
+                for (int i = 0; i < segments; i++) {
+                    const float a = 2*pi*i/segments, b = 2*pi*(i+1)/segments;
+                    const V p{std::cos(a), std::sin(a), 0}, q{std::cos(b), std::sin(b), 0};
+                    const SkColor cp = sphere ? ring[i] : mid;
+                    const SkColor cq = sphere ? ring[i + 1] : mid;
+                    if (sphere) mesh.add({highlight,{},mid}, {center + p*size,{},cp}, {center + q*size,{},cq});
+                    else mesh.add(vert({0,0,0},mid), vert(p,cp), vert(q,cq));
+                }
             }
         }
     }
@@ -198,7 +214,8 @@ void scatter(Mesh& mesh, const SkRect& area, const SkM44& orientation, const Set
 
 void fracture(Mesh& mesh, const SkRect& area, const SkM44& orientation, const Setting& v, int w, int h, const LightSet& lights, const PieceView& view) {
     const int count = std::clamp((int)std::round(v("pieces", 0, 40)), 1, 128);
-    mesh.triangles.reserve((size_t)count * 16);
+    constexpr size_t kMaxCellVertices = 256;
+    mesh.triangles.reserve((size_t)count * (kMaxCellVertices - 2 + 2 * kMaxCellVertices));
     const uint32_t seed = (uint32_t)(int)std::clamp(v("seed", 0, 0), -1000000.0f, 1000000.0f);
     const float progress = std::clamp(v("progress", 0, 0), 0.0f, 1.0f);
     const float force = std::clamp(v("force", 0, 300), 0.0f, 5000.0f);
@@ -254,15 +271,16 @@ void fracture(Mesh& mesh, const SkRect& area, const SkM44& orientation, const Se
         mesh.depthKey = mesh.key(origin);
         const auto point = [&](SkPoint p, float z) { return origin + map(rot, {p.x() - center.x(), p.y() - center.y(), z}); };
         const V normal = map(rot, {0, 0, -1});
-        const float faceLight = 1 + (lighting(normal.z < 0 ? normal : normal * -1, light, intensity, 0.35f) - 1) * progress;
-        const SkColor face = shadeWithLights(SK_ColorWHITE, faceLight, lights, view, normal.z < 0 ? normal : normal * -1, origin, fade);
+        const V faceNormal = normal.z < 0 ? normal : normal * -1;
+        const SkColor face = lights.count ? shadeWithLights(SK_ColorWHITE, 0, lights, view, faceNormal, origin, fade)
+                                          : shade(SK_ColorWHITE, 1 + (lighting(faceNormal, light, intensity, 0.35f) - 1) * progress, fade);
         const auto vertex = [&](SkPoint p, float z, SkColor color) { return Vertex{point(p, z), uv(p), color}; };
         if (thickness > 0 && progress > 0) for (int k = 0; k < n; k++) {
             const SkPoint p = a[k], q = a[(k+1)%n];
             const V edge = map(rot, {q.x()-p.x(), q.y()-p.y(), 0});
             const V side = cross(edge, map(rot, {0,0,1}));
             if (side.z >= 0) continue;
-            const SkColor color = shadeWithLights(SK_ColorWHITE, lighting(side, light, intensity, 0.8f), lights, view, side, origin, fade);
+            const SkColor color = litSurface(SK_ColorWHITE, lights, view, side, origin, fade, light, intensity, 0.8f);
             mesh.quad(vertex(p,0,color), vertex(q,0,color), vertex(q,thickness,color), vertex(p,thickness,color));
         }
         for (int k = 1; k + 1 < n; k++) mesh.add(vertex(a[0], 0, face), vertex(a[k], 0, face), vertex(a[k+1], 0, face));

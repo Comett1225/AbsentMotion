@@ -116,6 +116,7 @@ import app.absentmotion.platform.asImageBitmap
 import app.absentmotion.ui.editor.ChromeIcons
 import app.absentmotion.ui.editor.PanelIcons
 import app.absentmotion.ui.editor.SearchField
+import app.absentmotion.ui.editor.debounced
 import app.absentmotion.ui.theme.Am
 import app.absentmotion.ui.theme.ThemeFade
 import java.io.File
@@ -290,6 +291,7 @@ private fun CommunityFormLine(modifier: Modifier = Modifier) {
 @Composable
 fun CommunityTab(modifier: Modifier, engine: (() -> EngineThread)? = null, onImport: (File) -> Unit) {
     val browse = sessionBrowse
+    val settledQuery = debounced(browse.query, 150)
     val context = LocalContext.current
     val isDesktop = PlatformFeatures.desktop
     val scope = rememberCoroutineScope()
@@ -406,7 +408,8 @@ fun CommunityTab(modifier: Modifier, engine: (() -> EngineThread)? = null, onImp
 
         else -> {
             val itemsByKind = remember(current.items) { current.items.groupBy { it.kind } }
-            fun itemsOf(category: CommunityCategory) = category.kind?.let { itemsByKind[it].orEmpty() } ?: current.items.filter { it.kind != CommunityKind.Brush }
+            val allItems = remember(current.items) { current.items.filter { it.kind != CommunityKind.Brush } }
+            fun itemsOf(category: CommunityCategory) = category.kind?.let { itemsByKind[it].orEmpty() } ?: allItems
             Column(modifier.fillMaxSize()) {
                 header(itemsOf(CommunityCategory.entries[pager.currentPage]), CommunityCategory.entries[pager.currentPage].kind != null)
                 HorizontalPager(
@@ -424,8 +427,12 @@ fun CommunityTab(modifier: Modifier, engine: (() -> EngineThread)? = null, onImp
                                 alpha = (1f - 0.6f * abs(offset)).coerceIn(0.4f, 1f)
                             }
                     ) {
+                        val categoryItems = itemsOf(category)
+                        val matched = remember(categoryItems, settledQuery, browse.sort, browse.include, browse.exclude) {
+                            communityMatches(categoryItems, settledQuery, browse.sort, browse.include, browse.exclude)
+                        }
                         CommunityItemsPage(
-                            items = communityMatches(itemsOf(category), browse.query, browse.sort, browse.include, browse.exclude),
+                            items = matched,
                             byDay = category.kind == null,
                             onClear = browse::clear.takeIf { browse.filtered },
                             pad = pad,
@@ -676,6 +683,10 @@ private fun CommunityItemsPage(
             }
         }
     } else {
+        val zone = remember { ZoneId.systemDefault() }
+        val days: List<Pair<LocalDate, List<CommunityItem>>> = remember(items, byDay, zone) {
+            if (byDay) communityDays(items, zone) else emptyList()
+        }
         LazyVerticalGrid(
             columns = communityCells(),
             modifier = Modifier.fillMaxSize(),
@@ -727,7 +738,7 @@ private fun CommunityItemsPage(
                 )
             }
             if (byDay) {
-                for ((day, dayItems) in communityDays(items, ZoneId.systemDefault())) {
+                for ((day, dayItems) in days) {
                     item(key = "day/$day", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) { CommunityDayHeader(day) }
                     items(dayItems, key = { "${it.kind.id}/${it.name}" }) { card(it) }
                 }
@@ -1168,7 +1179,12 @@ private fun CommunityDownloadBadge(count: Long, modifier: Modifier) {
 
 private val CommunityItem.thumbKey: String get() = "${kind.id}/$name/$sha256"
 
-internal class ThumbKeeper(private val thumbs: MutableMap<String, ImageBitmap?>, private val files: MutableMap<String, String>, private val keep: Int = 60) {
+internal class ThumbKeeper(
+    private val thumbs: MutableMap<String, ImageBitmap?>,
+    private val files: MutableMap<String, String>,
+    private val keep: Int = 60,
+    private val maxBytes: Long = 16L shl 20,
+) {
     private val live = HashMap<String, Int>()
     private val idle = LinkedHashSet<String>()
 
@@ -1177,12 +1193,21 @@ internal class ThumbKeeper(private val thumbs: MutableMap<String, ImageBitmap?>,
         idle -= key
     }
 
+    private fun sizeOf(bitmap: ImageBitmap?): Long = bitmap?.let { it.width.toLong() * it.height * 4 } ?: 0L
+
     fun hidden(key: String) {
         val left = (live[key] ?: 1) - 1
         if (left > 0) { live[key] = left; return }
         live -= key
         idle += key
-        while (idle.size > keep) idle.first().let { idle -= it; thumbs -= it; files -= it }
+        var used = thumbs.values.sumOf { sizeOf(it) }
+        while (idle.isNotEmpty() && (idle.size > keep || used > maxBytes)) {
+            val oldest = idle.first()
+            idle -= oldest
+            used -= sizeOf(thumbs[oldest])
+            thumbs -= oldest
+            files -= oldest
+        }
     }
 }
 

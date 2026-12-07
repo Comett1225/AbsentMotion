@@ -94,7 +94,7 @@ class TemplateStore(private val root: File, private val open: (String) -> InputS
         val temp = Files.createTempDirectory(dir.toPath(), "copy-").toFile()
         try {
             folder.listFiles { f -> f.isFile }.orEmpty().forEach { part ->
-                part.inputStream().use { input -> File(temp, part.name).outputStream().use { input.copyTo(it); it.fd.sync() } }
+                part.inputStream().use { input -> File(temp, part.name).outputStream().use { input.copyTo(it) } }
             }
             val target = fresh(dir, folder.name)
             if (!temp.renameTo(target)) throw IOException("Cannot copy ${folder.name}")

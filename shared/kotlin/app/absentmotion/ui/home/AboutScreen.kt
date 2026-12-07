@@ -41,6 +41,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -167,7 +169,7 @@ private fun Link(label: String, url: String) {
     val links = LocalUriHandler.current
     Column(Modifier.fillMaxWidth().clip(RowShape).clickable { runCatching { links.openUri(url) } }.padding(vertical = 4.dp)) {
         Text(label, color = Am.HomeMid, fontSize = 12.sp)
-        Text(url, Modifier.padding(top = 2.dp), color = Am.Accent, fontSize = 14.sp, textDecoration = TextDecoration.Underline)
+        Text(url, Modifier.padding(top = 2.dp), color = Am.HomeInk, fontSize = 14.sp, textDecoration = TextDecoration.Underline)
     }
 }
 
@@ -184,7 +186,7 @@ internal fun TitleBar(
             Icon(icon, description, Modifier.size(24.dp), tint = Am.Navy)
             HoldName(description)
         }
-        Text(title, Modifier.align(Alignment.Center), color = Am.Navy, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+        Text(title, Modifier.align(Alignment.Center).semantics { heading() }, color = Am.Navy, fontSize = 18.sp, fontWeight = FontWeight.Bold)
         if (action != null) Box(Modifier.align(Alignment.TopEnd).size(44.dp).clickable(onClick = onAction), contentAlignment = Alignment.Center) {
             Icon(action, actionDescription, Modifier.size(24.dp), tint = Am.Navy)
             HoldName(actionDescription)

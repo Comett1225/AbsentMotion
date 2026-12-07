@@ -49,7 +49,8 @@ private fun FontLibrary.prepareText(scene: XmlNode, fps: Int, timeMs: Int, texts
         val face = typeface(layer.font)
         val (found, index) = files.getOrPut(layer.font) { renderFile(layer.font) to fontIndex(layer.font) }
         val file = found?.takeUnless { weight == null && variation == null && it.path.startsWith("/system/") && systemFamily(layer.font) != null }?.absolutePath
-        val input = TextInput(node, layer.textSpacing("letterspacing", 0f), layer.textSpacing("linespacing", 1f), weight, variation, face, file,
+        val (letters, lines) = layer.textSpacings()
+        val input = TextInput(node, letters, lines, weight, variation, face, file,
             index, emoji, flags, locales)
         (synchronized(preparedTexts) { preparedTexts[input] } ?: layoutText(input, layer).also { synchronized(preparedTexts) { preparedTexts[input] = it } })
             .also(texts::add)
@@ -84,7 +85,7 @@ private fun FontLibrary.layoutText(input: TextInput, layer: Layer): XmlNode {
         val line = if (raw.lastOrNull()?.isWhitespace() == true) raw.dropLast(1) else raw
         val spaces = line.count { it == ' ' }
         val spacing = if (layer.textAlign == "justify" && index < layout.lineCount - 1 && !raw.endsWith('\n') && spaces > 0)
-            (layer.wrapWidth - paint.measureText(line)) / spaces else 0f
+            (layer.wrapWidth - layout.getLineWidth(index)) / spaces else 0f
         XmlNode("_line", mapOf("rtl" to "${layout.getParagraphDirection(index) < 0}",
             "wordSpacing" to "$spacing", "from" to "${layout.getLineStart(index)}"), text = line)
     }

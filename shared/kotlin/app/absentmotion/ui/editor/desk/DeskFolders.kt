@@ -33,13 +33,17 @@ import java.io.File
 internal class FolderGroup<T>(val folder: File, val items: List<T>)
 
 internal fun <T> groupByFolder(items: List<T>, query: String, roots: List<File>, file: (T) -> File, texts: (T) -> Array<String>): List<FolderGroup<T>> {
-    val parents = items.groupBy { file(it).parentFile ?: file(it) }
+    val entries = items.map { item ->
+        val found = file(item)
+        item to (found.parentFile ?: found)
+    }
+    val parents = entries.groupBy { it.second }
     val named = (parents.keys + roots).filter { matchesSearch(query, it.name.ifEmpty { it.path }) }.toSet()
-    val matched = items.filter { matchesSearch(query, *texts(it)) }
-    val groups = matched.groupBy { file(it).parentFile ?: file(it) }
+    val matched = entries.filter { matchesSearch(query, *texts(it.first)) }
+    val groups = matched.groupBy { it.second }
     return (groups.keys + (named - groups.keys)).distinct()
         .sortedWith(compareBy({ it.name.lowercase() }, { it.path }))
-        .map { FolderGroup(it, groups[it].orEmpty()) }
+        .map { folder -> FolderGroup(folder, groups[folder].orEmpty().map { it.first }) }
 }
 
 internal fun shortFolderPath(folder: File): String = folder.parentFile?.path?.let(::homeShortPath) ?: ""
@@ -61,6 +65,16 @@ internal fun <T> ColumnScope.DeskFolderContent(
     val roots = remember(paths) { paths.map(::File) }
     val searching = query.isNotBlank()
     val current = opened?.takeIf { !searching }
+    val plainSearch = searching && (!app.absentmotion.platform.PlatformFeatures.desktop || !app.absentmotion.platform.PlatformFeatures.linkFolders)
+    val searchMatches: List<T> = remember(items, query, plainSearch) {
+        if (plainSearch) items.filter { matchesSearch(query, *texts(it)) } else emptyList()
+    }
+    val groups: List<FolderGroup<T>> = remember(items, query, roots, searching, plainSearch) {
+        if (searching && !plainSearch) groupByFolder(items, query, roots, file, texts) else emptyList()
+    }
+    val openedItems: List<T> = remember(items, current) {
+        current?.let { base -> items.filter { file(it).startsWith(File(base)) } }.orEmpty()
+    }
     if (current != null) Row(Modifier.fillMaxWidth().height(36.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.tutorialTarget("${tutorialSection}_folder_back")) {
             DeskIcon(ChromeIcons.Back, stringResource(R.string.desk_folder_back)) { opened = null }
@@ -71,9 +85,8 @@ internal fun <T> ColumnScope.DeskFolderContent(
     val gridTarget = "${tutorialSection}_grid".takeIf { items.isNotEmpty() || paths.isNotEmpty() }
     DeskGrid(Modifier.fillMaxWidth().weight(1f).tutorialTarget(gridTarget), top = query to current) {
         when {
-            searching && (!app.absentmotion.platform.PlatformFeatures.desktop || !app.absentmotion.platform.PlatformFeatures.linkFolders) -> items(items.filter { matchesSearch(query, *texts(it)) }, key = key) { tile(it) }
+            plainSearch -> items(searchMatches, key = key) { tile(it) }
             searching -> {
-                val groups = groupByFolder(items, query, roots, file, texts)
                 for (group in groups) {
                     item(key = "dir:${group.folder.path}", span = { GridItemSpan(maxLineSpan) }) {
                         DeskFolderRow(group.folder, group.folder.path in pinned) { opened = group.folder.path; clearQuery() }
@@ -82,8 +95,7 @@ internal fun <T> ColumnScope.DeskFolderContent(
                 }
             }
             current != null -> {
-                val base = File(current)
-                items(items.filter { file(it).startsWith(base) }, key = key) { tile(it) }
+                items(openedItems, key = key) { tile(it) }
             }
             else -> {
                 items(paths, key = { "dir:$it" }) { path ->

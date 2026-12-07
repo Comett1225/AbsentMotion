@@ -38,10 +38,15 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
 
     private val listed = ConcurrentHashMap<String, ProjectInfo>()
 
+    private val mediaSizes = ConcurrentHashMap<String, Pair<Long, Long>>()
+
     val versions = ProjectVersions(File(dir, "versions"))
 
     private val index = File(root, "projects.index")
     private var indexRead = false
+    private var idCache: Pair<Long, List<String>>? = null
+    private var linkCache: Pair<Long, Map<String, String>>? = null
+    private val durableAt = HashMap<String, Long>()
 
     @Synchronized private fun readIndex() {
         if (indexRead) return
@@ -50,7 +55,7 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
             val all = org.json.JSONObject(index.readText())
             for (id in all.keys()) {
                 val a = all.getJSONArray(id)
-                listed.putIfAbsent(id, ProjectInfo(id, a.getString(0), a.getInt(1), a.getInt(2), a.getInt(3), a.getInt(4), a.getLong(5), a.getLong(6), null, a.getBoolean(7)))
+                listed.putIfAbsent(id, ProjectInfo(id, a.getString(0), a.getInt(1), a.getInt(2), a.getInt(3), a.getInt(4), a.getLong(5), a.getLong(6), null, a.getBoolean(7), a.optBoolean(8, false)))
             }
         }
     }
@@ -58,7 +63,7 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
     private fun writeIndex(ids: Set<String>) {
         listed.keys.retainAll(ids)
         val all = org.json.JSONObject()
-        for (info in listed.values) if (!info.damaged) all.put(info.id, org.json.JSONArray(listOf(info.title, info.width, info.height, info.fps, info.durationMs, info.sizeBytes, info.modified, info.isElement)))
+        for (info in listed.values) all.put(info.id, org.json.JSONArray(listOf(info.title, info.width, info.height, info.fps, info.durationMs, info.sizeBytes, info.modified, info.isElement, info.damaged)))
         runCatching { writeAtomically(index, all.toString(), sync = false) }
     }
 
@@ -87,7 +92,16 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
                 thumbnail = null, isElement = scene.node["type"] == "element",
             )
         }.also { listed[id] = it }
-        return if (info.damaged && !includeDamaged) null else info.copy(thumbnail = thumbnailFile(id).takeIf { it.exists() }, sizeBytes = size + mediaDir(id).walkTopDown().filter { it.isFile }.sumOf { it.length() })
+        return if (info.damaged && !includeDamaged) null else info.copy(thumbnail = thumbnailFile(id).takeIf { it.exists() }, sizeBytes = size + mediaBytes(id))
+    }
+
+    private fun mediaBytes(id: String): Long {
+        val dir = mediaDir(id)
+        val stamp = dir.lastModified()
+        mediaSizes[id]?.takeIf { it.first == stamp }?.let { return it.second }
+        val total = if (dir.isDirectory) dir.walkTopDown().filter { it.isFile }.sumOf { it.length() } else 0L
+        mediaSizes[id] = stamp to total
+        return total
     }
 
     private fun damagedTitle(text: String?): String =
@@ -116,7 +130,7 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
     private fun withLinkedElements(scene: Scene, id: String): Scene {
         val media = ArrayList<MediaDeclaration>()
         var inlined = 0
-        val byLink by lazy { projectIds().associateBy(::linkOf) }
+        val byLink by lazy { projectIdLinks() }
         fun follow(layers: List<XmlNode>, open: Set<String>): List<XmlNode> = layers.map { layer ->
             val linked = layer["link"]?.let(byLink::get)?.takeIf { it !in open }
             val element = linked?.let(::read)?.takeIf { it.isElement }?.withCopiedLayerIds()
@@ -138,17 +152,40 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
 
     fun linkOf(id: String): String = runCatching { UUID.fromString(id).toString() }.getOrNull() ?: UUID.nameUUIDFromBytes(id.toByteArray()).toString()
 
-    fun idOfLink(link: String): String? = projectIds().firstOrNull { linkOf(it) == link }
+    fun idOfLink(link: String): String? = projectIdLinks()[link]
 
-    private fun projectIds() = dir.listFiles { f -> f.extension == "xml" }.orEmpty().map { it.nameWithoutExtension }
-
-    fun linkedBy(id: String): List<String> {
-        val link = "link=\"${linkOf(id)}\""
-        return list().filter { it.id != id && text(it.id)?.contains(link) == true }.map { it.title }
+    private fun projectIds(): List<String> {
+        val stamp = dir.lastModified()
+        idCache?.takeIf { it.first == stamp }?.let { return it.second }
+        val ids = dir.listFiles { f -> f.extension == "xml" }.orEmpty().map { it.nameWithoutExtension }
+        idCache = stamp to ids
+        return ids
     }
 
     @Synchronized
-    fun save(id: String, scene: Scene) = writeAtomically(sceneFile(id), write = scene::writeXml)
+    private fun projectIdLinks(): Map<String, String> {
+        val stamp = dir.lastModified()
+        linkCache?.takeIf { it.first == stamp }?.let { return it.second }
+        val links = projectIds().associateBy(::linkOf)
+        linkCache = stamp to links
+        return links
+    }
+
+    fun linkedBy(id: String): List<String> {
+        val link = "link=\"${linkOf(id)}\""
+        return list().filter { it.id != id && sceneFile(it.id).containsText(link) }.map { it.title }
+    }
+
+    @Synchronized
+    fun save(id: String, scene: Scene, durable: Boolean = false) {
+        val file = sceneFile(id)
+        val fresh = !file.exists()
+        val now = System.currentTimeMillis()
+        val sync = durable || now - (durableAt[id] ?: 0L) >= DURABLE_GAP_MS
+        writeAtomically(file, sync = sync, write = scene::writeXml)
+        if (sync) durableAt[id] = now
+        if (fresh) clearIdCache()
+    }
 
     @Synchronized
     internal fun snapshot(id: String) = versions.snapshotFile(id, sceneFile(id))
@@ -158,7 +195,18 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
     }.getOrNull()
 
     @Synchronized
-    fun save(id: String, xml: String) = writeAtomically(sceneFile(id), xml)
+    fun save(id: String, xml: String) {
+        val file = sceneFile(id)
+        val fresh = !file.exists()
+        writeAtomically(file, xml)
+        durableAt[id] = System.currentTimeMillis()
+        if (fresh) clearIdCache()
+    }
+
+    private fun clearIdCache() {
+        idCache = null
+        linkCache = null
+    }
 
     fun text(id: String): String? = runCatching { sceneFile(id).readText() }.getOrNull()
 
@@ -192,7 +240,7 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
             if (from.isDirectory) {
                 val old = folderUri(from)
                 val new = folderUri(mediaDir(copy))
-                from.copyRecursively(mediaDir(copy))
+                linkTree(from, mediaDir(copy))
                 scene = Scene(scene.node.mapMediaUris { uri -> fileForm(uri).let { if (it.startsWith(old)) new + it.substring(old.length) else uri } })
             }
             save(copy, scene)
@@ -230,6 +278,7 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
         sceneFile(from).delete()
         recoveryFile(from).delete()
         versions.delete(from)
+        clearIdCache()
     }
 
     fun delete(id: String, aiDir: File? = null) = delete(listOf(id), aiDir)
@@ -247,7 +296,10 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
             thumbnailFile(id).delete()
             recoveryFile(id).delete()
             versions.delete(id)
+            mediaSizes.remove(id)
+            durableAt.remove(id)
         }
+        clearIdCache()
         val others by lazy {
             (dir.listFiles { f -> f.extension == "xml" }.orEmpty().toList() + File(root, "templates").listFiles { f -> f.isDirectory }.orEmpty().map { File(it, "scene.xml") })
                 .flatMapTo(HashSet()) { f -> runCatching { Scene.parse(f.readText()).node.keptUris().map(::fileForm) }.getOrDefault(emptyList()) }
@@ -298,7 +350,7 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
     fun inMediaFolder(uri: String): Boolean = ownerOf(uri) != null
 
     fun mentions(part: String): Boolean = (dir.listFiles { f -> f.extension == "xml" }.orEmpty().toList() + File(root, "templates").listFiles { f -> f.isDirectory }.orEmpty().map { File(it, "scene.xml") })
-        .any { f -> f.exists() && runCatching { f.readText().contains(part) }.getOrDefault(true) }
+        .any { f -> f.exists() && f.containsText(part, onFailure = true) }
 
     private fun ownerOf(uri: String): String? {
         val media = folderUri(File(root, "media"))
@@ -318,7 +370,41 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
     private companion object {
         val reservedIds = HashSet<String>()
         val DamagedTitle = Regex("""<scene\b[^>]*?\btitle="([^"]*)"""")
+        const val DURABLE_GAP_MS = 5_000L
     }
+}
+
+private fun linkTree(from: File, to: File) {
+    when {
+        from.isDirectory -> {
+            to.mkdirs()
+            from.listFiles().orEmpty().forEach { linkTree(it, File(to, it.name)) }
+        }
+        from.isFile -> {
+            to.parentFile?.mkdirs()
+            val linked = runCatching { java.nio.file.Files.createLink(to.toPath(), from.toPath()) }.isSuccess
+            if (!linked) from.copyTo(to, overwrite = true)
+        }
+    }
+}
+
+private fun File.containsText(part: String, onFailure: Boolean = false): Boolean {
+    if (part.isEmpty()) return true
+    return runCatching {
+        bufferedReader().use { reader ->
+            val buffer = CharArray(64 * 1024)
+            var carry = ""
+            var matched = false
+            while (!matched) {
+                val n = reader.read(buffer)
+                if (n < 0) break
+                val text = if (carry.isEmpty()) String(buffer, 0, n) else carry + String(buffer, 0, n)
+                matched = text.contains(part)
+                if (!matched && part.length > 1) carry = text.takeLast(minOf(part.length - 1, text.length))
+            }
+            matched
+        }
+    }.getOrDefault(onFailure)
 }
 
 private fun java.io.Reader.readPrefix(): String {
@@ -363,7 +449,9 @@ internal fun File.child(name: String): File {
     return File(this, name).also { require(it.canonicalFile.parentFile == canonicalFile) { "Unsafe file name" } }
 }
 
-private val atomicWrites = Any()
+private val atomicWrites = ConcurrentHashMap<String, Any>()
+
+private fun writeLock(target: File): Any = atomicWrites.computeIfAbsent(target.absolutePath) { Any() }
 
 internal fun writeAtomically(target: File, text: String, sync: Boolean = true) =
     writeAtomically(target, sync) { writer ->
@@ -373,7 +461,7 @@ internal fun writeAtomically(target: File, text: String, sync: Boolean = true) =
 internal fun writeAtomically(target: File, sync: Boolean = true, write: (Writer) -> Unit) =
     writeFileAtomically(target, sync) { it.writeUtf8(write) }
 
-internal fun writeFileAtomically(target: File, sync: Boolean = true, write: (OutputStream) -> Unit) = synchronized(atomicWrites) {
+internal fun writeFileAtomically(target: File, sync: Boolean = true, write: (OutputStream) -> Unit) = synchronized(writeLock(target)) {
     target.parentFile?.mkdirs()
     val temp = File(target.parentFile, target.name + ".tmp")
     try {

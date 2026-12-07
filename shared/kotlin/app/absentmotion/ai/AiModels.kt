@@ -116,11 +116,14 @@ internal enum class AiModel(val folder: String, @StringRes val title: Int, val l
     suspend fun download(context: Context, progress: (Float) -> Unit) = withContext(Dispatchers.IO) {
         val dir = dir(context)
         check(dir.isDirectory || dir.mkdirs()) { AppText.get(R.string.ai_cannot_create_model_storage) }
+        val known = stamps(context)
         val total = bytes.toFloat()
         var before = 0L
         for (f in files) {
             val target = file(context, f.name)
-            if (target.length() != f.bytes || target.inputStream().use(CaptionModel::sha256) != f.sha256) {
+            val stamp = "${target.length()}:${target.lastModified()}"
+            val verified = target.length() == f.bytes && known.getString(target.path, null) == stamp
+            if (!verified && (target.length() != f.bytes || target.inputStream().use(CaptionModel::sha256) != f.sha256)) {
                 target.delete()
                 try {
                     fetch(f, target, { ensureActive() }) { progress((before + it * f.bytes) / total) }
@@ -128,6 +131,7 @@ internal enum class AiModel(val folder: String, @StringRes val title: Int, val l
                     error(AppText.get(R.string.ai_model_download_failed))
                 }
             }
+            if (target.length() == f.bytes) known.edit().putString(target.path, "${target.length()}:${target.lastModified()}").apply()
             before += f.bytes
             progress(before / total)
         }

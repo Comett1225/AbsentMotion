@@ -256,7 +256,9 @@ std::unique_ptr<Paragraph> paragraph(TextLayout& text, const std::string& conten
     TextStyle emoji = style;
     emoji.setFontFamilies({SkString(kEmojiFamily), SkString(kFlagFamily)});
     size_t done = 0;
-    for (const auto& [from, to] : EmojiRuns(unicode.get(), content)) {
+    const bool maybeEmoji = std::any_of(content.begin(), content.end(), [](unsigned char c) { return c >= 0x80; });
+    const std::vector<std::pair<size_t, size_t>> runs = maybeEmoji ? EmojiRuns(unicode.get(), content) : std::vector<std::pair<size_t, size_t>>{};
+    for (const auto& [from, to] : runs) {
         builder->addText(content.data() + done, from - done);
         builder->pushStyle(emoji);
         builder->addText(content.data() + from, to - from);
@@ -700,13 +702,15 @@ std::string Shown(const Layer& l, float t, int fps, std::string text, bool* tabu
             text = textanim::FormatTimecode(clock * e.value("speed", t, 1) + e.value("offset", t, 0), fps, Choice(e, "format", t, 0, 6));
             *tabular = true;
         } else if (e.id == "absent.textprogress" && e.value("style", t, 0) >= 0.5f) {
-            const std::vector<uint32_t> points = textanim::CodePoints(text);
-            const int n = (int)points.size();
+            std::vector<int> starts;
+            const int n = (int)textanim::CodePoints(text, &starts).size();
             const int from = std::clamp((int)std::lround(e.value("start", t, 0) * n), 0, n);
             const int to = std::clamp((int)std::lround(e.value("progress", t, 1) * n), from, n);
-            std::string kept;
-            for (int i = from; i < to; i++) kept += textanim::Utf8(points[i]);
-            text = kept;
+            if (from >= to) text.clear();
+            else {
+                const int begin = starts[from], end = to < n ? starts[to] : (int)text.size();
+                text = std::string(text, begin, end - begin);
+            }
         } else if (e.id == "absent.textrandomizer") {
             const Property* custom = e.prop("characters");
             const int64_t tick = (int64_t)std::floor(local * std::max(0.0f, e.value("speed", t, 12)) + 1e-6);

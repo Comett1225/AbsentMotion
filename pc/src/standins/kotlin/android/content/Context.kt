@@ -144,14 +144,40 @@ fun Desk.mime(name: String): String? = when (name.substringAfterLast('.', "").lo
 
 class SharedPreferences private constructor(private val file: File) {
     private val props = Properties().apply { if (file.isFile) runCatching { file.inputStream().use(::load) } }
+    private val strings = HashMap<String, String?>()
+    private val ints = HashMap<String, Int?>()
+    private val longs = HashMap<String, Long?>()
+    private val floats = HashMap<String, Float?>()
+    private val booleans = HashMap<String, Boolean?>()
+    private val sets = HashMap<String, Set<String>>()
 
-    fun getString(key: String, default: String?): String? = synchronized(props) { props.getProperty(key) ?: default }
-    fun getInt(key: String, default: Int): Int = getString(key, null)?.toIntOrNull() ?: default
-    fun getLong(key: String, default: Long): Long = getString(key, null)?.toLongOrNull() ?: default
-    fun getFloat(key: String, default: Float): Float = getString(key, null)?.toFloatOrNull() ?: default
-    fun getBoolean(key: String, default: Boolean): Boolean = getString(key, null)?.toBooleanStrictOrNull() ?: default
-    fun getStringSet(key: String, default: Set<String>?): Set<String>? = getString(key, null)?.let { s -> if (s.isEmpty()) emptySet() else s.split('\u0001').toSet() } ?: default
+    private fun raw(key: String): String? = synchronized(props) {
+        if (strings.containsKey(key)) strings[key] else props.getProperty(key).also { strings[key] = it }
+    }
+
+    fun getString(key: String, default: String?): String? = raw(key) ?: default
+    fun getInt(key: String, default: Int): Int = synchronized(props) {
+        val value = if (ints.containsKey(key)) ints[key] else raw(key)?.toIntOrNull().also { ints[key] = it }
+        value ?: default
+    }
+    fun getLong(key: String, default: Long): Long = synchronized(props) {
+        val value = if (longs.containsKey(key)) longs[key] else raw(key)?.toLongOrNull().also { longs[key] = it }
+        value ?: default
+    }
+    fun getFloat(key: String, default: Float): Float = synchronized(props) {
+        val value = if (floats.containsKey(key)) floats[key] else raw(key)?.toFloatOrNull().also { floats[key] = it }
+        value ?: default
+    }
+    fun getBoolean(key: String, default: Boolean): Boolean = synchronized(props) {
+        val value = if (booleans.containsKey(key)) booleans[key] else raw(key)?.toBooleanStrictOrNull().also { booleans[key] = it }
+        value ?: default
+    }
+    fun getStringSet(key: String, default: Set<String>?): Set<String>? {
+        val value = raw(key) ?: return default
+        return synchronized(props) { sets.getOrPut(key) { if (value.isEmpty()) emptySet() else value.split('\u0001').toSet() } }
+    }
     fun contains(key: String): Boolean = synchronized(props) { props.containsKey(key) }
+    val keys: Set<String> get() = synchronized(props) { props.stringPropertyNames() }
     val all: Map<String, *> get() = synchronized(props) { props.stringPropertyNames().associateWith { props.getProperty(it) } }
     fun edit() = Editor()
     fun registerOnSharedPreferenceChangeListener(listener: Any) {}
@@ -171,6 +197,12 @@ class SharedPreferences private constructor(private val file: File) {
         fun commit(): Boolean = synchronized(props) {
             if (clear) props.clear()
             puts.forEach { (k, v) -> if (v == null) props.remove(k) else props.setProperty(k, v) }
+            strings.clear()
+            ints.clear()
+            longs.clear()
+            floats.clear()
+            booleans.clear()
+            sets.clear()
             runCatching {
                 file.parentFile.mkdirs()
                 val temp = File(file.parentFile, file.name + ".tmp")

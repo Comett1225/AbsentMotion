@@ -250,7 +250,10 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
         val kinds = (state.effectTargets?.let { state.scene.effectTargets(it) } ?: listOfNotNull(state.selected)).map { it.effectTargetKind() }
         if (kinds.isEmpty()) return
         habits = habits.used(kinds, effect.id, System.currentTimeMillis()).ignored(kinds, shownRecommended[0] - effect.id)
-        history.edit().putString("habits", habits.encode()).apply()
+    }
+    fun rememberUse(effect: EffectDefinition) {
+        recent = (listOf(effect.id) + recent.filterNot { it == effect.id }).take(40)
+        history.edit().putString("habits", habits.encode()).putString("recent", recent.joinToString("|")).apply()
     }
     fun add(effect: EffectDefinition, preset: EffectPreset? = null) {
         if (!effect.usable(blocked)) return
@@ -258,16 +261,16 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
         val targets = state.effectTargets
         if (targets != null) {
             val added = state.addEffectToChosen(targets, skip = { !effect.usable(blockedCategory(it)) }) { layer: app.absentmotion.model.Layer -> effect.instance(preset, layer.endTime - layer.startTime) }
-            if (added == 0) app.absentmotion.platform.Toast.makeText(context, context.getString(R.string.effects_paste_no_target), app.absentmotion.platform.Toast.LENGTH_LONG).show() else learn(effect)
-            recent = (listOf(effect.id) + recent.filterNot { it == effect.id }).take(40)
-            history.edit().putString("recent", recent.joinToString("|")).apply()
+            if (added == 0) app.absentmotion.platform.Toast.makeText(context, context.getString(R.string.effects_paste_no_target), app.absentmotion.platform.Toast.LENGTH_LONG).show() else {
+                learn(effect)
+                rememberUse(effect)
+            }
             close()
             return
         }
         learn(effect)
         state.editSelected { layer -> layer.addEffect(effect.instance(preset, layer.endTime - layer.startTime)) }
-        recent = (listOf(effect.id) + recent.filterNot { it == effect.id }).take(40)
-        history.edit().putString("recent", recent.joinToString("|")).apply()
+        rememberUse(effect)
         state.effectIndex = (state.selected?.effects?.size ?: 0) - 1
         close()
     }

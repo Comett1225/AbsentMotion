@@ -9,6 +9,7 @@
 #include <map>
 #include <mutex>
 #include <strings.h>
+#include <utility>
 #include <vector>
 
 #include "include/core/SkBlurTypes.h"
@@ -65,31 +66,32 @@ SkPath Band(const std::vector<SkPoint>& pts, const std::vector<float>& radius) {
     return b.detach();
 }
 
-void BuildGeometry(FreehandStroke* s, const std::vector<SkPoint>& pts, const std::vector<float>& pressure) {
+void BuildGeometry(FreehandStroke* s, std::vector<SkPoint>&& pts, const std::vector<float>& pressure) {
     if (pts.empty()) return;
-    s->points = pts;
+    s->points = std::move(pts);
+    const std::vector<SkPoint>& points = s->points;
     const auto size = [&](float p) { return s->brushed ? s->minSize + (1 - s->minSize) * std::pow(std::min(p, 1.0f), s->curve) : p; };
-    for (size_t i = 0; i < pts.size(); i++) s->radius.push_back(std::max(0.01f, (s->tool == kBrush ? size(pressure[i]) : 1.0f) * s->width / 2));
+    for (size_t i = 0; i < points.size(); i++) s->radius.push_back(std::max(0.01f, (s->tool == kBrush ? size(pressure[i]) : 1.0f) * s->width / 2));
     if (s->brushed) for (float p : pressure) s->alpha.push_back(std::clamp(s->flow * (1 - s->fade * (1 - std::min(p, 1.0f))), 0.0f, 1.0f));
     switch (s->tool) {
         case kFill: {
-            s->geometry = SkPath::Polygon({pts.data(), pts.size()}, true);
+            s->geometry = SkPath::Polygon({points.data(), points.size()}, true);
             s->filled = true;
             break;
         }
         case kBrush: {
-            std::vector<float> radius(pts.size());
-            for (size_t i = 0; i < pts.size(); i++) radius[i] = std::max(0.01f, size(pressure[i]) * s->width / 2);
-            s->geometry = Band(pts, radius);
+            std::vector<float> radius(points.size());
+            for (size_t i = 0; i < points.size(); i++) radius[i] = std::max(0.01f, size(pressure[i]) * s->width / 2);
+            s->geometry = Band(points, radius);
             s->filled = true;
             break;
         }
         default:
-            if (pts.size() == 1) {
-                s->geometry = SkPath::Circle(pts[0].fX, pts[0].fY, std::max(0.01f, s->width / 2));
+            if (points.size() == 1) {
+                s->geometry = SkPath::Circle(points[0].fX, points[0].fY, std::max(0.01f, s->width / 2));
                 s->filled = true;
             } else {
-                s->geometry = SkPath::Polygon({pts.data(), pts.size()}, false);
+                s->geometry = SkPath::Polygon({points.data(), points.size()}, false);
             }
     }
 }
@@ -111,22 +113,26 @@ namespace {
 sk_sp<SkImage> BrushImage(const char* key, const char* png) {
     static std::mutex lock;
     static std::map<std::string, sk_sp<SkImage>> made;
-    const std::lock_guard<std::mutex> hold(lock);
-    if (auto it = made.find(key); it != made.end()) return it->second;
+    {
+        const std::lock_guard<std::mutex> hold(lock);
+        if (auto it = made.find(key); it != made.end()) return it->second;
+    }
+    const size_t length = std::strlen(png);
     size_t size = 0;
     sk_sp<SkImage> image;
-    if (SkBase64::Decode(png, std::strlen(png), nullptr, &size) == SkBase64::kNoError && size > 0) {
+    if (SkBase64::Decode(png, length, nullptr, &size) == SkBase64::kNoError && size > 0) {
         sk_sp<SkData> data = SkData::MakeUninitialized(size);
-        if (SkBase64::Decode(png, std::strlen(png), data->writable_data(), &size) == SkBase64::kNoError) {
+        if (SkBase64::Decode(png, length, data->writable_data(), &size) == SkBase64::kNoError) {
             image = SkImages::DeferredFromEncodedData(SkData::MakeSubset(data.get(), 0, size));
             if (image && (image->width() > 1024 || image->height() > 1024)) image = nullptr;
             if (image) image = image->makeRasterImage();
             if (image) image = image->withDefaultMipmaps();
         }
     }
+    const std::lock_guard<std::mutex> hold(lock);
     if (made.size() > 64) made.clear();
-    made[key] = image;
-    return image;
+    auto [it, fresh] = made.try_emplace(key, image);
+    return fresh ? image : it->second;
 }
 
 void ParseStrokeList(const XmlNode& holder, bool alight, std::vector<FreehandStroke>* out) {
@@ -199,9 +205,9 @@ void ParseStrokeList(const XmlNode& holder, bool alight, std::vector<FreehandStr
             s.width *= s.tool == kBrush ? kAlightBrushWidth : kAlightPenWidth;
             s.hardness = std::min(s.hardness, s.tool == kBrush ? kAlightBrushHardness : kAlightPenHardness);
         }
-        BuildGeometry(&s, pts, pressure);
-        if (const char* area = n->attr("fill"); s.tool == kEraser && area && !strcmp(area, "true") && pts.size() > 2) {
-            s.geometry = SkPath::Polygon({pts.data(), pts.size()}, true);
+        BuildGeometry(&s, std::move(pts), pressure);
+        if (const char* area = n->attr("fill"); s.tool == kEraser && area && !strcmp(area, "true") && s.points.size() > 2) {
+            s.geometry = SkPath::Polygon({s.points.data(), s.points.size()}, true);
             s.filled = true;
         }
         out->push_back(std::move(s));
@@ -213,6 +219,20 @@ void ParseStrokeList(const XmlNode& holder, bool alight, std::vector<FreehandStr
 void ParseStrokes(const XmlNode& drawing, Layer* layer) {
     const char* look = drawing.attr("strokeLook");
     ParseStrokeList(drawing, look && !strcmp(look, "alight"), &layer->strokes);
+    layer->hasDrawingEraser = false;
+    SkRect all = SkRect::MakeEmpty();
+    bool any = false;
+    for (const FreehandStroke& s : layer->strokes) {
+        layer->hasDrawingEraser |= s.tool == kEraser;
+        if (s.geometry.isEmpty()) continue;
+        SkRect box = s.geometry.getBounds();
+        if (!s.filled) box.outset(s.width / 2, s.width / 2);
+        const float soft = (1 - s.hardness) * std::max(s.width, 0.0f) / 4;
+        box.outset(soft * 3 + 1, soft * 3 + 1);
+        if (any) all.join(box); else all = box;
+        any = true;
+    }
+    layer->drawingAllBounds = any ? all : SkRect::MakeEmpty();
 }
 
 void ParsePaint(const XmlNode& node, Layer* layer) {
@@ -298,6 +318,12 @@ void Slice(const FreehandStroke& s, float lo, float hi, float step, std::vector<
 
 template <typename F> void EachPiece(const Layer& layer, float t, F&& draw) {
     const Reveal r = RevealOf(layer, t);
+    if (r.start <= 0 && r.end >= 1 && !r.tapered) {
+        for (const FreehandStroke& s : layer.strokes) {
+            if (!s.geometry.isEmpty()) draw(s, s.geometry, s.filled, s.points, s.radius, s.alpha);
+        }
+        return;
+    }
     float total = 0;
     std::vector<float> lengths;
     for (const FreehandStroke& s : layer.strokes) total += lengths.emplace_back(Length(s));
@@ -318,8 +344,9 @@ template <typename F> void EachPiece(const Layer& layer, float t, F&& draw) {
         std::vector<float> radius, along, index, alpha;
         Slice(s, lo, hi, taper ? std::max(length / 200, 1.5f) : 0, &pts, &radius, &along, &index);
         if (pts.empty()) continue;
+        const bool dabbed = s.brushed && (s.spacing > 0 || s.tip);
         for (float k : index) {
-            if (s.alpha.empty()) break;
+            if (!dabbed || s.alpha.empty()) break;
             const size_t i = std::min((size_t)k, s.alpha.size() - 1), j = std::min(i + 1, s.alpha.size() - 1);
             alpha.push_back(s.alpha[i] + (s.alpha[j] - s.alpha[i]) * (k - i));
         }
@@ -464,11 +491,14 @@ void Dabs(SkCanvas* canvas, const FreehandStroke& s, const std::vector<SkPoint>&
     std::vector<SkRect> cells;
     std::vector<SkColor> colors;
     const float w = sprite->width(), h = sprite->height(), half = std::max(w, h) / 2.0f;
+    SkRect cull = SkRect::MakeEmpty();
     const auto dab = [&](SkPoint p, float r, float a) {
         const float scale = std::max(r, 0.05f) / half;
         xforms.push_back(SkRSXform::Make(scale, 0, p.fX - w / 2 * scale, p.fY - h / 2 * scale));
         cells.push_back(SkRect::MakeWH(w, h));
         colors.push_back(SkColorSetA(SK_ColorWHITE, (U8CPU)std::lround(std::clamp(a, 0.0f, 1.0f) * 255)));
+        const SkRect at = SkRect::MakeLTRB(p.fX - r, p.fY - r, p.fX + r, p.fY + r);
+        if (cull.isEmpty()) cull = at; else cull.join(at);
     };
     const auto alphaAt = [&](size_t i) { return i < alpha.size() ? alpha[i] : 1.0f; };
     dab(pts[0], radius[0], alphaAt(0));
@@ -489,7 +519,8 @@ void Dabs(SkCanvas* canvas, const FreehandStroke& s, const std::vector<SkPoint>&
             dab(pts[i] + (pts[i + 1] - pts[i]) * v, radius[i] + (radius[i + 1] - radius[i]) * v, alphaAt(i) + (alphaAt(i + 1) - alphaAt(i)) * v);
         }
     }
-    canvas->drawAtlas(sprite.get(), xforms, cells, colors, SkBlendMode::kModulate, SkSamplingOptions(SkFilterMode::kLinear, SkMipmapMode::kLinear), nullptr, nullptr);
+    if (cull.isEmpty() || !cull.intersect(canvas->getLocalClipBounds())) return;
+    canvas->drawAtlas(sprite.get(), xforms, cells, colors, SkBlendMode::kModulate, SkSamplingOptions(SkFilterMode::kLinear, SkMipmapMode::kLinear), &cull, nullptr);
 }
 
 void PaintStroke(SkCanvas* canvas, const FreehandStroke& s, const SkPath& geometry, bool filled, const float c[4], float opacity,
@@ -538,16 +569,15 @@ void PaintStroke(SkCanvas* canvas, const FreehandStroke& s, const SkPath& geomet
 
 void DrawDrawing(SkCanvas* canvas, const Layer& layer, float opacity, float t) {
     const Anim* recolor = StrokeRecolor(layer);
-    bool erases = false;
-    for (const FreehandStroke& s : layer.strokes) erases |= s.tool == kEraser;
-    if (erases) canvas->saveLayer(nullptr, nullptr);
+    float tint[4];
+    if (recolor) for (int i = 0; i < 4; i++) tint[i] = recolor->get(i, t, 1);
+    const bool bounded = layer.hasDrawingEraser && !layer.drawingAllBounds.isEmpty();
+    if (bounded) canvas->saveLayer(&layer.drawingAllBounds, nullptr);
     EachPiece(layer, t, [&](const FreehandStroke& s, const SkPath& geometry, bool filled, const std::vector<SkPoint>& pts,
                             const std::vector<float>& radius, const std::vector<float>& alpha) {
-        const float c[4] = {recolor ? recolor->get(0, t, 1) : s.color[0], recolor ? recolor->get(1, t, 1) : s.color[1],
-                            recolor ? recolor->get(2, t, 1) : s.color[2], recolor ? recolor->get(3, t, 1) : s.color[3]};
-        PaintStroke(canvas, s, geometry, filled, c, opacity, pts, radius, alpha);
+        PaintStroke(canvas, s, geometry, filled, recolor ? tint : s.color, opacity, pts, radius, alpha);
     });
-    if (erases) canvas->restore();
+    if (bounded) canvas->restore();
 }
 
 void DrawPaint(SkCanvas* canvas, const Layer& layer) {
@@ -596,7 +626,12 @@ SkPath DrawingBounds(const Layer& layer) {
 SkPath DrawingStrokes(const Layer& layer) {
     SkPathBuilder b;
     for (const FreehandStroke& s : layer.strokes) {
-        if (s.tool != kEraser && s.points.size() > 1) b.addPolygon({s.points.data(), s.points.size()}, s.tool == kFill);
+        if (s.tool == kEraser) continue;
+        if ((s.tool == kPen || s.tool == kFill) && s.points.size() > 1 && !s.geometry.isEmpty()) {
+            b.addPath(s.geometry);
+        } else if (s.points.size() > 1) {
+            b.addPolygon({s.points.data(), s.points.size()}, s.tool == kFill);
+        }
     }
     return b.detach();
 }

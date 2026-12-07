@@ -3,6 +3,7 @@ package app.absentmotion.library
 import app.absentmotion.platform.Context
 import java.io.File
 import java.net.URI
+import java.nio.file.Path
 
 fun openableUri(uri: String): String {
     if (uri.substringBefore(':', "").lowercase() !in OPENABLE_SCHEMES) throw SecurityException("Not a local media address")
@@ -17,13 +18,16 @@ internal fun modelFolder(uri: String): File? {
 }
 
 class MediaAccess private constructor(private val filesDir: File?, private val own: List<File> = emptyList()) {
+    private val base: Path? = filesDir?.let { runCatching { it.canonicalFile.toPath() }.getOrNull() }
+    private val owns: List<Path> = own.mapNotNull { runCatching { it.canonicalFile.toPath() }.getOrNull() }
+
     fun allows(uri: String): Boolean = allows(uri, app.absentmotion.platform.PlatformFeatures.userFiles)
 
     private fun allows(uri: String, userFiles: Boolean): Boolean {
         if (filesDir == null) return true
         return when (uri.substringBefore(':', "").lowercase()) {
             "content" -> uri.startsWith("content://", ignoreCase = true) && uri.substring("content://".length).substringBefore('/').isNotEmpty()
-            "file" -> inMediaFolder(filesDir, uri) || own.any { inside(it, uri) } || userFiles && !inside(filesDir, uri)
+            "file" -> base?.let { inMediaFolder(it, uri) } == true || owns.any { inside(it, uri) } || userFiles && base?.let { !inside(it, uri) } == true
             else -> false
         }
     }
@@ -48,16 +52,14 @@ class MediaAccess private constructor(private val filesDir: File?, private val o
 
         fun forApp(context: Context): MediaAccess = forPhone(context.filesDir)
 
-        private fun inside(dir: File, uri: String): Boolean = try {
-            val base = dir.canonicalFile.toPath()
+        private fun inside(dir: Path, uri: String): Boolean = try {
             val path = File(URI(uri)).canonicalFile.toPath()
-            path.startsWith(base) && path != base
+            path.startsWith(dir) && path != dir
         } catch (e: Exception) {
             false
         }
 
-        private fun inMediaFolder(filesDir: File, uri: String): Boolean = try {
-            val base = filesDir.canonicalFile.toPath()
+        private fun inMediaFolder(base: Path, uri: String): Boolean = try {
             val path = File(URI(uri)).canonicalFile.toPath()
             val inside = if (path.startsWith(base) && path != base) base.relativize(path) else null
             when (inside?.getName(0)?.toString()) {

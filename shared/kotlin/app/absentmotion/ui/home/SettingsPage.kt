@@ -53,6 +53,8 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.graphicsLayer
@@ -172,7 +174,7 @@ private fun Header(title: String, scroll: ScrollState, onBack: () -> Unit) {
                 Icon(icon("back"), stringResource(R.string.home_back), Modifier.size(24.dp), tint = Am.HomeInk)
             }
             Spacer(Modifier.width(4.dp))
-            Text(title, color = Am.HomeInk, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+            Text(title, Modifier.semantics { heading() }, color = Am.HomeInk, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
         }
         Box(Modifier.fillMaxWidth().height(1.dp).graphicsLayer { alpha = lined }.background(Am.HomeLine))
     }
