@@ -23,6 +23,7 @@ import app.absentmotion.ui.editor.effects.AddedEffectImport
 import app.absentmotion.ui.theme.Am
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -34,6 +35,8 @@ internal fun PackUpdateAlert(settings: AppSettings, engine: (() -> EngineThread)
     val importer = remember(context) { AddedEffectImport(context, engine) }
     var update by remember { mutableStateOf<PackUpdate?>(null) }
     LaunchedEffect(Unit) {
+        delay(5_000)
+        if (!withContext(Dispatchers.IO) { PackUpdates.due(context) }) return@LaunchedEffect
         val running = engine()
         running.awaitEffects()
         update = withContext(Dispatchers.IO) { runCatching { PackUpdates.check(context, running.effects.value) }.getOrNull() }
