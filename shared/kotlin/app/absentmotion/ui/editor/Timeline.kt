@@ -2296,6 +2296,7 @@ private fun DrawScope.drawDeskFrame(view: TimelineView, time: TimeScale) {
     val ink = if (snapOn) Am.Accent else Am.Inactive
     val cx = size.width - 18.dp.toPx()
     val cy = view.rulerH * 0.5f
+    drawCircle(Am.Panel, 13.dp.toPx(), Offset(cx, cy))
     val legW = 3.dp.toPx()
     val legH = 8.dp.toPx()
     val half = 6.dp.toPx()
