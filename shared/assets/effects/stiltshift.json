@@ -1,0 +1,68 @@
+{
+ "id": "stiltshift",
+ "name": "S_TiltShift",
+ "category": "ae",
+ "group": "aeblur",
+ "since": "5.5.5",
+ "description": "Tilt-shift miniature: a sharp band around Focus Center at Angle, a smooth Transition, a per-pixel disc blur up to Max Blur and a Saturation Boost for the toy look.",
+ "params": [
+  {
+   "id": "center",
+   "label": "Focus Center",
+   "type": "point",
+   "default": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": "angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 0,
+   "min": -360,
+   "max": 360,
+   "step": 0.5
+  },
+  {
+   "id": "focusWidth",
+   "label": "Focus Width",
+   "type": "float",
+   "default": 0.2,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "transition",
+   "label": "Transition",
+   "type": "float",
+   "default": 0.15,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "maxBlur",
+   "label": "Max Blur",
+   "type": "float",
+   "default": 20,
+   "min": 0,
+   "max": 200,
+   "step": 0.1,
+   "unit": "px"
+  },
+  {
+   "id": "saturation",
+   "label": "Saturation Boost",
+   "type": "float",
+   "default": 1.2,
+   "min": 0,
+   "max": 2,
+   "step": 0.01
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float2 center;\nuniform float angle;\nuniform float focusWidth;\nuniform float transition;\nuniform float maxBlur;\nuniform float saturation;\nfloat luma(float3 c) { return dot(c, float3(0.2126, 0.7152, 0.0722)); }\nfloat dither(float2 p) {\n    return fract(52.9829189 * fract(dot(p, float2(0.06711056, 0.00583715))));\n}\nhalf4 finish(half4 c) {\n    float a = c.a;\n    float3 rgb = a > 0.0 ? float3(c.rgb) / a : float3(0.0);\n    float l = luma(rgb);\n    rgb = clamp(mix(float3(l), rgb, max(saturation, 0.0)), 0.0, 1.0);\n    return half4(half3(rgb) * a, a);\n}\nhalf4 main(float2 coord) {\n    float2 c = center * size;\n    float rad = radians(angle);\n    float2 normal = float2(-sin(rad), cos(rad));\n    float d = abs(dot(coord - c, normal));\n    float span = min(size.x, size.y);\n    float w = max(focusWidth, 0.0) * span;\n    float soft = max(transition * span, 1.0);\n    float k = smoothstep(w, w + soft, d);\n    float radius = k * max(maxBlur, 0.0);\n    if (radius < 0.5) return finish(image.eval(coord));\n    float2 lo = screen.xy + 0.5;\n    float2 hi = screen.xy + screen.zw - 0.5;\n    float jitter = dither(coord);\n    float4 sum = float4(0.0);\n    for (int i = 0; i < 24; i++) {\n        float r = sqrt((float(i) + 0.5) / 24.0) * radius;\n        float a = float(i) * 2.3999632 + jitter * 6.2831853;\n        sum += float4(image.eval(clamp(coord + float2(cos(a), sin(a)) * r, lo, hi)));\n    }\n    return finish(half4(sum / 24.0));\n}\n"
+}

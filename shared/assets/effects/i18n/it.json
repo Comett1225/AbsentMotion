@@ -10460,6 +10460,53 @@
      "label": "Lunghezza sfocatura"
     }
    }
+  },
+  "ccradialfastblur": {
+   "name": "CC Radial Fast Blur",
+   "description": "Sfocatura radiale dello zoom verso il Centro: i campioni vanno dal pixel al punto di messa a fuoco con la forza di Quantità; Zoom fa media, prende il più chiaro o il più scuro.",
+   "params": {
+    "center": {
+     "label": "Centro"
+    },
+    "amount": {
+     "label": "Quantità"
+    },
+    "mode": {
+     "label": "Zoom",
+     "options": [
+      "Standard",
+      "Più chiaro",
+      "Più scuro"
+     ]
+    },
+    "samples": {
+     "label": "Campioni"
+    }
+   }
+  },
+  "stiltshift": {
+   "name": "S_TiltShift",
+   "description": "Miniatura tilt-shift: una banda nitida attorno al centro di messa a fuoco secondo l'Angolo, una Transizione morbida, una sfocatura a disco per pixel fino alla Sfocatura max. e una saturazione per l'effetto giocattolo.",
+   "params": {
+    "center": {
+     "label": "Centro messa a fuoco"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "focusWidth": {
+     "label": "Larghezza fuoco"
+    },
+    "transition": {
+     "label": "Transizione"
+    },
+    "maxBlur": {
+     "label": "Sfocatura max."
+    },
+    "saturation": {
+     "label": "Saturazione"
+    }
+   }
   }
  }
 }

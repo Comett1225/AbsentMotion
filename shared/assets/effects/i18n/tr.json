@@ -10460,6 +10460,53 @@
      "label": "Bulanıklık uzunluğu"
     }
    }
+  },
+  "ccradialfastblur": {
+   "name": "CC Radial Fast Blur",
+   "description": "Merkeze doğru radyal zoom bulanıklığı: örnekler Miktar gücüyle pikselden odak noktasına gider; Zoom ortalama, en parlak veya en koyu değeri alır.",
+   "params": {
+    "center": {
+     "label": "Merkez"
+    },
+    "amount": {
+     "label": "Miktar"
+    },
+    "mode": {
+     "label": "Zoom",
+     "options": [
+      "Standart",
+      "En parlak",
+      "En koyu"
+     ]
+    },
+    "samples": {
+     "label": "Örnekler"
+    }
+   }
+  },
+  "stiltshift": {
+   "name": "S_TiltShift",
+   "description": "Tilt-shift minyatür: Odak merkezi çevresinde Açı boyunca keskin bir bant, yumuşak Geçiş, Maks. bulanıklığa kadar piksel başına disk bulanıklığı ve oyuncak görünümü için doygunluk artışı.",
+   "params": {
+    "center": {
+     "label": "Odak merkezi"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "focusWidth": {
+     "label": "Odak genişliği"
+    },
+    "transition": {
+     "label": "Geçiş"
+    },
+    "maxBlur": {
+     "label": "Maks. bulanıklık"
+    },
+    "saturation": {
+     "label": "Doygunluk"
+    }
+   }
   }
  }
 }

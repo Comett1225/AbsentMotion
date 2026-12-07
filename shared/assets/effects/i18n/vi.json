@@ -10460,6 +10460,53 @@
      "label": "Độ dài nhòe"
     }
    }
+  },
+  "ccradialfastblur": {
+   "name": "CC Radial Fast Blur",
+   "description": "Nhòe zoom hướng tâm: mẫu chạy từ điểm ảnh tới tâm lấy nét theo Lượng; Zoom chọn trung bình, sáng nhất hoặc tối nhất.",
+   "params": {
+    "center": {
+     "label": "Tâm"
+    },
+    "amount": {
+     "label": "Lượng"
+    },
+    "mode": {
+     "label": "Thu phóng",
+     "options": [
+      "Chuẩn",
+      "Sáng nhất",
+      "Tối nhất"
+     ]
+    },
+    "samples": {
+     "label": "Mẫu"
+    }
+   }
+  },
+  "stiltshift": {
+   "name": "S_TiltShift",
+   "description": "Mô hình tilt-shift: dải nét quanh tâm lấy nét theo Góc, Chuyển tiếp mềm, nhòe đĩa từng điểm ảnh tới Nhòe tối đa và tăng độ bão hòa cho vẻ đồ chơi.",
+   "params": {
+    "center": {
+     "label": "Tâm lấy nét"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "focusWidth": {
+     "label": "Độ rộng lấy nét"
+    },
+    "transition": {
+     "label": "Chuyển tiếp"
+    },
+    "maxBlur": {
+     "label": "Nhòe tối đa"
+    },
+    "saturation": {
+     "label": "Độ bão hòa"
+    }
+   }
   }
  }
 }

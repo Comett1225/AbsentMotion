@@ -10460,6 +10460,53 @@
      "label": "Haba ng blur"
     }
    }
+  },
+  "ccradialfastblur": {
+   "name": "CC Radial Fast Blur",
+   "description": "Radial zoom blur patungo sa Sentro: ang mga sample ay mula sa pixel hanggang sa focus point na may lakas ng Halaga; ang Zoom ay average, pinakamaliwanag o pinakamadilim.",
+   "params": {
+    "center": {
+     "label": "Sentro"
+    },
+    "amount": {
+     "label": "Halaga"
+    },
+    "mode": {
+     "label": "Zoom",
+     "options": [
+      "Standard",
+      "Pinakamaliwanag",
+      "Pinakamadilim"
+     ]
+    },
+    "samples": {
+     "label": "Mga sample"
+    }
+   }
+  },
+  "stiltshift": {
+   "name": "S_TiltShift",
+   "description": "Tilt-shift miniature: matalim na banda sa paligid ng sentro ng focus sa Anggulo, malambot na Transisyon, per-pixel na disc blur hanggang Max na blur at saturation boost para sa toy look.",
+   "params": {
+    "center": {
+     "label": "Sentro ng focus"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "focusWidth": {
+     "label": "Lapad ng focus"
+    },
+    "transition": {
+     "label": "Transisyon"
+    },
+    "maxBlur": {
+     "label": "Max na blur"
+    },
+    "saturation": {
+     "label": "Saturasyon"
+    }
+   }
   }
  }
 }

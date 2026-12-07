@@ -10460,6 +10460,53 @@
      "label": "블러 길이"
     }
    }
+  },
+  "ccradialfastblur": {
+   "name": "CC Radial Fast Blur",
+   "description": "중심을 향하는 방사형 줌 흐림: 샘플이 양의 강도로 픽셀에서 초점까지 이동하고, 줌은 평균, 가장 밝은 값 또는 가장 어두운 값을 고릅니다.",
+   "params": {
+    "center": {
+     "label": "중심"
+    },
+    "amount": {
+     "label": "양"
+    },
+    "mode": {
+     "label": "줌",
+     "options": [
+      "표준",
+      "가장 밝게",
+      "가장 어둡게"
+     ]
+    },
+    "samples": {
+     "label": "샘플"
+    }
+   }
+  },
+  "stiltshift": {
+   "name": "S_TiltShift",
+   "description": "틸트시프트 미니어처: 초점 중심 주변의 각도에 따른 선명한 띠, 부드러운 전환, 최대 흐림까지 픽셀별 원반 흐림, 장난감 느낌의 채도 향상.",
+   "params": {
+    "center": {
+     "label": "초점 중심"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "focusWidth": {
+     "label": "초점 너비"
+    },
+    "transition": {
+     "label": "전환"
+    },
+    "maxBlur": {
+     "label": "최대 흐림"
+    },
+    "saturation": {
+     "label": "채도"
+    }
+   }
   }
  }
 }

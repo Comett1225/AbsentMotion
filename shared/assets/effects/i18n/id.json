@@ -10460,6 +10460,53 @@
      "label": "Panjang blur"
     }
    }
+  },
+  "ccradialfastblur": {
+   "name": "CC Radial Fast Blur",
+   "description": "Blur zoom radial menuju Pusat: sampel bergerak dari piksel ke titik fokus dengan kekuatan Jumlah; Zoom memilih rata-rata, paling terang atau paling gelap.",
+   "params": {
+    "center": {
+     "label": "Pusat"
+    },
+    "amount": {
+     "label": "Jumlah"
+    },
+    "mode": {
+     "label": "Zoom",
+     "options": [
+      "Standar",
+      "Tercerah",
+      "Tergelap"
+     ]
+    },
+    "samples": {
+     "label": "Sampel"
+    }
+   }
+  },
+  "stiltshift": {
+   "name": "S_TiltShift",
+   "description": "Miniatur tilt-shift: pita tajam di sekitar pusat fokus pada Sudut, Transisi lembut, blur cakram per piksel hingga Blur maks. dan peningkatan saturasi untuk tampilan mainan.",
+   "params": {
+    "center": {
+     "label": "Pusat fokus"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "focusWidth": {
+     "label": "Lebar fokus"
+    },
+    "transition": {
+     "label": "Transisi"
+    },
+    "maxBlur": {
+     "label": "Blur maks."
+    },
+    "saturation": {
+     "label": "Saturasi"
+    }
+   }
   }
  }
 }

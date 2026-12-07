@@ -10460,6 +10460,53 @@
      "label": "Onscherptelengte"
     }
    }
+  },
+  "ccradialfastblur": {
+   "name": "CC Radial Fast Blur",
+   "description": "Radiale zoomonscherpte naar het Midden: monsters lopen met Hoeveelheid van de pixel naar het focuspunt; Zoom middelt, pakt het lichtste of donkerste.",
+   "params": {
+    "center": {
+     "label": "Midden"
+    },
+    "amount": {
+     "label": "Hoeveelheid"
+    },
+    "mode": {
+     "label": "Zoom",
+     "options": [
+      "Standaard",
+      "Lichtst",
+      "Donkerst"
+     ]
+    },
+    "samples": {
+     "label": "Monsters"
+    }
+   }
+  },
+  "stiltshift": {
+   "name": "S_TiltShift",
+   "description": "Tilt-shift miniatuur: een scherpe band rond het scherpstelpunt onder de Hoek, een zachte Overgang, een schijfvervaging per pixel tot de Max. vervaging en extra verzadiging voor het speelgoedeffect.",
+   "params": {
+    "center": {
+     "label": "Scherpstelpunt"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "focusWidth": {
+     "label": "Scherptebreedte"
+    },
+    "transition": {
+     "label": "Overgang"
+    },
+    "maxBlur": {
+     "label": "Max. vervaging"
+    },
+    "saturation": {
+     "label": "Verzadiging"
+    }
+   }
   }
  }
 }

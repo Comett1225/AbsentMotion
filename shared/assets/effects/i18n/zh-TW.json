@@ -10460,6 +10460,53 @@
      "label": "模糊長度"
     }
    }
+  },
+  "ccradialfastblur": {
+   "name": "CC Radial Fast Blur",
+   "description": "朝中心方向的徑向縮放模糊：取樣按數量強度從像素延伸到對焦點，縮放模式取平均、最亮或最暗。",
+   "params": {
+    "center": {
+     "label": "中心"
+    },
+    "amount": {
+     "label": "數量"
+    },
+    "mode": {
+     "label": "縮放",
+     "options": [
+      "標準",
+      "最亮",
+      "最暗"
+     ]
+    },
+    "samples": {
+     "label": "取樣"
+    }
+   }
+  },
+  "stiltshift": {
+   "name": "S_TiltShift",
+   "description": "移軸微縮：沿角度在對焦中心周圍保留清晰條帶，平滑過渡，逐像素圓盤模糊直到最大模糊，並用飽和度增強營造玩具感。",
+   "params": {
+    "center": {
+     "label": "對焦中心"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "focusWidth": {
+     "label": "對焦寬度"
+    },
+    "transition": {
+     "label": "過渡"
+    },
+    "maxBlur": {
+     "label": "最大模糊"
+    },
+    "saturation": {
+     "label": "飽和度"
+    }
+   }
   }
  }
 }

@@ -10460,6 +10460,53 @@
      "label": "Unschärfelänge"
     }
    }
+  },
+  "ccradialfastblur": {
+   "name": "CC Radial Fast Blur",
+   "description": "Radiale Zoom-Unschärfe zum Zentrum: Abtastungen laufen mit Menge vom Pixel zum Fokuspunkt; Zoom mittelt, nimmt das Hellste oder Dunkelste.",
+   "params": {
+    "center": {
+     "label": "Mitte"
+    },
+    "amount": {
+     "label": "Menge"
+    },
+    "mode": {
+     "label": "Zoom",
+     "options": [
+      "Standard",
+      "Hellste",
+      "Dunkelste"
+     ]
+    },
+    "samples": {
+     "label": "Abtastungen"
+    }
+   }
+  },
+  "stiltshift": {
+   "name": "S_TiltShift",
+   "description": "Tilt-Shift-Miniatur: ein scharfer Streifen um die Fokusmitte im Winkel, ein weicher Übergang, eine pixelweise Scheibenunschärfe bis zur maximalen Unschärfe und eine Sättigung für den Spielzeuglook.",
+   "params": {
+    "center": {
+     "label": "Fokusmitte"
+    },
+    "angle": {
+     "label": "Winkel"
+    },
+    "focusWidth": {
+     "label": "Fokusbreite"
+    },
+    "transition": {
+     "label": "Übergang"
+    },
+    "maxBlur": {
+     "label": "Max. Unschärfe"
+    },
+    "saturation": {
+     "label": "Sättigung"
+    }
+   }
   }
  }
 }

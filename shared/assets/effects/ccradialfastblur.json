@@ -1,0 +1,50 @@
+{
+ "id": "ccradialfastblur",
+ "name": "CC Radial Fast Blur",
+ "category": "ae",
+ "group": "aeblur",
+ "since": "5.5.5",
+ "description": "Radial zoom blur towards Center: samples run from the pixel to the focus point with Amount strength, aggregated as Standard average, Brightest or Darkest.",
+ "params": [
+  {
+   "id": "center",
+   "label": "Center",
+   "type": "point",
+   "default": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": "amount",
+   "label": "Amount",
+   "type": "float",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "mode",
+   "label": "Zoom",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Standard",
+    "Brightest",
+    "Darkest"
+   ]
+  },
+  {
+   "id": "samples",
+   "label": "Samples",
+   "type": "float",
+   "default": 32,
+   "min": 8,
+   "max": 64,
+   "step": 1
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float2 center;\nuniform float amount;\nuniform float mode;\nuniform float samples;\nfloat luma(float3 c) { return dot(c, float3(0.2126, 0.7152, 0.0722)); }\nhalf4 main(float2 coord) {\n    float n = clamp(samples, 8.0, 64.0);\n    float2 c = center * size;\n    float2 v = c - coord;\n    float s = clamp(amount, 0.0, 1.0);\n    float2 lo = screen.xy + 0.5;\n    float2 hi = screen.xy + screen.zw - 0.5;\n    float4 sum = float4(0.0);\n    float best = mode > 1.5 ? 2.0 : -1.0;\n    half4 pick = image.eval(coord);\n    for (int i = 0; i < 64; i++) {\n        if (float(i) >= n) break;\n        float t = (float(i) + 0.5) / n;\n        half4 c2 = image.eval(clamp(coord + v * s * t, lo, hi));\n        sum += float4(c2);\n        if (mode > 0.5) {\n            float l = luma(c2.a > 0.0 ? float3(c2.rgb) / float(c2.a) : float3(0.0));\n            if (mode > 1.5 ? l < best : l > best) { best = l; pick = c2; }\n        }\n    }\n    if (mode > 1.5) return pick;\n    if (mode > 0.5) return pick;\n    return half4(sum / n);\n}\n"
+}

@@ -10460,6 +10460,53 @@
      "label": "Panjang kabur"
     }
    }
+  },
+  "ccradialfastblur": {
+   "name": "CC Radial Fast Blur",
+   "description": "Kabur zum radial ke Pusat: sampel bergerak dari piksel ke titik fokus dengan kekuatan Jumlah; Zum memilih purata, paling cerah atau paling gelap.",
+   "params": {
+    "center": {
+     "label": "Pusat"
+    },
+    "amount": {
+     "label": "Jumlah"
+    },
+    "mode": {
+     "label": "Zum",
+     "options": [
+      "Standard",
+      "Paling cerah",
+      "Paling gelap"
+     ]
+    },
+    "samples": {
+     "label": "Sampel"
+    }
+   }
+  },
+  "stiltshift": {
+   "name": "S_TiltShift",
+   "description": "Miniatur tilt-shift: jalur tajam di sekitar pusat fokus pada Sudut, Peralihan lembut, kabur cakera setiap piksel hingga Kabur maks. dan peningkatan ketepuan untuk rupa mainan.",
+   "params": {
+    "center": {
+     "label": "Pusat fokus"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "focusWidth": {
+     "label": "Lebar fokus"
+    },
+    "transition": {
+     "label": "Peralihan"
+    },
+    "maxBlur": {
+     "label": "Kabur maks."
+    },
+    "saturation": {
+     "label": "Ketepuan"
+    }
+   }
   }
  }
 }

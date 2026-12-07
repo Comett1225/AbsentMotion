@@ -10460,6 +10460,53 @@
      "label": "Długość rozmycia"
     }
    }
+  },
+  "ccradialfastblur": {
+   "name": "CC Radial Fast Blur",
+   "description": "Radialne rozmycie zoomu do Środka: próbki biegną od piksela do punktu ostrości z siłą Ilości; Zoom uśrednia, bierze najjaśniejszą lub najciemniejszą.",
+   "params": {
+    "center": {
+     "label": "Środek"
+    },
+    "amount": {
+     "label": "Ilość"
+    },
+    "mode": {
+     "label": "Zoom",
+     "options": [
+      "Standard",
+      "Najjaśniejszy",
+      "Najciemniejszy"
+     ]
+    },
+    "samples": {
+     "label": "Próbki"
+    }
+   }
+  },
+  "stiltshift": {
+   "name": "S_TiltShift",
+   "description": "Miniatura tilt-shift: ostra wstęga wokół środka ostrości pod Kątem, miękkie Przejście, rozmycie dysku na piksel do Maks. rozmycia i wzmocnienie nasycenia dla efektu zabawki.",
+   "params": {
+    "center": {
+     "label": "Środek ostrości"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "focusWidth": {
+     "label": "Szerokość ostrości"
+    },
+    "transition": {
+     "label": "Przejście"
+    },
+    "maxBlur": {
+     "label": "Maks. rozmycie"
+    },
+    "saturation": {
+     "label": "Nasycenie"
+    }
+   }
   }
  }
 }

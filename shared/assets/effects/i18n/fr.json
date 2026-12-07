@@ -10460,6 +10460,53 @@
      "label": "Longueur du flou"
     }
    }
+  },
+  "ccradialfastblur": {
+   "name": "CC Radial Fast Blur",
+   "description": "Flou radial de zoom vers le Centre : les échantillons vont du pixel au point de focus avec la force de Quantité ; Zoom fait la moyenne, prend le plus clair ou le plus sombre.",
+   "params": {
+    "center": {
+     "label": "Centre"
+    },
+    "amount": {
+     "label": "Quantité"
+    },
+    "mode": {
+     "label": "Zoom",
+     "options": [
+      "Standard",
+      "Le plus clair",
+      "Le plus sombre"
+     ]
+    },
+    "samples": {
+     "label": "Échantillons"
+    }
+   }
+  },
+  "stiltshift": {
+   "name": "S_TiltShift",
+   "description": "Miniature tilt-shift : une bande nette autour du centre de mise au point selon l'Angle, une Transition douce, un flou de disque par pixel jusqu'au Flou max. et une saturation pour l'effet jouet.",
+   "params": {
+    "center": {
+     "label": "Centre de mise au point"
+    },
+    "angle": {
+     "label": "Angle"
+    },
+    "focusWidth": {
+     "label": "Largeur de mise au point"
+    },
+    "transition": {
+     "label": "Transition"
+    },
+    "maxBlur": {
+     "label": "Flou max."
+    },
+    "saturation": {
+     "label": "Saturation"
+    }
+   }
   }
  }
 }

@@ -10460,6 +10460,53 @@
      "label": "ブラー長"
     }
    }
+  },
+  "ccradialfastblur": {
+   "name": "CC Radial Fast Blur",
+   "description": "中心に向かう放射状ズームぼかし：サンプルは量の強さでピクセルからフォーカス点へ進み、ズームは平均・最も明るい・最も暗いを選びます。",
+   "params": {
+    "center": {
+     "label": "中心"
+    },
+    "amount": {
+     "label": "量"
+    },
+    "mode": {
+     "label": "ズーム",
+     "options": [
+      "標準",
+      "最も明るい",
+      "最も暗い"
+     ]
+    },
+    "samples": {
+     "label": "サンプル"
+    }
+   }
+  },
+  "stiltshift": {
+   "name": "S_TiltShift",
+   "description": "チルトシフト・ミニチュア：フォーカス中心の周りに角度に沿ったシャープな帯、滑らかな移行、最大ぼかしまでのピクセルごとの円盤ぼかし、玩具風の彩度アップ。",
+   "params": {
+    "center": {
+     "label": "フォーカス中心"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "focusWidth": {
+     "label": "フォーカス幅"
+    },
+    "transition": {
+     "label": "移行"
+    },
+    "maxBlur": {
+     "label": "最大ぼかし"
+    },
+    "saturation": {
+     "label": "彩度"
+    }
+   }
   }
  }
 }

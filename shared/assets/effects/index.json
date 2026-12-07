@@ -246,5 +246,7 @@
  "sglow",
  "semboss",
  "sblur",
- "sblurdirectional"
+ "sblurdirectional",
+ "ccradialfastblur",
+ "stiltshift"
 ]

@@ -10460,6 +10460,53 @@
      "label": "Comprimento do desfoque"
     }
    }
+  },
+  "ccradialfastblur": {
+   "name": "CC Radial Fast Blur",
+   "description": "Desfoque radial de zoom para o Centro: as amostras vão do pixel ao ponto de foco com a força de Quantidade; Zoom faz média, pega o mais claro ou o mais escuro.",
+   "params": {
+    "center": {
+     "label": "Centro"
+    },
+    "amount": {
+     "label": "Quantidade"
+    },
+    "mode": {
+     "label": "Zoom",
+     "options": [
+      "Padrão",
+      "Mais claro",
+      "Mais escuro"
+     ]
+    },
+    "samples": {
+     "label": "Amostras"
+    }
+   }
+  },
+  "stiltshift": {
+   "name": "S_TiltShift",
+   "description": "Miniatura tilt-shift: uma faixa nítida ao redor do centro de foco no Ângulo, uma Transição suave, um desfoque de disco por pixel até o Desfoque máx. e saturação para o efeito de brinquedo.",
+   "params": {
+    "center": {
+     "label": "Centro do foco"
+    },
+    "angle": {
+     "label": "Ângulo"
+    },
+    "focusWidth": {
+     "label": "Largura do foco"
+    },
+    "transition": {
+     "label": "Transição"
+    },
+    "maxBlur": {
+     "label": "Desfoque máx."
+    },
+    "saturation": {
+     "label": "Saturação"
+    }
+   }
   }
  }
 }
