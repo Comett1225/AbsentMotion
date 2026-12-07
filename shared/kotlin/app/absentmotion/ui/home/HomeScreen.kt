@@ -726,9 +726,12 @@ internal fun DateLabel(text: String, first: Boolean, modifier: Modifier = Modifi
     Text(text, modifier.padding(top = if (first) 0.dp else 12.dp, bottom = 12.dp), color = Am.Navy, fontSize = 15.sp, lineHeight = 19.sp)
 }
 
+private val collators = java.util.concurrent.ConcurrentHashMap<java.util.Locale, java.text.Collator>()
+
 internal fun listRows(list: List<ProjectInfo>, byName: Boolean, dates: DateTimeFormatter): List<ListRow> =
     if (byName) {
-        list.sortedWith(compareBy(java.text.Collator.getInstance(dates.locale)) { it.title }).map { ListRow.Card(it) }
+        val collator = collators.computeIfAbsent(dates.locale) { java.text.Collator.getInstance(it) }
+        list.sortedWith(compareBy(collator) { it.title }).map { ListRow.Card(it) }
     } else {
         val zone = ZoneId.systemDefault()
         list.sortedByDescending { it.modified }
