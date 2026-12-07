@@ -4,6 +4,7 @@ import app.absentmotion.model.Easing
 import app.absentmotion.model.Keyframe
 import app.absentmotion.model.Layer
 import app.absentmotion.model.PropRef
+import app.absentmotion.model.effects
 import app.absentmotion.model.isKeyframed
 import app.absentmotion.model.keyframes
 import app.absentmotion.model.withKeyframes
@@ -26,6 +27,11 @@ internal fun Layer.keyframedRefs(): List<PropRef> {
     }
     node.children.filter { it.name == "property" }.forEach { child ->
         if (child.isKeyframed) child["name"]?.let { refs.add(PropRef(PropRef.Kind.Property, it)) }
+    }
+    effects.forEachIndexed { index, effect ->
+        effect.children.filter { it.name == "property" }.forEach { child ->
+            if (child.isKeyframed) child["name"]?.let { refs.add(PropRef(PropRef.Kind.Effect, it, index)) }
+        }
     }
     return refs
 }

@@ -2,6 +2,7 @@ package app.absentmotion
 
 import app.absentmotion.editor.CycleMode
 import app.absentmotion.editor.CycleSettings
+import app.absentmotion.editor.keyframedRefs
 import app.absentmotion.editor.withCycleLoop
 import app.absentmotion.editor.withRuntimeLoop
 import app.absentmotion.editor.withoutRuntimeLoop
@@ -9,6 +10,7 @@ import app.absentmotion.model.Layer
 import app.absentmotion.model.PropRef
 import app.absentmotion.model.XmlNode
 import app.absentmotion.model.keyframes
+import app.absentmotion.model.valueAt
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -90,5 +92,25 @@ class CycleLoopTest {
         assertEquals("pingpong", live.element(PropRef.Scale)!!["loop"])
         assertTrue((live.element(PropRef.Scale)!!["loopPause"]?.toFloatOrNull() ?: 0f) > 0f)
         assertNull(live.withoutRuntimeLoop(PropRef.Scale)!!.element(PropRef.Scale)!!["loop"])
+    }
+
+    @Test fun shownValueFollowsTheRuntimeLoop() {
+        val repeat = XmlNode.parse("""<property name="radius" type="float" loop="repeat"><kf t="0" v="0"/><kf t="0.25" v="10"/></property>""")
+        assertEquals(2f, repeat.valueAt(0.3f)!!.toFloat(), 1e-3f)
+        val pingPong = XmlNode.parse("""<property name="radius" type="float" loop="pingpong"><kf t="0" v="0"/><kf t="0.25" v="10"/></property>""")
+        assertEquals(8f, pingPong.valueAt(0.3f)!!.toFloat(), 1e-3f)
+        val plain = XmlNode.parse("""<property name="radius" type="float"><kf t="0" v="0"/><kf t="0.25" v="10"/></property>""")
+        assertEquals(10f, plain.valueAt(0.3f)!!.toFloat(), 1e-3f)
+    }
+
+    @Test fun effectParametersAreLoopable() {
+        val effect = Layer(XmlNode.parse(
+            """<shape id="1" startTime="0" endTime="4000"><effect id="absent.blur" owner="1"><property name="radius" type="float"><kf t="0" v="0"/><kf t="0.25" v="10"/></property></effect></shape>"""
+        ))
+        val ref = PropRef(PropRef.Kind.Effect, "radius", 0)
+        assertTrue(effect.keyframedRefs().contains(ref))
+        val keys = effect.element(ref)!!.keyframes
+        val looped = effect.withCycleLoop(ref, CycleSettings(mode = CycleMode.Repeat, repeats = 2))!!
+        assertTrue(looped.element(ref)!!.keyframes.size > keys.size)
     }
 }
