@@ -483,7 +483,6 @@ class EditorState(
             if (pending) show(now)
             if (ended) saver.commit(now) else saver.draft(now)
         }
-        saver.flush()
     }
 
     private var drafted: Scene? = null
