@@ -1258,6 +1258,7 @@
     <string name="loop_elastic">Elastic</string>
     <string name="loop_repeat">Ulitin</string>
     <string name="loop_ping_pong">Ping-Pong</string>
+    <string name="loop_live">Live</string>
     <string name="menu_remove_all_bookmarks">Alisin ang lahat ng bookmark</string>
     <string name="menu_no_new_beats">Walang bagong beat na nakita</string>
     <string name="menu_beats_not_found">Hindi mahanap ang mga beat</string>

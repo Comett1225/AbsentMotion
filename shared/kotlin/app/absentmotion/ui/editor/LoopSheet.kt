@@ -35,6 +35,8 @@ import app.absentmotion.editor.CycleSettings
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.keyframedRefs
 import app.absentmotion.editor.withCycleLoop
+import app.absentmotion.editor.withRuntimeLoop
+import app.absentmotion.editor.withoutRuntimeLoop
 import app.absentmotion.model.Layer
 import app.absentmotion.model.PropRef
 import app.absentmotion.model.shownName
@@ -63,6 +65,7 @@ internal fun LoopSheet(state: EditorState, layer: Layer, onClose: () -> Unit) {
     var repeats by remember { mutableIntStateOf(2) }
     var pause by remember { mutableIntStateOf(0) }
     var elastic by remember { mutableStateOf(false) }
+    var live by remember { mutableStateOf(false) }
     val title = stringResource(R.string.loop)
     val propertyLabel = stringResource(R.string.loop_property)
     val modeLabel = stringResource(R.string.loop_mode)
@@ -73,6 +76,8 @@ internal fun LoopSheet(state: EditorState, layer: Layer, onClose: () -> Unit) {
     val cancelLabel = stringResource(R.string.cancel)
     val repeatLabel = stringResource(R.string.loop_repeat)
     val pingPongLabel = stringResource(R.string.loop_ping_pong)
+    val liveLabel = stringResource(R.string.loop_live)
+    val offLabel = stringResource(R.string.compress_sound_off)
     val repeatCounts = listOf(2, 3, 4, 6, 8)
     val pauses = listOf(0, 100, 250, 500, 1000)
     Dialog(onClose, sheetDialogProperties()) {
@@ -103,6 +108,13 @@ internal fun LoopSheet(state: EditorState, layer: Layer, onClose: () -> Unit) {
                     }
                     Row(Modifier.fillMaxWidth().height(34.dp).padding(top = 10.dp), Arrangement.spacedBy(6.dp)) {
                         RampChip(elasticLabel, true, elastic) { elastic = !elastic }
+                        RampChip(liveLabel, true, live) { live = !live }
+                        RampChip(offLabel, true, false) {
+                            refs.getOrNull(refIndex)?.let { ref ->
+                                state.edit { scene -> scene.update(layer.id) { current -> current.withoutRuntimeLoop(ref) ?: current } }
+                                onClose()
+                            }
+                        }
                     }
                     Row(Modifier.fillMaxWidth().padding(top = 16.dp), Arrangement.spacedBy(10.dp)) {
                         Action(cancelLabel, Modifier.weight(1f), onClick = onClose)
@@ -110,7 +122,8 @@ internal fun LoopSheet(state: EditorState, layer: Layer, onClose: () -> Unit) {
                             val ref = refs.getOrNull(refIndex) ?: return@Action
                             state.edit {
                                 it.update(layer.id) { current ->
-                                    current.withCycleLoop(ref, CycleSettings(
+                                    if (live) current.withRuntimeLoop(ref, if (mode == 0) CycleMode.Repeat else CycleMode.PingPong, pause) ?: current
+                                    else current.withCycleLoop(ref, CycleSettings(
                                         mode = if (mode == 0) CycleMode.Repeat else CycleMode.PingPong,
                                         repeats = repeats,
                                         pauseMs = pause,

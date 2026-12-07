@@ -1272,6 +1272,7 @@
     <string name="loop_elastic">Elastico</string>
     <string name="loop_repeat">Ripeti</string>
     <string name="loop_ping_pong">Ping-pong</string>
+    <string name="loop_live">Live</string>
     <string name="menu_remove_all_bookmarks">Rimuovi tutti i segnalibri</string>
     <string name="menu_no_new_beats">Nessun nuovo battito trovato</string>
     <string name="menu_beats_not_found">Impossibile trovare i battiti</string>

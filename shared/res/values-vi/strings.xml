@@ -1244,6 +1244,7 @@
     <string name="loop_elastic">Đàn hồi</string>
     <string name="loop_repeat">Lặp lại</string>
     <string name="loop_ping_pong">Ping-pong</string>
+    <string name="loop_live">Trực tiếp</string>
     <string name="menu_remove_all_bookmarks">Xóa tất cả dấu trang</string>
     <string name="menu_no_new_beats">Không tìm thấy nhịp mới</string>
     <string name="menu_beats_not_found">Không thể tìm thấy nhịp</string>

@@ -53,6 +53,8 @@ struct Anim {
     std::shared_ptr<const LinkContext> linkContext;
     int linkStart = 0, linkEnd = 0, linkRole = 0;
     int64_t linkOwner = 0;
+    int loopMode = 0;
+    float loopPause = 0;
 
     bool empty() const { return value.empty() && keys.empty() && links.empty(); }
     float get(int i, float t, float fallback) const;
