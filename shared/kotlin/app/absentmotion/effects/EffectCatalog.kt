@@ -68,8 +68,8 @@ data class EffectCatalog(
 
     fun search(query: String): List<EffectDefinition> {
         val (named, rest) = tiles.partition { e -> matchesSearch(query, e.name) || e.aliases.any { matchesSearch(query, it) } }
-        val byName = named.map { e -> Triple(e, (e.aliases + e.name).minOf { searchRank(query, it) }, e.name.lowercase()) }
-            .sortedWith(compareBy({ it.second }, { it.third })).map { it.first }
+        val ranks = named.associateWith { e -> (e.aliases + e.name).minOf { searchRank(query, it) } }
+        val byName = named.sortedWith(compareBy({ it.category == "ae" }, { ranks[it] ?: 3 }, { it.name.lowercase() }))
         return byName + rest.filter { matchesSearch(query, it.name, it.description, *it.aliases.toTypedArray()) }.sortedBy { it.name.lowercase() }
     }
 

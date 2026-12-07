@@ -64,7 +64,7 @@ class EffectSearchTest {
         fun before(catalog: EffectCatalog, query: String): List<EffectDefinition> {
             val all = catalog.definitions + catalog.definitions.flatMap { it.shortcutTiles() }
             val byName = all.filter { e -> app.absentmotion.ui.editor.matchesSearch(query, e.name) || e.aliases.any { app.absentmotion.ui.editor.matchesSearch(query, it) } }
-                .sortedWith(compareBy({ e -> (e.aliases + e.name).minOf { searchRank(query, it) } }, { it.name.lowercase() }))
+                .sortedWith(compareBy({ e -> e.category == "ae" }, { e -> (e.aliases + e.name).minOf { searchRank(query, it) } }, { it.name.lowercase() }))
             return byName + all.filter { it !in byName && app.absentmotion.ui.editor.matchesSearch(query, it.name, it.description, *it.aliases.toTypedArray()) }.sortedBy { it.name.lowercase() }
         }
         for (language in listOf("en", "de", "ru", "ja", "ar")) {
