@@ -188,7 +188,7 @@ class EffectPackTest {
         val ae = catalog.definitions.filter { it.category == "ae" }
         assertTrue(ae.isNotEmpty())
         assertTrue(ae.all { it.group != null && it.group in EffectCatalog.AeGroups })
-        assertEquals(listOf("aecolor", "aeshake"), catalog.aeGroups().map { it.first })
+        assertEquals(listOf("aecolor", "aeshake", "aeblur", "aestylize"), catalog.aeGroups().map { it.first })
     }
 
     @Test fun thumbnailsStaySmallAndMovingEffectsAnimate() {

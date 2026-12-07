@@ -10369,6 +10369,45 @@
      "label": "양"
     }
    }
+  },
+  "sglow": {
+   "name": "S_Glow",
+   "description": "Sapphire 스타일 글로우: 임계값 이상의 하이라이트를 유지하고 흐림으로 부드럽게 한 뒤 강도와 색상으로 조정해 레이어 위에 빛을 더합니다.",
+   "params": {
+    "threshold": {
+     "label": "임계값"
+    },
+    "blur": {
+     "label": "흐림"
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "color": {
+     "label": "색상"
+    },
+    "amount": {
+     "label": "양"
+    }
+   }
+  },
+  "semboss": {
+   "name": "S_Emboss",
+   "description": "Sapphire 스타일 엠보스: 각도에서 높이와 광택으로 레이어를 비추어 가장자리를 돋을새김으로 만듭니다. 양으로 원본과 섞습니다.",
+   "params": {
+    "angle": {
+     "label": "각도"
+    },
+    "height": {
+     "label": "높이"
+    },
+    "shine": {
+     "label": "광택"
+    },
+    "amount": {
+     "label": "양"
+    }
+   }
   }
  }
 }

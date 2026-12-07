@@ -10369,6 +10369,45 @@
      "label": "数量"
     }
    }
+  },
+  "sglow": {
+   "name": "S_Glow",
+   "description": "Sapphire 风格的发光：保留阈值以上的高光，用模糊柔化，再用强度和颜色调整，然后把光晕叠加到图层上。",
+   "params": {
+    "threshold": {
+     "label": "阈值"
+    },
+    "blur": {
+     "label": "模糊"
+    },
+    "intensity": {
+     "label": "强度"
+    },
+    "color": {
+     "label": "颜色"
+    },
+    "amount": {
+     "label": "数量"
+    }
+   }
+  },
+  "semboss": {
+   "name": "S_Emboss",
+   "description": "Sapphire 风格的浮雕：从角度方向用高度和光泽照亮图层，把边缘变成凸起的浮雕；数量控制与原图的混合。",
+   "params": {
+    "angle": {
+     "label": "角度"
+    },
+    "height": {
+     "label": "高度"
+    },
+    "shine": {
+     "label": "光泽"
+    },
+    "amount": {
+     "label": "数量"
+    }
+   }
   }
  }
 }

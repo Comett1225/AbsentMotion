@@ -10369,6 +10369,45 @@
      "label": "Hoeveelheid"
     }
    }
+  },
+  "sglow": {
+   "name": "S_Glow",
+   "description": "Gloed in Sapphire-stijl: houdt hooglichten boven de Drempel, verzacht ze met Vervagen, kleurt en schaalt ze met Intensiteit en Kleur, en legt de gloed over de laag.",
+   "params": {
+    "threshold": {
+     "label": "Drempel"
+    },
+    "blur": {
+     "label": "Vervagen"
+    },
+    "intensity": {
+     "label": "Intensiteit"
+    },
+    "color": {
+     "label": "Kleur"
+    },
+    "amount": {
+     "label": "Hoeveelheid"
+    }
+   }
+  },
+  "semboss": {
+   "name": "S_Emboss",
+   "description": "Reliëf in Sapphire-stijl: belicht de laag vanuit de Hoek met Hoogte en Glans, waardoor randen een verhoogd reliëf krijgen; Hoeveelheid mengt terug naar het origineel.",
+   "params": {
+    "angle": {
+     "label": "Hoek"
+    },
+    "height": {
+     "label": "Hoogte"
+    },
+    "shine": {
+     "label": "Glans"
+    },
+    "amount": {
+     "label": "Hoeveelheid"
+    }
+   }
   }
  }
 }

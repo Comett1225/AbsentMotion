@@ -10369,6 +10369,45 @@
      "label": "Jumlah"
     }
    }
+  },
+  "sglow": {
+   "name": "S_Glow",
+   "description": "Cahaya bergaya Sapphire: mempertahankan sorotan di atas Ambang, melembutkannya dengan Blur, mewarnai dan menskalakannya dengan Intensitas dan Warna, lalu menambahkan cahaya di atas lapisan.",
+   "params": {
+    "threshold": {
+     "label": "Ambang"
+    },
+    "blur": {
+     "label": "Blur"
+    },
+    "intensity": {
+     "label": "Intensitas"
+    },
+    "color": {
+     "label": "Warna"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
+  },
+  "semboss": {
+   "name": "S_Emboss",
+   "description": "Relief bergaya Sapphire: menyinari lapisan dari Sudut dengan Tinggi dan Kilau, mengubah tepi menjadi relief timbul; Jumlah mencampur dengan aslinya.",
+   "params": {
+    "angle": {
+     "label": "Sudut"
+    },
+    "height": {
+     "label": "Tinggi"
+    },
+    "shine": {
+     "label": "Kilau"
+    },
+    "amount": {
+     "label": "Jumlah"
+    }
+   }
   }
  }
 }

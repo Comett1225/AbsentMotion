@@ -10369,6 +10369,45 @@
      "label": "Quantité"
     }
    }
+  },
+  "sglow": {
+   "name": "S_Glow",
+   "description": "Éclat façon Sapphire : garde les hautes lumières au-dessus du Seuil, les adoucit avec Flou, les teinte et les dose avec Intensité et Couleur, puis ajoute l'éclat sur le calque.",
+   "params": {
+    "threshold": {
+     "label": "Seuil"
+    },
+    "blur": {
+     "label": "Flou"
+    },
+    "intensity": {
+     "label": "Intensité"
+    },
+    "color": {
+     "label": "Couleur"
+    },
+    "amount": {
+     "label": "Quantité"
+    }
+   }
+  },
+  "semboss": {
+   "name": "S_Emboss",
+   "description": "Relief façon Sapphire : éclaire le calque depuis l'Angle avec Hauteur et Éclat, transformant les bords en relief ; Quantité ramène vers l'original.",
+   "params": {
+    "angle": {
+     "label": "Angle"
+    },
+    "height": {
+     "label": "Hauteur"
+    },
+    "shine": {
+     "label": "Éclat"
+    },
+    "amount": {
+     "label": "Quantité"
+    }
+   }
   }
  }
 }

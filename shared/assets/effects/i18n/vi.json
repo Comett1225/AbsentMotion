@@ -10369,6 +10369,45 @@
      "label": "Lượng"
     }
    }
+  },
+  "sglow": {
+   "name": "S_Glow",
+   "description": "Phát sáng kiểu Sapphire: giữ các vùng sáng trên Ngưỡng, làm mềm bằng Làm mờ, tô màu và chỉnh bằng Cường độ và Màu, rồi cộng ánh sáng lên lớp.",
+   "params": {
+    "threshold": {
+     "label": "Ngưỡng"
+    },
+    "blur": {
+     "label": "Làm mờ"
+    },
+    "intensity": {
+     "label": "Cường độ"
+    },
+    "color": {
+     "label": "Màu"
+    },
+    "amount": {
+     "label": "Lượng"
+    }
+   }
+  },
+  "semboss": {
+   "name": "S_Emboss",
+   "description": "Phù điêu kiểu Sapphire: chiếu sáng lớp từ Góc bằng Chiều cao và Độ bóng, biến viền thành phù điêu nổi; Lượng pha lại với bản gốc.",
+   "params": {
+    "angle": {
+     "label": "Góc"
+    },
+    "height": {
+     "label": "Chiều cao"
+    },
+    "shine": {
+     "label": "Độ bóng"
+    },
+    "amount": {
+     "label": "Lượng"
+    }
+   }
   }
  }
 }

@@ -10369,6 +10369,45 @@
      "label": "Ilość"
     }
    }
+  },
+  "sglow": {
+   "name": "S_Glow",
+   "description": "Poświata w stylu Sapphire: zostawia światła powyżej Progu, zmiękcza je Rozmyciem, barwi i skaluje Intensywnością i Kolorem, a potem dodaje poświatę na warstwę.",
+   "params": {
+    "threshold": {
+     "label": "Próg"
+    },
+    "blur": {
+     "label": "Rozmycie"
+    },
+    "intensity": {
+     "label": "Intensywność"
+    },
+    "color": {
+     "label": "Kolor"
+    },
+    "amount": {
+     "label": "Ilość"
+    }
+   }
+  },
+  "semboss": {
+   "name": "S_Emboss",
+   "description": "Relief w stylu Sapphire: oświetla warstwę pod Kątem z Wysokością i Połyskiem, zamieniając krawędzie w wypukły relief; Ilość miesza z oryginałem.",
+   "params": {
+    "angle": {
+     "label": "Kąt"
+    },
+    "height": {
+     "label": "Wysokość"
+    },
+    "shine": {
+     "label": "Połysk"
+    },
+    "amount": {
+     "label": "Ilość"
+    }
+   }
   }
  }
 }

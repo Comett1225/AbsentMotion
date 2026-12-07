@@ -10369,6 +10369,45 @@
      "label": "Quantidade"
     }
    }
+  },
+  "sglow": {
+   "name": "S_Glow",
+   "description": "Brilho no estilo Sapphire: mantém as luzes acima do Limiar, suaviza com Desfoque, colore e escala com Intensidade e Cor, e adiciona o brilho sobre a camada.",
+   "params": {
+    "threshold": {
+     "label": "Limiar"
+    },
+    "blur": {
+     "label": "Desfoque"
+    },
+    "intensity": {
+     "label": "Intensidade"
+    },
+    "color": {
+     "label": "Cor"
+    },
+    "amount": {
+     "label": "Quantidade"
+    }
+   }
+  },
+  "semboss": {
+   "name": "S_Emboss",
+   "description": "Relevo no estilo Sapphire: ilumina a camada a partir do Ângulo com Altura e Brilho, transformando as bordas em relevo; Quantidade mistura com o original.",
+   "params": {
+    "angle": {
+     "label": "Ângulo"
+    },
+    "height": {
+     "label": "Altura"
+    },
+    "shine": {
+     "label": "Brilho"
+    },
+    "amount": {
+     "label": "Quantidade"
+    }
+   }
   }
  }
 }

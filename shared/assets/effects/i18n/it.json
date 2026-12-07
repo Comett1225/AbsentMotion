@@ -10369,6 +10369,45 @@
      "label": "Quantità"
     }
    }
+  },
+  "sglow": {
+   "name": "S_Glow",
+   "description": "Bagliore in stile Sapphire: mantiene le luci sopra la Soglia, le ammorbidisce con Sfocatura, le colora e scala con Intensità e Colore, poi aggiunge il bagliore sopra il livello.",
+   "params": {
+    "threshold": {
+     "label": "Soglia"
+    },
+    "blur": {
+     "label": "Sfocatura"
+    },
+    "intensity": {
+     "label": "Intensità"
+    },
+    "color": {
+     "label": "Colore"
+    },
+    "amount": {
+     "label": "Quantità"
+    }
+   }
+  },
+  "semboss": {
+   "name": "S_Emboss",
+   "description": "Rilievo in stile Sapphire: illumina il livello dall'Angolo con Altezza e Lucentezza, trasformando i bordi in rilievo; Quantità mescola con l'originale.",
+   "params": {
+    "angle": {
+     "label": "Angolo"
+    },
+    "height": {
+     "label": "Altezza"
+    },
+    "shine": {
+     "label": "Lucentezza"
+    },
+    "amount": {
+     "label": "Quantità"
+    }
+   }
   }
  }
 }

@@ -10369,6 +10369,45 @@
      "label": "量"
     }
    }
+  },
+  "sglow": {
+   "name": "S_Glow",
+   "description": "Sapphire 風のグロー：しきい値を超えたハイライトを残し、ぼかしで柔らかくし、強さと色で色付け・調整して、レイヤーの上に光を加えます。",
+   "params": {
+    "threshold": {
+     "label": "しきい値"
+    },
+    "blur": {
+     "label": "ぼかし"
+    },
+    "intensity": {
+     "label": "強さ"
+    },
+    "color": {
+     "label": "色"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
+  },
+  "semboss": {
+   "name": "S_Emboss",
+   "description": "Sapphire 風のレリーフ：角度から高さと光沢でレイヤーを照らし、エッジを浮き彫りにします。量で元の映像と混ぜられます。",
+   "params": {
+    "angle": {
+     "label": "角度"
+    },
+    "height": {
+     "label": "高さ"
+    },
+    "shine": {
+     "label": "光沢"
+    },
+    "amount": {
+     "label": "量"
+    }
+   }
   }
  }
 }

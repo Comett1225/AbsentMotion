@@ -10369,6 +10369,45 @@
      "label": "Halaga"
     }
    }
+  },
+  "sglow": {
+   "name": "S_Glow",
+   "description": "Kinang na istilong Sapphire: pinapanatili ang mga ilaw sa itaas ng Hangganan, pinapalambot ng Blur, kinukulayan at sinusukat ng Tindi at Kulay, at idinadagdag ang kinang sa layer.",
+   "params": {
+    "threshold": {
+     "label": "Hangganan"
+    },
+    "blur": {
+     "label": "Blur"
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "color": {
+     "label": "Kulay"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
+  },
+  "semboss": {
+   "name": "S_Emboss",
+   "description": "Relief na istilong Sapphire: tinatamaan ang layer mula sa Anggulo gamit ang Taas at Kinang, ginagawang umbok ang mga gilid; ang Halaga ay humahalo pabalik sa orihinal.",
+   "params": {
+    "angle": {
+     "label": "Anggulo"
+    },
+    "height": {
+     "label": "Taas"
+    },
+    "shine": {
+     "label": "Kinang"
+    },
+    "amount": {
+     "label": "Halaga"
+    }
+   }
   }
  }
 }

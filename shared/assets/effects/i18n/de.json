@@ -10369,6 +10369,45 @@
      "label": "Menge"
     }
    }
+  },
+  "sglow": {
+   "name": "S_Glow",
+   "description": "Leuchten im Sapphire-Stil: behält Lichter über dem Schwellenwert, weichzeichnet sie, färbt und skaliert sie mit Intensität und Farbe und legt das Leuchten über die Ebene.",
+   "params": {
+    "threshold": {
+     "label": "Schwellenwert"
+    },
+    "blur": {
+     "label": "Weichzeichnen"
+    },
+    "intensity": {
+     "label": "Intensität"
+    },
+    "color": {
+     "label": "Farbe"
+    },
+    "amount": {
+     "label": "Menge"
+    }
+   }
+  },
+  "semboss": {
+   "name": "S_Emboss",
+   "description": "Relief im Sapphire-Stil: beleuchtet die Ebene aus dem Winkel mit Höhe und Glanz und macht Kanten zu einem erhabenen Relief; Menge mischt zum Original zurück.",
+   "params": {
+    "angle": {
+     "label": "Winkel"
+    },
+    "height": {
+     "label": "Höhe"
+    },
+    "shine": {
+     "label": "Glanz"
+    },
+    "amount": {
+     "label": "Menge"
+    }
+   }
   }
  }
 }

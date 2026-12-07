@@ -10369,6 +10369,45 @@
      "label": "Miktar"
     }
    }
+  },
+  "sglow": {
+   "name": "S_Glow",
+   "description": "Sapphire tarzı parlaklık: Eşiğin üzerindeki ışıkları korur, Bulanıklıkla yumuşatır, Yoğunluk ve Renkle ölçekler, sonra parlaklığı katmanın üzerine ekler.",
+   "params": {
+    "threshold": {
+     "label": "Eşik"
+    },
+    "blur": {
+     "label": "Bulanıklık"
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "color": {
+     "label": "Renk"
+    },
+    "amount": {
+     "label": "Miktar"
+    }
+   }
+  },
+  "semboss": {
+   "name": "S_Emboss",
+   "description": "Sapphire tarzı kabartma: katmanı Açıdan Yükseklik ve Parlaklıkla aydınlatır, kenarları kabartmaya çevirir; Miktar orijinalle karıştırır.",
+   "params": {
+    "angle": {
+     "label": "Açı"
+    },
+    "height": {
+     "label": "Yükseklik"
+    },
+    "shine": {
+     "label": "Parlaklık"
+    },
+    "amount": {
+     "label": "Miktar"
+    }
+   }
   }
  }
 }

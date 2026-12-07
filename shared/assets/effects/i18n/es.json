@@ -10369,6 +10369,45 @@
      "label": "Cantidad"
     }
    }
+  },
+  "sglow": {
+   "name": "S_Glow",
+   "description": "Resplandor al estilo Sapphire: conserva las luces por encima del Umbral, las suaviza con Desenfoque, las tiñe y escala con Intensidad y Color, y añade el brillo sobre la capa.",
+   "params": {
+    "threshold": {
+     "label": "Umbral"
+    },
+    "blur": {
+     "label": "Desenfoque"
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "color": {
+     "label": "Color"
+    },
+    "amount": {
+     "label": "Cantidad"
+    }
+   }
+  },
+  "semboss": {
+   "name": "S_Emboss",
+   "description": "Relieve al estilo Sapphire: ilumina la capa desde el Ángulo con Altura y Brillo, convirtiendo los bordes en un relieve realzado; Cantidad mezcla con el original.",
+   "params": {
+    "angle": {
+     "label": "Ángulo"
+    },
+    "height": {
+     "label": "Altura"
+    },
+    "shine": {
+     "label": "Brillo"
+    },
+    "amount": {
+     "label": "Cantidad"
+    }
+   }
   }
  }
 }
