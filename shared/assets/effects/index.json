@@ -238,5 +238,6 @@
  "textpath",
  "drawingprogress",
  "stroketaper",
- "strokecolor"
+ "strokecolor",
+ "lightsweep"
 ]
