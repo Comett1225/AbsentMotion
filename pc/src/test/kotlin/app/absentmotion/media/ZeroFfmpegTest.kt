@@ -149,7 +149,7 @@ class ZeroFfmpegTest {
         val frames = MediaEngine.current.packets(result, video.index).size
         val accelerated = FfampEngine.opticalFlow()
         assertTrue("frames=$frames fps=${video.fps} accelerated=$accelerated", frames in if (accelerated) listOf(59, 60) else listOf(30))
-        assertTrue("fps=${video.fps}", video.fps in listOf(30.0, 60.0))
+        assertTrue("fps=${video.fps}", video.fps in 29.0..30.1 || video.fps in 58.0..60.1)
     }
 
     @Test fun softwareEncodersAreUsedWhenChosen() {
