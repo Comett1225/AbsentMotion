@@ -103,7 +103,12 @@ internal object DeskEncoders {
 
     val available: Set<String> by lazy { MediaEngine.current.encoders() }
 
-    fun hardware(name: String): Boolean = !name.startsWith("lib") && !name.endsWith("_mf") && !name.endsWith("_ffamp") && name !in setOf("aac", "opus", "flac")
+    fun hardware(name: String): Boolean = when {
+        name.startsWith("lib") || name.endsWith("_ffamp") -> false
+        name == "aac_mf" -> false
+        name.endsWith("_mf") -> true
+        else -> name !in setOf("aac", "opus", "flac")
+    }
 
     fun video(codec: Codec): List<String> = when (codec) {
         Codec.H264 -> listOf("h264_videotoolbox", "h264_nvenc", "h264_qsv", "h264_amf", "h264_vaapi", "h264_mf", "h264_ffamp")
