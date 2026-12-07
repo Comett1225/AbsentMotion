@@ -244,6 +244,7 @@ private val ProxyLineInset = 1.dp
 
 private val GripZone = 30.dp
 private val GripGap = 1.8.dp
+private val SnapButton = 30.dp
 
 private val HandleInset = 9.dp
 private val HandleZone = 22.dp
@@ -396,6 +397,7 @@ fun Timeline(state: EditorState, modifier: Modifier = Modifier) {
         RowSemantics(view)
         TimingStrip(view)
         LockMenu(view)
+        if (deskLayout) PanHandle(view)
         if (!state.lookOnly) LaunchedEffect(view) {
             val reveal = Animatable(lockReveal)
             snapshotFlow { state.selectedId != null || MultiSelect.active && MultiSelect.ids.isNotEmpty() }.collectLatest { on ->
@@ -451,6 +453,31 @@ private fun TimingStrip(view: TimelineView) {
 private fun TimelineSurface(view: TimelineView, modifier: Modifier, content: @Composable BoxScope.() -> Unit) {
     val cursor = if (!deskLayout) Modifier else if (view.resizeHover) Modifier.resizeCursor() else Modifier.pointerHoverIcon(if (view.handHover) PointerIcon.Hand else PointerIcon.Default)
     Box(modifier.then(cursor), content = content)
+}
+
+@Composable
+private fun BoxScope.PanHandle(view: TimelineView) {
+    Box(
+        Modifier.align(Alignment.BottomStart).fillMaxWidth().height(16.dp)
+            .pointerHoverIcon(PointerIcon.Hand)
+            .pointerInput(view) {
+                awaitEachGesture {
+                    val down = awaitFirstDown(requireUnconsumed = false)
+                    view.grabPan(down.position.x)
+                    down.consume()
+                    var change = down
+                    while (change.pressed) {
+                        val event = awaitPointerEvent()
+                        change = event.changes.firstOrNull { it.id == down.id } ?: break
+                        if (change.pressed) {
+                            view.panTo(change.position.x)
+                            change.consume()
+                        }
+                    }
+                    view.endPan()
+                }
+            },
+    )
 }
 
 @Composable
@@ -762,6 +789,7 @@ private sealed interface Hit {
     data class Grip(val id: Long, val start: Boolean) : Hit
     data class Handle(val id: Long) : Hit
     data class Row(val id: Long) : Hit
+    data object Snap : Hit
 }
 
 private enum class Drag(val edit: Boolean = false) { Scrub, Scroll, Pan, Pinch, Spent, Select, TrimStart(true), TrimEnd(true), Reorder(true), Lift(true), Key(true) }
@@ -989,10 +1017,14 @@ private class TimelineView(val state: EditorState, density: Density, private val
 
     fun beginPan(at: Offset): Boolean {
         if (!overPan(at)) return false
-        val bar = panBar() ?: return false
-        panGrab = if (at.x in bar[0]..bar[0] + bar[1]) at.x - bar[0] else bar[1] / 2f
-        panTo(at.x)
+        grabPan(at.x)
         return true
+    }
+
+    fun grabPan(x: Float) {
+        val bar = panBar() ?: return
+        panGrab = if (x in bar[0]..bar[0] + bar[1]) x - bar[0] else bar[1] / 2f
+        panTo(x)
     }
 
     fun panTo(x: Float) {
@@ -1035,7 +1067,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
         val hit = at?.let { hitAt(it) }
         hoveredId = hit?.let { clipId(it) }
         resizeHover = hit is Hit.Grip || at != null && nearHeaderEdge(at.x)
-        handHover = hit is Hit.Eye || hit is Hit.Lock || hit is Hit.Locked || hit is Hit.Header || hit is Hit.Bar || hit is Hit.Key || hit == Hit.Readout || hit == Hit.Ruler || at != null && overPan(at)
+        handHover = hit is Hit.Eye || hit is Hit.Lock || hit is Hit.Locked || hit is Hit.Header || hit is Hit.Bar || hit is Hit.Key || hit == Hit.Readout || hit == Hit.Ruler || hit == Hit.Snap || at != null && overPan(at)
         hoveredKey = (hit as? Hit.Key)?.let { it.id to it.frame }
     }
 
@@ -1294,6 +1326,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
     fun hitAt(at: Offset): Hit {
         if (at.y < rulerH) {
             if (deskLayout && at.x < headerWidth) return Hit.Corner
+            if (deskLayout && at.x >= size.width - SnapButton.px && at.y <= SnapButton.px) return Hit.Snap
             val origin = timeScale().originX
             if (deskLayout && origin < headerWidth) return Hit.Ruler
             val centre = (origin + PlayheadWidth.px / 2).let { if (deskLayout) maxOf(it, headerWidth + PillInset.px + PillWidth.px / 2) else it }
@@ -1345,6 +1378,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
             is Hit.Bar -> select(hit.id, toggle = true)
             is Hit.Key -> select(hit.id)
             Hit.Readout -> state.toggleBookmark()
+            Hit.Snap -> state.settings.scrubSnap = !state.settings.scrubSnap
             Hit.Empty, Hit.Ruler, is Hit.Row -> state.clearSelection()
             Hit.Corner, is Hit.Grip, is Hit.Handle -> Unit
         }
@@ -2258,6 +2292,16 @@ private fun DrawScope.drawDeskFrame(view: TimelineView, time: TimeScale) {
         val thumb = max(minThumb, track * view.panSpan)
         drawRoundRect(colour, Offset(headerWidth + gap + (track - thumb) * view.panFraction, size.height - thick - gap), Size(thumb, thick), CornerRadius(thick / 2))
     }
+    val snapOn = view.state.settings.scrubSnap
+    val ink = if (snapOn) Am.Accent else Am.Inactive
+    val cx = size.width - 18.dp.toPx()
+    val cy = view.rulerH * 0.5f
+    val legW = 3.dp.toPx()
+    val legH = 8.dp.toPx()
+    val half = 6.dp.toPx()
+    drawRoundRect(ink, Offset(cx - half, cy - 1.dp.toPx()), Size(legW, legH), CornerRadius(legW / 2))
+    drawRoundRect(ink, Offset(cx + half - legW, cy - 1.dp.toPx()), Size(legW, legH), CornerRadius(legW / 2))
+    drawArc(ink, 180f, 180f, false, Offset(cx - half, cy - 8.dp.toPx()), Size(half * 2, 9.dp.toPx()), style = Stroke(legW))
 }
 
 private fun DrawScope.drawDeskRuler(view: TimelineView, time: TimeScale, measurer: TextMeasurer, styles: TimelineStyles) {
