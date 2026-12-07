@@ -73,6 +73,9 @@ data class EffectCatalog(
         (EffectCategories.take(Categories.size) + (if (definitions.any(::isNew)) listOf("new" to "New") else emptyList()) + EffectCategories.drop(Categories.size))
             .map { (k, v) -> k to (categoryNames[k] ?: v) }
 
+    fun aeGroups(): List<Pair<String, String>> = AeGroups.filterKeys { key -> definitions.any { it.category == "ae" && it.group == key } }
+        .map { (key, name) -> key to (categoryNames[key] ?: name) }
+
     internal fun withAdded(store: AddedEffectStore): EffectCatalog {
         val pictures = mutableMapOf<String, java.io.File>()
         val added = store.definitions().map { effect ->
@@ -111,6 +114,8 @@ data class EffectCatalog(
         val Categories = linkedMapOf("color" to "Color & Light", "drawing" to "Drawing & Edge", "blur" to "Blur", "distort" to "Distortion/Warp",
             "procedural" to "Procedural", "3d" to "3D", "move" to "Move/Transform", "repeat" to "Repeat", "key" to "Matte/Mask/Key",
             "opacity" to "Opacity/Visibility", "text" to "Text", "other" to "Other")
+
+        val AeGroups = linkedMapOf("aecolor" to "Color Correction", "aeshake" to "Shakes", "aeblur" to "Blur & Glow", "aestylize" to "Stylize")
 
         fun read(context: Context): EffectCatalog {
             val tag = currentLanguage(context).tag

@@ -2,8 +2,9 @@
  "id": "sshake",
  "name": "S_Shake",
  "category": "ae",
+ "group": "aeshake",
  "since": "5.5.5",
- "description": "Shakes the layer like Sapphire's S_Shake: random position and rotation, keyframe the amplitude to build or stop a shake.",
+ "description": "Sapphire-style camera shake: random and wave motion on X, Y, Z and tilt with Amplitude, Frequency, Phase and Seed; motion blur, edge wrapping, and an RGB channel split.",
  "params": [
   {
    "id": "amplitude",
@@ -11,26 +12,26 @@
    "type": "float",
    "default": 20,
    "min": 0,
-   "max": 500,
+   "max": 1000,
    "step": 0.1
   },
   {
    "id": "frequency",
    "label": "Frequency",
    "type": "float",
-   "default": 6,
-   "min": 0,
-   "max": 30,
+   "default": 8,
+   "min": 0.01,
+   "max": 20,
    "step": 0.01
   },
   {
-   "id": "rotation",
-   "label": "Rotation",
+   "id": "phase",
+   "label": "Phase",
    "type": "angle",
-   "default": 5,
-   "min": 0,
-   "max": 180,
-   "step": 0.1
+   "default": 0,
+   "min": -360,
+   "max": 360,
+   "step": 0.5
   },
   {
    "id": "seed",
@@ -40,7 +41,177 @@
    "min": 0,
    "max": 100,
    "step": 0.01
+  },
+  {
+   "id": "motionblur",
+   "label": "Motion Blur",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "mblurlen",
+   "label": "Blur Length",
+   "type": "float",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true,
+   "when": {
+    "motionblur": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "wrap",
+   "label": "Wrap",
+   "type": "choice",
+   "default": 2,
+   "options": [
+    "No",
+    "Tile",
+    "Reflect"
+   ]
+  },
+  {
+   "id": "randx",
+   "label": "Rand X",
+   "type": "float",
+   "default": 100,
+   "min": -200,
+   "max": 200,
+   "step": 0.1,
+   "percent": true
+  },
+  {
+   "id": "randy",
+   "label": "Rand Y",
+   "type": "float",
+   "default": 100,
+   "min": -200,
+   "max": 200,
+   "step": 0.1,
+   "percent": true
+  },
+  {
+   "id": "randz",
+   "label": "Rand Z",
+   "type": "float",
+   "default": 0,
+   "min": -200,
+   "max": 200,
+   "step": 0.1,
+   "percent": true
+  },
+  {
+   "id": "randtilt",
+   "label": "Rand Tilt",
+   "type": "float",
+   "default": 2,
+   "min": -45,
+   "max": 45,
+   "step": 0.1,
+   "unit": "°"
+  },
+  {
+   "id": "wavex",
+   "label": "Wave X",
+   "type": "float",
+   "default": 0,
+   "min": -200,
+   "max": 200,
+   "step": 0.1,
+   "percent": true
+  },
+  {
+   "id": "wavey",
+   "label": "Wave Y",
+   "type": "float",
+   "default": 0,
+   "min": -200,
+   "max": 200,
+   "step": 0.1,
+   "percent": true
+  },
+  {
+   "id": "wavez",
+   "label": "Wave Z",
+   "type": "float",
+   "default": 0,
+   "min": -200,
+   "max": 200,
+   "step": 0.1,
+   "percent": true
+  },
+  {
+   "id": "wavetilt",
+   "label": "Wave Tilt",
+   "type": "float",
+   "default": 0,
+   "min": -45,
+   "max": 45,
+   "step": 0.1,
+   "unit": "°"
+  },
+  {
+   "id": "wavefreq",
+   "label": "Wave Frequency",
+   "type": "float",
+   "default": 1,
+   "min": 0.05,
+   "max": 10,
+   "step": 0.01
+  },
+  {
+   "id": "redamp",
+   "label": "Red Amplitude",
+   "type": "float",
+   "default": 100,
+   "min": -200,
+   "max": 200,
+   "step": 0.1,
+   "percent": true
+  },
+  {
+   "id": "greenamp",
+   "label": "Green Amplitude",
+   "type": "float",
+   "default": 100,
+   "min": -200,
+   "max": 200,
+   "step": 0.1,
+   "percent": true
+  },
+  {
+   "id": "blueamp",
+   "label": "Blue Amplitude",
+   "type": "float",
+   "default": 100,
+   "min": -200,
+   "max": 200,
+   "step": 0.1,
+   "percent": true
+  },
+  {
+   "id": "rgbrandom",
+   "label": "RGB Randomness",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 200,
+   "step": 0.1,
+   "percent": true
+  },
+  {
+   "id": "rgbfreq",
+   "label": "RGB Frequency",
+   "type": "float",
+   "default": 1,
+   "min": 0.1,
+   "max": 10,
+   "step": 0.01
   }
  ],
- "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float amplitude;\nuniform float frequency;\nuniform float rotation;\nuniform float seed;\nfloat hash(float n) { return fract(sin(n * 127.1) * 43758.5453); }\nfloat noise(float x) {\n    float i = floor(x);\n    float f = fract(x);\n    f = f * f * (3.0 - 2.0 * f);\n    return mix(hash(i), hash(i + 1.0), f) * 2.0 - 1.0;\n}\nhalf4 main(float2 p) {\n    float tick = time * frequency;\n    float2 shake = float2(noise(tick + seed), noise(tick + seed + 31.7)) * amplitude;\n    float angle = radians(rotation) * noise(tick + seed + 57.3);\n    float2 q = p - size * 0.5;\n    float c = cos(angle);\n    float s = sin(angle);\n    q = float2(c * q.x - s * q.y, s * q.x + c * q.y) + size * 0.5;\n    return image.eval(q - shake);\n}\n"
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float amplitude;\nuniform float frequency;\nuniform float phase;\nuniform float seed;\nuniform float motionblur;\nuniform float mblurlen;\nuniform float wrap;\nuniform float randx;\nuniform float randy;\nuniform float randz;\nuniform float randtilt;\nuniform float wavex;\nuniform float wavey;\nuniform float wavez;\nuniform float wavetilt;\nuniform float wavefreq;\nuniform float redamp;\nuniform float greenamp;\nuniform float blueamp;\nuniform float rgbrandom;\nuniform float rgbfreq;\nfloat hash(float n) { return fract(sin((n + seed * 37.0) * 127.1) * 43758.5453); }\nfloat noise(float x) {\n    float i = floor(x);\n    float f = fract(x);\n    f = f * f * (3.0 - 2.0 * f);\n    return mix(hash(i), hash(i + 1.0), f) * 2.0 - 1.0;\n}\nfloat2 wrapped(float2 p) {\n    if (wrap < 0.5) return p;\n    float2 q = (p - screen.xy) / screen.zw;\n    if (wrap < 1.5) q = fract(q);\n    else q = 1.0 - abs(1.0 - mod(q, 2.0));\n    return screen.xy + q * screen.zw;\n}\nfloat4 shakeAt(float t) {\n    float tick = t * frequency + seed * 11.0;\n    float w = (tick * wavefreq + phase / 360.0 + seed * 0.03) * 6.2831853;\n    float rx = noise(tick);\n    float ry = noise(tick + 31.7);\n    float rz = noise(tick + 63.1);\n    float rt = noise(tick + 94.9);\n    float x = amplitude * (randx * rx + wavex * sin(w)) / 100.0;\n    float y = amplitude * (randy * ry + wavey * sin(w + 1.5707963)) / 100.0;\n    float z = amplitude * (randz * rz + wavez * sin(w + 3.1415927)) * 0.0002;\n    float tilt = randtilt * rt + wavetilt * sin(w + 4.7123890);\n    return float4(x, y, radians(tilt), 1.0 + z);\n}\nfloat2 rgbAt(float t, float channel) {\n    float tick = t * rgbfreq + seed * 7.0 + channel * 53.0;\n    return float2(noise(tick), noise(tick + 17.3)) * rgbrandom * 0.05;\n}\nhalf4 sampleAt(float2 coord, float t) {\n    float4 s = shakeAt(t);\n    float2 p = coord - size * 0.5;\n    float c = cos(-s.z);\n    float sn = sin(-s.z);\n    p = float2(c * p.x - sn * p.y, sn * p.x + c * p.y) / s.w + size * 0.5 - s.xy;\n    if (wrap < 0.5 && (p.x < screen.x || p.y < screen.y || p.x > screen.x + screen.z || p.y > screen.y + screen.w)) return half4(0.0);\n    float2 q = wrapped(p);\n    half4 cr = image.eval(wrapped(q + rgbAt(t, 0.0) * redamp / 100.0));\n    half4 cg = image.eval(wrapped(q + rgbAt(t, 1.0) * greenamp / 100.0));\n    half4 cb = image.eval(wrapped(q + rgbAt(t, 2.0) * blueamp / 100.0));\n    return half4(cr.r, cg.g, cb.b, max(cr.a, max(cg.a, cb.a)));\n}\nhalf4 main(float2 p) {\n    if (motionblur < 0.5) return sampleAt(p, time);\n    float span = mblurlen * 0.08 + 0.001;\n    half4 sum = half4(0.0);\n    for (int i = 0; i < 4; i++) sum += sampleAt(p, time - span * float(i) / 3.0);\n    return sum * 0.25;\n}\n"
 }

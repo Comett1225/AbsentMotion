@@ -14,7 +14,11 @@
   "procedural": "Procedureel",
   "repeat": "Herhaling",
   "text": "Tekst",
-  "ae": "After Effects"
+  "ae": "After Effects",
+  "aecolor": "Kleurcorrectie",
+  "aeshake": "Schudden",
+  "aeblur": "Vervagen en gloed",
+  "aestylize": "Stileren"
  },
  "effects": {
   "advancedchromakey": {
@@ -10279,19 +10283,90 @@
   },
   "sshake": {
    "name": "S_Shake",
-   "description": "Shakes the layer with random position and rotation, like Sapphire S_Shake.",
+   "description": "Cameratrilling in Sapphire-stijl: willekeurige en golfbeweging op X, Y, Z en helling met Amplitude, Frequentie, Fase en Zaad; bewegingsonscherpte, randwikkeling en RGB-kanaalscheiding.",
    "params": {
     "amplitude": {
      "label": "Amplitude"
     },
     "frequency": {
-     "label": "Frequency"
+     "label": "Frequentie"
     },
-    "rotation": {
-     "label": "Rotation"
+    "phase": {
+     "label": "Fase"
     },
     "seed": {
-     "label": "Seed"
+     "label": "Zaad"
+    },
+    "motionblur": {
+     "label": "Bewegingsonscherpte"
+    },
+    "mblurlen": {
+     "label": "Onscherptelengte"
+    },
+    "wrap": {
+     "label": "Randen",
+     "options": [
+      "Nee",
+      "Tegels",
+      "Spiegelen"
+     ]
+    },
+    "randx": {
+     "label": "Willekeurig X"
+    },
+    "randy": {
+     "label": "Willekeurig Y"
+    },
+    "randz": {
+     "label": "Willekeurig Z"
+    },
+    "randtilt": {
+     "label": "Willekeurige helling"
+    },
+    "wavex": {
+     "label": "Golf X"
+    },
+    "wavey": {
+     "label": "Golf Y"
+    },
+    "wavez": {
+     "label": "Golf Z"
+    },
+    "wavetilt": {
+     "label": "Golfhelling"
+    },
+    "wavefreq": {
+     "label": "Golffrequentie"
+    },
+    "redamp": {
+     "label": "Rood"
+    },
+    "greenamp": {
+     "label": "Groen"
+    },
+    "blueamp": {
+     "label": "Blauw"
+    },
+    "rgbrandom": {
+     "label": "RGB-willekeur"
+    },
+    "rgbfreq": {
+     "label": "RGB-frequentie"
+    }
+   }
+  },
+  "sduotone": {
+   "name": "S_DuoTone",
+   "description": "Kleurt de helderheid van de laag met twee kleuren: donker in de schaduwen, licht in de hooglichten; Hoeveelheid mengt terug naar het origineel.",
+   "params": {
+    "dark": {
+     "label": "Schaduwen"
+    },
+    "light": {
+     "label": "Hooglichten"
+    },
+    "amount": {
+     "label": "Hoeveelheid"
     }
    }
   }

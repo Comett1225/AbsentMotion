@@ -14,7 +14,11 @@
   "procedural": "Procédural",
   "repeat": "Répétition",
   "text": "Texte",
-  "ae": "After Effects"
+  "ae": "After Effects",
+  "aecolor": "Étalonnage",
+  "aeshake": "Secousses",
+  "aeblur": "Flou et éclat",
+  "aestylize": "Styliser"
  },
  "effects": {
   "advancedchromakey": {
@@ -10279,19 +10283,90 @@
   },
   "sshake": {
    "name": "S_Shake",
-   "description": "Shakes the layer with random position and rotation, like Sapphire S_Shake.",
+   "description": "Secousse de caméra façon Sapphire : mouvement aléatoire et ondulé sur X, Y, Z et l'inclinaison avec Amplitude, Fréquence, Phase et Graine ; flou de mouvement, bords enroulés et séparation des canaux RVB.",
    "params": {
     "amplitude": {
      "label": "Amplitude"
     },
     "frequency": {
-     "label": "Frequency"
+     "label": "Fréquence"
     },
-    "rotation": {
-     "label": "Rotation"
+    "phase": {
+     "label": "Phase"
     },
     "seed": {
-     "label": "Seed"
+     "label": "Graine"
+    },
+    "motionblur": {
+     "label": "Flou de mouvement"
+    },
+    "mblurlen": {
+     "label": "Longueur du flou"
+    },
+    "wrap": {
+     "label": "Bords",
+     "options": [
+      "Non",
+      "Mosaïque",
+      "Reflet"
+     ]
+    },
+    "randx": {
+     "label": "Aléa X"
+    },
+    "randy": {
+     "label": "Aléa Y"
+    },
+    "randz": {
+     "label": "Aléa Z"
+    },
+    "randtilt": {
+     "label": "Inclinaison aléa"
+    },
+    "wavex": {
+     "label": "Vague X"
+    },
+    "wavey": {
+     "label": "Vague Y"
+    },
+    "wavez": {
+     "label": "Vague Z"
+    },
+    "wavetilt": {
+     "label": "Inclinaison vague"
+    },
+    "wavefreq": {
+     "label": "Fréquence de vague"
+    },
+    "redamp": {
+     "label": "Rouge"
+    },
+    "greenamp": {
+     "label": "Vert"
+    },
+    "blueamp": {
+     "label": "Bleu"
+    },
+    "rgbrandom": {
+     "label": "Aléa RVB"
+    },
+    "rgbfreq": {
+     "label": "Fréquence RVB"
+    }
+   }
+  },
+  "sduotone": {
+   "name": "S_DuoTone",
+   "description": "Colore la luminosité du calque avec deux couleurs : sombre dans les ombres, claire dans les hautes lumières ; Quantité ramène vers l'original.",
+   "params": {
+    "dark": {
+     "label": "Ombres"
+    },
+    "light": {
+     "label": "Hautes lumières"
+    },
+    "amount": {
+     "label": "Quantité"
     }
    }
   }

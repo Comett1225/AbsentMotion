@@ -14,7 +14,11 @@
   "procedural": "โพรซีเดอรัล",
   "repeat": "ทำซ้ำ",
   "text": "ข้อความ",
-  "ae": "After Effects"
+  "ae": "After Effects",
+  "aecolor": "การแก้สี",
+  "aeshake": "การสั่น",
+  "aeblur": "เบลอและเรืองแสง",
+  "aestylize": "จัดสไตล์"
  },
  "effects": {
   "advancedchromakey": {
@@ -10279,19 +10283,90 @@
   },
   "sshake": {
    "name": "S_Shake",
-   "description": "Shakes the layer with random position and rotation, like Sapphire S_Shake.",
+   "description": "การสั่นกล้องสไตล์ Sapphire: การเคลื่อนไหวแบบสุ่มและคลื่นบน X, Y, Z และการเอียงด้วยแอมพลิจูด ความถี่ เฟส และซีด พร้อมโมชันเบลอ การวนขอบ และการแยกช่อง RGB",
    "params": {
     "amplitude": {
-     "label": "Amplitude"
+     "label": "แอมพลิจูด"
     },
     "frequency": {
-     "label": "Frequency"
+     "label": "ความถี่"
     },
-    "rotation": {
-     "label": "Rotation"
+    "phase": {
+     "label": "เฟส"
     },
     "seed": {
-     "label": "Seed"
+     "label": "ซีด"
+    },
+    "motionblur": {
+     "label": "โมชันเบลอ"
+    },
+    "mblurlen": {
+     "label": "ความยาวเบลอ"
+    },
+    "wrap": {
+     "label": "ขอบ",
+     "options": [
+      "ไม่",
+      "ปูกระเบื้อง",
+      "สะท้อน"
+     ]
+    },
+    "randx": {
+     "label": "สุ่ม X"
+    },
+    "randy": {
+     "label": "สุ่ม Y"
+    },
+    "randz": {
+     "label": "สุ่ม Z"
+    },
+    "randtilt": {
+     "label": "เอียงสุ่ม"
+    },
+    "wavex": {
+     "label": "คลื่น X"
+    },
+    "wavey": {
+     "label": "คลื่น Y"
+    },
+    "wavez": {
+     "label": "คลื่น Z"
+    },
+    "wavetilt": {
+     "label": "เอียงคลื่น"
+    },
+    "wavefreq": {
+     "label": "ความถี่คลื่น"
+    },
+    "redamp": {
+     "label": "แดง"
+    },
+    "greenamp": {
+     "label": "เขียว"
+    },
+    "blueamp": {
+     "label": "น้ำเงิน"
+    },
+    "rgbrandom": {
+     "label": "สุ่ม RGB"
+    },
+    "rgbfreq": {
+     "label": "ความถี่ RGB"
+    }
+   }
+  },
+  "sduotone": {
+   "name": "S_DuoTone",
+   "description": "จับคู่ความสว่างของเลเยอร์กับสองสี: เงามืดเป็นสีเข้ม ไฮไลต์เป็นสีอ่อน ปริมาณใช้ผสมกับต้นฉบับ",
+   "params": {
+    "dark": {
+     "label": "เงา"
+    },
+    "light": {
+     "label": "ไฮไลต์"
+    },
+    "amount": {
+     "label": "ปริมาณ"
     }
    }
   }

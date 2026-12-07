@@ -14,7 +14,11 @@
   "procedural": "Prozedural",
   "repeat": "Wiederholen",
   "text": "Text",
-  "ae": "After Effects"
+  "ae": "After Effects",
+  "aecolor": "Farbkorrektur",
+  "aeshake": "Verwackeln",
+  "aeblur": "Weichzeichnen & Leuchten",
+  "aestylize": "Stilisieren"
  },
  "effects": {
   "advancedchromakey": {
@@ -10279,19 +10283,90 @@
   },
   "sshake": {
    "name": "S_Shake",
-   "description": "Shakes the layer with random position and rotation, like Sapphire S_Shake.",
+   "description": "Kamerawackeln im Sapphire-Stil: zufällige und wellenförmige Bewegung auf X, Y, Z und Neigung mit Amplitude, Frequenz, Phase und Startwert; Bewegungsunschärfe, Randumwicklung und RGB-Kanaltrennung.",
    "params": {
     "amplitude": {
      "label": "Amplitude"
     },
     "frequency": {
-     "label": "Frequency"
+     "label": "Frequenz"
     },
-    "rotation": {
-     "label": "Rotation"
+    "phase": {
+     "label": "Phase"
     },
     "seed": {
-     "label": "Seed"
+     "label": "Startwert"
+    },
+    "motionblur": {
+     "label": "Bewegungsunschärfe"
+    },
+    "mblurlen": {
+     "label": "Unschärfelänge"
+    },
+    "wrap": {
+     "label": "Ränder",
+     "options": [
+      "Nein",
+      "Kacheln",
+      "Spiegeln"
+     ]
+    },
+    "randx": {
+     "label": "Zufall X"
+    },
+    "randy": {
+     "label": "Zufall Y"
+    },
+    "randz": {
+     "label": "Zufall Z"
+    },
+    "randtilt": {
+     "label": "Zufall Neigung"
+    },
+    "wavex": {
+     "label": "Welle X"
+    },
+    "wavey": {
+     "label": "Welle Y"
+    },
+    "wavez": {
+     "label": "Welle Z"
+    },
+    "wavetilt": {
+     "label": "Wellenneigung"
+    },
+    "wavefreq": {
+     "label": "Wellenfrequenz"
+    },
+    "redamp": {
+     "label": "Rot"
+    },
+    "greenamp": {
+     "label": "Grün"
+    },
+    "blueamp": {
+     "label": "Blau"
+    },
+    "rgbrandom": {
+     "label": "RGB-Streuung"
+    },
+    "rgbfreq": {
+     "label": "RGB-Frequenz"
+    }
+   }
+  },
+  "sduotone": {
+   "name": "S_DuoTone",
+   "description": "Färbt die Helligkeit der Ebene mit zwei Farben: dunkel in den Schatten, hell in den Lichtern; Menge mischt zum Original zurück.",
+   "params": {
+    "dark": {
+     "label": "Schatten"
+    },
+    "light": {
+     "label": "Lichter"
+    },
+    "amount": {
+     "label": "Menge"
     }
    }
   }

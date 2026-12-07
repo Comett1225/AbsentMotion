@@ -14,7 +14,11 @@
   "procedural": "Thủ tục",
   "repeat": "Lặp lại",
   "text": "Văn bản",
-  "ae": "After Effects"
+  "ae": "After Effects",
+  "aecolor": "Chỉnh màu",
+  "aeshake": "Rung lắc",
+  "aeblur": "Mờ và phát sáng",
+  "aestylize": "Cách điệu"
  },
  "effects": {
   "advancedchromakey": {
@@ -10279,19 +10283,90 @@
   },
   "sshake": {
    "name": "S_Shake",
-   "description": "Shakes the layer with random position and rotation, like Sapphire S_Shake.",
+   "description": "Rung camera kiểu Sapphire: chuyển động ngẫu nhiên và dạng sóng trên X, Y, Z và độ nghiêng với Biên độ, Tần suất, Pha và Hạt giống; nhòe chuyển động, cuộn viền và tách kênh RGB.",
    "params": {
     "amplitude": {
-     "label": "Amplitude"
+     "label": "Biên độ"
     },
     "frequency": {
-     "label": "Frequency"
+     "label": "Tần suất"
     },
-    "rotation": {
-     "label": "Rotation"
+    "phase": {
+     "label": "Pha"
     },
     "seed": {
-     "label": "Seed"
+     "label": "Hạt giống"
+    },
+    "motionblur": {
+     "label": "Nhòe chuyển động"
+    },
+    "mblurlen": {
+     "label": "Độ dài nhòe"
+    },
+    "wrap": {
+     "label": "Viền",
+     "options": [
+      "Không",
+      "Lát",
+      "Phản chiếu"
+     ]
+    },
+    "randx": {
+     "label": "Ngẫu nhiên X"
+    },
+    "randy": {
+     "label": "Ngẫu nhiên Y"
+    },
+    "randz": {
+     "label": "Ngẫu nhiên Z"
+    },
+    "randtilt": {
+     "label": "Nghiêng ngẫu nhiên"
+    },
+    "wavex": {
+     "label": "Sóng X"
+    },
+    "wavey": {
+     "label": "Sóng Y"
+    },
+    "wavez": {
+     "label": "Sóng Z"
+    },
+    "wavetilt": {
+     "label": "Nghiêng sóng"
+    },
+    "wavefreq": {
+     "label": "Tần suất sóng"
+    },
+    "redamp": {
+     "label": "Đỏ"
+    },
+    "greenamp": {
+     "label": "Lục"
+    },
+    "blueamp": {
+     "label": "Lam"
+    },
+    "rgbrandom": {
+     "label": "Ngẫu nhiên RGB"
+    },
+    "rgbfreq": {
+     "label": "Tần suất RGB"
+    }
+   }
+  },
+  "sduotone": {
+   "name": "S_DuoTone",
+   "description": "Ánh xạ độ sáng của lớp sang hai màu: tối ở vùng bóng, sáng ở vùng sáng; Lượng pha lại với bản gốc.",
+   "params": {
+    "dark": {
+     "label": "Vùng tối"
+    },
+    "light": {
+     "label": "Vùng sáng"
+    },
+    "amount": {
+     "label": "Lượng"
     }
    }
   }

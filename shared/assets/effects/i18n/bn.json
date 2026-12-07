@@ -14,7 +14,11 @@
   "procedural": "প্রোসিডিউরাল",
   "repeat": "পুনরাবৃত্তি",
   "text": "টেক্সট",
-  "ae": "After Effects"
+  "ae": "After Effects",
+  "aecolor": "রঙ সংশোধন",
+  "aeshake": "কাঁপুনি",
+  "aeblur": "ঝাপসা ও আভা",
+  "aestylize": "শৈলীকরণ"
  },
  "effects": {
   "advancedchromakey": {
@@ -10279,19 +10283,90 @@
   },
   "sshake": {
    "name": "S_Shake",
-   "description": "Shakes the layer with random position and rotation, like Sapphire S_Shake.",
+   "description": "Sapphire-এর S_Shake-এর মতো এলোমেলো অবস্থান ও ঘূর্ণনে লেয়ারটিকে কাঁপায়; কাঁপুনি শুরু বা থামাতে অ্যামপ্লিচিউডে কি-ফ্রেম দিন।",
    "params": {
     "amplitude": {
-     "label": "Amplitude"
+     "label": "প্রশস্ততা"
     },
     "frequency": {
-     "label": "Frequency"
+     "label": "কম্পাঙ্ক"
     },
-    "rotation": {
-     "label": "Rotation"
+    "phase": {
+     "label": "ফেজ"
     },
     "seed": {
-     "label": "Seed"
+     "label": "বীজ"
+    },
+    "motionblur": {
+     "label": "মোশন ব্লার"
+    },
+    "mblurlen": {
+     "label": "ব্লার দৈর্ঘ্য"
+    },
+    "wrap": {
+     "label": "প্রান্ত",
+     "options": [
+      "না",
+      "টাইল",
+      "প্রতিফলন"
+     ]
+    },
+    "randx": {
+     "label": "এলোমেলো X"
+    },
+    "randy": {
+     "label": "এলোমেলো Y"
+    },
+    "randz": {
+     "label": "এলোমেলো Z"
+    },
+    "randtilt": {
+     "label": "এলোমেলো হেলান"
+    },
+    "wavex": {
+     "label": "তরঙ্গ X"
+    },
+    "wavey": {
+     "label": "তরঙ্গ Y"
+    },
+    "wavez": {
+     "label": "তরঙ্গ Z"
+    },
+    "wavetilt": {
+     "label": "তরঙ্গ হেলান"
+    },
+    "wavefreq": {
+     "label": "তরঙ্গ কম্পাঙ্ক"
+    },
+    "redamp": {
+     "label": "লাল"
+    },
+    "greenamp": {
+     "label": "সবুজ"
+    },
+    "blueamp": {
+     "label": "নীল"
+    },
+    "rgbrandom": {
+     "label": "RGB এলোমেলোতা"
+    },
+    "rgbfreq": {
+     "label": "RGB কম্পাঙ্ক"
+    }
+   }
+  },
+  "sduotone": {
+   "name": "S_DuoTone",
+   "description": "লেয়ারের উজ্জ্বলতা দুটি রঙে মেলে: ছায়ায় গাঢ়, আলোয় হালকা; পরিমাণ মূলের সঙ্গে মেশায়।",
+   "params": {
+    "dark": {
+     "label": "ছায়া"
+    },
+    "light": {
+     "label": "আলো"
+    },
+    "amount": {
+     "label": "পরিমাণ"
     }
    }
   }

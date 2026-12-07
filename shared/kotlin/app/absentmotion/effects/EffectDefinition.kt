@@ -128,6 +128,7 @@ data class EffectDefinition(
     val images: Map<String, String> = emptyMap(),
     val repeat: String? = null,
     val condition: Pair<String, Float>? = null,
+    val group: String? = null,
 ) {
     val available: Boolean get() = status == "ok"
     val isAdded: Boolean get() = id.startsWith(AddedEffectPrefix)
@@ -209,6 +210,8 @@ data class EffectDefinition(
 
         private fun parse(json: JSONObject, category: String?, openImage: ((String) -> InputStream)?): EffectDefinition {
             val key = json.getString("id")
+            val group = json.optString("group").takeIf { it.isNotBlank() }
+            require(category != "ae" || (group != null && group in EffectCatalog.AeGroups)) { "$key: unknown group $group" }
             val params = json.optJSONArray("params") ?: JSONArray()
             val native = json.optBoolean("native")
             val sksl = json.optString("sksl").takeIf { it.isNotBlank() }
@@ -224,7 +227,7 @@ data class EffectDefinition(
                 presets = List(presets.length()) { preset(key, parsed, presets.getJSONObject(it)) },
                 page = json.optString("name", key).lowercase(Locale.US).replace(Regex("[^a-z0-9]"), ""),
                 aliases = List(aliases.length()) { aliases.optString(it) }.filter { it.isNotBlank() },
-                passes = stages.passes, images = stages.images, repeat = stages.repeat, condition = stages.condition,
+                passes = stages.passes, images = stages.images, repeat = stages.repeat, condition = stages.condition, group = group,
                 alsoIn = (json.optJSONArray("also") ?: JSONArray()).let { a -> List(a.length()) { a.getString(it) } }.onEach { require(it in EffectCatalog.Categories && it != category) { "$key: unknown also category $it" } },
                 shortcuts = List(shortcuts.length()) { i ->
                     shortcuts.getJSONObject(i).let { s ->

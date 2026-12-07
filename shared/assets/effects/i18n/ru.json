@@ -14,7 +14,11 @@
   "procedural": "Процедурные",
   "repeat": "Повтор",
   "text": "Текст",
-  "ae": "After Effects"
+  "ae": "After Effects",
+  "aecolor": "Цветокоррекция",
+  "aeshake": "Тряска",
+  "aeblur": "Размытие и свечение",
+  "aestylize": "Стилизация"
  },
  "effects": {
   "advancedchromakey": {
@@ -10279,19 +10283,90 @@
   },
   "sshake": {
    "name": "S_Shake",
-   "description": "Shakes the layer with random position and rotation, like Sapphire S_Shake.",
+   "description": "Тряска камеры в стиле Sapphire: случайное и волновое движение по X, Y, Z и наклону с амплитудой, частотой, фазой и зерном; смаз, заворот краёв и расщепление каналов RGB.",
    "params": {
     "amplitude": {
-     "label": "Amplitude"
+     "label": "Амплитуда"
     },
     "frequency": {
-     "label": "Frequency"
+     "label": "Частота"
     },
-    "rotation": {
-     "label": "Rotation"
+    "phase": {
+     "label": "Фаза"
     },
     "seed": {
-     "label": "Seed"
+     "label": "Зерно"
+    },
+    "motionblur": {
+     "label": "Смаз"
+    },
+    "mblurlen": {
+     "label": "Длина смаза"
+    },
+    "wrap": {
+     "label": "Края",
+     "options": [
+      "Нет",
+      "Плитка",
+      "Отражение"
+     ]
+    },
+    "randx": {
+     "label": "Случ. X"
+    },
+    "randy": {
+     "label": "Случ. Y"
+    },
+    "randz": {
+     "label": "Случ. Z"
+    },
+    "randtilt": {
+     "label": "Случ. наклон"
+    },
+    "wavex": {
+     "label": "Волна X"
+    },
+    "wavey": {
+     "label": "Волна Y"
+    },
+    "wavez": {
+     "label": "Волна Z"
+    },
+    "wavetilt": {
+     "label": "Наклон волны"
+    },
+    "wavefreq": {
+     "label": "Частота волны"
+    },
+    "redamp": {
+     "label": "Красный"
+    },
+    "greenamp": {
+     "label": "Зелёный"
+    },
+    "blueamp": {
+     "label": "Синий"
+    },
+    "rgbrandom": {
+     "label": "Разброс RGB"
+    },
+    "rgbfreq": {
+     "label": "Частота RGB"
+    }
+   }
+  },
+  "sduotone": {
+   "name": "S_DuoTone",
+   "description": "Раскрашивает яркость слоя двумя цветами: тёмный — в тенях, светлый — в светах; «Количество» смешивает с оригиналом.",
+   "params": {
+    "dark": {
+     "label": "Тени"
+    },
+    "light": {
+     "label": "Света"
+    },
+    "amount": {
+     "label": "Количество"
     }
    }
   }

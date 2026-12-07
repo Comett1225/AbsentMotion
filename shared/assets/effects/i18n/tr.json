@@ -14,7 +14,11 @@
   "procedural": "Prosedürel",
   "repeat": "Tekrar",
   "text": "Metin",
-  "ae": "After Effects"
+  "ae": "After Effects",
+  "aecolor": "Renk düzeltme",
+  "aeshake": "Sarsıntılar",
+  "aeblur": "Bulanıklık ve parlaklık",
+  "aestylize": "Stilize"
  },
  "effects": {
   "advancedchromakey": {
@@ -10279,19 +10283,90 @@
   },
   "sshake": {
    "name": "S_Shake",
-   "description": "Shakes the layer with random position and rotation, like Sapphire S_Shake.",
+   "description": "Sapphire tarzı kamera sarsıntısı: Genlik, Frekans, Faz ve Tohum ile X, Y, Z ve eğimde rastgele ve dalga hareketi; hareket bulanıklığı, kenar sarma ve RGB kanal ayrımı.",
    "params": {
     "amplitude": {
-     "label": "Amplitude"
+     "label": "Genlik"
     },
     "frequency": {
-     "label": "Frequency"
+     "label": "Frekans"
     },
-    "rotation": {
-     "label": "Rotation"
+    "phase": {
+     "label": "Faz"
     },
     "seed": {
-     "label": "Seed"
+     "label": "Tohum"
+    },
+    "motionblur": {
+     "label": "Hareket bulanıklığı"
+    },
+    "mblurlen": {
+     "label": "Bulanıklık uzunluğu"
+    },
+    "wrap": {
+     "label": "Kenarlar",
+     "options": [
+      "Hayır",
+      "Döşe",
+      "Yansıt"
+     ]
+    },
+    "randx": {
+     "label": "Rastgele X"
+    },
+    "randy": {
+     "label": "Rastgele Y"
+    },
+    "randz": {
+     "label": "Rastgele Z"
+    },
+    "randtilt": {
+     "label": "Rastgele eğim"
+    },
+    "wavex": {
+     "label": "Dalga X"
+    },
+    "wavey": {
+     "label": "Dalga Y"
+    },
+    "wavez": {
+     "label": "Dalga Z"
+    },
+    "wavetilt": {
+     "label": "Dalga eğimi"
+    },
+    "wavefreq": {
+     "label": "Dalga frekansı"
+    },
+    "redamp": {
+     "label": "Kırmızı"
+    },
+    "greenamp": {
+     "label": "Yeşil"
+    },
+    "blueamp": {
+     "label": "Mavi"
+    },
+    "rgbrandom": {
+     "label": "RGB rastgeleliği"
+    },
+    "rgbfreq": {
+     "label": "RGB frekansı"
+    }
+   }
+  },
+  "sduotone": {
+   "name": "S_DuoTone",
+   "description": "Katmanın parlaklığını iki renge eşler: gölgelerde koyu, ışıklarda açık; Miktar orijinalle karıştırır.",
+   "params": {
+    "dark": {
+     "label": "Gölgeler"
+    },
+    "light": {
+     "label": "Işıklar"
+    },
+    "amount": {
+     "label": "Miktar"
     }
    }
   }

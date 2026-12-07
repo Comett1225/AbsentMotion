@@ -14,7 +14,11 @@
   "procedural": "Процедурні",
   "repeat": "Повторення",
   "text": "Текст",
-  "ae": "After Effects"
+  "ae": "After Effects",
+  "aecolor": "Корекція кольору",
+  "aeshake": "Тряска",
+  "aeblur": "Розмиття та світіння",
+  "aestylize": "Стилізація"
  },
  "effects": {
   "advancedchromakey": {
@@ -10279,19 +10283,90 @@
   },
   "sshake": {
    "name": "S_Shake",
-   "description": "Shakes the layer with random position and rotation, like Sapphire S_Shake.",
+   "description": "Тряска камери у стилі Sapphire: випадковий і хвильовий рух по X, Y, Z і нахилу з амплітудою, частотою, фазою та зерном; смаз, загортання країв і розщеплення каналів RGB.",
    "params": {
     "amplitude": {
-     "label": "Amplitude"
+     "label": "Амплітуда"
     },
     "frequency": {
-     "label": "Frequency"
+     "label": "Частота"
     },
-    "rotation": {
-     "label": "Rotation"
+    "phase": {
+     "label": "Фаза"
     },
     "seed": {
-     "label": "Seed"
+     "label": "Зерно"
+    },
+    "motionblur": {
+     "label": "Смаз"
+    },
+    "mblurlen": {
+     "label": "Довжина смазу"
+    },
+    "wrap": {
+     "label": "Краї",
+     "options": [
+      "Ні",
+      "Плитка",
+      "Відображення"
+     ]
+    },
+    "randx": {
+     "label": "Випадк. X"
+    },
+    "randy": {
+     "label": "Випадк. Y"
+    },
+    "randz": {
+     "label": "Випадк. Z"
+    },
+    "randtilt": {
+     "label": "Випадк. нахил"
+    },
+    "wavex": {
+     "label": "Хвиля X"
+    },
+    "wavey": {
+     "label": "Хвиля Y"
+    },
+    "wavez": {
+     "label": "Хвиля Z"
+    },
+    "wavetilt": {
+     "label": "Нахил хвилі"
+    },
+    "wavefreq": {
+     "label": "Частота хвилі"
+    },
+    "redamp": {
+     "label": "Червоний"
+    },
+    "greenamp": {
+     "label": "Зелений"
+    },
+    "blueamp": {
+     "label": "Синій"
+    },
+    "rgbrandom": {
+     "label": "Розкид RGB"
+    },
+    "rgbfreq": {
+     "label": "Частота RGB"
+    }
+   }
+  },
+  "sduotone": {
+   "name": "S_DuoTone",
+   "description": "Розфарбовує яскравість шару двома кольорами: темний — у тінях, світлий — у світлах; «Кількість» змішує з оригіналом.",
+   "params": {
+    "dark": {
+     "label": "Тіні"
+    },
+    "light": {
+     "label": "Світла"
+    },
+    "amount": {
+     "label": "Кількість"
     }
    }
   }

@@ -14,7 +14,11 @@
   "procedural": "절차적",
   "repeat": "반복",
   "text": "텍스트",
-  "ae": "After Effects"
+  "ae": "After Effects",
+  "aecolor": "색상 보정",
+  "aeshake": "흔들림",
+  "aeblur": "흐림과 빛",
+  "aestylize": "스타일화"
  },
  "effects": {
   "advancedchromakey": {
@@ -10279,19 +10283,90 @@
   },
   "sshake": {
    "name": "S_Shake",
-   "description": "Shakes the layer with random position and rotation, like Sapphire S_Shake.",
+   "description": "Sapphire 스타일 카메라 흔들림: 진폭, 주파수, 위상, 시드로 X, Y, Z와 기울기에 무작위 및 파동 움직임을 줍니다. 모션 블러, 가장자리 감기, RGB 채널 분리 포함.",
    "params": {
     "amplitude": {
-     "label": "Amplitude"
+     "label": "진폭"
     },
     "frequency": {
-     "label": "Frequency"
+     "label": "주파수"
     },
-    "rotation": {
-     "label": "Rotation"
+    "phase": {
+     "label": "위상"
     },
     "seed": {
-     "label": "Seed"
+     "label": "시드"
+    },
+    "motionblur": {
+     "label": "모션 블러"
+    },
+    "mblurlen": {
+     "label": "블러 길이"
+    },
+    "wrap": {
+     "label": "가장자리",
+     "options": [
+      "없음",
+      "타일",
+      "반사"
+     ]
+    },
+    "randx": {
+     "label": "무작위 X"
+    },
+    "randy": {
+     "label": "무작위 Y"
+    },
+    "randz": {
+     "label": "무작위 Z"
+    },
+    "randtilt": {
+     "label": "무작위 기울기"
+    },
+    "wavex": {
+     "label": "파동 X"
+    },
+    "wavey": {
+     "label": "파동 Y"
+    },
+    "wavez": {
+     "label": "파동 Z"
+    },
+    "wavetilt": {
+     "label": "파동 기울기"
+    },
+    "wavefreq": {
+     "label": "파동 주파수"
+    },
+    "redamp": {
+     "label": "빨강"
+    },
+    "greenamp": {
+     "label": "초록"
+    },
+    "blueamp": {
+     "label": "파랑"
+    },
+    "rgbrandom": {
+     "label": "RGB 무작위"
+    },
+    "rgbfreq": {
+     "label": "RGB 주파수"
+    }
+   }
+  },
+  "sduotone": {
+   "name": "S_DuoTone",
+   "description": "레이어의 밝기를 두 색으로 매핑합니다. 그림자는 어두운 색, 하이라이트는 밝은 색이며, 양으로 원본과 섞습니다.",
+   "params": {
+    "dark": {
+     "label": "그림자"
+    },
+    "light": {
+     "label": "하이라이트"
+    },
+    "amount": {
+     "label": "양"
     }
    }
   }

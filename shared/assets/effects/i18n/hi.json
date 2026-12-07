@@ -14,7 +14,11 @@
   "procedural": "प्रोसीजरल",
   "repeat": "दोहराव",
   "text": "टेक्स्ट",
-  "ae": "After Effects"
+  "ae": "After Effects",
+  "aecolor": "रंग सुधार",
+  "aeshake": "हलचल",
+  "aeblur": "धुंधलापन और चमक",
+  "aestylize": "शैलीकरण"
  },
  "effects": {
   "advancedchromakey": {
@@ -10279,19 +10283,90 @@
   },
   "sshake": {
    "name": "S_Shake",
-   "description": "Shakes the layer with random position and rotation, like Sapphire S_Shake.",
+   "description": "Sapphire शैली का कैमरा कंपन: आयाम, आवृत्ति, फ़ेज़ और बीज के साथ X, Y, Z और झुकाव पर यादृच्छिक व तरंग गति; मोशन ब्लर, किनारों का लपेट और RGB चैनल अलगाव।",
    "params": {
     "amplitude": {
-     "label": "Amplitude"
+     "label": "आयाम"
     },
     "frequency": {
-     "label": "Frequency"
+     "label": "आवृत्ति"
     },
-    "rotation": {
-     "label": "Rotation"
+    "phase": {
+     "label": "फ़ेज़"
     },
     "seed": {
-     "label": "Seed"
+     "label": "बीज"
+    },
+    "motionblur": {
+     "label": "मोशन ब्लर"
+    },
+    "mblurlen": {
+     "label": "ब्लर लंबाई"
+    },
+    "wrap": {
+     "label": "किनारे",
+     "options": [
+      "नहीं",
+      "टाइल",
+      "प्रतिबिंब"
+     ]
+    },
+    "randx": {
+     "label": "यादृच्छिक X"
+    },
+    "randy": {
+     "label": "यादृच्छिक Y"
+    },
+    "randz": {
+     "label": "यादृच्छिक Z"
+    },
+    "randtilt": {
+     "label": "यादृच्छिक झुकाव"
+    },
+    "wavex": {
+     "label": "तरंग X"
+    },
+    "wavey": {
+     "label": "तरंग Y"
+    },
+    "wavez": {
+     "label": "तरंग Z"
+    },
+    "wavetilt": {
+     "label": "तरंग झुकाव"
+    },
+    "wavefreq": {
+     "label": "तरंग आवृत्ति"
+    },
+    "redamp": {
+     "label": "लाल"
+    },
+    "greenamp": {
+     "label": "हरा"
+    },
+    "blueamp": {
+     "label": "नीला"
+    },
+    "rgbrandom": {
+     "label": "RGB यादृच्छिकता"
+    },
+    "rgbfreq": {
+     "label": "RGB आवृत्ति"
+    }
+   }
+  },
+  "sduotone": {
+   "name": "S_DuoTone",
+   "description": "परत की चमक को दो रंगों में बदलता है: छाया में गहरा, रोशनी में हल्का; मात्रा मूल के साथ मिलाती है।",
+   "params": {
+    "dark": {
+     "label": "छाया"
+    },
+    "light": {
+     "label": "रोशनी"
+    },
+    "amount": {
+     "label": "मात्रा"
     }
    }
   }

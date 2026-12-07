@@ -184,6 +184,13 @@ class EffectPackTest {
         assertEquals(EffectCatalog.Categories.keys.toList() + "ai" + "ae", old.categories.map { it.first })
     }
 
+    @Test fun everyAfterEffectsEffectBelongsToATab() {
+        val ae = catalog.definitions.filter { it.category == "ae" }
+        assertTrue(ae.isNotEmpty())
+        assertTrue(ae.all { it.group != null && it.group in EffectCatalog.AeGroups })
+        assertEquals(listOf("aecolor", "aeshake"), catalog.aeGroups().map { it.first })
+    }
+
     @Test fun thumbnailsStaySmallAndMovingEffectsAnimate() {
         val thumbs = File(pack, "thumb").listFiles()!!.filter { it.extension == "webp" }
         for (thumb in thumbs) assertTrue("${thumb.name} is ${thumb.length()} bytes", thumb.length() <= 400_000)

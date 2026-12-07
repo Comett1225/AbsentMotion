@@ -1,0 +1,33 @@
+{
+ "id": "sduotone",
+ "name": "S_DuoTone",
+ "category": "ae",
+ "group": "aecolor",
+ "since": "5.5.5",
+ "description": "Maps the layer's brightness between two colors: the dark color in the shadows, the light color in the highlights; Amount blends back to the original.",
+ "params": [
+  {
+   "id": "dark",
+   "label": "Shadows",
+   "type": "color",
+   "default": "#ff1a1440"
+  },
+  {
+   "id": "light",
+   "label": "Highlights",
+   "type": "color",
+   "default": "#ffffd28a"
+  },
+  {
+   "id": "amount",
+   "label": "Amount",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nlayout(color) uniform half4 dark;\nlayout(color) uniform half4 light;\nuniform float amount;\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    if (src.a <= 0.0) return src;\n    float3 rgb = float3(src.rgb) / float(src.a);\n    float l = dot(rgb, float3(0.2126, 0.7152, 0.0722));\n    float3 toned = mix(float3(dark.rgb), float3(light.rgb), smoothstep(0.0, 1.0, l));\n    return half4(half3(clamp(mix(rgb, toned, clamp(amount, 0.0, 1.0)), 0.0, 1.0)) * src.a, src.a);\n}\n"
+}

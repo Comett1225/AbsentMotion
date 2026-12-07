@@ -14,7 +14,11 @@
   "procedural": "程序化",
   "repeat": "重复",
   "text": "文本",
-  "ae": "After Effects"
+  "ae": "After Effects",
+  "aecolor": "色彩校正",
+  "aeshake": "抖动",
+  "aeblur": "模糊与发光",
+  "aestylize": "风格化"
  },
  "effects": {
   "advancedchromakey": {
@@ -10279,19 +10283,90 @@
   },
   "sshake": {
    "name": "S_Shake",
-   "description": "Shakes the layer with random position and rotation, like Sapphire S_Shake.",
+   "description": "Sapphire 风格的镜头抖动：用振幅、频率、相位和种子在 X、Y、Z 和倾斜上叠加随机与波浪运动；支持运动模糊、边缘环绕和 RGB 通道分离。",
    "params": {
     "amplitude": {
-     "label": "Amplitude"
+     "label": "振幅"
     },
     "frequency": {
-     "label": "Frequency"
+     "label": "频率"
     },
-    "rotation": {
-     "label": "Rotation"
+    "phase": {
+     "label": "相位"
     },
     "seed": {
-     "label": "Seed"
+     "label": "种子"
+    },
+    "motionblur": {
+     "label": "运动模糊"
+    },
+    "mblurlen": {
+     "label": "模糊长度"
+    },
+    "wrap": {
+     "label": "边缘",
+     "options": [
+      "无",
+      "平铺",
+      "反射"
+     ]
+    },
+    "randx": {
+     "label": "随机 X"
+    },
+    "randy": {
+     "label": "随机 Y"
+    },
+    "randz": {
+     "label": "随机 Z"
+    },
+    "randtilt": {
+     "label": "随机倾斜"
+    },
+    "wavex": {
+     "label": "波浪 X"
+    },
+    "wavey": {
+     "label": "波浪 Y"
+    },
+    "wavez": {
+     "label": "波浪 Z"
+    },
+    "wavetilt": {
+     "label": "波浪倾斜"
+    },
+    "wavefreq": {
+     "label": "波浪频率"
+    },
+    "redamp": {
+     "label": "红"
+    },
+    "greenamp": {
+     "label": "绿"
+    },
+    "blueamp": {
+     "label": "蓝"
+    },
+    "rgbrandom": {
+     "label": "RGB 随机"
+    },
+    "rgbfreq": {
+     "label": "RGB 频率"
+    }
+   }
+  },
+  "sduotone": {
+   "name": "S_DuoTone",
+   "description": "把图层的亮度映射到两种颜色：阴影用暗色、高光用亮色；数量控制与原图的混合。",
+   "params": {
+    "dark": {
+     "label": "阴影"
+    },
+    "light": {
+     "label": "高光"
+    },
+    "amount": {
+     "label": "数量"
     }
    }
   }

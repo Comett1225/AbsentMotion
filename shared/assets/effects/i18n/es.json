@@ -14,7 +14,11 @@
   "procedural": "Procedimental",
   "repeat": "Repetición",
   "text": "Texto",
-  "ae": "After Effects"
+  "ae": "After Effects",
+  "aecolor": "Corrección de color",
+  "aeshake": "Sacudidas",
+  "aeblur": "Desenfoque y brillo",
+  "aestylize": "Estilizar"
  },
  "effects": {
   "advancedchromakey": {
@@ -10279,19 +10283,90 @@
   },
   "sshake": {
    "name": "S_Shake",
-   "description": "Shakes the layer with random position and rotation, like Sapphire S_Shake.",
+   "description": "Sacudida de cámara al estilo Sapphire: movimiento aleatorio y ondulado en X, Y, Z e inclinación con Amplitud, Frecuencia, Fase y Semilla; desenfoque de movimiento, bordes enrollados y separación de canales RGB.",
    "params": {
     "amplitude": {
-     "label": "Amplitude"
+     "label": "Amplitud"
     },
     "frequency": {
-     "label": "Frequency"
+     "label": "Frecuencia"
     },
-    "rotation": {
-     "label": "Rotation"
+    "phase": {
+     "label": "Fase"
     },
     "seed": {
-     "label": "Seed"
+     "label": "Semilla"
+    },
+    "motionblur": {
+     "label": "Desenfoque de movimiento"
+    },
+    "mblurlen": {
+     "label": "Longitud del desenfoque"
+    },
+    "wrap": {
+     "label": "Bordes",
+     "options": [
+      "No",
+      "Mosaico",
+      "Reflejo"
+     ]
+    },
+    "randx": {
+     "label": "Aleatorio X"
+    },
+    "randy": {
+     "label": "Aleatorio Y"
+    },
+    "randz": {
+     "label": "Aleatorio Z"
+    },
+    "randtilt": {
+     "label": "Inclinación aleatoria"
+    },
+    "wavex": {
+     "label": "Onda X"
+    },
+    "wavey": {
+     "label": "Onda Y"
+    },
+    "wavez": {
+     "label": "Onda Z"
+    },
+    "wavetilt": {
+     "label": "Inclinación de onda"
+    },
+    "wavefreq": {
+     "label": "Frecuencia de onda"
+    },
+    "redamp": {
+     "label": "Rojo"
+    },
+    "greenamp": {
+     "label": "Verde"
+    },
+    "blueamp": {
+     "label": "Azul"
+    },
+    "rgbrandom": {
+     "label": "Aleatoriedad RGB"
+    },
+    "rgbfreq": {
+     "label": "Frecuencia RGB"
+    }
+   }
+  },
+  "sduotone": {
+   "name": "S_DuoTone",
+   "description": "Colorea el brillo de la capa con dos colores: oscuro en las sombras, claro en las luces; Cantidad mezcla con el original.",
+   "params": {
+    "dark": {
+     "label": "Sombras"
+    },
+    "light": {
+     "label": "Luces"
+    },
+    "amount": {
+     "label": "Cantidad"
     }
    }
   }

@@ -14,7 +14,11 @@
   "procedural": "رویه‌ای",
   "repeat": "تکرار",
   "text": "متن",
-  "ae": "After Effects"
+  "ae": "After Effects",
+  "aecolor": "اصلاح رنگ",
+  "aeshake": "لرزش‌ها",
+  "aeblur": "تاری و درخشش",
+  "aestylize": "سبک‌دهی"
  },
  "effects": {
   "advancedchromakey": {
@@ -10279,19 +10283,90 @@
   },
   "sshake": {
    "name": "S_Shake",
-   "description": "Shakes the layer with random position and rotation, like Sapphire S_Shake.",
+   "description": "لرزش دوربین به سبک Sapphire: حرکت تصادفی و موجی روی X، Y، Z و شیب با دامنه، فرکانس، فاز و دانه؛ تاری حرکتی، پیچش لبه‌ها و جداسازی کانال‌های RGB.",
    "params": {
     "amplitude": {
-     "label": "Amplitude"
+     "label": "دامنه"
     },
     "frequency": {
-     "label": "Frequency"
+     "label": "فرکانس"
     },
-    "rotation": {
-     "label": "Rotation"
+    "phase": {
+     "label": "فاز"
     },
     "seed": {
-     "label": "Seed"
+     "label": "دانه"
+    },
+    "motionblur": {
+     "label": "تاری حرکتی"
+    },
+    "mblurlen": {
+     "label": "طول تاری"
+    },
+    "wrap": {
+     "label": "لبه‌ها",
+     "options": [
+      "خیر",
+      "کاشی",
+      "بازتاب"
+     ]
+    },
+    "randx": {
+     "label": "تصادفی X"
+    },
+    "randy": {
+     "label": "تصادفی Y"
+    },
+    "randz": {
+     "label": "تصادفی Z"
+    },
+    "randtilt": {
+     "label": "شیب تصادفی"
+    },
+    "wavex": {
+     "label": "موج X"
+    },
+    "wavey": {
+     "label": "موج Y"
+    },
+    "wavez": {
+     "label": "موج Z"
+    },
+    "wavetilt": {
+     "label": "شیب موج"
+    },
+    "wavefreq": {
+     "label": "فرکانس موج"
+    },
+    "redamp": {
+     "label": "قرمز"
+    },
+    "greenamp": {
+     "label": "سبز"
+    },
+    "blueamp": {
+     "label": "آبی"
+    },
+    "rgbrandom": {
+     "label": "تصادفی‌بودن RGB"
+    },
+    "rgbfreq": {
+     "label": "فرکانس RGB"
+    }
+   }
+  },
+  "sduotone": {
+   "name": "S_DuoTone",
+   "description": "روشنایی لایه را با دو رنگ نگاشت می‌کند: تیره در سایه‌ها، روشن در نورها؛ مقدار با اصلی ترکیب می‌کند.",
+   "params": {
+    "dark": {
+     "label": "سایه‌ها"
+    },
+    "light": {
+     "label": "نورها"
+    },
+    "amount": {
+     "label": "مقدار"
     }
    }
   }
