@@ -670,7 +670,13 @@ internal class EditHistory(private val current: () -> Scene, private val show: (
         show(next, key == null)
     }
 
-    fun endGesture(): Boolean = (lastEditKey != null).also { lastEditKey = null }
+    fun endGesture(): Boolean {
+        val ended = lastEditKey != null
+        lastEditKey = null
+        redoBeforeGesture = emptyList()
+        droppedBeforeGesture = null
+        return ended
+    }
 
     fun cancelGesture(key: Any) {
         if (lastEditKey != key) return
