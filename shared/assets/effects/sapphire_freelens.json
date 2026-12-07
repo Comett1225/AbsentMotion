@@ -39,7 +39,7 @@
    "label": "Frequency",
    "type": "float",
    "default": 3,
-   "min": 0.1,
+   "min": 0.0,
    "max": 40,
    "step": 0.1
   },
