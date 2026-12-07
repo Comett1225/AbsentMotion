@@ -46,8 +46,7 @@ val generateStrings = tasks.register("generateStrings") {
 }
 tasks.matching { it.name == "compileKotlin" }.configureEach { dependsOn(generateStrings) }
 
-val toolVerificationOff = findProperty("toolVerificationOff")?.toString() == "true"
-if (toolVerificationOff && gradle.startParameter.taskNames.any { name -> listOf("createDistributable", "package", "installMac", "Ampack", "setupStub", "createRelease").any { name.contains(it, ignoreCase = true) } }) {
+if (findProperty("toolVerificationOff")?.toString() == "true" && gradle.startParameter.taskNames.any { name -> listOf("createDistributable", "package", "installMac", "Ampack", "setupStub", "createRelease").any { name.contains(it, ignoreCase = true) } }) {
     throw GradleException("toolVerificationOff is for ./gradlew run only: packaged builds always check tool signatures")
 }
 
