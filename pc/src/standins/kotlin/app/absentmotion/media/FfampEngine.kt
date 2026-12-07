@@ -54,6 +54,8 @@ internal object FfampNative {
     external fun openProblem(path: String): String?
     external fun encoderWorks(codec: String, width: Int, height: Int, fps: Int, bitrate: Int, software: Boolean): Boolean
     external fun exportOpen(path: String, codec: String, width: Int, height: Int, fps: Int, bitrate: Int, sound: Int, soundBitrate: Int, rate: Int, channels: Int, pcm: String?, software: Boolean): Long
+    external fun exportOpenHw(path: String, codec: String, width: Int, height: Int, fps: Int, bitrate: Int, sound: Int, soundBitrate: Int, rate: Int, channels: Int, pcm: String?, software: Boolean): Long
+    external fun opticalFlow(): Boolean
     external fun exportFrame(handle: Long, pixels: ByteArray): Boolean
     external fun exportFinish(handle: Long): String?
     external fun exportProblem(handle: Long): String
@@ -447,6 +449,8 @@ object FfampEngine : MediaEngine {
 
     private fun codec(s: ExportSettings) = when (s.codec) { Codec.H264 -> "h264"; Codec.Hevc -> "hevc"; Codec.Av1 -> "av1"; Codec.Vp9 -> "vp9"; Codec.Apv -> "apv" }
 
+    fun opticalFlow(): Boolean = runCatching { FfampNative.opticalFlow() }.getOrDefault(false)
+
     private fun told(problem: String?, fallback: () -> ExportError, alive: () -> Boolean) {
         if (!alive()) throw CancellationException()
         if (problem != null) throw fallback()
@@ -471,7 +475,11 @@ object FfampEngine : MediaEngine {
         val sound = if (pcm == null) 0 else when (s.audio.codec) { AudioCodec.Aac -> 1; AudioCodec.Opus -> 2; AudioCodec.Pcm -> 3 }
         if (sound == 2 && "libopus" !in listed) throw ExportError(txt(R.string.export_support_no_encoder, s.audio.codec.label))
         return object : NativeSink(width * height * 4) {
-            init { handle = FfampNative.exportOpen(result.path, codec(s), width, height, s.fps, videoBitrate(width, height, s), sound, s.audio.bitrateKbps * 1000, s.audio.effectiveRate, s.audio.channels, pcm?.path, software(encoder)) }
+            private val hardware = s.hardwareInterpolation && opticalFlow()
+            init {
+                handle = if (hardware) FfampNative.exportOpenHw(result.path, codec(s), width, height, s.fps, videoBitrate(width, height, s), sound, s.audio.bitrateKbps * 1000, s.audio.effectiveRate, s.audio.channels, pcm?.path, software(encoder))
+                    else FfampNative.exportOpen(result.path, codec(s), width, height, s.fps, videoBitrate(width, height, s), sound, s.audio.bitrateKbps * 1000, s.audio.effectiveRate, s.audio.channels, pcm?.path, software(encoder))
+            }
             override fun send(data: ByteArray, count: Int): Boolean =
                 if (count == 1) FfampNative.exportFrame(handle, data) else (0 until count).all { FfampNative.exportFrame(handle, data.copyOfRange(it * width * height * 4, (it + 1) * width * height * 4)) }
             override fun end(): String? = FfampNative.exportFinish(handle)

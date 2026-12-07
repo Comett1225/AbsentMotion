@@ -1322,6 +1322,8 @@
  "export_folder_not_folder": "%1$s is not a folder.",
  "export_format": "Format",
  "export_frame_rate": "Frame Rate",
+ "export_hardware_interpolation": "Hardware interpolation",
+ "export_hardware_interpolation_hint": "NvOFFRUC doubles the frame rate with NVIDIA Optical Flow. The file keeps its length; older NVIDIA cards fall back to normal encoding.",
  "export_heat_critical": "Very hot — exports paused",
  "export_heat_hot": "Hot — exports slowed",
  "export_heat_normal": "Normal",

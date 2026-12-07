@@ -181,6 +181,7 @@ data class ExportSettings(
     val interpolationLevel: SmoothLevel = SmoothLevel.Medium,
     val motionBlur: MotionBlur = MotionBlur.Off,
     val bitrate: Int = 0,
+    val hardwareInterpolation: Boolean = false,
 ) {
     val smoothing: Smoothing get() = Smoothing(interpolation, interpolationLevel, motionBlur)
 }

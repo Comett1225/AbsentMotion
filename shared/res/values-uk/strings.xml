@@ -3330,4 +3330,6 @@
     <string name="crop_real_unavailable">Справжнє обрізання працює лише для шарів зображень і відео.</string>
     <string name="a11y_crop_page_effect">Ефект обрізання</string>
     <string name="a11y_crop_page_real">Обрізати зображення</string>
+    <string name="export_hardware_interpolation">Апаратна інтерполяція</string>
+    <string name="export_hardware_interpolation_hint">NvOFFRUC подвоює частоту кадрів через NVIDIA Optical Flow. Тривалість файлу не змінюється; на старих картах NVIDIA залишиться звичайне кодування.</string>
 </resources>

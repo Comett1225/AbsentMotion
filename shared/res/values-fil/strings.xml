@@ -3244,4 +3244,6 @@
     <string name="crop_real_unavailable">Gumagana lang ang totoong crop sa mga layer ng larawan at bidyo.</string>
     <string name="a11y_crop_page_effect">Epekto ng crop</string>
     <string name="a11y_crop_page_real">I-crop ang larawan</string>
+    <string name="export_hardware_interpolation">Hardware interpolation</string>
+    <string name="export_hardware_interpolation_hint">NvOFFRUC doubles the frame rate with NVIDIA Optical Flow. The file keeps its length; older NVIDIA cards fall back to normal encoding.</string>
 </resources>

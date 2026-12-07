@@ -3330,4 +3330,6 @@
     <string name="crop_real_unavailable">Prawdziwe kadrowanie działa tylko na warstwach obrazu i wideo.</string>
     <string name="a11y_crop_page_effect">Efekt kadrowania</string>
     <string name="a11y_crop_page_real">Kadruj obraz</string>
+    <string name="export_hardware_interpolation">Interpolacja sprzętowa</string>
+    <string name="export_hardware_interpolation_hint">NvOFFRUC podwaja liczbę klatek dzięki NVIDIA Optical Flow. Długość pliku się nie zmienia; starsze karty NVIDIA kodują normalnie.</string>
 </resources>

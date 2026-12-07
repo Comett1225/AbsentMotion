@@ -3244,4 +3244,6 @@
     <string name="crop_real_unavailable">حقیقی کروپ صرف امیج اور ویڈیو لیئرز پر کام کرتا ہے۔</string>
     <string name="a11y_crop_page_effect">کروپ ایفیکٹ</string>
     <string name="a11y_crop_page_real">تصویر کروپ کریں</string>
+    <string name="export_hardware_interpolation">ہارڈویئر انٹرپولیشن</string>
+    <string name="export_hardware_interpolation_hint">‏NvOFFRUC NVIDIA Optical Flow کے ساتھ فریم ریٹ کو دوگنا کرتا ہے۔ فائل کی لمبائی وہی رہتی ہے؛ پرانے NVIDIA کارڈ معمول کی انکوڈنگ پر واپس آ جاتے ہیں۔</string>
 </resources>

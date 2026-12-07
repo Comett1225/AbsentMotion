@@ -3201,4 +3201,6 @@
     <string name="crop_real_unavailable">真實裁切僅適用於圖片和影片圖層。</string>
     <string name="a11y_crop_page_effect">裁切特效</string>
     <string name="a11y_crop_page_real">裁切圖片</string>
+    <string name="export_hardware_interpolation">硬體補幀</string>
+    <string name="export_hardware_interpolation_hint">NvOFFRUC 透過 NVIDIA Optical Flow 將影格率加倍。檔案長度不變；較舊的 NVIDIA 顯示卡會退回一般編碼。</string>
 </resources>

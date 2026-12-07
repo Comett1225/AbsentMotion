@@ -3416,4 +3416,6 @@
     <string name="crop_real_unavailable">يعمل الاقتصاص الفعلي فقط على طبقات الصور والفيديو.</string>
     <string name="a11y_crop_page_effect">تأثير الاقتصاص</string>
     <string name="a11y_crop_page_real">اقتصاص الصورة</string>
+    <string name="export_hardware_interpolation">استيفاء بالعتاد</string>
+    <string name="export_hardware_interpolation_hint">يضاعف NvOFFRUC معدل الإطارات عبر NVIDIA Optical Flow. تبقى مدة الملف كما هي؛ وتعاود بطاقات NVIDIA الأقدم الترميز العادي.</string>
 </resources>

@@ -133,6 +133,25 @@ class ZeroFfmpegTest {
         }
     }
 
+    @Test fun hardwareInterpolationKeepsTimingOnUnsupportedGpus() {
+        val s = ExportSettings(height, 30, hardwareInterpolation = true)
+        val encoder = DeskEncoders.video(s.codec).firstOrNull { MediaEngine.current.encoderWorks(it, s, width, height) }
+        assumeTrue(encoder != null)
+        val result = fresh("hardware-interpolation.mp4")
+        val sink = MediaEngine.current.videoExport(encoder!!, s, width, height, null, result, File(dir, "hardware.log"))
+        try {
+            for (n in 0 until 30) sink.output.write(picture(n))
+            assertTrue("${sink.problem()}", sink.finish())
+        } finally { sink.close() }
+        val made = probe(result)
+        assertTrue("duration ${made.durationUs}", abs(made.durationUs - 1_000_000) < 60_000)
+        val video = made.video!!
+        val frames = MediaEngine.current.packets(result, video.index).size
+        val accelerated = FfampEngine.opticalFlow()
+        assertTrue("frames=$frames fps=${video.fps} accelerated=$accelerated", frames in if (accelerated) listOf(59, 60) else listOf(30))
+        assertTrue("fps=${video.fps}", video.fps in 29.0..30.1 || video.fps in 58.0..60.1)
+    }
+
     @Test fun softwareEncodersAreUsedWhenChosen() {
         fun config(file: File, box: String): ByteArray {
             val bytes = file.readBytes()

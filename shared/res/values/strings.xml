@@ -3278,4 +3278,6 @@
     <string name="timing_change">Change</string>
     <string name="update_ios_body">Download the new .ipa from absentmotion.com and install it the same way you installed this one. Your projects stay.</string>
     <string name="update_open_website">Open website</string>
+    <string name="export_hardware_interpolation">Hardware interpolation</string>
+    <string name="export_hardware_interpolation_hint">NvOFFRUC doubles the frame rate with NVIDIA Optical Flow. The file keeps its length; older NVIDIA cards fall back to normal encoding.</string>
 </resources>

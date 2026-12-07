@@ -3244,4 +3244,6 @@
     <string name="crop_real_unavailable">রিয়েল ক্রপ শুধু ইমেজ ও ভিডিও লেয়ারে কাজ করে।</string>
     <string name="a11y_crop_page_effect">ক্রপ ইফেক্ট</string>
     <string name="a11y_crop_page_real">ইমেজ ক্রপ</string>
+    <string name="export_hardware_interpolation">হার্ডওয়্যার ইন্টারপোলেশন</string>
+    <string name="export_hardware_interpolation_hint">NvOFFRUC NVIDIA Optical Flow দিয়ে ফ্রেম হার দ্বিগুণ করে। ফাইলের দৈর্ঘ্য একই থাকে; পুরোনো NVIDIA কার্ড সাধারণ এনকোডিংয়ে ফিরে যায়।</string>
 </resources>
