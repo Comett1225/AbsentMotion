@@ -4,7 +4,7 @@
 <h2 id="version-history">版本历史</h2>
 <p>应用会保留每个项目的较早版本。在打开项目时、关闭项目时，以及保存后（如果最新版本至少已有两分钟），都会保存一个版本。恢复之前和回答崩溃恢复问题之前，也会保存一个版本。应用保留最新的 20 个版本，以及过去七天中每天的最新版本，并删除更早的版本。</p>
 <p>可以从项目卡片的菜单中打开（<strong>版本历史</strong>），或在编辑器的项目设置中打开（<strong>历史版本</strong>）。每一行都有缩略图、时间（“今天 14:05”“昨天 09:30”）以及 <strong>恢复</strong> 按钮。恢复前会先询问：“项目会恢复到之前的状态 ... 当前状态保存在版本历史中，因此不会丢失任何内容。”</p>
-<figure><img src="../assets/img/projects-versions.webp" width="720" height="1067" alt="版本历史：每个版本都有缩略图、时间和大小 (1)，以及恢复按钮 (2)。" loading="lazy"><figcaption>版本历史：每个版本都有缩略图、时间和大小 (1)，以及恢复按钮 (2)。</figcaption></figure>
+<figure><img src="../assets/img/projects-versions.webp" width="432" height="640" alt="版本历史：每个版本都有缩略图、时间和大小 (1)，以及恢复按钮 (2)。" loading="lazy"><figcaption>版本历史：每个版本都有缩略图、时间和大小 (1)，以及恢复按钮 (2)。</figcaption></figure>
 <h2 id="crash-recovery">崩溃恢复</h2>
 <p>如果项目打开时应用意外停止，下次启动时会显示 <strong>AbsentMotion意外关闭</strong>，并用一句话说明原因，例如“导出时内存不足。”。如果有未保存的编辑，它会询问“要恢复 ... 的最后编辑吗？”，并提供 <strong>恢复</strong> 和 <strong>舍弃</strong> 按钮。被舍弃的草稿仍会保留在项目的版本历史中。</p>
 <p>每次崩溃也会记录到 <a href="settings.html">设置</a> 中的 <strong>崩溃日志</strong>：包括时间、一句话原因、应用和 Android 版本、手机型号、你当时在做什么，以及技术细节。只保留最近 20 条。任何内容都不会被发送；你可以复制其中一条，自行发送。</p>
@@ -16,7 +16,7 @@
 <h2 id="backup-and-restore">备份与恢复</h2>
 <p>在 <a href="settings.html">设置</a> 的 <strong>备份</strong> 分组中：</p>
 <ul><li><strong>备份所有项目</strong>会在 Documents/AbsentMotion 中生成一个文件，文件名为 <code>AbsentMotion-backup-</code> 加上日期和时间，以 <code>.absbackup</code> 结尾。它包含所有项目及其版本历史、带媒体的模板、预设、你的颜色调色板、导入的字体、AI 结果以及所有保留的媒体。备份需要的可用空间约为内容大小加 50 MB。即使卸载 AbsentMotion，该文件也会保留在手机上；请将其复制到电脑或云服务中以妥善保存。</li><li><strong>每周自动备份（仅项目）</strong>默认关闭。开启后，应用打开几秒钟后，如果距离上次备份已过去七天，就会写入一个仅包含项目（不含媒体）的 <code>AbsentMotion-weekly-...absbackup</code> 文件，并删除之前的每周备份文件。手动备份永远不会被应用删除。</li><li><strong>从备份恢复</strong>会要求你选择一个备份文件。如果某个项目已存在且内容相同，就保持不动；如果同名但内容不同，则会作为单独的副本恢复。已存在的内容不会被覆盖。恢复可以随时停止，之后再重新运行。</li></ul>
-<figure><img src="../assets/img/projects-backup.webp" width="490" height="673" alt="备份分组：备份所有项目 (1)、从备份恢复 (2)，以及每周自动备份（仅项目）(3)。" loading="lazy"><figcaption>备份分组：备份所有项目 (1)、从备份恢复 (2)，以及每周自动备份（仅项目）(3)。</figcaption></figure>
+<figure><img src="../assets/img/projects-backup.webp" width="466" height="640" alt="备份分组：备份所有项目 (1)、从备份恢复 (2)，以及每周自动备份（仅项目）(3)。" loading="lazy"><figcaption>备份分组：备份所有项目 (1)、从备份恢复 (2)，以及每周自动备份（仅项目）(3)。</figcaption></figure>
 <h2 id="importing-project-files">导入项目文件</h2>
 <p>项目列表顶部的 <strong>导入项目（XML、.absproj）</strong> 行会打开文件选择器，你可以一次选择多个文件。在电脑、平板或 DeX 上，你还可以将文件拖到项目列表中（或拖到素材中以导入素材）。屏幕底部会有一条简短的消息说明导入了什么，例如“已导入 4 个中的 3 个”，并列出每个失败的文件及原因。你可以在设置中通过 <strong>在项目列表中显示导入卡片</strong> 隐藏该行。你还可以通过“分享”或“打开方式”，从其他应用（例如文件管理器）打开项目文件。</p>
 <div class="table-wrap"><table><thead><tr><th>文件</th><th>你会得到什么</th></tr></thead><tbody><tr><td data-label="文件">由 AbsentMotion 生成的 <code>.absproj</code></td><td data-label="你会得到什么">一个普通项目，包含其媒体</td></tr><tr><td data-label="文件">其他编辑器的项目包（<code>.amproj</code>）</td><td data-label="你会得到什么">每个场景变成一个<strong>模板</strong>，所有素材保持为素材</td></tr><tr><td data-label="文件">纯场景 XML 文件</td><td data-label="你会得到什么">一个普通项目。出于安全考虑，不会跟随媒体链接，因此除非能在相册中找到，媒体会显示为缺失。</td></tr><tr><td data-label="文件">Adobe Animate 文件（<code>.fla</code>）</td><td data-label="你会得到什么">一个普通项目：参见 <a href="#adobe-animate-files">Adobe Animate 文件</a></td></tr></tbody></table></div>

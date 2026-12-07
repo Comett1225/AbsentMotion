@@ -4,7 +4,7 @@
 <h2 id="version-history">版本紀錄</h2>
 <p>應用程式會保留每個專案的先前版本。在您開啟專案時、關閉專案時，以及儲存後（若最新版本至少已超過兩分鐘），都會儲存一個版本。在還原之前，以及在您回答當機復原問題之前，它也會儲存一個版本。應用程式會保留最新的 20 個版本，以及過去七天中每一天的最新版本，並刪除較舊的版本。</p>
 <p>從專案卡片的選單（<strong>版本紀錄</strong>）或編輯器的專案設定（<strong>先前版本</strong>）開啟。每一列都有縮圖、時間（「今天 14:05」、「昨天 09:30」）和 <strong>還原</strong>。還原前會先詢問：「專案會回到先前的狀態……目前的狀態會保留在版本紀錄中，因此不會遺失任何內容。」</p>
-<figure><img src="../assets/img/projects-versions.webp" width="720" height="1067" alt="版本紀錄：每個版本都有縮圖、時間與大小 (1)，以及還原按鈕 (2)。" loading="lazy"><figcaption>版本紀錄：每個版本都有縮圖、時間與大小 (1)，以及還原按鈕 (2)。</figcaption></figure>
+<figure><img src="../assets/img/projects-versions.webp" width="432" height="640" alt="版本紀錄：每個版本都有縮圖、時間與大小 (1)，以及還原按鈕 (2)。" loading="lazy"><figcaption>版本紀錄：每個版本都有縮圖、時間與大小 (1)，以及還原按鈕 (2)。</figcaption></figure>
 <h2 id="crash-recovery">當機復原</h2>
 <p>如果應用程式在專案開啟時意外停止，下次啟動時會顯示 <strong>AbsentMotion意外關閉</strong>，並以一句話說明原因，例如「匯出時記憶體不足。」如果有尚未儲存的編輯內容，它會詢問「要還原……的最後編輯內容嗎？」，並提供 <strong>還原</strong> 和 <strong>捨棄</strong> 按鈕。被捨棄的草稿仍會保留在專案的版本紀錄中。</p>
 <p>每次當機也會記錄到<a href="settings.html">設定</a>中的 <strong>當機記錄</strong>：包括時間、一句話的原因、應用程式與 Android 版本、手機型號、當時正在進行的操作，以及技術細節。會保留最近 20 筆。這些記錄絕不會傳送到任何地方；您可以複製其中一筆，自行傳送。</p>
@@ -16,7 +16,7 @@
 <h2 id="backup-and-restore">備份與還原</h2>
 <p>在<a href="settings.html">設定</a>的 <strong>備份</strong> 群組中：</p>
 <ul><li><strong>備份所有專案</strong>會在 Documents/AbsentMotion 中建立一個檔案，檔名為 <code>AbsentMotion-backup-</code> 加上日期與時間，並以 <code>.absbackup</code> 結尾。檔案內容包含所有專案及其版本紀錄、範本及其媒體、預設集、您的調色盤、匯入的字型、AI 結果，以及所有已保留的媒體。備份需要的可用空間約為內容大小再加 50 MB。即使您解除安裝 AbsentMotion，此檔案仍會留在手機上；為確保安全，請將它複製到電腦或雲端服務。</li><li><strong>每週自動備份（僅限專案）</strong>預設為關閉。開啟後，若距離上次備份已過七天，應用程式會在開啟後數秒寫入 <code>AbsentMotion-weekly-...absbackup</code>，此檔案只包含專案（不含媒體），並刪除先前的每週備份檔。應用程式絕不會刪除手動備份。</li><li><strong>從備份還原</strong>會要求您選擇一個備份檔。已存在且內容相同的專案會保持不變；名稱相同但內容不同的專案，會以另一份副本還原。不會覆寫任何現有內容。還原可以中止，並於稍後重新執行。</li></ul>
-<figure><img src="../assets/img/projects-backup.webp" width="490" height="673" alt="備份群組：備份所有專案 (1)、從備份還原 (2)，以及每週自動備份（僅限專案）(3)。" loading="lazy"><figcaption>備份群組：備份所有專案 (1)、從備份還原 (2)，以及每週自動備份（僅限專案）(3)。</figcaption></figure>
+<figure><img src="../assets/img/projects-backup.webp" width="466" height="640" alt="備份群組：備份所有專案 (1)、從備份還原 (2)，以及每週自動備份（僅限專案）(3)。" loading="lazy"><figcaption>備份群組：備份所有專案 (1)、從備份還原 (2)，以及每週自動備份（僅限專案）(3)。</figcaption></figure>
 <h2 id="importing-project-files">匯入專案檔案</h2>
 <p>專案清單頂端的 <strong>匯入專案（XML、.absproj）</strong> 列會開啟檔案選擇器，可一次選取多個檔案。在電腦、平板或 DeX 上，也可以將檔案拖曳到專案清單（或拖曳到素材以匯入素材）。畫面底部的簡短訊息會說明匯入了什麼，例如「已匯入 4 個中的 3 個」，並列出每個失敗的檔案及原因。你可以在設定中透過 <strong>在專案清單中顯示匯入卡片</strong> 隱藏該列。你也可以透過「分享」或「開啟方式」，從其他應用程式（例如檔案管理員）開啟專案檔案。</p>
 <div class="table-wrap"><table><thead><tr><th>檔案</th><th>您會得到什麼</th></tr></thead><tbody><tr><td data-label="檔案"><code>.absproj</code>（由 AbsentMotion 建立）</td><td data-label="您會得到什麼">一般專案，含其媒體</td></tr><tr><td data-label="檔案">其他編輯器的專案套件（<code>.amproj</code>）</td><td data-label="您會得到什麼">每個場景會變成一個<strong>範本</strong>，而任何素材仍維持為素材</td></tr><tr><td data-label="檔案">一般場景 XML 檔案</td><td data-label="您會得到什麼">一般專案。基於安全考量，不會追蹤媒體連結，因此除非能在相簿中找到，否則媒體會顯示為遺失。</td></tr><tr><td data-label="檔案">Adobe Animate 檔案（<code>.fla</code>）</td><td data-label="您會得到什麼">一般專案：請參閱 <a href="#adobe-animate-files">Adobe Animate 檔案</a></td></tr></tbody></table></div>

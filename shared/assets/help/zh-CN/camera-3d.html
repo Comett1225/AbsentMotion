@@ -8,11 +8,11 @@
 <h3 id="camera-options">相机选项</h3>
 <p>三个标签：</p>
 <ul><li><strong>相机视图</strong>。<strong>深度顺序</strong> 开关；开启时还会显示 <strong>排序</strong>（见下文；在电脑上它位于最后一行）、视锥示意图、<strong>透视</strong> 和 <strong>正交</strong> 按钮、<strong>视角</strong>（0.1 至 179.9 度），以及随视角变化的 <strong>缩放</strong>。</li><li><strong>对焦模糊</strong>。一个开关，然后是 <strong>对焦距离</strong>（焦平面会显示为“位于 Z ……”）、<strong>景深</strong> 和 <strong>模糊强度</strong>。</li><li><strong>雾效</strong>。一个开关、一个 <strong>颜色</strong>，以及 <strong>近</strong> 和 <strong>远</strong> 距离。</li></ul>
-<figure><img src="../assets/img/cam-options.webp" width="720" height="572" alt="相机选项：标签页 (1)、视锥 (2)、透视和正交 (3)、视角和缩放 (4)。" loading="lazy"><figcaption>相机选项：标签页 (1)、视锥 (2)、透视和正交 (3)、视角和缩放 (4)。</figcaption></figure>
+<figure><img src="../assets/img/cam-options.webp" width="640" height="508" alt="相机选项：标签页 (1)、视锥 (2)、透视和正交 (3)、视角和缩放 (4)。" loading="lazy"><figcaption>相机选项：标签页 (1)、视锥 (2)、透视和正交 (3)、视角和缩放 (4)。</figcaption></figure>
 <p>每一行都可以使用关键帧按钮设置动画。</p>
 <h3 id="camera-moves">相机运镜</h3>
 <p>工具网格中的 <strong>相机运镜</strong> 可添加现成的运动效果：<strong>推近</strong>、<strong>拉远</strong>、<strong>环绕</strong>、<strong>摇镜</strong>、<strong>滑动变焦</strong> 或 <strong>手持</strong>。每个格子都带有动画预览。可将 <strong>时长</strong> 设置在 0.5 到 10 秒之间。运动从播放头位置开始；如果相机图层先结束，运动会被缩短。选择另一个格子或更改时长都会更新运动效果，结果是可以编辑的普通关键帧。开启 <strong>深度顺序</strong> 后，<strong>环绕</strong> 会让相机绕场景摆动，并转向中心保持注视，因此不同深度的图层会依次从彼此前方穿过。</p>
-<figure><img src="../assets/img/cam-moves.webp" width="720" height="825" alt="相机运镜：六种运镜 (1) 和时长 (2)。" loading="lazy"><figcaption>相机运镜：六种运镜 (1) 和时长 (2)。</figcaption></figure>
+<figure><img src="../assets/img/cam-moves.webp" width="559" height="640" alt="相机运镜：六种运镜 (1) 和时长 (2)。" loading="lazy"><figcaption>相机运镜：六种运镜 (1) 和时长 (2)。</figcaption></figure>
 <h2 id="depth-order">深度顺序</h2>
 <p>开启 <strong>深度顺序</strong> 后，相机决定哪个图层在前：离相机较远的图层会被绘制在较近图层的后方，无论它们在时间轴上的位置如何。相机移动时，顺序也会随之改变。该开关位于 <strong>相机选项</strong> 的 <strong>相机视图</strong> 顶部，并随项目一起保存。新项目默认开启。5.0 版本之前创建的项目默认关闭，以保持它们原有的外观；如需使用，请将其开启。</p>
 <ul><li>当图层处于3D状态时，它会参与排序：在深度（Z）上移动过、倾斜过、是3D模型、设置了 <strong>深度</strong> 的粒子、3D散布或3D碎裂。</li><li>要让平面图层参与排序，请选中它，然后点按其工具第 2 页上的 <strong>3D图层</strong>。在深度顺序开启时，形状、照片、视频、文本、绘图和组都会显示该格子，激活时会亮起。</li><li>平面图层会保留其在时间轴上的位置，并将3D图层分隔成独立的堆叠：时间轴中位于它上方的3D图层会保持在它前方，位于它下方的3D图层则保持在它后方。</li><li>处于相同深度的图层保持其在时间轴上的顺序。</li><li>当 <strong>排序</strong> 设为 <strong>按图层</strong> 时，每个图层都会整体排序。两个相互穿过的图层不会互相切割：位置更靠近相机的那个会绘制在前方。3D模型的各个面以及特效的各个分块只会在彼此之间排序，而不会与其他图层的分块排序。<strong>按分块</strong> 会改变这一点：见下文。</li><li>当相机倾斜或环绕时，<strong>3D散布</strong>、<strong>3D碎裂</strong> 以及 <strong>立方体</strong> 和 <strong>圆环</strong> 等3D形状特效会像其他3D图层一样随之转动。3D散布和3D碎裂分块上的光照，在相机滚转或缩放时保持不变。</li></ul>

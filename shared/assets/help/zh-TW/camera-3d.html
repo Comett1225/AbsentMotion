@@ -8,11 +8,11 @@
 <h3 id="camera-options">攝影機選項</h3>
 <p>共有三個分頁：</p>
 <ul><li><strong>攝影機視角</strong>。包含<strong>深度順序</strong>開關，開啟時還會顯示<strong>排序</strong>（見下文；在電腦上位於最後一列）、視錐示意圖、<strong>透視</strong>和<strong>正交</strong>按鈕、<strong>視角</strong>（0.1 至 179.9 度），以及隨視角變化的<strong>縮放</strong>。</li><li><strong>對焦模糊</strong>。一個開關，之後是<strong>對焦距離</strong>（對焦平面會以「位於 Z ...」顯示）、<strong>景深</strong>和<strong>模糊強度</strong>。</li><li><strong>霧效</strong>。一個開關、一個<strong>顏色</strong>，以及<strong>近</strong>與<strong>遠</strong>距離。</li></ul>
-<figure><img src="../assets/img/cam-options.webp" width="720" height="572" alt="攝影機選項：分頁 (1)、視錐 (2)、透視與正交 (3)、視角與縮放 (4)。" loading="lazy"><figcaption>攝影機選項：分頁 (1)、視錐 (2)、透視與正交 (3)、視角與縮放 (4)。</figcaption></figure>
+<figure><img src="../assets/img/cam-options.webp" width="640" height="508" alt="攝影機選項：分頁 (1)、視錐 (2)、透視與正交 (3)、視角與縮放 (4)。" loading="lazy"><figcaption>攝影機選項：分頁 (1)、視錐 (2)、透視與正交 (3)、視角與縮放 (4)。</figcaption></figure>
 <p>每一列都可以用關鍵影格按鈕製作動畫。</p>
 <h3 id="camera-moves">攝影機運動</h3>
 <p>工具格線中的<strong>攝影機運動</strong>會加入現成的運動效果：<strong>推進</strong>、<strong>拉遠</strong>、<strong>環繞</strong>、<strong>平移</strong>、<strong>推拉變焦</strong>或<strong>手持</strong>。每個格子都有動畫預覽。將<strong>時長</strong>設定為 0.5 至 10 秒。運動會從播放頭位置開始，若攝影機圖層先結束，運動會被縮短。選擇另一個格子或變更時長會更新運動，結果是可以編輯的一般關鍵影格。開啟<strong>深度順序</strong>後，<strong>環繞</strong>會讓攝影機繞著場景旋轉，並持續對準中心，使不同深度的圖層相互穿插、前後錯開。</p>
-<figure><img src="../assets/img/cam-moves.webp" width="720" height="825" alt="攝影機運動：六種運動 (1) 與時長 (2)。" loading="lazy"><figcaption>攝影機運動：六種運動 (1) 與時長 (2)。</figcaption></figure>
+<figure><img src="../assets/img/cam-moves.webp" width="559" height="640" alt="攝影機運動：六種運動 (1) 與時長 (2)。" loading="lazy"><figcaption>攝影機運動：六種運動 (1) 與時長 (2)。</figcaption></figure>
 <h2 id="depth-order">深度順序</h2>
 <p>開啟<strong>深度順序</strong>後，攝影機會決定哪個圖層在前面：距離攝影機較遠的圖層會被繪製在較近圖層的後面，與它們在時間軸上的位置無關。當攝影機移動時，順序也會隨之變化。此開關位於<strong>攝影機選項</strong>的<strong>攝影機視角</strong>頂部，並會與專案一起儲存。新專案預設開啟。5.0 版之前建立的專案預設關閉，以保留原本的外觀；若要使用，請將其開啟。</p>
 <ul><li>圖層在 3D 中時才會參與排序：在深度（Z）上移動、傾斜、是 3D 模型，或是具有<strong>深度</strong>的<strong>粒子</strong>、<strong>3D散布</strong>或<strong>3D碎裂</strong>。</li><li>若要讓平面圖層參與排序，請選取它，然後點一下其工具第 2 頁上的 <strong>3D圖層</strong>按鈕。在深度順序開啟時，形狀、照片、影片、文字、繪圖和群組都會出現此格子，啟用時會亮起。</li><li>平面圖層會保留其在時間軸上的位置，並將 3D 圖層分隔成不同的堆疊：時間軸上位於它上方的 3D 圖層會保持在它前面，位於它下方的 3D 圖層則會保持在它後面。</li><li>深度相同的圖層會保持時間軸上的順序。</li><li>當<strong>排序</strong>設為<strong>依圖層</strong>時，每個圖層都會被整體排序。兩個互相穿過的圖層不會互相切割：位置較靠近攝影機的那個會被繪製在前面。3D 模型的面與特效的各個部分只會在彼此之間排序，而不會與其他圖層的各個部分混合排序。<strong>依區塊</strong>會改變這一點：見下文。</li><li>當攝影機傾斜或環繞時，<strong>3D散布</strong>、<strong>3D碎裂</strong>以及 3D 形狀特效（例如<strong>立方體</strong>和<strong>圓環</strong>）會和其他 3D 圖層一樣隨之轉動。3D散布和 3D碎裂各部分的光線，在攝影機滾動或縮放時保持不變。</li></ul>
