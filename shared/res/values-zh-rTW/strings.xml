@@ -2326,6 +2326,12 @@
     <string name="model_no_materials">此模型沒有材質。</string>
     <string name="model_bones">骨骼</string>
     <string name="model_bone_number">骨骼 %1$s</string>
+    <string name="bone_dynamics">骨骼動力學</string>
+    <string name="bone_bake">烘焙</string>
+    <string name="bone_live">即時</string>
+    <string name="bone_stiffness">剛度</string>
+    <string name="bone_damping">阻尼</string>
+    <string name="bone_delay">延遲</string>
     <string name="model_turn_x">旋轉 X</string>
     <string name="model_turn_y">旋轉 Y</string>
     <string name="model_turn_z">旋轉 Z</string>

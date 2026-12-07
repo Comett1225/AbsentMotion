@@ -2353,6 +2353,12 @@
     <string name="model_no_materials">Dieses Modell hat keine Materialien.</string>
     <string name="model_bones">Knochen</string>
     <string name="model_bone_number">Knochen %1$s</string>
+    <string name="bone_dynamics">Knochendynamik</string>
+    <string name="bone_bake">Backen</string>
+    <string name="bone_live">Live</string>
+    <string name="bone_stiffness">Steifigkeit</string>
+    <string name="bone_damping">Dämpfung</string>
+    <string name="bone_delay">Verzögerung</string>
     <string name="model_turn_x">Drehen X</string>
     <string name="model_turn_y">Drehen Y</string>
     <string name="model_turn_z">Drehen Z</string>

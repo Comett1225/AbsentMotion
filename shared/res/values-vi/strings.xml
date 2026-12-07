@@ -2326,6 +2326,12 @@
     <string name="model_no_materials">Mô hình này không có chất liệu.</string>
     <string name="model_bones">Xương</string>
     <string name="model_bone_number">Xương %1$s</string>
+    <string name="bone_dynamics">Động lực xương</string>
+    <string name="bone_bake">Nướng</string>
+    <string name="bone_live">Trực tiếp</string>
+    <string name="bone_stiffness">Độ cứng</string>
+    <string name="bone_damping">Giảm chấn</string>
+    <string name="bone_delay">Độ trễ</string>
     <string name="model_turn_x">Xoay X</string>
     <string name="model_turn_y">Xoay Y</string>
     <string name="model_turn_z">Xoay Z</string>

@@ -1,0 +1,63 @@
+package app.absentmotion.editor
+
+import app.absentmotion.model.Keyframe
+import app.absentmotion.model.Layer
+import app.absentmotion.model.PropRef
+import app.absentmotion.model.formatFloats
+import app.absentmotion.model.floats
+import app.absentmotion.model.keyframes
+import app.absentmotion.model.valueAt
+import app.absentmotion.model.withKeyframes
+import kotlin.math.roundToInt
+
+internal data class BoneDynamicsSettings(
+    val stiffness: Float = 80f,
+    val damping: Float = 8f,
+    val delayMs: Int = 80,
+)
+
+internal fun Layer.withLiveBoneDynamics(settings: BoneDynamicsSettings): Layer =
+    withProp("model.dynamics", "float", "1")
+        .withProp("model.dynamics.stiffness", "float", settings.stiffness.coerceIn(5f, 300f).toString())
+        .withProp("model.dynamics.damping", "float", settings.damping.coerceIn(1f, 40f).toString())
+        .withProp("model.dynamics.delay", "float", settings.delayMs.coerceIn(0, 500).toString())
+
+internal fun Layer.withoutLiveBoneDynamics(): Layer = withProp("model.dynamics", "float", "0")
+
+internal fun Layer.withBoneDynamics(ref: PropRef, settings: BoneDynamicsSettings): Layer? {
+    val element = element(ref) ?: return null
+    val keys = element.keyframes
+    if (keys.size < 2) return null
+    val length = endTime - startTime
+    if (length <= 0) return null
+    val seconds = length / 1000f
+    if (seconds <= 0f) return null
+    val step = 0.033f
+    val steps = (seconds / step).roundToInt().coerceIn(2, 4000)
+    val delay = settings.delayMs.coerceIn(0, 500) / 1000f
+    val stiffness = settings.stiffness.coerceIn(5f, 300f)
+    val damping = settings.damping.coerceIn(1f, 40f)
+    var value: Float? = null
+    var velocity = 0f
+    val output = ArrayList<Keyframe>(steps + 1)
+    for (index in 0..steps) {
+        val time = index * step
+        val t = (time / seconds).coerceIn(0f, 1f)
+        val before = ((time - delay).coerceAtLeast(0f) / seconds).coerceIn(0f, 1f)
+        val sample = if (index == steps) 1f else before
+        val text = element.valueAt(sample) ?: element["value"] ?: return null
+        val target = floats(text, floatArrayOf(0f))[0]
+        val current = value
+        if (current == null) {
+            value = target
+            output.add(Keyframe(t, formatFloats(floatArrayOf(target))))
+            continue
+        }
+        velocity += (stiffness * (target - current) - damping * velocity) * step
+        val next = if (index == steps) target else current + velocity * step
+        value = next
+        output.add(Keyframe(t, formatFloats(floatArrayOf(next))))
+    }
+    if (output.size <= keys.size) return null
+    return withElement(ref, element.withKeyframes(output))
+}

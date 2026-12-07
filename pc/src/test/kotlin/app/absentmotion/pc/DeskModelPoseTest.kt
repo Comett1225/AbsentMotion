@@ -225,6 +225,53 @@ class DeskModelPoseTest {
         assertTrue(bent(150, 200) > 600)
     }
 
+    @Test fun liveBoneDynamicsIsIndependentOfFrameOrderAndRate() = withEngine { engine ->
+        val file = File(out, "live/rig.gltf").apply { parentFile.mkdirs(); writeText(riggedGltf(9)) }
+        val src = uri(file)
+        val motion = """<property name="bone.0.z" type="float"><kf t="0" v="0"/><kf t="1" v="90"/></property>"""
+        val settings = """<property name="model.dynamics" type="float" value="1"/><property name="model.dynamics.delay" type="float" value="100"/>"""
+        val start = 200
+        val frame = 13
+        fun model(extra: String) = Scene.parse(scene(src, extra).toXml().replace("startTime=\"0\"", "startTime=\"$start\""))
+        fun time(n: Int, fps: Int) = start + n * 1000 / fps
+        suspend fun joints(ms: Int) = checkNotNull(engine.modelJoints(1, ms))
+
+        val ms = time(frame, 30)
+        val live = model(motion + settings)
+        val direct = engine.joints(live, ms)
+        assertTrue(direct.all { it.isFinite() })
+        assertArrayEquals(direct, joints(ms), 0f)
+        for (fps in listOf(30, 60)) {
+            for (n in 0 until frame * fps / 30) joints(time(n, fps))
+            assertArrayEquals(direct, joints(ms), 0f)
+            assertArrayEquals(direct, joints(ms), 0f)
+        }
+        joints(900)
+        assertArrayEquals(direct, joints(ms), 0f)
+
+        val rest = joints(start)
+        val beforeDelay = joints(start + 100)
+        assertArrayEquals(rest.copyOfRange(2, 4), beforeDelay.copyOfRange(2, 4), 0f)
+        assertFalse(rest.copyOfRange(2, 4).contentEquals(direct.copyOfRange(2, 4)))
+
+        val off = model(motion)
+        val exact = engine.joints(off, ms)
+        assertArrayEquals(exact.copyOfRange(0, 2), direct.copyOfRange(0, 2), 0f)
+        assertTrue(kotlin.math.abs(exact[2] - direct[2]) > 1f)
+        val edited = engine.joints(model(motion.replace("v=\"90\"", "v=\"-90\"") + settings), ms)
+        assertTrue(edited[2] > rest[2] && direct[2] < rest[2])
+        assertArrayEquals(direct, engine.joints(live, ms), 0f)
+
+        val directPixels = checkNotNull(engine.exportSession(live) { still(ms, 400, 400) })
+        val sequentialPixels = checkNotNull(engine.exportSession(live) {
+            for (n in 0 until frame) checkNotNull(still(time(n, 30), 400, 400))
+            still(ms, 400, 400)
+        })
+        assertArrayEquals(directPixels, sequentialPixels)
+        val exactPixels = checkNotNull(engine.exportSession(off) { still(ms, 400, 400) })
+        assertFalse(exactPixels.contentEquals(directPixels))
+    }
+
     @Test fun replacedTintedAndRemovedPicturesRenderInExport() = withEngine { engine ->
         val file = folder("render", withPicture = true)
         val src = uri(file)

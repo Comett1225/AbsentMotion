@@ -2380,6 +2380,12 @@
     <string name="model_no_materials">Questo modello non ha materiali.</string>
     <string name="model_bones">Ossa</string>
     <string name="model_bone_number">Osso %1$s</string>
+    <string name="bone_dynamics">Dinamica ossa</string>
+    <string name="bone_bake">Cuoci</string>
+    <string name="bone_live">Live</string>
+    <string name="bone_stiffness">Rigidità</string>
+    <string name="bone_damping">Smorzamento</string>
+    <string name="bone_delay">Ritardo</string>
     <string name="model_turn_x">Ruota X</string>
     <string name="model_turn_y">Ruota Y</string>
     <string name="model_turn_z">Ruota Z</string>

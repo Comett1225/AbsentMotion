@@ -2407,6 +2407,12 @@
     <string name="model_no_materials">У цієї моделі немає матеріалів.</string>
     <string name="model_bones">Кістки</string>
     <string name="model_bone_number">Кістка %1$s</string>
+    <string name="bone_dynamics">Динаміка кісток</string>
+    <string name="bone_bake">Запекти</string>
+    <string name="bone_live">Жива</string>
+    <string name="bone_stiffness">Жорсткість</string>
+    <string name="bone_damping">Демпфер</string>
+    <string name="bone_delay">Затримка</string>
     <string name="model_turn_x">Поворот X</string>
     <string name="model_turn_y">Поворот Y</string>
     <string name="model_turn_z">Поворот Z</string>

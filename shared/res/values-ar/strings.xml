@@ -2461,6 +2461,12 @@
     <string name="model_no_materials">لا يحتوي هذا النموذج على مواد.</string>
     <string name="model_bones">العظام</string>
     <string name="model_bone_number">العظمة %1$s</string>
+    <string name="bone_dynamics">ديناميكية العظام</string>
+    <string name="bone_bake">خبز</string>
+    <string name="bone_live">مباشر</string>
+    <string name="bone_stiffness">الصلابة</string>
+    <string name="bone_damping">التخميد</string>
+    <string name="bone_delay">التأخير</string>
     <string name="model_turn_x">تدوير X</string>
     <string name="model_turn_y">تدوير Y</string>
     <string name="model_turn_z">تدوير Z</string>

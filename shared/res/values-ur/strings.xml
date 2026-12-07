@@ -2353,6 +2353,12 @@
     <string name="model_no_materials">اس ماڈل میں کوئی میٹیریل نہیں ہے۔</string>
     <string name="model_bones">ہڈیاں</string>
     <string name="model_bone_number">ہڈی %1$s</string>
+    <string name="bone_dynamics">ہڈیوں کی حرکیات</string>
+    <string name="bone_bake">بیک</string>
+    <string name="bone_live">لائیو</string>
+    <string name="bone_stiffness">سختی</string>
+    <string name="bone_damping">ڈیمپنگ</string>
+    <string name="bone_delay">تاخیر</string>
     <string name="model_turn_x">گھمائیں X</string>
     <string name="model_turn_y">گھمائیں Y</string>
     <string name="model_turn_z">گھمائیں Z</string>

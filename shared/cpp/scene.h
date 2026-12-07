@@ -159,6 +159,10 @@ struct MediaCrop {
     float left = 0, top = 0, right = 1, bottom = 1;
 };
 
+struct LiveBoneDynamics {
+    float stiffness, damping, delayMs;
+};
+
 struct Layer {
     int64_t id = 0;
     int64_t noiseId = 0;
@@ -170,6 +174,7 @@ struct Layer {
     bool hidden = false, video = false, force3d = false, mixPieces = true, alight = false;
     Anim location, pivot, scale, rotation, skew, opacity, fillColor, tilt;
     std::vector<Property> props;
+    std::shared_ptr<const LiveBoneDynamics> liveBones;
     std::vector<LayerEffect> effects;
     Stroke stroke;
     std::shared_ptr<TextLayout> text;
