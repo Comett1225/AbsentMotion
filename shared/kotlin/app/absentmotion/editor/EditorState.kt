@@ -518,6 +518,8 @@ class EditorState(
 
     internal fun forgetEdit(after: Scene?): Boolean = after != null && scene.node === after.node && history.forget(root)
 
+    private var versionSnapshots = true
+
     private var liveRecording: LiveRecording? = null
     private fun normalizedPoint(effect: String, name: String): Boolean = engine.effects.value.find(effect)?.params?.firstOrNull { it.id == name }?.pixels == false
     private val recordingKey = Any()
@@ -575,14 +577,24 @@ class EditorState(
         Glide.interrupt()
         if (liveRecording != null) endGesture()
         val before = root
-        history.undo()?.let { note(true, it, before) }
+        versionSnapshots = false
+        try {
+            history.undo()?.let { note(true, it, before) }
+        } finally {
+            versionSnapshots = true
+        }
     }
 
     fun redo() {
         Glide.interrupt()
         if (liveRecording != null) endGesture()
         val before = root
-        history.redo()?.let { note(false, before, it) }
+        versionSnapshots = false
+        try {
+            history.redo()?.let { note(false, before, it) }
+        } finally {
+            versionSnapshots = true
+        }
     }
 
     private fun apply(next: Scene, save: Boolean) {
@@ -613,7 +625,7 @@ class EditorState(
         }
         dropDraft()
         show(next)
-        saver.commit(next)
+        saver.commit(next, versionSnapshots)
     }
 
     private fun frameAfterLeaving(oldRoot: Scene, oldPath: List<Long>, previous: Scene, now: Scene, frame: Int): Int {

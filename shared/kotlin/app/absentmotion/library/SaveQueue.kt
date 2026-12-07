@@ -71,7 +71,8 @@ class ProjectSaver(
     private val writeMs = java.util.concurrent.atomic.AtomicLong(0)
     private fun delay(base: Long) = base + (writeMs.get() * 4).coerceAtMost(2_000L)
 
-    private val project = SaveQueue<Scene>(executor, { delay(SAVE_DELAY_MS) }, { scene ->
+    private val project = SaveQueue<Pending>(executor, { delay(SAVE_DELAY_MS) }, { pending ->
+        val scene = pending.scene
         try {
             store.save(id, scene)
         } catch (e: Exception) {
@@ -79,10 +80,12 @@ class ProjectSaver(
             throw e
         }
         recovery.clear(id)
-        runCatching { store.versions.snapshot(id, scene, SNAPSHOT_GAP_MS) }
+        if (pending.version) runCatching { store.versions.snapshot(id, scene, SNAPSHOT_GAP_MS) }
     }, failed, { ms -> writeMs.set(ms) })
 
     private val drafts = SaveQueue<Scene>(executor, { delay(DRAFT_DELAY_MS) }, { scene -> recovery.write(id, scene) }, {}, { ms -> writeMs.set(ms) })
+
+    private data class Pending(val scene: Scene, val version: Boolean)
 
     init {
         executor.submit {
@@ -97,9 +100,9 @@ class ProjectSaver(
 
     fun commit(xml: String) = commit(Scene.parse(xml))
 
-    fun commit(scene: Scene) {
+    fun commit(scene: Scene, version: Boolean = true) {
         drafts.cancel()
-        project.submit(scene)
+        project.submit(Pending(scene, version))
     }
 
     fun draft(xml: String) = draft(Scene.parse(xml))
