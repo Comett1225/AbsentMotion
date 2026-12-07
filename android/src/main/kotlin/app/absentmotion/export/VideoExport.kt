@@ -591,7 +591,7 @@ internal fun startEncoder(format: MediaFormat, label: String): MediaCodec {
         val audio = MediaFormat.createAudioFormat(mime, format.getInteger(MediaFormat.KEY_SAMPLE_RATE), format.getInteger(MediaFormat.KEY_CHANNEL_COUNT))
         if (format.containsKey(MediaFormat.KEY_BIT_RATE)) audio.setInteger(MediaFormat.KEY_BIT_RATE, format.getInteger(MediaFormat.KEY_BIT_RATE))
         runCatching { MediaCodecList(MediaCodecList.REGULAR_CODECS).findEncoderForFormat(audio) }.getOrNull()?.let { found ->
-            infos = infos.sortedByDescending { it.name == found.name }
+            infos = infos.sortedByDescending { it.name == found }
         }
     }
     val names = infos.map { it.name }
