@@ -10507,6 +10507,56 @@
      "label": "채도"
     }
    }
+  },
+  "cccrossblur": {
+   "name": "CC Cross Blur",
+   "description": "각도와 각도 + 90도의 두 방향 흐림: 반지름 X와 반지름 Y가 길이를 정하고, 전환이 평균, 스크린 또는 밝게로 합성합니다.",
+   "params": {
+    "radiusX": {
+     "label": "반지름 X"
+    },
+    "radiusY": {
+     "label": "반지름 Y"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "transfer": {
+     "label": "전환",
+     "options": [
+      "평균",
+      "스크린",
+      "밝게"
+     ]
+    },
+    "samples": {
+     "label": "샘플"
+    }
+   }
+  },
+  "srackdefocus": {
+   "name": "S_RackDefocus",
+   "description": "다각형 조리개 광학 디포커스: 디포커스 너비, 조리개 날과 회전이 보케를 만들고, 하이라이트 부스트와 글로우 임계값이 밝은 점을 부드러운 원반으로 바꾸며, 샘플이 커널 품질을 정합니다.",
+   "params": {
+    "defocusWidth": {
+     "label": "디포커스 너비"
+    },
+    "blades": {
+     "label": "조리개 날"
+    },
+    "irisRotation": {
+     "label": "조리개 회전"
+    },
+    "highlightBoost": {
+     "label": "하이라이트 부스트"
+    },
+    "bloomThreshold": {
+     "label": "글로우 임계값"
+    },
+    "samples": {
+     "label": "샘플"
+    }
+   }
   }
  }
 }

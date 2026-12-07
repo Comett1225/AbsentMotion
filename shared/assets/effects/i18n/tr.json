@@ -10507,6 +10507,56 @@
      "label": "Doygunluk"
     }
    }
+  },
+  "cccrossblur": {
+   "name": "CC Cross Blur",
+   "description": "Açı ve Açı + 90 derecede iki yönlü bulanıklık: Yarıçap X ve Yarıçap Y uzunluklarını belirler, Aktarım bunları Ortalama, Ekran veya Aydınlat olarak birleştirir.",
+   "params": {
+    "radiusX": {
+     "label": "Yarıçap X"
+    },
+    "radiusY": {
+     "label": "Yarıçap Y"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "transfer": {
+     "label": "Aktarım",
+     "options": [
+      "Ortalama",
+      "Ekran",
+      "Aydınlat"
+     ]
+    },
+    "samples": {
+     "label": "Örnekler"
+    }
+   }
+  },
+  "srackdefocus": {
+   "name": "S_RackDefocus",
+   "description": "Çokgen diyaframlı optik odak dışılık: Odak dışı genişliği, Diyafram yaprakları ve dönüşü bokehi şekillendirir, Parlaklık artışı ve Parlama eşiği parlak noktaları yumuşak disklere çevirir, Örnekler çekirdek kalitesini belirler.",
+   "params": {
+    "defocusWidth": {
+     "label": "Odak dışı genişliği"
+    },
+    "blades": {
+     "label": "Diyafram yaprakları"
+    },
+    "irisRotation": {
+     "label": "Diyafram dönüşü"
+    },
+    "highlightBoost": {
+     "label": "Parlaklık artışı"
+    },
+    "bloomThreshold": {
+     "label": "Parlama eşiği"
+    },
+    "samples": {
+     "label": "Örnekler"
+    }
+   }
   }
  }
 }

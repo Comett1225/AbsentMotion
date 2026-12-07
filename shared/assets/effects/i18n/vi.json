@@ -10507,6 +10507,56 @@
      "label": "Độ bão hòa"
     }
    }
+  },
+  "cccrossblur": {
+   "name": "CC Cross Blur",
+   "description": "Hai nhòe có hướng ở Góc và Góc + 90 độ: Bán kính X và Bán kính Y đặt độ dài, Truyền trộn chúng theo Trung bình, Màn hình hoặc Sáng hơn.",
+   "params": {
+    "radiusX": {
+     "label": "Bán kính X"
+    },
+    "radiusY": {
+     "label": "Bán kính Y"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "transfer": {
+     "label": "Truyền",
+     "options": [
+      "Trung bình",
+      "Màn hình",
+      "Sáng hơn"
+     ]
+    },
+    "samples": {
+     "label": "Mẫu"
+    }
+   }
+  },
+  "srackdefocus": {
+   "name": "S_RackDefocus",
+   "description": "Mất nét quang học với khẩu độ đa giác: Độ rộng mất nét, Cánh khẩu độ và góc xoay tạo bokeh, Tăng vùng sáng và Ngưỡng phát sáng biến điểm sáng thành đĩa mềm, Mẫu quyết định chất lượng.",
+   "params": {
+    "defocusWidth": {
+     "label": "Độ rộng mất nét"
+    },
+    "blades": {
+     "label": "Cánh khẩu độ"
+    },
+    "irisRotation": {
+     "label": "Xoay khẩu độ"
+    },
+    "highlightBoost": {
+     "label": "Tăng vùng sáng"
+    },
+    "bloomThreshold": {
+     "label": "Ngưỡng phát sáng"
+    },
+    "samples": {
+     "label": "Mẫu"
+    }
+   }
   }
  }
 }

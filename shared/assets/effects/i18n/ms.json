@@ -10507,6 +10507,56 @@
      "label": "Ketepuan"
     }
    }
+  },
+  "cccrossblur": {
+   "name": "CC Cross Blur",
+   "description": "Dua kabur berarah pada Sudut dan Sudut + 90 darjah: Jejari X dan Jejari Y menetapkan panjangnya, Pemindahan mencampurnya sebagai Purata, Skrin atau Cerah.",
+   "params": {
+    "radiusX": {
+     "label": "Jejari X"
+    },
+    "radiusY": {
+     "label": "Jejari Y"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "transfer": {
+     "label": "Pemindahan",
+     "options": [
+      "Purata",
+      "Skrin",
+      "Cerah"
+     ]
+    },
+    "samples": {
+     "label": "Sampel"
+    }
+   }
+  },
+  "srackdefocus": {
+   "name": "S_RackDefocus",
+   "description": "Defokus optik dengan iris poligon: Lebar defokus, Bilah iris dan putarannya membentuk bokeh, Penguatan sorotan dan Ambang cahaya menjadikan titik terang cakera lembut, Sampel menentukan kualiti kernel.",
+   "params": {
+    "defocusWidth": {
+     "label": "Lebar defokus"
+    },
+    "blades": {
+     "label": "Bilah iris"
+    },
+    "irisRotation": {
+     "label": "Putaran iris"
+    },
+    "highlightBoost": {
+     "label": "Penguatan sorotan"
+    },
+    "bloomThreshold": {
+     "label": "Ambang cahaya"
+    },
+    "samples": {
+     "label": "Sampel"
+    }
+   }
   }
  }
 }

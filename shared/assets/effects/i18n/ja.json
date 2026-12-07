@@ -10507,6 +10507,56 @@
      "label": "彩度"
     }
    }
+  },
+  "cccrossblur": {
+   "name": "CC Cross Blur",
+   "description": "角度と角度＋90度の2方向ぼかし：半径Xと半径Yが長さを決め、転送が平均・スクリーン・明るくで合成します。",
+   "params": {
+    "radiusX": {
+     "label": "半径 X"
+    },
+    "radiusY": {
+     "label": "半径 Y"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "transfer": {
+     "label": "転送",
+     "options": [
+      "平均",
+      "スクリーン",
+      "明るく"
+     ]
+    },
+    "samples": {
+     "label": "サンプル"
+    }
+   }
+  },
+  "srackdefocus": {
+   "name": "S_RackDefocus",
+   "description": "多角形絞りの光学デフォーカス：デフォーカス幅、絞り羽根と回転がボケを作り、ハイライト強調とグローしきい値が明るい点を柔らかな円盤に変え、サンプルがカーネル品質を決めます。",
+   "params": {
+    "defocusWidth": {
+     "label": "デフォーカス幅"
+    },
+    "blades": {
+     "label": "絞り羽根"
+    },
+    "irisRotation": {
+     "label": "絞り回転"
+    },
+    "highlightBoost": {
+     "label": "ハイライト強調"
+    },
+    "bloomThreshold": {
+     "label": "グローしきい値"
+    },
+    "samples": {
+     "label": "サンプル"
+    }
+   }
   }
  }
 }

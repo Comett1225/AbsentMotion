@@ -10507,6 +10507,56 @@
      "label": "Verzadiging"
     }
    }
+  },
+  "cccrossblur": {
+   "name": "CC Cross Blur",
+   "description": "Twee gerichte vervagingen onder Hoek en Hoek + 90 graden: Straal X en Straal Y bepalen hun lengtes, Overdracht mengt ze als Gemiddelde, Scherm of Lichter.",
+   "params": {
+    "radiusX": {
+     "label": "Straal X"
+    },
+    "radiusY": {
+     "label": "Straal Y"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "transfer": {
+     "label": "Overdracht",
+     "options": [
+      "Gemiddelde",
+      "Scherm",
+      "Lichter"
+     ]
+    },
+    "samples": {
+     "label": "Monsters"
+    }
+   }
+  },
+  "srackdefocus": {
+   "name": "S_RackDefocus",
+   "description": "Optische defocus met veelhoekig diafragma: Defocusbreedte, Diafragmabladen en rotatie vormen de bokeh, Hooglichtversterking en Gloedrempel maken heldere punten zachte schijven, Monsters bepalen de kernkwaliteit.",
+   "params": {
+    "defocusWidth": {
+     "label": "Defocusbreedte"
+    },
+    "blades": {
+     "label": "Diafragmabladen"
+    },
+    "irisRotation": {
+     "label": "Diafragmarotatie"
+    },
+    "highlightBoost": {
+     "label": "Hooglichtversterking"
+    },
+    "bloomThreshold": {
+     "label": "Gloedrempel"
+    },
+    "samples": {
+     "label": "Monsters"
+    }
+   }
   }
  }
 }

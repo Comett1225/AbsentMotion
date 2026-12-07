@@ -1,0 +1,66 @@
+{
+ "id": "srackdefocus",
+ "name": "S_RackDefocus",
+ "category": "ae",
+ "group": "aeblur",
+ "since": "5.5.5",
+ "description": "Optical defocus with a polygonal iris: Defocus Width, Iris Blades and Rotation shape the bokeh, Highlight Boost and Bloom Threshold turn bright points into soft discs, Samples sets the kernel quality.",
+ "params": [
+  {
+   "id": "defocusWidth",
+   "label": "Defocus Width",
+   "type": "float",
+   "default": 20,
+   "min": 0,
+   "max": 100,
+   "step": 0.1,
+   "unit": "px"
+  },
+  {
+   "id": "blades",
+   "label": "Iris Blades",
+   "type": "float",
+   "default": 6,
+   "min": 0,
+   "max": 8,
+   "step": 1
+  },
+  {
+   "id": "irisRotation",
+   "label": "Iris Rotation",
+   "type": "angle",
+   "default": 0,
+   "min": -360,
+   "max": 360,
+   "step": 0.5
+  },
+  {
+   "id": "highlightBoost",
+   "label": "Highlight Boost",
+   "type": "float",
+   "default": 2,
+   "min": 0,
+   "max": 4,
+   "step": 0.01
+  },
+  {
+   "id": "bloomThreshold",
+   "label": "Bloom Threshold",
+   "type": "float",
+   "default": 0.6,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "samples",
+   "label": "Samples",
+   "type": "float",
+   "default": 32,
+   "min": 8,
+   "max": 64,
+   "step": 1
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float defocusWidth;\nuniform float blades;\nuniform float irisRotation;\nuniform float highlightBoost;\nuniform float bloomThreshold;\nuniform float samples;\nfloat luma(float3 c) { return dot(c, float3(0.2126, 0.7152, 0.0722)); }\nfloat dither(float2 p) {\n    return fract(52.9829189 * fract(dot(p, float2(0.06711056, 0.00583715))));\n}\nhalf4 lifted(half4 c) {\n    float a = c.a;\n    float3 rgb = a > 0.0 ? float3(c.rgb) / a : float3(0.0);\n    float l = luma(rgb);\n    rgb += max(l - bloomThreshold, 0.0) * highlightBoost;\n    return half4(half3(rgb) * a, a);\n}\nhalf4 main(float2 coord) {\n    float width = max(defocusWidth, 0.0);\n    if (width < 0.5) return image.eval(coord);\n    float n = clamp(samples, 8.0, 64.0);\n    float2 lo = screen.xy + 0.5;\n    float2 hi = screen.xy + screen.zw - 0.5;\n    float spin = radians(irisRotation);\n    float count = max(blades, 0.0);\n    float jitter = dither(coord);\n    float4 sum = float4(0.0);\n    float total = 0.0;\n    for (int i = 0; i < 64; i++) {\n        if (float(i) >= n) break;\n        float r = sqrt((float(i) + 0.5) / n) * width;\n        float a = float(i) * 2.3999632 + jitter * 6.2831853;\n        if (count >= 3.0) {\n            float sector = 6.2831853 / count;\n            float edge = cos(3.1415927 / count) / cos(mod(a, sector) - 3.1415927 / count);\n            if (r > width * edge) continue;\n        }\n        float angle = a + spin;\n        float2 q = coord + float2(cos(angle), sin(angle)) * r;\n        sum += float4(lifted(image.eval(clamp(q, lo, hi))));\n        total += 1.0;\n    }\n    if (total < 0.5) return image.eval(coord);\n    return half4(sum / total);\n}\n"
+}

@@ -10507,6 +10507,56 @@
      "label": "Saturazione"
     }
    }
+  },
+  "cccrossblur": {
+   "name": "CC Cross Blur",
+   "description": "Due sfocature direzionali ad Angolo e Angolo + 90 gradi: Raggio X e Raggio Y ne fissano le lunghezze, Trasferimento le mixa come Media, Schermo o Schiarisci.",
+   "params": {
+    "radiusX": {
+     "label": "Raggio X"
+    },
+    "radiusY": {
+     "label": "Raggio Y"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "transfer": {
+     "label": "Trasferimento",
+     "options": [
+      "Media",
+      "Schermo",
+      "Schiarisci"
+     ]
+    },
+    "samples": {
+     "label": "Campioni"
+    }
+   }
+  },
+  "srackdefocus": {
+   "name": "S_RackDefocus",
+   "description": "Defocus ottico con diaframma poligonale: Larghezza defocus, Lame del diaframma e rotazione danno forma al bokeh, Potenziamento luci e Soglia bagliore trasformano i punti luminosi in dischi morbidi, Campioni fissa la qualità.",
+   "params": {
+    "defocusWidth": {
+     "label": "Larghezza defocus"
+    },
+    "blades": {
+     "label": "Lame del diaframma"
+    },
+    "irisRotation": {
+     "label": "Rotazione diaframma"
+    },
+    "highlightBoost": {
+     "label": "Potenziamento luci"
+    },
+    "bloomThreshold": {
+     "label": "Soglia bagliore"
+    },
+    "samples": {
+     "label": "Campioni"
+    }
+   }
   }
  }
 }

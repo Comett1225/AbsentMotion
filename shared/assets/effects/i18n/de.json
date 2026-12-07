@@ -10507,6 +10507,56 @@
      "label": "Sättigung"
     }
    }
+  },
+  "cccrossblur": {
+   "name": "CC Cross Blur",
+   "description": "Zwei gerichtete Unschärfen unter Winkel und Winkel + 90 Grad: Radius X und Radius Y bestimmen ihre Längen, Übertragung mischt sie als Mittelwert, Addieren oder Aufhellen.",
+   "params": {
+    "radiusX": {
+     "label": "Radius X"
+    },
+    "radiusY": {
+     "label": "Radius Y"
+    },
+    "angle": {
+     "label": "Winkel"
+    },
+    "transfer": {
+     "label": "Übertragung",
+     "options": [
+      "Mittelwert",
+      "Addieren",
+      "Aufhellen"
+     ]
+    },
+    "samples": {
+     "label": "Abtastungen"
+    }
+   }
+  },
+  "srackdefocus": {
+   "name": "S_RackDefocus",
+   "description": "Optische Defokussierung mit polygonaler Blende: Defokusbreite, Blendenlamellen und -rotation formen das Bokeh, Glanzverstärkung und Leuchtschwelle machen helle Punkte zu weichen Scheiben, Abtastungen bestimmen die Kernqualität.",
+   "params": {
+    "defocusWidth": {
+     "label": "Defokusbreite"
+    },
+    "blades": {
+     "label": "Blendenlamellen"
+    },
+    "irisRotation": {
+     "label": "Blendenrotation"
+    },
+    "highlightBoost": {
+     "label": "Glanzverstärkung"
+    },
+    "bloomThreshold": {
+     "label": "Leuchtschwelle"
+    },
+    "samples": {
+     "label": "Abtastungen"
+    }
+   }
   }
  }
 }

@@ -10507,6 +10507,56 @@
      "label": "Nasycenie"
     }
    }
+  },
+  "cccrossblur": {
+   "name": "CC Cross Blur",
+   "description": "Dwa kierunkowe rozmycia pod Kątem i Kątem + 90 stopni: Promień X i Promień Y ustalają ich długości, Przenoszenie miesza je jako Średnia, Ekran lub Rozjaśnienie.",
+   "params": {
+    "radiusX": {
+     "label": "Promień X"
+    },
+    "radiusY": {
+     "label": "Promień Y"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "transfer": {
+     "label": "Przenoszenie",
+     "options": [
+      "Średnia",
+      "Ekran",
+      "Rozjaśnienie"
+     ]
+    },
+    "samples": {
+     "label": "Próbki"
+    }
+   }
+  },
+  "srackdefocus": {
+   "name": "S_RackDefocus",
+   "description": "Optyczne rozogniskowanie z wielokątną przysłoną: Szerokość rozogniskowania, Listki przysłony i jej obrót kształtują bokeh, Wzmocnienie świateł i Próg poświaty zamieniają jasne punkty w miękkie dyski, a Próbki ustalają jakość jądra.",
+   "params": {
+    "defocusWidth": {
+     "label": "Szerokość rozogniskowania"
+    },
+    "blades": {
+     "label": "Listki przysłony"
+    },
+    "irisRotation": {
+     "label": "Obrót przysłony"
+    },
+    "highlightBoost": {
+     "label": "Wzmocnienie świateł"
+    },
+    "bloomThreshold": {
+     "label": "Próg poświaty"
+    },
+    "samples": {
+     "label": "Próbki"
+    }
+   }
   }
  }
 }

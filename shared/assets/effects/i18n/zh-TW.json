@@ -10507,6 +10507,56 @@
      "label": "飽和度"
     }
    }
+  },
+  "cccrossblur": {
+   "name": "CC Cross Blur",
+   "description": "在角度和角度 + 90 度上的兩個方向模糊：半徑 X 和半徑 Y 決定長度，傳遞以平均、濾色或變亮方式混合。",
+   "params": {
+    "radiusX": {
+     "label": "半徑 X"
+    },
+    "radiusY": {
+     "label": "半徑 Y"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "transfer": {
+     "label": "傳遞",
+     "options": [
+      "平均",
+      "濾色",
+      "變亮"
+     ]
+    },
+    "samples": {
+     "label": "取樣"
+    }
+   }
+  },
+  "srackdefocus": {
+   "name": "S_RackDefocus",
+   "description": "多邊形光圈的光學散焦：散焦寬度、光圈葉片和旋轉塑造散景，高光增強和輝光閾值把亮點變成柔和圓盤，取樣決定核品質。",
+   "params": {
+    "defocusWidth": {
+     "label": "散焦寬度"
+    },
+    "blades": {
+     "label": "光圈葉片"
+    },
+    "irisRotation": {
+     "label": "光圈旋轉"
+    },
+    "highlightBoost": {
+     "label": "高光增強"
+    },
+    "bloomThreshold": {
+     "label": "輝光閾值"
+    },
+    "samples": {
+     "label": "取樣"
+    }
+   }
   }
  }
 }

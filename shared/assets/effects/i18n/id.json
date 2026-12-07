@@ -10507,6 +10507,56 @@
      "label": "Saturasi"
     }
    }
+  },
+  "cccrossblur": {
+   "name": "CC Cross Blur",
+   "description": "Dua blur terarah pada Sudut dan Sudut + 90 derajat: Radius X dan Radius Y menentukan panjangnya, Transfer mencampurnya sebagai Rata-rata, Screen atau Cerah.",
+   "params": {
+    "radiusX": {
+     "label": "Radius X"
+    },
+    "radiusY": {
+     "label": "Radius Y"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "transfer": {
+     "label": "Transfer",
+     "options": [
+      "Rata-rata",
+      "Screen",
+      "Cerah"
+     ]
+    },
+    "samples": {
+     "label": "Sampel"
+    }
+   }
+  },
+  "srackdefocus": {
+   "name": "S_RackDefocus",
+   "description": "Defocus optik dengan iris poligonal: Lebar defocus, Bilah iris dan rotasinya membentuk bokeh, Penguatan sorotan dan Ambang cahaya mengubah titik terang menjadi cakram lembut, Sampel menentukan kualitas kernel.",
+   "params": {
+    "defocusWidth": {
+     "label": "Lebar defocus"
+    },
+    "blades": {
+     "label": "Bilah iris"
+    },
+    "irisRotation": {
+     "label": "Rotasi iris"
+    },
+    "highlightBoost": {
+     "label": "Penguatan sorotan"
+    },
+    "bloomThreshold": {
+     "label": "Ambang cahaya"
+    },
+    "samples": {
+     "label": "Sampel"
+    }
+   }
   }
  }
 }

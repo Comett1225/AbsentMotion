@@ -10507,6 +10507,56 @@
      "label": "Saturação"
     }
    }
+  },
+  "cccrossblur": {
+   "name": "CC Cross Blur",
+   "description": "Dois desfoques direcionais no Ângulo e no Ângulo + 90 graus: Raio X e Raio Y definem seus comprimentos, Transferência os mistura como Média, Tela ou Clarear.",
+   "params": {
+    "radiusX": {
+     "label": "Raio X"
+    },
+    "radiusY": {
+     "label": "Raio Y"
+    },
+    "angle": {
+     "label": "Ângulo"
+    },
+    "transfer": {
+     "label": "Transferência",
+     "options": [
+      "Média",
+      "Tela",
+      "Clarear"
+     ]
+    },
+    "samples": {
+     "label": "Amostras"
+    }
+   }
+  },
+  "srackdefocus": {
+   "name": "S_RackDefocus",
+   "description": "Desfoque óptico com íris poligonal: Largura do desfoque, Lâminas do diafragma e rotação moldam o bokeh, Reforço de luzes e Limiar de brilho transformam pontos brilhantes em discos suaves, e Amostras definem a qualidade.",
+   "params": {
+    "defocusWidth": {
+     "label": "Largura do desfoque"
+    },
+    "blades": {
+     "label": "Lâminas do diafragma"
+    },
+    "irisRotation": {
+     "label": "Rotação do diafragma"
+    },
+    "highlightBoost": {
+     "label": "Reforço de luzes"
+    },
+    "bloomThreshold": {
+     "label": "Limiar de brilho"
+    },
+    "samples": {
+     "label": "Amostras"
+    }
+   }
   }
  }
 }

@@ -10507,6 +10507,56 @@
      "label": "Saturation"
     }
    }
+  },
+  "cccrossblur": {
+   "name": "CC Cross Blur",
+   "description": "Deux flous directionnels à l'Angle et à l'Angle + 90 degrés : Rayon X et Rayon Y fixent leurs longueurs, Transfert les mélange en Moyenne, Écran ou Éclaircir.",
+   "params": {
+    "radiusX": {
+     "label": "Rayon X"
+    },
+    "radiusY": {
+     "label": "Rayon Y"
+    },
+    "angle": {
+     "label": "Angle"
+    },
+    "transfer": {
+     "label": "Transfert",
+     "options": [
+      "Moyenne",
+      "Écran",
+      "Éclaircir"
+     ]
+    },
+    "samples": {
+     "label": "Échantillons"
+    }
+   }
+  },
+  "srackdefocus": {
+   "name": "S_RackDefocus",
+   "description": "Défocalisation optique à diaphragme polygonal : Largeur de défocus, Lamelles du diaphragme et leur rotation façonnent le bokeh, Renfort des hautes lumières et Seuil d'éclat transforment les points brillants en disques doux, et Échantillons règle la qualité.",
+   "params": {
+    "defocusWidth": {
+     "label": "Largeur de défocus"
+    },
+    "blades": {
+     "label": "Lamelles du diaphragme"
+    },
+    "irisRotation": {
+     "label": "Rotation du diaphragme"
+    },
+    "highlightBoost": {
+     "label": "Renfort des hautes lumières"
+    },
+    "bloomThreshold": {
+     "label": "Seuil d'éclat"
+    },
+    "samples": {
+     "label": "Échantillons"
+    }
+   }
   }
  }
 }

@@ -10507,6 +10507,56 @@
      "label": "Saturación"
     }
    }
+  },
+  "cccrossblur": {
+   "name": "CC Cross Blur",
+   "description": "Dos desenfoques direccionales en el Ángulo y el Ángulo + 90 grados: Radio X y Radio Y fijan sus longitudes, Transferencia los mezcla como Media, Trama o Aclarar.",
+   "params": {
+    "radiusX": {
+     "label": "Radio X"
+    },
+    "radiusY": {
+     "label": "Radio Y"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "transfer": {
+     "label": "Transferencia",
+     "options": [
+      "Media",
+      "Trama",
+      "Aclarar"
+     ]
+    },
+    "samples": {
+     "label": "Muestras"
+    }
+   }
+  },
+  "srackdefocus": {
+   "name": "S_RackDefocus",
+   "description": "Desenfoque óptico con diafragma poligonal: Ancho de desenfoque, Hojas del diafragma y su rotación dan forma al bokeh; Refuerzo de luces y Umbral de brillo convierten los puntos brillantes en discos suaves, y Muestras fija la calidad.",
+   "params": {
+    "defocusWidth": {
+     "label": "Ancho de desenfoque"
+    },
+    "blades": {
+     "label": "Hojas del diafragma"
+    },
+    "irisRotation": {
+     "label": "Rotación del diafragma"
+    },
+    "highlightBoost": {
+     "label": "Refuerzo de luces"
+    },
+    "bloomThreshold": {
+     "label": "Umbral de brillo"
+    },
+    "samples": {
+     "label": "Muestras"
+    }
+   }
   }
  }
 }

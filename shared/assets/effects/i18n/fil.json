@@ -10507,6 +10507,56 @@
      "label": "Saturasyon"
     }
    }
+  },
+  "cccrossblur": {
+   "name": "CC Cross Blur",
+   "description": "Dalawang direksyonal na blur sa Anggulo at Anggulo + 90 degrees: itinatakda ng Radius X at Radius Y ang haba, pinaghahalo sila ng Transfer bilang Average, Screen o Lighten.",
+   "params": {
+    "radiusX": {
+     "label": "Radius X"
+    },
+    "radiusY": {
+     "label": "Radius Y"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "transfer": {
+     "label": "Transfer",
+     "options": [
+      "Average",
+      "Screen",
+      "Lighten"
+     ]
+    },
+    "samples": {
+     "label": "Mga sample"
+    }
+   }
+  },
+  "srackdefocus": {
+   "name": "S_RackDefocus",
+   "description": "Optical defocus na may polygonal na iris: ang Defocus Width, Iris Blades at Rotation ang humuhubog sa bokeh, ang Highlight Boost at Bloom Threshold ay ginagawang malambot na disc ang maliwanag na puntos, at ang Samples ang kalidad ng kernel.",
+   "params": {
+    "defocusWidth": {
+     "label": "Lapad ng defocus"
+    },
+    "blades": {
+     "label": "Mga blade ng iris"
+    },
+    "irisRotation": {
+     "label": "Pag-ikot ng iris"
+    },
+    "highlightBoost": {
+     "label": "Boost ng highlight"
+    },
+    "bloomThreshold": {
+     "label": "Hangganan ng glow"
+    },
+    "samples": {
+     "label": "Mga sample"
+    }
+   }
   }
  }
 }

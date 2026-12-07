@@ -1,0 +1,60 @@
+{
+ "id": "cccrossblur",
+ "name": "CC Cross Blur",
+ "category": "ae",
+ "group": "aeblur",
+ "since": "5.5.5",
+ "description": "Two directional blurs at Angle and Angle + 90 degrees: Radius X and Radius Y set their lengths, Transfer mixes them as Average, Screen or Lighten.",
+ "params": [
+  {
+   "id": "radiusX",
+   "label": "Radius X",
+   "type": "float",
+   "default": 60,
+   "min": 0,
+   "max": 500,
+   "step": 0.1,
+   "unit": "px"
+  },
+  {
+   "id": "radiusY",
+   "label": "Radius Y",
+   "type": "float",
+   "default": 10,
+   "min": 0,
+   "max": 500,
+   "step": 0.1,
+   "unit": "px"
+  },
+  {
+   "id": "angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 0,
+   "min": -360,
+   "max": 360,
+   "step": 0.5
+  },
+  {
+   "id": "transfer",
+   "label": "Transfer",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    "Average",
+    "Screen",
+    "Lighten"
+   ]
+  },
+  {
+   "id": "samples",
+   "label": "Samples",
+   "type": "float",
+   "default": 32,
+   "min": 8,
+   "max": 64,
+   "step": 1
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float radiusX;\nuniform float radiusY;\nuniform float angle;\nuniform float transfer;\nuniform float samples;\nfloat dither(float2 p) {\n    return fract(52.9829189 * fract(dot(p, float2(0.06711056, 0.00583715))));\n}\nhalf4 blurDir(float2 coord, float2 dir, float radius, float jitter) {\n    if (radius <= 0.5) return image.eval(coord);\n    float n = clamp(samples, 8.0, 64.0);\n    float2 lo = screen.xy + 0.5;\n    float2 hi = screen.xy + screen.zw - 0.5;\n    float4 sum = float4(0.0);\n    for (int i = 0; i < 64; i++) {\n        if (float(i) >= n) break;\n        float t = (float(i) + jitter) / n - 0.5;\n        sum += float4(image.eval(clamp(coord + dir * t * radius, lo, hi)));\n    }\n    return half4(sum / n);\n}\nhalf4 main(float2 coord) {\n    float rad = radians(angle);\n    float2 d1 = float2(cos(rad), sin(rad));\n    float2 d2 = float2(-sin(rad), cos(rad));\n    float jitter = dither(coord);\n    half4 a = blurDir(coord, d1, radiusX, jitter);\n    half4 b = blurDir(coord, d2, radiusY, fract(jitter + 0.5));\n    if (transfer < 0.5) return (a + b) * 0.5;\n    if (transfer < 1.5) return half4(1.0 - (1.0 - a.rgb) * (1.0 - b.rgb), max(a.a, b.a));\n    return half4(max(a.rgb, b.rgb), max(a.a, b.a));\n}\n"
+}
