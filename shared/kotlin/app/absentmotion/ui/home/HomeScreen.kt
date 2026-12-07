@@ -573,10 +573,15 @@ private fun ProjectsPane(
                     Modifier.fillMaxSize(), listState,
                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 28.dp),
                 ) {
-                    itemsIndexed(rows, key = { _, r -> if (r is ListRow.Card) "p-" + r.info.id else "date-${(r as ListRow.Date).text}" }) { i, row ->
+                    itemsIndexed(
+                        rows,
+                        key = { _, r -> if (r is ListRow.Card) "p-" + r.info.id else "date-${(r as ListRow.Date).text}" },
+                        contentType = { _, r -> if (r is ListRow.Card) "card" else "date" },
+                    ) { i, row ->
+                        val motion = if (query.isBlank()) Modifier.animateItem(fadeInSpec = Motion.fast(), placementSpec = Motion.enter(), fadeOutSpec = Motion.exit()) else Modifier
                         when (row) {
-                            is ListRow.Date -> DateLabel(row.text, first = i == 0, Modifier.animateItem(fadeInSpec = Motion.fast(), placementSpec = Motion.enter(), fadeOutSpec = Motion.exit()))
-                            is ListRow.Card -> card(row.info, i, Modifier.animateItem(fadeInSpec = Motion.fast(), placementSpec = Motion.enter(), fadeOutSpec = Motion.exit()))
+                            is ListRow.Date -> DateLabel(row.text, first = i == 0, motion)
+                            is ListRow.Card -> card(row.info, i, motion)
                         }
                     }
                 }
@@ -702,9 +707,10 @@ internal fun listRows(list: List<ProjectInfo>, byName: Boolean, dates: DateTimeF
     if (byName) {
         list.sortedWith(compareBy(java.text.Collator.getInstance(dates.locale)) { it.title }).map { ListRow.Card(it) }
     } else {
+        val zone = ZoneId.systemDefault()
         list.sortedByDescending { it.modified }
-            .groupBy { Instant.ofEpochMilli(it.modified).atZone(ZoneId.systemDefault()).format(dates) }
-            .flatMap { (date, items) -> listOf<ListRow>(ListRow.Date(date)) + items.map { ListRow.Card(it) } }
+            .groupBy { Instant.ofEpochMilli(it.modified).atZone(zone).toLocalDate() }
+            .flatMap { (date, items) -> listOf<ListRow>(ListRow.Date(dates.format(date))) + items.map { ListRow.Card(it) } }
     }
 
 @Composable
@@ -771,6 +777,7 @@ private fun ProjectCard(
 ) {
     val coords = remember { arrayOfNulls<LayoutCoordinates>(1) }
     val pick = remember { HoldPick() }
+    val factRows = remember(info) { facts(info) }
     Box(
         modifier.padding(bottom = 12.dp).fillMaxWidth().heightIn(min = 96.dp)
             .onGloballyPositioned { coords[0] = it }
@@ -786,7 +793,7 @@ private fun ProjectCard(
             )
             Spacer(Modifier.height(8.dp))
             if (info.damaged) Text(stringResource(R.string.damaged_restore_a_version), color = Am.HomeInk, fontSize = 13.sp, lineHeight = 18.sp, maxLines = 2)
-            else facts(info).forEachIndexed { i, row ->
+            else factRows.forEachIndexed { i, row ->
                 if (i > 0) Spacer(Modifier.height(4.dp))
                 Row { row.forEach { (icon, text) -> Fact(icon, text) } }
             }
