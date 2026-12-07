@@ -1,0 +1,68 @@
+{
+ "id": "fractalnoise",
+ "name": "Fractal Noise",
+ "category": "ae",
+ "group": "aenoise",
+ "since": "5.5.5",
+ "description": "Procedural fractal noise: Scale and Complexity set the detail, Evolution moves the field, Contrast and Brightness grade it and Basic, Turbulent or Sharp changes the character.",
+ "params": [
+  {
+   "id": "scale",
+   "label": "Scale",
+   "type": "float",
+   "default": 80,
+   "min": 1,
+   "max": 500,
+   "step": 0.1,
+   "unit": "px"
+  },
+  {
+   "id": "complexity",
+   "label": "Complexity",
+   "type": "float",
+   "default": 5,
+   "min": 1,
+   "max": 12,
+   "step": 1
+  },
+  {
+   "id": "evolution",
+   "label": "Evolution",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 100,
+   "step": 0.01
+  },
+  {
+   "id": "contrast",
+   "label": "Contrast",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 2,
+   "step": 0.01
+  },
+  {
+   "id": "brightness",
+   "label": "Brightness",
+   "type": "float",
+   "default": 0,
+   "min": -1,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "style",
+   "label": "Style",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    "Basic",
+    "Turbulent",
+    "Sharp"
+   ]
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float scale;\nuniform float complexity;\nuniform float evolution;\nuniform float contrast;\nuniform float brightness;\nuniform float style;\nfloat hash(float2 p) { return fract(sin(dot(p, float2(127.1, 311.7))) * 43758.5453); }\nfloat noise(float2 p) {\n    float2 i = floor(p);\n    float2 f = fract(p);\n    f = f * f * (3.0 - 2.0 * f);\n    float a = hash(i);\n    float b = hash(i + float2(1.0, 0.0));\n    float c = hash(i + float2(0.0, 1.0));\n    float d = hash(i + float2(1.0, 1.0));\n    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y) * 2.0 - 1.0;\n}\nfloat fbm(float2 p, float octaves, float phase) {\n    float sum = 0.0;\n    float amp = 0.5;\n    float freq = 1.0;\n    for (int i = 0; i < 12; i++) {\n        if (float(i) >= octaves) break;\n        sum += amp * noise(p * freq + float2(phase, phase * 0.7));\n        freq *= 2.0;\n        amp *= 0.5;\n    }\n    return sum;\n}\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    float2 p = coord / max(scale, 1.0);\n    float n = fbm(p, complexity, evolution);\n    float v = style < 0.5 ? n * 0.5 + 0.5 : style < 1.5 ? abs(n) : 1.0 - abs(n);\n    v = clamp((v - 0.5) * contrast + 0.5 + brightness, 0.0, 1.0);\n    return half4(half3(v) * src.a, src.a);\n}\n"
+}

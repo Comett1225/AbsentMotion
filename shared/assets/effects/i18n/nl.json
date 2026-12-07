@@ -21,7 +21,9 @@
   "aestylize": "Stileren",
   "aedistort": "Vervormen en deformeren",
   "aeglow": "Gloed en licht",
-  "aetone": "Kleur en toon"
+  "aetone": "Kleur en toon",
+  "aetime": "Tijd en beweging",
+  "aenoise": "Genereren en ruis"
  },
  "effects": {
   "advancedchromakey": {
@@ -10809,6 +10811,53 @@
     },
     "brightness": {
      "label": "Helderheid"
+    }
+   }
+  },
+  "sflicker": {
+   "name": "S_Flicker",
+   "description": "Filmflikkering: Amplitude en Frequentie moduleren de helderheid met ruis, Zaad verandert het patroon en Kleurflikkering beweegt de RGB-kanalen apart.",
+   "params": {
+    "amplitude": {
+     "label": "Amplitude"
+    },
+    "frequency": {
+     "label": "Frequentie"
+    },
+    "seed": {
+     "label": "Zaad"
+    },
+    "colorFlicker": {
+     "label": "Kleurflikkering"
+    }
+   }
+  },
+  "fractalnoise": {
+   "name": "Fractal Noise",
+   "description": "Procedureel fractaalruis: Schaal en Complexiteit bepalen het detail, Evolutie beweegt het veld, Contrast en Helderheid graden het en Basis, Turbulentie of Scherp verandert het karakter.",
+   "params": {
+    "scale": {
+     "label": "Schaal"
+    },
+    "complexity": {
+     "label": "Complexiteit"
+    },
+    "evolution": {
+     "label": "Evolutie"
+    },
+    "contrast": {
+     "label": "Contrast"
+    },
+    "brightness": {
+     "label": "Helderheid"
+    },
+    "style": {
+     "label": "Stijl",
+     "options": [
+      "Basis",
+      "Turbulentie",
+      "Scherp"
+     ]
     }
    }
   }

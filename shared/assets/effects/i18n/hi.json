@@ -21,7 +21,9 @@
   "aestylize": "शैलीकरण",
   "aedistort": "विरूपण और विकृति",
   "aeglow": "चमक और प्रकाश",
-  "aetone": "रंग और टोन"
+  "aetone": "रंग और टोन",
+  "aetime": "समय और गति",
+  "aenoise": "जनरेशन और शोर"
  },
  "effects": {
   "advancedchromakey": {
@@ -10809,6 +10811,53 @@
     },
     "brightness": {
      "label": "ब्राइटनेस"
+    }
+   }
+  },
+  "sflicker": {
+   "name": "S_Flicker",
+   "description": "फ़िल्म टिमटिमाहट: आयाम और आवृत्ति यादृच्छिक शोर से चमक बदलते हैं, बीज पैटर्न बदलता है और रंग टिमटिमाहट RGB चैनल अलग हिलाती है।",
+   "params": {
+    "amplitude": {
+     "label": "आयाम"
+    },
+    "frequency": {
+     "label": "आवृत्ति"
+    },
+    "seed": {
+     "label": "बीज"
+    },
+    "colorFlicker": {
+     "label": "रंग टिमटिमाहट"
+    }
+   }
+  },
+  "fractalnoise": {
+   "name": "Fractal Noise",
+   "description": "प्रोसीजरल फ्रैक्टल शोर: स्केल और जटिलता विवरण तय करते हैं, विकास फ़ील्ड हिलाता है, कंट्रास्ट और चमक ग्रेड करते हैं और बेसिक, अशांति या तीखा चरित्र बदलते हैं।",
+   "params": {
+    "scale": {
+     "label": "स्केल"
+    },
+    "complexity": {
+     "label": "जटिलता"
+    },
+    "evolution": {
+     "label": "विकास"
+    },
+    "contrast": {
+     "label": "कंट्रास्ट"
+    },
+    "brightness": {
+     "label": "ब्राइटनेस"
+    },
+    "style": {
+     "label": "शैली",
+     "options": [
+      "बेसिक",
+      "अशांति",
+      "तीखा"
+     ]
     }
    }
   }

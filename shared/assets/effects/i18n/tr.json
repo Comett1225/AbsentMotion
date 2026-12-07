@@ -21,7 +21,9 @@
   "aestylize": "Stilize",
   "aedistort": "Bozulma ve bükülme",
   "aeglow": "Parlaklık ve ışık",
-  "aetone": "Renk ve ton"
+  "aetone": "Renk ve ton",
+  "aetime": "Zaman ve hareket",
+  "aenoise": "Üretim ve gürültü"
  },
  "effects": {
   "advancedchromakey": {
@@ -10809,6 +10811,53 @@
     },
     "brightness": {
      "label": "Parlaklık"
+    }
+   }
+  },
+  "sflicker": {
+   "name": "S_Flicker",
+   "description": "Film titremesi: Genlik ve Frekans parlaklığı rastgele gürültüyle değiştirir, Tohum deseni değiştirir ve Renk titremesi RGB kanallarını ayrı ayrı oynatır.",
+   "params": {
+    "amplitude": {
+     "label": "Genlik"
+    },
+    "frequency": {
+     "label": "Frekans"
+    },
+    "seed": {
+     "label": "Tohum"
+    },
+    "colorFlicker": {
+     "label": "Renk titremesi"
+    }
+   }
+  },
+  "fractalnoise": {
+   "name": "Fractal Noise",
+   "description": "Prosedürel fraktal gürültü: Ölçek ve Karmaşıklık detayı belirler, Evrim alanı hareket ettirir, Kontrast ve Parlaklık derecelendirir, Temel, Türbülans veya Keskin karakteri değiştirir.",
+   "params": {
+    "scale": {
+     "label": "Ölçek"
+    },
+    "complexity": {
+     "label": "Karmaşıklık"
+    },
+    "evolution": {
+     "label": "Evrim"
+    },
+    "contrast": {
+     "label": "Kontrast"
+    },
+    "brightness": {
+     "label": "Parlaklık"
+    },
+    "style": {
+     "label": "Stil",
+     "options": [
+      "Temel",
+      "Türbülans",
+      "Keskin"
+     ]
     }
    }
   }

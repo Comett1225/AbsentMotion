@@ -1,0 +1,45 @@
+{
+ "id": "sflicker",
+ "name": "S_Flicker",
+ "category": "ae",
+ "group": "aetime",
+ "since": "5.5.5",
+ "description": "Film flicker: Amplitude and Frequency modulate brightness with random noise, Seed changes the pattern and Color Flicker varies the RGB channels independently.",
+ "params": [
+  {
+   "id": "amplitude",
+   "label": "Amplitude",
+   "type": "float",
+   "default": 0.25,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "frequency",
+   "label": "Frequency",
+   "type": "float",
+   "default": 8,
+   "min": 0.1,
+   "max": 30,
+   "step": 0.1
+  },
+  {
+   "id": "seed",
+   "label": "Seed",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 100,
+   "step": 0.01
+  },
+  {
+   "id": "colorFlicker",
+   "label": "Color Flicker",
+   "type": "switch",
+   "default": false
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float amplitude;\nuniform float frequency;\nuniform float seed;\nuniform float colorFlicker;\nfloat hash(float n) { return fract(sin((n + seed * 17.0) * 127.1) * 43758.5453); }\nfloat noise(float x) {\n    float i = floor(x);\n    float f = fract(x);\n    f = f * f * (3.0 - 2.0 * f);\n    return mix(hash(i), hash(i + 1.0), f) * 2.0 - 1.0;\n}\nhalf4 main(float2 coord) {\n    half4 src = image.eval(coord);\n    if (src.a <= 0.0) return src;\n    float tick = time * frequency + seed;\n    float m = 1.0 + amplitude * (0.65 * noise(tick) + 0.35 * sin(tick * 6.2831853));\n    m = max(m, 0.0);\n    float3 rgb = float3(src.rgb) * m;\n    if (colorFlicker > 0.5) {\n        rgb *= float3(1.0 + amplitude * 0.5 * noise(tick + 11.0),\n                      1.0 + amplitude * 0.5 * noise(tick + 23.0),\n                      1.0 + amplitude * 0.5 * noise(tick + 37.0));\n    }\n    return half4(half3(clamp(rgb, 0.0, 1.0)), src.a);\n}\n"
+}

@@ -21,7 +21,9 @@
   "aestylize": "Stilisasi",
   "aedistort": "Distorsi dan warp",
   "aeglow": "Cahaya dan penerangan",
-  "aetone": "Warna dan nada"
+  "aetone": "Warna dan nada",
+  "aetime": "Waktu dan gerakan",
+  "aenoise": "Pembuatan dan noise"
  },
  "effects": {
   "advancedchromakey": {
@@ -10809,6 +10811,53 @@
     },
     "brightness": {
      "label": "Kecerahan"
+    }
+   }
+  },
+  "sflicker": {
+   "name": "S_Flicker",
+   "description": "Kedip film: Amplitudo dan Frekuensi memodulasi kecerahan dengan noise acak, Benih mengubah pola dan Kedip warna menggerakkan kanal RGB terpisah.",
+   "params": {
+    "amplitude": {
+     "label": "Amplitudo"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "seed": {
+     "label": "Benih"
+    },
+    "colorFlicker": {
+     "label": "Kedip warna"
+    }
+   }
+  },
+  "fractalnoise": {
+   "name": "Fractal Noise",
+   "description": "Noise fraktal prosedural: Skala dan Kompleksitas mengatur detail, Evolusi menggerakkan bidang, Kontras dan Kecerahan menggradasi, dan Dasar, Turbulensi atau Tajam mengubah karakter.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "complexity": {
+     "label": "Kompleksitas"
+    },
+    "evolution": {
+     "label": "Evolusi"
+    },
+    "contrast": {
+     "label": "Kontras"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya",
+     "options": [
+      "Dasar",
+      "Turbulensi",
+      "Tajam"
+     ]
     }
    }
   }

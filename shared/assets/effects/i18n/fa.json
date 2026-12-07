@@ -21,7 +21,9 @@
   "aestylize": "سبک‌دهی",
   "aedistort": "اعوجاج و تغییر شکل",
   "aeglow": "درخشش و نور",
-  "aetone": "رنگ و تُن"
+  "aetone": "رنگ و تُن",
+  "aetime": "زمان و حرکت",
+  "aenoise": "تولید و نویز"
  },
  "effects": {
   "advancedchromakey": {
@@ -10809,6 +10811,53 @@
     },
     "brightness": {
      "label": "روشنایی"
+    }
+   }
+  },
+  "sflicker": {
+   "name": "S_Flicker",
+   "description": "سوسوی فیلم: دامنه و فرکانس روشنایی را با نویز تصادفی مدوله می‌کنند، دانه الگو را عوض می‌کند و سوسوی رنگی کانال‌های RGB را جدا حرکت می‌دهد.",
+   "params": {
+    "amplitude": {
+     "label": "دامنه"
+    },
+    "frequency": {
+     "label": "فرکانس"
+    },
+    "seed": {
+     "label": "دانه"
+    },
+    "colorFlicker": {
+     "label": "سوسوی رنگی"
+    }
+   }
+  },
+  "fractalnoise": {
+   "name": "Fractal Noise",
+   "description": "نویز فراکتالی رویه‌ای: مقیاس و پیچیدگی جزئیات را تعیین می‌کنند، تحول میدان را حرکت می‌دهد، کنتراست و روشنایی درجه‌بندی می‌کنند و پایه، آشفتگی یا تیز شخصیت را عوض می‌کند.",
+   "params": {
+    "scale": {
+     "label": "مقیاس"
+    },
+    "complexity": {
+     "label": "پیچیدگی"
+    },
+    "evolution": {
+     "label": "تحول"
+    },
+    "contrast": {
+     "label": "کنتراست"
+    },
+    "brightness": {
+     "label": "روشنایی"
+    },
+    "style": {
+     "label": "سبک",
+     "options": [
+      "پایه",
+      "آشفتگی",
+      "تیز"
+     ]
     }
    }
   }

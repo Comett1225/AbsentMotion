@@ -21,7 +21,9 @@
   "aestylize": "Estilizar",
   "aedistort": "Distorção e deformação",
   "aeglow": "Brilho e luz",
-  "aetone": "Cor e tom"
+  "aetone": "Cor e tom",
+  "aetime": "Tempo e movimento",
+  "aenoise": "Geração e ruído"
  },
  "effects": {
   "advancedchromakey": {
@@ -10809,6 +10811,53 @@
     },
     "brightness": {
      "label": "Brilho"
+    }
+   }
+  },
+  "sflicker": {
+   "name": "S_Flicker",
+   "description": "Cintilação de filme: Amplitude e Frequência modulam o brilho com ruído aleatório, Semente muda o padrão e Cintilação de cor move os canais RGB separadamente.",
+   "params": {
+    "amplitude": {
+     "label": "Amplitude"
+    },
+    "frequency": {
+     "label": "Frequência"
+    },
+    "seed": {
+     "label": "Semente"
+    },
+    "colorFlicker": {
+     "label": "Cintilação de cor"
+    }
+   }
+  },
+  "fractalnoise": {
+   "name": "Fractal Noise",
+   "description": "Ruído fractal procedural: Escala e Complexidade definem o detalhe, Evolução move o campo, Contraste e Brilho graduam e Básico, Turbulência ou Nítido mudam o caráter.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "complexity": {
+     "label": "Complexidade"
+    },
+    "evolution": {
+     "label": "Evolução"
+    },
+    "contrast": {
+     "label": "Contraste"
+    },
+    "brightness": {
+     "label": "Brilho"
+    },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Básico",
+      "Turbulência",
+      "Nítido"
+     ]
     }
    }
   }

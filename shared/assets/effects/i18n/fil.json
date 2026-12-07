@@ -21,7 +21,9 @@
   "aestylize": "Istilo",
   "aedistort": "Distortion at warp",
   "aeglow": "Kinang at ilaw",
-  "aetone": "Kulay at tono"
+  "aetone": "Kulay at tono",
+  "aetime": "Oras at galaw",
+  "aenoise": "Pagbuo at ingay"
  },
  "effects": {
   "advancedchromakey": {
@@ -10809,6 +10811,53 @@
     },
     "brightness": {
      "label": "Liwanag"
+    }
+   }
+  },
+  "sflicker": {
+   "name": "S_Flicker",
+   "description": "Film flicker: binabago ng Amplitudo at Dalas ang liwanag gamit ang random na ingay, binabago ng Binhi ang pattern at ginagalaw ng Kulay na kislap ang RGB channels nang hiwalay.",
+   "params": {
+    "amplitude": {
+     "label": "Amplitudo"
+    },
+    "frequency": {
+     "label": "Dalas"
+    },
+    "seed": {
+     "label": "Binhi"
+    },
+    "colorFlicker": {
+     "label": "Kulay na kislap"
+    }
+   }
+  },
+  "fractalnoise": {
+   "name": "Fractal Noise",
+   "description": "Procedural fractal noise: itinatakda ng Scale at Complexity ang detalye, ginagalaw ng Evolution ang field, ginagraduhan ng Contrast at Liwanag, at binabago ng Basic, Turbulence o Sharp ang karakter.",
+   "params": {
+    "scale": {
+     "label": "Scale"
+    },
+    "complexity": {
+     "label": "Kompleksidad"
+    },
+    "evolution": {
+     "label": "Ebolusyon"
+    },
+    "contrast": {
+     "label": "Kontrast"
+    },
+    "brightness": {
+     "label": "Liwanag"
+    },
+    "style": {
+     "label": "Istilo",
+     "options": [
+      "Basic",
+      "Turbulence",
+      "Sharp"
+     ]
     }
    }
   }

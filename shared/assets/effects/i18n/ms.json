@@ -21,7 +21,9 @@
   "aestylize": "Gaya",
   "aedistort": "Herotan dan leding",
   "aeglow": "Cahaya dan pencahayaan",
-  "aetone": "Warna dan nada"
+  "aetone": "Warna dan nada",
+  "aetime": "Masa dan gerakan",
+  "aenoise": "Penjanaan dan hingar"
  },
  "effects": {
   "advancedchromakey": {
@@ -10809,6 +10811,53 @@
     },
     "brightness": {
      "label": "Kecerahan"
+    }
+   }
+  },
+  "sflicker": {
+   "name": "S_Flicker",
+   "description": "Kelip filem: Amplitud dan Frekuensi memodulasi kecerahan dengan hingar rawak, Benih mengubah corak dan Kelip warna menggerakkan saluran RGB berasingan.",
+   "params": {
+    "amplitude": {
+     "label": "Amplitud"
+    },
+    "frequency": {
+     "label": "Frekuensi"
+    },
+    "seed": {
+     "label": "Benih"
+    },
+    "colorFlicker": {
+     "label": "Kelip warna"
+    }
+   }
+  },
+  "fractalnoise": {
+   "name": "Fractal Noise",
+   "description": "Hingar fraktal prosedur: Skala dan Kerumitan menetapkan perincian, Evolusi menggerakkan medan, Kontras dan Kecerahan menggradasikan, dan Asas, Turbulens atau Tajam mengubah karakter.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "complexity": {
+     "label": "Kerumitan"
+    },
+    "evolution": {
+     "label": "Evolusi"
+    },
+    "contrast": {
+     "label": "Kontras"
+    },
+    "brightness": {
+     "label": "Kecerahan"
+    },
+    "style": {
+     "label": "Gaya",
+     "options": [
+      "Asas",
+      "Turbulens",
+      "Tajam"
+     ]
     }
    }
   }

@@ -21,7 +21,9 @@
   "aestylize": "风格化",
   "aedistort": "扭曲与变形",
   "aeglow": "发光与光照",
-  "aetone": "色彩与色调"
+  "aetone": "色彩与色调",
+  "aetime": "时间与运动",
+  "aenoise": "生成与噪声"
  },
  "effects": {
   "advancedchromakey": {
@@ -10809,6 +10811,53 @@
     },
     "brightness": {
      "label": "亮度"
+    }
+   }
+  },
+  "sflicker": {
+   "name": "S_Flicker",
+   "description": "胶片闪烁：振幅和频率用随机噪声调制亮度，种子改变图案，颜色闪烁分别移动 RGB 通道。",
+   "params": {
+    "amplitude": {
+     "label": "振幅"
+    },
+    "frequency": {
+     "label": "频率"
+    },
+    "seed": {
+     "label": "种子"
+    },
+    "colorFlicker": {
+     "label": "颜色闪烁"
+    }
+   }
+  },
+  "fractalnoise": {
+   "name": "Fractal Noise",
+   "description": "程序化分形噪声：大小和复杂度决定细节，演化移动场，对比度和亮度调色，基本、湍流或锐利改变风格。",
+   "params": {
+    "scale": {
+     "label": "缩放"
+    },
+    "complexity": {
+     "label": "复杂度"
+    },
+    "evolution": {
+     "label": "演化"
+    },
+    "contrast": {
+     "label": "对比度"
+    },
+    "brightness": {
+     "label": "亮度"
+    },
+    "style": {
+     "label": "样式",
+     "options": [
+      "基本",
+      "湍流",
+      "锐利"
+     ]
     }
    }
   }

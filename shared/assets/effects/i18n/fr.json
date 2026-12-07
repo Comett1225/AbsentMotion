@@ -21,7 +21,9 @@
   "aestylize": "Styliser",
   "aedistort": "Distorsion et déformation",
   "aeglow": "Éclat et lumière",
-  "aetone": "Couleur et tonalité"
+  "aetone": "Couleur et tonalité",
+  "aetime": "Temps et mouvement",
+  "aenoise": "Génération et bruit"
  },
  "effects": {
   "advancedchromakey": {
@@ -10809,6 +10811,53 @@
     },
     "brightness": {
      "label": "Luminosité"
+    }
+   }
+  },
+  "sflicker": {
+   "name": "S_Flicker",
+   "description": "Scintillement de film : Amplitude et Fréquence modulent la luminosité avec un bruit aléatoire, Graine change le motif et Scintillement couleur bouge les canaux RVB séparément.",
+   "params": {
+    "amplitude": {
+     "label": "Amplitude"
+    },
+    "frequency": {
+     "label": "Fréquence"
+    },
+    "seed": {
+     "label": "Graine"
+    },
+    "colorFlicker": {
+     "label": "Scintillement couleur"
+    }
+   }
+  },
+  "fractalnoise": {
+   "name": "Fractal Noise",
+   "description": "Bruit fractal procédural : Échelle et Complexité règlent le détail, Évolution déplace le champ, Contraste et Luminosité l'étalonnent et Basique, Turbulence ou Net changent le caractère.",
+   "params": {
+    "scale": {
+     "label": "Échelle"
+    },
+    "complexity": {
+     "label": "Complexité"
+    },
+    "evolution": {
+     "label": "Évolution"
+    },
+    "contrast": {
+     "label": "Contraste"
+    },
+    "brightness": {
+     "label": "Luminosité"
+    },
+    "style": {
+     "label": "Style",
+     "options": [
+      "Basique",
+      "Turbulence",
+      "Net"
+     ]
     }
    }
   }

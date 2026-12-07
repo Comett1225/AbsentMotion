@@ -21,7 +21,9 @@
   "aestylize": "انداز سازی",
   "aedistort": "تحریف اور بگاڑ",
   "aeglow": "چمک اور روشنی",
-  "aetone": "رنگ اور ٹون"
+  "aetone": "رنگ اور ٹون",
+  "aetime": "وقت اور حرکت",
+  "aenoise": "تخلیق اور شور"
  },
  "effects": {
   "advancedchromakey": {
@@ -10809,6 +10811,53 @@
     },
     "brightness": {
      "label": "برائٹنس"
+    }
+   }
+  },
+  "sflicker": {
+   "name": "S_Flicker",
+   "description": "فلمی جھلملاہٹ: طول اور تعدد بے ترتیب شور سے چمک بدلتے ہیں، بیج پیٹرن بدلتا ہے اور رنگ جھلملاہٹ RGB چینل الگ ہلاتی ہے۔",
+   "params": {
+    "amplitude": {
+     "label": "طول"
+    },
+    "frequency": {
+     "label": "تعدد"
+    },
+    "seed": {
+     "label": "بیج"
+    },
+    "colorFlicker": {
+     "label": "رنگ جھلملاہٹ"
+    }
+   }
+  },
+  "fractalnoise": {
+   "name": "Fractal Noise",
+   "description": "پروسیجرل فریکٹل شور: اسکیل اور پیچیدگی تفصیل طے کرتے ہیں، ارتقا میدان ہلاتا ہے، کنٹراسٹ اور چمک گریڈ کرتے ہیں اور بنیادی، ہنگامہ یا تیز کردار بدلتے ہیں۔",
+   "params": {
+    "scale": {
+     "label": "پیمانہ"
+    },
+    "complexity": {
+     "label": "پیچیدگی"
+    },
+    "evolution": {
+     "label": "ارتقا"
+    },
+    "contrast": {
+     "label": "کانٹراسٹ"
+    },
+    "brightness": {
+     "label": "برائٹنس"
+    },
+    "style": {
+     "label": "انداز",
+     "options": [
+      "بنیادی",
+      "ہنگامہ",
+      "تیز"
+     ]
     }
    }
   }

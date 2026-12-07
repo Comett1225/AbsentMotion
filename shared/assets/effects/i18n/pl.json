@@ -21,7 +21,9 @@
   "aestylize": "Stylizacja",
   "aedistort": "Zniekształcenie i deformacja",
   "aeglow": "Poświata i światło",
-  "aetone": "Kolor i ton"
+  "aetone": "Kolor i ton",
+  "aetime": "Czas i ruch",
+  "aenoise": "Generowanie i szum"
  },
  "effects": {
   "advancedchromakey": {
@@ -10809,6 +10811,53 @@
     },
     "brightness": {
      "label": "Jasność"
+    }
+   }
+  },
+  "sflicker": {
+   "name": "S_Flicker",
+   "description": "Migotanie filmu: Amplituda i Częstotliwość modulują jasność szumem, Ziarno zmienia wzór, a Migotanie koloru rusza kanałami RGB osobno.",
+   "params": {
+    "amplitude": {
+     "label": "Amplituda"
+    },
+    "frequency": {
+     "label": "Częstotliwość"
+    },
+    "seed": {
+     "label": "Ziarno"
+    },
+    "colorFlicker": {
+     "label": "Migotanie koloru"
+    }
+   }
+  },
+  "fractalnoise": {
+   "name": "Fractal Noise",
+   "description": "Proceduralny szum fraktalny: Skala i Złożoność ustalają detal, Ewolucja przesuwa pole, Kontrast i Jasność gradacyjnie zmieniają, a Podstawowy, Turbulencja lub Ostry zmieniają charakter.",
+   "params": {
+    "scale": {
+     "label": "Skala"
+    },
+    "complexity": {
+     "label": "Złożoność"
+    },
+    "evolution": {
+     "label": "Ewolucja"
+    },
+    "contrast": {
+     "label": "Kontrast"
+    },
+    "brightness": {
+     "label": "Jasność"
+    },
+    "style": {
+     "label": "Styl",
+     "options": [
+      "Podstawowy",
+      "Turbulencja",
+      "Ostry"
+     ]
     }
    }
   }

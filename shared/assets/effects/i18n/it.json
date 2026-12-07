@@ -21,7 +21,9 @@
   "aestylize": "Stilizza",
   "aedistort": "Distorsione e deformazione",
   "aeglow": "Bagliore e luce",
-  "aetone": "Colore e tono"
+  "aetone": "Colore e tono",
+  "aetime": "Tempo e movimento",
+  "aenoise": "Generazione e rumore"
  },
  "effects": {
   "advancedchromakey": {
@@ -10809,6 +10811,53 @@
     },
     "brightness": {
      "label": "Luminosità"
+    }
+   }
+  },
+  "sflicker": {
+   "name": "S_Flicker",
+   "description": "Sfarfallio pellicola: Ampiezza e Frequenza modulano la luminosità con rumore casuale, Seme cambia il motivo e Sfarfallio colore muove i canali RGB separatamente.",
+   "params": {
+    "amplitude": {
+     "label": "Ampiezza"
+    },
+    "frequency": {
+     "label": "Frequenza"
+    },
+    "seed": {
+     "label": "Seme"
+    },
+    "colorFlicker": {
+     "label": "Sfarfallio colore"
+    }
+   }
+  },
+  "fractalnoise": {
+   "name": "Fractal Noise",
+   "description": "Rumore frattale procedurale: Scala e Complessità impostano il dettaglio, Evoluzione muove il campo, Contrasto e Luminosità lo gradano e Base, Turbolenza o Netto cambiano il carattere.",
+   "params": {
+    "scale": {
+     "label": "Scala"
+    },
+    "complexity": {
+     "label": "Complessità"
+    },
+    "evolution": {
+     "label": "Evoluzione"
+    },
+    "contrast": {
+     "label": "Contrasto"
+    },
+    "brightness": {
+     "label": "Luminosità"
+    },
+    "style": {
+     "label": "Stile",
+     "options": [
+      "Base",
+      "Turbolenza",
+      "Netto"
+     ]
     }
    }
   }

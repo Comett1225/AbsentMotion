@@ -21,7 +21,9 @@
   "aestylize": "Estilizar",
   "aedistort": "Distorsión y deformación",
   "aeglow": "Resplandor e iluminación",
-  "aetone": "Color y tono"
+  "aetone": "Color y tono",
+  "aetime": "Tiempo y movimiento",
+  "aenoise": "Generación y ruido"
  },
  "effects": {
   "advancedchromakey": {
@@ -10809,6 +10811,53 @@
     },
     "brightness": {
      "label": "Brillo"
+    }
+   }
+  },
+  "sflicker": {
+   "name": "S_Flicker",
+   "description": "Parpadeo de película: Amplitud y Frecuencia modulan el brillo con ruido aleatorio, Semilla cambia el patrón y Parpadeo de color mueve los canales RGB por separado.",
+   "params": {
+    "amplitude": {
+     "label": "Amplitud"
+    },
+    "frequency": {
+     "label": "Frecuencia"
+    },
+    "seed": {
+     "label": "Semilla"
+    },
+    "colorFlicker": {
+     "label": "Parpadeo de color"
+    }
+   }
+  },
+  "fractalnoise": {
+   "name": "Fractal Noise",
+   "description": "Ruido fractal procedural: Escala y Complejidad fijan el detalle, Evolución mueve el campo, Contraste y Brillo lo gradúan y Básico, Turbulencia o Nítido cambian el carácter.",
+   "params": {
+    "scale": {
+     "label": "Escala"
+    },
+    "complexity": {
+     "label": "Complejidad"
+    },
+    "evolution": {
+     "label": "Evolución"
+    },
+    "contrast": {
+     "label": "Contraste"
+    },
+    "brightness": {
+     "label": "Brillo"
+    },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Básico",
+      "Turbulencia",
+      "Nítido"
+     ]
     }
    }
   }

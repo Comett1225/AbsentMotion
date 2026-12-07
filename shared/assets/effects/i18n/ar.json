@@ -21,7 +21,9 @@
   "aestylize": "تنميق",
   "aedistort": "تشويه وتحريف",
   "aeglow": "توهج وإضاءة",
-  "aetone": "لون ودرجة"
+  "aetone": "لون ودرجة",
+  "aetime": "وقت وحركة",
+  "aenoise": "توليد وضجيج"
  },
  "effects": {
   "advancedchromakey": {
@@ -10809,6 +10811,53 @@
     },
     "brightness": {
      "label": "السطوع"
+    }
+   }
+  },
+  "sflicker": {
+   "name": "S_Flicker",
+   "description": "وميض فيلم: السعة والتردد يعدلان السطوع بضجيج عشوائي، والبذرة تغير النمط، والوميض اللوني يحرك قنوات RGB بشكل مستقل.",
+   "params": {
+    "amplitude": {
+     "label": "السعة"
+    },
+    "frequency": {
+     "label": "التردد"
+    },
+    "seed": {
+     "label": "البذرة"
+    },
+    "colorFlicker": {
+     "label": "الوميض اللوني"
+    }
+   }
+  },
+  "fractalnoise": {
+   "name": "Fractal Noise",
+   "description": "ضجيج كسوري إجرائي: المقياس والتعقيد يحددان التفاصيل، والتطور يحرك الحقل، والتباين والسطوع يدرجان، وأساسي أو اضطراب أو حاد يغير الطابع.",
+   "params": {
+    "scale": {
+     "label": "المقياس"
+    },
+    "complexity": {
+     "label": "التعقيد"
+    },
+    "evolution": {
+     "label": "التطور"
+    },
+    "contrast": {
+     "label": "التباين"
+    },
+    "brightness": {
+     "label": "السطوع"
+    },
+    "style": {
+     "label": "النمط",
+     "options": [
+      "أساسي",
+      "اضطراب",
+      "حاد"
+     ]
     }
    }
   }

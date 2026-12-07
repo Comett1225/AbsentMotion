@@ -21,7 +21,9 @@
   "aestylize": "スタイル化",
   "aedistort": "歪みとワープ",
   "aeglow": "グローとライト",
-  "aetone": "カラーとトーン"
+  "aetone": "カラーとトーン",
+  "aetime": "時間とモーション",
+  "aenoise": "生成とノイズ"
  },
  "effects": {
   "advancedchromakey": {
@@ -10809,6 +10811,53 @@
     },
     "brightness": {
      "label": "明るさ"
+    }
+   }
+  },
+  "sflicker": {
+   "name": "S_Flicker",
+   "description": "フィルムフリッカー：振幅と周波数がランダムノイズで明るさを変調し、シードが模様を変え、カラーフリッカーが RGB チャンネルを個別に動かします。",
+   "params": {
+    "amplitude": {
+     "label": "振幅"
+    },
+    "frequency": {
+     "label": "周波数"
+    },
+    "seed": {
+     "label": "シード"
+    },
+    "colorFlicker": {
+     "label": "カラーフリッカー"
+    }
+   }
+  },
+  "fractalnoise": {
+   "name": "Fractal Noise",
+   "description": "プロシージャル・フラクタルノイズ：スケールと複雑さが細部を決め、進化が場を動かし、コントラストと明るさがグレーディングし、ベーシック・乱流・シャープが性格を変えます。",
+   "params": {
+    "scale": {
+     "label": "スケール"
+    },
+    "complexity": {
+     "label": "複雑さ"
+    },
+    "evolution": {
+     "label": "進化"
+    },
+    "contrast": {
+     "label": "コントラスト"
+    },
+    "brightness": {
+     "label": "明るさ"
+    },
+    "style": {
+     "label": "スタイル",
+     "options": [
+      "ベーシック",
+      "乱流",
+      "シャープ"
+     ]
     }
    }
   }

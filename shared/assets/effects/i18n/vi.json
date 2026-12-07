@@ -21,7 +21,9 @@
   "aestylize": "Cách điệu",
   "aedistort": "Biến dạng và uốn",
   "aeglow": "Phát sáng và ánh sáng",
-  "aetone": "Màu và tông"
+  "aetone": "Màu và tông",
+  "aetime": "Thời gian và chuyển động",
+  "aenoise": "Tạo và nhiễu"
  },
  "effects": {
   "advancedchromakey": {
@@ -10809,6 +10811,53 @@
     },
     "brightness": {
      "label": "Độ sáng"
+    }
+   }
+  },
+  "sflicker": {
+   "name": "S_Flicker",
+   "description": "Nhấp nháy phim: Biên độ và Tần suất điều chế độ sáng bằng nhiễu ngẫu nhiên, Hạt giống đổi hoa văn và Nhấp nháy màu di chuyển kênh RGB riêng.",
+   "params": {
+    "amplitude": {
+     "label": "Biên độ"
+    },
+    "frequency": {
+     "label": "Tần suất"
+    },
+    "seed": {
+     "label": "Hạt giống"
+    },
+    "colorFlicker": {
+     "label": "Nhấp nháy màu"
+    }
+   }
+  },
+  "fractalnoise": {
+   "name": "Fractal Noise",
+   "description": "Nhiễu fractal thủ tục: Tỉ lệ và Độ phức tạp đặt chi tiết, Tiến hóa di chuyển trường, Tương phản và Độ sáng chỉnh màu, Cơ bản, Nhiễu loạn hoặc Sắc đổi tính cách.",
+   "params": {
+    "scale": {
+     "label": "Tỉ lệ"
+    },
+    "complexity": {
+     "label": "Độ phức tạp"
+    },
+    "evolution": {
+     "label": "Tiến hóa"
+    },
+    "contrast": {
+     "label": "Độ tương phản"
+    },
+    "brightness": {
+     "label": "Độ sáng"
+    },
+    "style": {
+     "label": "Kiểu",
+     "options": [
+      "Cơ bản",
+      "Nhiễu loạn",
+      "Sắc"
+     ]
     }
    }
   }
