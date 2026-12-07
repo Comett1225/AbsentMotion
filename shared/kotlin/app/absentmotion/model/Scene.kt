@@ -263,7 +263,7 @@ value class Scene(val node: XmlNode) {
                         out?.add(deep)
                     }
                 }
-                return if (changed) copy(children = out ?: kids) else this
+                return if (changed) node.copy(children = out ?: kids) else node
             }
             val cleaned = clean(this, true)
             return if (duplicate) cleaned.withUniqueLayerIds(ids = foundIds) else cleaned
