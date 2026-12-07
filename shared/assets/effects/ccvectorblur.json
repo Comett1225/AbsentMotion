@@ -1,0 +1,49 @@
+{
+ "id": "ccvectorblur",
+ "name": "CC Vector Blur",
+ "category": "ae",
+ "group": "aeblur",
+ "since": "5.5.5",
+ "description": "Directional blur along the gradient of the layer below (the vector map): Natural follows the gradient, Constant Length keeps Amount long, Perpendicular turns 90 degrees; Angle Offset rotates the vectors.",
+ "params": [
+  {
+   "id": "amount",
+   "label": "Amount",
+   "type": "float",
+   "default": 100,
+   "min": 0,
+   "max": 200,
+   "step": 0.1
+  },
+  {
+   "id": "angleOffset",
+   "label": "Angle Offset",
+   "type": "angle",
+   "default": 0,
+   "min": -360,
+   "max": 360,
+   "step": 0.5
+  },
+  {
+   "id": "type",
+   "label": "Type",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Natural",
+    "Constant Length",
+    "Perpendicular"
+   ]
+  },
+  {
+   "id": "samples",
+   "label": "Samples",
+   "type": "float",
+   "default": 32,
+   "min": 8,
+   "max": 64,
+   "step": 1
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform shader backdrop;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float amount;\nuniform float angleOffset;\nuniform float type;\nuniform float samples;\nfloat luma(float3 c) { return dot(c, float3(0.2126, 0.7152, 0.0722)); }\nfloat2 gradient(float2 p) {\n    float2 lo = screen.xy + 1.0;\n    float2 hi = screen.xy + screen.zw - 2.0;\n    float lx = luma(backdrop.eval(clamp(p + float2(-1.0, 0.0), lo, hi)).rgb);\n    float rx = luma(backdrop.eval(clamp(p + float2(1.0, 0.0), lo, hi)).rgb);\n    float ty = luma(backdrop.eval(clamp(p + float2(0.0, -1.0), lo, hi)).rgb);\n    float by = luma(backdrop.eval(clamp(p + float2(0.0, 1.0), lo, hi)).rgb);\n    return float2(rx - lx, by - ty) * 0.5;\n}\nhalf4 main(float2 coord) {\n    float2 g = gradient(coord);\n    float magnitude = length(g);\n    float2 dir;\n    float reach;\n    if (type > 1.5) {\n        dir = magnitude > 1.0e-6 ? float2(-g.y, g.x) / magnitude : float2(0.0);\n        reach = magnitude * amount;\n    } else if (type > 0.5) {\n        dir = magnitude > 1.0e-6 ? g / magnitude : float2(cos(radians(angleOffset)), sin(radians(angleOffset)));\n        reach = amount;\n    } else {\n        if (magnitude <= 1.0e-6) return image.eval(coord);\n        dir = g / magnitude;\n        reach = magnitude * amount;\n    }\n    reach = clamp(reach, 0.0, 200.0);\n    if (type < 1.5) {\n        float turn = radians(angleOffset);\n        dir = float2(dir.x * cos(turn) - dir.y * sin(turn), dir.x * sin(turn) + dir.y * cos(turn));\n    }\n    float n = clamp(samples, 8.0, 64.0);\n    float2 lo = screen.xy + 0.5;\n    float2 hi = screen.xy + screen.zw - 0.5;\n    float4 sum = float4(0.0);\n    for (int i = 0; i < 64; i++) {\n        if (float(i) >= n) break;\n        float t = (float(i) + 0.5) / n - 0.5;\n        sum += float4(image.eval(clamp(coord + dir * reach * t, lo, hi)));\n    }\n    return half4(sum / n);\n}\n"
+}

@@ -18,7 +18,8 @@
   "aecolor": "Correzione colore",
   "aeshake": "Scosse",
   "aeblur": "Sfocatura e bagliore",
-  "aestylize": "Stilizza"
+  "aestylize": "Stilizza",
+  "aedistort": "Distorsione e deformazione"
  },
  "effects": {
   "advancedchromakey": {
@@ -10555,6 +10556,50 @@
     },
     "samples": {
      "label": "Campioni"
+    }
+   }
+  },
+  "ccvectorblur": {
+   "name": "CC Vector Blur",
+   "description": "Sfocatura direzionale lungo il gradiente del livello sottostante (mappa vettoriale): Naturale segue il gradiente, Lunghezza costante mantiene Quantità, Perpendicolare ruota di 90 gradi; Offset angolo ruota i vettori.",
+   "params": {
+    "amount": {
+     "label": "Quantità"
+    },
+    "angleOffset": {
+     "label": "Offset angolo"
+    },
+    "type": {
+     "label": "Tipo",
+     "options": [
+      "Naturale",
+      "Lunghezza costante",
+      "Perpendicolare"
+     ]
+    },
+    "samples": {
+     "label": "Campioni"
+    }
+   }
+  },
+  "swarpvortex": {
+   "name": "S_WarpVortex",
+   "description": "Torce il livello attorno al centro: Angolo al centro, svanisce a zero al Raggio con Morbidezza e si miscela con l'originale.",
+   "params": {
+    "angle": {
+     "label": "Angolo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "radius": {
+     "label": "Raggio"
+    },
+    "smoothness": {
+     "label": "Morbidezza"
+    },
+    "mixAmount": {
+     "label": "Miscela"
     }
    }
   }

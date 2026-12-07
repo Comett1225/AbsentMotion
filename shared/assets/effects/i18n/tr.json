@@ -18,7 +18,8 @@
   "aecolor": "Renk düzeltme",
   "aeshake": "Sarsıntılar",
   "aeblur": "Bulanıklık ve parlaklık",
-  "aestylize": "Stilize"
+  "aestylize": "Stilize",
+  "aedistort": "Bozulma ve bükülme"
  },
  "effects": {
   "advancedchromakey": {
@@ -10555,6 +10556,50 @@
     },
     "samples": {
      "label": "Örnekler"
+    }
+   }
+  },
+  "ccvectorblur": {
+   "name": "CC Vector Blur",
+   "description": "Alt katmanın gradyanı boyunca yönlü bulanıklık (vektör haritası): Doğal gradyanı izler, Sabit uzunluk Miktar kadar tutar, Dik 90 derece döndürür; Açı kayması vektörleri döndürür.",
+   "params": {
+    "amount": {
+     "label": "Miktar"
+    },
+    "angleOffset": {
+     "label": "Açı kayması"
+    },
+    "type": {
+     "label": "Tür",
+     "options": [
+      "Doğal",
+      "Sabit uzunluk",
+      "Dik"
+     ]
+    },
+    "samples": {
+     "label": "Örnekler"
+    }
+   }
+  },
+  "swarpvortex": {
+   "name": "S_WarpVortex",
+   "description": "Katmanı merkez çevresinde büker: Ortada Açı, Yarıçapta Yumuşaklıkla sıfıra düşer ve orijinalle karışır.",
+   "params": {
+    "angle": {
+     "label": "Açı"
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "smoothness": {
+     "label": "Yumuşaklık"
+    },
+    "mixAmount": {
+     "label": "Karışım"
     }
    }
   }

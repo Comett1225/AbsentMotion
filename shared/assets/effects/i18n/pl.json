@@ -18,7 +18,8 @@
   "aecolor": "Korekcja kolorów",
   "aeshake": "Wstrząsy",
   "aeblur": "Rozmycie i poświata",
-  "aestylize": "Stylizacja"
+  "aestylize": "Stylizacja",
+  "aedistort": "Zniekształcenie i deformacja"
  },
  "effects": {
   "advancedchromakey": {
@@ -10555,6 +10556,50 @@
     },
     "samples": {
      "label": "Próbki"
+    }
+   }
+  },
+  "ccvectorblur": {
+   "name": "CC Vector Blur",
+   "description": "Kierunkowe rozmycie wzdłuż gradientu warstwy poniżej (mapa wektorów): Naturalnie podąża za gradientem, Stała długość trzyma Ilość, Prostopadle obraca o 90 stopni; Przesunięcie kąta obraca wektory.",
+   "params": {
+    "amount": {
+     "label": "Ilość"
+    },
+    "angleOffset": {
+     "label": "Przesunięcie kąta"
+    },
+    "type": {
+     "label": "Typ",
+     "options": [
+      "Naturalnie",
+      "Stała długość",
+      "Prostopadle"
+     ]
+    },
+    "samples": {
+     "label": "Próbki"
+    }
+   }
+  },
+  "swarpvortex": {
+   "name": "S_WarpVortex",
+   "description": "Skręca warstwę wokół środka: Kąt w środku, zanika do zera na Promieniu z Gładkością i miesza z oryginałem.",
+   "params": {
+    "angle": {
+     "label": "Kąt"
+    },
+    "center": {
+     "label": "Środek"
+    },
+    "radius": {
+     "label": "Promień"
+    },
+    "smoothness": {
+     "label": "Gładkość"
+    },
+    "mixAmount": {
+     "label": "Mieszanie"
     }
    }
   }

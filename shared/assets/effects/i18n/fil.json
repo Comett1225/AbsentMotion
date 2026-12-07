@@ -18,7 +18,8 @@
   "aecolor": "Pagwawasto ng kulay",
   "aeshake": "Pagyanig",
   "aeblur": "Labo at kinang",
-  "aestylize": "Istilo"
+  "aestylize": "Istilo",
+  "aedistort": "Distortion at warp"
  },
  "effects": {
   "advancedchromakey": {
@@ -10555,6 +10556,50 @@
     },
     "samples": {
      "label": "Mga sample"
+    }
+   }
+  },
+  "ccvectorblur": {
+   "name": "CC Vector Blur",
+   "description": "Direksyonal na blur sa gradient ng layer sa ibaba (vector map): Natural sumusunod sa gradient, Constant Length hinahawak ang Halaga, Perpendicular umiikot ng 90 degrees; Angle Offset nagpapaikot ng vectors.",
+   "params": {
+    "amount": {
+     "label": "Halaga"
+    },
+    "angleOffset": {
+     "label": "Offset ng anggulo"
+    },
+    "type": {
+     "label": "Uri",
+     "options": [
+      "Natural",
+      "Konstanteng haba",
+      "Perpendicular"
+     ]
+    },
+    "samples": {
+     "label": "Mga sample"
+    }
+   }
+  },
+  "swarpvortex": {
+   "name": "S_WarpVortex",
+   "description": "Pinipilipit ang layer sa paligid ng sentro: Anggulo sa gitna, bumababa sa zero sa Radius na may Kalambutan at humahalo sa orihinal.",
+   "params": {
+    "angle": {
+     "label": "Anggulo"
+    },
+    "center": {
+     "label": "Sentro"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "smoothness": {
+     "label": "Kalambutan"
+    },
+    "mixAmount": {
+     "label": "Paghahalo"
     }
    }
   }

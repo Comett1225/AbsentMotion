@@ -18,7 +18,8 @@
   "aecolor": "色彩校正",
   "aeshake": "抖動",
   "aeblur": "模糊與發光",
-  "aestylize": "風格化"
+  "aestylize": "風格化",
+  "aedistort": "扭曲與變形"
  },
  "effects": {
   "advancedchromakey": {
@@ -10555,6 +10556,50 @@
     },
     "samples": {
      "label": "取樣"
+    }
+   }
+  },
+  "ccvectorblur": {
+   "name": "CC Vector Blur",
+   "description": "沿下方圖層漸變（向量圖）的方向模糊：自然沿漸變方向，固定長度保持數量，垂直旋轉 90 度；角度偏移旋轉向量。",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angleOffset": {
+     "label": "角度偏移"
+    },
+    "type": {
+     "label": "類型",
+     "options": [
+      "自然",
+      "固定長度",
+      "垂直"
+     ]
+    },
+    "samples": {
+     "label": "取樣"
+    }
+   }
+  },
+  "swarpvortex": {
+   "name": "S_WarpVortex",
+   "description": "圍繞中心扭曲圖層：中心的角向半徑處按平滑度衰減到零，並與原圖混合。",
+   "params": {
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "radius": {
+     "label": "半徑"
+    },
+    "smoothness": {
+     "label": "平滑度"
+    },
+    "mixAmount": {
+     "label": "混合"
     }
    }
   }

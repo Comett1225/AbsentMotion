@@ -18,7 +18,8 @@
   "aecolor": "Farbkorrektur",
   "aeshake": "Verwackeln",
   "aeblur": "Weichzeichnen & Leuchten",
-  "aestylize": "Stilisieren"
+  "aestylize": "Stilisieren",
+  "aedistort": "Verzerren & Verformen"
  },
  "effects": {
   "advancedchromakey": {
@@ -10555,6 +10556,50 @@
     },
     "samples": {
      "label": "Abtastungen"
+    }
+   }
+  },
+  "ccvectorblur": {
+   "name": "CC Vector Blur",
+   "description": "Gerichtete Unschärfe entlang des Gradienten der Ebene darunter (Vektorkarte): Natürlich folgt dem Gradienten, Konstante Länge hält Menge lang, Senkrecht dreht um 90 Grad; Winkelversatz dreht die Vektoren.",
+   "params": {
+    "amount": {
+     "label": "Menge"
+    },
+    "angleOffset": {
+     "label": "Winkelversatz"
+    },
+    "type": {
+     "label": "Typ",
+     "options": [
+      "Natürlich",
+      "Konstante Länge",
+      "Senkrecht"
+     ]
+    },
+    "samples": {
+     "label": "Abtastungen"
+    }
+   }
+  },
+  "swarpvortex": {
+   "name": "S_WarpVortex",
+   "description": "Verdreht die Ebene um die Mitte: Winkel in der Mitte, fällt bis zum Radius mit Weichheit auf null ab und mischt mit dem Original.",
+   "params": {
+    "angle": {
+     "label": "Winkel"
+    },
+    "center": {
+     "label": "Mitte"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "smoothness": {
+     "label": "Weichheit"
+    },
+    "mixAmount": {
+     "label": "Mischung"
     }
    }
   }

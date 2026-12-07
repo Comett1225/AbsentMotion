@@ -250,5 +250,7 @@
  "ccradialfastblur",
  "stiltshift",
  "cccrossblur",
- "srackdefocus"
+ "srackdefocus",
+ "ccvectorblur",
+ "swarpvortex"
 ]

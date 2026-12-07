@@ -18,7 +18,8 @@
   "aecolor": "Chỉnh màu",
   "aeshake": "Rung lắc",
   "aeblur": "Mờ và phát sáng",
-  "aestylize": "Cách điệu"
+  "aestylize": "Cách điệu",
+  "aedistort": "Biến dạng và uốn"
  },
  "effects": {
   "advancedchromakey": {
@@ -10555,6 +10556,50 @@
     },
     "samples": {
      "label": "Mẫu"
+    }
+   }
+  },
+  "ccvectorblur": {
+   "name": "CC Vector Blur",
+   "description": "Nhòe có hướng theo gradient của lớp bên dưới (bản đồ vector): Tự nhiên theo gradient, Độ dài cố định giữ Lượng, Vuông góc xoay 90 độ; Lệch góc xoay các vector.",
+   "params": {
+    "amount": {
+     "label": "Lượng"
+    },
+    "angleOffset": {
+     "label": "Lệch góc"
+    },
+    "type": {
+     "label": "Loại",
+     "options": [
+      "Tự nhiên",
+      "Độ dài cố định",
+      "Vuông góc"
+     ]
+    },
+    "samples": {
+     "label": "Mẫu"
+    }
+   }
+  },
+  "swarpvortex": {
+   "name": "S_WarpVortex",
+   "description": "Xoắn lớp quanh tâm: Góc ở giữa giảm dần về 0 tại Bán kính theo Độ mượt và trộn với bản gốc.",
+   "params": {
+    "angle": {
+     "label": "Góc"
+    },
+    "center": {
+     "label": "Tâm"
+    },
+    "radius": {
+     "label": "Bán kính"
+    },
+    "smoothness": {
+     "label": "Độ mượt"
+    },
+    "mixAmount": {
+     "label": "Trộn"
     }
    }
   }

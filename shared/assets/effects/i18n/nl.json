@@ -18,7 +18,8 @@
   "aecolor": "Kleurcorrectie",
   "aeshake": "Schudden",
   "aeblur": "Vervagen en gloed",
-  "aestylize": "Stileren"
+  "aestylize": "Stileren",
+  "aedistort": "Vervormen en deformeren"
  },
  "effects": {
   "advancedchromakey": {
@@ -10555,6 +10556,50 @@
     },
     "samples": {
      "label": "Monsters"
+    }
+   }
+  },
+  "ccvectorblur": {
+   "name": "CC Vector Blur",
+   "description": "Gerichte vervaging langs de gradiënt van de laag eronder (vectormap): Natuurlijk volgt de gradiënt, Constante lengte houdt Hoeveelheid lang, Loodrecht draait 90 graden; Hoekverschuiving draait de vectoren.",
+   "params": {
+    "amount": {
+     "label": "Hoeveelheid"
+    },
+    "angleOffset": {
+     "label": "Hoekverschuiving"
+    },
+    "type": {
+     "label": "Type",
+     "options": [
+      "Natuurlijk",
+      "Constante lengte",
+      "Loodrecht"
+     ]
+    },
+    "samples": {
+     "label": "Monsters"
+    }
+   }
+  },
+  "swarpvortex": {
+   "name": "S_WarpVortex",
+   "description": "Draait de laag rond het midden: Hoek in het midden, neemt af tot nul bij de Straal met Zachtheid en mengt met het origineel.",
+   "params": {
+    "angle": {
+     "label": "Hoek"
+    },
+    "center": {
+     "label": "Midden"
+    },
+    "radius": {
+     "label": "Straal"
+    },
+    "smoothness": {
+     "label": "Zachtheid"
+    },
+    "mixAmount": {
+     "label": "Mengen"
     }
    }
   }

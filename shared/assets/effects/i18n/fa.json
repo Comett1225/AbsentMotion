@@ -18,7 +18,8 @@
   "aecolor": "اصلاح رنگ",
   "aeshake": "لرزش‌ها",
   "aeblur": "تاری و درخشش",
-  "aestylize": "سبک‌دهی"
+  "aestylize": "سبک‌دهی",
+  "aedistort": "اعوجاج و تغییر شکل"
  },
  "effects": {
   "advancedchromakey": {
@@ -10555,6 +10556,50 @@
     },
     "samples": {
      "label": "نمونه‌ها"
+    }
+   }
+  },
+  "ccvectorblur": {
+   "name": "CC Vector Blur",
+   "description": "تاری جهت‌دار در امتداد گرادیان لایه پایین (نقشه برداری): طبیعی از گرادیان پیروی می‌کند، طول ثابت مقدار را نگه می‌دارد، عمود ۹۰ درجه می‌چرخد؛ جابجایی زاویه بردارها را می‌چرخاند.",
+   "params": {
+    "amount": {
+     "label": "مقدار"
+    },
+    "angleOffset": {
+     "label": "جابجایی زاویه"
+    },
+    "type": {
+     "label": "نوع",
+     "options": [
+      "طبیعی",
+      "طول ثابت",
+      "عمود"
+     ]
+    },
+    "samples": {
+     "label": "نمونه‌ها"
+    }
+   }
+  },
+  "swarpvortex": {
+   "name": "S_WarpVortex",
+   "description": "لایه را حول مرکز می‌پیچاند: زاویه در مرکز، با نرمی تا شعاع به صفر می‌رسد و با اصلی ترکیب می‌شود.",
+   "params": {
+    "angle": {
+     "label": "زاویه"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "smoothness": {
+     "label": "نرمی"
+    },
+    "mixAmount": {
+     "label": "ترکیب"
     }
    }
   }

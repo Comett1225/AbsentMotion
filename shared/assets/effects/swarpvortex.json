@@ -1,0 +1,58 @@
+{
+ "id": "swarpvortex",
+ "name": "S_WarpVortex",
+ "category": "ae",
+ "group": "aedistort",
+ "since": "5.5.5",
+ "description": "Twists the layer around Center: Angle at the middle, fading to zero at Radius with Smoothness falloff and Mix back to the original.",
+ "params": [
+  {
+   "id": "angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 180,
+   "min": -720,
+   "max": 720,
+   "step": 0.5
+  },
+  {
+   "id": "center",
+   "label": "Center",
+   "type": "point",
+   "default": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": "radius",
+   "label": "Radius",
+   "type": "float",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "smoothness",
+   "label": "Smoothness",
+   "type": "float",
+   "default": 2,
+   "min": 0.1,
+   "max": 4,
+   "step": 0.01
+  },
+  {
+   "id": "mixAmount",
+   "label": "Mix",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float angle;\nuniform float2 center;\nuniform float radius;\nuniform float smoothness;\nuniform float mixAmount;\nhalf4 main(float2 coord) {\n    float2 c = center * size;\n    float2 d = coord - c;\n    float r = length(d);\n    float limit = max(radius * min(size.x, size.y), 1.0);\n    float fall = max(1.0 - r / limit, 0.0);\n    float turn = radians(angle) * pow(fall, max(smoothness, 0.05));\n    float cs = cos(turn);\n    float sn = sin(turn);\n    float2 q = float2(cs * d.x - sn * d.y, sn * d.x + cs * d.y) + c;\n    float2 lo = screen.xy + 0.5;\n    float2 hi = screen.xy + screen.zw - 0.5;\n    return mix(image.eval(coord), image.eval(clamp(q, lo, hi)), half(clamp(mixAmount, 0.0, 1.0)));\n}\n"
+}

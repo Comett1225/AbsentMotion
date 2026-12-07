@@ -18,7 +18,8 @@
   "aecolor": "Koreksi warna",
   "aeshake": "Guncangan",
   "aeblur": "Buram dan cahaya",
-  "aestylize": "Stilisasi"
+  "aestylize": "Stilisasi",
+  "aedistort": "Distorsi dan warp"
  },
  "effects": {
   "advancedchromakey": {
@@ -10555,6 +10556,50 @@
     },
     "samples": {
      "label": "Sampel"
+    }
+   }
+  },
+  "ccvectorblur": {
+   "name": "CC Vector Blur",
+   "description": "Blur terarah di sepanjang gradien lapisan bawah (peta vektor): Natural mengikuti gradien, Panjang tetap mempertahankan Jumlah, Tegak lurus memutar 90 derajat; Offset sudut memutar vektor.",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angleOffset": {
+     "label": "Offset sudut"
+    },
+    "type": {
+     "label": "Jenis",
+     "options": [
+      "Alami",
+      "Panjang tetap",
+      "Tegak lurus"
+     ]
+    },
+    "samples": {
+     "label": "Sampel"
+    }
+   }
+  },
+  "swarpvortex": {
+   "name": "S_WarpVortex",
+   "description": "Memutar lapisan di sekitar pusat: Sudut di tengah, memudar ke nol di Radius dengan Kelembutan dan bercampur dengan aslinya.",
+   "params": {
+    "angle": {
+     "label": "Sudut"
+    },
+    "center": {
+     "label": "Pusat"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "smoothness": {
+     "label": "Kelembutan"
+    },
+    "mixAmount": {
+     "label": "Campuran"
     }
    }
   }

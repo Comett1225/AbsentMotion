@@ -18,7 +18,8 @@
   "aecolor": "Étalonnage",
   "aeshake": "Secousses",
   "aeblur": "Flou et éclat",
-  "aestylize": "Styliser"
+  "aestylize": "Styliser",
+  "aedistort": "Distorsion et déformation"
  },
  "effects": {
   "advancedchromakey": {
@@ -10555,6 +10556,50 @@
     },
     "samples": {
      "label": "Échantillons"
+    }
+   }
+  },
+  "ccvectorblur": {
+   "name": "CC Vector Blur",
+   "description": "Flou directionnel le long du gradient du calque inférieur (carte de vecteurs) : Naturel suit le gradient, Longueur constante garde Quantité, Perpendiculaire tourne de 90 degrés ; Décalage d'angle fait tourner les vecteurs.",
+   "params": {
+    "amount": {
+     "label": "Quantité"
+    },
+    "angleOffset": {
+     "label": "Décalage d'angle"
+    },
+    "type": {
+     "label": "Type",
+     "options": [
+      "Naturel",
+      "Longueur constante",
+      "Perpendiculaire"
+     ]
+    },
+    "samples": {
+     "label": "Échantillons"
+    }
+   }
+  },
+  "swarpvortex": {
+   "name": "S_WarpVortex",
+   "description": "Tord le calque autour du centre : Angle au milieu, s'estompe jusqu'à zéro au Rayon avec Douceur et se mélange à l'original.",
+   "params": {
+    "angle": {
+     "label": "Angle"
+    },
+    "center": {
+     "label": "Centre"
+    },
+    "radius": {
+     "label": "Rayon"
+    },
+    "smoothness": {
+     "label": "Douceur"
+    },
+    "mixAmount": {
+     "label": "Mélange"
     }
    }
   }

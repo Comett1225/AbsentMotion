@@ -18,7 +18,8 @@
   "aecolor": "Corrección de color",
   "aeshake": "Sacudidas",
   "aeblur": "Desenfoque y brillo",
-  "aestylize": "Estilizar"
+  "aestylize": "Estilizar",
+  "aedistort": "Distorsión y deformación"
  },
  "effects": {
   "advancedchromakey": {
@@ -10555,6 +10556,50 @@
     },
     "samples": {
      "label": "Muestras"
+    }
+   }
+  },
+  "ccvectorblur": {
+   "name": "CC Vector Blur",
+   "description": "Desenfoque direccional a lo largo del gradiente de la capa inferior (mapa de vectores): Natural sigue el gradiente, Longitud constante mantiene Cantidad, Perpendicular gira 90 grados; Desfase de ángulo rota los vectores.",
+   "params": {
+    "amount": {
+     "label": "Cantidad"
+    },
+    "angleOffset": {
+     "label": "Desfase de ángulo"
+    },
+    "type": {
+     "label": "Tipo",
+     "options": [
+      "Natural",
+      "Longitud constante",
+      "Perpendicular"
+     ]
+    },
+    "samples": {
+     "label": "Muestras"
+    }
+   }
+  },
+  "swarpvortex": {
+   "name": "S_WarpVortex",
+   "description": "Gira la capa alrededor del centro: Ángulo en el medio, se desvanece hasta cero en el Radio con Suavidad y se mezcla con el original.",
+   "params": {
+    "angle": {
+     "label": "Ángulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "smoothness": {
+     "label": "Suavidad"
+    },
+    "mixAmount": {
+     "label": "Mezcla"
     }
    }
   }

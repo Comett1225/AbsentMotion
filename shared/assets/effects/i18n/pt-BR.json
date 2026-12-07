@@ -18,7 +18,8 @@
   "aecolor": "Correção de cor",
   "aeshake": "Tremores",
   "aeblur": "Desfoque e brilho",
-  "aestylize": "Estilizar"
+  "aestylize": "Estilizar",
+  "aedistort": "Distorção e deformação"
  },
  "effects": {
   "advancedchromakey": {
@@ -10555,6 +10556,50 @@
     },
     "samples": {
      "label": "Amostras"
+    }
+   }
+  },
+  "ccvectorblur": {
+   "name": "CC Vector Blur",
+   "description": "Desfoque direcional ao longo do gradiente da camada abaixo (mapa de vetores): Natural segue o gradiente, Comprimento constante mantém Quantidade, Perpendicular gira 90 graus; Deslocamento do ângulo gira os vetores.",
+   "params": {
+    "amount": {
+     "label": "Quantidade"
+    },
+    "angleOffset": {
+     "label": "Deslocamento do ângulo"
+    },
+    "type": {
+     "label": "Tipo",
+     "options": [
+      "Natural",
+      "Comprimento constante",
+      "Perpendicular"
+     ]
+    },
+    "samples": {
+     "label": "Amostras"
+    }
+   }
+  },
+  "swarpvortex": {
+   "name": "S_WarpVortex",
+   "description": "Torce a camada ao redor do centro: Ângulo no meio, diminui até zero no Raio com Suavidade e mistura com o original.",
+   "params": {
+    "angle": {
+     "label": "Ângulo"
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "radius": {
+     "label": "Raio"
+    },
+    "smoothness": {
+     "label": "Suavidade"
+    },
+    "mixAmount": {
+     "label": "Mistura"
     }
    }
   }

@@ -18,7 +18,8 @@
   "aecolor": "رنگ درستی",
   "aeshake": "جھٹکے",
   "aeblur": "دھندلاہٹ اور چمک",
-  "aestylize": "انداز سازی"
+  "aestylize": "انداز سازی",
+  "aedistort": "تحریف اور بگاڑ"
  },
  "effects": {
   "advancedchromakey": {
@@ -10555,6 +10556,50 @@
     },
     "samples": {
      "label": "نمونے"
+    }
+   }
+  },
+  "ccvectorblur": {
+   "name": "CC Vector Blur",
+   "description": "نیچے کی تہہ کے گریڈینٹ (ویکٹر میپ) کے ساتھ سمتی بلر: قدرتی گریڈینٹ کی پیروی کرتا ہے، مستقل لمبائی مقدار رکھتی ہے، عمودی 90 ڈگری گھماتا ہے؛ زاویہ آفسیٹ ویکٹر گھماتا ہے۔",
+   "params": {
+    "amount": {
+     "label": "مقدار"
+    },
+    "angleOffset": {
+     "label": "زاویہ آفسیٹ"
+    },
+    "type": {
+     "label": "قسم",
+     "options": [
+      "قدرتی",
+      "مستقل لمبائی",
+      "عمودی"
+     ]
+    },
+    "samples": {
+     "label": "نمونے"
+    }
+   }
+  },
+  "swarpvortex": {
+   "name": "S_WarpVortex",
+   "description": "تہہ کو مرکز کے گرد مروڑتا ہے: درمیان میں زاویہ، رداس پر نرمی کے ساتھ صفر تک کم ہوتا ہے اور اصل کے ساتھ ملتا ہے۔",
+   "params": {
+    "angle": {
+     "label": "زاویہ"
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "radius": {
+     "label": "رداس"
+    },
+    "smoothness": {
+     "label": "نرمی"
+    },
+    "mixAmount": {
+     "label": "امتزاج"
     }
    }
   }

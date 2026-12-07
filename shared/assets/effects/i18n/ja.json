@@ -18,7 +18,8 @@
   "aecolor": "カラー補正",
   "aeshake": "シェイク",
   "aeblur": "ぼかしとグロー",
-  "aestylize": "スタイル化"
+  "aestylize": "スタイル化",
+  "aedistort": "歪みとワープ"
  },
  "effects": {
   "advancedchromakey": {
@@ -10555,6 +10556,50 @@
     },
     "samples": {
      "label": "サンプル"
+    }
+   }
+  },
+  "ccvectorblur": {
+   "name": "CC Vector Blur",
+   "description": "下のレイヤーのグラデーション（ベクターマップ）に沿った方向性ぼかし：自然はグラデーションに従い、一定の長さは量を保ち、垂直は90度回転します。角度オフセットはベクトルを回転します。",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angleOffset": {
+     "label": "角度オフセット"
+    },
+    "type": {
+     "label": "タイプ",
+     "options": [
+      "自然",
+      "一定の長さ",
+      "垂直"
+     ]
+    },
+    "samples": {
+     "label": "サンプル"
+    }
+   }
+  },
+  "swarpvortex": {
+   "name": "S_WarpVortex",
+   "description": "中心の周りでレイヤーをねじります：中央の角度が半径に向かって滑らかさでゼロになり、元の映像と混合します。",
+   "params": {
+    "angle": {
+     "label": "角度"
+    },
+    "center": {
+     "label": "中心"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "smoothness": {
+     "label": "滑らかさ"
+    },
+    "mixAmount": {
+     "label": "混合"
     }
    }
   }

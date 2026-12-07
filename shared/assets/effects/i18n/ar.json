@@ -18,7 +18,8 @@
   "aecolor": "تصحيح الألوان",
   "aeshake": "اهتزازات",
   "aeblur": "ضبابية وتوهج",
-  "aestylize": "تنميق"
+  "aestylize": "تنميق",
+  "aedistort": "تشويه وتحريف"
  },
  "effects": {
   "advancedchromakey": {
@@ -10555,6 +10556,50 @@
     },
     "samples": {
      "label": "العينات"
+    }
+   }
+  },
+  "ccvectorblur": {
+   "name": "CC Vector Blur",
+   "description": "ضبابية اتجاهية على طول تدرج الطبقة السفلية (خريطة المتجهات): طبيعي يتبع التدرج، طول ثابت يحافظ على المقدار، عمودي يدور 90 درجة؛ إزاحة الزاوية تدير المتجهات.",
+   "params": {
+    "amount": {
+     "label": "المقدار"
+    },
+    "angleOffset": {
+     "label": "إزاحة الزاوية"
+    },
+    "type": {
+     "label": "النوع",
+     "options": [
+      "طبيعي",
+      "طول ثابت",
+      "عمودي"
+     ]
+    },
+    "samples": {
+     "label": "العينات"
+    }
+   }
+  },
+  "swarpvortex": {
+   "name": "S_WarpVortex",
+   "description": "يلوي الطبقة حول المركز: الزاوية في الوسط، تتلاشى إلى الصفر عند نصف القطر مع النعومة وتمزج مع الأصل.",
+   "params": {
+    "angle": {
+     "label": "الزاوية"
+    },
+    "center": {
+     "label": "المركز"
+    },
+    "radius": {
+     "label": "نصف القطر"
+    },
+    "smoothness": {
+     "label": "النعومة"
+    },
+    "mixAmount": {
+     "label": "المزج"
     }
    }
   }

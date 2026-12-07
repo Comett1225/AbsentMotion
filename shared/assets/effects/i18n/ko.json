@@ -18,7 +18,8 @@
   "aecolor": "색상 보정",
   "aeshake": "흔들림",
   "aeblur": "흐림과 빛",
-  "aestylize": "스타일화"
+  "aestylize": "스타일화",
+  "aedistort": "왜곡과 워프"
  },
  "effects": {
   "advancedchromakey": {
@@ -10555,6 +10556,50 @@
     },
     "samples": {
      "label": "샘플"
+    }
+   }
+  },
+  "ccvectorblur": {
+   "name": "CC Vector Blur",
+   "description": "아래 레이어의 그레이디언트(벡터 맵)를 따르는 방향성 흐림: 자연은 그레이디언트를 따르고, 일정한 길이는 양을 유지하며, 수직은 90도 회전합니다. 각도 오프셋은 벡터를 회전합니다.",
+   "params": {
+    "amount": {
+     "label": "양"
+    },
+    "angleOffset": {
+     "label": "각도 오프셋"
+    },
+    "type": {
+     "label": "유형",
+     "options": [
+      "자연",
+      "일정한 길이",
+      "수직"
+     ]
+    },
+    "samples": {
+     "label": "샘플"
+    }
+   }
+  },
+  "swarpvortex": {
+   "name": "S_WarpVortex",
+   "description": "중심 주변에서 레이어를 비틉니다. 중앙의 각도가 반지름에서 부드러움에 따라 0으로 줄고 원본과 섞입니다.",
+   "params": {
+    "angle": {
+     "label": "각도"
+    },
+    "center": {
+     "label": "중심"
+    },
+    "radius": {
+     "label": "반지름"
+    },
+    "smoothness": {
+     "label": "부드러움"
+    },
+    "mixAmount": {
+     "label": "혼합"
     }
    }
   }
