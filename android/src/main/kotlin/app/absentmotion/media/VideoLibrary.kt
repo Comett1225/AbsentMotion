@@ -108,7 +108,6 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
 
     private fun visible(request: Request) = shown?.takeIf { it.first === request }?.second ?: request.scene.videoSamples(request.timeMs, request.playing, request.warm).also { shown = request to it }
 
-    /** Codec teardown can block for milliseconds; never do it while the library mutex is held. */
     private fun closeLater(session: Session) {
         scope.launch { runCatching { session.close() } }
     }

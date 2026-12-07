@@ -30,7 +30,6 @@ abstract class MediaSink : Closeable {
     abstract fun finish(): Boolean
     abstract fun problem(): String
 
-    /** True when [direct] can hand a whole frame to the encoder without a JNI byte array copy. */
     open val acceptsDirect: Boolean get() = false
 
     open fun direct(buffer: java.nio.ByteBuffer, count: Int = 1): Boolean = false

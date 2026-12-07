@@ -148,10 +148,6 @@ internal object DeskEncoders {
 
     private val probes = java.util.concurrent.ConcurrentHashMap<String, Probe>()
 
-    /**
-     * Probe with a small frame: opening a full-size 4K encoder and feeding it black frames is
-     * only a capability check, so its allocation and setup should not scale with the export.
-     */
     internal fun probeSize(width: Int, height: Int): Pair<Int, Int> {
         val w = (minOf(width, ProbeSide).coerceAtLeast(MinProbeSide) + 1) and 1.inv()
         val h = (minOf(height, ProbeSide).coerceAtLeast(MinProbeSide) + 1) and 1.inv()

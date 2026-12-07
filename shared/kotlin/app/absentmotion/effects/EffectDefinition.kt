@@ -219,8 +219,6 @@ data class EffectDefinition(
             val name = json.optString("name", key)
             val group = json.optString("group").takeIf { it.isNotBlank() }
             require(category != "ae" || (group != null && group in EffectCatalog.AeGroups)) { "$key: unknown group $group" }
-            // The CC name and Sapphire key prefixes are authoritative when a generated
-            // effect file still carries the default vendor.
             val declaredVendor = json.optString("vendor").takeIf { it.isNotBlank() }
             val vendor = when {
                 category == "ae" && key.startsWith(SapphirePrefix) -> SapphireVendor

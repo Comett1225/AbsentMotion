@@ -362,7 +362,6 @@ private const val CommunityThumbSide = 640f
 
 private class CodedGif(val coder: GifFrameCoder, val frame: GifFrame)
 
-/** Coalesces progress updates so a frame loop cannot drive Compose state at video frame rate. */
 private class ProgressThrottle(private val emit: (Float) -> Unit) {
     private var last = -1f
 

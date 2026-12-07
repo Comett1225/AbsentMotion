@@ -302,7 +302,6 @@ private class TimelineStyles(font: androidx.compose.ui.text.font.FontFamily?) {
     val hiddenHeader = TextStyle(color = Am.OnDarkDim, fontSize = 13.sp, fontFamily = font)
 }
 
-/** Paths reused by every timeline draw so per-frame rendering allocates none. */
 private class TimelinePaths {
     val outline = Path()
     val keyFill = Path()
@@ -326,7 +325,6 @@ private fun Path.addDiamond(x: Float, centre: Float, hx: Float, hy: Float) {
     close()
 }
 
-/** First index whose key x is at or after [x]; the key list is sorted by frame. */
 private fun firstKeyAtOrAfter(frames: List<Int>, scene: Scene, time: TimeScale, x: Float): Int {
     var lo = 0
     var hi = frames.size
@@ -337,7 +335,6 @@ private fun firstKeyAtOrAfter(frames: List<Int>, scene: Scene, time: TimeScale, 
     return lo
 }
 
-/** First index whose key x is past [x]. */
 private fun firstKeyAfter(frames: List<Int>, scene: Scene, time: TimeScale, x: Float): Int {
     var lo = 0
     var hi = frames.size

@@ -3,7 +3,6 @@ package app.absentmotion.export
 import java.io.ByteArrayOutputStream
 import java.nio.ByteBuffer
 
-/** Whether an AVC packet carries its own SPS or PPS, without copying the packet out of the codec buffer. */
 internal fun hasAvcParameterSets(data: ByteBuffer, offset: Int, size: Int): Boolean {
     val end = minOf(offset + size, data.capacity())
     if (end <= offset) return false

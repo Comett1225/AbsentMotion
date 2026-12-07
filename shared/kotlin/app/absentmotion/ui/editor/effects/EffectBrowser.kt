@@ -559,7 +559,6 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
         } else {
             Column(Modifier.fillMaxSize().verticalScroll(homeScroll)) {
                 RecommendedEffects(catalog, recommended, favourites, ::pick) { detail = it }
-                // The pager dots get their own strip so they never sit on the second row's tile labels.
                 Box(Modifier.fillMaxWidth().height(if (twoPane) 210.dp else 232.dp).then(if (twoPane) Modifier else Modifier.pageSwipe(favPage, rtl) { favPage = it })) {
                     Crossfade(favPage && !twoPane, Modifier.matchParentSize(), animationSpec = tween(Motion.FastMs), label = "pages") { fav ->
                     Box(Modifier.fillMaxSize()) {

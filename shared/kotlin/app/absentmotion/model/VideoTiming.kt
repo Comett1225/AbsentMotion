@@ -142,7 +142,6 @@ fun Layer.steppedMs(timeMs: Double): Double {
         0 -> startTime + span * freeze
         1 -> endTime - (stepped - startTime)
         else -> {
-            // One forward and one backward leg fit in the clip, so Ping-Pong actually bounces before the layer ends.
             val cycle = ((((stepped - startTime) / span * 2.0) % 2.0) + 2.0) % 2.0
             startTime + span * if (cycle <= 1.0) cycle else 2.0 - cycle
         }

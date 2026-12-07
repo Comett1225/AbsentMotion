@@ -32,7 +32,6 @@ class GifWriter(private val out: OutputStream, private val width: Int, private v
     private fun short(v: Int) { out.write(v and 255); out.write(v shr 8 and 255) }
 }
 
-/** A compressed frame that keeps the coder's reusable buffer alive until [GifWriter.write]. */
 class GifFrame internal constructor(val bytes: ByteArray, val size: Int)
 
 private class FrameBuffer(size: Int) : ByteArrayOutputStream(size) {
@@ -60,7 +59,6 @@ class GifFrameCoder(private val width: Int, private val height: Int) {
         return frame.toByteArray()
     }
 
-    /** Encodes into the coder's reusable buffer. The caller must not reuse the coder until the frame is written. */
     fun retain(rgba: ByteArray, delay: Int): GifFrame {
         frame.reset()
         encode(rgba, delay, frame)
@@ -166,7 +164,6 @@ class GifFrameCoder(private val width: Int, private val height: Int) {
         private var free = 258
         private var clearing = false
 
-        // One counter per coder, so a stamp from an earlier frame never validates a stale dictionary entry.
         private fun nextStamp(): Int {
             if (++generation[0] == Int.MAX_VALUE) {
                 stamps.fill(0)
