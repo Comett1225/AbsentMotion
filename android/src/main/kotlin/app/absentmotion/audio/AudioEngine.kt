@@ -70,6 +70,11 @@ class AudioEngine(context: Context) {
     }
 
     @Volatile private var lastScene: Scene? = null
+    private val rebuild = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "am-audio-scene").apply { isDaemon = true } }
+    private val rebuildLock = Any()
+    private var pendingScene: Scene? = null
+    private var builtScene: Scene? = null
+    private var sceneGeneration = 0L
     private val blipsReady: () -> Unit = { main.post { lastScene?.let(::setScene) } }
 
     init {
@@ -82,15 +87,61 @@ class AudioEngine(context: Context) {
     fun setScene(scene: Scene) {
         if (closed) return
         lastScene = scene
-        val next = AudioClip.of(scene, wait = false)
-        clips = next
+        synchronized(rebuildLock) {
+            pendingScene = scene
+            sceneGeneration++
+        }
+        rebuild.execute { drainScene() }
+    }
+
+    private fun drainScene() {
+        while (!closed) {
+            val (scene, generation) = synchronized(rebuildLock) {
+                val next = pendingScene ?: return
+                pendingScene = null
+                next to sceneGeneration
+            }
+            val prepared = AudioClip.of(scene, wait = false)
+            if (closed) return
+            val publish = synchronized(rebuildLock) {
+                if (generation != sceneGeneration) false
+                else {
+                    clips = prepared
+                    builtScene = scene
+                    true
+                }
+            }
+            if (publish) installSounds(prepared)
+        }
+    }
+
+    private fun installSounds(next: List<AudioClip>) {
         for (clip in next) if (sounds.putIfAbsent(clip.uri, true) == null) {
             if (sounds.size > 256) sounds.clear()
             probe.execute { sounds[clip.uri] = OfflineMix.hasSoundTrack(context, clip.uri) }
         }
     }
 
+    private fun ensureLatestClips() {
+        val scene = synchronized(rebuildLock) {
+            pendingScene ?: lastScene?.takeIf { it !== builtScene }
+        } ?: return
+        val generation = synchronized(rebuildLock) { sceneGeneration }
+        val prepared = AudioClip.of(scene, wait = false)
+        val publish = synchronized(rebuildLock) {
+            if (generation != sceneGeneration) false
+            else {
+                pendingScene = null
+                clips = prepared
+                builtScene = scene
+                true
+            }
+        }
+        if (publish) installSounds(prepared)
+    }
+
     fun play(startMs: Double, speed: Double = 1.0): Boolean {
+        ensureLatestClips()
         val previous = session
         previous?.halt()
         if (closed || !clips.audibleAfter(startMs, sounds::get)) { session = null; return false }
@@ -130,6 +181,8 @@ class AudioEngine(context: Context) {
 
     fun close() {
         closed = true
+        rebuild.shutdownNow()
+        synchronized(rebuildLock) { pendingScene = null }
         TextBlips.listeners -= blipsReady
         lastScene = null
         clips = emptyList()
