@@ -1,15 +1,21 @@
 package app.absentmotion.editor
 
+import app.absentmotion.model.Layer
 import app.absentmotion.model.MotionSlot
 import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
 import app.absentmotion.model.motion
+import app.absentmotion.model.speedable
+import app.absentmotion.model.stillImage
+import app.absentmotion.model.timeStretchedTo
 import app.absentmotion.model.withAnimation
 import app.absentmotion.sceneOf
 import app.absentmotion.shapeNode
 import app.absentmotion.videoNode
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class StretchTimingTest {
@@ -38,6 +44,16 @@ class StretchTimingTest {
         assertEquals(1 / 1.5, longer.speed(3), 1e-3)
         assertEquals(start.layer(3)!!.nested!!.node, longer.layer(3)!!.nested!!.node)
         assertEquals(6999, longer.totalTime)
+    }
+
+    @Test fun aStillPhotoStretchesItsEndAndNeedsNoSpeedAttribute() {
+        val photo = Layer(shapeNode(attrs = mapOf("fillType" to "media", "fillImage" to "file:///photo.png"), id = 5, start = 0, end = 1000))
+        assertTrue(photo.speedable)
+        assertTrue(photo.stillImage)
+        val stretched = photo.timeStretchedTo(5000)
+        assertEquals(0, stretched.startTime)
+        assertEquals(5000, stretched.endTime)
+        assertNull(stretched.node["speed"])
     }
 
     @Test fun shorterHalvesTimesAndSpeedsUp() {

@@ -139,7 +139,9 @@ private fun speedText(speed: Float): String = speed.toBigDecimal().stripTrailing
 
 val Layer.mediaTimed: Boolean get() = mediaFill?.video == true || kind == "audio"
 
-val Layer.speedable: Boolean get() = mediaTimed || kind == "text" || kind == "nullobj" ||
+val Layer.stillImage: Boolean get() = kind == "shape" && nested == null && mediaFill?.video == false
+
+val Layer.speedable: Boolean get() = mediaTimed || stillImage || kind == "text" || kind == "nullobj" ||
     nested?.let { it.retime == "off" && node.child("frame") == null } == true
 
 fun Layer.layerSpeed(): Float =

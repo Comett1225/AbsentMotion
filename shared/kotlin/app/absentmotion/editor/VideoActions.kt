@@ -53,7 +53,7 @@ fun EditorState.stretchEndToPlayhead() {
     if (layer.endTime <= layer.startTime) return
     var end = scene.frameEnd(frame)
     if (if (sampleMs < layer.endTime) end >= layer.endTime else end <= layer.endTime) return
-    if (!layer.remapped && layer.node.child("speedMap")?.isKeyframed != true) {
+    if (!layer.stillImage && !layer.remapped && layer.node.child("speedMap")?.isKeyframed != true) {
         val timing = VideoTiming(layer)
         val span = timing.mediaMs((layer.endTime - layer.startTime).toDouble()) - timing.mediaMs(0.0)
         end = layer.startTime + (end - layer.startTime).coerceIn(ceil(span / FASTEST_SPEED).toInt(), (span / SLOWEST_SPEED).toInt())

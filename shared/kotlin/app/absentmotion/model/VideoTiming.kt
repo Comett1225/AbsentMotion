@@ -344,7 +344,7 @@ fun Layer.retimedVideo(start: Int, end: Int): Layer {
 
 fun Layer.timeStretchedTo(end: Int): Layer {
     if (end <= startTime || end == endTime) return this
-    if (remapped) return copy(node = node.with("endTime", "$end"))
+    if (remapped || stillImage) return copy(node = node.with("endTime", "$end"))
     val k = (end - startTime).toDouble() / (endTime - startTime)
     var n = retimedVideo(startTime, end).node
     if (nested != null) {
