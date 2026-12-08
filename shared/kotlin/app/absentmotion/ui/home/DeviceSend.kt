@@ -496,7 +496,7 @@ internal fun rememberHomeThumb(file: File?, stamp: Long?, limit: Int): ImageBitm
     val bitmap by produceState(key?.let { homeThumbCache.get(it) }, key) {
         if (key == null) return@produceState
         homeThumbCache.get(key)?.let { value = it; return@produceState }
-        val source = file ?: return@produceState
+        val source = file
         val decoded = withContext(Dispatchers.IO) { decodeThumbnail(source, limit) }
         if (decoded != null) homeThumbCache.put(key, decoded)
         value = decoded
