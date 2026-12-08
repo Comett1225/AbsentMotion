@@ -13,6 +13,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import app.absentmotion.R
+import app.absentmotion.effects.AddedEffectStore
+import app.absentmotion.effects.EffectCatalog
 import app.absentmotion.engine.EngineThread
 import app.absentmotion.library.AppSettings
 import app.absentmotion.library.CommunityClient
@@ -41,9 +43,9 @@ internal fun PackUpdateAlert(settings: AppSettings, engine: (() -> EngineThread)
             System.currentTimeMillis() - prefs.getLong("checked_at", 0L) >= 24 * 60 * 60 * 1000L && prefs.all.keys.any { it.startsWith("sha_") }
         }
         if (!due) return@LaunchedEffect
-        val running = engine()
-        running.awaitEffects()
-        update = withContext(Dispatchers.IO) { runCatching { PackUpdates.check(context, running.effects.value) }.getOrNull() }
+        update = withContext(Dispatchers.IO) {
+            runCatching { PackUpdates.check(context, EffectCatalog(AddedEffectStore(context).definitions())) }.getOrNull()
+        }
     }
     val unreachable = stringResource(R.string.added_effect_community_unreachable)
     update?.let { found ->
