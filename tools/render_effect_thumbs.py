@@ -25,19 +25,19 @@ SHOWCASE = json.loads((ROOT / "tools/effect_showcase.json").read_text(encoding="
 SIDE = 512
 UA = {"User-Agent": "AbsentMotion-effect-thumbs/1.0"}
 
-GROUP_PHOTO = {
-    "aecolor": "colour",
-    "aetone": "landscape",
-    "aeblur": "flower",
-    "aeglow": "flower",
-    "aedistort": "portrait",
-    "aetime": "portrait",
-    "aestylize": "landscape",
-    "aenoise": "sunset",
-    "aekey": "flower",
-    "aeshake": "portrait",
+GROUP_PHOTOS = {
+    "aecolor": ["colour", "portrait", "landscape"],
+    "aetone": ["landscape", "portrait", "colour"],
+    "aeblur": ["landscape", "colour", "detail"],
+    "aeglow": ["portrait", "colour", "flower", "sunset"],
+    "aedistort": ["portrait", "colour", "landscape"],
+    "aetime": ["portrait", "landscape", "colour"],
+    "aestylize": ["landscape", "colour", "portrait", "sunset"],
+    "aenoise": ["sunset", "landscape", "portrait", "flower"],
+    "aekey": ["flower", "portrait", "landscape"],
+    "aeshake": ["portrait", "landscape"],
 }
-DEFAULT_PHOTO = "landscape"
+DEFAULT_PHOTOS = ["landscape", "portrait", "colour"]
 
 COLOURS = [
     ("#fff2c46b", "#ff2b1f4a"), ("#ff6be0c8", "#ff1a2d5c"), ("#ffff8a5b", "#ff3d1f66"),
@@ -107,8 +107,9 @@ def template_values(effect: dict, variant: int) -> tuple[dict, bool]:
     values = {p["id"]: p.get("default") for p in effect.get("params", [])}
     names = set(params)
     second = False
-    tone1, tone2 = COLOURS[variant % len(COLOURS)]
-    glow = GLOWS[variant % len(GLOWS)]
+    seed = int(hashlib.md5(effect["id"].encode()).hexdigest()[:8], 16)
+    tone1, tone2 = COLOURS[seed % len(COLOURS)]
+    glow = GLOWS[seed % len(GLOWS)]
 
     def style(value: int) -> None:
         p = params.get("style")
@@ -118,46 +119,72 @@ def template_values(effect: dict, variant: int) -> tuple[dict, bool]:
             values["style"] = max(low, min(high, value))
 
     if {"hue", "saturation", "brightness", "style"} <= names:
-        values.update({"amount": 1, "hue": [120, 165, -120, 90, 45][variant % 5], "saturation": 1.5,
-                       "brightness": 0.06})
+        values.update({"amount": 0.9, "hue": (seed % 360) - 180,
+                       "saturation": 0.7 + (seed // 7 % 100) / 100 * 1.1,
+                       "brightness": ((seed // 13 % 41) - 20) / 100})
         style(variant % 5)
-    elif {"backdrop", "progress", "softness", "style", "color"} <= names:
-        values.update({"progress": 0.45 + (variant % 3) * 0.1, "softness": 0.1, "color": "#ffffffff"})
-        style(variant % 5)
+    elif {"progress", "softness", "style", "color"} <= names:
+        chosen = variant % 5
+        values.update({"progress": 0.5 if chosen == 4 else 0.15 + (seed % 701) / 1000,
+                       "softness": 0.05 + (seed // 11 % 21) / 100, "color": "#ffffffff"})
+        style(chosen)
         second = True
     elif {"scale", "speed", "coverage", "color1", "color2", "style"} <= names:
-        values.update({"scale": 2.5 + (variant % 5) * 1.3, "coverage": 0.4 + (variant % 3) * 0.1,
+        values.update({"scale": 2.0 + (seed % 90) / 10, "coverage": 0.3 + (seed // 7 % 41) / 100,
                        "color1": tone1, "color2": tone2})
         style(variant % 6)
     elif {"color", "threshold", "radius", "intensity", "style", "amount"} <= names:
-        values.update({"radius": 70 + (variant % 3) * 15, "intensity": 2.2 + (variant % 3) * 0.4,
-                       "threshold": 0.55, "amount": 1, "color": glow})
+        values.update({"radius": 40 + seed % 81, "intensity": 1.2 + (seed // 7 % 21) / 10,
+                       "threshold": 0.35 + (seed // 13 % 36) / 100, "amount": 1, "color": glow})
         style(variant % 5)
     elif {"amount", "radius", "angle", "threshold"} <= names:
-        values.update({"radius": 70, "amount": 1.3, "angle": (variant * 35) % 360, "threshold": 0.03})
+        values.update({"radius": 30 + seed % 51, "amount": 0.9 + (seed // 7 % 12) / 10,
+                       "angle": seed % 360, "threshold": 0.02 + (seed // 13 % 18) / 100})
     elif {"amount", "angle", "center", "frequency", "style"} <= names:
-        values.update({"amount": 0.18 + (variant % 4) * 0.04, "frequency": 4 + variant % 5,
-                       "angle": 20 + (variant % 8) * 20, "center": [0.5, 0.5]})
+        values.update({"amount": 0.18 + (seed // 3 % 24) / 100, "frequency": 3 + seed % 8,
+                       "angle": seed % 360, "center": [0.5, 0.5]})
         style(variant % 5)
     elif {"amount", "scale", "speed", "color", "style"} <= names:
-        values.update({"amount": 0.5 + (variant % 3) * 0.1, "scale": 6 + (variant % 4) * 2, "color": glow})
+        values.update({"amount": 0.25 + (seed // 5 % 61) / 100, "scale": 4 + seed // 11 % 13, "color": glow})
         style(variant % 5)
     else:
+        keep = {"style", "method", "pattern", "mode", "source", "shape", "type", "wrap", "seed", "samples",
+                "count", "blades", "sides", "rayCount", "iterations", "passes"}
+        shift = 3
         for pid, p in params.items():
-            if p["type"] == "color" and isinstance(values[pid], str):
-                values[pid] = p.get("default")
+            if pid in keep or p["type"] in ("color", "point", "text", "switch", "bool"):
+                continue
+            low, high = p.get("min"), p.get("max")
+            if low is None or high is None:
+                continue
+            low, high = float(low), float(high)
+            span = high - low
+            if span <= 0:
+                continue
+            if p["type"] == "angle":
+                values[pid] = low + span * (seed >> shift & 255) / 255
+            else:
+                values[pid] = low + span * (0.25 + (seed >> shift & 63) / 100)
+            shift += 5
     return values, second
 
 
-def render(effect: dict, index: int, variant: int, made: dict[str, Image.Image], size: int, split: bool = True) -> np.ndarray:
+def render(effect: dict, index: int, variant: int, made: dict[str, Image.Image], size: int, split: bool = True,
+           photo_shift: int = 0) -> np.ndarray:
     source = effect.get("sksl") or ""
     fx = skia.RuntimeEffect.MakeForShader(source)
     if fx is None:
         raise RuntimeError(f"{effect['id']}: shader does not compile")
     group = effect.get("group", "")
     values, second = template_values(effect, variant)
-    main_name = GROUP_PHOTO.get(group, DEFAULT_PHOTO)
-    backdrop_name = "landscape" if main_name != "landscape" else "colour"
+    seed = int(hashlib.md5(effect["id"].encode()).hexdigest()[:8], 16)
+    pool = GROUP_PHOTOS.get(group, DEFAULT_PHOTOS)
+    main_name = pool[(seed + variant + photo_shift) % len(pool)]
+    backdrop_name = main_name
+    if "uniform shader backdrop" in source:
+        backdrop_name = pool[(seed + variant + photo_shift + 1) % len(pool)]
+        if backdrop_name == main_name:
+            backdrop_name = pool[(seed + variant + photo_shift + 2) % len(pool)]
     main = photo(main_name, made).resize((size, size), Image.LANCZOS)
     backdrop = photo(backdrop_name, made).resize((size, size), Image.LANCZOS)
 
@@ -254,10 +281,12 @@ def rendered_keys(size: int) -> list[str]:
     return sorted(found)
 
 
-def save(effect: dict, index: int, variant: int, made: dict[str, Image.Image], path: Path, size: int, split: bool) -> None:
-    pixels = render(effect, index, variant, made, size, split)
+def save(effect: dict, index: int, variant: int, made: dict[str, Image.Image], path: Path, size: int, split: bool,
+         photo_shift: int = 0) -> str:
+    pixels = render(effect, index, variant, made, size, split, photo_shift)
     image = Image.fromarray(pixels)
     image.save(path, "WEBP", quality=80, method=6)
+    return hashlib.md5(path.read_bytes()).hexdigest()
 
 
 def main() -> None:
@@ -289,6 +318,7 @@ def main() -> None:
         parser.error("pass --only KEY, --all or --list")
 
     made: dict[str, Image.Image] = {}
+    seen: dict[str, str] = {}
     started = time.time()
     rendered = 0
     for index, key in enumerate(keys):
@@ -300,7 +330,13 @@ def main() -> None:
         if not args.force and not thumbnail_placeholder(target):
             continue
         try:
-            save(definition, index, variant_of.get(key, index), made, target, args.size, not args.full)
+            digest = save(definition, index, variant_of.get(key, index), made, target, args.size, not args.full)
+            attempt = 0
+            while digest in seen and attempt < 8:
+                attempt += 1
+                digest = save(definition, index, variant_of.get(key, index), made, target, args.size,
+                              not args.full, photo_shift=attempt)
+            seen[digest] = key
         except Exception as error:
             print(f"fail {key}: {error}")
             continue
