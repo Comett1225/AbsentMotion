@@ -6,6 +6,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -80,6 +81,17 @@ class PreviewCacheTest {
         assertEquals(2.toByte(), store[41]!![0])
         assertNull(store[42])
         assertNull(store[39])
+    }
+
+    @Test fun theRunsListIsReusedUntilAFrameChanges() {
+        val store = FrameStore(0, 1 shl 20)
+        store.put(0, byteArrayOf(1))
+        store.put(2, byteArrayOf(2))
+        val first = store.runs()
+        assertEquals(listOf(0..0, 2..2), first)
+        assertSame(first, store.runs())
+        store.put(1, byteArrayOf(3))
+        assertEquals(listOf(0..2), store.runs())
     }
 
     @Test fun anyEditQualityOrEmojiChangeOutdatesTheCacheAndUndoBringsItBack() {
