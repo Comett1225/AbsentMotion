@@ -22,6 +22,7 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import app.absentmotion.R
@@ -88,9 +89,10 @@ class EngineThread(private val background: Int, context: Context? = null, privat
     @Volatile private var requestedView: PreviewView? = null
     @Volatile private var playing = false
     private val effectCatalog = MutableStateFlow(EffectCatalog(message = AppText.get(R.string.engine_loading_effects)))
-    val effects = effectCatalog.asStateFlow()
+    private val effectsFlow = effectCatalog.asStateFlow()
+    val effects: StateFlow<EffectCatalog> get() { ensureEffects(); return effectsFlow }
 
-    internal suspend fun awaitEffects() { effectJob?.join() }
+    internal suspend fun awaitEffects() { ensureEffects(); effectJob?.join() }
 
     internal suspend fun previewAddedEffects(context: Context, added: List<AddedEffect>, pictured: Set<String> = emptySet()): List<AddedEffectPreview> {
         if (added.isEmpty()) return emptyList()
@@ -135,6 +137,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
         effectLabelsJob?.cancel()
         val local = context.createConfigurationContext(android.content.res.Configuration(context.resources.configuration))
         effectLabelsJob = mediaScope.launch {
+            ensureEffects()
             effectJob?.join()
             val labels = EffectCatalog.read(local)
             withContext(dispatcher) { if (!closed) effectCatalog.value = labels.withRuntimeStatusFrom(effectCatalog.value) }
@@ -142,6 +145,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
     }
 
     suspend fun effectCheck(directory: File) {
+        ensureEffects()
         effectJob?.join()
         val catalog = effectCatalog.value
         val entries = JSONArray()
@@ -225,27 +229,33 @@ class EngineThread(private val background: Int, context: Context? = null, privat
             }
         } }
     }
-    private val effectJob = context?.let { app -> mediaScope.launch {
-        val catalog = EffectCatalog.read(app)
-        val ids = catalog.definitions.map { it.id }
-        val sources = catalog.definitions.map { it.runtimeXml() }
-        val status = HashMap<String, String>()
-        var made = -1
-        var at = 0
-        while (at < sources.size && !closed) withContext(dispatcher) {
-            if (closed) return@withContext
-            val result = runCatching {
-                val native = engine()
-                if (made != generation) { made = generation; at = 0 }
-                if (mediaJob?.isActive == true) pauseWatch() else gpuCheck?.keep(native.openGl)
-                native.loadEffect(sources[at])
-            }.getOrElse { e -> "shader error: ${e.message}" }
-            status[ids[at]] = result
-            at++
+    @Volatile private var effectJob: Job? = null
+
+    @Synchronized private fun ensureEffects() {
+        if (closed || effectJob != null) return
+        val app = appContext ?: return
+        effectJob = mediaScope.launch {
+            val catalog = EffectCatalog.read(app)
+            val ids = catalog.definitions.map { it.id }
+            val sources = catalog.definitions.map { it.runtimeXml() }
+            val status = HashMap<String, String>()
+            var made = -1
+            var at = 0
+            while (at < sources.size && !closed) withContext(dispatcher) {
+                if (closed) return@withContext
+                val result = runCatching {
+                    val native = engine()
+                    if (made != generation) { made = generation; at = 0 }
+                    if (mediaJob?.isActive == true) pauseWatch() else gpuCheck?.keep(native.openGl)
+                    native.loadEffect(sources[at])
+                }.getOrElse { e -> "shader error: ${e.message}" }
+                status[ids[at]] = result
+                at++
+            }
+            effectCatalog.value = if (closed) catalog else catalog.withStatuses(status)
+            withContext(dispatcher) { surviveLater(); renderNow() }
         }
-        effectCatalog.value = if (closed) catalog else catalog.withStatuses(status)
-        withContext(dispatcher) { surviveLater(); renderNow() }
-    } }
+    }
 
     private fun engine(): NativeEngine {
         check(!closed) { "engine closed" }
@@ -272,7 +282,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
                 next.setScene(prepared, gpuCache)
                 installed = prepared
             }
-            effects.value.loadInto(next::loadEffect)
+            effectCatalog.value.loadInto(next::loadEffect)
         }
     }
 
@@ -445,6 +455,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
     }
 
     fun setScene(next: Scene) {
+        ensureEffects()
         pendingScene.set(next)
         val budget = app.absentmotion.media.ModelDetail.budget.value
         val fresh = next.node !== walkNode || budget != walkBudget
@@ -706,6 +717,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
 
     suspend fun capturePreviewFrame(document: Scene, timeMs: Int, width: Int, height: Int, accurateBlur: Boolean,
                                     accept: () -> Boolean): ByteArray? {
+        ensureEffects()
         if (closed || playing || mediaJob?.isActive == true || fontJob?.isActive == true || effectJob?.isActive == true || !accept() || !captureLock.tryLock()) return null
         try {
             return withContext(dispatcher) {
@@ -801,6 +813,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
     suspend fun stillPng(document: Scene, timeMs: Int, width: Int, height: Int, file: File): Boolean = captureLock.withLock {
         awaitMedia()
         fontJob?.join()
+        ensureEffects()
         effectJob?.join()
         fonts?.let { library -> document.fontNames().forEach { library.resolve(it) } }
         var shown: Scene? = null
@@ -877,6 +890,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
                                   block: suspend ExportSession.() -> T): T = captureLock.withLock {
         awaitMedia()
         fontJob?.join()
+        ensureEffects()
         effectJob?.join()
         fonts?.let { library -> document.fontNames().forEach { library.resolve(it) } }
         var shown: Scene? = null
