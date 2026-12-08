@@ -38,7 +38,7 @@
    "id": "frequency",
    "label": "Frequency",
    "type": "float",
-   "default": 7,
+   "default": 16,
    "min": 0.01,
    "max": 40,
    "step": 0.1

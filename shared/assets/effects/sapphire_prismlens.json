@@ -20,7 +20,7 @@
    "id": "angle",
    "label": "Angle",
    "type": "angle",
-   "default": -90,
+   "default": 0,
    "min": -360,
    "max": 360,
    "step": 0.5
