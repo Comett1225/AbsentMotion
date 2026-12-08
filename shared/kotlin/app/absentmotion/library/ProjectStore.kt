@@ -345,9 +345,16 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
             durableAt.remove(id)
         }
         clearIdCache()
+        val damaged = ArrayList<String>()
+        var unreadable = false
         val others by lazy {
             (dir.listFiles { f -> f.extension == "xml" }.orEmpty().toList() + File(root, "templates").listFiles { f -> f.isDirectory }.orEmpty().map { File(it, "scene.xml") })
-                .flatMapTo(HashSet()) { f -> runCatching { Scene.parse(f.readText()).node.keptUris().map(::fileForm) }.getOrDefault(emptyList()) }
+                .flatMapTo(HashSet()) { f ->
+                    if (unreadable) return@flatMapTo emptyList()
+                    val text = try { f.readText() } catch (e: Exception) { unreadable = true; return@flatMapTo emptyList() } catch (e: OutOfMemoryError) { unreadable = true; return@flatMapTo emptyList() }
+                    val uris = runCatching { Scene.parse(text).node.keptUris() }.getOrNull()
+                    if (uris == null) { damaged += text; emptyList() } else uris.map(::fileForm)
+                }
         }
         runCatching { dropProxies(ownUris) { fileForm(it) in others } }
         val targets = owners.filter { it in ids || !sceneFile(it).exists() }
@@ -356,22 +363,13 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
             writeMediaIndex()
             return
         }
-        val projectFiles = dir.listFiles { f -> f.extension == "xml" }.orEmpty().toList()
-        val templateFiles = File(root, "templates").listFiles { f -> f.isDirectory }.orEmpty().map { File(it, "scene.xml") }.filter { it.exists() }
         val folders = owners.map { folderUri(mediaDir(it)) }.flatMap { listOf(it, otherFileForm(it)) }
         val used = app.absentmotion.editor.clipboardUris().mapTo(HashSet(), ::fileForm)
-        val damaged = ArrayList<String>()
-        var unreadable = false
+        used += others
         fun scan(text: String) {
             val uris = runCatching { Scene.parse(text).node.keptUris() }.getOrNull()
             if (uris != null) uris.mapTo(used, ::fileForm) else damaged += text
         }
-        fun scanFile(file: File): Boolean {
-            val text = try { file.readText() } catch (e: Exception) { return false } catch (e: OutOfMemoryError) { return false }
-            scan(text)
-            return true
-        }
-        for (file in projectFiles + templateFiles) if (!scanFile(file)) { unreadable = true; break }
         if (!unreadable) {
             val versionsAndRecovery = File(dir, "versions").listFiles { f -> f.isDirectory }.orEmpty().flatMap { it.listFiles { f -> f.extension == "xml" || f.extension == "damaged" }.orEmpty().toList() } +
                 File(root, "recovery").listFiles { f -> f.extension == "xml" }.orEmpty()

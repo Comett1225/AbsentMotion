@@ -250,6 +250,18 @@ class ProjectStoreTest {
         assertFalse(store.mediaDir(a).exists())
     }
 
+    @Test fun aDamagedProjectThatMentionsTheMediaKeepsIt() {
+        val root = tmp.newFolder()
+        val store = ProjectStore(root)
+        val a = store.create(scene())
+        store.mediaDir(a).mkdirs()
+        val kept = store.mediaDir(a).resolve("kept.png").apply { writeText("x") }
+        val damaged = store.create(scene())
+        root.resolve("projects/$damaged.xml").writeText("<scene fillImage=\"${kept.toURI()}\"")
+        store.delete(a)
+        assertTrue(kept.exists())
+    }
+
     @Test fun renamingATemplateOrPresetThatCannotBeReadFails() {
         val root = tmp.newFolder()
         val templates = TemplateStore(root.resolve("templates")) { null }
