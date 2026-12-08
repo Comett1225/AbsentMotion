@@ -39,7 +39,7 @@ class MediaLibrary(context: Context, private val engine: EngineThread) {
     suspend fun update(scene: Scene) = lock.withLock {
         val pictures = scene.node.imageUris()
         val meshes = scene.node.modelUris()
-        val extra = pinned?.takeIf { it !== scene }
+        val extra = pinned?.takeIf { it.node !== scene.node }
         val wanted = if (extra == null) pictures else pictures + extra.node.imageUris()
         for (uri in loaded.keys - wanted) {
             withContext(NonCancellable) {

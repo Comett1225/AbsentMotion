@@ -50,7 +50,7 @@ internal fun PlaybackControl(state: EditorState, modifier: Modifier = Modifier, 
         PlaybackButton(state, Modifier.fillMaxSize()) { open = true }
         if (settings.countIn != 0 || settings.playbackSpeed != 4) Box(Modifier.align(Alignment.TopEnd).padding(3.dp).size(6.dp).background(Am.Accent, CircleShape))
         DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = Am.Field) {
-            val colors = remember(Am.OnDark) { MenuDefaults.itemColors(textColor = Am.OnDark) }
+            val colors = MenuDefaults.itemColors(textColor = Am.OnDark)
             DropdownMenuItem(text = { Text(stringResource(R.string.play_count_in), color = Am.OnDarkDim, fontSize = 12.sp) }, onClick = {}, enabled = false)
             CountInOptions.forEach { (value, label) ->
                 DropdownMenuItem(text = { Text(stringResource(label)) }, trailingIcon = { if (settings.countIn == value) Text("✓", color = Am.Accent) }, colors = colors, onClick = { settings.countIn = value; open = false })

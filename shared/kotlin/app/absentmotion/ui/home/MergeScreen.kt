@@ -97,7 +97,7 @@ internal fun MergeScreen(onClose: () -> Unit) {
             }
         }
         PickCard(null, unreadable, !work.running && !reading, R.string.tools_merge_add) { picker.launch() }
-        if (done != null) ToolResult(done.result, ExportKind.Video)
+        done?.let { ToolResult(it.result, ExportKind.Video) }
         Spacer(Modifier.height(24.dp))
     }
 }

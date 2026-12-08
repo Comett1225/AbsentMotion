@@ -99,7 +99,7 @@ internal fun EffectsPanel(state: EditorState, modifier: Modifier) {
     val index = state.effectIndex
     val instance = layer.effects.getOrNull(index)
     val definition = instance?.let { catalog.find(it["id"] ?: "") }
-    val byId = remember(catalog) { catalog.associateBy { it.id } }
+    val byId = remember(catalog) { catalog.definitions.associateBy { it.id } }
     LaunchedEffect(instance == null) { if (instance == null && index >= 0) state.effectIndex = -1 }
     var active by remember(layer.id, index, definition?.id) { mutableStateOf(definition?.params?.firstOrNull { it.kind != "color" && it.kind != "switch" && it.kind != "choice" && it.kind != "text" && definition.shown(it, instance, layer.t) && EffectSections.isOpen(definition.key, it.section) }) }
     LaunchedEffect(definition) { active = definition?.params?.firstOrNull { it.id == active?.id } }
