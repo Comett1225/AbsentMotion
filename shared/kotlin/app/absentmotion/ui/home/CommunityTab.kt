@@ -38,6 +38,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -128,6 +129,7 @@ import java.time.format.FormatStyle
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.coroutines.coroutineContext
 import kotlin.math.abs
+import kotlin.math.roundToInt
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
@@ -604,7 +606,7 @@ private fun CommunityCategoryBar(
     val onHighlightColor = Am.OnNavy
     val idleColor = Am.HomeMid
     val count = categories.size
-    val pos = pageOffset().coerceIn(0f, (count - 1).toFloat())
+    val pos by remember { derivedStateOf { (pageOffset().coerceIn(0f, (count - 1).toFloat()) * 12f).roundToInt() / 12f } }
     Row(
         modifier
             .background(Am.Card, barShape)
