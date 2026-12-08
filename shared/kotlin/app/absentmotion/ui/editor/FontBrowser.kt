@@ -33,7 +33,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import android.provider.OpenableColumns
 import androidx.compose.ui.text.TextStyle
@@ -58,10 +57,10 @@ private val BrowserLine get() = Am.Line
 @Composable
 @OptIn(ExperimentalFoundationApi::class)
 internal fun FontBrowser(library: FontLibrary, onSelect: (String) -> Unit, onClose: () -> Unit, googleList: (suspend () -> List<GoogleFamily>)? = null, deviceList: List<FontName>? = null) {
-    val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
-    val languageChoices = remember(locale) {
-        FontCatalog.languages.keys.map { it to context.getString(LanguageLabels.getValue(it)) }.sortedBy { it.second }
+    val languageChoices = remember(locale, resources) {
+        FontCatalog.languages.keys.map { it to resources.getString(LanguageLabels.getValue(it)) }.sortedBy { it.second }
     }
     val searchFocus = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
