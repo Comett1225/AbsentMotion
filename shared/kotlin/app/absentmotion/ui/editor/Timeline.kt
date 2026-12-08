@@ -1628,7 +1628,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
                 autoEdge(at, drag)
             }
             Drag.Key -> keyBy(delta.x)
-            Drag.Pinch, Drag.Spent, Drag.Lift, Drag.Select -> Unit
+            Drag.Pinch, Drag.Spent, Drag.Lift, Drag.Select, Drag.Scrollbar -> Unit
         }
     }
 
