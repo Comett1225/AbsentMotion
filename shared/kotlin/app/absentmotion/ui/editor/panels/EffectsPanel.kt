@@ -162,7 +162,7 @@ internal fun EffectsPanel(state: EditorState, modifier: Modifier) {
                     MenuPopup(AboveLeft, { menu = false }, TransformOrigin(0f, 1f)) {
                         MenuRow(stringResource(R.string.effects_copy_effects), enabled = layer.effects.isNotEmpty()) { choosing = true; menu = false }
                         MenuRow(stringResource(if (EffectClipboard.effects.size == 1) R.string.effects_paste_effect else R.string.effects_paste_effects), enabled = EffectClipboard.effects.isNotEmpty(), divider = true) {
-                            state.editSelected { EffectClipboard.effects.fold(it) { next, effect -> next.addEffect(effect) } }
+                            state.pasteEffectsOnChosen()
                             menu = false
                         }
                     }
