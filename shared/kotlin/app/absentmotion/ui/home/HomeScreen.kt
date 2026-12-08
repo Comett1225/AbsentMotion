@@ -241,9 +241,16 @@ fun HomeScreen(
 
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     val replayed = remember { booleanArrayOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { if (replayed[0]) replayed[0] = false else version++ }
+    val projectStamp = remember { longArrayOf(store.folderStamp()) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        if (replayed[0]) replayed[0] = false
+        else {
+            val now = store.folderStamp()
+            if (now != projectStamp[0]) { projectStamp[0] = now; version++ }
+        }
+    }
     app.absentmotion.platform.BackHandler(search != null) { search = null }
-    LaunchedEffect(version, changes) { projects = withContext(Dispatchers.IO) { store.list(includeDamaged = true) }; loaded = true }
+    LaunchedEffect(version, changes) { projects = withContext(Dispatchers.IO) { store.list(includeDamaged = true) }; projectStamp[0] = store.folderStamp(); loaded = true }
     val shown = remember(projects, tab, query) { projects.filter { it.isElement == (tab == 1) && matchesSearch(query, it.title) } }
     LaunchedEffect(shown) { if (chosen.isNotEmpty()) chosen = chosen.filterTo(LinkedHashSet()) { id -> shown.any { it.id == id } } }
     app.absentmotion.platform.BackHandler(chosen.isNotEmpty()) { chosen = emptySet() }

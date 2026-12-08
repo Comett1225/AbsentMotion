@@ -92,6 +92,8 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
         runCatching { writeAtomically(mediaIndex, all.toString(), sync = false) }
     }
 
+    fun folderStamp(): Long = dir.lastModified()
+
     fun list(includeDamaged: Boolean = false): List<ProjectInfo> {
         readIndex()
         val files = dir.listFiles { f -> f.extension == "xml" && safeSegment(f.nameWithoutExtension) }.orEmpty()
