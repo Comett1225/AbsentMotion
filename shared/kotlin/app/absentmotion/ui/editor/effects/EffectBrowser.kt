@@ -21,6 +21,7 @@ import app.absentmotion.ui.editor.SearchField
 import app.absentmotion.ui.editor.debounced
 import app.absentmotion.ui.editor.deskScrollbar
 import app.absentmotion.ui.editor.deskShortcut
+import app.absentmotion.ui.editor.deskHorizontalScroll
 import app.absentmotion.ui.editor.deskVerticalScroll
 import app.absentmotion.ui.home.handCursor
 import app.absentmotion.ui.home.hoverFill
@@ -535,7 +536,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
                 items(actions, key = { "ai-${it.name}" }) { action -> AiTile(action, layer, ai) }
                 if (aeVendors.isNotEmpty()) {
                     item(key = "ae-vendors", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) {
-                        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Row(Modifier.fillMaxWidth().deskHorizontalScroll(rememberScrollState()).padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             for ((key, label) in aeVendors) DeskTab(label, chosenVendor == key) {
                                 if (chosenVendor != key) {
                                     aeVendor = key
@@ -548,7 +549,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
                 if (aeGroups.isNotEmpty()) {
                     item(key = "ae-tabs", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) {
                         val tabsScroll = remember(chosenVendor) { androidx.compose.foundation.ScrollState(0) }
-                        Row(Modifier.fillMaxWidth().horizontalScroll(tabsScroll).padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Row(Modifier.fillMaxWidth().deskHorizontalScroll(tabsScroll).padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             for ((key, label) in aeGroups) DeskTab(label, chosenGroup == key) { aeGroup = key }
                         }
                     }

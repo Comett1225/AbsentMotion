@@ -700,6 +700,17 @@ internal object TimelineMath {
 
     fun maxScroll(rows: Int, rowH: Float, top: Float, bottom: Float): Float = max(0f, rows * rowH - (bottom - top))
 
+    fun thumbLength(viewport: Float, max: Float, track: Float, minimum: Float): Float =
+        max(minimum, track * viewport / (viewport + max)).coerceAtMost(track)
+
+    fun thumbTop(scroll: Float, max: Float, track: Float, thumb: Float, top: Float, gap: Float): Float =
+        top + gap + (track - thumb) * (scroll / max).coerceIn(0f, 1f)
+
+    fun scrollbarValue(y: Float, grab: Float, top: Float, gap: Float, track: Float, thumb: Float, max: Float): Float {
+        val free = (track - thumb).coerceAtLeast(1f)
+        return ((y - grab - top - gap) / free).coerceIn(0f, 1f) * max
+    }
+
     fun centredScroll(row: Int, rowH: Float, top: Float, bottom: Float): Float = (row + 0.5f) * rowH - (bottom - top) / 2
 
     fun visibleRows(rows: Int, rowH: Float, top: Float, bottom: Float, scroll: Float): IntRange =
@@ -818,7 +829,7 @@ private sealed interface Hit {
     data class Row(val id: Long) : Hit
 }
 
-private enum class Drag(val edit: Boolean = false) { Scrub, Scroll, Pan, Pinch, Spent, Select, TrimStart(true), TrimEnd(true), Reorder(true), Lift(true), Key(true) }
+private enum class Drag(val edit: Boolean = false) { Scrub, Scroll, Scrollbar, Pan, Pinch, Spent, Select, TrimStart(true), TrimEnd(true), Reorder(true), Lift(true), Key(true) }
 
 private const val KEY_MOVE = "keyframe-move"
 private const val MOVE_EDIT = "clip-move"
@@ -988,6 +999,36 @@ private class TimelineView(val state: EditorState, density: Density, private val
 
     val rowsEnd: Float get() = rowsBottom
     val maxScroll: Float get() = TimelineMath.maxScroll(layers.size, rowH, rulerH, rowsBottom)
+
+    private val scrollbarThickness = 4.dp.px
+    private val scrollbarGap = 2.dp.px
+    private val scrollbarReach = 16.dp.px
+    private val scrollbarMinThumb = 24.dp.px
+    private var scrollbarGrab = 0f
+
+    private fun scrollbarMetrics(max: Float): FloatArray? {
+        val viewH = rowsEnd - rulerH
+        val track = viewH - 2 * scrollbarGap - scrollbarThickness
+        if (max <= 0f || track <= 1f) return null
+        val thumb = TimelineMath.thumbLength(viewH, max, track, scrollbarMinThumb)
+        val top = TimelineMath.thumbTop(scroll, max, track, thumb, rulerH, scrollbarGap)
+        return floatArrayOf(top, thumb, track)
+    }
+
+    fun nearScrollbar(at: Offset): Boolean =
+        scrollbarMetrics(maxScroll) != null && at.x >= size.width - scrollbarReach && at.y in rulerH..rowsEnd
+
+    fun grabScrollbar(y: Float) {
+        val metrics = scrollbarMetrics(maxScroll) ?: return
+        scrollbarGrab = if (y in metrics[0]..metrics[0] + metrics[1]) y - metrics[0] else metrics[1] / 2
+    }
+
+    fun dragScrollbar(y: Float) {
+        val max = maxScroll
+        val metrics = scrollbarMetrics(max) ?: return
+        scrollPx = TimelineMath.scrollbarValue(y, scrollbarGrab, rulerH, scrollbarGap, metrics[2], metrics[1], max)
+    }
+
     private val panMax: Float get() = (endMs - visibleMs / 2f).coerceAtLeast(0f)
     val panSpan: Float get() = (visibleMs / (panMax + visibleMs).coerceAtLeast(1f)).coerceIn(0f, 1f)
     val panFraction: Float get() = if (panMax > 0f) viewStartMs / panMax else 0f
@@ -1089,7 +1130,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
         val hit = at?.let { hitAt(it) }
         hoveredId = hit?.let { clipId(it) }
         resizeHover = hit is Hit.Grip || at != null && nearHeaderEdge(at.x)
-        handHover = hit is Hit.Eye || hit is Hit.Lock || hit is Hit.Locked || hit is Hit.Header || hit is Hit.Bar || hit is Hit.Key || hit == Hit.Readout || hit == Hit.Ruler || at != null && overPan(at)
+        handHover = hit is Hit.Eye || hit is Hit.Lock || hit is Hit.Locked || hit is Hit.Header || hit is Hit.Bar || hit is Hit.Key || hit == Hit.Readout || hit == Hit.Ruler || at != null && overPan(at) || at != null && nearScrollbar(at)
         hoveredKey = (hit as? Hit.Key)?.let { it.id to it.frame }
     }
 
@@ -2043,6 +2084,17 @@ private suspend fun PointerInputScope.desktopTimelineGestures(view: TimelineView
                 continue
             }
             val primary = event.buttons.isPrimaryPressed || change.type == PointerType.Touch || change.type == PointerType.Stylus
+            if (event.type == PointerEventType.Press && primary && down == null && view.nearScrollbar(at)) {
+                view.stopMotion()
+                down = at
+                previous = at
+                hit = null
+                moved = false
+                drag = Drag.Scrollbar
+                view.grabScrollbar(at.y)
+                change.consume()
+                continue
+            }
             val lock = if (event.type == PointerEventType.Press && primary && down == null && !view.state.lookOnly && !view.isCovered(at)) view.hitAt(at) as? Hit.Lock else null
             if (lock != null) {
                 change.consume()
@@ -2104,6 +2156,7 @@ private suspend fun PointerInputScope.desktopTimelineGestures(view: TimelineView
                 view.snapDisabled = modifiers.isAltPressed
                 when {
                     resizing -> view.resizeHeader(at.x)
+                    drag == Drag.Scrollbar -> view.dragScrollbar(at.y)
                     drag == Drag.Lift -> view.liftDrag(at, true)
                     drag != null -> drag?.let { view.dragBy(it, at - previous, at) }
                     hit == Hit.Ruler || hit == Hit.Readout && moved -> view.seekDrag(at)

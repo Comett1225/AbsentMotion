@@ -7,6 +7,7 @@ import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -73,6 +74,65 @@ internal fun Modifier.deskScrollbar(state: LazyGridState, color: Color = Am.OnDa
             Range(first.row * step + state.firstVisibleItemScrollOffset, total)
         }
     }
+
+@Composable
+internal fun Modifier.deskHorizontalScroll(state: ScrollState = rememberScrollState(), color: Color = Am.OnDark): Modifier =
+    if (deskLayout) deskHorizontalScrollbar(state, color).horizontalScroll(state) else horizontalScroll(state)
+
+@Composable
+internal fun Modifier.deskHorizontalScrollbar(state: ScrollState, color: Color = Am.OnDark): Modifier {
+    if (!deskLayout) return this
+    var hover by remember { mutableStateOf(false) }
+    var drag by remember { mutableStateOf(false) }
+    val alpha by animateFloatAsState(if (drag) .8f else if (hover) .6f else .3f, label = "hscrollbar")
+    return pointerInput(state) {
+        if (state.maxValue < 1) return@pointerInput
+        val reach = Reach.toPx()
+        val inset = Inset.toPx()
+        val minimum = MinThumb.toPx()
+        fun thumb(): FloatArray {
+            val viewport = size.width.toFloat()
+            val track = (viewport - inset * 2).coerceAtLeast(1f)
+            val length = (viewport / (viewport + state.maxValue) * track).coerceIn(minimum.coerceAtMost(track), track)
+            val left = inset + (track - length) * (state.value.toFloat() / state.maxValue).coerceIn(0f, 1f)
+            return floatArrayOf(left, length, track)
+        }
+        awaitPointerEventScope {
+            while (true) {
+                val event = awaitPointerEvent(PointerEventPass.Initial)
+                val change = event.changes.first()
+                val near = event.type != PointerEventType.Exit && change.position.y >= size.height - reach && change.position.y <= size.height
+                if (hover != near) hover = near
+                if (!near || event.type != PointerEventType.Press || !event.buttons.isPrimaryPressed) continue
+                val metrics = thumb()
+                val grab = if (change.position.x in metrics[0]..metrics[0] + metrics[1]) change.position.x - metrics[0] else metrics[1] / 2
+                change.consume()
+                drag = true
+                try {
+                    var current = change
+                    while (current.pressed) {
+                        val moved = awaitPointerEvent(PointerEventPass.Initial)
+                        current = moved.changes.firstOrNull { it.id == change.id } ?: break
+                        current.consume()
+                        val shape = thumb()
+                        val free = (shape[2] - shape[1]).coerceAtLeast(1f)
+                        val wanted = ((current.position.x - grab - inset) / free).coerceIn(0f, 1f) * state.maxValue
+                        state.dispatchRawDelta(wanted - state.value)
+                    }
+                } finally { drag = false }
+            }
+        }
+    }.drawWithContent {
+        drawContent()
+        if (state.maxValue < 1) return@drawWithContent
+        val viewport = size.width
+        val track = (viewport - Inset.toPx() * 2).coerceAtLeast(1f)
+        val length = (viewport / (viewport + state.maxValue) * track).coerceIn(MinThumb.toPx().coerceAtMost(track), track)
+        val left = Inset.toPx() + (track - length) * (state.value.toFloat() / state.maxValue)
+        val thickness = Thickness.toPx()
+        drawRoundRect(color.copy(alpha = alpha), Offset(left, size.height - thickness - Inset.toPx()), Size(length, thickness), CornerRadius(thickness / 2))
+    }
+}
 
 @Composable
 private fun Modifier.bar(state: ScrollableState, color: Color, range: (Float) -> Range?): Modifier {

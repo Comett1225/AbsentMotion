@@ -59,6 +59,30 @@ class TimelineRowsTest {
         }
     }
 
+    @Test fun scrollbarThumbTracksTheVisibleRows() {
+        val viewport = 200f
+        val gap = 2f
+        val track = viewport - 2 * gap - 4f
+        val max = TimelineMath.maxScroll(20, rowH, top, top + viewport)
+        val thumb = TimelineMath.thumbLength(viewport, max, track, 24f)
+        assertTrue(thumb in 24f..track)
+        assertEquals(top + gap, TimelineMath.thumbTop(0f, max, track, thumb, top, gap), 0.001f)
+        assertEquals(top + gap + track - thumb, TimelineMath.thumbTop(max, max, track, thumb, top, gap), 0.001f)
+    }
+
+    @Test fun draggingTheScrollbarReachesBothEnds() {
+        val viewport = 200f
+        val gap = 2f
+        val track = viewport - 2 * gap - 4f
+        val max = 900f
+        val thumb = TimelineMath.thumbLength(viewport, max, track, 24f)
+        val grab = thumb / 2
+        assertEquals(0f, TimelineMath.scrollbarValue(top + gap, grab, top, gap, track, thumb, max), 0.001f)
+        assertEquals(max, TimelineMath.scrollbarValue(top + gap + track, grab, top, gap, track, thumb, max), 0.001f)
+        val middle = top + gap + (track - thumb) / 2 + grab
+        assertEquals(max / 2, TimelineMath.scrollbarValue(middle, grab, top, gap, track, thumb, max), 0.5f)
+    }
+
     private fun up(consumed: Boolean) = PointerInputChange(
         PointerId(0), 120, Offset(10f, 60f), false, 100, Offset(10f, 60f), true, consumed)
 
