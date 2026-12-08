@@ -56,6 +56,7 @@ import app.absentmotion.editor.selectedCuts
 import app.absentmotion.editor.split
 import app.absentmotion.model.canAnimate
 import app.absentmotion.model.canSplitAt
+import app.absentmotion.model.effects
 import app.absentmotion.model.cutBetween
 import app.absentmotion.platform.LocalContext
 import app.absentmotion.platform.Toast
