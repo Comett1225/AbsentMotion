@@ -377,7 +377,7 @@ fun Timeline(state: EditorState, modifier: Modifier = Modifier) {
     val locks = listOf(rememberVectorPainter(TimelineIcons.LockOpen), rememberVectorPainter(TimelineIcons.Lock), rememberVectorPainter(TimelineIcons.LockTiming))
     val paths = remember { TimelinePaths() }
     val strips by remember(view) { derivedStateOf { view.stripWindow() } }
-    val proxies by VideoProxies.progress.collectAsState()
+    val proxies = VideoProxies.progress.collectAsState()
     val proxyRevision by VideoProxies.revision.collectAsState()
     val context = androidx.compose.ui.platform.LocalContext.current.applicationContext
     val videos = remember(state.scene.node) { state.scene.videoUris() }
@@ -444,7 +444,7 @@ fun Timeline(state: EditorState, modifier: Modifier = Modifier) {
                 if (deskLayout) desktopTimelineGestures(view, focus)
                 else timelineGestures(view) { if (state.settings.vibration) haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
             }
-            .drawBehind { drawTimeline(view, measurer, styles, eye, eyeOff, locks, paths, mediaPictures, proxies, proxied, appear.value) },
+            .drawBehind { drawTimeline(view, measurer, styles, eye, eyeOff, locks, paths, mediaPictures, proxies.value, proxied, appear.value) },
     ) {
         HeaderPictures(view) { drawLifted(view, measurer, styles, eye, eyeOff, locks, paths, mediaPictures, appear.value) }
         RowSemantics(view)
