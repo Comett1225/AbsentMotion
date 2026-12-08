@@ -51,6 +51,12 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
     private var indexRead = false
     private var idCache: Pair<Long, List<String>>? = null
     private var linkCache: Pair<Long, Map<String, String>>? = null
+    private class LinkScan(val modified: Long, val length: Long, val links: Set<String>)
+    private val linkScans = HashMap<String, LinkScan>()
+    private val linkScanLock = Any()
+    private val linkIndex = File(root, "links.index")
+    private var linkIndexRead = false
+    private var linkDirty = false
     private val durableAt = HashMap<String, Long>()
 
     @Synchronized private fun readIndex() {
@@ -205,15 +211,65 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
         return links
     }
 
+    private fun readLinkIndex() {
+        synchronized(linkScanLock) {
+            if (linkIndexRead) return
+            linkIndexRead = true
+            runCatching {
+                val all = org.json.JSONObject(linkIndex.readText())
+                for (id in all.keys()) {
+                    val entry = all.getJSONArray(id)
+                    val values = entry.getJSONArray(2)
+                    val links = HashSet<String>(values.length())
+                    for (i in 0 until values.length()) links += values.getString(i)
+                    linkScans.putIfAbsent(id, LinkScan(entry.getLong(0), entry.getLong(1), links))
+                }
+            }
+        }
+    }
+
+    private fun writeLinkIndex() {
+        val snapshot = synchronized(linkScanLock) {
+            if (!linkDirty) return
+            linkDirty = false
+            HashMap(linkScans)
+        }
+        val present = runCatching { projectIds().toHashSet() }.getOrDefault(emptySet())
+        val all = org.json.JSONObject()
+        for ((id, scan) in snapshot) {
+            if (present.isNotEmpty() && id !in present) continue
+            all.put(id, org.json.JSONArray().put(scan.modified).put(scan.length).put(org.json.JSONArray(scan.links.toList())))
+        }
+        runCatching { writeAtomically(linkIndex, all.toString(), sync = false) }
+    }
+
+    private fun projectLinks(file: File): Set<String> {
+        val id = file.nameWithoutExtension
+        val modified = file.lastModified()
+        val length = file.length()
+        synchronized(linkScanLock) {
+            linkScans[id]?.takeIf { it.modified == modified && it.length == length }?.let { return it.links }
+        }
+        val links = file.linkIds() ?: return emptySet()
+        synchronized(linkScanLock) {
+            if (linkScans.size > 512) linkScans.clear()
+            linkScans[id] = LinkScan(modified, length, links)
+            linkDirty = true
+        }
+        return links
+    }
+
     fun linkedBy(ids: Collection<String>): Set<String> {
         val requested = ids.toSet()
         if (requested.isEmpty()) return emptySet()
-        val links = requested.associateWith { "link=\"${linkOf(it)}\"" }
+        readLinkIndex()
+        val parsed = requested.associateWith(::linkOf)
         val found = LinkedHashSet<String>()
         for (info in list()) {
-            val file = sceneFile(info.id)
-            if (links.any { (target, link) -> target != info.id && file.containsText(link) }) found += info.title
+            val links = projectLinks(sceneFile(info.id))
+            if (links.isNotEmpty() && parsed.any { (id, link) -> id != info.id && link in links }) found += info.title
         }
+        writeLinkIndex()
         return found
     }
 
@@ -453,6 +509,31 @@ private fun File.containsText(part: String, onFailure: Boolean = false): Boolean
         }
     }.getOrDefault(onFailure)
 }
+
+private fun File.linkIds(): Set<String>? = runCatching {
+    val out = HashSet<String>()
+    bufferedReader().use { reader ->
+        val buffer = CharArray(64 * 1024)
+        var carry = ""
+        while (true) {
+            val n = reader.read(buffer)
+            if (n < 0) break
+            val text = if (carry.isEmpty()) String(buffer, 0, n) else carry + String(buffer, 0, n)
+            var at = 0
+            while (true) {
+                val open = text.indexOf("link=\"", at)
+                if (open < 0) break
+                val start = open + 6
+                val end = text.indexOf('"', start)
+                if (end < 0) break
+                if (end - start == 36) out += text.substring(start, end)
+                at = end + 1
+            }
+            carry = if (text.length > 43) text.takeLast(43) else text
+        }
+    }
+    out
+}.getOrNull()
 
 private fun java.io.Reader.readPrefix(): String {
     val prefix = CharArray(65536)

@@ -540,6 +540,39 @@ class ProjectStoreTest {
         assertEquals(emptyList<String>(), store.linkedBy(store.createElement(Scene(scene().node.with("type", "element")))))
     }
 
+    @Test fun severalAssetsAreFoundInOneScanPerProject() {
+        val store = ProjectStore(tmp.newFolder())
+        val logo = store.createElement(Scene(scene().node.with("type", "element").with("title", "Logo")))
+        val font = store.createElement(Scene(scene().node.with("type", "element").with("title", "Font")))
+        fun link(id: String) = XmlNode("embedScene", linkedMapOf("id" to "2", "link" to store.linkOf(id)), listOf(XmlNode("scene")))
+        store.create(scene(link(logo)).withTitle("Uses logo"))
+        store.create(scene(link(font)).withTitle("Uses font"))
+        store.create(scene(link(logo), link(font)).withTitle("Uses both"))
+        store.create(scene().withTitle("Plain"))
+        assertEquals(setOf("Uses logo", "Uses font", "Uses both"), store.linkedBy(listOf(logo, font)))
+    }
+
+    @Test fun aLinkAddedAfterTheFirstLookupIsFoundAgain() {
+        val store = ProjectStore(tmp.newFolder())
+        val element = store.createElement(Scene(scene().node.with("type", "element").with("title", "Logo")))
+        val plain = store.create(scene().withTitle("Plain"))
+        assertEquals(emptySet<String>(), store.linkedBy(listOf(element)))
+        store.save(plain, scene(XmlNode("embedScene", linkedMapOf("id" to "2", "link" to store.linkOf(element)), listOf(XmlNode("scene")))).withTitle("Plain"))
+        assertEquals(setOf("Plain"), store.linkedBy(listOf(element)))
+    }
+
+    @Test fun theLinkIndexSurvivesARestartAndTracksEdits() {
+        val root = tmp.newFolder()
+        val first = ProjectStore(root)
+        val element = first.createElement(Scene(scene().node.with("type", "element").with("title", "Logo")))
+        val plain = first.create(scene().withTitle("Plain"))
+        assertEquals(emptySet<String>(), first.linkedBy(listOf(element)))
+        assertTrue(root.resolve("links.index").isFile)
+        val second = ProjectStore(root)
+        first.save(plain, scene(XmlNode("embedScene", linkedMapOf("id" to "2", "link" to first.linkOf(element)), listOf(XmlNode("scene")))).withTitle("Plain"))
+        assertEquals(setOf("Plain"), second.linkedBy(listOf(element)))
+    }
+
     @Test fun anUnsavedEditDraftOfTheDeletedProjectDoesNotKeepItsMediaAlive() {
         val root = tmp.newFolder()
         val store = ProjectStore(root)
