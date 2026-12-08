@@ -77,6 +77,7 @@ class ProjectStoreTest {
         val initial = first.list().single().sizeBytes
         val saved = org.json.JSONObject(root.resolve("media.index").readText()).getJSONArray(id)
         assertEquals(initial - root.resolve("projects/$id.xml").length(), saved.getLong(1))
+        media.setLastModified(1_000_000_000_000L)
         media.resolve("b.bin").writeText("67")
         val grown = ProjectStore(root).list().single().sizeBytes
         assertTrue(grown > initial)
