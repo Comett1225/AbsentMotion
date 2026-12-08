@@ -96,14 +96,17 @@ SkM44 BoneLocal(const ModelSkin& s, size_t b, const SkV3& r) {
 std::vector<SkM44> ExactBoneWorlds(const ModelSkin& s, const Layer& l, float t, bool* moved) {
     const size_t count = s.parents.size();
     std::vector<SkV3> turn(count, SkV3{0, 0, 0});
+    bool posed = false;
     for (const Property& p : l.props) {
         const size_t bone = BoneIndex(s, p.name);
         if (bone == count) continue;
         const float degrees = p.anim.get(0, t, 0);
         if (!std::isfinite(degrees) || degrees == 0) continue;
         SetTurn(turn[bone], p.name.back(), degrees);
+        posed = true;
         if (moved) *moved = true;
     }
+    if (moved && !posed) return {};
     std::vector<SkM44> worlds(count);
     for (size_t b = 0; b < count; b++) {
         const SkM44 local = BoneLocal(s, b, turn[b]);
