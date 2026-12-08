@@ -481,7 +481,9 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
         thermal.start()
         onDispose { thermal.stop() }
     }
-    val heat by thermal.state.map { it.level }.distinctUntilChanged().collectAsState(ThermalLevel.Normal)
+    val heat by produceState(ThermalLevel.Normal, thermal) {
+        thermal.state.map { it.level }.distinctUntilChanged().collect { value = it }
+    }
     val times = remember { ExportTimes(context) }
     fun ratioKey(k: ExportKind, s: ExportSettings) = timeKey(k, s)?.takeUnless { k == ExportKind.Video && times.learns(s, scene, report?.probe) }
     val video = settings.getValue(ExportKind.Video)
