@@ -34,6 +34,7 @@ class MediaLibrary(context: Context, private val engine: EngineThread) {
     private val lock = Mutex()
     private val loaded = mutableMapOf<String, Triple<MediaDeclaration?, String?, Pair<Int, Int>>>()
     private val models = mutableMapOf<String, Triple<String?, Pair<Pair<Int, Int>, Int>, Int>>()
+    private val versions = VersionCache()
     @Volatile var pinned: Scene? = null
 
     suspend fun update(scene: Scene) = lock.withLock {
@@ -45,6 +46,7 @@ class MediaLibrary(context: Context, private val engine: EngineThread) {
             withContext(NonCancellable) {
                 engine.setPicture(uri, null)
                 loaded.remove(uri)
+                versions.forget(uri)
                 engine.publishSource(uri, null)
             }
         }
@@ -60,12 +62,20 @@ class MediaLibrary(context: Context, private val engine: EngineThread) {
 
     suspend fun prepare(scene: Scene) = lock.withLock { prepareLocked(scene, scene.node.imageUris(), scene.node.modelUris()) }
 
+    private suspend fun versionOf(uri: String): String? {
+        val known = versions.get(uri)
+        if (known != null) return known.ifEmpty { null }
+        val fresh = withContext(Dispatchers.IO) { fileVersion(resolver, Uri.parse(uri)) }.orEmpty()
+        versions.put(uri, fresh)
+        return fresh.ifEmpty { null }
+    }
+
     private suspend fun prepareLocked(scene: Scene, pictures: Set<String>, meshes: Set<String>) {
         val limit = pictureLimit(engine.maxPictureSize(), listOfNotNull(scene, pinned).maxOf { maxOf(it.width, it.height) })
         val generation = engine.generation to limit
         val alight = scene.fromAlight
         loadPictures(pictures, loaded,
-            { uri -> Triple(scene.media(uri) ?: loaded[uri]?.first, withContext(Dispatchers.IO) { fileVersion(resolver, Uri.parse(uri)) }?.let { if (alight) "$it#alight" else it }, generation) },
+            { uri -> Triple(scene.media(uri) ?: loaded[uri]?.first, versionOf(uri)?.let { if (alight) "$it#alight" else it }, generation) },
             { uri ->
                 withContext(Dispatchers.IO) { decodePicture(resolver, Uri.parse(uri), limit, alightColours = alight) }
                     .also { Log.i("AMMedia", "picture $uri ${it?.width}x${it?.height} limit $limit") }
@@ -75,7 +85,7 @@ class MediaLibrary(context: Context, private val engine: EngineThread) {
         for (uri in pictures) engine.publishSource(uri, pictureIdentity(loaded[uri]?.second, loaded[uri]?.third?.first, engine.instance))
         val budget = ModelDetail.budget.value
         for (uri in meshes) {
-            val version = withContext(Dispatchers.IO) { fileVersion(resolver, Uri.parse(modelSource(uri))) }
+            val version = versionOf(modelSource(uri))
             if (models[uri]?.let { it.first == version && it.second == generation to budget } == true) continue
             val (mesh, textures) = withContext(Dispatchers.IO) { loadModel(resolver, uri, limit, budget) } ?: continue
             withContext(NonCancellable) {
@@ -333,4 +343,25 @@ suspend fun imageDeclaration(context: Context, uri: Uri): MediaDeclaration? = wi
             "orientation" to "$orientation", "infoUpdated" to "${System.currentTimeMillis()}",
             "width" to "${bounds.outWidth}", "height" to "${bounds.outHeight}")))
     } catch (_: Exception) { null } catch (_: OutOfMemoryError) { null }
+}
+
+internal class VersionCache(private val ttlNanos: Long = 1_000_000_000L, private val clock: () -> Long = { System.nanoTime() }) {
+    private val values = HashMap<String, Pair<Long, String>>()
+
+    @Synchronized fun get(key: String): String? {
+        val entry = values[key] ?: return null
+        if (clock() - entry.first >= ttlNanos) {
+            values.remove(key)
+            return null
+        }
+        return entry.second
+    }
+
+    @Synchronized fun put(key: String, value: String) {
+        values[key] = clock() to value
+    }
+
+    @Synchronized fun forget(key: String) {
+        values.remove(key)
+    }
 }
