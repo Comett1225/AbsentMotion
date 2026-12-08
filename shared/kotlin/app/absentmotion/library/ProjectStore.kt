@@ -327,6 +327,7 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
     fun delete(id: String, aiDir: File? = null) = delete(listOf(id), aiDir)
 
     fun delete(all: Collection<String>, aiDir: File? = null) {
+        readMediaIndex()
         val ids = all.toSet()
         val ownUris = LinkedHashSet<String>()
         for (id in ids) {
