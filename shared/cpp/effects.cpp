@@ -1325,22 +1325,14 @@ int EffectRuntime::diffusing(const Layer& layer, int lift, float t) const {
     return -1;
 }
 
-bool EffectRuntime::mayDiffuse(const LayerEffect& e, const Definition* d) const {
-    const auto high = [](const std::vector<float>& v) { return !v.empty() && std::lround(v[0]) >= kDiffuse; };
-    const auto any = [&](const Anim& a) {
-        return high(a.value) || (a.hasLead && high(a.lead.v)) || std::any_of(a.keys.begin(), a.keys.end(), [&](const Keyframe& k) { return high(k.v); });
-    };
-    if (const Property* p = e.prop("pattern")) return any(p->anim);
-    const auto fallback = d->defaults.find("pattern");
-    return fallback != d->defaults.end() && any(fallback->second);
-}
-
-bool EffectRuntime::grabs(const std::vector<Layer>& layers) const {
+bool EffectRuntime::grabs(const std::vector<Layer>& layers, double timeMs) const {
     return std::any_of(layers.begin(), layers.end(), [&](const Layer& l) {
+        const float lt = l.localTime(timeMs);
         return std::any_of(l.effects.begin(), l.effects.end(), [&](const LayerEffect& e) {
-            const Definition* d = e.hidden ? nullptr : find(e.id);
-            return !e.hidden && (pieces3d::IsEffect(e.id) || (d && d->palette && d->matrix && mayDiffuse(e, d)));
-        }) || grabs(l.inner());
+            if (e.hidden) return false;
+            const Definition* d = find(e.id);
+            return pieces3d::IsEffect(e.id) || (d && d->shader && d->palette && d->matrix && method(e, d, lt) >= kDiffuse);
+        }) || grabs(l.inner(), NestedTime(l, timeMs));
     });
 }
 
