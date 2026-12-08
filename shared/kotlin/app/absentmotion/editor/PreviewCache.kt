@@ -288,7 +288,9 @@ class FramePlayer internal constructor(private val store: FrameStore, val width:
 
     private fun decode(frame: Int, version: Long): Decoded? {
         synchronized(this) { decoded[frame] }?.let { return it }
+        if (!current(frame, version)) return null
         val bytes = store[frame] ?: return null
+        if (!current(frame, version)) return null
         val reuse = synchronized(this) { victim() }
         val made = if (store.raw) {
             Decoded(null, (try { rawFrameImage(bytes, width, height) } catch (_: OutOfMemoryError) { null }) ?: return null)
@@ -304,6 +306,12 @@ class FramePlayer internal constructor(private val store: FrameStore, val width:
             decoded[frame] = made
         }
         return made
+    }
+
+    private fun current(frame: Int, version: Long): Boolean {
+        if (closed || version != epoch.get()) return false
+        val now = wanted
+        return frame == now || (ahead && frame in now..now + AHEAD)
     }
 
     private fun decodeEncoded(bytes: ByteArray, reuse: Bitmap?): Bitmap? {
