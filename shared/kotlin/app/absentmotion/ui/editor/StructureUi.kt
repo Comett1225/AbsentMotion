@@ -358,9 +358,13 @@ internal fun MultiBar(state: EditorState, modifier: Modifier) {
                         state.presetsOpen = true
                     }
                     val style = copiedLayerForStyle != null
-                    for (part in StylePart.entries) MenuRow(stringResource(PasteLabels.getValue(part)), enabled = style) {
-                        moreMenu = false
-                        styleToast(context, state.pasteStyleOnChosen(setOf(part)))
+                    val styleEffects = copiedLayerForStyle?.effects?.isNotEmpty() == true
+                    for (part in StylePart.entries) {
+                        val fromClipboard = part == StylePart.Effects && copied.isNotEmpty()
+                        MenuRow(stringResource(PasteLabels.getValue(part)), enabled = if (part == StylePart.Effects) fromClipboard || styleEffects else style) {
+                            moreMenu = false
+                            if (fromClipboard) pasteEffectsOnSelection(state, context) else styleToast(context, state.pasteStyleOnChosen(setOf(part)))
+                        }
                     }
                     MenuRow(stringResource(R.string.structure_paste_style), enabled = style) {
                         moreMenu = false
