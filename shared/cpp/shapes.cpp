@@ -1029,9 +1029,9 @@ bool ShapeOutlineSvg(const std::string& sceneXml, float t, bool rounded, std::st
     int moves = 0, closes = 0;
     SkPath::Iter iter(path, false);
     SkPoint points[4];
-    for (SkPathVerb verb = iter.next(points); verb != SkPathVerb::kDone; verb = iter.next(points)) {
-        if (verb == SkPathVerb::kMove) moves++;
-        if (verb == SkPathVerb::kClose) closes++;
+    for (SkPath::Verb verb = iter.next(points); verb != SkPath::kDone_Verb; verb = iter.next(points)) {
+        if (verb == SkPath::kMove_Verb) moves++;
+        if (verb == SkPath::kClose_Verb) closes++;
     }
     if (moves == closes) {
         if (auto simple = Simplify(path)) path = *simple;
