@@ -6,11 +6,11 @@ import app.absentmotion.model.Layer
 import app.absentmotion.model.remapped
 import app.absentmotion.model.PropRef
 import app.absentmotion.model.Scene
-import app.absentmotion.model.VideoTiming
 import app.absentmotion.model.XmlNode
 import app.absentmotion.model.isKeyframed
 import app.absentmotion.model.loopStart
 import app.absentmotion.model.valueAt
+import app.absentmotion.model.videoTiming
 import kotlin.math.ceil
 import kotlin.math.abs
 import app.absentmotion.model.LayerTrack
@@ -48,7 +48,7 @@ internal class AudioClip(layer: Layer, val uri: String, private val track: Layer
     val fx = layer.audioEffects.spec()
     private val effects = layer.audioEffects
     private val fxKeyed = effects.any { it.animated }
-    private val timing = VideoTiming(layer)
+    private val timing = layer.videoTiming
     private val gainLayer = layer
     private val length = (layer.endTime - layer.startTime).coerceAtLeast(1).toFloat()
 
