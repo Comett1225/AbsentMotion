@@ -519,7 +519,7 @@ fun LayerPanel(state: EditorState, modifier: Modifier = Modifier) {
         panel == EditorPanel.Frame && layer.picksFrames -> KeyTarget(FrameRef, formatFloats(floatArrayOf(layer.shownFrame(state.sampleMs.toDouble(), state.scene.fps).toFloat())))
         else -> null
     }
-    if (named) SideEffect { state.keyTarget = known }
+    if (named) SideEffect { if (state.keyTarget != known) state.keyTarget = known }
     if (state.easingOpen) {
         EasingPanel(state, modifier)
         return
