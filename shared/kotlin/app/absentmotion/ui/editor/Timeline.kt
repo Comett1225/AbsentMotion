@@ -982,6 +982,41 @@ private class TimelineView(val state: EditorState, density: Density, private val
     private val endMs: Float
         get() = max(TimelineMath.frameTimeMs(state.scene.lastFrame + 1, fps), (layers.maxOfOrNull { it.endTime + 1 } ?: 0).toFloat())
 
+    private var barRevision = Long.MIN_VALUE
+    private var barNode: Any? = null
+    private var barProject: String? = null
+    private var barMedia = -1L
+    private var barDivisor = -1
+    private var barEmoji = false
+    private var barBlur = false
+    private var barProxies = false
+    private var barGroup = 0
+    private var barRuns: List<IntRange> = emptyList()
+    fun cacheRuns(): List<IntRange> {
+        val revision = PreviewCache.revision
+        val node = state.scene.node
+        val project = state.projectId
+        val media = state.engine.mediaRevision.value
+        val divisor = state.settings.previewQuality.divisor
+        val emoji = state.settings.androidEmoji
+        val blur = state.settings.fullMotionBlur
+        val proxies = state.settings.useProxies
+        val group = state.groupPath.hashCode()
+        if (revision == barRevision && node === barNode && project == barProject && media == barMedia &&
+            divisor == barDivisor && emoji == barEmoji && blur == barBlur && proxies == barProxies && group == barGroup) return barRuns
+        barRuns = PreviewCache.runsFor(state)
+        barRevision = revision
+        barNode = node
+        barProject = project
+        barMedia = media
+        barDivisor = divisor
+        barEmoji = emoji
+        barBlur = blur
+        barProxies = proxies
+        barGroup = group
+        return barRuns
+    }
+
     private val visibleMs: Float get() = (size.width - headerWidth).coerceAtLeast(0f) / timeScale().pxPerMs
 
     private var followFit = true
@@ -2266,7 +2301,7 @@ private fun DrawScope.drawTimeline(view: TimelineView, measurer: TextMeasurer, s
         if (view.layers.isNotEmpty()) drawRuler(time, fps, state.scene.lastFrame, step)
         if (view.layers.isNotEmpty() && (state.scene.isElement || state.inGroup)) drawRetimeMarks(state.scene, time)
     }
-    if (view.layers.isNotEmpty() && !state.inGroup) drawCacheBar(state, time, fps, if (desktop) view.headerWidth else 0f, view.rulerH)
+    if (view.layers.isNotEmpty() && !state.inGroup) drawCacheBar(view, time, fps, if (desktop) view.headerWidth else 0f, view.rulerH)
     val stripe = TimelineMath.frameTimeMs(2 * step, fps) * time.pxPerMs
     fun paint(row: Int, layer: Layer) {
         val rowTime = view.timeFor(layer.id, time)
@@ -2451,9 +2486,8 @@ private fun DrawScope.drawBookmark(x: Float, outline: Path) {
     drawPath(outline, colour)
 }
 
-private fun DrawScope.drawCacheBar(state: EditorState, time: TimeScale, fps: Int, left: Float, rulerH: Float) {
-    PreviewCache.revision
-    val runs = PreviewCache.runsFor(state)
+private fun DrawScope.drawCacheBar(view: TimelineView, time: TimeScale, fps: Int, left: Float, rulerH: Float) {
+    val runs = view.cacheRuns()
     if (runs.isEmpty()) return
     val height = CacheBarHeight.toPx()
     val top = rulerH - height - 1.dp.toPx()
