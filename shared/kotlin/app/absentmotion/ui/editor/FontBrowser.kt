@@ -57,11 +57,7 @@ private val BrowserLine get() = Am.Line
 @Composable
 @OptIn(ExperimentalFoundationApi::class)
 internal fun FontBrowser(library: FontLibrary, onSelect: (String) -> Unit, onClose: () -> Unit, googleList: (suspend () -> List<GoogleFamily>)? = null, deviceList: List<FontName>? = null) {
-    val resources = androidx.compose.ui.platform.LocalResources.current
-    val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
-    val languageChoices = remember(locale, resources) {
-        FontCatalog.languages.keys.map { it to resources.getString(LanguageLabels.getValue(it)) }.sortedBy { it.second }
-    }
+    val languageChoices = FontCatalog.languages.keys.map { it to stringResource(LanguageLabels.getValue(it)) }.sortedBy { it.second }
     val searchFocus = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
     val links = androidx.compose.ui.platform.LocalUriHandler.current
