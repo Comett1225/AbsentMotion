@@ -198,7 +198,7 @@ class EffectPackTest {
         assertEquals(listOf("sapphire" to "Sapphire", "aftereffects" to "After Effects", "cycore" to "CyCoreFX HD"), catalog.aeVendors())
         for (effect in ae) {
             val expected = when {
-                effect.key.startsWith("sapphire_") -> "sapphire"
+                effect.name.startsWith("S_") -> "sapphire"
                 effect.name.startsWith("CC") -> "cycore"
                 else -> "aftereffects"
             }
