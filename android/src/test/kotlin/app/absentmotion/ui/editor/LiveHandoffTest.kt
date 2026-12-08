@@ -31,4 +31,12 @@ class LiveHandoffTest {
         live.onLive(50L)
         assertFalse(live.draws(playing = true, frame = 51, timeMs = 1700, covered = false, rendered = fresh, shownFrame = 29))
     }
+
+    @Test fun anOlderRenderedFrameIsStaleOnlyWhilePausedAndUncached() {
+        val rendered = RenderedView(7L, 100)
+        assertTrue(previewStale(playing = false, rendered = rendered, timeMs = 133, cached = false))
+        assertFalse(previewStale(playing = true, rendered = rendered, timeMs = 133, cached = false))
+        assertFalse(previewStale(playing = false, rendered = rendered, timeMs = 100, cached = false))
+        assertFalse(previewStale(playing = false, rendered = rendered, timeMs = 133, cached = true))
+    }
 }

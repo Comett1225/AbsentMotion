@@ -115,6 +115,9 @@ internal class LiveHandoff {
         !(covered && playing) && (cached || renderedSerial < handoff)
 }
 
+internal fun previewStale(playing: Boolean, rendered: RenderedView, timeMs: Int, cached: Boolean): Boolean =
+    !playing && rendered.timeMs != timeMs && !cached
+
 internal fun cacheMatches(state: EditorState, resources: Long): Boolean =
     PreviewCache.phase == PreviewCache.Phase.Ready && !PreviewCache.paused && PreviewCache.key == PreviewCache.keyOf(state, resources) && state.soloMode == 0 && !state.pixelMode &&
         !state.gridMode && state.canvasZoom == 1f && state.canvasPan == Offset.Zero && (state.selectedId == null || state.playing) && state.drawing == null && state.panel != EditorPanel.EditText &&

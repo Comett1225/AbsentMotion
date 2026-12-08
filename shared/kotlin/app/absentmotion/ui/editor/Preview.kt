@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.Composable
@@ -136,6 +137,25 @@ internal fun previewFrame(width: Float, height: Float, reserve: Float, sceneW: F
     val dx = min(width / 2f, free - sceneW * fit / 2f) - (sceneW / 2 - pan.x) * scale
     val dy = height / 2 - (sceneH / 2 - pan.y) * scale
     return Triple(scale, dx, dy)
+}
+
+@Composable
+private fun StaleFrameOverlay(state: EditorState, cacheUsable: Boolean) {
+    val rendered by state.engine.rendered.collectAsState()
+    val stale = previewStale(state.playing, rendered, state.timeMs, cacheUsable && PreviewCache.covers(state.frame))
+    var show by remember { mutableStateOf(false) }
+    LaunchedEffect(stale) {
+        if (!stale) show = false
+        else {
+            delay(160)
+            show = true
+        }
+    }
+    Presence(show) {
+        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.3f)), contentAlignment = Alignment.Center) {
+            CircularProgressIndicator(Modifier.size(30.dp), color = Am.Accent, trackColor = Color.Transparent, strokeWidth = 2.5.dp)
+        }
+    }
 }
 
 private val SameFloats = object : androidx.compose.runtime.SnapshotMutationPolicy<FloatArray?> {
@@ -317,6 +337,7 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
     Box(modifier.background(Am.PreviewBg).onSizeChanged { size = it }.onGloballyPositioned { origin = it.positionInRoot() }.then(wheelView).then(middlePan).then(touchWatch)) {
         app.absentmotion.platform.SceneSurface(state.engine, divisor, size, Modifier.fillMaxSize(), stillKey = state) { state.previewSurface = it }
         CachedFrame(state, cacheUsable, live, dx, dy, scene.width * scale, scene.height * scale)
+        StaleFrameOverlay(state, cacheUsable)
         if (state.countInRemaining > 0) Text(
             state.countInRemaining.toString(), Modifier.align(Alignment.Center), color = Color.White,
             fontSize = 96.sp, fontWeight = FontWeight.Bold, style = TextStyle(shadow = Shadow(Color.Black, Offset(2f, 2f), 8f)),
