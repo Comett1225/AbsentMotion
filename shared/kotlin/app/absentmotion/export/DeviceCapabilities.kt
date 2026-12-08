@@ -357,7 +357,6 @@ internal suspend fun <T> finishedWithin(limitMs: Long, name: String, work: () ->
         runInterruptible(Dispatchers.IO) { result.get(limitMs, TimeUnit.MILLISECONDS) }
     } catch (e: TimeoutException) {
         task.cancel(true)
-        android.util.Log.w("AMExport", "$name timed out after $limitMs ms")
         null
     } catch (e: ExecutionException) {
         null

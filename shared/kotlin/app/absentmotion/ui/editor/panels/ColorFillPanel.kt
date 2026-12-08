@@ -81,7 +81,7 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 import app.absentmotion.ui.HoldName
 
-private val HueRing = List(13) { Color(app.absentmotion.platform.Color.HSVToColor(floatArrayOf(it * 30f % 360f, 1f, 1f))) }
+private val HueRing by lazy { List(13) { Color(app.absentmotion.platform.Color.HSVToColor(floatArrayOf(it * 30f % 360f, 1f, 1f))) } }
 
 @Composable
 internal fun ColorFillPanel(state: EditorState, layer: Layer, mediaTab: Boolean, onMediaTab: (Boolean) -> Unit, modifier: Modifier = Modifier) {

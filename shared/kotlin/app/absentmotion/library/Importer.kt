@@ -237,7 +237,9 @@ class Importer(
                 eachEntry(open, limits) { name, input ->
                     fontEntries[name]?.let { font -> installFont(input, font, fonts!!, fontFiles)?.let { localFonts[font] = it } }
                     val targets = copies[name] ?: return@eachEntry
-                    written -= copy(input, targets.first(), written)
+                    val count = targets.size.toLong()
+                    val bytes = copy(input, targets.first(), written / count)
+                    written -= bytes * count
                     for (i in 1 until targets.size) targets.first().copyTo(targets[i], overwrite = true)
                 }
             }
