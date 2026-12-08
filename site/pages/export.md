@@ -23,7 +23,7 @@ The button turns gray with a reason when the export cannot run: **Not enough sto
 | **Current Frame as...** | One image: PNG, JPEG, WebP, WebP lossless or BMP | Pictures/AbsentMotion |
 | **Image Sequence** | One image per frame, in a folder | Pictures/AbsentMotion |
 | **GIF** | An animated GIF | Pictures/AbsentMotion |
-| **XML** | The project file only, for other tools (only from the project list) | Documents/AbsentMotion |
+| **XML** | The project file only, for other tools | Documents/AbsentMotion |
 
 The **Filename** field starts as the project name and you can change it; letters, digits and the signs space, dot, dash, underscore, comma and plus are kept. In the options of Video, Current Frame, GIF and Image Sequence the switch **Random numeric filename** gives each export a random 16-digit name instead, and the field then says "Generated on export". The files are saved through Android's normal media storage, so other apps and the Gallery can see them. If an export fails or you cancel, the half-written file is removed.
 
@@ -116,7 +116,7 @@ One image per frame, saved in a folder named like the **Filename** (the project 
 - A **Community bundle** is the same file with details for sharing it with the AbsentMotion community: a **Title**, a **Thumbnail** from a moment of your project (on a phone or tablet, **Choose thumbnail** opens the project in a view-only editor: slide the timeline to the moment you want and tap **Confirm thumbnail**; on a computer, drag the slider), a **Description**, up to 8 **Tags** (pick from the list or add your own) and **Created by** (your name, remembered for next time). Tick **I made this, or I credited who did, and I'm happy for it to be shared** before you export. A Community bundle can be at most 20 MB, media and fonts included; the **File size** line shows how big it will be.
 - Presets are shared from **Templates**, **My Presets**: choose **Share to Community** in a preset's menu. See [Assets, templates and presets](@assets-templates).
 - **Save in**, at the bottom of the page, shows where the bundle goes. Tap it to pick a folder; it is the same **Bundles folder** as in [Settings](@settings). Until you pick one, bundles go to Documents/AbsentMotion. If the folder can no longer be reached (it was deleted, or it was on an SD card or drive that is not there), the page says so and the bundle goes to Documents/AbsentMotion instead.
-- **XML** saves only the project file, without media. It is only offered from the project list.
+- **XML** saves only the project file, without media.
 
 ## Check before and during export
 

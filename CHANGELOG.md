@@ -8,6 +8,9 @@ Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stan
 
 ## [Unreleased]
 
+### Changed
+- Export: the XML card (the project file only, without media) is offered in the editor too, not only from the project list.
+
 ## [5.5.4] - 2026-12-07
 
 ### Added
