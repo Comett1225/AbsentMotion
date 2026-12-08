@@ -65,7 +65,12 @@ class MediaKeeper(
     private fun earlierCopy(dir: File, base: String, media: MediaDeclaration, known: Map<Long, MutableList<File>>? = null): File? {
         if (media.size <= 0) return null
         val numbered = Regex("[0-9]+_" + Regex.escape(base))
-        val files: List<File> = if (known != null) known[media.size] ?: emptyList<File>() else dir.listFiles { f -> f.isFile && f.length() == media.size }.orEmpty()
+        val files = ArrayList<File>()
+        if (known != null) {
+            known[media.size]?.let { files.addAll(it) }
+        } else {
+            dir.listFiles { f -> f.isFile && f.length() == media.size }?.let { files.addAll(it) }
+        }
         return files.filter { f -> f.isFile && f.length() == media.size && (f.name == base || numbered.matches(f.name)) }
             .sortedBy { it.name }.firstOrNull { same(media.uri, it.toURI().toString()) }
     }
