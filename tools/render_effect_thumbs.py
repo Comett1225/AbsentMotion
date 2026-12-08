@@ -149,7 +149,7 @@ def template_values(effect: dict, variant: int) -> tuple[dict, bool]:
     return values, second
 
 
-def render(effect: dict, index: int, variant: int, made: dict[str, Image.Image], size: int) -> np.ndarray:
+def render(effect: dict, index: int, variant: int, made: dict[str, Image.Image], size: int, split: bool = True) -> np.ndarray:
     source = effect.get("sksl") or ""
     fx = skia.RuntimeEffect.MakeForShader(source)
     if fx is None:
@@ -229,7 +229,13 @@ def render(effect: dict, index: int, variant: int, made: dict[str, Image.Image],
     canvas = surface.getCanvas()
     canvas.clear(skia.ColorBLACK)
     canvas.drawRect(skia.Rect.MakeWH(size, size), paint)
-    return surface.makeImageSnapshot().toarray()
+    pixels = surface.makeImageSnapshot().toarray()
+    if split:
+        original = np.array(main.convert("RGBA"))
+        middle = size // 2
+        pixels[:, middle:] = original[:, middle:]
+        pixels[:, middle - 1:middle + 1] = [245, 245, 245, 255]
+    return pixels
 
 
 def placeholders() -> list[str]:
@@ -248,8 +254,8 @@ def rendered_keys(size: int) -> list[str]:
     return sorted(found)
 
 
-def save(effect: dict, index: int, variant: int, made: dict[str, Image.Image], path: Path, size: int) -> None:
-    pixels = render(effect, index, variant, made, size)
+def save(effect: dict, index: int, variant: int, made: dict[str, Image.Image], path: Path, size: int, split: bool) -> None:
+    pixels = render(effect, index, variant, made, size, split)
     image = Image.fromarray(pixels)
     image.save(path, "WEBP", quality=80, method=6)
 
@@ -262,6 +268,7 @@ def main() -> None:
     parser.add_argument("--size", type=int, default=SIDE)
     parser.add_argument("--sheet", type=Path, help="write a contact sheet of the rendered tiles")
     parser.add_argument("--force", action="store_true", help="render even if the tile already looks real")
+    parser.add_argument("--full", action="store_true", help="write the effect without the original half")
     args = parser.parse_args()
 
     keys = placeholders()
@@ -293,7 +300,7 @@ def main() -> None:
         if not args.force and not thumbnail_placeholder(target):
             continue
         try:
-            save(definition, index, variant_of.get(key, index), made, target, args.size)
+            save(definition, index, variant_of.get(key, index), made, target, args.size, not args.full)
         except Exception as error:
             print(f"fail {key}: {error}")
             continue
