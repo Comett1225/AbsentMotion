@@ -280,17 +280,46 @@ internal class LayerStream(val uri: String, startMs: Double, val loopMs: Double?
     }
 
     private fun copyWindow(base: Long, frames: Int, out: FloatArray, includePrevious: Boolean = false) {
-        for (i in 0 until frames) {
-            val abs = base + i
-            if ((valid || includePrevious) && abs >= 0 && abs >= startAbs && abs < endAbs) {
-                val at = (abs % cap).toInt() * 2
-                out[2 * i] = ring[at] * INV
-                out[2 * i + 1] = ring[at + 1] * INV
-            } else if (abs >= headStart && abs < headEnd) {
-                val at = (abs - headStart).toInt() * 2
-                out[2 * i] = head[at] * INV
-                out[2 * i + 1] = head[at + 1] * INV
-            } else { out[2 * i] = 0f; out[2 * i + 1] = 0f }
+        val end = base + frames
+        out.fill(0f, 0, 2 * frames)
+        val ringLo = if (valid || includePrevious) maxOf(base, startAbs, 0L) else 0L
+        val ringHi = if (valid || includePrevious) minOf(end, endAbs) else 0L
+        if (ringLo < ringHi && cap > 0) {
+            var oi = ((ringLo - base) * 2).toInt()
+            var ai = (ringLo % cap).toInt() * 2
+            var left = (ringHi - ringLo).toInt()
+            while (left > 0) {
+                val part = minOf(left, cap - ai / 2)
+                var k = 0
+                while (k < part) {
+                    out[oi] = ring[ai] * INV
+                    out[oi + 1] = ring[ai + 1] * INV
+                    oi += 2; ai += 2; k++
+                }
+                ai = 0
+                left -= part
+            }
+        }
+        val headLo = maxOf(base, headStart, 0L)
+        val headHi = minOf(end, headEnd)
+        if (headLo < headHi) {
+            if (ringLo >= ringHi) copyHead(base, headLo, headHi, out)
+            else {
+                if (headLo < ringLo) copyHead(base, headLo, minOf(headHi, ringLo), out)
+                if (headHi > ringHi) copyHead(base, maxOf(headLo, ringHi), headHi, out)
+            }
+        }
+    }
+
+    private fun copyHead(base: Long, lo: Long, hi: Long, out: FloatArray) {
+        if (lo >= hi) return
+        var oi = ((lo - base) * 2).toInt()
+        var ai = ((lo - headStart) * 2).toInt()
+        var left = (hi - lo).toInt()
+        while (left-- > 0) {
+            out[oi] = head[ai] * INV
+            out[oi + 1] = head[ai + 1] * INV
+            oi += 2; ai += 2
         }
     }
 
