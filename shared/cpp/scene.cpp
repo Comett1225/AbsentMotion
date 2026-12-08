@@ -192,7 +192,8 @@ float Anim::get(int i, float t, float fallback) const {
                                  [](float time, const Keyframe& k) { return time < k.t; });
     const Keyframe& b = *next;
     const Keyframe& a = *(next - 1);
-    const float u = Ease(b.easing, b.t > a.t ? (t - a.t) / (b.t - a.t) : 0.0f);
+    const float raw = b.t > a.t ? (t - a.t) / (b.t - a.t) : 0.0f;
+    const float u = b.easing.type == Easing::kLinear ? raw : Ease(b.easing, raw);
     return at(a.v) + (at(b.v) - at(a.v)) * u;
 }
 
