@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Download AbsentMotion</title>
 <link rel="icon" href="../favicon.ico">
@@ -10,7 +10,7 @@
 :root{--bg:#14161a;--panel:#1c1e24;--ink:#f2f3f5;--mid:#a6acb8;--line:#2a2d34;--link:#ff8f66;--btn:#ff8f66;--btn-ink:#17181b}
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden;touch-action:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .top{display:flex;align-items:center;gap:1.4rem;padding:.6rem max(1rem,calc((100% - 46rem)/2));background:var(--panel);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.1rem;color:var(--ink);text-decoration:none}
 .brand img{border-radius:8px}
@@ -30,7 +30,8 @@ h1{font-size:2rem;line-height:1.2;margin:1.2rem 0 .4rem;font-weight:800}
 .bit:active{cursor:grabbing}
 .bit.plate{overflow:hidden;background:none}
 .face{position:absolute;top:0;height:100%;display:flex;align-items:center;justify-content:center;gap:.5rem;background:var(--btn);color:var(--btn-ink);border-radius:.7rem;font:700 1.05rem system-ui,sans-serif;white-space:nowrap;pointer-events:none}
-canvas{position:fixed;inset:0;pointer-events:none;z-index:7}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:7;width:100%;height:100%}
+@media (max-width:480px){.top{padding:.4rem .8rem;gap:.8rem}.brand{font-size:1rem}.brand img{width:28px;height:28px}.top nav{gap:.7rem;font-size:.92rem}.top nav a:last-child{display:none}h1{font-size:1.7rem}.lead{font-size:1rem}}
 </style>
 </head>
 <body>
@@ -61,9 +62,19 @@ document.getElementById('for').textContent =
 const btn = document.getElementById('dl')
 let tries = 0, broken = false
 
+const pop = document.getElementById('pop')
+let unlocked = false
+function unlockAudio() {
+  if (unlocked) return
+  unlocked = true
+  pop.muted = true
+  pop.play().then(() => { pop.pause(); pop.currentTime = 0; pop.muted = false }).catch(() => { pop.muted = false })
+}
+
 btn.addEventListener('pointerdown', e => {
   if (broken) return
   e.preventDefault()
+  unlockAudio()
   if (++tries >= 10) return shatter()
   const r = btn.getBoundingClientRect()
   if (!btn.classList.contains('loose')) { btn.style.left = r.left + 'px'; btn.style.top = r.top + 'px'; btn.classList.add('loose') }
@@ -71,7 +82,7 @@ btn.addEventListener('pointerdown', e => {
   do {
     x = 10 + Math.random() * (innerWidth - r.width - 20)
     y = 70 + Math.random() * (innerHeight - r.height - 80)
-  } while (Math.hypot(x - r.left, y - r.top) < 180)
+  } while (Math.hypot(x - r.left, y - r.top) < Math.min(180, innerWidth * .35))
   requestAnimationFrame(() => { btn.style.left = x + 'px'; btn.style.top = y + 'px' })
 })
 btn.addEventListener('click', e => e.preventDefault())
@@ -184,15 +195,17 @@ function landed() {
   if (party) return
   party = true
   window.__popWall = Date.now()
-  const pop = document.getElementById('pop'); pop.currentTime = 0; pop.play().catch(() => {})
+  pop.currentTime = 0; pop.play().catch(() => {})
   const cv = document.getElementById('fx'), g = cv.getContext('2d')
-  cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; g.scale(devicePixelRatio, devicePixelRatio)
+  const dpr = Math.min(devicePixelRatio || 1, 2)
+  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; g.scale(dpr, dpr)
   const colors = ['#ff8f66', '#ffd65c', '#6fd1a1', '#66b3ff', '#ff6fb5', '#c792ea']
   const bits = []
-  for (const right of [0, 1]) for (let i = 0; i < 110; i++) {
+  const n = innerWidth < 600 ? 70 : 110, power = Math.min(1, Math.max(.55, innerHeight / 800))
+  for (const right of [0, 1]) for (let i = 0; i < n; i++) {
     const ang = right ? Math.PI + .35 + Math.random() * .9 : -.35 - Math.random() * .9
-    const sp = 9 + Math.random() * 11
-    bits.push({ x: right * innerWidth, y: innerHeight, vx: Math.cos(ang) * sp, vy: -Math.abs(Math.sin(ang)) * sp - 6, w: 6 + Math.random() * 6, h: 3 + Math.random() * 5, r: Math.random() * 6, vr: (Math.random() - .5) * .4, col: colors[i % colors.length] })
+    const sp = (9 + Math.random() * 11) * power
+    bits.push({ x: right * innerWidth, y: innerHeight, vx: Math.cos(ang) * sp, vy: -Math.abs(Math.sin(ang)) * sp - 6 * power, w: 6 + Math.random() * 6, h: 3 + Math.random() * 5, r: Math.random() * 6, vr: (Math.random() - .5) * .4, col: colors[i % colors.length] })
   }
   const start = performance.now()
   ;(function tick(t) {
