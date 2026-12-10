@@ -866,6 +866,8 @@ class Site:
         for thumb in sorted((EFFECTS / "thumb").glob("*.webp")):
             self.files["effects/thumb/" + thumb.name] = thumb.read_bytes()
         self.files["data/devices.json"] = (SITE / "data/devices.json").read_bytes()
+        for extra in sorted((SITE / "secret-56-update-early").glob("*")):
+            self.files["secret-56-update-early/" + extra.name] = extra.read_bytes()
 
     def add_app_assets(self):
         self.files["assets/site.css"] = (SITE / "assets/site.css").read_bytes()
