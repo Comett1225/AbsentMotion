@@ -28,6 +28,8 @@ h1{font-size:2rem;line-height:1.2;margin:1.2rem 0 .4rem;font-weight:800}
 .bit{position:fixed;left:0;top:0;z-index:6;cursor:grab;user-select:none;-webkit-user-select:none;transform-origin:50% 50%;display:flex;align-items:center;justify-content:center;font:700 1.05rem/1 system-ui,sans-serif;color:var(--ink)}
 .bit.plate{background:var(--btn);border-radius:.7rem}
 .bit:active{cursor:grabbing}
+.bit.plate{overflow:hidden;background:none}
+.face{position:absolute;top:0;height:100%;display:flex;align-items:center;justify-content:center;gap:.5rem;background:var(--btn);color:var(--btn-ink);border-radius:.7rem;font:700 1.05rem system-ui,sans-serif;white-space:nowrap;pointer-events:none}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:7}
 </style>
 </head>
@@ -89,21 +91,14 @@ function shatter() {
   for (const side of [0, 1]) {
     const el = document.createElement('div')
     el.className = 'bit plate'
+    const face = btn.cloneNode(true)
+    face.removeAttribute('id')
+    face.className = 'face'
+    face.style.left = side ? -r.width / 2 + 'px' : '0'
+    face.style.width = r.width + 'px'; face.style.top = '0'; face.style.transition = 'none'; face.style.visibility = 'visible'
+    el.appendChild(face)
     el.style.clipPath = side ? 'polygon(0 0,100% 0,100% 100%,0 100%,12% 60%,0 35%)' : 'polygon(0 0,100% 0,88% 35%,100% 60%,100% 100%,0 100%)'
     addBody(el, r.left + r.width * (side ? .75 : .25), cy, r.width / 2, r.height, side ? 2.5 : -2.5, -4, side ? .06 : -.06, true)
-  }
-  const text = [...btn.childNodes].find(n => n.nodeType === 3)
-  const range = document.createRange()
-  for (let i = 0; i < text.length; i++) {
-    const ch = text.data[i]
-    if (!ch.trim()) continue
-    range.setStart(text, i); range.setEnd(text, i + 1)
-    const b = range.getBoundingClientRect()
-    const el = document.createElement('div')
-    el.className = 'bit'
-    el.textContent = ch
-    el.style.fontSize = '1.9rem'
-    addBody(el, b.left + b.width / 2, b.top + b.height / 2, Math.max(b.width, 8) * 1.8, b.height * 1.45, (Math.random() - .5) * 6, -6 - Math.random() * 5, (Math.random() - .5) * .3, false)
   }
   btn.style.visibility = 'hidden'
   requestAnimationFrame(step)
