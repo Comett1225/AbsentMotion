@@ -55,6 +55,14 @@ class GpuGuardTest {
         assertEquals(false to false, GpuGuard.softwareFor(dir, "5.3.5"))
     }
 
+    @Test fun probeClearsInheritedJpackageLauncherMarker() {
+        val env = linkedMapOf("_JPACKAGE_LAUNCHER" to "12345", "DISPLAY" to ":0")
+        GpuGuard.probeEnvironment(env, mapOf("AM_GPU_PROBE_CRASH" to "1"))
+        assertFalse("_JPACKAGE_LAUNCHER" in env)
+        assertEquals(":0", env["DISPLAY"])
+        assertEquals("1", env["AM_GPU_PROBE_CRASH"])
+    }
+
     @Test fun aProbeChildThatCrashesHangsOrCannotStartNeverTakesTheAppDown() {
         val dir = File("build/gpu-probe").also { it.deleteRecursively(); it.mkdirs() }
         assertEquals(null, GpuGuard.probe(listOf(File(dir, "missing").absolutePath, GpuGuard.PROBE), dir, 2000))
