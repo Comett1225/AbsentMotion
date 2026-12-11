@@ -230,7 +230,7 @@ internal object UpdateInstall {
         install.result?.let { runCatching { it.delete() } }
         val process = try {
             ProcessBuilder(detached(install.command)).redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD)
-                .apply { environment().remove("APPIMAGE"); environment().remove("APPDIR") }.start()
+                .apply { environment().remove("APPIMAGE"); environment().remove("APPDIR"); environment().remove("_JPACKAGE_LAUNCHER") }.start()
         } catch (e: IOException) {
             return startFailure(e.message.orEmpty())
         }

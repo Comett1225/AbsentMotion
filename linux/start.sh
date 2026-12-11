@@ -43,4 +43,5 @@ if [ -n "$OPTIONS" ]; then
     JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:+$JAVA_TOOL_OPTIONS }$OPTIONS"
     export JAVA_TOOL_OPTIONS
 fi
+unset _JPACKAGE_LAUNCHER
 exec "$HERE/AbsentMotion" "$@"
